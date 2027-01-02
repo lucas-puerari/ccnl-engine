@@ -20,6 +20,8 @@
       "ARAN",
       "CISL FP",
       "CISL",
+      "FP CGIL",
+      "CGIL",
       "CONFSAL UNSA",
       "CONFSAL",
       "FLP",
@@ -270,9 +272,27 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-12T07:59:31Z",
           "verification_status": "unverified",
-          "effective_from": "2018-02-12"
+          "effective_from": "2018-02-13"
         },
-        "note": "Kept in force by the CCNL 2025-2027 of 6 August 2026, art. 47; the CCNL 9 May 2022 also cites 'art. 72 del CCNL 12 febbraio 2018'."
+        "note": "Kept in force by the CCNL 2025-2027 of 6 August 2026, art. 47; the CCNL 9 May 2022 also cites 'art. 72 del CCNL 12 febbraio 2018'.",
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c84769",
+                "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                "published_on": "2018-02-12"
+              },
+              "page": "8",
+              "section": "Art. 2(2)",
+              "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+            }
+          }
+        ]
       }
     }
   },
@@ -6064,7 +6084,7 @@
     {
       "code": "FUNZIONARI",
       "order": 3,
-      "description": "Area Funzionari ed Elevata Qualificazione — Funzionari",
+      "description": "Area Funzionari",
       "category": "impiegato",
       "base_salary": {
         "periods": [
@@ -8938,19 +8958,18 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-l-c-fc-2022-2024-pdf",
-            "title": "ccnl-l-c-fc-2022-2024-pdf",
-            "kind": "associazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf"
+            "document_id": "ccnl-funzioni-centrali-2022-2024",
+            "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+            "published_on": "2025-01-27",
+            "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
           },
-          "section": "Livelli contrattuali"
+          "page": "55",
+          "section": "Tabella 2",
+          "quote": "FUNZIONARI 25.363,13"
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+        "transformation": "Funzionari is distinct from Elevate Professionalità."
       }
     },
     {
@@ -9647,6 +9666,35 @@
       "base_salary": {
         "periods": [
           {
+            "valid_from": "2024-01-01",
+            "valid_until": "2025-01-01",
+            "value": "3593.35",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-funzioni-centrali-2022-2024",
+                  "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                  "published_on": "2025-01-27",
+                  "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+                },
+                "page": "58",
+                "section": "Art. 30(3), Tabella 5",
+                "quote": "PII 4 super 43.120,20"
+              },
+              "transformation": "EUR 43120.20 per twelve ordinary months, divided by 12 and rounded to cents (EUR 3593.35); thirteenth separate.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2027-01-03T00:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2024-01-01"
+              }
+            }
+          },
+          {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
             "value": "3690.59",
@@ -10275,6 +10323,35 @@
       "description": "PII 4 - ENAC, ANSFISA, ANSV",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2024-01-01",
+            "valid_until": "2025-01-01",
+            "value": "3348.98",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-funzioni-centrali-2022-2024",
+                  "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                  "published_on": "2025-01-27",
+                  "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+                },
+                "page": "58",
+                "section": "Art. 30(3), Tabella 5",
+                "quote": "PII 4 40.187,81"
+              },
+              "transformation": "EUR 40187.81 per twelve ordinary months, divided by 12 and rounded to cents (EUR 3348.98); thirteenth separate.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2027-01-03T00:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2024-01-01"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -10905,6 +10982,35 @@
       "base_salary": {
         "periods": [
           {
+            "valid_from": "2024-01-01",
+            "valid_until": "2025-01-01",
+            "value": "2983.63",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-funzioni-centrali-2022-2024",
+                  "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                  "published_on": "2025-01-27",
+                  "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+                },
+                "page": "58",
+                "section": "Art. 30(3), Tabella 5",
+                "quote": "PII 3 35.803,60"
+              },
+              "transformation": "EUR 35803.60 per twelve ordinary months, divided by 12 and rounded to cents (EUR 2983.63); thirteenth separate.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2027-01-03T00:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2024-01-01"
+              }
+            }
+          },
+          {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
             "value": "3064.37",
@@ -11534,6 +11640,35 @@
       "base_salary": {
         "periods": [
           {
+            "valid_from": "2024-01-01",
+            "valid_until": "2025-01-01",
+            "value": "2620.22",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-funzioni-centrali-2022-2024",
+                  "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                  "published_on": "2025-01-27",
+                  "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+                },
+                "page": "58",
+                "section": "Art. 30(3), Tabella 5",
+                "quote": "PII 2 31.442,69"
+              },
+              "transformation": "EUR 31442.69 per twelve ordinary months, divided by 12 and rounded to cents (EUR 2620.22); thirteenth separate.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2027-01-03T00:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2024-01-01"
+              }
+            }
+          },
+          {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
             "value": "2691.13",
@@ -12162,6 +12297,35 @@
       "description": "PII 1 - ENAC, ANSFISA, ANSV",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2024-01-01",
+            "valid_until": "2025-01-01",
+            "value": "2295.85",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-funzioni-centrali-2022-2024",
+                  "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                  "published_on": "2025-01-27",
+                  "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+                },
+                "page": "58",
+                "section": "Art. 30(3), Tabella 5",
+                "quote": "PII 1 27.550,20"
+              },
+              "transformation": "EUR 27550.20 per twelve ordinary months, divided by 12 and rounded to cents (EUR 2295.85); thirteenth separate.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2027-01-03T00:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2024-01-01"
+              }
+            }
+          },
           {
             "valid_from": "2025-01-01",
             "valid_until": "2026-01-01",
@@ -13466,7 +13630,23 @@
     "notes": [
       {
         "kind": "source",
-        "text": "SALARY TABLES: 1.11.2022-31.12.2023 CCNL 9.5.2022 Tabella H (new classification from 1.11.2022; elevate professionalità art. 53: 35,000 a year with the tredicesima); 2024 CCNL 27.1.2025 Tabella 2; 2025, 2026, 2027 CCNL 6.8.2026 Tabella 3. Monthly = annual / 12, the tredicesima paid apart. Hourly divisor 156 (art. 29 c. 3), daily 30 (art. 29 c. 4)."
+        "text": "SALARY TABLES: ordinary areas from 1 November 2022 (2019-2021 Table H), January 2024 (2022-2024 Table 2) and January 2025, 2026 and 2027 (2025-2027 Table 3). Annual divided by 12, with the thirteenth separate, except the EUR 35,000 EP rate through December 2023: it already includes the thirteenth, so divide by 13 (EUR 2,692.31). See the agency coverage note for exceptions.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2019-2021",
+              "title": "CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf",
+              "published_on": "2022-05-09",
+              "sha256": "459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f"
+            },
+            "page": "68",
+            "section": "Art. 53(1)",
+            "quote": "annuo lordo complessivo pari a 35.000 euro, comprensivo di tredicesima mensilità."
+          }
+        }
       },
       {
         "kind": "info",
@@ -13478,7 +13658,23 @@
       },
       {
         "kind": "info",
-        "text": "CCNL 2025-2027 (S005), signed definitively on 6 August 2026 and in force from 7 August 2026. The increases due from 1 January 2025 and 1 January 2026 are arrears. Three pay tables: 1 January 2025, 2026 and 2027. Source: the text signed at ARAN, published on aranagenzia.it, Tabella 3, p. 66."
+        "text": "CCNL 2025-2027 (S005), signed definitively on 6 August 2026 and in force from 7 August 2026. The increases due from 1 January 2025 and 1 January 2026 are arrears. Three pay tables: 1 January 2025, 2026 and 2027. Source: the text signed at ARAN, published on aranagenzia.it, Tabella 3, p. 66. Signatories of the 6 August 2026 agreement include FP CGIL, CGIL, UIL PA and UIL.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2025-2027",
+              "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+              "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+              "published_on": "2026-08-06"
+            },
+            "page": "1",
+            "section": "Cover",
+            "quote": "FP CGIL ________ firmato _____________                    CGIL ______ firmato"
+          }
+        }
       },
       {
         "kind": "info",
@@ -13502,7 +13698,23 @@
       },
       {
         "kind": "info",
-        "text": "AGENCIES (CCNL 6 August 2026, tabelle 2 and 4, PDF p. 65-67): for ENAC, ANSFISA and ANSV the professionisti di II qualifica (PII 1-4 super) and the ispettori specialisti have their own tabellare, modelled as levels of the sub-sector enac_ansfisa_ansv; their other positions are transposed into the areas. AGID moved to the ordinary tables from 1 November 2024 (CCNL 27 January 2025 art. 30 c. 3), before the window of this ruleset."
+        "text": "AGENCY GRIDS: the dataset starts on 9 May 2022. ENAC, ANSFISA and ANSV PII 1 to 4 super have the exact 2024 grades from Table 5, but no earlier amounts. The historical A/B/C grades and AGID grades are not selectable. AGID moved to the ordinary grid on 1 November 2024, inside the window. January to October 2024 Professional F9 was EUR 47,001.67/12 = EUR 3,916.81, not ordinary EP EUR 2,886.21. Do not select an ordinary area as a substitute. Full ordinary payslips before 2026 are refused because public-sector tax tables are missing. Historical reinstatement in a supported run still uses the selected code: an ordinary code is not an AGID or ENAC legacy grade.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2022-2024",
+              "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+              "published_on": "2025-01-27",
+              "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+            },
+            "page": "47",
+            "section": "Art. 30(3)",
+            "quote": "Dal 1/11/2024, per effetto\ndi quanto previsto dagli articoli 4 e 5 della sequenza contrattuale per il personale AGID\nsottoscritta il 16/7/2024, anche ad AGID sono applicati gli stipendi tabellari di cui al\ncomma 2."
+          }
+        }
       },
       {
         "kind": "info",
@@ -13510,7 +13722,86 @@
       },
       {
         "kind": "info",
-        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; until one is stated a notice names them with their amounts, whatever the other roles. A visit of art. 23 (c246097, p. 32) is a MedicalVisitEvent: without hours it is a whole day, paid without the accessory pay. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of overtime, shifts, night and holiday work, and the half of the salary of a suspension. A short strike also takes off ria and assegno_personale (a continuing personal allowance that is not absorbed), not position or responsibility pay. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39)."
+        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; until one is stated a notice names them with their amounts, whatever the other roles. A visit under 2025-2027 art. 23 (p. 32) is a MedicalVisitEvent: without hours it is a whole day, paid without the accessory pay. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of overtime, shifts, night and holiday work, and the half of the salary of a suspension. A short strike also takes off ria and assegno_personale (a continuing personal allowance that is not absorbed), not position or responsibility pay. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of ordinary sickness; qualifying hospital stays and post-hospital convalescence retain fixed, recurring accessory pay, including position pay (2022-2024 art. 24(10)(a), PDF p. 39).",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2022-2024",
+              "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+              "published_on": "2025-01-27",
+              "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+            },
+            "page": "39",
+            "section": "Art. 24(10)(a)",
+            "quote": "caso di ricovero ospedaliero e per il successivo periodo di convalescenza post ricovero,\nal dipendente compete anche il trattamento economico accessorio fisso e ricorrente, ivi\ncompresa l’indennità di posizione organizzativa e la retribuzione di posizione"
+          }
+        }
+      },
+      {
+        "kind": "missing",
+        "text": "AGID before 1 November 2024 uses its legacy grid. Ordinary levels are not old AGID grades: for example Professional F9 was EUR 3,916.81/month in 2024, not EUR 2,886.21. Use the actual predecessor AGID grade and verified payroll history; do not use the ordinary-area result for these dates.",
+        "capability": "base_salary",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2022-2024",
+              "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+              "published_on": "2025-01-27",
+              "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+            },
+            "page": "59",
+            "section": "Tabella 6",
+            "quote": "F9 47.001,67"
+          }
+        }
+      },
+      {
+        "kind": "missing",
+        "text": "ENAC, ANSFISA and ANSV legacy A/B/C grades are not selectable. For example C3 was EUR 31,895.84/12 = EUR 2,657.99/month in 2024. The inspector code is not an exact C3 grade. Use the old A/B/C grade and the agency table for the relevant date. Do not substitute an ordinary area or the post-conversion inspector grade.",
+        "capability": "base_salary",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2022-2024",
+              "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+              "published_on": "2025-01-27",
+              "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+            },
+            "page": "58",
+            "section": "Tabella 5",
+            "quote": "C3 31.895,84"
+          }
+        }
+      },
+      {
+        "kind": "missing",
+        "text": "Before 1 November 2022 the current ordinary areas were not yet in force; predecessor grades and tables are not encoded. Use the actual grade and the predecessor salary table for the date.",
+        "capability": "base_salary",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2019-2021",
+              "title": "CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf",
+              "published_on": "2022-05-09",
+              "sha256": "459fb979cbfc9cc64ea251fdae5fb868533ebe9ecd7c17980c4c99ff0f79285f"
+            },
+            "page": "25",
+            "section": "Art. 18(1)",
+            "quote": "entra in vigore il giorno 1 del mese successivo ad un periodo dilatorio pari a cinque mesi"
+          }
+        }
       }
     ]
   },
@@ -13520,7 +13811,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "fb0adefa4897217fd99d762007265c6f30a6b822d91f38aac7951a0ad7207128",
+    "source_hash": "ed7f20d0b198c4b5b9589991815958ce4a34c47a7a3866b104a8ea8f13cdf299",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -13535,7 +13826,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "value": 0.15,
                 "provenance": null,
                 "valid_until": null
@@ -13546,7 +13837,7 @@
             "weekday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-funzioni-centrali-2016-2018",
@@ -13565,11 +13856,29 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-12T08:35:16Z",
               "verification_status": "verified",
-              "effective_from": "2018-02-12",
+              "effective_from": "2018-02-13",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
-            }
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c84769",
+                    "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                    "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                    "published_on": "2018-02-12"
+                  },
+                  "page": "8",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -13579,7 +13888,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "value": 0.3,
                 "provenance": null,
                 "valid_until": null
@@ -13590,7 +13899,7 @@
             "night"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-funzioni-centrali-2016-2018",
@@ -13609,11 +13918,29 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-10-12T08:35:16Z",
               "verification_status": "verified",
-              "effective_from": "2018-02-12",
+              "effective_from": "2018-02-13",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
-            }
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c84769",
+                    "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                    "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                    "published_on": "2018-02-12"
+                  },
+                  "page": "8",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -13623,7 +13950,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "value": 0.3,
                 "provenance": null,
                 "valid_until": null
@@ -13635,7 +13962,7 @@
             "sunday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-funzioni-centrali-2016-2018",
@@ -13654,12 +13981,30 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "effective_from": "2018-02-12",
+              "effective_from": "2018-02-13",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T15:46:19Z",
               "review_id": "2026-12-23-ai-funzioni-centrali-aran-sunday-rest"
             },
-            "note": "The Sunday of who rests on another day is festive: art. 29 (PDF p. 35) 'Sono considerati giorni festivi le domeniche e gli altri giorni riconosciuti come tali dallo Stato'."
+            "note": "The Sunday of who rests on another day is festive: art. 29 (PDF p. 35) 'Sono considerati giorni festivi le domeniche e gli altri giorni riconosciuti come tali dallo Stato'.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c84769",
+                    "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                    "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                    "published_on": "2018-02-12"
+                  },
+                  "page": "8",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -13669,7 +14014,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "value": 0.5,
                 "provenance": null,
                 "valid_until": null
@@ -13681,7 +14026,7 @@
             "night_sunday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-funzioni-centrali-2016-2018",
@@ -13700,12 +14045,30 @@
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-23T15:46:19Z",
               "verification_status": "verified",
-              "effective_from": "2018-02-12",
+              "effective_from": "2018-02-13",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-23T15:46:19Z",
               "review_id": "2026-12-23-ai-funzioni-centrali-aran-sunday-rest"
             },
-            "note": "The Sunday of who rests on another day is festive: art. 29 (PDF p. 35) 'Sono considerati giorni festivi le domeniche e gli altri giorni riconosciuti come tali dallo Stato'."
+            "note": "The Sunday of who rests on another day is festive: art. 29 (PDF p. 35) 'Sono considerati giorni festivi le domeniche e gli altri giorni riconosciuti come tali dallo Stato'.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c84769",
+                    "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                    "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                    "published_on": "2018-02-12"
+                  },
+                  "page": "8",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -13715,7 +14078,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "valid_until": null,
                 "value": "0.15"
               }
@@ -13773,7 +14136,6 @@
           "section": "Art. 29 cc. 2 lett. a), 3",
           "quote": "3. La retribuzione oraria si ottiene dividendo le corrispondenti retribuzioni mensili per 156. Nel caso di orario di lavoro ridotto ai sensi dell’art. 18 del CCNL 12 febbraio 2018, il valore del divisore è fissato in 151."
         },
-        "transformation": "The hourly pay is the monthly retribuzione of art. 70 c. 2 lett. a over 156 (151 for the reduced hours of art. 18, not modelled); the overtime hour adds the rateo of the tredicesima (CCNL 12/2/2018 art. 25 c. 4, p. 31, sha256 d374410b...: \"La misura oraria dei compensi per lavoro straordinario è determinata maggiorando la retribuzione oraria di cui all’art. 70, comma 2, lett. a), a cui viene aggiunto il rateo della tredicesima mensilità\"). The differenziali stipendiali are individual elements of the worker.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -13783,7 +14145,26 @@
           "verified_at": "2026-11-15T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2022-2024",
+                "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                "published_on": "2025-01-27",
+                "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+              },
+              "page": "46",
+              "section": "Art. 29(2)(a), (3)",
+              "quote": "2018, il valore del divisore è fissato in 151."
+            },
+            "transformation": "Monthly tabular pay and acquired salary differentials are divided by 156, or by 151 for the qualifying reduced schedule under art. 18 (2016-2018). RIA is excluded. Overtime adds the thirteenth share (2016-2018 art. 25(4), PDF p. 31)."
+          }
+        ]
       },
       "supplement_bands": [
         {
@@ -13793,7 +14174,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "valid_until": null,
                 "value": "0.20"
               }
@@ -13819,9 +14200,27 @@
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2018-02-12",
+              "effective_from": "2018-02-13",
               "verification_status": "unverified"
-            }
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c84769",
+                    "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                    "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                    "published_on": "2018-02-12"
+                  },
+                  "page": "8",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -13831,7 +14230,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "valid_until": null,
                 "value": "0.20"
               }
@@ -13857,9 +14256,27 @@
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2018-02-12",
+              "effective_from": "2018-02-13",
               "verification_status": "unverified"
-            }
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c84769",
+                    "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                    "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                    "published_on": "2018-02-12"
+                  },
+                  "page": "8",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -13869,7 +14286,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "valid_until": null,
                 "value": "0.30"
               }
@@ -13895,9 +14312,27 @@
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2018-02-12",
+              "effective_from": "2018-02-13",
               "verification_status": "unverified"
-            }
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c84769",
+                    "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                    "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                    "published_on": "2018-02-12"
+                  },
+                  "page": "8",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -13907,7 +14342,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "valid_until": null,
                 "value": "0.50"
               }
@@ -13933,9 +14368,27 @@
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2018-02-12",
+              "effective_from": "2018-02-13",
               "verification_status": "unverified"
-            }
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c84769",
+                    "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                    "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                    "published_on": "2018-02-12"
+                  },
+                  "page": "8",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -13945,11 +14398,11 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
-                "valid_until": "2026-08-06",
+                "valid_from": "2018-02-13",
+                "valid_until": "2026-08-07",
                 "value": "0.10",
                 "provenance": {
-                  "status": "verified",
+                  "status": "derived",
                   "location": {
                     "source_document": {
                       "document_id": "ccnl-funzioni-centrali-2016-2018-aran",
@@ -13966,16 +14419,50 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-15T00:00:00Z",
-                    "effective_from": "2018-02-12",
+                    "effective_from": "2018-02-13",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-15T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-c84769",
+                          "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                          "kind": "amministrazione",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                          "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                          "published_on": "2018-02-12"
+                        },
+                        "page": "8",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    },
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "ccnl-funzioni-centrali-2025-2027",
+                          "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                          "kind": "amministrazione",
+                          "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                          "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                          "published_on": "2026-08-06"
+                        },
+                        "page": "7",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
-                "valid_from": "2026-08-06",
+                "valid_from": "2026-08-07",
                 "valid_until": null,
                 "value": "0.10"
               }
@@ -14001,9 +14488,27 @@
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2026-08-06",
+              "effective_from": "2026-08-07",
               "verification_status": "unverified"
-            }
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -14013,11 +14518,11 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
-                "valid_until": "2026-08-06",
+                "valid_from": "2018-02-13",
+                "valid_until": "2026-08-07",
                 "value": "0.30",
                 "provenance": {
-                  "status": "verified",
+                  "status": "derived",
                   "location": {
                     "source_document": {
                       "document_id": "ccnl-funzioni-centrali-2016-2018-aran",
@@ -14034,16 +14539,50 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-15T00:00:00Z",
-                    "effective_from": "2018-02-12",
+                    "effective_from": "2018-02-13",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-15T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-c84769",
+                          "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                          "kind": "amministrazione",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                          "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                          "published_on": "2018-02-12"
+                        },
+                        "page": "8",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    },
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "ccnl-funzioni-centrali-2025-2027",
+                          "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                          "kind": "amministrazione",
+                          "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                          "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                          "published_on": "2026-08-06"
+                        },
+                        "page": "7",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
-                "valid_from": "2026-08-06",
+                "valid_from": "2026-08-07",
                 "valid_until": null,
                 "value": "0.30"
               }
@@ -14069,9 +14608,27 @@
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2026-08-06",
+              "effective_from": "2026-08-07",
               "verification_status": "unverified"
-            }
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -14081,11 +14638,11 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
-                "valid_until": "2026-08-06",
+                "valid_from": "2018-02-13",
+                "valid_until": "2026-08-07",
                 "value": "0.50",
                 "provenance": {
-                  "status": "verified",
+                  "status": "derived",
                   "location": {
                     "source_document": {
                       "document_id": "ccnl-funzioni-centrali-2016-2018-aran",
@@ -14102,16 +14659,50 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-15T00:00:00Z",
-                    "effective_from": "2018-02-12",
+                    "effective_from": "2018-02-13",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-15T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-c84769",
+                          "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                          "kind": "amministrazione",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                          "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                          "published_on": "2018-02-12"
+                        },
+                        "page": "8",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    },
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "ccnl-funzioni-centrali-2025-2027",
+                          "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                          "kind": "amministrazione",
+                          "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                          "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                          "published_on": "2026-08-06"
+                        },
+                        "page": "7",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
-                "valid_from": "2026-08-06",
+                "valid_from": "2026-08-07",
                 "valid_until": null,
                 "value": "0.50"
               }
@@ -14137,9 +14728,27 @@
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2026-08-06",
+              "effective_from": "2026-08-07",
               "verification_status": "unverified"
-            }
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -14150,7 +14759,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "valid_until": "2025-01-28",
                 "value": "0.30",
                 "provenance": {
@@ -14174,12 +14783,30 @@
                     "model": "claude-opus-5-6",
                     "extraction_timestamp": "2027-01-02T12:44:26.437694+00:00",
                     "verification_status": "unverified"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-c84769",
+                          "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                          "kind": "amministrazione",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                          "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                          "published_on": "2018-02-12"
+                        },
+                        "page": "8",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "valid_from": "2025-01-28",
-                "valid_until": "2026-08-06",
+                "valid_until": "2026-08-07",
                 "value": "0.30",
                 "provenance": {
                   "status": "derived",
@@ -14202,11 +14829,29 @@
                     "model": "claude-opus-5-6",
                     "extraction_timestamp": "2027-01-02T12:44:26.437694+00:00",
                     "verification_status": "unverified"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "ccnl-funzioni-centrali-2025-2027",
+                          "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                          "kind": "amministrazione",
+                          "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                          "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                          "published_on": "2026-08-06"
+                        },
+                        "page": "7",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
-                "valid_from": "2026-08-06",
+                "valid_from": "2026-08-07",
                 "valid_until": null,
                 "value": "0.30"
               }
@@ -14233,9 +14878,27 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:25:19.797785+00:00",
               "verification_status": "unverified",
-              "effective_from": "2026-08-06"
+              "effective_from": "2026-08-07"
             },
-            "transformation": "Day shift on a holiday other than a midweek public holiday."
+            "transformation": "Day shift on a holiday other than a midweek public holiday.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -14246,7 +14909,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "valid_until": "2025-01-28",
                 "value": "0.40",
                 "provenance": {
@@ -14270,12 +14933,30 @@
                     "model": "claude-opus-5-6",
                     "extraction_timestamp": "2027-01-02T12:44:26.437694+00:00",
                     "verification_status": "unverified"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-c84769",
+                          "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                          "kind": "amministrazione",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                          "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                          "published_on": "2018-02-12"
+                        },
+                        "page": "8",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "valid_from": "2025-01-28",
-                "valid_until": "2026-08-06",
+                "valid_until": "2026-08-07",
                 "value": "1.00",
                 "provenance": {
                   "status": "derived",
@@ -14298,11 +14979,29 @@
                     "model": "claude-opus-5-6",
                     "extraction_timestamp": "2027-01-02T12:44:26.437694+00:00",
                     "verification_status": "unverified"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "ccnl-funzioni-centrali-2025-2027",
+                          "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                          "kind": "amministrazione",
+                          "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                          "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                          "published_on": "2026-08-06"
+                        },
+                        "page": "7",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
-                "valid_from": "2026-08-06",
+                "valid_from": "2026-08-07",
                 "valid_until": null,
                 "value": "1.00"
               }
@@ -14329,9 +15028,27 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:25:19.797911+00:00",
               "verification_status": "unverified",
-              "effective_from": "2026-08-06"
+              "effective_from": "2026-08-07"
             },
-            "transformation": "Day shift on a midweek public holiday."
+            "transformation": "Day shift on a midweek public holiday.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -14342,7 +15059,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "valid_until": "2025-01-28",
                 "value": "0.60",
                 "provenance": {
@@ -14366,12 +15083,30 @@
                     "model": "claude-opus-5-6",
                     "extraction_timestamp": "2027-01-02T12:44:26.437694+00:00",
                     "verification_status": "unverified"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-c84769",
+                          "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                          "kind": "amministrazione",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                          "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                          "published_on": "2018-02-12"
+                        },
+                        "page": "8",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "valid_from": "2025-01-28",
-                "valid_until": "2026-08-06",
+                "valid_until": "2026-08-07",
                 "value": "1.00",
                 "provenance": {
                   "status": "derived",
@@ -14394,11 +15129,29 @@
                     "model": "claude-opus-5-6",
                     "extraction_timestamp": "2027-01-02T12:44:26.437694+00:00",
                     "verification_status": "unverified"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "ccnl-funzioni-centrali-2025-2027",
+                          "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                          "kind": "amministrazione",
+                          "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                          "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                          "published_on": "2026-08-06"
+                        },
+                        "page": "7",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
-                "valid_from": "2026-08-06",
+                "valid_from": "2026-08-07",
                 "valid_until": null,
                 "value": "1.00"
               }
@@ -14425,9 +15178,27 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:25:19.797916+00:00",
               "verification_status": "unverified",
-              "effective_from": "2026-08-06"
+              "effective_from": "2026-08-07"
             },
-            "transformation": "Night shift on a midweek public holiday; use 100% instead of 50%."
+            "transformation": "Night shift on a midweek public holiday; use 100% instead of 50%.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -14438,7 +15209,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2018-02-12",
+                "valid_from": "2018-02-13",
                 "valid_until": "2025-01-28",
                 "value": "0.60",
                 "provenance": {
@@ -14462,12 +15233,30 @@
                     "model": "claude-opus-5-6",
                     "extraction_timestamp": "2027-01-02T12:44:26.437694+00:00",
                     "verification_status": "unverified"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-c84769",
+                          "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                          "kind": "amministrazione",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                          "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                          "published_on": "2018-02-12"
+                        },
+                        "page": "8",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "valid_from": "2025-01-28",
-                "valid_until": "2026-08-06",
+                "valid_until": "2026-08-07",
                 "value": "1.00",
                 "provenance": {
                   "status": "derived",
@@ -14490,11 +15279,29 @@
                     "model": "claude-opus-5-6",
                     "extraction_timestamp": "2027-01-02T12:44:26.437694+00:00",
                     "verification_status": "unverified"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "ccnl-funzioni-centrali-2025-2027",
+                          "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                          "kind": "amministrazione",
+                          "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                          "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                          "published_on": "2026-08-06"
+                        },
+                        "page": "7",
+                        "section": "Art. 2(2)",
+                        "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                      }
+                    }
+                  ]
                 }
               },
               {
-                "valid_from": "2026-08-06",
+                "valid_from": "2026-08-07",
                 "valid_until": null,
                 "value": "1.00"
               }
@@ -14521,9 +15328,27 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:25:19.797919+00:00",
               "verification_status": "unverified",
-              "effective_from": "2026-08-06"
+              "effective_from": "2026-08-07"
             },
-            "transformation": "Night shift on a midweek public holiday stated as holiday work; use 100% instead of 50%."
+            "transformation": "Night shift on a midweek public holiday stated as holiday work; use 100% instead of 50%.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         }
       ],
@@ -14630,7 +15455,7 @@
         "rate": {
           "periods": [
             {
-              "valid_from": "2018-02-12",
+              "valid_from": "2018-02-13",
               "valid_until": null,
               "value": "0.25"
             }
@@ -14731,7 +15556,25 @@
           "verified_at": "2026-10-12T08:35:16Z",
           "review_id": "2026-10-12-ai"
         },
-        "transformation": "An hour is the monthly pay over 156 (c. 3), a day over 30 (c. 4). C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; the strike has that of lett. b) (CCNL 12.2.2018 art. 81, PDF p. 93, on art. 70 of that CCNL). This file holds no element past lett. b), the indennità di amministrazione being no part of it, so every reading takes off the same amount."
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2022-2024",
+                "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+                "published_on": "2025-01-27",
+                "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
+              },
+              "page": "46",
+              "section": "Art. 29(2)(b), (3)-(4)",
+              "quote": "La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione\nmensile per 30."
+            },
+            "transformation": "Hourly rate divides monthly pay by 156, or 151 for the qualifying reduced schedule; daily rate divides by 30. DECLARED READING: generic unpaid time includes fixed administration allowances. Short strikes use the individual monthly base in art. 29(2)(b) and omit administration allowances (2016-2018 art. 81, PDF p. 93)."
+          }
+        ]
       },
       "hours": {
         "method": "up_to_day",
@@ -14795,7 +15638,7 @@
           "reason": "paid_precautionary_suspension",
           "shares": [
             {
-              "valid_from": "2018-02-12",
+              "valid_from": "2018-02-13",
               "share": "1"
             }
           ],
@@ -15281,7 +16124,7 @@
           "verification_status": "unverified",
           "effective_from": "2025-01-27"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 2019-2021 arts. 44-46 and CCNL 27 January 2025 art. 24(10): the bundle supplies tabular pay, including built-in differentials, but no separate fixed allowance to classify or cut. CCNL 27 January 2025 art. 24(10)-(11) treats certified post-hospital convalescence as protected for pay."
+        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 2019-2021 arts. 44-46 and CCNL 27 January 2025 art. 24(10): the bundle prices fixed administration or entity allowances separately. The early ordinary-sickness cut excludes eligible accessory pay, unlike qualifying hospital stays and post-hospital convalescence. CCNL 27 January 2025 art. 24(10)-(11) treats certified post-hospital convalescence as protected for pay."
       },
       "first_days_without_accessory_pay": 10,
       "hospital_convalescence_preserves_accessory": true,
@@ -15741,7 +16584,7 @@
           "leave": "maternity_leave",
           "share": "1",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-funzioni-centrali-2025-2027",
@@ -15760,19 +16603,37 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T21:00:51Z",
               "verification_status": "verified",
-              "effective_from": "2026-08-06",
+              "effective_from": "2026-08-07",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T21:00:51Z",
               "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
             },
-            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement."
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
           "leave": "paternity_leave",
           "share": "1",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-funzioni-centrali-2025-2027",
@@ -15791,12 +16652,30 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T21:00:51Z",
               "verification_status": "verified",
-              "effective_from": "2026-08-06",
+              "effective_from": "2026-08-07",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T21:00:51Z",
               "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
             },
-            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father."
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -15804,7 +16683,7 @@
           "share": "1",
           "max_days": 30,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-funzioni-centrali-2025-2027",
@@ -15823,12 +16702,30 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T21:00:51Z",
               "verification_status": "verified",
-              "effective_from": "2026-08-06",
+              "effective_from": "2026-08-07",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T21:00:51Z",
               "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
             },
-            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid). They are days of the leave of art. 32, so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the administration pays (INPS circ. 40/2016 par. 1). The holidays and the days off within a leave count; of more weekends between two periods only one counts. An hour of leave counts for its part of a day (c. 7)."
+            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid). They are days of the leave of art. 32, so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the administration pays (INPS circ. 40/2016 par. 1). The holidays and the days off within a leave count; of more weekends between two periods only one counts. An hour of leave counts for its part of a day (c. 7).",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -15837,7 +16734,7 @@
           "max_days": 30,
           "child_age_years": 3,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-funzioni-centrali-2025-2027",
@@ -15856,12 +16753,30 @@
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T21:00:51Z",
               "verification_status": "verified",
-              "effective_from": "2026-08-06",
+              "effective_from": "2026-08-07",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T21:00:51Z",
               "review_id": "2026-12-24-ai-funzioni-centrali-aran-employer-paid-leaves"
             },
-            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48)."
+            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48).",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "7",
+                  "section": "Art. 2(2)",
+                  "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+                }
+              }
+            ]
           }
         },
         {
@@ -15955,7 +16870,25 @@
               "verified_at": "2026-12-24T22:25:44Z",
               "review_id": "2026-12-24-ai-funzioni-centrali-aran-marriage-and-medical-hours"
             },
-            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The pay for overtime and that tied to the presence are left out by the text; they are of the events of the month. Kept by the CCNL of 2025 (art. 38 c. 1) and named by that of 6 August 2026 (PDF p. 44, art. 24 c. 2)."
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-funzioni-centrali-2025-2027",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "44",
+                  "section": "Art. 30(1)(c)",
+                  "quote": "sensi dell’art. 24 (Permessi retribuiti) comma 2, del CCNL 9 maggio 2022;"
+                },
+                "transformation": "Fifteen consecutive calendar days under 2019-2021 art. 24(2) and (4), pp. 31-32. Full eligible pay, excluding overtime and attendance-based allowances. The fixed-term rule in 2025-2027 art. 30(1)(c), p. 44, refers back to this clause."
+              }
+            ]
           }
         },
         {
@@ -16216,7 +17149,7 @@
                   "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
                   "published_on": "2018-02-12"
                 },
-                "page": "68",
+                "page": "69",
                 "section": "Art. 59(9)",
                 "quote": "Analogo criterio di\nproporzionalità si applica anche per le altre assenze dal servizio previste dalla legge e"
               }
@@ -16281,7 +17214,7 @@
       }
     },
     "rating_premium_floor": {
-      "valid_from": "2018-02-12",
+      "valid_from": "2018-02-13",
       "share": "0.30",
       "provenance": {
         "status": "derived",
@@ -16304,7 +17237,25 @@
           "model": "claude-opus-5-6",
           "extraction_timestamp": "2027-01-02T12:54:08.245891+00:00",
           "verification_status": "unverified"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c84769",
+                "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+                "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+                "published_on": "2018-02-12"
+              },
+              "page": "8",
+              "section": "Art. 2(2)",
+              "quote": "Gli effetti decorrono dal giorno successivo alla data di stipulazione"
+            }
+          }
+        ]
       }
     },
     "travel_allowance": {
@@ -16313,7 +17264,7 @@
         "special_daily": {
           "periods": [
             {
-              "valid_from": "2018-02-12",
+              "valid_from": "2018-02-13",
               "valid_until": "2026-08-07",
               "value": "25.82"
             },
@@ -16332,7 +17283,7 @@
             "italy": {
               "periods": [
                 {
-                  "valid_from": "2018-02-12",
+                  "valid_from": "2018-02-13",
                   "valid_until": "2026-08-07",
                   "value": "22.26"
                 },
@@ -16350,7 +17301,7 @@
             "italy": {
               "periods": [
                 {
-                  "valid_from": "2018-02-12",
+                  "valid_from": "2018-02-13",
                   "valid_until": "2026-08-07",
                   "value": "44.26"
                 },

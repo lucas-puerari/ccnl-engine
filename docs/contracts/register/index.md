@@ -67,7 +67,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215.950 | 2025 | ⏳ | base_salary (dal 01/07/2027) | 429 / 3 / 0 / 0 | 157 su 157 | 🤖 |
 | 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210.296 | 2024 | ✅ | — | 274 / 238 / 0 / 0 | 152 su 332 | 📝 |
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195.873 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 110 / 11 / 0 / 0 | 153 su 153 | 🤖 |
-| 33 | S005 | [CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ✅ | — | 45 / 139 / 0 / 0 | 149 su 170 | 📝 |
+| 33 | S005 | [CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ⚠️ | base_salary | 41 / 148 / 0 / 0 | 148 su 212 | 📝 |
 | 34 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | 178.173 | 2025 | ✅ | — | 117 / 17 / 0 / 0 | 208 su 208 | 🤖 |
 | 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161.320 | 2025 | ✅ | — | 137 / 0 / 0 / 0 | 155 su 155 | 🤖 |
 | 36 | D014 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | industria | 157.917 | 2024 | ✅ | — | 297 / 1 / 0 / 0 | 232 su 232 | 🤖 |

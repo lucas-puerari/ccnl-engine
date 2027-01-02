@@ -200,6 +200,21 @@
       "remediation": "One amount per area from 1 November 2022, in the survey by ARAN, the Civil Service Department and the State Accounting Office; 2023 and 2024 from Tables 1 and 2 of the D.P.C.M. of 27 December 2024. The part above the first band is a personal differential the caller states (c151362 art. 52(4), p. 67)."
     },
     {
+      "id": "annual_leave_accrual_during_illness",
+      "institute": "annual_leave",
+      "variant": "accrual_during_illness",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 21(15)"
+      },
+      "discriminant": "accrual_during_illness",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No reduction for paid sickness or injury; unpaid extra sickness is excepted. Example: one otherwise eligible full month at 28 days/year earns 2 1/3 days, worth EUR 140 at EUR 60/day if cash-out is due."
+    },
+    {
       "id": "annual_leave_donated_days",
       "institute": "annual_leave",
       "variant": "donated_days",
@@ -289,6 +304,21 @@
       "remediation": "Keep four recovery days in a distinct balance: 28.8 hours on five days, 24 hours on six."
     },
     {
+      "id": "annual_leave_interruption_by_sickness",
+      "institute": "annual_leave",
+      "variant": "interruption_by_sickness",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 21(14)"
+      },
+      "discriminant": "interruption_by_sickness",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Suspend leave for documented illness lasting more than three days or resulting in hospital admission. Restore holidays improperly consumed; one restored day is EUR 60 if ultimately eligible for cash-out at that daily rate."
+    },
+    {
       "id": "annual_leave_new_public_hire_five_days_2026",
       "institute": "annual_leave",
       "variant": "new_public_hire_five_days_2026",
@@ -325,6 +355,21 @@
         "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six]"
       ],
       "remediation": "Use 30 days through 2026 for first entrants on six days; drop that lower tier from January 2027."
+    },
+    {
+      "id": "annual_leave_ordinary_position_pay",
+      "institute": "annual_leave",
+      "variant": "ordinary_position_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 21(1)"
+      },
+      "discriminant": "ordinary_position_pay",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Eligible position pay stays during annual leave; overtime and attendance-only pay do not. At EUR 300 monthly, one leave day keeps EUR 10 at the 30-day basis, not an extra payment. State the authorised fixed position element."
     },
     {
       "id": "annual_leave_part_time_horizontal",
@@ -377,6 +422,21 @@
         "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_unused_leave_cashout_requires_involuntary_inability[certified]"
       ],
       "remediation": "Require a declared inability not attributable to the worker before any residual leave is monetized."
+    },
+    {
+      "id": "annual_leave_recall_expenses",
+      "institute": "annual_leave",
+      "variant": "recall_expenses",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 21(13)"
+      },
+      "discriminant": "recall_expenses",
+      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented travel in both directions and prepaid losses on recall. EUR 80 travel plus EUR 120 lost booking gives EUR 200 if eligible; caller-priced reimbursement."
     },
     {
       "id": "annual_leave_shift_allowance",
@@ -520,6 +580,72 @@
       "remediation": "Reconcile each agency increase to the 2024 annual base; the specialist inspector takes the former C3 baseline."
     },
     {
+      "id": "base_salary_agency_legacy_grades",
+      "institute": "base_salary",
+      "variant": "agency_legacy_grades",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 30(3), Tabella 5"
+      },
+      "discriminant": "agency_legacy_grades",
+      "rule": "ccnl/funzioni-centrali-aran:base_salary (no bundle value/reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The A/B/C grades are not selectable. Example 2024 C3: EUR 31,895.84/12 = EUR 2,657.99 monthly. The new inspector code is not an exact legacy match."
+    },
+    {
+      "id": "base_salary_agency_pii_2024",
+      "institute": "base_salary",
+      "variant": "agency_pii_2024",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 30(3), Tabella 5"
+      },
+      "discriminant": "agency_pii_2024",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/4..8/base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_funzioni_centrali_tables_text.py::test_2024_pii_grid_prices_a_restored_month[PII1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_funzioni_centrali_tables_text.py::test_2024_pii_grid_prices_a_restored_month[PII2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_funzioni_centrali_tables_text.py::test_2024_pii_grid_prices_a_restored_month[PII3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_funzioni_centrali_tables_text.py::test_2024_pii_grid_prices_a_restored_month[PII4S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_funzioni_centrali_tables_text.py::test_2024_pii_grid_prices_a_restored_month[PII4]"
+      ],
+      "remediation": "Exact 2024 PII grades only. Annual divided by 12: EUR 3,593.35/3,348.98/2,983.63/2,620.22/2,295.85. Months before January 2024 are not supplied."
+    },
+    {
+      "id": "base_salary_agid_legacy_grades",
+      "institute": "base_salary",
+      "variant": "agid_legacy_grades",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 30(3), Tabella 6"
+      },
+      "discriminant": "agid_legacy_grades",
+      "rule": "ccnl/funzioni-centrali-aran:base_salary (no bundle value/reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No selectable legacy AGID grades before November 2024. Professional F9 in 2024 was EUR 3,916.81 instead of EUR 2,886.21 for ordinary EP. Do not select ordinary EP as a substitute."
+    },
+    {
+      "id": "base_salary_conditional_post_expiry_advance",
+      "institute": "base_salary",
+      "variant": "conditional_post_expiry_advance",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 2(6)"
+      },
+      "discriminant": "conditional_post_expiry_advance",
+      "rule": "ccnl/funzioni-centrali-aran:base_salary (no bundle value/reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Only if the statutory and renewal conditions hold: 30% of net-energy projected IPCA from April, 50% after six months. EUR 2,000 at 2% IPCA would give EUR 12 then EUR 20 monthly. No index or eligibility fact is inferred."
+    },
+    {
       "id": "base_salary_ep_position_min_max",
       "institute": "base_salary",
       "variant": "ep_position_min_max",
@@ -533,6 +659,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "c246097 Art. 35(4), p. 53, “valori medi pro-capite”: the limits size the administration’s average EP budget, not an individual pay award."
+    },
+    {
+      "id": "base_salary_foreign_local_hire_renewal",
+      "institute": "base_salary",
+      "variant": "foreign_local_hire_renewal",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 44(2)"
+      },
+      "discriminant": "foreign_local_hire_renewal",
+      "rule": "ccnl/funzioni-centrali-aran:base_salary (no bundle value/reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude direct standard renewal increases for permanent local hires abroad. EUR 1,777 from January 2024 and further EUR 666/1,332/1,885 from January 2025/2026/2027 are annual pro-capita fund increases, not employee amounts. The local rate must be provided separately."
     },
     {
       "id": "base_salary_four_area_annual",
@@ -643,6 +784,51 @@
       "remediation": "Exercise Art. 35 through both annual tables and both cumulative increase tables at all three dates."
     },
     {
+      "id": "base_salary_ordinary_pre_conversion",
+      "institute": "base_salary",
+      "variant": "ordinary_pre_conversion",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 18(1)"
+      },
+      "discriminant": "ordinary_pre_conversion",
+      "rule": "ccnl/funzioni-centrali-aran:base_salary (no bundle value/reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The window starts 9 May 2022 and the ordinary area conversion only on 1 November. No exact predecessor grade or amount is supplied in the bundle for these months. Do not use the subsequent area rate."
+    },
+    {
+      "id": "base_salary_renewal_advance_offset",
+      "institute": "base_salary",
+      "variant": "renewal_advance_offset",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 35(3)"
+      },
+      "discriminant": "renewal_advance_offset",
+      "rule": "ccnl/funzioni-centrali-aran:base_salary (no bundle value/reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Deduct the eligible advance already paid from each renewal difference. A EUR 100 difference less a EUR 20 advance gives EUR 80, not EUR 100. Prior advances must be stated, including eligible 2023 payments offset against 2024 under art. 30(4) of 2022-2024."
+    },
+    {
+      "id": "base_salary_residual_inspector_general",
+      "institute": "base_salary",
+      "variant": "residual_inspector_general",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Tabella 1 n. 2"
+      },
+      "discriminant": "residual_inspector_general",
+      "rule": "ccnl/funzioni-centrali-aran:base_salary (no bundle value/reader)",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep the residual Inspector General distinct from the Specialist Inspector. EP increments only: EUR 193.90 from January 2024; EUR 78.10/156.20/221.00 from January 2025/26/27, each for 13 months. No exact base level is supplied."
+    },
+    {
       "id": "bilingualism_all_certificates_2024",
       "institute": "bilingualism",
       "variant": "all_certificates_2024",
@@ -662,7 +848,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[month]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[thirteenth]"
       ],
-      "remediation": "The caller states the role of the certificate required for the post, not of a higher one held. Twelve payments a year. The fiscal agencies and the non-economic public bodies have their own rows. c209278 art. 35(2) and Table 8, pp. 52 and 60."
+      "remediation": "The caller states the role of the certificate required for the post, not of a higher one held. Twelve payments a year. Only Ministry rates are priced here. The fiscal agencies and non-economic public bodies remain open in separate census rows. c209278 art. 35(2) and Table 8, pp. 52 and 60."
     },
     {
       "id": "bilingualism_all_certificates_2027",
@@ -684,7 +870,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[month]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[thirteenth]"
       ],
-      "remediation": "The caller states the role of the certificate required for the post, not of a higher one held. Twelve payments a year. The fiscal agencies and the non-economic public bodies have their own rows. c246097 art. 42 and Table 6, pp. 61 and 68."
+      "remediation": "The caller states the role of the certificate required for the post, not of a higher one held. Twelve payments a year. Only Ministry rates are priced here. The fiscal agencies and non-economic public bodies remain open in separate census rows. c246097 art. 42 and Table 6, pp. 61 and 68."
     },
     {
       "id": "bilingualism_bolzano_2027",
@@ -728,7 +914,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[month]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_payslip_pays_the_band_twelve_times[thirteenth]"
       ],
-      "remediation": "The caller states the role of the certificate required for the post, not of a higher one held. Twelve payments a year. The fiscal agencies and the non-economic public bodies have their own rows. c151362 art. 56(1)(b) and Table I, pp. 70 and 104."
+      "remediation": "The caller states the role of the certificate required for the post, not of a higher one held. Twelve payments a year. Only Ministry rates are priced here. The fiscal agencies and non-economic public bodies remain open in separate census rows. c151362 art. 56(1)(b) and Table I, pp. 70 and 104."
     },
     {
       "id": "bilingualism_fiscal_agency_base",
@@ -743,7 +929,7 @@
       "calculation": "bilingualism",
       "state": "absent",
       "scenarios": [],
-      "remediation": "NOT FOUND: The Ministry circular does not state the Art. 14 agency base."
+      "remediation": "Open: the agency base under art. 14 of 10 April 2008 is missing. Increases over that base, for 12 payments: from January 2022 A/B/C/D +EUR 18.11/15.11/12.11/10.88; from January 2024 another EUR 16 each; from January 2027 another EUR 16 each. In 2027 A totals EUR 50.11/month or EUR 601.32/year over its old base, not the full allowance."
     },
     {
       "id": "bilingualism_non_economic_public_body_base",
@@ -758,7 +944,7 @@
       "calculation": "bilingualism",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Open. Source not found: c151362 art. 58(1)(b), p. 71, keeps the amounts of art. 39 of the agreement of 14 February 2001."
+      "remediation": "Open: art. 58(1)(b) preserves the old EPNE amount under the 14 February 2001 agreement, art. 39, not supplied. No increase for EPNE in the fiscal agency/Ministry tables; do not substitute a Ministry rate."
     },
     {
       "id": "child_sickness_first_30_days",
@@ -813,6 +999,21 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_ministries[personal]"
       ],
       "remediation": "c84769 art. 64(8), p. 79: the same event, with the indemnity received as already_paid: 2,696.60 - 1,114.00 = 1,582.60 a month for a Funzionario of the Revenue Agency."
+    },
+    {
+      "id": "disciplinary_deduction_backpay_survivors",
+      "institute": "disciplinary_deduction",
+      "variant": "backpay_survivors",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 65(4)"
+      },
+      "discriminant": "backpay_survivors",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Qualifying surviving spouse, partner or children can receive the same restored pay as the worker, not a second payment. The engine does not settle it to survivors."
     },
     {
       "id": "disciplinary_deduction_criminal_half_pay",
@@ -883,6 +1084,21 @@
         "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_precautionary_suspension_keeps_the_pay"
       ],
       "remediation": "c84769 art. 63, p. 78: thirty days with pay. If it ends in a suspension without pay, the employer states that suspension apart (c. 2)."
+    },
+    {
+      "id": "disciplinary_deduction_reconciliation_after_conviction",
+      "institute": "disciplinary_deduction",
+      "variant": "reconciliation_after_conviction",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 64(9)"
+      },
+      "discriminant": "reconciliation_after_conviction",
+      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Where sanctions fall short of dismissal, exclude the custody and sanction periods and attendance/overtime pay from restoration. At EUR 60 daily, three excluded days reduce back pay by EUR 180; state only eligible spans."
     },
     {
       "id": "disciplinary_deduction_reinstatement_backpay",
@@ -970,6 +1186,21 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[public-body]"
       ],
       "remediation": "c151362 art. 58(1)(a), p. 71, and Table G, p. 102: 87.59, 127.06 and 146.06 a month from 1 November 2022."
+    },
+    {
+      "id": "entity_allowance_non_economic_legacy_2003",
+      "institute": "entity_allowance",
+      "variant": "non_economic_legacy_2003",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 58(1)(d)"
+      },
+      "discriminant": "non_economic_legacy_2003",
+      "rule": "ccnl/funzioni-centrali-aran:entity_allowance (no bundle value/reader)",
+      "calculation": "entity_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No national amount in the supplied text; it preserves the distinct 2003 allowance. State the eligible old amount, not the general entity allowance in its place."
     },
     {
       "id": "ep_position_appointed",
@@ -1343,9 +1574,9 @@
       "discriminant": "assigned_temporary",
       "rule": "ccnl/funzioni-centrali-aran:mobility_incentive (no bundle value/reader)",
       "calculation": "mobility_incentive",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "c84769, PDF p. 55: \"rimborsa all’amministrazione di appartenenza l’onere relativo al trattamento economico fondamentale\". A settlement between two administrations; the worker's pay follows the ordinary rules."
+      "remediation": "The host reimburses fundamental pay to the home body and pays its own eligible accessory treatment directly to the worker. State the accessory amount due from the host; it is not derived from temporary assignment."
     },
     {
       "id": "mobility_incentive_territorial",
@@ -1398,6 +1629,36 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[ordinary-holiday-night]"
       ],
       "remediation": "Confirm the 30% supplement for ordinary holiday night hours outside rotating shifts, with no second base hour."
+    },
+    {
+      "id": "on_call_callout_overtime_or_recovery",
+      "institute": "on_call",
+      "variant": "callout_overtime_or_recovery",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 20(4)"
+      },
+      "discriminant": "callout_overtime_or_recovery",
+      "rule": "ccnl/funzioni-centrali-aran:on_call (no bundle value/reader)",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay eligible call-out work as overtime or credit approved recovery. An unbanked daytime hour at EUR 10 base pays EUR 11.50. State the chosen treatment separately from standby hours."
+    },
+    {
+      "id": "on_call_local_higher_rate",
+      "institute": "on_call",
+      "variant": "local_higher_rate",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 20(7)"
+      },
+      "discriminant": "local_higher_rate",
+      "rule": "ccnl/funzioni-centrali-aran:on_call (no bundle value/reader)",
+      "calculation": "on_call",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Local bargaining may increase the national EUR 10 per 12-hour standby amount; state the local amount when applicable. The national amount is not a local ceiling."
     },
     {
       "id": "on_call_shorter_shift",
@@ -1648,6 +1909,36 @@
       "remediation": "Recheck Art. 24 cc. 2 and 4 (permessi retribuiti), CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022 (PDF p. 31-32)."
     },
     {
+      "id": "paid_leave_minors_serious_illness",
+      "institute": "paid_leave",
+      "variant": "minors_serious_illness",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 26(8)"
+      },
+      "discriminant": "minors_serious_illness",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The statutory leave/permit of a parent of a qualifying minor is distinct from the worker own illness permit. One hour minimum; statutory quota, payer and amount not supplied. Do not apply a blanket contractual full-pay rule."
+    },
+    {
+      "id": "paid_leave_personal_unpaid_expectation",
+      "institute": "paid_leave",
+      "variant": "personal_unpaid_expectation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 40(1)"
+      },
+      "discriminant": "personal_unpaid_expectation",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Approved personal or family expectation up to 12 months in the rolling triennium suspends pay and seniority. EUR 1,800 monthly becomes EUR 0 for a wholly unpaid month; the caller must identify the non-accruing absence."
+    },
+    {
       "id": "paid_leave_recoverable_hours",
       "institute": "paid_leave",
       "variant": "recoverable_hours",
@@ -1663,6 +1954,66 @@
         "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_administration_allowance_in_an_unpaid_absence[late-hours]"
       ],
       "remediation": "c84769 art. 34(3), p. 38: only the hours not made up in the next month take off pay; the caller states them as unpaid hours. The 36 hours a year are checked by the employer."
+    },
+    {
+      "id": "paid_leave_spouse_abroad_unpaid_expectation",
+      "institute": "paid_leave",
+      "variant": "spouse_abroad_unpaid_expectation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 41(1)"
+      },
+      "discriminant": "spouse_abroad_unpaid_expectation",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Qualifying expectation to accompany a spouse abroad suspends pay and seniority. EUR 0 gross for a whole unpaid month; enter the approved non-accruing absence."
+    },
+    {
+      "id": "paid_leave_study_or_family_unpaid_expectation",
+      "institute": "paid_leave",
+      "variant": "study_or_family_unpaid_expectation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 25(2)-(4)"
+      },
+      "discriminant": "study_or_family_unpaid_expectation",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Approved postgraduate, serious-family and qualifying health expectation may be unpaid. A whole unpaid month carries EUR 0 regular pay. Check separate statutory eligibility and benefits; the CCNL clause does not price them."
+    },
+    {
+      "id": "paid_leave_vertical_disability_104_quota",
+      "institute": "paid_leave",
+      "variant": "vertical_disability_104_quota",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(10)(a)-(b)"
+      },
+      "discriminant": "vertical_disability_104_quota",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For monthly hourly Law 104 quota, 18 hours become 9 at 50%; above 50% keep 18. Day quotas use the separate theoretical-days comparison. The caller must state approved hours and days; no automatic boundary calculation."
+    },
+    {
+      "id": "paid_leave_vertical_working_period_only",
+      "institute": "paid_leave",
+      "variant": "vertical_working_period_only",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 29(10)(e)"
+      },
+      "discriminant": "vertical_working_period_only",
+      "rule": "ccnl/funzioni-centrali-aran:paid_leave (no bundle value/reader)",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Marriage, daily maternity rest and bereavement count only in coincident working stretches. Otherwise no pay for an unrostered stretch; where eligible a EUR 60 scheduled day remains EUR 60 at the applicable part-time rate."
     },
     {
       "id": "parental_leave_first_30_days",
@@ -1876,9 +2227,9 @@
       "discriminant": "fiscal_agency_budget",
       "rule": "ccnl/funzioni-centrali-aran:position_allowance (no bundle value/reader)",
       "calculation": "position_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Open. c151362 art. 57(2)(b), p. 71, splits the cost of the allowance between the fund and the agency budget above 2,500 and up to 9,000; the text names no amount due to a worker. The caller states the amount awarded."
+      "remediation": "Not an individual right. The fiscal agency may fund the portion above EUR 2,500 and up to EUR 9,000 from its budget; state only the allowance actually awarded."
     },
     {
       "id": "position_allowance_functionary",
@@ -1898,6 +2249,21 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_position_pay_stops_in_the_first_ten_sickness_days[indennita_posizione_organizzativa-141.03]"
       ],
       "remediation": "c246097 art. 17(2), p. 25: 1,200 to 3,500 a year over thirteen months; the caller states a thirteenth of it as indennita_posizione_organizzativa. The engine does not check the two limits."
+    },
+    {
+      "id": "position_allowance_loss_on_revocation",
+      "institute": "position_allowance",
+      "variant": "loss_on_revocation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 17(6)"
+      },
+      "discriminant": "loss_on_revocation",
+      "rule": "ccnl/funzioni-centrali-aran:position_allowance (no bundle value/reader)",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "End the award on revocation. A EUR 300 monthly award then ceases; caller must stop the individual element on the effective date."
     },
     {
       "id": "position_allowance_negotiated_ceiling",
@@ -1960,6 +2326,21 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[missed-rest-day]"
       ],
       "remediation": "Pay 50% for a non-rotating worker who misses weekly rest, in addition to the separately scheduled compensatory rest."
+    },
+    {
+      "id": "rest_day_off_day_overtime_or_recovery",
+      "institute": "rest_day",
+      "variant": "off_day_overtime_or_recovery",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 21(2)-(3)"
+      },
+      "discriminant": "off_day_overtime_or_recovery",
+      "rule": "ccnl/funzioni-centrali-aran:rest_day (no bundle value/reader)",
+      "calculation": "rest_day",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unshifted weekday holiday or five-day-schedule off-day work: pay appropriate overtime or grant equal recovery, per election. EUR 10/hour gives EUR 13 holiday or EUR 11.50 weekday cash if elected."
     },
     {
       "id": "salary_base_annual_global",
@@ -2164,7 +2545,22 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-ria]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]"
       ],
-      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. Shifts leave it out of the hour; overtime counts it, against c209278 art. 29(2)(a), p. 46 (see salary_base_monthly_definition)."
+      "remediation": "State acquired RIA as a continuing individual element paid thirteen times. Short strikes use the base including it under art. 29(2)(b); overtime and shifts exclude it under art. 29(2)(a), PDF p. 46."
+    },
+    {
+      "id": "salary_differential_retained_on_probation_return",
+      "institute": "salary_differential",
+      "variant": "retained_on_probation_return",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 12(10)"
+      },
+      "discriminant": "retained_on_probation_return",
+      "rule": "ccnl/funzioni-centrali-aran:salary_differential (no bundle value/reader)",
+      "calculation": "salary_differential",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain the acquired differential on eligible return from failed probation or withdrawal. A previously earned EUR 100 monthly differential remains EUR 100. The incumbent body must state the acquired award."
     },
     {
       "id": "screening_leave_over_50_2027",
@@ -2180,6 +2576,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "c246097, PDF p. 34: \"7 ore di permesso retribuito nel quinquennio\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
+    },
+    {
+      "id": "seniority_prior_fixed_term_same_body",
+      "institute": "seniority",
+      "variant": "prior_fixed_term_same_body",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 30(7)"
+      },
+      "discriminant": "prior_fixed_term_same_body",
+      "rule": "ccnl/funzioni-centrali-aran:seniority (no bundle value/reader)",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "On permanent hire, count qualifying prior same-body, same-area and same-family fixed-term service. Two qualifying years count as 24 months toward applicable thresholds; no automatic award."
     },
     {
       "id": "seniority_ria_acquired",
@@ -2198,7 +2609,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_shift_hour_takes_the_differentials_alone[ria]"
       ],
-      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. Shifts leave it out of the hour; overtime counts it, against c209278 art. 29(2)(a), p. 46 (see salary_base_monthly_definition)."
+      "remediation": "State acquired RIA as a continuing individual element paid thirteen times. Short strikes use the base including it under art. 29(2)(b); overtime and shifts exclude it under art. 29(2)(a), PDF p. 46."
     },
     {
       "id": "shift_work_daytime",
@@ -2217,6 +2628,21 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_funzioni_centrali_supplements_text.py::test_the_supplement_of_one_event[day_shift]"
       ],
       "remediation": "Check that a normal rotating day shift adds 10% of the base hour and does not add a second base hour."
+    },
+    {
+      "id": "shift_work_local_higher_rates",
+      "institute": "shift_work",
+      "variant": "local_higher_rates",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 28(7)"
+      },
+      "discriminant": "local_higher_rates",
+      "rule": "ccnl/funzioni-centrali-aran:shift_work (no bundle value/reader)",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use the applicable local uplift over national shift rates; the Culture/Defence variants can also cover an expanded holiday limit under (4). A locally awarded 5-point uplift on EUR 10/hour adds EUR 0.50."
     },
     {
       "id": "shift_work_midweek_holiday",
@@ -2280,6 +2706,21 @@
       "remediation": "Night and holiday shifts pay 30% from 12 February 2018 (c84769 art. 19(5)(b), p. 27; c209278 art. 20(5)(b), p. 31). The caller names the service rotating_holiday for a day shift on a holiday."
     },
     {
+      "id": "shift_work_unsummoned_weekday_holiday",
+      "institute": "shift_work",
+      "variant": "unsummoned_weekday_holiday",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 28(10)"
+      },
+      "discriminant": "unsummoned_weekday_holiday",
+      "rule": "ccnl/funzioni-centrali-aran:shift_work (no bundle value/reader)",
+      "calculation": "shift_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For rostered staff not summoned on a weekday holiday: no hours debt and no shift premium. On seven unworked hours at EUR 10 and a 100% band the premium is EUR 0, not EUR 70."
+    },
+    {
       "id": "sickness_additional_unpaid",
       "institute": "sickness",
       "variant": "additional_unpaid",
@@ -2295,6 +2736,21 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_extra_months_of_a_serious_illness_are_unpaid"
       ],
       "remediation": "c209278 art. 24(2) and (10)(d), pp. 38-39: up to eighteen more months keep the job and pay nothing. Keeping the job is the employer's decision, outside pay."
+    },
+    {
+      "id": "sickness_enac_preserved_legacy",
+      "institute": "sickness",
+      "variant": "enac_preserved_legacy",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 90(3)(b)"
+      },
+      "discriminant": "enac_preserved_legacy",
+      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The 2001 ENAC sickness terms were preserved, pending later sequence. Source outside supplied texts; no exact rate or transposition is established. Do not assume the national model covers all old appointments and dates."
     },
     {
       "id": "sickness_first_nine_months",
@@ -2409,6 +2865,21 @@
       "remediation": "Open. c246097 art. 29(10)(c), p. 42: only the rostered days in the certificate count towards the comporto, added to those of the three years before. The engine counts calendar days."
     },
     {
+      "id": "sickness_probation_treatment",
+      "institute": "sickness",
+      "variant": "probation_treatment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 12(4)-(5)"
+      },
+      "discriminant": "probation_treatment",
+      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply ordinary pay rates to qualifying sickness during probation with the separate up-to-six-month job protection; e.g. EUR 60 for an eligible day at EUR 60 full daily pay."
+    },
+    {
       "id": "sickness_recognized_service_cause",
       "institute": "sickness",
       "variant": "recognized_service_cause",
@@ -2441,6 +2912,21 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_rolling_window_counts_the_three_year_cutoff_not_the_day_before"
       ],
       "remediation": "Count previous certificates inside the three-year window and leave out the corresponding anniversary day."
+    },
+    {
+      "id": "sickness_third_party_damage_repayment",
+      "institute": "sickness",
+      "variant": "third_party_damage_repayment",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 24(16)"
+      },
+      "discriminant": "third_party_damage_repayment",
+      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Remit third-party lost-earnings compensation to the employer up to the employer outlay including related charges. EUR 500 damages and EUR 400 outlay cap the repayment at EUR 400. No automatic payroll deduction."
     },
     {
       "id": "special_responsibility_assistants",
@@ -2500,6 +2986,21 @@
         "tests/knowledge/italian_payroll_engine/absence/test_ministries_unpaid_and_study_text.py::test_study_hours_stop_at_150_a_year"
       ],
       "remediation": "150 hours per calendar year, prorated for a fixed term of at least six months and by the part-time hours ratio (CCNL 2025-2027 art. 29(9)(b) and (10)(b), p. 42). DECLARED READING: the earlier general proration of other absences covers hourly study permits. The employer checks the 3% quota."
+    },
+    {
+      "id": "study_leave_missing_proof_unpaid",
+      "institute": "study_leave",
+      "variant": "missing_proof_unpaid",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl_l_c_fc_2022_2024-pdf",
+        "section": "Art. 26(8)"
+      },
+      "discriminant": "missing_proof_unpaid",
+      "rule": "ccnl/funzioni-centrali-aran:study_leave (no bundle value/reader)",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reclassify approved study hours to unpaid expectation if proof is not produced. Ten hours at EUR 10 could require EUR 100 reversal; state the correction rather than treating paid hours as final."
     },
     {
       "id": "study_leave_part_time_student",
@@ -2709,6 +3210,21 @@
       "remediation": "Open. c246097 art. 29(11), p. 43: the notice becomes working days and only attended days count. The indemnity in calendar months is paid; the worked notice is not tracked."
     },
     {
+      "id": "termination_tfr_pension_rights_of_leavers",
+      "institute": "termination_tfr",
+      "variant": "pension_rights_of_leavers",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 36(2)"
+      },
+      "discriminant": "pension_rights_of_leavers",
+      "rule": "ccnl/funzioni-centrali-aran:termination_tfr (no bundle value/reader)",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recompute pension effects for eligible pension-entitled leavers with the renewal rates and dates under applicable pension rules. Do not substitute the TFR exit-date cutoff or infer a pension amount."
+    },
+    {
       "id": "termination_tfr_salary_increase",
       "institute": "termination_tfr",
       "variant": "salary_increase",
@@ -2785,6 +3301,81 @@
       "remediation": "Pay the December table amount at full thirteenth accrual and check both dated increases."
     },
     {
+      "id": "thirteenth_month_service_fraction_and_exit_reference",
+      "institute": "thirteenth_month",
+      "variant": "service_fraction_and_exit_reference",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 72(5)"
+      },
+      "discriminant": "service_fraction_and_exit_reference",
+      "rule": "ccnl/funzioni-centrali-aran:thirteenth_month (no bundle value/reader)",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use 1/12 per whole month, 1/365 per day in a fraction, at the last service month reference for a leaver. At EUR 1,825 monthly, ten partial days are EUR 50. Monthly accrual alone does not establish historical leaver treatment."
+    },
+    {
+      "id": "training_employer_training_work_and_travel",
+      "institute": "training",
+      "variant": "employer_training_work_and_travel",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 31(8)-(9)"
+      },
+      "discriminant": "employer_training_work_and_travel",
+      "rule": "ccnl/funzioni-centrali-aran:training (no bundle value/reader)",
+      "calculation": "training",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Employer-organised training is service, not unpaid absence (a six-hour day at EUR 10 retains EUR 60). Eligible off-site expenses are reimbursed as actual eligible amounts under (9)."
+    },
+    {
+      "id": "travel_allowance_advance_minimum",
+      "institute": "travel_allowance",
+      "variant": "advance_minimum",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(7)"
+      },
+      "discriminant": "advance_minimum",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Advance at least EUR 75 on an estimated EUR 100 trip, then reconcile against the amount due. No automatic advance or offset."
+    },
+    {
+      "id": "travel_allowance_delegation_reimbursement",
+      "institute": "travel_allowance",
+      "variant": "delegation_reimbursement",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(4)"
+      },
+      "discriminant": "delegation_reimbursement",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use the official delegation reimbursement entitlement for accompanying staff. No separate national cash tariff; e.g., EUR 20 of eligible documented expenses reimburse EUR 20."
+    },
+    {
+      "id": "travel_allowance_driver_worked_time",
+      "institute": "travel_allowance",
+      "variant": "driver_worked_time",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(2)-(3)"
+      },
+      "discriminant": "driver_worked_time",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Count driving and vehicle custody as worked time; extend to other authorised workers only for applicable trips of at most 12 hours. One qualifying daytime overtime hour at EUR 10 base pays EUR 11.50 if not banked."
+    },
+    {
       "id": "travel_allowance_hardship_25_82",
       "institute": "travel_allowance",
       "variant": "hardship_25_82",
@@ -2817,6 +3408,21 @@
       "remediation": "Open. c246097 art. 39(1)(h) and (6), pp. 56-58: 22.66 for 24 hours and a proportional hourly share, 20.60 before 7 August 2026 (c84769 art. 82, p. 94), reduced by 70% with meals or lodging, only for staff entitled by law. Most staff have none (law 266/2005 art. 1(213)). The caller can state the daily amount; the hourly share needs a rule."
     },
     {
+      "id": "travel_allowance_long_stay_lodging",
+      "institute": "travel_allowance",
+      "variant": "long_stay_lodging",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(1)(f)"
+      },
+      "discriminant": "long_stay_lodging",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For stays of at least 30 days in one location, a qualifying residence must cost less than the average equivalent hotel. State the actual eligible expense (e.g. EUR 700 lodging instead of an EUR 800 hotel), not a new flat tariff."
+    },
+    {
       "id": "travel_allowance_operational_flat_2840",
       "institute": "travel_allowance",
       "variant": "operational_flat_2840",
@@ -2847,7 +3453,22 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Open. c246097 art. 39(1)(h) and (6), pp. 56-58: 22.66 for 24 hours and a proportional hourly share, 20.60 before 7 August 2026 (c84769 art. 82, p. 94), reduced by 70% with meals or lodging, only for staff entitled by law. Most staff have none (law 266/2005 art. 1(213)). The caller can state the daily amount; the hourly share needs a rule."
+      "remediation": "Open. For staff eligible by law, the 70% reduction is on the first alinea, the full-24-hour allowance, with the reimbursements listed in art. 39(6), not on every hourly share. EUR 22.66 becomes EUR 6.80 (previously EUR 20.60 becomes EUR 6.18). State the amount due."
+    },
+    {
+      "id": "travel_allowance_short_or_routine_exclusion",
+      "institute": "travel_allowance",
+      "variant": "short_or_routine_exclusion",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 39(9)"
+      },
+      "discriminant": "short_or_routine_exclusion",
+      "rule": "ccnl/funzioni-centrali-aran:travel_allowance (no bundle value/reader)",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No travel treatment for trips shorter than four hours or routine territorial vigilance/custody. For an otherwise eligible three-hour trip the allowance is EUR 0, not EUR 22.66 x 3/24 (EUR 2.83)."
     },
     {
       "id": "travel_allowance_statutory_20_60",
@@ -2908,9 +3529,9 @@
       "discriminant": "guarantee",
       "rule": "ccnl/funzioni-centrali-aran:union_detachment (no bundle value/reader)",
       "calculation": "union_detachment",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "c246097, PDF p. 19: \"in una percentuale non inferiore al 60% e non superiore al 90%\". The percentage and the pay it applies to are set by local bargaining: the caller states the resulting monthly amount. The administration or entity allowance stays due and follows the body role."
+      "remediation": "Open. The CCNL defines eligible prior-year fund earnings and exclusions; local bargaining sets the 60% to 90% guarantee and its monthly share and start. State the actual awarded amount. The body role supplies the separate administration or entity allowance."
     },
     {
       "id": "union_detachment_part_time",
@@ -2923,9 +3544,9 @@
       "discriminant": "part_time",
       "rule": "ccnl/funzioni-centrali-aran:union_detachment (no bundle value/reader)",
       "calculation": "union_detachment",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "c246097, PDF p. 20: \"l’elemento di garanzia è riproporzionato\". The caller states the amount already reduced to the share of the secondment."
+      "remediation": "Open: prorate the guarantee for part-time detachment. State the locally determined amount already prorated to the detachment share."
     },
     {
       "id": "violence_leave_days_90",
@@ -2993,6 +3614,21 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_night_pay_uses_the_full_time_week_divisor[reduced]"
       ],
       "remediation": "Preserve full monthly pay when the local rotation agreement reduces the normal working week to 35 hours."
+    },
+    {
+      "id": "working_time_time_bound_remote_pay",
+      "institute": "working_time",
+      "variant": "time_bound_remote_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
+        "section": "Art. 34(3)"
+      },
+      "discriminant": "time_bound_remote_pay",
+      "rule": "ccnl/funzioni-centrali-aran:working_time (no bundle value/reader)",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep office payroll rules for time-bound remote work, distinct from agile work. Price any approved payable event as on site; no independent remote pay tariff."
     },
     {
       "id": "working_time_weekly_36",

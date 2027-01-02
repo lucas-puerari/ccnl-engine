@@ -17,6 +17,7 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
+    FixedTerm,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -45,6 +46,7 @@ def _run(
     seniority: SeniorityFact | None = None,
     week: int = 5,
     pattern: WorkPattern | None = None,
+    contract: FixedTerm | None = None,
 ) -> PeriodResult:
     """Run the specified month for the same public pay grade.
 
@@ -58,7 +60,7 @@ def _run(
             employment=Employment(
                 ccnl_id=_CCNL,
                 level_code=_LEVEL,
-                contract_type=Permanent(),
+                contract_type=contract or Permanent(),
                 employment_period=period,
                 seniority=seniority
                 or SeniorityFact.since(
@@ -177,12 +179,17 @@ def test_four_day_week_scales_the_leave(year: int, hired: date, days: str) -> No
 
 
 def test_fixed_term_leave_follows_the_service() -> None:
-    """c246097 art. 30(1)(a), p. 44: a first hire of six months, 26 x 6/12 = 13."""
+    """2016-2018 art. 55(1)(a), PDF p. 61: six months before the 2026 renewal.
+
+    This is a fixed-term first hire below three qualifying years: 26 x 6/12 = 13.
+    """
     period = EmploymentPeriod(date(2026, 1, 1))
+    term = FixedTerm(term_ends_on=date(2026, 6, 30))
     accrued = [
-        {b.bucket: b.accrued for b in _run(2026, month, period=period).leave_balances}[
-            LeaveBucket.FERIE
-        ]
+        {
+            b.bucket: b.accrued
+            for b in _run(2026, month, period=period, contract=term).leave_balances
+        }[LeaveBucket.FERIE]
         for month in (1, 6)
     ]
     assert round(sum(accrued) * 3, 6) == 13

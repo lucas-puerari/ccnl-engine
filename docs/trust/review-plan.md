@@ -7,7 +7,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 808 | 2969 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| pubblica-amministrazione | 14 | 7 809 255 | 0 | 1253 | 334 | 0 | `funzioni-centrali-aran` |
+| pubblica-amministrazione | 14 | 7 809 255 | 0 | 1262 | 330 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 2168 | 4761 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 312 | 819 | 1 | `metalmeccanico-artigianato` |
@@ -78,7 +78,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | [`universita-tecnologi-aran`](../contracts/universita-tecnologi-aran.md) | 1 254 737 | 📝 Bozza | 0 | 9 | 4 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`sanita-aran`](../contracts/sanita-aran.md) | 537 450 | 📝 Bozza | 0 | 125 | 35 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | 📝 Bozza | 0 | 41 | 19 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | 📝 Bozza | 0 | 139 | 45 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
+| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | 📝 Bozza | 0 | 148 | 41 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
 | [`forze-polizia-ordinamento-civile`](../contracts/forze-polizia-ordinamento-civile.md) | 133 775 | 📝 Bozza | 0 | 507 | 73 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-area-sanita-aran`](../contracts/dirigenza-sanitaria-area-sanita-aran.md) | 133 021 | 📝 Bozza | 0 | 63 | 4 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-medico-veterinaria-aran`](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | 133 021 | 📝 Bozza | 0 | 85 | 6 | parte firmataria o fonte ufficiale | nessuno | nessuno |

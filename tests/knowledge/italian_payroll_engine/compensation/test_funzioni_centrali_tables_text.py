@@ -14,11 +14,15 @@ The tax tables of the public administration start in 2026, so the amounts of
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.events import ReinstatementBackpayEvent
+from italian_payroll_engine.inputs import EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("funzioni-centrali-aran")
@@ -76,3 +80,33 @@ def test_the_increase_is_added_to_the_pay_of_2024(level: str, year: int) -> None
     row = (_AREAS | _AGENCIES)[level].split()
     before, increase = Decimal(row[0]), Decimal(row[1 if year == 2026 else 3])
     assert _base(level, year) == _month(before + 12 * increase)
+
+
+@pytest.mark.parametrize("level", ["PII4S", "PII4", "PII3", "PII2", "PII1"])
+def test_2024_pii_grid_prices_a_restored_month(level: str) -> None:
+    """2022-2024 art. 30(3), p. 47 and Table 5, p. 57: annual / 12.
+
+    January monthly rates are 3,593.35 / 3,348.98 / 2,983.63 / 2,620.22 /
+    2,295.85. Add one twelfth of that monthly rate under 2016-2018 art. 72(5),
+    p. 87. Settle in a 2026 run because the public 2024 tax tables are absent.
+    """
+    annual = Decimal(_AGENCIES[level].split()[0])
+    monthly = _month(annual)
+    result = commercio_run(
+        ReinstatementBackpayEvent(
+            date(2026, 3, 10),
+            date(2024, 1, 1),
+            date(2024, 1, 31),
+            already_paid=Decimal(0),
+        ),
+        ccnl_id="funzioni-centrali-aran",
+        level_code=level,
+        employer=EmployerProfile(
+            headcount=Headcount(100), subsector="enac_ansfisa_ansv"
+        ),
+        employment_period=EmploymentPeriod(date(2020, 1, 1)),
+    )
+    (restored,) = [
+        i.amount for i in result.pay_items if i.kind == "contract_renewal_arrears"
+    ]
+    assert restored == monthly + _month(monthly)
