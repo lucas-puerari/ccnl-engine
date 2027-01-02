@@ -3778,7 +3778,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "04546737588daa29d95032894f64b5f42f00190f63c5f91c93901f8de8c6a48b",
+      "source_hash": "328604bb484b8d767ff8e684ba26e94994bdfe51006a1605c3b323fd021bf6e3",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/impiegati-tecnici-agricoli.json.gz",
