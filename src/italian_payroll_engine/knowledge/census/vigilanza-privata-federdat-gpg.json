@@ -1698,16 +1698,22 @@
       "variant": "over_daily_hours",
       "source": {
         "document_id": "cnel-hv51-245848-ccnl-2026",
-        "section": "Art. 100"
+        "section": "Art. 100, p. 50"
       },
       "discriminant": "over_daily_hours",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.travel_allowance.daily_share",
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[six-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[contractual-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[over-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[24-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[over-24-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[unstated]",
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_federdat_gpg.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
       ],
-      "remediation": "Recheck the linked test against Art. 100 when the text changes."
+      "remediation": "Recheck the contractual day by rota and the daily share at renewal."
     },
     {
       "id": "travel_expenses_mission",

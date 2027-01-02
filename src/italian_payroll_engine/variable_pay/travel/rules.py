@@ -6,6 +6,11 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.variable_pay.travel.agreed.rules import agreed_clause
@@ -15,7 +20,13 @@ if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
-__all__ = ["capped", "discounted_daily", "divided_band", "tfr_part"]
+__all__ = [
+    "capped",
+    "discounted_daily",
+    "divided_band",
+    "tfr_part",
+    "unstated_duration",
+]
 
 _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
@@ -171,3 +182,33 @@ def discounted_daily(
         rules.two_month_mission_discount if event.mission_over_two_months else _ZERO,
     )
     return money(daily * (Decimal(1) - discount)) if discount else daily
+
+
+def unstated_duration(
+    event: TravelAllowanceEvent, terms: TravelTerms | None, daily: Decimal
+) -> list[CalculationIssue]:
+    """Explain a daily allowance paid on an assumed mission duration.
+
+    Returns:
+        One non-blocking notice when a contractual allowance was paid without
+        its duration, otherwise none.
+    """
+    if not daily or event.mission_hours is not None or event.daily_amount is not None:
+        return []
+    rules = None if terms is None else terms.resolved(event.event_date)
+    share = None if rules is None else rules.daily_share
+    if share is None or not share.assume_mission_long_enough:
+        return []
+    return [
+        CalculationIssue(
+            code="travel_mission_duration_unstated",
+            message=(
+                "The travel allowance assumes the mission exceeded the contractual "
+                "day. State TravelAllowanceEvent.mission_hours to check it."
+            ),
+            capability="travel_allowance",
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+    ]

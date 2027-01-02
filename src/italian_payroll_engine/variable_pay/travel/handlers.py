@@ -37,6 +37,7 @@ from italian_payroll_engine.variable_pay.travel.rules import (
     discounted_daily,
     divided_band,
     tfr_part,
+    unstated_duration,
 )
 from italian_payroll_engine.variable_pay.travel.trip.rules import trip_overtime
 from italian_payroll_engine.working_time.travel.mission.rules import mission_daily
@@ -221,7 +222,8 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     if rules.daily_share is not None:
         share = rules.daily_share
         monthly = terms.share_base(share, event.event_date)
-        return discounted_daily(event, rules, share_amount(event, share, monthly))
+        daily = share_amount(event, share, monthly, rota=terms.rota)
+        return discounted_daily(event, rules, daily)
     return _band_daily_amount(event, rules, terms)
 
 
@@ -436,6 +438,7 @@ def _handle_travel_allowance(
     hours_pay = travel_hours_pay(event, ctx.ccnl_travel, daily)
     issues = [
         *unstated_hours(event, ctx.ccnl_travel, daily),
+        *unstated_duration(event, ctx.ccnl_travel, daily),
         *replaced_pay(event, ctx.ccnl_travel),
     ]
     wage = travel_wage(event, ctx.ccnl_travel, hours_pay)

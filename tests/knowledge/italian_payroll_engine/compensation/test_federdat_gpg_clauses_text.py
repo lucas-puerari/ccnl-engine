@@ -18,6 +18,7 @@ from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
     NightShiftEvent,
+    TravelAllowanceEvent,
 )
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
@@ -147,3 +148,47 @@ def test_the_ferie_of_three_months(rota: Rota, days: int, paid: str) -> None:
     result = _run(rota=rota, ended=date(2026, 3, 31), carried=(carried,))
 
     assert _paid(result, "leave_ferie") == [Decimal(paid)]
+
+
+@pytest.mark.parametrize(
+    ("hours", "days", "amount", "notice"),
+    [
+        ("6", 1, "0", False),
+        ("7", 1, "0", False),
+        ("7.01", 1, "15.45", False),
+        ("24", 1, "15.45", False),
+        ("24.01", 2, "30.90", False),
+        (None, 1, "15.45", True),
+    ],
+    ids=[
+        "six-hours",
+        "contractual-day",
+        "over-day",
+        "24-hours",
+        "over-24-hours",
+        "unstated",
+    ],
+)
+def test_mission_must_last_longer_than_the_contractual_day(
+    hours: str | None, days: int, amount: str, notice: bool
+) -> None:
+    """Art. 100 p. 50: 1,338.85 x 30% / 26 = 15.45 per eligible day."""
+    result = _run(
+        "IV",
+        3,
+        TravelAllowanceEvent(
+            event_date=date(2026, 3, 10),
+            days=days,
+            outside_municipality=True,
+            meals_lodging="none",
+            tfr_base="none",
+            mission_hours=None if hours is None else Decimal(hours),
+        ),
+        rota=Rota.FIVE_ONE,
+    )
+    assert [i.amount for i in result.pay_items if i.item_id.endswith("_evt0")] == [
+        Decimal(amount)
+    ]
+    assert [
+        i.blocks for i in result.issues if i.code == "travel_mission_duration_unstated"
+    ] == ([False] if notice else [])
