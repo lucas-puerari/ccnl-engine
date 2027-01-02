@@ -324,17 +324,15 @@ def test_a_training_over_before_the_count_starts_freezes_no_seniority() -> None:
 
 
 def test_the_elements_left_out_for_an_unknown_agreement_are_all_named() -> None:
-    """Uniontessile owes two elements in June."""
+    """Only the EUR 240 is withheld without the general second-level fact."""
     ctx = _context(
         "tessile-pmi-uniontessile",
         "3",
         month=6,
         employment_period=EmploymentPeriod(date(2021, 2, 1)),
     )
-    assert set(ctx.contract.premium_unknown) >= {
-        "elemento_garanzia_retributiva",
-        "indennita_sostitutiva",
-    }
+    assert "elemento_garanzia_retributiva" in ctx.contract.premium_unknown
+    assert "indennita_sostitutiva" not in ctx.contract.premium_unknown
 
 
 def test_the_ratei_to_come_follow_the_clause_of_the_category() -> None:

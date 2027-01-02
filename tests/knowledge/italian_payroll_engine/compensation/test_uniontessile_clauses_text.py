@@ -12,7 +12,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine import EmployerProfile, Employment, Headcount
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
@@ -133,3 +141,49 @@ def test_a_company_agreement_closes_the_guarantee_element() -> None:
 def test_individual_pay_closes_the_guarantee_element_alone() -> None:
     """Art. 12 bis (p. 12): nothing beyond the CCNL, or no guarantee element."""
     assert _june(date(2020, 1, 1), superminimo=True) == [Decimal(110)]
+
+
+@pytest.mark.parametrize(
+    ("paid", "expected", "notice"),
+    [
+        ("0", ["110.00"], False),
+        ("40.25", ["69.75"], False),
+        ("110", [], False),
+        ("111", [], False),
+        (None, ["110.00"], True),
+    ],
+    ids=["unrelated-premium", "top-up", "at-limit", "above-limit", "unstated"],
+)
+def test_june_indemnity_offsets_only_the_art_12_c_payment(
+    paid: str | None, expected: list[str], notice: bool
+) -> None:
+    """Art. 12 ter p. 12: 110 less 40.25 is 69.75, independent of the EGR."""
+    hired = date(2020, 1, 1)
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 6),
+            payment_date=date(2026, 6, 27),
+            employment=Employment(
+                ccnl_id=_CCNL,
+                level_code="5",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(50), second_level_premium=True
+            ),
+            facts=PeriodFacts(
+                qualifying_second_level_paid=None if paid is None else Decimal(paid)
+            ),
+        ),
+    )
+    assert [i.amount for i in result.pay_items if "_evt" in i.item_id] == list(
+        map(Decimal, expected)
+    )
+    assert [
+        i.blocks
+        for i in result.issues
+        if i.code == "equalisation_qualifying_pay_unstated"
+    ] == ([False] if notice else [])

@@ -769,18 +769,23 @@
       "variant": "june_110",
       "source": {
         "document_id": "uniontessile-rinnovo-2020-01-24",
-        "section": "Art. 12 ter"
+        "section": "Art. 12 ter, p. 12"
       },
       "discriminant": "june_110",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.equalisation_elements[0]",
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[unrelated-premium]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[top-up]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[at-limit]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[above-limit]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_june_indemnity_offsets_only_the_art_12_c_payment[unstated]",
         "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_guarantee_element_of_june[full-year]",
         "tests/knowledge/italian_payroll_engine/compensation/test_uniontessile_clauses_text.py::test_the_june_indemnity_counts_the_months_of_the_year",
         "tests/unit/italian_payroll_engine/compensation/equalisation/test_multiple_yearly_elements.py::test_part_time_and_payment_month_service"
       ],
-      "remediation": "Recheck the signed clause with the collected test."
+      "remediation": "Recheck the EUR 110 and the offsets limited to art. 12 C at renewal."
     },
     {
       "id": "expense_reimbursement_home_workers_two_percent",

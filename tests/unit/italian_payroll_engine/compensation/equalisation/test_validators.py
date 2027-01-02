@@ -165,3 +165,49 @@ def test_an_element_less_the_second_level_pay_asks_for_the_dates(
     )
     issues = [issue.code for issue in equalisation_issues(ctx) if issue is not None]
     assert issues == expected
+
+
+@pytest.mark.parametrize(
+    ("month", "premium", "paid", "notice"),
+    [
+        (6, None, None, True),
+        (6, True, None, True),
+        (6, False, None, True),
+        (6, True, Decimal(0), False),
+        (6, True, Decimal(110), False),
+        (5, True, None, False),
+        (7, True, None, False),
+    ],
+)
+def test_unstated_qualifying_pay_is_only_a_notice_when_the_guarantee_is_due(
+    month: int,
+    premium: bool | None,
+    paid: Decimal | None,
+    notice: bool,
+) -> None:
+    """An explicit zero says no qualifying pay; no June payment, no notice."""
+    request = replace(
+        _req(month),
+        ccnl_id="tessile-pmi-uniontessile",
+        level_code="5",
+        employment_period=EmploymentPeriod(_OLD),
+        qualifying_second_level_paid=paid,
+        employer=replace(_req(month).employer, second_level_premium=premium),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    assert [
+        (issue.code, issue.fact, issue.status, issue.blocks)
+        for issue in equalisation_issues(ctx)
+        if issue and issue.code == "equalisation_qualifying_pay_unstated"
+    ] == (
+        [
+            (
+                "equalisation_qualifying_pay_unstated",
+                "qualifying_second_level_paid",
+                CalculationStatus.PROVISIONAL,
+                False,
+            )
+        ]
+        if notice
+        else []
+    )
