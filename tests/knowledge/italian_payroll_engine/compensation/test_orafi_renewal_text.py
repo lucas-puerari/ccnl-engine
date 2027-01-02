@@ -13,7 +13,7 @@ Level 5, October 2026: 1,980.70 / 173 = 11.4491 an hour, 91.5931 for 8 hours;
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
@@ -103,3 +103,34 @@ def test_the_working_days_of_the_operai_notice(hired: int, days: str) -> None:
     )
 
     assert owed.inputs["unworked_days"] == days
+
+
+@pytest.mark.parametrize(
+    ("cause", "reason"),
+    [
+        (TerminationCause.DISMISSAL, "notice_indemnity_due"),
+        (TerminationCause.RESIGNATION, "notice_withheld_from_worker"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("hired", "expected"),
+    [
+        pytest.param(date(2021, 11, 16), "1532.93", id="five"),
+        pytest.param(date(2021, 11, 16) - timedelta(days=1), "2043.91", id="over-five"),
+        pytest.param(date(2016, 11, 16), "2103.30", id="ten"),
+        pytest.param(date(2016, 11, 16) - timedelta(days=1), "3154.96", id="over-ten"),
+    ],
+)
+def test_the_operai_notice_pays_the_missing_hours(
+    hired: date, expected: str, cause: TerminationCause, reason: str
+) -> None:
+    """Art. 7: at 5/10 years pay 120/160 hours; just after, 160/240 hours.
+
+    Level 5: (1,980.70 plus 2 or 4 steps of 29.64) x 13/12 over 173.
+    Resignation withholds the equivalent of the unworked notice.
+    """
+    worker = Leaver(_ORAFI, "5", hired, WorkerCategory.OPERAIO)
+
+    assert decision(terminate(worker, date(2026, 11, 16), cause), reason).amount == (
+        Decimal(expected)
+    )

@@ -107,7 +107,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)](formazione-professionale.md) | T261 | 18.203 | marzo&nbsp;2024 | 14 su 124 | 📝&nbsp;Bozza |
 | [CCNL Laterizi e Manufatti Cementizi - Industria](laterizi-industria-f021.md) | F021 | 16.535 | ottobre&nbsp;2025 | 27 su 116 | 📝&nbsp;Bozza |
 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | E016 | 15.290 | maggio&nbsp;2024 | 9 su 164 | 📝&nbsp;Bozza |
-| [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | C021 | 14.074 | febbraio&nbsp;2026 | 12 su 100 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | C021 | 14.074 | febbraio&nbsp;2026 | 13 su 100 | 📝&nbsp;Bozza |
 | [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | I192 | 13.687 | gennaio&nbsp;2023 | 9 su 77 | 📝&nbsp;Bozza |
 | [CCNL Lavanderie Industriali (Assosistema Confindustria)](lavanderie-industriali-assosistema.md) | D0L1 | 13.251 | maggio&nbsp;2026 | 12 su 179 | 📝&nbsp;Bozza |
 | [CCNL Metalmeccanica - Cooperative](metalmeccanica-cooperative.md) | C016 | 13.145 | giugno&nbsp;2025 | 25 su 227 | 📝&nbsp;Bozza |

@@ -852,7 +852,7 @@
       "clause": "Parte prima art. 7",
       "text": 0,
       "page": 8,
-      "quote": "Fino a 5 anni 15 giorni di lavoro",
+      "quote": "l’intera retribuzione per le ore lavorative mancanti",
       "requirement_ids": [
         "termination_notice_operai"
       ]
@@ -863,7 +863,7 @@
       "clause": "Parte prima art. 7",
       "text": 0,
       "page": 8,
-      "quote": "Oltre 5 e fino a 10 anni | 20 giorni di lavoro",
+      "quote": "l’equivalente del preavviso da questi non dato",
       "requirement_ids": [
         "termination_notice_operai_five_to_ten_years"
       ]

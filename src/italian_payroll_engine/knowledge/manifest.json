@@ -1649,7 +1649,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/orafi-argentieri-industria-federorafi",
       "ruleset_version": "2026.2",
-      "source_hash": "8ba548e071940180febd7ddc2cdc3bc184293f5e7d6b0c569e7bac7e29632133",
+      "source_hash": "1a7d9fa61e59f84e82a1b75fff17c12a695a0ca834e95096342d60b6bb25b4b9",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/orafi-argentieri-industria-federorafi.json.gz"
@@ -4338,7 +4338,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "cfcf9a9d46d4e92e825ecfbcacd0acd4638d4075d921160af4a8416afcb2d320",
+      "source_hash": "1d5453e48787bf78e1fbbab333fbac8b3d9af25b0cc9eeff0f9dfef743daa06d",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/orafi-argentieri-industria-federorafi.json.gz",

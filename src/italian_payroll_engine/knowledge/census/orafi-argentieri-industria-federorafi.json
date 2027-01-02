@@ -1177,9 +1177,12 @@
       "discriminant": "operai",
       "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.notice.bands",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "15 and 30 working-day bands match the signed table but need own collected tests; 20-day band tested in separate row."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_orafi_renewal_text.py::test_the_operai_notice_pays_the_missing_hours[five-dismissal-notice_indemnity_due]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_orafi_renewal_text.py::test_the_operai_notice_pays_the_missing_hours[over-ten-resignation-notice_withheld_from_worker]"
+      ],
+      "remediation": "Recheck the hours payable in both sides of art. 7 at renewal."
     },
     {
       "id": "termination_notice_operai_five_to_ten_years",
@@ -1194,9 +1197,11 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_orafi_renewal_text.py::test_the_operai_notice_pays_the_missing_hours[over-five-dismissal-notice_indemnity_due]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_orafi_renewal_text.py::test_the_operai_notice_pays_the_missing_hours[ten-resignation-notice_withheld_from_worker]",
         "tests/unit/italian_payroll_engine/termination/notice/band/test_orafi.py::test_the_band_by_part_and_category[5-operaio-roles0-expected0]"
       ],
-      "remediation": "Recheck the linked oracle if signed text changes."
+      "remediation": "Recheck the hourly divisor and the equivalent withheld notice at renewal."
     },
     {
       "id": "termination_tfr_historic_annual_hours",
