@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import gzip
+import locale
+import zipfile
 from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.bundle import loaders
 from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.provenance.ruleset.models import source_hash
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -23,6 +27,48 @@ def _refusal(monkeypatch: pytest.MonkeyPatch, folder: Path) -> tuple[str, str | 
     with pytest.raises(DataIntegrityError) as refused:
         loaders.read_resource(_PATH)
     return str(refused.value), refused.value.remediation
+
+
+def test_compressed_resource_is_preferred(tmp_path: Path) -> None:
+    """The compressed variant takes precedence over the plain file."""
+    archive = tmp_path / "bundle.zip"
+    with zipfile.ZipFile(archive, "w") as bundle:
+        bundle.writestr("sample.json", '"plain"')
+        bundle.writestr("sample.json.gz", gzip.compress('"città"'.encode()))
+    with zipfile.ZipFile(archive) as bundle:
+        assert loaders.read_bundled(zipfile.Path(bundle), "sample.json") == '"città"'
+
+
+def test_plain_resource_is_utf8_in_the_c_locale(tmp_path: Path) -> None:
+    """An unpacked UTF-8 resource does not depend on the machine's locale."""
+    (tmp_path / "sample.json").write_bytes('"città"'.encode())
+    previous = locale.setlocale(locale.LC_CTYPE)
+    try:
+        locale.setlocale(locale.LC_CTYPE, "C")
+        assert loaders.read_bundled(tmp_path, "sample.json") == '"città"'
+    finally:
+        locale.setlocale(locale.LC_CTYPE, previous)
+
+
+def test_manifest_refuses_an_unlisted_resource() -> None:
+    """A resource not registered with the bundle is identified by its full path."""
+    with pytest.raises(FileNotFoundError) as caught:
+        loaders.read_resource(_PATH)
+    assert str(caught.value) == f"the knowledge manifest lists no resource {_PATH!r}"
+
+
+def test_verification_cache_is_keyed_by_path_and_hash(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A verified resource does not exempt another resource from verification."""
+    monkeypatch.setattr(loaders, "_VERIFIED", set())
+    digest = source_hash({})
+    first = loaders.Resource("first", "sector", 2026, None, digest)
+    second = loaders.Resource("second", "sector", 2026, None, digest)
+    loaders._verify(first, "{}")
+    loaders._verify(first, "not JSON")
+    with pytest.raises(DataIntegrityError):
+        loaders._verify(second, '{"changed": true}')
 
 
 def test_a_listed_resource_that_is_missing_is_named(

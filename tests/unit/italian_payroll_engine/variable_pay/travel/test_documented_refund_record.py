@@ -128,6 +128,7 @@ def test_meal_refund_without_a_clause(agreement: str | None) -> None:
     with pytest.raises(MissingRuleError) as raised:
         _meals(agreement, outside=True)
     assert "the CCNL has no documented meal cap" in str(raised.value)
+    assert raised.value.detail == "the CCNL has no documented meal cap"
     assert raised.value.as_of == _DAY
     assert raised.value.feature == "travel_allowance"
 
@@ -135,7 +136,11 @@ def test_meal_refund_without_a_clause(agreement: str | None) -> None:
 @pytest.mark.parametrize(
     ("agreement", "special", "message"),
     [
-        (None, False, "the CCNL of the run has no travel allowance amounts"),
+        (
+            None,
+            False,
+            "the CCNL of the run has no travel allowance amounts: state daily_amount",
+        ),
         (_FIAVET, True, "the CCNL has no special mission allowance"),
     ],
 )
@@ -147,5 +152,6 @@ def test_daily_amount_without_a_rule(
     with pytest.raises(MissingRuleError) as raised:
         _handle_travel_allowance(event, _context(agreement))
     assert message in str(raised.value)
+    assert raised.value.detail == message
     assert raised.value.as_of == _DAY
     assert raised.value.feature == "travel_allowance"

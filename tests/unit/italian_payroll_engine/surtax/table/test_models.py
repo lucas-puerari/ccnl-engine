@@ -36,13 +36,17 @@ class TestValidateSurtaxBrackets:
     def test_non_ascending_raises(self) -> None:
         """Non-ascending up_to values are rejected."""
         brackets = [_b(28000, 0.01), _b(15000, 0.02), _b(None, 0.03)]
-        with pytest.raises(ValueError, match="strictly ascending"):
+        with pytest.raises(
+            ValueError, match="bracket 0 up_to=28000 >= bracket 1 up_to=15000"
+        ):
             _validate_surtax_brackets(brackets, "TestLabel")
 
     def test_last_bounded_raises(self) -> None:
         """Last bracket with a finite up_to is rejected."""
-        brackets = [_b(15000, 0.01), _b(28000, 0.02)]
-        with pytest.raises(ValueError, match="last bracket must be unbounded"):
+        brackets = [_b(15000, 0.01), _b(28000, 0.02), _b(50000, 0.03)]
+        with pytest.raises(
+            ValueError, match=r"last bracket must be unbounded.*up_to=50000"
+        ):
             _validate_surtax_brackets(brackets, "TestLabel")
 
     def test_valid_single_bracket(self) -> None:

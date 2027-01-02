@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
@@ -22,6 +23,7 @@ from italian_payroll_engine.period.request.validators import (
 )
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.inputs import OvertimeEvent
 from tests.unit.italian_payroll_engine.refusals import assert_refused
 
 _YEAR = 2026
@@ -39,42 +41,110 @@ def _request(**kwargs: Any) -> PeriodCalculationRequest:  # noqa: ANN401
     return PeriodCalculationRequest(**fields)
 
 
-class TestFieldTypes:
-    """Values of the wrong type raise InvalidInputError at construction."""
+@pytest.mark.parametrize(
+    ("inputs", "field", "feature", "reason"),
+    [
+        *(
+            pytest.param(
+                {field: value},
+                f"PeriodCalculationRequest.{field}",
+                "period_request",
+                f"PeriodCalculationRequest.{field} must be",
+                id=f"{field}-type",
+            )
+            for field, value in {
+                "weekly_hours": 40,
+                "full_time_weekly_hours": 40,
+                "contributable_hours": 120,
+                "seniority": 24,
+                "period_id": (2026, 3),
+                "payment_date": "2026-03-27",
+                "ccnl_id": 7,
+                "contract_type": "permanent",
+                "employer": 50,
+                "contribution_history": date(1996, 1, 1),
+                "events": None,
+                "employment_period": date(_YEAR, 1, 1),
+                "opening_state": None,
+            }.items()
+        ),
+        pytest.param(
+            {"presence_days": -1},
+            "PeriodCalculationRequest.presence_days",
+            "period_facts",
+            "PeriodCalculationRequest.presence_days must be between 0 and 31",
+            id="negative-presence",
+        ),
+        pytest.param(
+            {"presence_days": 2, "site_presence_days": 3},
+            "PeriodCalculationRequest.site_presence_days",
+            "period_facts",
+            "PeriodCalculationRequest.site_presence_days cannot exceed presence_days",
+            id="site-presence-exceeds-total",
+        ),
+        pytest.param(
+            {"allowance_eligible_days": 32},
+            "PeriodCalculationRequest.allowance_eligible_days",
+            "period_facts",
+            "PeriodCalculationRequest.allowance_eligible_days must be between 0 and 31",
+            id="allowance-days-above-31",
+        ),
+        pytest.param(
+            {"cash_duty_days": ((Decimal(2), Decimal(1)),)},
+            "PeriodCalculationRequest.cash_duty_days",
+            "presence_allowances",
+            "PeriodCalculationRequest.cash_duty_days must contain at most 31 "
+            "valid daily durations",
+            id="cash-duty-exceeds-scheduled-hours",
+        ),
+        pytest.param(
+            {
+                "period_id": PeriodId(year=_YEAR, month=2),
+                "payment_date": date(_YEAR, 2, 27),
+                "meal_voucher_count": 29,
+            },
+            "PeriodCalculationRequest.meal_voucher_count",
+            "period_request",
+            "PeriodCalculationRequest.meal_voucher_count must be an int >= 0 and <= 28",
+            id="vouchers-exceed-february-days",
+        ),
+        pytest.param(
+            {"prior_extra_month_amount": Decimal("-0.01")},
+            "PeriodCalculationRequest.prior_extra_month_amount",
+            "period_request",
+            "PeriodCalculationRequest.prior_extra_month_amount must be a finite "
+            "Decimal >= 0",
+            id="negative-prior-extra-amount",
+        ),
+        pytest.param(
+            {
+                "employment_period": EmploymentPeriod(date(_YEAR, 3, 10)),
+                "events": (OvertimeEvent(date(_YEAR, 3, 9), Decimal(1)),),
+            },
+            "PeriodFacts.events",
+            "employment_facts",
+            "OvertimeEvent of 2026-03-09 is outside the employment",
+            id="overtime-before-hire-in-competence-month",
+        ),
+    ],
+)
+def test_invalid_request_identifies_the_rejected_input(
+    inputs: dict[str, object], field: str, feature: str, reason: str
+) -> None:
+    """Construction rejects the invalid fact and identifies its field and feature."""
+    with pytest.raises(InvalidInputError, match=f"^{re.escape(reason)}") as raised:
+        _request(**inputs)
+    assert raised.value.field == field
+    assert raised.value.feature == feature
 
-    @pytest.mark.parametrize(
-        ("field", "value"),
-        [
-            ("weekly_hours", 40),
-            ("full_time_weekly_hours", 40),
-            ("contributable_hours", 120),
-            ("seniority", 24),
-            ("period_id", (2026, 3)),
-            ("payment_date", "2026-03-27"),
-            ("ccnl_id", 7),
-            ("contract_type", "permanent"),
-            ("employer", 50),
-            ("contribution_history", date(1996, 1, 1)),
-            ("events", None),
-            ("employment_period", date(_YEAR, 1, 1)),
-            ("opening_state", None),
-        ],
+
+def test_typed_values_are_accepted() -> None:
+    """Value objects of the declared types construct the request."""
+    request = _request(
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
     )
-    def test_raw_value_is_invalid_input(self, field: str, value: object) -> None:
-        """A raw value where a typed one is expected is a domain error."""
-        with pytest.raises(
-            InvalidInputError, match=rf"^PeriodCalculationRequest\.{field} must be"
-        ) as raised:
-            _request(**{field: value})
-        assert raised.value.field == f"PeriodCalculationRequest.{field}"
-
-    def test_typed_values_are_accepted(self) -> None:
-        """Value objects of the declared types construct the request."""
-        request = _request(
-            weekly_hours=WeeklyHours(Decimal(20)),
-            full_time_weekly_hours=WeeklyHours(Decimal(40)),
-        )
-        assert request.weekly_hours == WeeklyHours(Decimal(20))
+    assert request.weekly_hours == WeeklyHours(Decimal(20))
 
 
 class TestRegularRunInEmployment:

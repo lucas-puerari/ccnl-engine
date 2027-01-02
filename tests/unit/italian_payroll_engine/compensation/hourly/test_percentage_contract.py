@@ -23,8 +23,12 @@ from italian_payroll_engine.compensation.hourly.services import (
     upcoming_percentages,
 )
 from italian_payroll_engine.compensation.proration.duties.models import LevelPay
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
 from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import ShiftWorkEvent
 from italian_payroll_engine.pay_item.policies import (
     ContributionAxis,
     PolicyContext,
@@ -33,9 +37,13 @@ from italian_payroll_engine.pay_item.policies import (
     TfrAxis,
 )
 from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
-from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.working_time.types import ShiftKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -141,6 +149,41 @@ def test_ance_entire_percentage_amounts_and_decisions() -> None:
         ("ccnl/edilizia-ance:hourly_pay.percentages[RIPOSI_ANNUI]", riposi.provenance),
         ("ccnl/edilizia-ance:hourly_pay.percentages[CASSA_EDILE]", cassa.provenance),
     )
+
+
+@pytest.mark.parametrize("shift", [0, 36])
+def test_cooperative_rest_pay_records_the_absorbed_hours(shift: int) -> None:
+    """Art. 47: 36 shift hours absorb 88/52 hours of the level 3 rest pay."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        ccnl_id="edilizia-cooperative-ancpl",
+        level_code="3",
+        category=WorkerCategory.OPERAIO,
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        roles=frozenset({"turni_sei_per_sei"}),
+        ordinary_hours_worked=ContributableHours(Decimal(160)),
+        events=(
+            ShiftWorkEvent(date(2026, 3, 10), hours=Decimal(shift), kind=ShiftKind.DAY),
+        )
+        if shift
+        else (),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    (rest,) = (
+        d for d in percentage_decisions(ctx) if d.rule.endswith("[RIPOSI_ANNUI]")
+    )
+
+    hourly = (Decimal("1445.31") + Decimal("519.54")) / 173
+    cents = Decimal("0.01")
+    before = (160 * hourly * Decimal("0.0495")).quantize(cents)
+    reduction = (hourly * 88 / 52 * shift / 36).quantize(cents)
+    assert rest.amount == before - reduction
+    if shift:
+        assert rest.inputs["absorbed"] == reduction
+    else:
+        assert "absorbed" not in rest.inputs
 
 
 def test_railway_percentage_is_only_due_for_railway_work() -> None:

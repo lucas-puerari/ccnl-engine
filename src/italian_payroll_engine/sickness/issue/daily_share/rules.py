@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from italian_payroll_engine.employment.fixed_term.continuity.rules import (
     short_service_notice,
@@ -52,7 +51,6 @@ def daily_share_issues(
                 None,
                 "inps_recognized",
                 "sickness",
-                IssueCause.RULE,
             ),
         )
     if episode.inps_recognized and any(
@@ -68,7 +66,6 @@ def daily_share_issues(
                 None,
                 "contractual_daily_wage_by_year",
                 "sickness",
-                IssueCause.RULE,
             ),
         )
     return _continuity(pay, terms)
@@ -142,7 +139,6 @@ def share_recognition_issues(
             None,
             "inps_recognized",
             "sickness",
-            IssueCause.RULE,
         ),
     )
 
@@ -179,7 +175,6 @@ def reference_issues(
                 None,
                 "contractual_daily_wage_by_year",
                 "sickness",
-                IssueCause.RULE,
             )
         )
     return tuple(issues)

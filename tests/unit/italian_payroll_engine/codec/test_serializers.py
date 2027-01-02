@@ -112,6 +112,61 @@ def test_values_are_written_with_their_tags() -> None:
     assert fields["colour"] == {"$enum": "Colour", "value": "red"}
 
 
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (Colour.RED, {"$enum": "Shade", "value": "red"}),
+        ((Colour.RED,), {"$tuple": [{"$enum": "Shade", "value": "red"}]}),
+        (frozenset({Colour.RED}), {"$set": [{"$enum": "Shade", "value": "red"}]}),
+        (
+            {Colour.RED: Colour.RED},
+            {
+                "$map": [
+                    [
+                        {"$enum": "Shade", "value": "red"},
+                        {"$enum": "Shade", "value": "red"},
+                    ]
+                ]
+            },
+        ),
+        (
+            Node(leaves=(), colour=Colour.RED),
+            {
+                "$type": "Branch",
+                "fields": {
+                    "leaves": {"$tuple": []},
+                    "tags": {"$set": []},
+                    "by_key": {"$map": []},
+                    "colour": {"$enum": "Shade", "value": "red"},
+                    "note": None,
+                },
+            },
+        ),
+    ],
+)
+def test_registry_tags_apply_at_every_depth(value: object, expected: object) -> None:
+    """Custom registry names propagate through containers and object fields."""
+    assert encode(value, {Colour: "Shade", Node: "Branch"}) == expected
+
+
+@dataclass(frozen=True)
+class OrderedFields:
+    """Fields intentionally declared in reverse alphabetical order."""
+
+    z: int
+    a: int
+
+
+def test_set_items_sort_by_json_with_sorted_object_keys() -> None:
+    """The alphabetical first field decides the order, not declaration order."""
+    assert encode(frozenset({OrderedFields(0, 1), OrderedFields(1, 0)})) == {
+        "$set": [
+            {"$type": "OrderedFields", "fields": {"z": 1, "a": 0}},
+            {"$type": "OrderedFields", "fields": {"z": 0, "a": 1}},
+        ]
+    }
+
+
 def test_writing_a_type_outside_the_registry_is_a_defect() -> None:
     """A registry that forgot a type fails loudly."""
     with pytest.raises(TypeError, match="Leaf"):

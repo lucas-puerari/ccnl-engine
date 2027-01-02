@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.events import NoticeIndemnityEvent
 from italian_payroll_engine.inputs import (
@@ -99,6 +100,18 @@ def test_a_closure_owes_half_of_the_pay_left_to_a_covered_business() -> None:
         Decimal("900.00"),
     )
     assert decision.source == _clause().provenance.location
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.inputs == {
+        "received_on": "2026-08-15",
+        "ended_on": "2026-08-15",
+        "term_ends_on": "2026-09-30",
+        "cause": "dismissal",
+        "just_cause": "true",
+        "dismissal_ground": "closure",
+        "months_left": Decimal("1.5"),
+        "monthly_pay": Decimal(1200),
+        "share": Decimal("0.5"),
+    }
 
 
 def test_a_worker_who_leaves_owes_the_whole_pay_left() -> None:

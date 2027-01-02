@@ -13,8 +13,8 @@ from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
 
 
-def test_missing_stated_level_identifies_the_rejected_field() -> None:
-    """The error identifies the missing input using its exact field path."""
+def test_missing_stated_level_identifies_the_base_salary_input() -> None:
+    """The rejection identifies the missing input and the calculation it affects."""
     track = ApprenticeshipUnderClassification(
         name="stated",
         destination_levels=("E",),
@@ -26,3 +26,4 @@ def test_missing_stated_level_identifies_the_rejected_field() -> None:
     with pytest.raises(InvalidInputError) as error:
         levels_below(track, 0, Apprentice(months_elapsed=1))
     assert error.value.field == "Apprentice.levels_below"
+    assert error.value.feature == "base_salary"

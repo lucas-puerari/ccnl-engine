@@ -15,7 +15,10 @@ from pydantic import ValidationError
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.seniority.definitions.models import PromotionRepricing
+from italian_payroll_engine.seniority.definitions.models import (
+    PromotionRepricing,
+    RaisedMaximum,
+)
 from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SeniorityPromotion,
@@ -254,3 +257,39 @@ def test_the_maximum_counts_increments_kept() -> None:
     data = rule.model_dump() | {"kept_fixed": False}
     with pytest.raises(ValidationError, match="kept_fixed keeps"):
         PromotionRepricing.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    ("previous", "amount"),
+    [(1, "21"), (2, "20")],
+    ids=["the-second-is-past-the-old-maximum", "both-within-it"],
+)
+def test_an_increment_past_a_raised_maximum_starts_no_earlier(
+    previous: int, amount: str
+) -> None:
+    """Two increments matured in 2025 at 10; one past the raise is of 2026, 11."""
+    series = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2025, 1, 1),
+                valid_until=date(2026, 1, 1),
+                value=Decimal(10),
+            ),
+            ValidityPeriod(
+                valid_from=date(2026, 1, 1), valid_until=None, value=Decimal(11)
+            ),
+        )
+    )
+    raised = RaisedMaximum(previous_count=previous, raised_on=date(2026, 1, 1))
+
+    total = matured_amount(
+        series,
+        2,
+        date(2026, 3, 1),
+        seniority_months=14,
+        first_cadence=1,
+        cadence=1,
+        raised=raised,
+    )
+
+    assert total == Decimal(amount)

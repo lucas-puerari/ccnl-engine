@@ -131,30 +131,6 @@ def test_a_guaranteed_share_with_and_without_the_minimum(
     assert piecework_floor(_SETTLING, rules, _terms()).amount == Decimal(amount)
 
 
-def test_a_kind_of_hours_the_ccnl_does_not_name_is_refused() -> None:
-    """Without a share for the settling tariffs the run stops."""
-    rules = _rules(minimum=_series("0.08"))
-
-    with pytest.raises(MissingRuleError, match="settling") as error:
-        piecework_floor(_SETTLING, rules, _terms())
-    assert error.value.feature == "piecework"
-
-
-def test_a_day_before_the_table_is_refused() -> None:
-    """A share from 1 October 2026 says nothing of September."""
-    rules = _rules(minimum=_series("0.08", date(2026, 10, 1)))
-
-    with pytest.raises(MissingRuleError) as error:
-        piecework_floor(_EVENT, rules, _terms())
-    assert error.value.ruleset == "metalmeccanico-federmeccanica"
-
-
-def test_a_run_without_a_minimo_is_refused() -> None:
-    """There is nothing to measure the share on."""
-    with pytest.raises(MissingRuleError, match="minimo"):
-        piecework_floor(_EVENT, _rules(minimum=_series("0.08")), HourlyTerms())
-
-
 def test_a_ccnl_without_the_rule_is_refused() -> None:
     """Commercio has no piecework: the profit is stated in another way."""
     with pytest.raises(MissingRuleError, match="commercio-confcommercio") as error:
@@ -345,13 +321,28 @@ def test_a_profit_stated_as_an_element_is_refused_as_an_event() -> None:
     assert (error.value.field, error.value.feature) == ("PieceworkEvent", "piecework")
 
 
-def test_a_missing_share_or_chain_names_the_capability_and_day() -> None:
-    """Both stops of the floor are about piecework on the day of the event."""
-    rules = _rules(minimum=_series("0.08"))
-    for event, terms in ((_EVENT, HourlyTerms()), (_SETTLING, _terms())):
-        with pytest.raises(MissingRuleError) as error:
-            piecework_floor(event, rules, terms)
-        assert (error.value.feature, error.value.as_of) == ("piecework", _DAY)
+@pytest.mark.parametrize(
+    ("event", "has_ccnl", "has_chain", "detail"),
+    [
+        pytest.param(_EVENT, False, False, "minimo", id="no-terms"),
+        pytest.param(_EVENT, True, False, "minimo", id="no-chain"),
+        pytest.param(_EVENT, False, True, "minimo", id="no-ccnl"),
+        pytest.param(_SETTLING, True, True, "settling", id="no-guarantee"),
+    ],
+)
+def test_floor_refuses_missing_terms_or_guarantee(
+    event: PieceworkEvent, *, has_ccnl: bool, has_chain: bool, detail: str
+) -> None:
+    """The floor needs both the CCNL and chain, and a rule for a named guarantee."""
+    terms = _terms()
+    terms = replace(
+        terms,
+        ccnl=terms.ccnl if has_ccnl else None,
+        chain=_CHAIN if has_chain else None,
+    )
+    with pytest.raises(MissingRuleError, match=detail) as error:
+        piecework_floor(event, _rules(minimum=_series("0.08")), terms)
+    assert (error.value.feature, error.value.as_of) == ("piecework", _DAY)
 
 
 def test_a_table_not_yet_in_force_names_the_capability() -> None:
@@ -369,5 +360,11 @@ def test_a_table_not_yet_in_force_names_the_capability() -> None:
     with pytest.raises(MissingRuleError) as premium:
         piecework_in_premiums(replace(_role_terms(), ccnl=ccnl), _DAY)
 
-    assert floor.value.feature == "piecework"
-    assert premium.value.feature == "piecework"
+    assert (floor.value.feature, floor.value.ruleset) == (
+        "piecework",
+        "metalmeccanico-federmeccanica",
+    )
+    assert (premium.value.feature, premium.value.ruleset) == (
+        "piecework",
+        "metalmeccanico-federmeccanica",
+    )

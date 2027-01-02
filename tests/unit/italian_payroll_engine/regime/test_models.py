@@ -104,6 +104,30 @@ def test_the_two_signing_dates_go_together(field: str) -> None:
         _regime(**{field: date(2025, 1, 1)})
 
 
+@pytest.mark.parametrize(
+    ("signed_on", "qualifies"),
+    [
+        (date(2024, 12, 31), False),
+        (date(2025, 1, 1), True),
+        (date(2025, 6, 1), True),
+        (date(2025, 12, 31), True),
+        (date(2026, 1, 1), False),
+    ],
+)
+def test_signing_window_includes_both_bounds(signed_on: date, qualifies: bool) -> None:
+    """Only dates in the inclusive signing window qualify."""
+    regime = _regime(
+        agreements_signed_from=date(2025, 1, 1),
+        agreements_signed_until=date(2025, 12, 31),
+    )
+    assert regime.signed_within_window(signed_on) is qualifies
+
+
+def test_no_signing_window_accepts_any_date() -> None:
+    """A regime without a signing window does not restrict signing dates."""
+    assert _regime().signed_within_window(date(1900, 1, 1)) is True
+
+
 def test_a_signing_window_of_one_day_is_accepted_and_a_reversed_one_not() -> None:
     """The order of the two dates is checked once both are set."""
     day = date(2025, 1, 2)

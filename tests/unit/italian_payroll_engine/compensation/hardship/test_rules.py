@@ -11,21 +11,17 @@ import pytest
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.hardship.inputs import HardshipWorkEvent
 from italian_payroll_engine.compensation.hardship.rules import (
     hardship_base,
     hardship_parts,
 )
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
-from tests.integration.italian_payroll_engine.compensation.hardship import (
-    test_ance_hardship as hardship_cases,
-)
-from tests.unit.italian_payroll_engine.compensation.allowance.hourly import (
-    test_hourly as hourly_cases,
-)
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.compensation.hardship.inputs import HardshipWorkEvent
+    from collections.abc import Mapping
+
     from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
 
 _WATER = "lavori_in_acqua"
@@ -34,8 +30,32 @@ _HAMMER = "martelli_pneumatici"
 _GALLERY = "galleria_fronte"
 _MAINTENANCE = "galleria_manutenzione"
 _DIVE = "palombaro"
-_event = hardship_cases._event
-_series = hourly_cases._series
+_MISSING_DIVE_FACTS = (
+    "a day of dives is paid whole or half by its dives and their hours"
+)
+
+
+def _event(
+    *conditions: str,
+    local_rates: Mapping[str, Decimal] | None = None,
+    dives: int | None = None,
+    dive_hours: Decimal | None = None,
+) -> HardshipWorkEvent:
+    return HardshipWorkEvent(
+        date(2026, 3, 10),
+        Decimal(8),
+        conditions,
+        local_rates={} if local_rates is None else local_rates,
+        dives=dives,
+        dive_hours=dive_hours,
+    )
+
+
+def _series(value: str) -> TimeSeries:
+    period = ValidityPeriod(
+        valid_from=date(2026, 1, 1), valid_until=None, value=Decimal(value)
+    )
+    return TimeSeries(periods=(period,))
 
 
 @pytest.fixture
@@ -98,47 +118,91 @@ def test_shares(
 
 
 @pytest.mark.parametrize(
-    ("event", "province", "error", "field"),
+    ("event", "province", "error", "field", "message"),
     [
         (
             _event("not_listed"),
             "IT-MI",
             InvalidInputError,
             "HardshipWorkEvent.conditions",
+            "the CCNL has no hardship condition 'not_listed'",
         ),
         (
             _event(_DIVE, _RAIN, dives=1, dive_hours=Decimal(2)),
             "IT-MI",
             InvalidInputError,
             "HardshipWorkEvent.conditions",
+            "a day of dives is an event with that condition alone",
         ),
         (
             _event(_WATER, local_rates={_WATER: Decimal(".16")}),
             "IT-MI",
             InvalidInputError,
             "HardshipWorkEvent.local_rates",
+            "lavori_in_acqua has the rate of the CCNL: state no local rate for it",
         ),
         (
             _event(_GALLERY, local_rates={_GALLERY: Decimal(".47")}),
             None,
             InvalidInputError,
             "HardshipWorkEvent.local_rates",
+            "the rate of galleria_fronte is at most 0.46",
         ),
-        (_event(_GALLERY), None, MissingRequiredFactError, None),
-        (_event(_WATER), None, MissingRequiredFactError, None),
-        (_event(_DIVE), None, MissingRequiredFactError, None),
+        (
+            _event(_GALLERY),
+            None,
+            MissingRequiredFactError,
+            None,
+            "the territorial organisations set the rate of galleria_fronte",
+        ),
+        (
+            _event(_WATER),
+            None,
+            MissingRequiredFactError,
+            None,
+            (
+                "lavori_in_acqua is paid 0.16 or, in the provinces in "
+                "situazione extra, 0.28: the work province is unknown"
+            ),
+        ),
+        pytest.param(
+            _event(_DIVE),
+            None,
+            MissingRequiredFactError,
+            None,
+            _MISSING_DIVE_FACTS,
+            id="neither-dive-fact-stated",
+        ),
+        pytest.param(
+            _event(_DIVE, dives=1),
+            None,
+            MissingRequiredFactError,
+            None,
+            _MISSING_DIVE_FACTS,
+            id="missing-dive-duration",
+        ),
+        pytest.param(
+            _event(_DIVE, dive_hours=Decimal(1)),
+            None,
+            MissingRequiredFactError,
+            None,
+            _MISSING_DIVE_FACTS,
+            id="missing-dive-count",
+        ),
     ],
 )
-def test_share_error(
+def test_shares_reject_invalid_conditions_and_missing_facts(
     rules: HardshipAllowances,
     event: HardshipWorkEvent,
     province: str | None,
     error: type[InvalidInputError | MissingRequiredFactError],
     field: str | None,
+    message: str,
 ) -> None:
-    """Invalid conditions and absent facts keep their distinct error codes."""
+    """Report the reason for rejection, including when only one dive fact is missing."""
     with pytest.raises(error) as caught:
         hardship_parts(rules, event, province)
+    assert str(caught.value) == message
     assert caught.value.feature == "hardship_allowance"
     if isinstance(caught.value, InvalidInputError):
         assert (caught.value.code, caught.value.field) == ("invalid_input", field)

@@ -79,6 +79,37 @@ def test_second_day_hourly_share_multiplies_worked_hours() -> None:
     )
 
     assert _second_day_amount(event, _second_day_share(), Decimal(2000)) == Decimal(12)
+    # The daily share is 0.4 x 2000 / 26; adding 12 gives 42.77 after rounding.
+    assert share_amount(event, _second_day_share(), Decimal(2000)) == Decimal("42.77")
+
+
+@pytest.mark.parametrize(
+    ("mission_days", "mission_day", "second_day_rate"),
+    [
+        pytest.param(2, 1, Decimal("0.2"), id="first-day"),
+        pytest.param(3, 2, Decimal("0.2"), id="longer-mission"),
+        pytest.param(2, 2, None, id="no-hourly-extra"),
+    ],
+)
+def test_overnight_mission_pays_no_hourly_extra_outside_the_second_day_rule(
+    mission_days: int, mission_day: int, second_day_rate: Decimal | None
+) -> None:
+    """The extra needs a rate and the second and final day of a two-day mission."""
+    share = TravelDailyShare(
+        base="pay",
+        rate=Decimal("0.4"),
+        day_trip_hour_rate=Decimal("0.1"),
+        day_trip_hour_divisor=Decimal(100),
+        second_day_hour_rate=second_day_rate,
+    )
+    event = _event(
+        overnight=True,
+        mission_days=mission_days,
+        mission_day=mission_day,
+        worked_hours=Decimal(3),
+    )
+
+    assert _second_day_amount(event, share, Decimal(2000)) == Decimal(0)
 
 
 def test_second_day_requires_worked_hours() -> None:
@@ -165,12 +196,23 @@ def test_a_missing_fact_of_the_diaria_says_which_and_when() -> None:
     assert error.as_of == _DAY
     assert error.feature == "travel_allowance"
     assert error.remediation == "Pass TravelAllowanceEvent.overnight."
+    assert "depends on whether the day has an overnight stay away, and" in str(error)
 
 
-def test_quotas_without_meals_and_lodging_are_missing_facts() -> None:
+@pytest.mark.parametrize(
+    "event",
+    [
+        pytest.param(_event(), id="neither-stated"),
+        pytest.param(_event(meals=0), id="overnight-unstated"),
+        pytest.param(_event(overnight=False), id="meals-unstated"),
+    ],
+)
+def test_quotas_without_meals_and_lodging_are_missing_facts(
+    event: TravelAllowanceEvent,
+) -> None:
     """A CCNL that pays by meals and lodging cannot price an unstated day."""
     with pytest.raises(MissingRuleError, match="by meals and lodging") as raised:
-        quota_amount(_event(), _quotas(), _RULESET)
+        quota_amount(event, _quotas(), _RULESET)
 
     assert (raised.value.as_of, raised.value.feature) == (_DAY, "travel_allowance")
 
@@ -185,6 +227,14 @@ def test_abroad_without_quotas_abroad_is_not_priced() -> None:
         quota_amount(event, _quotas(), _RULESET)
 
     assert (raised.value.as_of, raised.value.feature) == (_DAY, "travel_allowance")
+
+
+def test_fixed_amount_pays_the_share_of_documented_overnight_expenses() -> None:
+    """Twenty percent of 60 euros of documented expenses gives 12 euros."""
+    rules = CcnlTravelAllowance(expense_share=Decimal("0.20"))
+    event = _event(overnight=True, documented_expenses=Decimal(60))
+
+    assert fixed_amount(event, rules, _RULESET) == Decimal("12.00")
 
 
 def test_abroad_without_a_band_abroad_is_not_priced() -> None:

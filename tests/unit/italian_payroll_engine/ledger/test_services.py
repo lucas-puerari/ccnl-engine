@@ -4,21 +4,28 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 from italian_payroll_engine.amount.types import _PeriodAmounts
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.contribution.tfr.services import TfrAccrual
 from italian_payroll_engine.ledger.services import (
     _build_pay_items,
+    _pay_item,
 )
 from italian_payroll_engine.pay_item.facade import (
     BaseSalaryEarning,
+    CompetencePeriod,
     EmployeeWithholdingItem,
     EmployerContributionItem,
     TaxCreditItem,
     TfrAccrualItem,
 )
 from italian_payroll_engine.run.types import PeriodId
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.ledger.line.services import _BaseLine
 
 _ZERO = Decimal(0)
 
@@ -82,3 +89,22 @@ class TestBuildPayItemsWithTrattamento:
         assert any(isinstance(i, EmployeeWithholdingItem) for i in items)
         assert any(isinstance(i, EmployerContributionItem) for i in items)
         assert any(isinstance(i, TfrAccrualItem) for i in items)
+
+
+def test_a_line_of_the_ledger_alone_has_no_pay_item() -> None:
+    """The substitute tax of the PdR is posted without one."""
+    line = cast(
+        "_BaseLine",
+        SimpleNamespace(
+            stem="pdr",
+            item_type=None,
+            allowance_code=None,
+            item_amount=None,
+            amount=Decimal(5),
+        ),
+    )
+
+    assert (
+        _pay_item(line, "t", CompetencePeriod(year=2026, month=3), date(2026, 3, 27))
+        is None
+    )

@@ -91,9 +91,11 @@ class FundScope(EmployerSubsectors):
         Returns:
             ``False`` for another base and for a fixed amount, monthly or yearly.
         """
+        if not hasattr(self, "rate_base") or self.rate_base != "listed_pay":
+            return False
         names = ("employer", "reduced_employer", "employee", "reduced_employee")
         shares = (getattr(self, name, None) for name in names)
-        return getattr(self, "rate_base", "") == "listed_pay" and all(
+        return all(
             share.monthly is None and share.annual is None
             for share in shares
             if share is not None

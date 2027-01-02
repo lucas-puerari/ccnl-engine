@@ -44,7 +44,28 @@ def _day(day: str, valid_from: str | None = None) -> dict[str, Any]:
 
 @pytest.mark.parametrize(
     ("year", "sunday"),
-    [(2024, date(2024, 3, 31)), (2026, date(2026, 4, 5)), (2027, date(2027, 3, 28))],
+    [
+        (1583, date(1583, 4, 10)),
+        (1639, date(1639, 4, 24)),
+        (1700, date(1700, 4, 11)),
+        (1707, date(1707, 4, 24)),
+        (1818, date(1818, 3, 22)),
+        (1900, date(1900, 4, 15)),
+        (1954, date(1954, 4, 18)),
+        (1981, date(1981, 4, 19)),
+        (2024, date(2024, 3, 31)),
+        (2026, date(2026, 4, 5)),
+        (2027, date(2027, 3, 28)),
+        (2049, date(2049, 4, 18)),
+        (2076, date(2076, 4, 19)),
+        (2100, date(2100, 3, 28)),
+        (2200, date(2200, 4, 6)),
+        (2400, date(2400, 4, 16)),
+        (2500, date(2500, 4, 18)),
+        (3000, date(3000, 4, 13)),
+        (3165, date(3165, 4, 18)),
+        (4000, date(4000, 4, 9)),
+    ],
 )
 def test_easter_sunday(year: int, sunday: date) -> None:
     """The Gregorian Easter of known years."""
@@ -66,6 +87,14 @@ def test_a_day_holds_from_its_first_date() -> None:
 
     assert holidays.in_year(2025) == frozenset()
     assert holidays.in_year(2026) == {date(2026, 10, 4)}
+    assert _list(_day("10-04", "2026-10-04")).in_year(2026) == {date(2026, 10, 4)}
+
+
+def test_between_includes_the_last_supported_year() -> None:
+    """The inclusive range must not try to construct a year beyond 9999."""
+    holidays = _list(_day("12-25"))
+
+    assert holidays.between(date(9999, 1, 1), date.max) == {date(9999, 12, 25)}
 
 
 @pytest.mark.parametrize(

@@ -13,17 +13,21 @@ from italian_payroll_engine.errors import InvalidInputError
 
 
 @pytest.mark.parametrize(
-    "name",
+    ("name", "value"),
     [
-        "scheduled_hours",
-        "reference_monthly_pay",
-        "reference_hourly_pay",
-        "hours",
-        "deduction",
+        ("scheduled_hours", None),
+        ("reference_monthly_pay", None),
+        ("reference_hourly_pay", None),
+        ("hours", None),
+        ("deduction", None),
+        ("scheduled_hours", Decimal(0)),
+        ("reference_monthly_pay", Decimal(0)),
+        ("reference_hourly_pay", Decimal(0)),
+        ("hours", Decimal(0)),
     ],
 )
-def test_a_missing_amount_is_refused_by_name(name: str) -> None:
-    """The error names the field and the feature of the wage support."""
+def test_an_invalid_amount_is_refused_by_name(name: str, value: Decimal | None) -> None:
+    """Required amounts must be present, and hours and reference pay positive."""
     facts: dict[str, Any] = {
         "event_date": date(2026, 3, 2),
         "hours": Decimal(8),
@@ -31,7 +35,7 @@ def test_a_missing_amount_is_refused_by_name(name: str) -> None:
         "reference_monthly_pay": Decimal(2000),
         "reference_hourly_pay": Decimal(12),
         "deduction": Decimal(0),
-        name: None,
+        name: value,
     }
     with pytest.raises(InvalidInputError) as error:
         WageSupportEvent(**facts)

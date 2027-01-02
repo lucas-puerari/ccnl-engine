@@ -28,6 +28,7 @@ from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 
@@ -131,6 +132,9 @@ def test_termination_day_selects_the_level_rate(case: str) -> None:
         assert result == HolidayBonusSettlement()
         return
     (item,) = result.items
+    assert isinstance(item, FixedAllowanceEarning)
+    assert item.source == "Premio di fine stagione"
+    assert item.allowance_code == "PREMIO_FINE_STAGIONE"
     (entry,) = result.entries
     assert entry.policy_decision_id is not None
     (decision,) = result.decisions
@@ -140,6 +144,9 @@ def test_termination_day_selects_the_level_rate(case: str) -> None:
         Decimal("12.77"),
     )
     assert result.taxed == (True, False, True)
+    assert decision.capability == "base_salary"
+    assert clause.provenance.location is not None
+    assert decision.source == clause.provenance.location
     assert (decision.rule, decision.rule_version, decision.status) == (
         "ccnl/aziende-termali-federterme:parameters.season_end_bonus",
         "2026",

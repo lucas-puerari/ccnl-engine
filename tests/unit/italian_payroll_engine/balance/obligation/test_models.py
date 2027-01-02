@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
@@ -17,6 +18,7 @@ from italian_payroll_engine.tax_credit.recovery.models import (
     InstallmentRun,
     RecoveryPlan,
 )
+from italian_payroll_engine.withholding.deferral.inputs import DeferredShortfall
 
 
 def _plan(posted: int = 0, kind: str = "trattamento_integrativo") -> RecoveryPlan:
@@ -116,6 +118,27 @@ class TestEmploymentObligations:
 
         assert obligations.recovery_of(2026, SOMMA_ESENTE_RECOVERY) == somma.plan
         assert obligations.recovery_of(2026, TRATTAMENTO_RECOVERY) == tratt.plan
+
+    @pytest.mark.parametrize(
+        ("year", "expected"),
+        [(2024, Decimal(0)), (2025, Decimal(37)), (2026, Decimal(81))],
+    )
+    def test_deferred_irpef_is_selected_by_origin_year(
+        self, year: int, expected: Decimal
+    ) -> None:
+        """Return the matching shortfall or zero when no year matches."""
+        obligations = EmploymentObligations(
+            deferred_shortfall=(
+                DeferredShortfall(
+                    2025, date(2025, 12, 1), date(2025, 12, 1), Decimal(37)
+                ),
+                DeferredShortfall(
+                    2026, date(2026, 12, 1), date(2026, 12, 1), Decimal(81)
+                ),
+            )
+        )
+
+        assert obligations.deferred_irpef(year) == expected
 
     def test_empty_has_no_latest_year(self) -> None:
         """No recovery, no origin year."""

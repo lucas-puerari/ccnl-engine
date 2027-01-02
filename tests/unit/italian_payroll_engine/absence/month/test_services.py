@@ -16,9 +16,15 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
-from italian_payroll_engine.absence.month.services import month_deductions
+from italian_payroll_engine.absence.month.models import MonthDeduction
+from italian_payroll_engine.absence.month.services import (
+    month_deductions,
+    nothing_left,
+    priced_absence,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import (
     WorkPattern,
@@ -29,7 +35,6 @@ from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from italian_payroll_engine.absence.month.models import MonthDeduction
     from italian_payroll_engine.compensation.allowance.models import Allowance
 
 _D = Decimal
@@ -68,6 +73,109 @@ def _off(
     )
 
 
+@pytest.mark.parametrize("rest", [False, True])
+def test_a_whole_month_deduction_names_what_settled_it(*, rest: bool) -> None:
+    """A month without pay names whether other suspensions took its first part."""
+    terms = replace(
+        _terms(DailyDivisorMethod.BY_26),
+        deduction=MonthDeduction(
+            amount=_D(1600),
+            whole_month=True,
+            month_pay=_D(1680),
+            days_left=0,
+            rest=rest,
+        ),
+    )
+    settled, (decision,), _ = priced_absence(_off(1, 31, 27, unpaid=True), terms)
+    assert settled.hourly_rate == _D(1600) / (8 * 27)
+    assert (decision.status, decision.reason_code, decision.amount) == (
+        CalculationStatus.FINAL,
+        "rest_of_month_without_pay" if rest else "whole_month_without_pay",
+        _D(-1600),
+    )
+    assert decision.inputs == {"no_pay_due": "true", "month_pay": _D(1680)}
+    assert decision.rule == "ccnl:work_rules.absence_rules"
+
+
+@pytest.mark.parametrize("amount", ["0", "70"])
+def test_only_zero_remaining_room_suppresses_posting(amount: str) -> None:
+    """A decided zero deduction preserves the rule and remaining-day record."""
+    terms = replace(
+        _terms(DailyDivisorMethod.BY_26),
+        deduction=MonthDeduction(
+            amount=_D(amount),
+            whole_month=False,
+            month_pay=_D(1680),
+            days_left=1,
+        ),
+    )
+    decision = nothing_left(_off(6, 6, 1), terms)
+    if amount == "0":
+        assert decision is not None
+        assert (
+            decision.amount,
+            decision.inputs["days_left"],
+            decision.inputs["month_pay"],
+        ) == (
+            _D(0),
+            _D(1),
+            _D(1680),
+        )
+    else:
+        assert decision is None
+
+
+@pytest.mark.parametrize("held", [False, True])
+def test_hours_already_held_by_a_whole_day_are_not_deducted(*, held: bool) -> None:
+    """One hour with no monthly deduction uses its quota unless the day is held."""
+    event = replace(_off(6, 6, None), hours=_D(1))
+    absences = (event, _off(6, 6, 1)) if held else (event,)
+    terms = replace(_terms(DailyDivisorMethod.BY_26), absences=absences)
+
+    decision = nothing_left(event, terms)
+
+    if held:
+        assert decision is not None
+        assert (decision.amount, decision.reason_code) == (
+            _D(0),
+            "ccnl_absence_quota_applied",
+        )
+    else:
+        assert decision is None
+
+
+def test_priced_absence_honors_the_caller_rate_without_a_decision() -> None:
+    """The caller's rate is used directly, not the CCNL hourly rate."""
+    terms = _terms(DailyDivisorMethod.BY_26)
+    event = _off(6, 6, 1, rate="20")
+    assert nothing_left(event, terms) is None
+    settled, decisions, notices = priced_absence(event, terms)
+    assert (settled.hours, settled.hourly_rate) == (_D(8), _D(20))
+    assert not decisions
+    assert not notices
+
+
+def test_named_suspension_uses_its_signed_salary_rule() -> None:
+    """Istruzione preserves half the table salary and all seniority in suspension."""
+    chain = MonthlyPayChain(_D(1800), _D(100), ())
+    terms = HourlyTerms(
+        ccnl=load_ccnl("istruzione-ricerca-aran"),
+        pay_chain=chain,
+        employed=(date(2026, 3, 1), date(2026, 3, 31)),
+    )
+    event = AbsenceEvent(
+        date(2026, 3, 10), _D(6), reason="criminal_case_suspension", ria_monthly=_D(0)
+    )
+    assert nothing_left(event, terms) is None
+    settled, (decision,), _ = priced_absence(event, terms)
+    # The lost half of 1800 is 900 monthly, 30 for a day or 5/hour here.
+    assert settled.hourly_rate == _D(5)
+    assert (decision.reason_code, decision.amount) == (
+        "criminal_suspension_indemnity",
+        _D(-30),
+    )
+
+
 def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
     """Child sickness paid at 50%: its hours, never the whole month."""
     ccnl = load_ccnl("metalmeccanico-confapi")
@@ -79,6 +187,48 @@ def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
     )
     assert _month_deductions((event,), terms)[0].amount == _D("2600.00")
     assert not _month_deductions((replace(event, reason="child_sickness"),), terms)
+
+
+def test_public_child_sickness_is_not_settled_as_unpaid_absence() -> None:
+    """The public child-sickness clause owns the deduction, even on unpaid days."""
+    day = date(2026, 7, 31)
+    chain = MonthlyPayChain(_D(2600), _D(0), ())
+    terms = HourlyTerms(
+        ccnl=load_ccnl("funzioni-locali-aran"),
+        chain=chain,
+        pay_chain=replace(chain, base=_D(100)),
+        month_chain=chain,
+        employed=(day, day),
+    )
+    event = AbsenceEvent(
+        day,
+        _D(6),
+        working_days=1,
+        reason="child_sickness",
+        child_born_on=date(2021, 7, 1),
+        child_paid_days_before=0,
+        no_pay_due=True,
+    )
+
+    assert _month_deductions((event,), terms) == {}
+
+
+def test_a_single_employed_day_without_pay_deducts_the_whole_run() -> None:
+    """The only employed day loses its EUR 100, with no second hours deduction."""
+    day = date(2026, 7, 31)
+    chain = MonthlyPayChain(_D(2600), _D(0), ())
+    terms = replace(
+        _terms(DailyDivisorMethod.BY_26),
+        chain=chain,
+        pay_chain=replace(chain, base=_D(100)),
+        month_chain=chain,
+        employed=(day, day),
+    )
+    events = (_off(31, 31, 1, unpaid=True), AbsenceEvent(day, _D(1)))
+
+    assert _month_deductions(events, replace(terms, absences=events)) == {
+        0: MonthDeduction(_D(100), True, _D(100), 0)
+    }
 
 
 def test_a_run_without_what_the_month_needs_settles_nothing() -> None:
@@ -234,6 +384,22 @@ def test_the_notice_on_the_hours_comes_without_a_limit() -> None:
     assert present(found.notice).code == "part_time_day_hours_taken_as_even"
 
 
+def test_a_capped_part_time_day_keeps_its_quota_and_notice() -> None:
+    """A daily quota on half pay still assumes horizontal hours without a pattern."""
+    terms = replace(
+        _part_time(DailyDivisorMethod.BY_26, None),
+        deduction=MonthDeduction(_D(30), False, _D(840), 1),
+    )
+    event = replace(_off(6, 6, 1), hours=_D(4))
+
+    settled, (decision,), (notice,) = priced_absence(event, terms)
+
+    assert settled.hourly_rate == _D("7.50")
+    assert decision.amount == _D(-30)
+    assert decision.inputs["units"] == _D(1)
+    assert notice.code == "part_time_day_taken_as_horizontal"
+
+
 def _allowance(code: str, *, in_kind: bool = False) -> Allowance:
     data = _COMMERCIO_CCNL.levels[0].fixed_allowances[0]
     return data.model_copy(
@@ -263,6 +429,96 @@ def test_a_benefit_in_kind_in_the_quota_cuts_no_ordinary_absence() -> None:
     """
     terms = _with_allowance("BOARD", in_kind=True)
     assert _month_deductions((_off(1, 15, 13),), terms) == {}
+
+
+@pytest.mark.parametrize(
+    ("whole", "cash", "kind", "outside"),
+    [(False, "2500", "250", "0"), (True, "2860", "260", "260")],
+)
+def test_the_month_settlement_separates_cash_board_and_pay_outside_tfr(
+    *, whole: bool, cash: str, kind: str, outside: str
+) -> None:
+    """One day worked leaves EUR 100 out of 2,600 cash, and 10 out of 260 board.
+
+    Cash excluded by the quota clause and outside the TFR (260) is lost only
+    when no day is paid, together with all of the board.
+    """
+    terms = _with_allowance("BOARD", in_kind=True, excluded=("OUT",))
+    chain = present(terms.pay_chain)
+    excluded = _allowance("OUT").model_copy(
+        update={"absence_relevant": False, "tfr_relevant": False}
+    )
+    chain = replace(chain, allowances=(*chain.allowances, (excluded, _D(260))))
+    terms = replace(terms, chain=chain, pay_chain=chain, month_chain=chain)
+    event = _off(1, 31, 27, unpaid=True) if whole else _off(1, 30, 26)
+
+    found = _month_deductions((event,), terms)[0]
+
+    assert (found.amount, found.in_kind, found.outside_tfr) == (
+        _D(cash),
+        _D(kind),
+        _D(outside),
+    )
+
+
+def test_the_wider_absence_quota_sets_the_limit_even_before_a_strike() -> None:
+    """Funzioni Locali arts. 74 and 83: 110 per ordinary day, 100 on strike.
+
+    One day worked keeps 110 of 2,860. The strike's 100 of the raw 2,850
+    takes 96.49 of the 2,750 limit, leaving 2,653.51 to the ordinary absence.
+    """
+    chain = MonthlyPayChain(_D(2600), _D(0), ((_allowance("COMPARTO"), _D(260)),))
+    terms = HourlyTerms(
+        ccnl=load_ccnl("funzioni-locali-aran"),
+        chain=chain,
+        pay_chain=chain,
+        month_chain=chain,
+        employed=(date(2026, 7, 1), date(2026, 7, 31)),
+    )
+    ordinary = replace(_off(1, 29, 25), hours=_D(150))
+    strike = replace(_off(30, 30, 1), hours=_D(6), reason="strike")
+
+    assert _month_deductions((ordinary, strike), terms) == {
+        0: MonthDeduction(_D("2653.51"), False, _D(2860), 1),
+        1: MonthDeduction(_D("96.49"), False, _D(2860), 1),
+    }
+
+
+def test_a_change_in_hours_prices_absences_and_work_on_their_own_dates() -> None:
+    """Two sets of 13 days deduct 1,300 at full time and 650 at half time.
+
+    The last day worked keeps 50 of the run's 1,950. The two absences share
+    1,900 by their quotas, two thirds and one third, rounded to the cent.
+    """
+    first, change = date(2026, 7, 1), date(2026, 7, 16)
+    full = MonthlyPayChain(_D(2600), _D(0), ())
+    half = replace(full, base=_D(1300))
+    mean = replace(full, base=_D(1950))
+    terms = replace(
+        _terms(DailyDivisorMethod.BY_26, part_time=True),
+        chain=full,
+        pay_chain=mean,
+        month_chain=mean,
+        day_share=_D("0.5"),
+        hours_changes=((first, _D(1)), (change, _D("0.5"))),
+    )
+
+    def on_its_days(event: AbsenceEvent) -> HourlyTerms:
+        """Select the hours in force on the event date.
+
+        Returns:
+            Terms with the whole-month chain at those hours.
+        """
+        own = full if event.event_date < change else half
+        return replace(terms, month_chain=own)
+
+    events = (_off(1, 15, 13), replace(_off(16, 30, 13), hours=_D(52)))
+    found = month_deductions(events, terms, on_its_days)
+
+    assert found == {
+        0: MonthDeduction(_D("1266.67"), False, _D(1950), 1),
+        1: MonthDeduction(_D("633.33"), False, _D(1950), 1),
+    }
 
 
 def test_a_month_by_its_own_weekdays_never_exceeds_them() -> None:

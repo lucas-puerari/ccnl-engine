@@ -16,6 +16,7 @@ from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.balance.inputs import ImportedRatei
 from italian_payroll_engine.extra_month.balance.models import (
     ExtraMonthWindow,
+    absences_unknown,
     prior_weight,
     window_days,
     window_scale,
@@ -51,8 +52,28 @@ def test_ratei_stay_between_zero_and_twelve(
     matured: Decimal, liquidated: Decimal
 ) -> None:
     """0 <= liquidated <= matured <= 12."""
-    with pytest.raises(InvalidInputError, match="liquidated <= matured"):
+    with pytest.raises(InvalidInputError, match="liquidated <= matured") as error:
         _window(matured=matured, liquidated=liquidated)
+    assert (error.value.field, error.value.feature) == (
+        "ExtraMonthWindow",
+        "accrual_state",
+    )
+
+
+@pytest.mark.parametrize(
+    ("changes", "field"),
+    [
+        ({"non_accruing_days": None}, "ExtraMonthWindow.non_accruing_days"),
+        ({"non_accruing_days": ("bad",)}, "ExtraMonthWindow.non_accruing_days[0]"),
+    ],
+)
+def test_invalid_day_collections_report_the_field(
+    changes: dict[str, object], field: str
+) -> None:
+    """Invalid day collections identify their field and feature."""
+    with pytest.raises(InvalidInputError) as error:
+        _window(**changes)
+    assert (error.value.field, error.value.feature) == (field, "accrual_state")
 
 
 def test_the_bounds_are_valid() -> None:
@@ -73,30 +94,62 @@ def test_the_bounds_are_valid() -> None:
 )
 def test_days_are_ordered_and_up_to_through(name: str, days: tuple[date, ...]) -> None:
     """A list of days in order, none after the day the record counts."""
-    with pytest.raises(InvalidInputError, match=name):
+    with pytest.raises(InvalidInputError, match=name) as error:
         _window(**{name: days})
+    assert (error.value.field, error.value.feature) == (
+        f"ExtraMonthWindow.{name}",
+        "accrual_state",
+    )
 
 
 def test_through_is_a_date() -> None:
     """The day the record counts is a date."""
-    with pytest.raises(InvalidInputError):
+    with pytest.raises(InvalidInputError) as error:
         _window(through="2026-12-31")
+    assert (error.value.field, error.value.feature) == (
+        "ExtraMonthWindow.through",
+        "accrual_state",
+    )
 
 
 def test_a_state_holds_one_window_per_extra_month_and_year() -> None:
     """Two windows of the quattordicesima of 2027 are one too many."""
-    with pytest.raises(InvalidInputError, match="one window per extra month"):
+    with pytest.raises(InvalidInputError, match="one window per extra month") as error:
         EmploymentAccrualState(extra_month_windows=(_window(), _window()))
+    assert (error.value.field, error.value.feature) == (
+        "EmploymentAccrualState.extra_month_windows",
+        "accrual_state",
+    )
     state = EmploymentAccrualState(
         extra_month_windows=(_window(), _window(kind=ExtraMonthKind.THIRTEENTH))
     )
     assert len(state.extra_month_windows) == 2
 
 
+@pytest.mark.parametrize(
+    ("windows", "field"),
+    [
+        (None, "EmploymentAccrualState.extra_month_windows"),
+        (("bad",), "EmploymentAccrualState.extra_month_windows[0]"),
+    ],
+)
+def test_invalid_window_collections_report_the_field(
+    windows: object, field: str
+) -> None:
+    """Invalid window collections identify their field and feature."""
+    with pytest.raises(InvalidInputError) as error:
+        EmploymentAccrualState(extra_month_windows=windows)  # type: ignore[arg-type]
+    assert (error.value.field, error.value.feature) == (field, "accrual_state")
+
+
 def test_the_known_from_day_is_a_date() -> None:
     """The first day the windows record every absence of."""
-    with pytest.raises(InvalidInputError, match="known_from"):
+    with pytest.raises(InvalidInputError, match="known_from") as error:
         EmploymentAccrualState(extra_month_windows_known_from="2026-02-01")  # type: ignore[arg-type]
+    assert (error.value.field, error.value.feature) == (
+        "EmploymentAccrualState.extra_month_windows_known_from",
+        "accrual_state",
+    )
     known = EmploymentAccrualState(extra_month_windows_known_from=date(2026, 2, 1))
     assert known.extra_month_windows_known_from == date(2026, 2, 1)
 
@@ -152,6 +205,32 @@ def _fourteenth(**window: object) -> ExtraMonthAccrual:
     return with_window_balance(accrual, (ExtraMonthWindow(**{**fields, **window}),))  # type: ignore[arg-type]
 
 
+@pytest.mark.parametrize(
+    ("month", "windows", "known_from", "expected"),
+    [
+        (6, (), None, False),
+        (5, (), None, True),
+        (5, (_window(days_known=False),), None, True),
+        (5, (_window(),), date(2025, 7, 2), True),
+        (5, (_window(),), date(2025, 7, 1), False),
+        (5, (_window(),), None, False),
+    ],
+)
+def test_absences_unknown_for_closed_months(
+    month: int,
+    windows: tuple[ExtraMonthWindow, ...],
+    known_from: date | None,
+    expected: bool,
+) -> None:
+    """Only earlier closed months with incomplete window history are unknown."""
+    state = EmploymentAccrualState(
+        competence_runs=(PayrollRunId(2026, month, RunKind.REGULAR),),
+        extra_month_windows=windows,
+        extra_month_windows_known_from=known_from,
+    )
+    assert absences_unknown(state, (_fourteenth(),), date(2026, 6, 15)) is expected
+
+
 def test_an_imported_window_replaces_the_months_to_its_day() -> None:
     """Imported: eight of the nine months to March matured; twelve less one."""
     assert _fourteenth().accrued == 12
@@ -187,8 +266,12 @@ def _weighted(weighted: Decimal | None) -> ExtraMonthWindow:
 
 def test_a_weight_above_the_matured_ratei_is_rejected() -> None:
     """Each rateo weighs at most one: a part-time ratio never exceeds one."""
-    with pytest.raises(InvalidInputError, match="weighted"):
+    with pytest.raises(InvalidInputError, match="weighted") as error:
         _weighted(Decimal(7))
+    assert (error.value.field, error.value.feature) == (
+        "ExtraMonthWindow.weighted",
+        "accrual_state",
+    )
 
 
 def test_the_window_scale_pays_each_rateo_at_its_hours() -> None:
@@ -203,6 +286,10 @@ def test_the_window_scale_pays_each_rateo_at_its_hours() -> None:
     assert window_scale((_weighted(None),), kind, 2027, Decimal(1), six) == 1
     assert window_scale(windows, kind, 2027, Decimal(1), Decimal(0)) == 1
     assert window_scale(windows, kind, 2027, Decimal(0), six) == 1
+    other = replace(windows[0], payment_year=2026)
+    assert window_scale((other, *windows), kind, 2027, Decimal(1), six) == Decimal(
+        "0.5"
+    )
 
 
 def test_the_ratei_beyond_the_window_weigh_the_run_s_hours() -> None:
@@ -243,8 +330,12 @@ def test_the_ratei_of_unknown_weight_fit_beside_the_known_ones() -> None:
     assert _weights("1.5", "3").unweighted == Decimal(3)
     assert _weights(None, "5").unweighted == Decimal(5)
     for weighted, unweighted in (("2.5", "3"), (None, "6"), ("0", "-1")):
-        with pytest.raises(InvalidInputError, match="unweighted"):
+        with pytest.raises(InvalidInputError, match="unweighted") as error:
             _weights(weighted, unweighted)
+        assert (error.value.field, error.value.feature) == (
+            "ExtraMonthWindow.unweighted",
+            "accrual_state",
+        )
 
 
 def test_an_import_without_a_weight_records_its_ratei_as_unweighted() -> None:
@@ -289,6 +380,9 @@ def test_the_liquidated_weight_comes_out_with_its_ratei() -> None:
     )
     half = Decimal("0.5")
 
+    assert window_scale(
+        (window,), ExtraMonthKind.FOURTEENTH, 2026, half, Decimal(6)
+    ) == Decimal(4) / (5 * half)
     assert liquidated_weight(window, half) == Decimal(1)
     assert net_scale(Decimal(5) / 3, Decimal(6), window, half) == Decimal(4) / (
         5 * half

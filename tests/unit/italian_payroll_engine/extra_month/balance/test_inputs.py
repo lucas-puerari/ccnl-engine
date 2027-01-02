@@ -57,6 +57,17 @@ def test_each_field_is_checked_by_name(field: str, value: object) -> None:
     with pytest.raises(InvalidInputError) as raised:
         _ratei(**{field: value})
     assert raised.value.field == f"ImportedRatei.{field}"
+    assert raised.value.feature == "opening_balances"
+    if field == "kind" and value == "fifteenth":
+        assert str(raised.value) == (
+            "ImportedRatei.kind must be one of ['thirteenth', 'fourteenth']; "
+            "got 'fifteenth'"
+        )
+    if field == "through" and value == date(2024, 12, 31):
+        assert str(raised.value) == (
+            "through must fall in 2025 or 2026, the window of the payment; "
+            "got 2024-12-31"
+        )
 
 
 def test_the_bounds_are_valid() -> None:
@@ -64,6 +75,7 @@ def test_the_bounds_are_valid() -> None:
     full = _ratei(matured=Decimal(12), liquidated=Decimal(12), weighted=Decimal(12))
     assert full.liquidated == full.weighted == Decimal(12)
     assert _ratei(matured=Decimal(0)).weighted is None
+    assert _ratei(matured=Decimal(0), weighted=Decimal(0)).weighted == Decimal(0)
     assert _ratei(through=date(2025, 1, 1), payment_year=2026).through.year == 2025
     assert _ratei(payment_year=1900, through=date(1900, 1, 1)).payment_year == 1900
     assert _ratei(payment_year=2999, through=date(2999, 1, 1)).payment_year == 2999
@@ -82,6 +94,8 @@ def test_the_engine_records_a_window_whose_days_it_does_not_know() -> None:
         Decimal(2),
         Decimal(4),
     )
+    # Two of nine matured ratei paid, at a total weight of four.
+    assert window.liquidated_weighted == Decimal(8) / Decimal(9)
     assert not window.days_known
     assert window.non_accruing_days == window.unknown_days == ()
 

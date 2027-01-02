@@ -9,11 +9,13 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.compensation.meal.site.rules import (
+    _paid,
     site_meal_exempt,
     site_meal_issue,
 )
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from tests.unit.italian_payroll_engine.working_time.category.builders import context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -67,6 +69,21 @@ def test_site_day_count_caps_only_the_eligible_allowance(
             IssueCause.FACT,
             False,
         )
-        assert issue.blocks is False
+        assert issue.message == (
+            "the indennità sostitutiva di mensa of a site worker is exempt up "
+            "to the daily cap of TUIR art. 51 c. 2 lett. c) on the days at "
+            "the site, which are not stated: it is taxed in full; state "
+            "PeriodFacts.site_presence_days"
+        )
     else:
         assert issue is None
+
+
+def test_no_site_meal_allowance_sums_to_decimal_zero() -> None:
+    """The paid subtotal stays in Decimal even when no allowance qualifies."""
+    ctx = context("vigilanza-privata-assiv", "4", category=WorkerCategory.OPERAIO)
+
+    paid = _paid(ctx)
+
+    assert isinstance(paid, Decimal)
+    assert paid == Decimal(0)

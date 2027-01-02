@@ -14,6 +14,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.fund.models import EmployerRateTier
 from italian_payroll_engine.pension_fund.enrolment.rules import (
     check_category,
+    check_tfr_only,
     checked_minimum,
     employer_series,
     fund_of,
@@ -89,3 +90,27 @@ def test_employer_series_uses_the_highest_eligible_tier() -> None:
     assert employer_series(fund, enrolment, apprentice=False, erc=None).value_at(
         _DAY
     ) == Decimal("0.03")
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "tfr_only", "refused"),
+    [
+        ("enti-ricerca-aran", True, True),
+        ("enti-ricerca-aran", False, False),
+        ("tabacco-apti", True, False),
+    ],
+)
+def test_the_tfr_alone_is_for_private_employees(
+    ccnl_id: str, tfr_only: bool, refused: bool
+) -> None:
+    """A public employee's TFR is an accrual that follows the contributions."""
+    rate = Decimal(0) if tfr_only else Decimal("0.01")
+    enrolment = PensionFundEnrolment("SIRIO", rate, tfr_to_fund=True)
+    ccnl = load_ccnl(ccnl_id)
+
+    if not refused:
+        check_tfr_only(ccnl, enrolment)
+        return
+    with pytest.raises(InvalidInputError, match="cannot confer the TFR alone") as error:
+        check_tfr_only(ccnl, enrolment)
+    assert error.value.feature == PENSION_FEATURE

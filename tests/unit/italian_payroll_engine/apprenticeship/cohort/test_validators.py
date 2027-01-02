@@ -8,6 +8,7 @@ import pytest
 
 from italian_payroll_engine.apprenticeship.cohort.validators import require_cohort
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from italian_payroll_engine.errors import MissingRequiredFactError
 from italian_payroll_engine.inputs import Apprentice
 
@@ -61,3 +62,11 @@ def test_the_others_pass(
 ) -> None:
     """Hired from the day, with no start, with a name, or with no older rules."""
     _check(level, hired, track, ccnl_id)
+
+
+def test_a_first_level_apprentice_is_never_asked_for_the_track() -> None:
+    """The pay selection resolves the old percentage track of the dual cohort."""
+    ccnl = load_ccnl("studi-professionali-confprofessioni")
+    apprentice = Apprentice(30, programme=ApprenticeshipProgramme.FIRST_LEVEL)
+
+    require_cohort(ccnl, ccnl.level_by_code("1"), apprentice, date(2026, 1, 1))

@@ -31,59 +31,46 @@ class TestConstruction:
         )
         assert fact.step_months_adjustment == adjustment
 
-    @pytest.mark.parametrize("adjustment", [True, 1.5, "12"])
-    def test_rejects_non_integer_step_adjustment(self, adjustment: object) -> None:
-        """No silent conversion or boolean step offsets."""
-        with pytest.raises(
-            InvalidInputError, match="step_months_adjustment must be an int"
-        ):
-            SeniorityFact(
-                36,
-                date(2026, 3, 1),
-                _RECORDS,
-                step_months_adjustment=adjustment,  # type: ignore[arg-type]
-            )
-
     def test_normalizes_a_source_string(self) -> None:
         """The string value of a source is accepted from untyped callers."""
         fact = SeniorityFact(12, date(2026, 6, 1), "payslip")  # type: ignore[arg-type]
         assert fact.source is SenioritySource.PAYSLIP
 
     @pytest.mark.parametrize(
-        ("months", "message"),
+        ("name", "value", "expected"),
         [
-            pytest.param(
-                -1, r"SeniorityFact\.months must be an int >= 0", id="negative"
-            ),
-            pytest.param(True, r"SeniorityFact\.months must be an int", id="bool"),
-            pytest.param(1.5, r"SeniorityFact\.months must be an int", id="float"),
+            ("months", -1, "an int >= 0"),
+            ("months", True, "an int >= 0"),
+            ("months", 1.5, "an int >= 0"),
+            ("step_months_adjustment", True, "an int"),
+            ("step_months_adjustment", 1.5, "an int"),
+            ("step_months_adjustment", "12", "an int"),
+            ("as_of", "2026-06-01", "a date (not a datetime)"),
+            ("as_of", datetime(2026, 6, 1, 9, 0), "a date (not a datetime)"),  # noqa: DTZ001
+            ("source", "guess", "one of"),
+            ("earned", "invalid", "an EarnedIncrements"),
+            ("promotion", "invalid", "a SeniorityPromotion"),
+            ("birth_date", "invalid", "a date (not a datetime)"),
+            ("career_months", -1, "an int >= 0"),
+            ("apprenticeship_months", -1, "an int >= 0"),
+            ("operaio_months", -1, "an int >= 0"),
         ],
     )
-    def test_rejects_invalid_months(self, months: object, message: str) -> None:
-        """Months are a non-negative int, never coerced."""
-        with pytest.raises(InvalidInputError, match=message):
-            SeniorityFact(months, date(2026, 6, 1), _RECORDS)  # type: ignore[arg-type]
-
-    @pytest.mark.parametrize(
-        "as_of",
-        [
-            pytest.param("2026-06-01", id="string"),
-            pytest.param(datetime(2026, 6, 1, 9, 0), id="datetime"),  # noqa: DTZ001
-        ],
-    )
-    def test_rejects_an_as_of_that_is_not_a_date(self, as_of: object) -> None:
-        """The months are counted at a calendar date."""
-        with pytest.raises(
-            InvalidInputError, match=r"SeniorityFact\.as_of must be a date"
-        ):
-            SeniorityFact(0, as_of, _RECORDS)  # type: ignore[arg-type]
-
-    def test_rejects_an_unknown_source(self) -> None:
-        """The source is one of the known sources."""
-        with pytest.raises(
-            InvalidInputError, match=r"SeniorityFact\.source must be one"
-        ):
-            SeniorityFact(0, date(2026, 6, 1), "guess")  # type: ignore[arg-type]
+    def test_rejects_invalid_fields(
+        self, name: str, value: object, expected: str
+    ) -> None:
+        """Invalid facts identify the field and the employment feature."""
+        fields: dict[str, object] = {
+            "months": 0,
+            "as_of": date(2026, 6, 1),
+            "source": _RECORDS,
+        }
+        fields[name] = value
+        with pytest.raises(InvalidInputError) as error:
+            SeniorityFact(**fields)  # type: ignore[arg-type]
+        assert error.value.field == f"SeniorityFact.{name}"
+        assert error.value.feature == "employment_facts"
+        assert f"SeniorityFact.{name} must be {expected}" in str(error.value)
 
     def test_since_starts_from_zero_months(self) -> None:
         """A recognised start date is zero months on that date."""
@@ -117,8 +104,14 @@ class TestMonthsAt:
     def test_rejects_a_day_before_the_service(self) -> None:
         """No run can precede the recognised service."""
         fact = SeniorityFact.since(date(2026, 6, 15), _RECORDS)
-        with pytest.raises(InvalidInputError, match="starts after 2026-06-01"):
+        with pytest.raises(InvalidInputError, match="starts after 2026-06-01") as error:
             fact.months_at(date(2026, 6, 1))
+        assert error.value.field == "Employment.seniority"
+        assert error.value.feature == "employment_facts"
+        assert (
+            error.value.remediation
+            == "Compute only runs from the start of the recognised service."
+        )
 
 
 class TestMonthsInMonth:
@@ -142,8 +135,14 @@ class TestMonthsInMonth:
     def test_rejects_a_month_before_the_service(self) -> None:
         """Service from 1 July cannot be counted by a June run."""
         fact = SeniorityFact.since(date(2026, 7, 1), _RECORDS)
-        with pytest.raises(InvalidInputError, match="starts after 2026-06-30"):
+        with pytest.raises(InvalidInputError, match="starts after 2026-06-30") as error:
             fact.months_in_month(2026, 6)
+        assert error.value.field == "Employment.seniority"
+        assert error.value.feature == "employment_facts"
+        assert (
+            error.value.remediation
+            == "Compute only runs from the start of the recognised service."
+        )
 
 
 class TestCareerMonths:
@@ -158,6 +157,11 @@ class TestCareerMonths:
             career_months=100,
         )
         assert fact.career_months_in_month(2026, 6) == 102
+
+    def test_career_is_counted_on_the_first_not_second_day(self) -> None:
+        """A completion on 2 June does not count on 1 June."""
+        fact = SeniorityFact(12, date(2026, 3, 2), _RECORDS, career_months=20)
+        assert fact.career_months_in_month(2026, 6) == 22
 
     def test_an_unstated_career_reads_none(self) -> None:
         """Without the career the gate falls back to the service months."""
@@ -188,13 +192,3 @@ class TestCareerMonths:
         assert short.career_months_at(date(2025, 12, 14)) == 0
         assert short.career_months_at(date(2025, 12, 15)) == 0
         assert short.career_months_at(date(2026, 1, 15)) == 1
-
-    def test_rejects_a_negative_career(self) -> None:
-        """The career months are a non-negative count."""
-        with pytest.raises(InvalidInputError, match="career_months"):
-            SeniorityFact(
-                months=0,
-                as_of=date(2026, 1, 1),
-                source=SenioritySource.EMPLOYER_RECORDS,
-                career_months=-1,
-            )

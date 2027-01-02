@@ -11,6 +11,10 @@ from italian_payroll_engine.decision.models import (
     DecisionOrigin,
 )
 from italian_payroll_engine.pension_fund.rules import NOT_ENROLLED
+from italian_payroll_engine.period.decision.override.services import (
+    CALLER_DECLARED_AMOUNT,
+)
+from italian_payroll_engine.withholding.agent.rules import NOT_WITHHOLDING_AGENT
 
 
 def test_event_trace_keeps_its_feature_name() -> None:
@@ -85,7 +89,21 @@ def test_caller_fields_are_comma_separated() -> None:
         inputs={"fields": "rate,hours"},
         origin=DecisionOrigin.CALLER_SUPPLIED,
     )
-    assert caller_supplied_fields((decision,)) == {"overtime": ("hours", "rate")}
+    declared_amount = CalculationDecision(
+        "company_supplement",
+        CalculationStatus.FINAL,
+        CALLER_DECLARED_AMOUNT,
+        "request",
+        "2026",
+        inputs={"fields": "amount"},
+        origin=DecisionOrigin.CALLER_SUPPLIED,
+    )
+    calculated = CalculationDecision(
+        "seniority", CalculationStatus.FINAL, "applied", "rule", "2026"
+    )
+    assert caller_supplied_fields((decision, declared_amount, calculated)) == {
+        "overtime": ("hours", "rate")
+    }
 
 
 def test_missing_caller_fields_produces_empty_tuple() -> None:
@@ -99,3 +117,45 @@ def test_missing_caller_fields_produces_empty_tuple() -> None:
         origin=DecisionOrigin.CALLER_SUPPLIED,
     )
     assert caller_supplied_fields((decision,)) == {"overtime": ()}
+
+
+def test_a_supplied_rate_does_not_make_an_unexecuted_feature_computed() -> None:
+    """The caller's overtime decision records a rate, not execution of the handler."""
+    decision = CalculationDecision(
+        "overtime",
+        CalculationStatus.FINAL,
+        "caller_supplied_rate",
+        "request:events[0].OvertimeEvent",
+        "request",
+        inputs={"fields": "hourly_rate"},
+        origin=DecisionOrigin.CALLER_SUPPLIED,
+    )
+    seniority = CalculationDecision(
+        "seniority", CalculationStatus.FINAL, "applied", "rule", "2026"
+    )
+    for executed, expected in (
+        (frozenset(), TraceState.SKIPPED),
+        (frozenset({"overtime"}), TraceState.COMPUTED),
+    ):
+        traces = build_traces((decision, seniority), executed)
+        (trace,) = [t for t in traces if t.feature == "overtime"]
+        assert trace.state is expected
+        assert {t.feature: t.state for t in traces}["seniority"] is TraceState.COMPUTED
+
+
+def test_core_irpef_trace_is_not_applicable_without_a_withholding_agent() -> None:
+    """The core IRPEF stage traces the employer's lack of withholding duty."""
+    decision = CalculationDecision(
+        "irpef", CalculationStatus.FINAL, NOT_WITHHOLDING_AGENT, "rule", "2026"
+    )
+    traces = {t.feature: t.state for t in build_traces((decision,), frozenset())}
+    assert traces["irpef"] is TraceState.NOT_APPLICABLE
+
+
+def test_capability_without_a_catalog_default_keeps_its_decision_state() -> None:
+    """A provisional decision for an unlisted capability still produces a trace."""
+    decision = CalculationDecision(
+        "other_substitute_tax", CalculationStatus.PROVISIONAL, "applied", "rule", "2026"
+    )
+    traces = {t.feature: t.state for t in build_traces((decision,), frozenset())}
+    assert traces["other_substitute_tax"] is TraceState.PARTIAL

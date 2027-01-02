@@ -6,9 +6,15 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.regime.eligibility.rules import RegimeFacts, assess_regime
-from italian_payroll_engine.regime.models import EmployerActivity, EmploymentSector
+from italian_payroll_engine.regime.models import (
+    EmployerActivity,
+    EmploymentSector,
+    PreferentialTaxRegime,
+)
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 
 _RULES = load_variable_pay_rules(2026)
@@ -30,6 +36,13 @@ def test_default_cap_limits_eligible_amount() -> None:
     assert result.cap_available == Decimal(100)
 
 
+def test_uncapped_regime_ignores_available_balance() -> None:
+    """An uncapped renewal is fully eligible even with a zero balance supplied."""
+    result = assess_regime(_RULES.rinnovo, _FACTS, Decimal(10), 2026, Decimal(0))
+    assert result.eligible_amount == Decimal(10)
+    assert result.cap_available is None
+
+
 def test_ineligibility_suppresses_missing_fact() -> None:
     """Definite ineligibility does not report an unrelated missing fact."""
     facts = replace(_FACTS, sector=EmploymentSector.PUBLIC, prior_income=None)
@@ -46,6 +59,8 @@ def test_decision_records_known_facts() -> None:
     assert inputs["sector"] == "private"
     assert inputs["waived"] == "false"
     assert inputs["agreement_signed_on"] == "2025-03-01"
+    assert inputs["eligibility"] == "eligible"
+    assert inputs["tax_year"] == "2026"
 
 
 def test_decision_records_unknown_income() -> None:
@@ -62,10 +77,36 @@ def test_decision_records_employer_activity() -> None:
     assert result.decision(Decimal(0)).inputs["employer_activity"] == "other"
 
 
+@pytest.mark.parametrize(
+    ("regime", "facts", "key"),
+    [
+        pytest.param(
+            _RULES.notte_festivi_turni,
+            replace(_FACTS, activity=None),
+            "employer_activity",
+            id="activity",
+        ),
+        pytest.param(
+            _RULES.rinnovo,
+            replace(_FACTS, agreement_signed_on=None),
+            "agreement_signed_on",
+            id="signing-date",
+        ),
+    ],
+)
+def test_decision_records_missing_required_fact_as_unknown(
+    regime: PreferentialTaxRegime, facts: RegimeFacts, key: str
+) -> None:
+    """A required activity or signing date not declared is marked unknown."""
+    result = assess_regime(regime, facts, Decimal(10), 2026)
+    assert result.decision(Decimal(0)).inputs[key] == "unknown"
+
+
 def test_decision_uses_ruleset_version() -> None:
     """A present ruleset supplies the version rather than the tax year."""
     regime = _RULES.rinnovo
     assert regime.ruleset is not None
+    expected_rule = regime.ruleset.id
     regime = regime.model_copy(
         update={
             "ruleset": regime.ruleset.model_copy(update={"version": "test-version"})
@@ -73,6 +114,8 @@ def test_decision_uses_ruleset_version() -> None:
     )
     result = assess_regime(regime, _FACTS, Decimal(10), 2026)
     assert result.decision(Decimal(0)).rule_version == "test-version"
+    assert result.decision(Decimal(0)).rule == expected_rule
+    assert result.decision(Decimal(0)).source == _RULES.rinnovo.source
 
 
 def test_decision_without_ruleset_uses_tax_year() -> None:
@@ -80,6 +123,17 @@ def test_decision_without_ruleset_uses_tax_year() -> None:
     regime = _RULES.rinnovo.model_copy(update={"ruleset": None})
     result = assess_regime(regime, _FACTS, Decimal(10), 2026)
     assert result.decision(Decimal(0)).rule_version == "2026"
+
+
+def test_decision_records_cap_balance_and_split() -> None:
+    """With 40 of the annual 100 left, 60 splits into 40 eligible and 20 ordinary."""
+    regime = _RULES.rinnovo.model_copy(update={"annual_cap": Decimal(100)})
+    result = assess_regime(regime, _FACTS, Decimal(60), 2026, Decimal(40))
+    inputs = result.decision(Decimal(2)).inputs
+    assert inputs["annual_cap"] == Decimal(100)
+    assert inputs["cap_available"] == Decimal(40)
+    assert inputs["eligible_amount"] == Decimal(40)
+    assert inputs["ordinary_amount"] == Decimal(20)
 
 
 def test_decision_omits_cap_when_no_balance() -> None:
@@ -101,3 +155,7 @@ def test_unknown_issue_is_provisional_with_capability_and_source() -> None:
     assert issue.capability == "rinnovo_substitute_tax"
     assert issue.source == _RULES.rinnovo.source
     assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.fact == "employment_income"
+    decision = result.decision(Decimal(0))
+    assert decision.status is CalculationStatus.PROVISIONAL
+    assert decision.reason_code == "prior_income_unknown"

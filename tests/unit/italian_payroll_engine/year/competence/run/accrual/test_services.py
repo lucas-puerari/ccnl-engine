@@ -6,6 +6,8 @@ from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
+import pytest
+
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.calendar.models import WorkCalendar
 from italian_payroll_engine.compensation.accrual_comparison.models import (
@@ -23,6 +25,7 @@ from italian_payroll_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
     WeeklyHours,
+    WorkPattern,
 )
 from italian_payroll_engine.year.competence.run.accrual.services import PlanRatei
 from italian_payroll_engine.year.competence.run.services import plan_year
@@ -178,7 +181,8 @@ def test_changed_hours_weight_each_month() -> None:
     ).scale == Decimal(9) / Decimal(12)
 
 
-def test_kind_specific_days_are_used_to_value_leave() -> None:
+@pytest.mark.parametrize("settlement", [False, True], ids=["rateo", "settlement"])
+def test_kind_specific_days_are_used_to_value_leave(*, settlement: bool) -> None:
     """Ten suspended and eleven maternity days leave too few other days."""
     employment = commercio_l4()
     plan = year(employment)
@@ -188,9 +192,19 @@ def test_kind_specific_days_are_used_to_value_leave() -> None:
         kind_days={_THIRTEENTH.kind: frozenset(january[:10])},
         leave_share=LeaveShare(frozenset(january[10:21]), Decimal("0.2")),
     )
-    assert PlanRatei(plan, planned, employment, None).rateo(
-        _THIRTEENTH, 2026
-    ).scale == Decimal("11.2") / Decimal(12)
+    ratei = PlanRatei(plan, planned, employment, None)
+    expected = Decimal("11.2") / Decimal(12)
+    if settlement:
+        settled = ExtraMonthAccrual.of(
+            _THIRTEENTH,
+            2026,
+            employment.employment_period,
+            non_accruing_days=frozenset(january[:10]),
+        )
+        accrual = ratei.settlement(settled)
+    else:
+        accrual = ratei.rateo(_THIRTEENTH, 2026)
+    assert accrual.scale == expected
 
 
 def test_paying_hours_different_from_every_timeline_ratio() -> None:
@@ -209,7 +223,8 @@ def test_paying_hours_different_from_every_timeline_ratio() -> None:
     ).scale == Decimal("1.75")
 
 
-def test_settlement_weights_service_days_before_termination() -> None:
+@pytest.mark.parametrize("common", [True, False], ids=["every-month", "one-kind"])
+def test_settlement_weights_service_days_before_termination(*, common: bool) -> None:
     """Twenty-nine half-time January days and fifteen full-time February days."""
     employment = replace(
         commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 2, 15))),
@@ -222,15 +237,17 @@ def test_settlement_weights_service_days_before_termination() -> None:
         ),
     )
     rule = MonthAccrualRule(comparison=AccrualComparison.SERVICE_DAYS_365)
+    suspended = frozenset({date(2026, 1, 1), date(2026, 1, 2)})
     planned = replace(
         plan_year(plan, WorkCalendar(year=2026), accrual_rule=rule),
-        non_accruing=frozenset({date(2026, 1, 1), date(2026, 1, 2)}),
+        non_accruing=suspended if common else frozenset(),
+        kind_days={} if common else {_THIRTEENTH.kind: suspended},
     )
     settled = ExtraMonthAccrual.of(
         _THIRTEENTH,
         2026,
         employment.employment_period,
-        non_accruing_days=planned.non_accruing,
+        non_accruing_days=suspended,
         rule=rule,
     )
     paying = replace(employment, weekly_hours=WeeklyHours(Decimal(40)))
@@ -253,3 +270,45 @@ def test_settlement_counts_only_days_before_end_of_employment() -> None:
     assert PlanRatei(plan, planned, employment, None).settlement(
         settled
     ).scale == Decimal("0.75")
+
+
+def test_settlement_excludes_idle_months_from_weight() -> None:
+    """An idle February does not dilute January's full-time rateo."""
+    pattern = WorkPattern(months=frozenset({1, 3}))
+    employment = replace(
+        commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 3, 20))),
+        work_pattern=pattern,
+    )
+    plan = year(
+        employment,
+        changes=(
+            EmploymentChange(date(2026, 3, 1), weekly_hours=WeeklyHours(Decimal(20))),
+        ),
+    )
+    planned = plan_year(plan, WorkCalendar(year=2026))
+    settled = ExtraMonthAccrual.of(
+        _THIRTEENTH, 2026, employment.employment_period, pattern=pattern
+    )
+    paying = plan.timeline[-1][1]
+    expected = (Decimal(1) + Decimal("0.5")) / (2 * Decimal("0.5"))
+    assert PlanRatei(plan, planned, paying, None).settlement(settled).scale == expected
+
+
+def test_rateo_counts_only_months_qualifying_under_the_year_plan() -> None:
+    """Only January and April reach 20 days; April's absence is unresolved."""
+    employment = replace(
+        commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 4, 30))),
+        work_pattern=WorkPattern(months=frozenset(range(1, 13)) - {2}),
+    )
+    plan = year(employment)
+    planned = replace(
+        plan_year(
+            plan, WorkCalendar(year=2026), accrual_rule=MonthAccrualRule(min_days=20)
+        ),
+        # March has 18 accruing days; April would have 17 if suspended.
+        kind_days={_THIRTEENTH.kind: frozenset(date(2026, 3, n) for n in range(1, 14))},
+        unknown_accrual=frozenset(date(2026, 4, n) for n in range(1, 14)),
+    )
+    accrual = PlanRatei(plan, planned, employment, None).rateo(_THIRTEENTH, 2026)
+    assert accrual.months == 2
+    assert accrual.undetermined

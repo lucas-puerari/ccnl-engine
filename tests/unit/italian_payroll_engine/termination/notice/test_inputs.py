@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
@@ -11,6 +12,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.termination.notice.inputs import (
     NoticeIndemnityEvent,
     employer_owes,
+    single_notice,
 )
 
 _DAY = date(2026, 3, 10)
@@ -45,13 +47,47 @@ def test_the_act_is_dated() -> None:
     )
 
 
-def test_the_early_end_is_a_bool() -> None:
-    """``ended_by_employer`` is stated as a bool or left out."""
+@pytest.mark.parametrize(
+    ("keyword", "value"),
+    [
+        ("ended_by_employer", "yes"),
+        ("protected_resignation_certified", "yes"),
+        ("withheld_from_worker", "yes"),
+        ("maternity_leave_ended_on", "2026-03-01"),
+        ("conventional_seniority_months", -1),
+        ("hours_worked_last_year", Decimal("-0.1")),
+        ("hours_worked_last_year", "1"),
+        ("retirement_conditions_met", "yes"),
+        ("ownership_changed_on", "2026-03-01"),
+        ("ownership_changed_on", date(2026, 3, 11)),
+    ],
+)
+def test_invalid_event_fields_report_field_and_feature(
+    keyword: str, value: object
+) -> None:
+    """Invalid facts identify the field and the notice feature."""
     with pytest.raises(InvalidInputError) as error:
-        NoticeIndemnityEvent(_DAY, ended_by_employer="yes")  # type: ignore[arg-type]
+        NoticeIndemnityEvent(_DAY, **{keyword: value})  # type: ignore[arg-type]
 
     assert (error.value.field, error.value.feature) == (
-        "NoticeIndemnityEvent.ended_by_employer",
+        f"NoticeIndemnityEvent.{keyword}",
+        "termination_notice",
+    )
+
+
+def test_zero_hours_are_valid() -> None:
+    """The documented lower bound on worked hours is inclusive."""
+    event = NoticeIndemnityEvent(_DAY, hours_worked_last_year=Decimal(0))
+    assert event.hours_worked_last_year == Decimal(0)
+
+
+def test_multiple_notices_report_field_and_feature() -> None:
+    """A termination has only one notice, even when the acts are identical."""
+    event = NoticeIndemnityEvent(_DAY)
+    with pytest.raises(InvalidInputError) as error:
+        single_notice((event, event))
+    assert (error.value.field, error.value.feature) == (
+        "PeriodFacts.events",
         "termination_notice",
     )
 
@@ -64,6 +100,9 @@ def test_a_notice_the_employer_ended_leaves_no_debt_to_withhold() -> None:
     assert (error.value.field, error.value.feature) == (
         "NoticeIndemnityEvent.withheld_from_worker",
         "termination_notice",
+    )
+    assert "NoticeIndemnityEvent: a worker whose notice the employer ended " in str(
+        error.value
     )
     assert NoticeIndemnityEvent(
         _DAY, withheld_from_worker=False, ended_by_employer=True

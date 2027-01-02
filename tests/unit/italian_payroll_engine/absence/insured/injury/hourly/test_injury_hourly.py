@@ -18,8 +18,6 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
 
 import pytest
 from pydantic import ValidationError
@@ -31,12 +29,13 @@ from italian_payroll_engine.absence.insured.injury.hourly.rules import (
 )
 from italian_payroll_engine.absence.insured.models import InjuryRules
 from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.absence.insured.services import InsuredTerms
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.events import WorkInjuryEvent
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.absence.insured.services import InsuredTerms
+from italian_payroll_engine.period.services import bundled_repository
 
 _CNA = "edilizia-artigianato-cna"
 
@@ -50,6 +49,44 @@ _SPEC = HourlyInjuryIntegration(
 )
 _CHAIN = MonthlyPayChain(base=Decimal(1730), seniority=Decimal(0), allowances=())
 _INJURY = date(2026, 1, 1)
+_FIRST = date(2026, 1, 2)
+
+
+def _hourly_allowance(code: str, before: str, after: str) -> Allowance:
+    """Build an hourly allowance that changes rate after the injury day.
+
+    Returns:
+        The allowance, with no monthly amount.
+    """
+    return Allowance(
+        code=code,
+        description=code,
+        monthly=TimeSeries(
+            periods=(
+                ValidityPeriod(valid_from=_INJURY, valid_until=None, value=Decimal(0)),
+            ),
+        ),
+        hourly=TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    valid_from=_INJURY, valid_until=_FIRST, value=Decimal(before)
+                ),
+                ValidityPeriod(
+                    valid_from=_FIRST, valid_until=None, value=Decimal(after)
+                ),
+            ),
+        ),
+    )
+
+
+_HOURLY_CHAIN = replace(
+    _CHAIN,
+    allowances=(
+        (_hourly_allowance("its", "1", "2"), Decimal(0)),
+        (_hourly_allowance("evr", "4", "5"), Decimal(0)),
+    ),
+)
+_HOURLY_SPEC = _SPEC.model_copy(update={"base_allowances": ("its",)})
 
 
 def test_bands_hold_their_days() -> None:
@@ -101,6 +138,13 @@ def test_named_allowances_join_the_base() -> None:
     assert _SPEC.pay(chain, Decimal(173), None, _INJURY, day, day) == Decimal("14.50")
 
 
+def test_only_named_hourly_allowances_join_the_base_at_the_first_day_rate() -> None:
+    """The ITS adds 2, the EVR adds nothing: (10 + 2) x (40/7) x 0.2538 = 17.40."""
+    paid = _HOURLY_SPEC.pay(_HOURLY_CHAIN, Decimal(173), None, _INJURY, _FIRST, _FIRST)
+
+    assert paid == Decimal("17.40")
+
+
 def test_bands_out_of_order_or_empty_are_rejected() -> None:
     """Bands in day order, at least one, each ending after it starts."""
     band = HourlyInjuryBand(day_from=4, coefficient=Decimal("0.2538"))
@@ -138,15 +182,22 @@ def test_the_cut_for_unjustified_absence(
     assert paid == Decimal(expected)
 
 
-def _terms(*, hourly: bool, chain: MonthlyPayChain | None) -> InsuredTerms:
-    return cast(
-        "InsuredTerms",
-        SimpleNamespace(
-            paid_by_the_hour=hourly,
-            hourly_chain=chain,
-            hourly_divisor=Decimal(173),
-            contract_hours=None,
-        ),
+def _terms(
+    *, hourly: bool, chain: MonthlyPayChain | None, hours: Decimal | None = None
+) -> InsuredTerms:
+    return InsuredTerms(
+        employed=None,
+        pay=None,
+        rates=bundled_repository().load_insured_absence_rates(),
+        rules=None,
+        hourly_divisor=Decimal(173),
+        weekly_hours=Decimal(40),
+        permanent=True,
+        rule=_CNA,
+        rule_version="1",
+        paid_by_the_hour=hourly,
+        hourly_chain=chain,
+        contract_hours=hours,
     )
 
 
@@ -167,14 +218,32 @@ _EVENT = WorkInjuryEvent(injury_on=_INJURY, ended_on=date(2026, 1, 31))
 _SPAN = (date(2026, 1, 1), date(2026, 1, 2))
 
 
-def test_a_worker_paid_by_the_hour_adds_the_treatment() -> None:
-    """Day 1 of the span after the injury day: 14.50 beside the 1 there."""
-    pay, rules = with_hourly_injury(
-        _PAY, _RULES, _terms(hourly=True, chain=_CHAIN), _EVENT, _SPAN
-    )
+@pytest.mark.parametrize(
+    ("chain", "spec", "hours", "last", "expected"),
+    [
+        (_CHAIN, _SPEC, None, _FIRST, "15.50"),
+        (_HOURLY_CHAIN, _HOURLY_SPEC, Decimal(20), date(2026, 1, 3), "18.40"),
+    ],
+    ids=["standard_hours", "contracted_hours_and_dated_allowance"],
+)
+def test_a_worker_paid_by_the_hour_adds_the_treatment(
+    chain: MonthlyPayChain,
+    spec: HourlyInjuryIntegration,
+    hours: Decimal | None,
+    last: date,
+    expected: str,
+) -> None:
+    """Only post-injury days count: 14.50 for one day at standard hours.
 
-    assert pay.integration == Decimal("15.50")
-    assert rules is _RULES
+    At 20 hours with the new ITS rate, two days give 12 x (20/7) x 0.2538 x 2
+    = 17.40. Both results add to the existing 1.
+    """
+    clause = _RULES.model_copy(update={"hourly_integration": spec})
+    terms = _terms(hourly=True, chain=chain, hours=hours)
+    pay, rules = with_hourly_injury(_PAY, clause, terms, _EVENT, (_INJURY, last))
+
+    assert pay.integration == Decimal(expected)
+    assert rules is clause
 
 
 def test_the_stated_absence_cuts_the_treatment() -> None:

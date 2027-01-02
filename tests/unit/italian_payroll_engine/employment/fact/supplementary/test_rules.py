@@ -1,4 +1,4 @@
-"""Capability assignment for the deferred supplementary average notice."""
+"""Classification of the deferred supplementary average notice."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from tests.unit.italian_payroll_engine.working_time.category.builders import (
 )
 
 
-def test_unstated_deferred_supplementary_average_is_a_base_salary_issue() -> None:
-    """The missing average concerns wages carried into extra months and leave."""
+def test_unstated_deferred_supplementary_average_does_not_block_base_salary() -> None:
+    """An unknown deferred average is a notice, not a blocker of current wages."""
     hour = OvertimeEvent(
         WEEKDAY,
         Decimal(1),
@@ -29,3 +29,4 @@ def test_unstated_deferred_supplementary_average_is_a_base_salary_issue() -> Non
 
     assert issue is not None
     assert issue.capability == "base_salary"
+    assert issue.blocks is False

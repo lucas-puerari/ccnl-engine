@@ -9,12 +9,15 @@ quattordicesima mensilità".
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
 import pytest
 from pydantic import ValidationError
 
+from italian_payroll_engine import PeriodFacts
+from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
     LeaveHours,
@@ -26,12 +29,19 @@ from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
 from italian_payroll_engine.extra_month.parental.models import ParentalLeaveAccrual
 from italian_payroll_engine.extra_month.parental.services import (
     kind_non_accruing,
+    own_days,
     with_recorded,
 )
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
+)
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    period,
 )
 
 _PROVENANCE = RuleProvenance(status=ProvenanceStatus.ASSUMED, note="test clause")
@@ -107,6 +117,29 @@ def test_a_clause_names_at_least_one_extra_month() -> None:
         ParentalLeaveAccrual(
             kinds=(), accrues_from=date(2027, 12, 1), provenance=_PROVENANCE
         )
+
+
+@pytest.mark.parametrize(
+    ("kind", "expected"),
+    [
+        (ExtraMonthKind.THIRTEENTH, frozenset()),
+        (ExtraMonthKind.FOURTEENTH, frozenset({date(2026, 1, 12)})),
+    ],
+)
+def test_own_days_apply_the_agreement_clause_to_the_requested_extra_month(
+    kind: ExtraMonthKind, expected: frozenset[date]
+) -> None:
+    """Before the cutoff, a full day of leave costs only the fourteenth accrual."""
+    day = date(2026, 1, 12)
+    worker = replace(commercio_l4(), ccnl_id="turismo-federalberghi")
+    request = period(
+        worker, 1, facts=PeriodFacts(events=(_parental(day, day),))
+    ).calculation_request()
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    schedule = standard_calendar(ctx.contract.ccnl, day.year, day)
+    extra = next(extra for extra in schedule.extra_months if extra.kind == kind)
+
+    assert own_days(ctx, extra) == expected
 
 
 def test_the_days_of_the_earlier_months_are_added() -> None:

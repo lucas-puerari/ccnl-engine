@@ -116,17 +116,55 @@ def test_ambiguous_tracks_report_choices() -> None:
         select_track(ccnl, ccnl.level_by_code("2"), Apprentice(0))
     error = caught.value
     assert error.reason == "ambiguous_track"
+    assert error.feature == "apprenticeship"
     assert error.ruleset == "edilizia-pmi-confapi-aniem"
     assert "['first', 'second']" in str(error)
     assert error.remediation == "Set Apprentice.track to one of: ['first', 'second']."
 
 
-def test_missing_category_reports_apprenticeship_feature() -> None:
-    """A category-dependent choice identifies the affected feature."""
-    ccnl = load_ccnl("edilizia-artigianato-cna")
-    with pytest.raises(MissingRequiredFactError, match="worker category") as caught:
-        select_track(ccnl, ccnl.level_by_code("3"), Apprentice(0))
+@pytest.mark.parametrize(
+    ("ruleset", "level", "fact", "remediation"),
+    [
+        pytest.param(
+            "edilizia-artigianato-cna",
+            "3",
+            "worker category",
+            "State the worker category (operaio or impiegato).",
+            id="category",
+        ),
+        pytest.param(
+            "calzaturiero-assocalzaturifici",
+            "4",
+            "Apprentice.objective_one_area",
+            "State Apprentice.objective_one_area.",
+            id="area",
+        ),
+    ],
+)
+def test_missing_track_fact_reports_contract_and_remediation(
+    ruleset: str, level: str, fact: str, remediation: str
+) -> None:
+    """An incomplete track choice identifies the contract and fact to supply."""
+    ccnl = load_ccnl(ruleset)
+    with pytest.raises(MissingRequiredFactError) as caught:
+        select_track(ccnl, ccnl.level_by_code(level), Apprentice(0))
+    assert fact in str(caught.value)
     assert caught.value.feature == "apprenticeship"
-    assert (
-        caught.value.remediation == "State the worker category (operaio or impiegato)."
-    )
+    assert caught.value.ruleset == ruleset
+    assert caught.value.remediation == remediation
+
+
+@pytest.mark.parametrize(
+    ("inside", "expected"),
+    [(True, "prof_L2_L5_obiettivo_1"), (False, "prof_L2_L5")],
+)
+def test_unnamed_track_selection_uses_workplace_area(
+    inside: bool, expected: str
+) -> None:
+    """Article 23 assigns the Objective 1 schedule only within those areas."""
+    ccnl = load_ccnl("calzaturiero-assocalzaturifici")
+    apprentice = Apprentice(0, objective_one_area=inside)
+
+    track = select_track(ccnl, ccnl.level_by_code("4"), apprentice)
+
+    assert track.name == expected

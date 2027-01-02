@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from functools import partial
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 from unittest.mock import Mock
@@ -38,8 +39,14 @@ from italian_payroll_engine.sickness.services import sickness_terms
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 from italian_payroll_engine.types import present
 from tests.unit.italian_payroll_engine.absence.insured import test_terms_of_the_run
+from tests.unit.italian_payroll_engine.absence.insured.builders import (
+    event_context,
+    insured_request,
+)
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from italian_payroll_engine.compensation.hourly.absence.rules import AbsenceTerms
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
@@ -269,12 +276,42 @@ def test_disability_permit_keeps_daily_units_separate_from_hourly_pay(
     assert result.decisions[0].amount == Decimal(120)
 
 
-def test_span_without_insured_terms_rejects_the_event() -> None:
-    """An event cannot pay on a run without any insured terms."""
+@pytest.mark.parametrize(
+    ("event", "feature", "field"),
+    [
+        (None, "maternity_leave", "MaternityLeaveEvent"),
+        (
+            MaternityLeaveEvent(date(2026, 4, 1), date(2026, 4, 1)),
+            "maternity_leave",
+            "MaternityLeaveEvent",
+        ),
+        (
+            WorkInjuryEvent(date(2026, 4, 1), date(2026, 4, 1)),
+            "workplace_injury",
+            "WorkInjuryEvent",
+        ),
+    ],
+    ids=["no-terms", "maternity-outside-month", "injury-outside-month"],
+)
+def test_span_without_insured_terms_rejects_the_event(
+    event: MaternityLeaveEvent | WorkInjuryEvent | None,
+    feature: str,
+    field: str,
+) -> None:
+    """An event cannot pay on a run without any insured terms or overlapping days."""
     day = date(2026, 11, 2)
+    if event is None:
+        reject: Callable[[], object] = partial(
+            handlers._span, MaternityLeaveEvent(day, day), None, "maternity_leave"
+        )
+    elif isinstance(event, MaternityLeaveEvent):
+        reject = partial(
+            handlers._handle_maternity_leave, event, event_context(insured_request(3))
+        )
+    else:
+        reject = partial(
+            handlers._handle_work_injury, event, event_context(insured_request(3))
+        )
     with pytest.raises(InvalidInputError) as error:
-        handlers._span(MaternityLeaveEvent(day, day), None, "maternity_leave")
-    assert (error.value.feature, error.value.field) == (
-        "maternity_leave",
-        "MaternityLeaveEvent",
-    )
+        reject()
+    assert (error.value.feature, error.value.field) == (feature, field)

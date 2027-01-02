@@ -44,6 +44,15 @@ def test_an_invalid_field_is_named(changes: dict[str, object], field: str) -> No
     with pytest.raises(InvalidInputError) as raised:
         SecondLevelElement(**fields)  # type: ignore[arg-type]
     assert (raised.value.field, raised.value.feature) == (field, "second_level")
+    if changes == {"valid_until": date(2025, 12, 31)}:
+        assert str(raised.value) == (
+            "SecondLevelElement.valid_until must be a day on or after valid_from; "
+            "got datetime.date(2025, 12, 31)"
+        )
+    if changes == {"levels": "4"}:
+        assert str(raised.value) == (
+            "SecondLevelElement.levels must be a tuple of level codes; got '4'"
+        )
 
 
 def test_the_agreement_is_parsed_and_the_levels_kept_as_a_tuple() -> None:
@@ -90,3 +99,7 @@ def test_invalid_element_collections_report_the_location(
     with pytest.raises(InvalidInputError) as caught:
         check_second_level_elements(value, path)
     assert (caught.value.field, caught.value.feature) == (path + suffix, "second_level")
+    if form == "scalar":
+        assert str(caught.value) == (
+            f"{path} must be a tuple or a list of SecondLevelElement; got 'premio'"
+        )

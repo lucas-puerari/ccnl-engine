@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from italian_payroll_engine.errors import DataIntegrityError, UnsupportedTaxYearError
 from italian_payroll_engine.surtax.loaders import (
     _load_surtax_rules_cached,
+    _verify_payload,
     load_surtax_rules,
 )
 from italian_payroll_engine.surtax.models import SurtaxRules
@@ -95,6 +96,19 @@ class TestLoadSurtaxRules:
         with pytest.raises(UnsupportedTaxYearError) as info:
             load_surtax_rules(1900)
         assert info.value.year == 1900
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        pytest.param({"ruleset": {"source_hash": "incorrect"}}, id="hash"),
+        pytest.param({"provenance": {"status": "verified"}}, id="provenance"),
+    ],
+)
+def test_invalid_payload_identifies_file(payload: dict[str, object]) -> None:
+    """Integrity errors identify the file containing the invalid data."""
+    with pytest.raises(DataIntegrityError, match=r"surtax/regional/2026\.json"):
+        _verify_payload(payload, "surtax/regional/2026.json")
 
 
 class TestSurtaxLoaderIdentity:

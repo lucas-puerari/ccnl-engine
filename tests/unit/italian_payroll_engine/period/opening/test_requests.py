@@ -11,10 +11,16 @@ from italian_payroll_engine.balance.obligation.models import (
     EmploymentObligations,
     RecoveryObligation,
 )
+from italian_payroll_engine.calendar.payment.models import PaymentId
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.period.opening.requests import validate_tax_year
-from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.run.models import PayrollRunId
+from italian_payroll_engine.run.types import PeriodId, RunKind
 from italian_payroll_engine.tax_credit.recovery.models import RecoveryPlan
+from italian_payroll_engine.withholding.schedule.models import (
+    WithholdingSchedule,
+    WithholdingSlot,
+)
 
 
 def test_other_opening_year_reports_tax_year_feature_and_guidance() -> None:
@@ -32,6 +38,15 @@ def test_other_opening_year_reports_tax_year_feature_and_guidance() -> None:
 
     assert error.value.feature == "tax_year"
     assert str(error.value) == expected
+
+
+def test_schedule_in_another_year_reports_tax_year_feature() -> None:
+    """A schedule must belong to the payment's tax year."""
+    payment = PaymentId(PayrollRunId(2025, 6, RunKind.REGULAR), date(2025, 6, 27))
+    schedule = WithholdingSchedule(2025, (WithholdingSlot(payment),))
+    with pytest.raises(InvalidInputError) as error:
+        validate_tax_year(PeriodId(2026, 6), date(2026, 6, 27), PeriodState(), schedule)
+    assert error.value.feature == "tax_year"
 
 
 def test_future_obligation_reports_tax_year_feature_and_origin() -> None:

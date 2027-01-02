@@ -33,9 +33,9 @@ Where a test goes depends on what it does, never on why it was written:
 wrong folder does not pass.
 
 Mutation testing is a measure, not a folder: a campaign changes the code on
-purpose and counts the changes that no test notices. Until every module reaches
-its minimum score with its unit tests alone, the tests that calculate a payslip
-count too (`[tool.mutmut]` in `pyproject.toml`).
+purpose and counts the changes that no unit test notices. Every module must reach
+the minimum score with its unit tests alone: a payslip would say that something
+broke, not where.
 
 A behaviour of a module is asserted once:
 `scripts/quality/test_tree/duplicate/check.py` fails on two tests that are copies.

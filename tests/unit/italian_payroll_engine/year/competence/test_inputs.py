@@ -11,11 +11,15 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.apprentice.inputs import Apprentice
+from italian_payroll_engine.employment.change.inputs import EmploymentChange
 from italian_payroll_engine.employment.inputs import Employment, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent, ReinstatementBackpayEvent
 from italian_payroll_engine.period.inputs import PeriodFacts
 from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan, _a_date
 from tests.knowledge.italian_payroll_engine.builders_configuration import (
     RESIDENT_ALGHERO,
@@ -111,6 +115,12 @@ def test_the_facts_of_a_plan_cannot_be_changed() -> None:
     assert plan.facts_for(PayrollRun.regular(2026, 3)) is facts
     assert plan.facts_for(PayrollRun.regular(2026, 4)) is plan.default_facts
     assert dict(plan.facts_by_run) == {"2026-03-regular": facts}
+    event = AbsenceEvent(date(2026, 3, 9), Decimal(8), hourly_rate=Decimal(10))
+    updated = plan.with_events(3, event)
+    assert updated.facts_for(PayrollRun.regular(2026, 3)) == replace(
+        facts, events=(event,)
+    )
+    assert plan.facts_for(PayrollRun.regular(2026, 3)) is facts
 
 
 def test_a_copied_plan_keeps_its_runs() -> None:
@@ -132,19 +142,35 @@ def test_reinstatement_cannot_be_paid_twice_across_runs() -> None:
     second = ReinstatementBackpayEvent(
         date(2026, 4, 10), date(2026, 2, 28), date(2026, 3, 31)
     )
-    with pytest.raises(InvalidInputError, match="overlaps"):
+    with pytest.raises(InvalidInputError, match="overlaps") as error:
         CompetenceYearPlan(
             year=2026,
             employment=_EMPLOYMENT,
             employer=_EMPLOYER,
             periods={3: PeriodFacts(events=(first,)), 4: PeriodFacts(events=(second,))},
         )
+    assert error.value.field == "CompetenceYearPlan.periods"
+    assert error.value.feature == "competence_year_plan"
 
 
-def test_a_plan_of_year_9999_is_rejected() -> None:
-    """Its December could be paid in 10000, which is not a date."""
-    with pytest.raises(InvalidInputError):
-        CompetenceYearPlan(year=9999, employment=_EMPLOYMENT, employer=_EMPLOYER)
+@pytest.mark.parametrize("year_value", [1969, 9999])
+def test_year_outside_supported_range_is_rejected(year_value: int) -> None:
+    """The supported years run from 1970 through 9998.
+
+    A plan of 9999 could pay its December in 10000, which is not a date.
+    """
+    with pytest.raises(InvalidInputError) as error:
+        CompetenceYearPlan(year=year_value, employment=_EMPLOYMENT, employer=_EMPLOYER)
+    assert error.value.field == "CompetenceYearPlan.year"
+    assert error.value.feature == "competence_year_plan"
+
+
+def test_first_supported_year_is_accepted() -> None:
+    """1970 is the inclusive lower year boundary."""
+    assert (
+        CompetenceYearPlan(year=1970, employment=_EMPLOYMENT, employer=_EMPLOYER).year
+        == 1970
+    )
 
 
 def test_non_date_rejection_identifies_field_and_feature() -> None:
@@ -178,3 +204,110 @@ def test_events_in_default_facts_explain_where_to_put_them() -> None:
         "default_facts must carry no event: it applies to every run "
         "without an entry in periods; put events in periods"
     )
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("employment", None),
+        ("employer", None),
+        ("prior_year", None),
+        ("default_facts", None),
+        ("current_year", 1),
+        ("calendar_override", 1),
+        ("opening_state", 1),
+        ("payment_day", 0),
+        ("payment_day", 29),
+        ("periods", {1: None}),
+        ("periods", {13: PeriodFacts()}),
+        ("employment_changes", [EmploymentChange(date(2025, 1, 1), level_code="3")]),
+    ],
+)
+def test_invalid_plan_fields_identify_context(name: str, value: object) -> None:
+    """Invalid values identify the field and the plan feature."""
+    kwargs: dict[str, object] = {
+        "year": 2026,
+        "employment": _EMPLOYMENT,
+        "employer": _EMPLOYER,
+    }
+    kwargs[name] = value
+    with pytest.raises(InvalidInputError) as error:
+        CompetenceYearPlan(**kwargs)  # type: ignore[arg-type]
+    assert error.value.field is not None
+    assert error.value.field.startswith(f"CompetenceYearPlan.{name}")
+    expected_feature = (
+        "employment_change" if name == "employment_changes" else "competence_year_plan"
+    )
+    assert error.value.feature == expected_feature
+
+
+def test_payment_day_one_is_accepted() -> None:
+    """The first day is included in the documented range 1-28."""
+    assert _plan({}, payment_day=1).payment_for(
+        PayrollRun.regular(2026, 3)
+    ).payment_date == date(2026, 3, 1)
+
+
+def test_employment_changes_are_copied_to_a_tuple() -> None:
+    """A caller's mutable list cannot change the plan's changes."""
+    changes = [EmploymentChange(date(2026, 3, 1), level_code="3")]
+    plan = CompetenceYearPlan(
+        year=2026,
+        employment=_EMPLOYMENT,
+        employer=_EMPLOYER,
+        employment_changes=changes,  # type: ignore[arg-type]
+    )
+    changes.clear()
+    assert plan.employment_changes == (
+        EmploymentChange(date(2026, 3, 1), level_code="3"),
+    )
+
+
+@pytest.mark.parametrize(
+    ("start", "service", "accepted"),
+    [
+        (date(2026, 3, 1), date(2026, 3, 1), True),
+        (date(2026, 3, 1), date(2026, 4, 1), False),
+        (date(2025, 1, 1), date(2026, 2, 1), False),
+        (date(2027, 1, 1), date(2027, 1, 1), True),
+    ],
+)
+def test_seniority_is_validated_at_first_employment_month(
+    start: date, service: date, accepted: bool
+) -> None:
+    """The first run is January for existing employment, otherwise the hire month."""
+    employment = replace(
+        _EMPLOYMENT,
+        employment_period=EmploymentPeriod(start),
+        seniority=SeniorityFact.since(service, SenioritySource.EMPLOYER_RECORDS),
+    )
+    if accepted:
+        assert (
+            CompetenceYearPlan(
+                year=2026, employment=employment, employer=_EMPLOYER
+            ).employment
+            == employment
+        )
+    else:
+        with pytest.raises(InvalidInputError):
+            CompetenceYearPlan(year=2026, employment=employment, employer=_EMPLOYER)
+
+
+def test_with_events_rejects_a_run_from_another_year() -> None:
+    """The invalid run is identified as the with_events argument."""
+    with pytest.raises(InvalidInputError) as error:
+        _plan({}).with_events("2025-03-regular")
+    assert error.value.field == "CompetenceYearPlan.with_events"
+
+
+def test_apprentice_months_start_at_hire_in_the_plan_year() -> None:
+    """A March hire has completed one month by April."""
+    employment = replace(
+        _EMPLOYMENT,
+        contract_type=Apprentice(months_elapsed=0),
+        employment_period=EmploymentPeriod(date(2026, 3, 1)),
+    )
+    plan = CompetenceYearPlan(year=2026, employment=employment, employer=_EMPLOYER)
+    result = plan.employment_for(PayrollRun.regular(2026, 4), date(2026, 4, 28))
+    assert isinstance(result.contract_type, Apprentice)
+    assert result.contract_type.months_elapsed == 1

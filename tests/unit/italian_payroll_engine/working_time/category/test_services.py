@@ -46,8 +46,13 @@ from italian_payroll_engine.working_time.inputs import (
 )
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from italian_payroll_engine.working_time.results import WorkResolution
+from italian_payroll_engine.working_time.tfr.models import (
+    SupplementTfr,
+    SupplementTfrRule,
+)
 from italian_payroll_engine.working_time.tfr.rules import TfrShare
 from tests.unit.italian_payroll_engine.working_time.category.builders import (
+    LATERIZI,
     SUNDAY,
     TERME,
     WEEKDAY,
@@ -104,6 +109,38 @@ def test_a_supplement_that_differs_is_zero(
     (decision,) = found.decisions
     assert decision.capability == capability
     assert decision.amount == 0
+
+
+def test_regular_holiday_hours_remain_in_tfr_without_the_category_premium() -> None:
+    """Laterizi D: 1,895.11 / 174 x 8 rounds to 87.13 of ordinary holiday pay.
+
+    Under an agreement that counts non-occasional premiums, the separately
+    paid hours of this regular holiday event count even without its premium.
+    """
+    event = HolidayWorkEvent(
+        SUNDAY, hours=_D(8), kind=HolidayWorkKind.HOLIDAY, regular=True
+    )
+    hourly = hourly_terms(context(LATERIZI, "D", event))
+    assert hourly.ccnl is not None
+    work = hourly.ccnl.work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    provenance = work.time_supplements.hourly_base_provenance
+    assert provenance is not None
+    rule = SupplementTfrRule(
+        overtime=SupplementTfr.EXCLUDED,
+        premiums=SupplementTfr.IF_REGULAR,
+        provenance=provenance,
+    )
+    ccnl = hourly.ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"supplement_tfr": rule})}
+    )
+
+    found = resolve_worked_event(event, CCNLOvertimeBands(), replace(hourly, ccnl=ccnl))
+
+    assert found.event == replace(event, supplement_amount=_D(0))
+    assert found.apart == _D("87.13")
+    assert found.tfr == TfrShare(included=_D("87.13"))
 
 
 @pytest.mark.parametrize("both", [True, False])
@@ -223,8 +260,8 @@ def test_the_terms_are_those_of_the_run_without_a_question() -> None:
 
 @pytest.mark.parametrize("count", [1, 2])
 def test_the_terms_of_a_category_replace_those_of_the_run(count: int) -> None:
-    """Use the first of the equally paid categories and keep other run terms."""
-    bands, hourly = _open("0.1", "0.1")
+    """Use the first category: the stated hour plus 10% on that same base."""
+    bands, hourly = _open("0.1", "0.1", premium_base=None)
     hourly = replace(hourly, by_category=hourly.by_category[:count])
 
     found = premium_terms(_STATED, bands, hourly)
@@ -233,6 +270,10 @@ def test_the_terms_of_a_category_replace_those_of_the_run(count: int) -> None:
     assert found[0].bands == hourly.by_category[0].overtime
     assert found[0].bank_share == bands.bank_share
     assert (found[1].by_category, found[1].level_code) == ((), "1")
+
+    paid = resolve_worked_event(_STATED, bands, hourly)
+    assert paid.event == replace(_STATED, multiplier=_D("1.10"))
+    assert paid.issues == ()
 
 
 def test_category_terms_replace_unstated_roles() -> None:
@@ -254,9 +295,15 @@ def test_resolved_clears_run_bands_before_pricing_ordinary_hours() -> None:
         _STATED, replace(bands, bands=hourly.by_category[0].overtime), hourly
     )
     assert resolved.event == replace(_STATED, multiplier=_D(1))
-    assert [issue.code for issue in resolved.issues] == [_CODE]
+    (issue,) = resolved.issues
+    assert (issue.code, issue.capability, issue.fact) == (_CODE, "overtime", "category")
+    assert issue.status is CalculationStatus.INCOMPLETE
     (decision,) = resolved.decisions
     assert decision.amount == _D(20)
+    assert decision.status is CalculationStatus.INCOMPLETE
+    assert decision.capability == "overtime"
+    assert decision.rule == f"{hourly.ruleset}:work_rules.time_supplements"
+    assert decision.inputs == {"category": "not_stated"}
 
 
 @pytest.mark.parametrize(

@@ -169,8 +169,11 @@ def test_the_larger_part_enters_the_tfr_base(
 @pytest.mark.parametrize("terms", [None, _terms("4", ccnl_tfr=None)])
 def test_no_tfr_rule_is_a_missing_rule(terms: TravelTerms | None) -> None:
     """Neither the event nor the CCNL: the run does not guess."""
-    with pytest.raises(MissingRuleError, match="states no TFR rule"):
+    with pytest.raises(MissingRuleError, match="states no TFR rule") as caught:
         tfr_part(_trip(tfr_base=None), terms, Decimal(1), Decimal(1))
+    assert caught.value.as_of == _trip().event_date
+    assert caught.value.feature == _FEATURE
+    assert caught.value.remediation
 
 
 def test_the_average_gives_half_a_month() -> None:

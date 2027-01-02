@@ -70,8 +70,9 @@ class TestFrozensetOf:
     @pytest.mark.parametrize("value", [{"a"}, ["a"], ("a",), None], ids=repr)
     def test_rejects_a_mutable_set_and_sequences(self, value: object) -> None:
         """The input is immutable: a set is rejected like a list."""
-        with pytest.raises(InvalidInputError, match="a frozenset"):
+        with pytest.raises(InvalidInputError, match="a frozenset") as raised:
             frozenset_of(value, "s", _text, feature=_FEATURE)
+        assert str(raised.value) == f"s must be a frozenset; got {value!r}"
 
     def test_reports_the_invalid_element(self) -> None:
         """An element is reported by its value."""

@@ -29,4 +29,9 @@ def test_the_role_table_is_noticed_only_when_the_roles_are_not_stated(
     found = _table_notices(rules, terms, _DAY)
 
     assert len(found) == notices
-    assert all("'oreficeria'" in issue.message for issue in found)
+    for issue in found:
+        assert issue.code == "piecework_other_minimum"
+        assert issue.capability == "piecework"
+        assert issue.blocks is False
+        assert "'oreficeria'" in issue.message
+        assert "1.30%" in issue.message

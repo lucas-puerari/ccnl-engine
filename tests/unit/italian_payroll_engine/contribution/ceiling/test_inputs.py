@@ -64,17 +64,25 @@ def test_option_defaults_to_false() -> None:
 
 
 @pytest.mark.parametrize(
-    "kwargs",
+    ("kwargs", "field"),
     [
-        pytest.param({"first_enrolled_on": "1996-01-01"}, id="raw-date"),
+        pytest.param(
+            {"first_enrolled_on": "1996-01-01"},
+            "ContributionHistory.first_enrolled_on",
+            id="raw-date",
+        ),
         pytest.param(
             {"first_enrolled_on": date(1996, 1, 1), "contributory_option": "yes"},
+            "ContributionHistory.contributory_option",
             id="raw-option",
         ),
     ],
 )
-def test_rejects_values_of_the_wrong_type(kwargs: dict[str, object]) -> None:
+def test_rejects_values_of_the_wrong_type(
+    kwargs: dict[str, object], field: str
+) -> None:
     """A raw value in place of a date or a bool fails at construction."""
     with pytest.raises(InvalidInputError, match="must be") as raised:
         ContributionHistory(**kwargs)  # type: ignore[arg-type]
     assert raised.value.feature == "contribution_history"
+    assert raised.value.field == field

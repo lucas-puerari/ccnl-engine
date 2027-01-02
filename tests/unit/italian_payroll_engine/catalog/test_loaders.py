@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import cast
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.models import model_window
 from italian_payroll_engine.catalog.loaders import (
+    CcnlId,
+    ContractSummary,
     Jurisdiction,
+    _verify_payload,
+    contract_summary,
     get_ccnl,
     load_ccnl,
     municipalities,
@@ -15,9 +21,77 @@ from italian_payroll_engine.catalog.loaders import (
     resolve_contract,
     search_ccnls,
 )
-from italian_payroll_engine.errors import InvalidInputError, UnknownCcnlError
+from italian_payroll_engine.errors import (
+    DataIntegrityError,
+    InvalidInputError,
+    UnknownCcnlError,
+)
 from italian_payroll_engine.surtax.jurisdiction.types import REGION_CODES
 from italian_payroll_engine.surtax.loaders import load_surtax_rules
+
+
+@pytest.mark.parametrize(
+    "slug", ["agenzie-viaggio-fiavet", "lavoro-domestico-convivente"]
+)
+def test_summary_preserves_contract_fields(slug: str) -> None:
+    """The summary exposes the validated contract's metadata and validity."""
+    contract = load_ccnl(slug)
+    meta = contract.meta
+    expected = ContractSummary(
+        ccnl_id=CcnlId(meta.ccnl_id),
+        name=meta.name,
+        cnel_code=meta.cnel_code,
+        family=meta.family.id,
+        readiness=contract.verification.readiness,
+        validity=model_window(contract),
+        withholding_agent=meta.withholding_agent,
+        sources=tuple(meta.sources),
+    )
+    assert contract_summary(contract) == expected
+
+
+def test_verify_payload_rejects_bad_hash_and_provenance() -> None:
+    """Both integrity checks reject invalid data and identify its file."""
+    for payload in (
+        {"ruleset": {"source_hash": "incorrect"}},
+        {"provenance": {"status": "verified"}},
+    ):
+        with pytest.raises(DataIntegrityError, match=r"example\.json"):
+            _verify_payload(payload, "example.json")
+
+
+def test_resolve_unknown_suggests_case_insensitive_slug_or_name() -> None:
+    """Unknown identifiers retain their spelling and suggest either kind of match."""
+    first = get_ccnl("agenzie-viaggio-fiavet")
+    second = get_ccnl("turismo-federalberghi")
+    for query, expected in (
+        ("FIAVET", ("agenzie-viaggio-fiavet",)),
+        ("VIAGGIO E TURISMO", ("agenzie-viaggio-fiavet",)),
+        ("no-match-xyz", ()),
+    ):
+        with pytest.raises(UnknownCcnlError) as exc:
+            resolve_contract((first, second), query)
+        assert exc.value.ccnl_id == query
+        assert exc.value.suggestions == expected
+
+
+def test_resolve_limits_suggestions_to_five() -> None:
+    """At most five matching identifiers are suggested in input order."""
+    base = get_ccnl("agenzie-viaggio-fiavet")
+    candidates = tuple(
+        replace(base, ccnl_id=CcnlId(f"sample-{i}"), name="Other") for i in range(6)
+    )
+    with pytest.raises(UnknownCcnlError) as exc:
+        resolve_contract(candidates, "sample")
+    assert exc.value.suggestions == tuple(f"sample-{i}" for i in range(5))
+
+
+def test_resolve_invalid_identifier_has_structured_error() -> None:
+    """Resolve validates the identifier with its field and feature."""
+    with pytest.raises(InvalidInputError) as exc:
+        resolve_contract((), cast("str", None))
+    assert exc.value.field == "ccnl_id"
+    assert exc.value.feature == "catalog"
 
 
 def test_unique_code_resolves_its_contract() -> None:

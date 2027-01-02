@@ -399,13 +399,33 @@ def test_apprentice_increment_applies_even_without_an_ordinary_category_amount(
     assert run_seniority(ctx).increments is True
 
 
-def test_past_training_duration_is_not_needed_without_an_ordinary_increment(
+@pytest.mark.parametrize(
+    ("category", "apprenticeship_months", "missing"),
+    [
+        pytest.param(WorkerCategory.OPERAIO, None, False, id="no-eligible-increment"),
+        pytest.param(WorkerCategory.IMPIEGATO, None, True, id="credit-unconfirmed"),
+        pytest.param(WorkerCategory.IMPIEGATO, 0, False, id="no-training-confirmed"),
+    ],
+)
+def test_past_training_duration_is_needed_only_for_unconfirmed_credit(
     category_agreement: CCNL,
+    category: WorkerCategory,
+    apprenticeship_months: int | None,
+    missing: bool,
 ) -> None:
-    """A permanent operaio cannot use either the clerk or the apprentice rate."""
-    ctx = _context(_postal_worker(WorkerCategory.OPERAIO), agreement=category_agreement)
+    """Only a worker eligible for half credit needs to state past training."""
+    worker = replace(
+        _postal_worker(category),
+        seniority=SeniorityFact(
+            24,
+            date(2026, 6, 1),
+            SenioritySource.PAYSLIP,
+            apprenticeship_months=apprenticeship_months,
+        ),
+    )
+    ctx = _context(worker, agreement=category_agreement)
 
-    assert run_seniority(ctx).apprenticeship_missing is False
+    assert run_seniority(ctx).apprenticeship_missing is missing
 
 
 def test_missing_category_issue_keeps_the_seniority_capability_and_citation() -> None:
@@ -441,29 +461,202 @@ def uncited_agreement() -> CCNL:
     )
 
 
-def test_run_has_no_source_when_seniority_rules_are_uncited(
-    uncited_agreement: CCNL,
+@pytest.mark.parametrize("cited", [True, False], ids=["cited", "uncited"])
+def test_decision_carries_the_agreement_seniority_citation(
+    uncited_agreement: CCNL, cited: bool
 ) -> None:
-    """A rule without provenance can still produce a seniority run."""
-    ctx = _context(commercio_l4(), agreement=uncited_agreement)
+    """Carry the Art. 205 location from the rule; omit it for an uncited rule."""
+    agreement = load_ccnl(_COMMERCIO) if cited else uncited_agreement
+    published = load_ccnl(_COMMERCIO).parameters.seniority_increments.provenance
+    assert published is not None
+    expected = published.location if cited else None
+    ctx = _context(commercio_l4(), agreement=agreement)
+    run = run_seniority(ctx)
 
-    assert run_seniority(ctx).source is None
+    assert run.source == expected
+    assert seniority_decision(ctx, run).source == expected
 
 
-def test_decision_without_a_ruleset_uses_the_competence_year(
-    uncited_agreement: CCNL,
+@pytest.mark.parametrize("versioned", [True, False], ids=["ruleset", "year"])
+def test_decision_uses_the_ruleset_version_or_falls_back_to_the_competence_year(
+    uncited_agreement: CCNL, versioned: bool
 ) -> None:
-    """A custom agreement with no ruleset version is recorded under the run year."""
-    ctx = _context(commercio_l4(), agreement=uncited_agreement)
+    """Prefer the agreement's version to the run year when both are available."""
+    agreement = load_ccnl(_COMMERCIO) if versioned else uncited_agreement
+    ruleset = load_ccnl(_COMMERCIO).ruleset
+    assert ruleset is not None
+    expected = ruleset.version if versioned else "2026"
+    ctx = _context(commercio_l4(), agreement=agreement)
 
-    assert seniority_decision(ctx, run_seniority(ctx)).rule_version == "2026"
+    assert seniority_decision(ctx, run_seniority(ctx)).rule_version == expected
 
 
-def test_decision_serializes_gated_allowance_codes_as_a_comma_separated_list() -> None:
-    """Two gated allowance codes are preserved in order, separated by one comma."""
+@pytest.mark.parametrize(
+    ("fact", "status", "amount"),
+    [
+        pytest.param(
+            SeniorityFact(37, date(2026, 6, 1), SenioritySource.PAYSLIP),
+            CalculationStatus.FINAL,
+            Decimal("20.66"),
+            id="one-triennial-increment",
+        ),
+        pytest.param(None, CalculationStatus.PROVISIONAL, None, id="unknown-service"),
+    ],
+)
+def test_decision_publishes_only_a_determined_amount(
+    fact: SeniorityFact | None, status: CalculationStatus, amount: Decimal | None
+) -> None:
+    """Commercio art. 205: 37 months pays one level-4 increment of EUR 20.66."""
+    worker = replace(commercio_l4(EmploymentPeriod(date(2023, 5, 1))), seniority=fact)
+    ctx = _context(worker)
+
+    decision = seniority_decision(ctx, run_seniority(ctx))
+
+    assert (decision.status, decision.amount) == (status, amount)
+
+
+@pytest.mark.parametrize(
+    ("run", "expected"),
+    [
+        pytest.param(
+            replace(
+                _run(
+                    fact=SeniorityFact(
+                        30,
+                        date(2026, 5, 1),
+                        SenioritySource.PAYSLIP,
+                        apprenticeship_months=0,
+                    ),
+                    gated=("PREMIO_5", "PREMIO_10"),
+                ),
+                months=31,
+            ),
+            {
+                "months": "30",
+                "as_of": "2026-05-01",
+                "source": "payslip",
+                "months_at_run": "31",
+                "apprenticeship_months": "0",
+                "increments_apply": "true",
+                "gated_allowances": "PREMIO_5,PREMIO_10",
+            },
+            id="reported-and-aged-service",
+        ),
+        pytest.param(
+            _run(),
+            {
+                "months": "30",
+                "as_of": "2026-06-01",
+                "source": "payslip",
+                "months_at_run": "30",
+                "apprenticeship_months": "none",
+                "increments_apply": "true",
+                "gated_allowances": "none",
+            },
+            id="unknown-training",
+        ),
+        pytest.param(
+            _run(fact=None, increments=False),
+            {
+                "months": "none",
+                "as_of": "none",
+                "source": "none",
+                "months_at_run": "none",
+                "apprenticeship_months": "none",
+                "increments_apply": "false",
+                "gated_allowances": "none",
+            },
+            id="unknown-service",
+        ),
+    ],
+)
+def test_decision_serializes_seniority_inputs(
+    run: RunSeniority, expected: dict[str, str]
+) -> None:
+    """Keep the reported and aged service distinct, including zero and unknown."""
     ctx = _context(commercio_l4())
-    run = _run(gated=("PREMIO_5", "PREMIO_10"))
 
-    assert (
-        seniority_decision(ctx, run).inputs["gated_allowances"] == "PREMIO_5,PREMIO_10"
+    assert seniority_decision(ctx, run).inputs == expected
+
+
+@pytest.mark.parametrize(
+    ("hired", "adjustment", "missing"),
+    [
+        pytest.param(date(2019, 6, 1), None, True, id="paid-unconfirmed-step"),
+        pytest.param(date(2019, 6, 1), 0, False, id="confirmed-step"),
+        pytest.param(date(2020, 6, 1), None, False, id="step-not-yet-payable"),
+    ],
+)
+def test_assessment_is_needed_only_for_a_paid_unconfirmed_step(
+    hired: date, adjustment: int | None, missing: bool
+) -> None:
+    """Tecnologi art. 6: the six-year step is paid from the following January."""
+    ctx = _context(
+        Employment(
+            ccnl_id="universita-tecnologi-aran",
+            level_code="TECNOLOGO",
+            contract_type=Permanent(),
+            employment_period=EmploymentPeriod(hired),
+            seniority=SeniorityFact(
+                0,
+                hired,
+                SenioritySource.EMPLOYER_RECORDS,
+                step_months_adjustment=adjustment,
+            ),
+        )
     )
+
+    assert run_seniority(ctx).assessment_missing is missing
+
+
+@pytest.mark.parametrize(
+    ("hired", "missing"),
+    [(date(2015, 12, 31), True), (date(2016, 1, 1), False)],
+    ids=["in-service-when-frozen", "hired-after-freeze"],
+)
+def test_run_identifies_the_worker_with_unstated_frozen_increments(
+    hired: date, missing: bool
+) -> None:
+    """FISM art. 44: ask staff in service at the freeze what they kept."""
+    ctx = _context(
+        Employment(
+            ccnl_id="scuole-materne-fism",
+            level_code="IV",
+            category=WorkerCategory.IMPIEGATO,
+            contract_type=Permanent(),
+            employment_period=EmploymentPeriod(hired),
+        )
+    )
+
+    run = run_seniority(ctx)
+
+    assert run.category is WorkerCategory.IMPIEGATO
+    assert run.frozen_missing is missing
+
+
+@pytest.mark.parametrize(
+    ("roles", "gated"),
+    [
+        pytest.param(frozenset(), (), id="without-role"),
+        pytest.param(
+            frozenset({"specific_legacy_midwife"}),
+            ("SPECIFIC_LEGACY_MIDWIFE",),
+            id="legacy-midwife",
+        ),
+    ],
+)
+def test_run_lists_only_gated_allowances_for_held_roles(
+    roles: frozenset[str], gated: tuple[str, ...]
+) -> None:
+    """AIOP-ARIS D1: the eight-year allowance is gated for legacy midwives only."""
+    ctx = _context(
+        Employment(
+            ccnl_id="sanita-privata-aiop-aris",
+            level_code="D1",
+            contract_type=Permanent(),
+            employment_period=EmploymentPeriod(date(2000, 1, 1)),
+            roles=roles,
+        )
+    )
+
+    assert run_seniority(ctx).gated == gated
