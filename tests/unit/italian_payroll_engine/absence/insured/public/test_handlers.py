@@ -8,13 +8,20 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.absence.insured.handlers import _handle_maternity_leave
+from italian_payroll_engine.absence.insured.permit.handlers import (
+    _handle_disability_permit,
+)
 from italian_payroll_engine.absence.insured.permit.inputs import InsuredPermitKind
 from italian_payroll_engine.absence.insured.public.handlers import (
+    by_payer,
     handle_public_permit,
     handle_public_span,
     handle_public_violence,
 )
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
+from italian_payroll_engine.absence.insured.public.rules import PublicPayer
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     DisabilityPermitEvent,
@@ -28,9 +35,13 @@ from italian_payroll_engine.pay_item.models import (
     AbsenceIntegrationItem,
 )
 from tests.unit.italian_payroll_engine.absence.insured.public.builders import (
+    NURSING,
     WEEK,
     clause,
+    context,
+    excluding,
     no_hourly_base,
+    posted,
     run_handler,
 )
 
@@ -166,6 +177,8 @@ def test_a_day_and_two_hours_keep_their_own_units(
     assert (debit.amount, credit.amount) == (_DAY + hourly, (_DAY + hourly) * share)
     assert debit.absence_days == (3 if priced or share == 1 else 1)
     assert credit.absence_days == 1
+    (decision,) = effect.decisions
+    assert decision.source == clause(leave).provenance.location
     if priced:
         assert not effect.issues
     else:
@@ -176,8 +189,13 @@ def test_a_day_and_two_hours_keep_their_own_units(
             leave.value,
             not whole,
         )
-        (decision,) = effect.decisions
+        assert issue.message.startswith("2 hours") is whole
         assert decision.inputs["hours_not_priced"] == 2
+        assert (decision.status, decision.reason_code) == (
+            (CalculationStatus.FINAL, "public_leave_hours_paid_whole")
+            if whole
+            else (CalculationStatus.INCOMPLETE, "public_leave_hours_unpriced")
+        )
 
 
 @pytest.mark.parametrize("count", [2, 3])
@@ -258,3 +276,154 @@ def test_the_first_excess_day_is_refused(
         if field.startswith("Disability")
         else "gender_violence_leave"
     )
+
+
+_TWO_HOURS = (LeaveHours(WEEK[1], Decimal(2)),)
+
+
+@pytest.mark.parametrize(
+    ("handle", "event", "leave", "deducted", "paid"),
+    [
+        (handle_public_span, _MATERNITY, PublicLeave.MATERNITY, "88.40", "85.02"),
+        (handle_public_span, _PATERNITY, PublicLeave.PATERNITY, "88.40", "85.02"),
+        (
+            handle_public_permit,
+            DisabilityPermitEvent(WEEK[:1], hours=_TWO_HOURS),
+            PublicLeave.DISABILITY_PERMITS,
+            "117.86",
+            "113.35",
+        ),
+        (
+            handle_public_violence,
+            GenderViolenceLeaveEvent(WEEK[:1], _TWO_HOURS),
+            PublicLeave.GENDER_VIOLENCE,
+            "117.86",
+            "113.35",
+        ),
+    ],
+)
+def test_an_allowance_not_paid_stays_deducted(
+    handle: Callable[..., EventEffect],
+    event: object,
+    leave: PublicLeave,
+    deducted: str,
+    paid: str,
+) -> None:
+    """87.79 of 2,298.21 is 3.38 of a day of 88.40 and 1.13 of 29.46 for two hours.
+
+    The TFS and the credit fund lose nothing: the leave is paid whole.
+    """
+    effect = run_handler(handle, event, clause(leave, not_paid=excluding(NURSING)))
+
+    assert [str(item.amount) for item in effect.items] == [deducted, paid]
+    assert effect.tfr_delta == effect.figurative_pay == 0
+    assert not effect.issues
+
+
+@pytest.mark.parametrize(
+    ("handle", "event", "leave", "code"),
+    [
+        (
+            handle_public_permit,
+            DisabilityPermitEvent((), hours=_TWO_HOURS),
+            PublicLeave.DISABILITY_PERMITS,
+            "disability_permit_hours_underived",
+        ),
+        (
+            handle_public_violence,
+            GenderViolenceLeaveEvent((), _TWO_HOURS),
+            PublicLeave.GENDER_VIOLENCE,
+            "gender_violence_hours_underived",
+        ),
+    ],
+)
+def test_hours_without_a_price_are_not_whole_with_an_allowance_not_paid(
+    handle: Callable[..., EventEffect], event: object, leave: PublicLeave, code: str
+) -> None:
+    """The hours cost the worker the allowance: without a price the run blocks."""
+    rule = clause(leave, not_paid=excluding(NURSING))
+
+    effect = run_handler(handle, event, rule, ctx=no_hourly_base())
+
+    assert [(issue.code, issue.blocks) for issue in effect.issues] == [(code, True)]
+
+
+@pytest.mark.parametrize(
+    ("private", "public", "event"),
+    [
+        (_handle_disability_permit, handle_public_permit, _PERMIT),
+        (_handle_maternity_leave, handle_public_span, _MATERNITY),
+    ],
+)
+def test_the_administration_pays_what_inps_pays_elsewhere(
+    private: Callable[..., EventEffect],
+    public: Callable[..., EventEffect],
+    event: object,
+) -> None:
+    """The nurse keeps her 88.40; the clerk of a shop has the INPS item."""
+    handle = by_payer(private, public)
+    shop = context("commercio-confcommercio", "4")
+
+    paid = handle(event, context())
+    insured = handle(event, shop)
+
+    assert [str(item.amount) for item in paid.items] == [str(_DAY)] * 2
+    assert "maternity_item" in {item.kind for item in insured.items}
+    assert posted(insured) == posted(private(event, shop))
+
+
+@pytest.mark.parametrize(
+    ("handle", "event", "leave"),
+    [
+        (handle_public_span, _PATERNITY, PublicLeave.PATERNITY),
+        (handle_public_permit, _PERMIT, PublicLeave.DISABILITY_PERMITS),
+        (handle_public_violence, _VIOLENCE, PublicLeave.GENDER_VIOLENCE),
+    ],
+)
+def test_a_leave_of_march_is_refused_in_april(
+    handle: Callable[..., EventEffect], event: object, leave: PublicLeave
+) -> None:
+    """The error names the leave, so the caller knows which event to move."""
+    with pytest.raises(InvalidInputError) as error:
+        run_handler(handle, event, clause(leave), ctx=context(month=4))
+
+    assert (error.value.feature, error.value.field) == (
+        leave.value,
+        type(event).__name__,
+    )
+
+
+def test_only_the_days_and_hours_of_the_month_are_paid() -> None:
+    """31 March is paid, 1 April not; of 2 + 2 + 2 hours, the 4 of March.
+
+    2,298.21 / 156 x 4 is 58.93, and the day is 88.40.
+    """
+    event = GenderViolenceLeaveEvent(
+        (date(2026, 3, 31), date(2026, 4, 1)),
+        tuple(
+            LeaveHours(day, Decimal(2)) for day in (date(2026, 2, 27), WEEK[0], WEEK[1])
+        ),
+    )
+
+    effect = run_handler(
+        handle_public_violence, event, clause(PublicLeave.GENDER_VIOLENCE)
+    )
+
+    assert [str(item.amount) for item in effect.items] == ["147.33"] * 2
+    assert [getattr(item, "absence_days", None) for item in effect.items] == [5, 1]
+
+
+def test_hours_without_a_price_keep_the_notice_on_the_day() -> None:
+    """Both are said: the day is a reading, the hours have no amount."""
+    effect = run_handler(
+        handle_public_permit,
+        DisabilityPermitEvent(WEEK[:1], hours=_TWO_HOURS),
+        clause(PublicLeave.DISABILITY_PERMITS, share=Decimal("0.5")),
+        ctx=no_hourly_base(),
+        public=PublicPayer(day_unsettled=True),
+    )
+
+    assert [issue.code for issue in effect.issues] == [
+        "public_leave_day_unsettled",
+        "disability_permit_hours_underived",
+    ]

@@ -1852,6 +1852,17 @@
       "requirement_ids": [
         "workplace_injury_eligible_accessories"
       ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "reduced_pay",
+      "clause": "Art. 72(8)",
+      "text": 3,
+      "page": 87,
+      "quote": "è ridotto nella stessa\nproporzione della riduzione del trattamento economico",
+      "requirement_ids": [
+        "thirteenth_month_reduced_pay"
+      ]
     }
   ],
   "exclusions": [

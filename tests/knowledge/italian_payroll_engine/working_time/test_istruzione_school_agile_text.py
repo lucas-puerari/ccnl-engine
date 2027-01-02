@@ -1,4 +1,4 @@
-"""Payroll checks for the School agreement's formally agile work dates."""
+"""Payroll checks for the formally agile work dates of the education sector."""
 
 from __future__ import annotations
 
@@ -62,3 +62,31 @@ def test_formally_agile_day_rejects_incompatible_claim(event: WorkEvent) -> None
     """Art. 14(3) p. 25: an incompatible claim must be resolved before payment."""
     with pytest.raises(InvalidInputError, match="incompatible with agile work"):
         _march(event)
+
+
+@pytest.mark.parametrize(
+    ("agreement", "level"),
+    [
+        pytest.param(
+            agreement, level, id=agreement, marks=pytest.mark.census(agreement)
+        )
+        for agreement, level in (
+            ("afam-aran", "OPERATORE"),
+            ("universita-aran", "FUNZIONARIO"),
+            ("universita-tecnologi-aran", "TECNOLOGO"),
+            ("enti-ricerca-aran", "VIII"),
+        )
+    ],
+)
+def test_the_common_clause_holds_in_the_other_sections(
+    agreement: str, level: str
+) -> None:
+    """Art. 14(3) p. 25 is in the common part: no overtime on an agile day."""
+    with pytest.raises(InvalidInputError, match="incompatible with agile work"):
+        commercio_run(
+            OvertimeEvent(_DAY, Decimal(1), Decimal(15), Decimal("1.30")),
+            ccnl_id=agreement,
+            level_code=level,
+            employment_period=EmploymentPeriod(date(2026, 1, 1)),
+            facts=PeriodFacts(agile_work_days=(_DAY,)),
+        )

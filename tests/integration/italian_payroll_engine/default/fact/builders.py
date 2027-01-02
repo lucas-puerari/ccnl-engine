@@ -1328,6 +1328,31 @@ def _supplementary_average(average: Decimal | None) -> PeriodInput:
     )
 
 
+def _ferie_allowance(total: Decimal | None) -> PeriodInput:
+    """Return a local authority run of March 2027 with five days of ferie.
+
+    Returns:
+        The run with the allowances of 2026 given, or without them.
+    """
+    run = _shift_average(None)
+    clerk = replace(
+        run.employment,
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset(),
+        weekly_shifts=None,
+    )
+    ferie = LeaveTakenEvent(date(2027, 3, 8), LeaveBucket.FERIE, Decimal(5))
+    return replace(
+        run,
+        run=PayrollRun.regular(2027, 3),
+        payment_date=date(2027, 3, 27),
+        employment=clerk,
+        facts=PeriodFacts(events=(ferie,), prior_year_work_allowances=total),
+    )
+
+
 def _polling_duty(rest: bool | None) -> PeriodInput:
     """Return the March run of a Commercio level 4 at a polling station.
 
@@ -1771,6 +1796,9 @@ def sickness_cases[C](
         ),
         "PeriodFacts.supplementary_average": (
             case(_supplementary_average(Decimal("8.49")), _supplementary_average(None)),
+        ),
+        "PeriodFacts.prior_year_work_allowances": (
+            case(_ferie_allowance(Decimal(1200)), _ferie_allowance(None)),
         ),
         "PeriodFacts.thirteenth_presence_average": (
             case(

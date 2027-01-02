@@ -223,6 +223,8 @@ class CCNLWorkRules(BaseModel):
     ``regular_shift_premiums`` the clause that puts the average premiums of the
     regular shifts in the normal pay (Unimatica arts. 114 and 115);
     ``shift_premiums_on_leave`` the caller-stated average paid on ferie and ROL;
+    ``notice_variable_average`` the yearly award and the daily allowances that the
+    notice indemnity alone holds, on their average (Sanità privata art. 72);
     ``shift_averages`` that of the days not worked, by sub-sector (Chimica art. 10);
     ``higher_duties`` the difference owed for the duties of a higher level;
     ``part_time_pay`` what a part time is paid besides its hours (Chimica art. 3 D).
@@ -307,6 +309,7 @@ class CCNLWorkRules(BaseModel):
     thirteenth_presence_allowances: RuleProvenance | None = None
     deferred_supplementary_work: RuleProvenance | None = None
     shift_premiums_on_leave: RuleProvenance | None = None
+    notice_variable_average: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
     higher_duties_by_role: dict[str, HigherDutiesPay] = Field(default_factory=dict)
     replacement_retention: ReplacementRetention | None = None

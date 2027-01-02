@@ -77,6 +77,12 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("shift_premium_average", request.shift_premium_average, Decimal, True),
         ("supplementary_average", request.supplementary_average, Decimal, True),
         (
+            "prior_year_work_allowances",
+            request.prior_year_work_allowances,
+            Decimal,
+            True,
+        ),
+        (
             "thirteenth_presence_average",
             request.thirteenth_presence_average,
             Decimal,

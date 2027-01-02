@@ -71,6 +71,6 @@ def holiday_rest_pay(
     return WorkResolution(
         paid,
         (decision,),
-        tfr=tfr_share(terms.ccnl, event, amount, None),
+        tfr=tfr_share(terms.ccnl, event, amount, None, hour=amount),
         ordinary_tax=True,
     )

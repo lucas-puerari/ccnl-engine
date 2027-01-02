@@ -57,8 +57,14 @@ from italian_payroll_engine.irpef.prior.rules import conguaglio_intake
 from italian_payroll_engine.leave.services import leave_terms
 from italian_payroll_engine.leave.term.models import TermLeaveDates
 from italian_payroll_engine.pay_item.services import _hours_value
-from italian_payroll_engine.pension_fund.decision.services import pension_terms
+from italian_payroll_engine.pension_fund.decision.services import (
+    pension_terms,
+    with_run_pay,
+)
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.period.context.request.window_terms.services import (
+    window_chains,
+)
 from italian_payroll_engine.period.step.input.projection.services import (
     upcoming_adjustments,
 )
@@ -168,6 +174,11 @@ def variable_events(
             ctx.contract.ccnl,
             ctx.contract.level,
             part_time_ratio(ctx.request) or Decimal(1),
+            request.held_roles,
+            request.seniority,
+            request.level_started_on,
+            request.category,
+            ctx.contract.tctx.pay,
         ),
     )
     return _process_events(events, base_ctx, ctx.run_id, ctx.contract.date_ctx)
@@ -325,7 +336,12 @@ def amounts_input(
         ulteriore_plan=ulteriore,
         installment_run=ctx.installment_run,
         withholding_agent=ctx.withholding_agent,
-        pension=pension_terms(ctx, totals.irpef_base + totals.paid_sick_gap),
+        pension=with_run_pay(
+            ctx,
+            totals,
+            pension_terms(ctx, totals.irpef_base + totals.paid_sick_gap),
+            window_chains(ctx),
+        ),
         contractual_fund=contractual_run(ctx),
         conguaglio=ctx.conguaglio,
         surtax_obligations=ctx.opening.cash.obligations.surtax,

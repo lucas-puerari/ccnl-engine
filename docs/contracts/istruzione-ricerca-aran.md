@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 195 su 198 |
+| **Clausole con risposta** | 197 su 198 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -214,7 +214,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Permessi legge 104 | Art. 15 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Permessi legge 104 | Art. 68 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 45 clausole, 35 calcolate"
+??? note "Indennità, trasferte e rimborsi: 45 clausole, 36 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità ATA | Art. 73 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -249,23 +249,22 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità per sospensione cautelare | Art. 27 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Indennità per sospensione cautelare | Art. 97 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
     | Rimborso spese | Art. 10 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
-    | Rimborso spese | Art. 13 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
+    | Rimborso spese | Art. 13 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Rimborso spese | Art. 139 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Rimborso spese | Art. 36 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Rimborso spese | Art. 64 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
     | Rimborso spese | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Vitto e alloggio (2 clausole) | Art. 21 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
 
-??? note "Fondi, previdenza e welfare: 7 clausole, 6 calcolate"
+??? note "Fondi, previdenza e welfare: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Fondo pensione | Art. 11(2), PDF p. 481 | calcolata |
-    | Fondo pensione | Art. 11(2), PDF p. 481 | non ancora calcolata |
+    | Fondo pensione (2 clausole) | Art. 11(2), PDF p. 481 | calcolata |
     | Fondo pensione | Art. 11(3), PDF p. 481 | calcolata |
     | Fondo pensione | Art. 13(3), PDF p. 482 | calcolata |
     | Fondo pensione | Art. 14(1), PDF p. 482 | calcolata |
     | Fondo pensione | Art. 14(3), PDF p. 482 | calcolata |
-    | Fondo pensione | Art. 16, PDF p. 484 | calcolata, lettura da confermare |
+    | Fondo pensione | Art. 16, PDF p. 484 | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |

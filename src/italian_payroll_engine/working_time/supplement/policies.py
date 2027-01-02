@@ -22,9 +22,11 @@ carry or whose text is unconfirmed; the coverage notes of the CCNL say which.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -186,11 +188,34 @@ class SupplementPay:
         return bool(self.apart) and not unresolved
 
 
-def _day_rate(band: SupplementBand, rate: Decimal, day: dt.date) -> Decimal:
+def _is_holiday(day: dt.date, patron: str | None) -> bool:
+    return f"{day:%m-%d}" == patron or load_national_holidays().is_holiday(day)
+
+
+def _day_rate(
+    band: SupplementBand, rate: Decimal, day: dt.date, patron: str | None
+) -> Decimal:
+    """Return the rate of ``band`` on ``day``, the patron saint day being ``patron``.
+
+    Returns:
+        Zero on a day without premium, the rate of a Sunday, of a holiday on
+        another weekday or of the eve of either when the band has one, else
+        ``rate``.
+    """
     if f"{day:%m-%d}" in band.no_premium_days:
         return Decimal(0)
-    if band.sunday_rate is not None and day.weekday() == _SUNDAY:
+    if day.weekday() == _SUNDAY and band.sunday_rate is not None:
         return band.sunday_rate
+    if (
+        band.holiday_rate is not None
+        and day.weekday() != _SUNDAY
+        and _is_holiday(day, patron)
+    ):
+        return band.holiday_rate
+    if band.eve_rate is not None:
+        after = day + timedelta(days=1)
+        if after.weekday() == _SUNDAY or _is_holiday(after, patron):
+            return band.eve_rate
     return rate
 
 
@@ -216,7 +241,7 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     found = band_for(terms, work, day, getattr(event, "service", None))
     if isinstance(found, str | Unstated):
         reject_underived(field, feature, day, found)
-    band, rate = found[0], _day_rate(*found, day)
+    band, rate = found[0], _day_rate(*found, day, terms.patron_saint_day)
     _check_max_hours(event, band, feature)
     rate = _periodic_rate(event, band, rate, field, feature)
     if band.per_shift:
