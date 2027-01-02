@@ -176,6 +176,38 @@ def test_hourly_visit_requires_employment(employed: tuple[date, date] | None) ->
     )
 
 
+@pytest.mark.parametrize("has_chain", [True, False])
+def test_derived_visit_rate_uses_full_time_fixed_pay(*, has_chain: bool) -> None:
+    """The visit rate uses (1500 base + 50 band + 10 CIA) / 156."""
+    rules = cast(
+        "SickPayRules",
+        SimpleNamespace(
+            ccnl=SimpleNamespace(medical_visit_hourly_divisor=Decimal(156))
+        ),
+    )
+    chain = SimpleNamespace(
+        base=Decimal(1500), seniority=Decimal(50), allowances_total=Decimal(10)
+    )
+    base = Mock(return_value=SimpleNamespace(rate=Decimal(18)))
+    ctx = cast(
+        "_EventHandlerCtx",
+        SimpleNamespace(
+            sickness=SicknessTerms(rules=rules),
+            hourly=SimpleNamespace(chain=chain if has_chain else None, base=base),
+        ),
+    )
+    rate, notices = services._visit_rate(_VISIT, ctx)
+    if has_chain:
+        assert rate == Decimal(10)
+        assert [(i.code, i.blocks) for i in notices] == [
+            ("medical_visit_hourly_rate_reading", False)
+        ]
+        base.assert_not_called()
+    else:
+        assert (rate, notices) == (Decimal(18), ())
+        base.assert_called_once()
+
+
 def test_opt_in_is_only_the_converted_sickness_model() -> None:
     """An absent rule or a leave bank alone does not count towards sickness."""
     assert not services.counts_appointments(SicknessTerms())

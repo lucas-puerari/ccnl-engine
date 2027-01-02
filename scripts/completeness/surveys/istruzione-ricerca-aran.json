@@ -977,7 +977,7 @@
     {
       "id": "medical_leave",
       "variant": "ata_daily",
-      "clause": "Art. 69",
+      "clause": "Art. 69 and Art. 35 c. 1",
       "text": 2,
       "page": 87,
       "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio",
@@ -988,7 +988,7 @@
     {
       "id": "medical_leave",
       "variant": "ata_hourly",
-      "clause": "Art. 69",
+      "clause": "Art. 69 and Art. 35 c. 1",
       "text": 2,
       "page": 87,
       "quote": "non sono assoggettati alla decurtazione del trattamento economico accessorio",
@@ -1593,7 +1593,7 @@
     {
       "id": "sickness",
       "variant": "fixed_term_long",
-      "clause": "Art. 35",
+      "clause": "Art. 35 cc. 3-4, 11",
       "text": 2,
       "page": 56,
       "quote": "per intero nel primo mese di\n   assenza, nella misura del 50% nel secondo e terzo mese",
@@ -1604,7 +1604,7 @@
     {
       "id": "sickness",
       "variant": "fixed_term_short",
-      "clause": "Art. 35",
+      "clause": "Art. 35 cc. 6, 11",
       "text": 2,
       "page": 56,
       "quote": "30\n   giorni annuali per ciascun anno scolastico, retribuiti al 50%",
@@ -1670,7 +1670,7 @@
     {
       "id": "sickness",
       "variant": "service_cause",
-      "clause": "Art. 20",
+      "clause": "Art. 20 cc. 2-3",
       "text": 3,
       "page": 32,
       "quote": "al lavoratore spetta l'intera retribuzione per tutto il\nperiodo",

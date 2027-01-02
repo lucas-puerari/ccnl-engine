@@ -1241,7 +1241,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "96ecf42840550d9e969cfb712c74ccae6bb1b9278d2a1b298a118356a315654e",
+      "source_hash": "64b1e8c23e94b512d66420a4bd12d5618c92dc638def525537c5aea4cc999647",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/istruzione-ricerca-aran.json.gz"
@@ -3858,7 +3858,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "81650d45f888caf42895cf8cfb7c7191c20d85cc1c21b6a3e9ecc0d6010bcd9b",
+      "source_hash": "9299853f2237bee8896a3fe9c0bb7fe0d4cb80512685a8ca6e12235fe6c4971c",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/istruzione-ricerca-aran.json.gz",

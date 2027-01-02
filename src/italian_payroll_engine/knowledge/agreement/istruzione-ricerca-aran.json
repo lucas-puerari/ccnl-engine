@@ -13807,7 +13807,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "96ecf42840550d9e969cfb712c74ccae6bb1b9278d2a1b298a118356a315654e",
+    "source_hash": "64b1e8c23e94b512d66420a4bd12d5618c92dc638def525537c5aea4cc999647",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -15338,7 +15338,29 @@
               ],
               "pay_year_start_month": 9
             }
-          ]
+          ],
+          "excluded_from_counts": {
+            "therapy_days": true,
+            "therapy_in_full": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-scuola-2006-2009-aran",
+                  "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+                  "published_on": "2007-11-29",
+                  "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+                },
+                "page": "28",
+                "section": "Art. 17 c. 9; CCNL 2019-2021 Art. 35 c. 11",
+                "quote": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione."
+              },
+              "transformation": "Certified therapeutic absence dates in excluded_comporto_days are paid in full and not counted."
+            }
+          },
+          "medical_visit_hours_per_day": "6"
         },
         "provenance": {
           "status": "derived",
@@ -15381,7 +15403,32 @@
           },
           "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
         },
-        "first_days_without_accessory_pay": 10
+        "first_days_without_accessory_pay": 10,
+        "medical_visit_hours_limit": "18",
+        "medical_visit_level_codes": [
+          "COLLABORATORE_SCOLASTICO",
+          "OPERATORE",
+          "ASSISTENTE",
+          "FUNZIONARIO_ED_ESPERTO"
+        ],
+        "medical_visit_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2019-2021-istruzione-ricerca-aran",
+              "title": "Contratto Collettivo Nazionale di Lavoro del personale del comparto Istruzione e ricerca, periodo 2019-2021 (testo estratto)",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "85",
+            "section": "Art. 69 cc. 1, 3-7; Art. 35 c. 1",
+            "quote": "Ai dipendenti ATA sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore per anno scolastico"
+          },
+          "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run.",
+          "note": "If the sickness band reduces an hourly visit, use monthly fixed pay / 156 (36 x 52 / 12, 2007 art. 51 c. 1), a declared reading, not the six-hour equivalence for comporto."
+        },
+        "medical_visit_hourly_divisor": "156"
       },
       "school_short_appointment": {
         "carenza_integration_rate": "0.5",
@@ -15393,9 +15440,32 @@
             {
               "seniority_months_from": 0,
               "full_pay_days": 30,
-              "comporto_days": 30
+              "comporto_days": 30,
+              "comporto_year_start_month": 9
             }
-          ]
+          ],
+          "excluded_from_counts": {
+            "therapy_days": true,
+            "therapy_in_full": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-scuola-2006-2009-aran",
+                  "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
+                  "published_on": "2007-11-29",
+                  "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+                },
+                "page": "28",
+                "section": "Art. 17 c. 9; CCNL 2019-2021 Art. 35 c. 11",
+                "quote": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione."
+              },
+              "transformation": "Certified therapeutic absence dates in excluded_comporto_days are paid in full and not counted."
+            }
+          },
+          "medical_visit_hours_per_day": "6"
         },
         "provenance": {
           "status": "derived",
@@ -15438,7 +15508,32 @@
           },
           "transformation": "The caller states the recognized service cause on the episode; pay each sick day at 100% within the ordinary comporto, without extending job protection."
         },
-        "first_days_without_accessory_pay": 10
+        "first_days_without_accessory_pay": 10,
+        "medical_visit_hours_limit": "18",
+        "medical_visit_level_codes": [
+          "COLLABORATORE_SCOLASTICO",
+          "OPERATORE",
+          "ASSISTENTE",
+          "FUNZIONARIO_ED_ESPERTO"
+        ],
+        "medical_visit_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2019-2021-istruzione-ricerca-aran",
+              "title": "Contratto Collettivo Nazionale di Lavoro del personale del comparto Istruzione e ricerca, periodo 2019-2021 (testo estratto)",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "85",
+            "section": "Art. 69 cc. 1, 3-7; Art. 35 c. 1",
+            "quote": "Ai dipendenti ATA sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore per anno scolastico"
+          },
+          "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run.",
+          "note": "If the sickness band reduces an hourly visit, use monthly fixed pay / 156 (36 x 52 / 12, 2007 art. 51 c. 1), a declared reading, not the six-hour equivalence for comporto."
+        },
+        "medical_visit_hourly_divisor": "156"
       }
     },
     "notice": {

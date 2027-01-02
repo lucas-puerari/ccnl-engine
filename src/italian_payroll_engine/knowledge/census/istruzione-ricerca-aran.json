@@ -1486,7 +1486,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_school_daily_and_hourly_ata_visit"
       ],
-      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
+      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer. Art. 35 c. 1 includes fixed-term ATA: 18 hours per school year, capped by appointment dates and prorated for part time. Six hourly visit hours count as one sickness day; the employer states the used hours."
     },
     {
       "id": "medical_leave_ata_hourly",
@@ -1501,9 +1501,11 @@
       "calculation": "medical_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_school_daily_and_hourly_ata_visit"
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_school_daily_and_hourly_ata_visit",
+        "tests/knowledge/italian_payroll_engine/sickness/test_school_fixed_term_protections_text.py::test_therapy_day_and_hourly_visit[school_annual_or_june_appointment-end0-1603.39]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_school_fixed_term_protections_text.py::test_therapy_day_and_hourly_visit[school_short_appointment-end1-1514.59]"
       ],
-      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
+      "remediation": "2024 art. 69 pp. 85-86: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 59.54 deducted, EUR 56.28 sick pay: EUR 3.26/day CIA lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer. Art. 35 c. 1 includes fixed-term ATA: 18 hours per school year, capped by appointment dates and prorated for part time. Six hourly visit hours count as one sickness day; the employer states the used hours."
     },
     {
       "id": "medical_leave_illness_treatment",
@@ -2635,7 +2637,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_first_month_full",
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_annual_school_appointment_second_and_fourth_months"
       ],
-      "remediation": "Art. 35 cc. 3-4, p. 54: per intero nel primo mese; annual/June appointment role pays full fixed salary."
+      "remediation": "Art. 35 cc. 3-4, p. 54: per intero nel primo mese; annual/June appointment role pays full fixed salary. Art. 35 c. 11 and 2007 art. 17 c. 9: certified therapy days are fully paid and excluded from both counts."
     },
     {
       "id": "sickness_fixed_term_short",
@@ -2653,7 +2655,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_first_month_half",
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_school_sickness_text.py::test_short_school_appointment_after_thirty_paid_days"
       ],
-      "remediation": "Art. 35 c. 6, p. 54: retribuiti al 50%; short appointment role pays half fixed salary."
+      "remediation": "Art. 35 c. 6, p. 54: retribuiti al 50%; short appointment role pays half fixed salary. Art. 35 c. 11 and 2007 art. 17 c. 9: certified therapy days are fully paid and excluded from both counts. Both ordinary pay and job protection reset on 1 September under art. 35 c. 6."
     },
     {
       "id": "sickness_overseas_site_allowance_45_days",
@@ -2756,7 +2758,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_istruzione_service_cause_text.py::test_service_cause_versus_ordinary"
       ],
-      "remediation": "2006-2009 Art. 20 cc. 2-3 p. 31: full pay for the whole period of protection when SicknessEpisode.service_cause is stated."
+      "remediation": "2006-2009 Art. 20 cc. 2-3 p. 31: full pay for the whole period of protection when SicknessEpisode.service_cause is stated. Art. 20 c. 3 specifically includes fixed terms within appointment dates and a further appointment conferred during the illness. State service cause only once recognised; the engine does not infer a further appointment."
     },
     {
       "id": "sunday_holiday_educational_shift",

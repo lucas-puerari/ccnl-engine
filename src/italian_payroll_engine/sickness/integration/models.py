@@ -237,6 +237,7 @@ class SicknessRules(BaseModel):
     individual_accessory_pay_codes: tuple[str, ...] = ()
     hospital_convalescence_preserves_accessory: bool = False
     medical_visit_hours_limit: Decimal | None = Field(default=None, gt=0)
+    medical_visit_hourly_divisor: Decimal | None = Field(default=None, gt=0)
     medical_visit_level_codes: tuple[str, ...] = ()
     medical_visit_provenance: RuleProvenance | None = None
     medical_visit_fixed_term_bank: TermLeaveBank | None = None

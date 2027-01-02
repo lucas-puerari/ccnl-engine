@@ -7,6 +7,11 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.sickness.models import SicknessEpisode
@@ -73,18 +78,12 @@ def _deduct(
     if share == 0:
         return EventEffect()
     assert event.hours is not None
-    base = ctx.hourly.base(
-        event.event_date,
-        "MedicalVisitEvent.hours",
-        "sickness",
-        HourlyBaseMethod.GROSS_INCL_ALLOWANCES,
-        excluded=(),
-    )
+    rate, notices = _visit_rate(event, ctx)
     effect = _handle_absence(
         AbsenceEvent(
             event.event_date,
             event.hours,
-            hourly_rate=base.rate * share,
+            hourly_rate=rate * share,
             suspends_accrual=False,
             no_pay_due=False,
         ),
@@ -92,4 +91,36 @@ def _deduct(
     )
     # The outer handler records the visit clause, not a caller-supplied rate.
     effect.decisions.clear()
+    effect.issues.extend(notices)
     return effect
+
+
+def _visit_rate(
+    event: MedicalVisitEvent, ctx: _EventHandlerCtx
+) -> tuple[Decimal, tuple[CalculationIssue, ...]]:
+    """Use a declared visit-only divisor without verifying ordinary hourly pay.
+
+    Returns:
+        The hourly rate and its nonblocking reading notice, if derived.
+    """
+    rules = ctx.sickness.rules
+    divisor = None if rules is None else rules.ccnl.medical_visit_hourly_divisor
+    if divisor is not None and (chain := ctx.hourly.chain) is not None:
+        return (chain.base + chain.seniority + chain.allowances_total) / divisor, (
+            CalculationIssue(
+                code="medical_visit_hourly_rate_reading",
+                message=f"Hourly visit pay uses monthly fixed pay / {divisor}.",
+                capability="sickness",
+                status=CalculationStatus.PROVISIONAL,
+                cause=IssueCause.RULE,
+                blocks=False,
+            ),
+        )
+    base = ctx.hourly.base(
+        event.event_date,
+        "MedicalVisitEvent.hours",
+        "sickness",
+        HourlyBaseMethod.GROSS_INCL_ALLOWANCES,
+        excluded=(),
+    )
+    return base.rate, ()
