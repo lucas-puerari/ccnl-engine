@@ -6,31 +6,43 @@ Ogni cedolino parte dallo stato iniziale per l'IRPEF progressiva dell'anno fisca
 
 ## Storico del rapporto { #history-of-the-employment }
 
-Il motore verifica il contenuto dello stato, non solo se hai passato il campo. Segnala il blocco `missing_fact opening_state` (anomalia `opening_state_unknown`, stato `incomplete`) nei seguenti casi:
+Il motore guarda cosa c'è nello stato, non solo se hai passato il campo. Hai il blocco `missing_fact opening_state` (problema `opening_state_unknown`, stato `incomplete`) nei seguenti casi:
 
-* Manca un mese ordinario precedente nell'anno di competenza, da gennaio o dall'inizio del rapporto. `PeriodState.zero()` su giugno, per un assunto a gennaio, perde gennaio fino a maggio anche se passato esplicitamente invece che come default di `PeriodInput.opening_state`.
-* Il rapporto è iniziato prima dell'anno di competenza, oppure `Employment.employment_period` non è specificato, e lo stato non contiene nulla dell'anno fiscale precedente: né cedolini chiusi, né dati di cassa (progressivi, limiti usati, obblighi; un solo debito di netto non conta). Gennaio da zero perderebbe addizionali e recuperi del 2025.
-* Lo stato discende da un cedolino senza storico, o dal conguaglio di un sostituto d'imposta calcolato senza `regione` o `comune_belfiore`. Quel conguaglio non determina le addizionali annuali: non trattiene saldo, non apre rate o acconto comunale dell'anno dopo e perde l'acconto pregresso. `PeriodState.history_known` diventa `False` nello stato di chiusura e dopo `close_tax_year()`. I cedolini successivi restano bloccati finché non ricalcoli la catena con i dati mancanti.
+* Manca un mese ordinario precedente nell'anno di competenza, da gennaio o dall'inizio del rapporto. Per un assunto a gennaio, `PeriodState.zero()` su giugno perde i mesi da gennaio a maggio. Vale se lo passi tu e se resta il default di `PeriodInput.opening_state`.
+* Il rapporto è iniziato prima dell'anno di competenza, oppure `Employment.employment_period` non è specificato, e lo stato non contiene nulla dell'anno fiscale precedente. Cioè né cedolini chiusi, né dati di cassa (progressivi, limiti usati, obblighi; un solo debito di netto non conta). Gennaio da zero perderebbe addizionali e recuperi del 2025.
+* Lo stato discende da un cedolino senza storico, o dal conguaglio di un sostituto d'imposta calcolato senza `regione` o `comune_belfiore`. Quel conguaglio non determina le addizionali annuali: non trattiene saldo, non apre rate o acconto comunale dell'anno dopo e perde l'acconto pregresso.
 
-Un cedolino dovuto ma non calcolabile perché il bundle non ha regole salariali alla sua data (`uncovered_runs`, blocco annuale `run_not_computed`) non produce saldi. Ogni stato di chiusura lo conserva in `PeriodState.uncomputed_runs`. Il blocco riguarda i cedolini successivi, che perdono i progressivi, e il conguaglio anche se il cedolino mancante è successivo: se mancano le tabelle di dicembre e della tredicesima, il conguaglio di novembre è bloccato.
+  In questo caso `PeriodState.history_known` diventa `False` nello stato di chiusura e dopo `close_tax_year()`. I cedolini successivi restano bloccati finché non ricalcoli la catena con i dati mancanti.
 
-Ogni cedolino bloccato chiude con `history_known` a `False`; `close_tax_year()` conserva entrambi i campi e il blocco continua nell'anno successivo. Lo stato conserva autonomamente i cedolini omessi: dopo `stored_state_to_json(stored_closing_state(result))` e `stored_state_from_json(text).state`, anche un `calculate_period` senza indicazione dei cedolini mancanti si blocca. Ricalcola la catena con un bundle completo oppure usa `import_opening_balances()` per ripartire senza cedolini non calcolati.
+Un cedolino dovuto ma non calcolabile perché mancano le regole salariali alla sua data (`uncovered_runs`, blocco annuale `run_not_computed`) non produce saldi. Ogni stato di chiusura lo conserva in `PeriodState.uncomputed_runs`. Il blocco riguarda i cedolini successivi, che perdono i progressivi, e il conguaglio anche se il cedolino mancante è successivo: se mancano le tabelle di dicembre e della tredicesima, il conguaglio di novembre è bloccato.
+
+Ogni cedolino bloccato chiude con `history_known` a `False`; `close_tax_year()` conserva entrambi i campi e il blocco continua nell'anno successivo.
+
+Lo stato ricorda da solo i cedolini omessi. Anche dopo averlo salvato con `stored_state_to_json(stored_closing_state(result))` e riletto con `stored_state_from_json(text).state`, un `calculate_period` che non li indica si blocca. Ricalcola la catena con tutte le regole, oppure usa `import_opening_balances()` per ripartire senza cedolini non calcolati.
 
 `PeriodState.zero()` è un dato valido solo per il primo cedolino di un rapporto con data iniziale indicata nello stesso mese. Vale anche per il primo pagamento di `CompetenceYearPlan` o `TaxYearPlan` con `opening_state=None`. Se il rapporto è iniziato in un anno precedente, usa `close_tax_year()` dell'anno prima o importa i saldi con `OpeningBalances` e `import_opening_balances()` (vedi [Saldi di un altro fornitore](#balances-from-a-previous-provider)).
 
 ## Imponibile INPS di altri rapporti { #inps-base-of-other-employments }
 
-Il massimale riguarda il lavoratore (INPS circ. 237/2016 par. 3.1). Gli imponibili di altri rapporti precedenti o simultanei nell'anno di competenza contano anche per la fascia dell'1% IVS aggiuntivo (D.L. 384/1992 art. 3-ter; INPS circ. 6/2026 nota 10). `InpsBaseYtd.other_employers` ha tre valori: `None` se ignoto, `Decimal(0)` se non ci sono altri rapporti, oppure l'imponibile certificato dalla CU o dichiarato.
+Il massimale riguarda il lavoratore (INPS circ. 237/2016 par. 3.1). Gli imponibili di altri rapporti precedenti o simultanei nell'anno di competenza contano anche per la fascia dell'1% IVS aggiuntivo (D.L. 384/1992 art. 3-ter; INPS circ. 6/2026 nota 10). `InpsBaseYtd.other_employers` ha tre valori: `None` se ignoto, `Decimal(0)` se non ci sono altri rapporti, oppure l'imponibile dichiarato o certificato dalla Certificazione Unica (CU).
 
 Passalo in `CurrentYearTaxFacts.other_employment_inps_base` insieme agli altri redditi dell'anno (`CurrentYearTaxFacts.employment_only()` dichiara zero), oppure in `OpeningBalances.inps_bases` con l'imponibile di questo rapporto. Se l'anno fiscale dei fatti coincide con quello di competenza, il dato aggiornato sostituisce quello dello stato e passa ai cedolini successivi.
 
-Un imponibile ignoto non ha limite superiore: con imponibile INPS positivo potrebbe oltrepassare il massimale o la soglia dell'1%. Il motore calcola solo su questo rapporto, senza stimare. Se le regole prevedono un massimale applicabile (storia contributiva ignota o ingresso nella coorte contributiva) o la soglia dell'1%, segnala il blocco `missing_fact other_employers` (anomalia `other_employment_inps_base_unknown`). Il lavoro domestico, contributivo a ore senza queste soglie, non legge l'imponibile degli altri rapporti.
+Un imponibile ignoto non ha limite superiore: con imponibile INPS positivo potrebbe oltrepassare il massimale o la soglia dell'1%. Il motore calcola solo su questo rapporto, senza stimare. Hai il blocco `missing_fact other_employers` (problema `other_employment_inps_base_unknown`) se vale la soglia dell'1% o un massimale: storia contributiva ignota, o lavoratore nel sistema contributivo. Il lavoro domestico ha contributi a ore, senza queste soglie: non legge l'imponibile degli altri rapporti.
 
 ## Storico della malattia { #sickness-history }
 
 `OpeningBalances.sickness_episodes` elenca gli episodi fino all'importazione. `OpeningBalances.sickness_known_from` è il primo giorno da cui l'elenco è completo: usa l'inizio del rapporto se contiene tutti gli episodi. Con `None` l'elenco copre solo l'anno fiscale dal 1 gennaio. Alcuni CCNL contano anni precedenti (Metalmeccanici Federmeccanica: comporto triennale e trattamento cumulato tra episodi; vedi [Malattia su più episodi](work-rules-sickness.md#sickness-counted-over-several-episodes)).
 
-Prima del giorno indicato potrebbero mancare tanti giorni di malattia quanti sono i giorni tra l'inizio della finestra, o del rapporto se successivo, e quel giorno. Per un CCNL che conta la malattia degli anni precedenti, se quei giorni possono superare una soglia, un cedolino di malattia dopo un'importazione a rapporto iniziato senza questa data riceve il blocco `missing_fact sickness_known_from` (anomalia `sickness_history_unknown`); accade sempre se il rapporto è iniziato oltre circa sei mesi prima.
+Il motore non sa quanta malattia c'è stata prima del giorno indicato (se non lo indichi, il 1 gennaio dell'anno importato). Ipotizza il caso peggiore, malattia in tutti i giorni dall'inizio della finestra di conteggio (o del rapporto, se successivo) a quel giorno.
+
+Un cedolino di malattia si blocca quando valgono tutte queste condizioni:
+
+- l'elenco non è completo dall'inizio della finestra di conteggio, o del rapporto se successivo;
+- il CCNL conta quei giorni (anni precedenti, o dal 1 gennaio);
+- i giorni mancanti possono cambiare il trattamento.
+
+Con Federmeccanica, senza questa data, succede sempre se il rapporto è iniziato oltre circa sei mesi prima di quel 1 gennaio. Il blocco è `missing_fact sickness_known_from`, il problema `sickness_history_unknown`.
 
 Prima di calcolare, i piani annuali confrontano tutta la sequenza dei pagamenti con i mesi di competenza già chiusi. Non puoi riprendere da un mese precedente, anche se il pagamento è ancora dovuto. Vedi [Ordine dei pagamenti annuali](integration.md#annual-payment-order).
 
