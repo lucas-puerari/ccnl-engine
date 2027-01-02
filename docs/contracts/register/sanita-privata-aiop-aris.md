@@ -317,6 +317,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Art. 63 (pp. 93–94), declared reading: apply the specific allowance table by the positions it names. The EUR 428.66 annual nursing allowance names D only, not D1–D4; the heads' rows name DS, DS1 and DS2, not DS3. The same table lists C through C4 and the older midwives' D1–D4 individually when it covers all those positions.
     
+    Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility.
+    
     PART-TIME SUPPLEMENTARY HOURS: the ore supplementari of a part-time worker take a 15% maggiorazione of the retribuzione oraria globale (Art. 22, CCNL 8 October 2020, p. 25), band OT_SUPPLEMENTARE for OvertimeKind.SUPPLEMENTARY.
     
     At withdrawal on training completion, 15 calendar days from the end of training; not the ordinary 30-day band.

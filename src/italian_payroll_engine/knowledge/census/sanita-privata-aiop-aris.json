@@ -1804,9 +1804,10 @@
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_scientific_assistant_allowance_in_an_ordinary_facility[hired0-2745.06]"
       ],
-      "remediation": "Use the €334.84 monthly scientific assistant rate before five years of credited service."
+      "remediation": "Use the €334.84 monthly scientific assistant rate before five years of credited service. Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility."
     },
     {
       "id": "professional_allowance_e_assistant_senior_4901_17",
@@ -1821,9 +1822,10 @@
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant-five-years]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant-five-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_scientific_assistant_allowance_in_an_ordinary_facility[hired1-2818.65]"
       ],
-      "remediation": "Replace the assistant starting rate with €408.43 from five credited years."
+      "remediation": "Replace the assistant starting rate with €408.43 from five credited years. Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility."
     },
     {
       "id": "professional_allowance_e_e1_administrative_2003_85",
@@ -3220,10 +3222,11 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[scientific_assistant-2410.22]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[classified_scientific_assistant-2745.06]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[scientific_assistant-2745.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[classified_scientific_assistant-2745.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_scientific_assistant_allowance_in_an_ordinary_facility[hired0-2745.06]"
       ],
-      "remediation": "Assistant biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist (including the listed classified-facility collaborating pharmacist). Only claim the Art. 64 allowance for the listed classified hospital, IRCCS or presidio."
+      "remediation": "Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility."
     },
     {
       "id": "worker_category_operai_impiegati",

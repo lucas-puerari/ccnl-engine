@@ -1184,7 +1184,8 @@
       "page": 94,
       "quote": "Posizione E - euro 4.018,03",
       "requirement_ids": [
-        "professional_allowance_e_assistant_4018_03"
+        "professional_allowance_e_assistant_4018_03",
+        "worker_category_e_scientific_assistants"
       ]
     },
     {
@@ -1195,7 +1196,8 @@
       "page": 94,
       "quote": "Posizione E - euro 4.901,17",
       "requirement_ids": [
-        "professional_allowance_e_assistant_senior_4901_17"
+        "professional_allowance_e_assistant_senior_4901_17",
+        "worker_category_e_scientific_assistants"
       ]
     },
     {

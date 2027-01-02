@@ -2000,8 +2000,11 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Assistant biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist (including the listed classified-facility collaborating pharmacist). Only claim the Art. 64 allowance for the listed classified hospital, IRCCS or presidio. Art. 46 determines legal category by initial qualification."
-          }
+            "transformation": "Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility. Art. 46 determines legal category by initial qualification."
+          },
+          "pay_roles": [
+            "scientific_assistant"
+          ]
         }
       ],
       "classified_scientific_assistant": [
@@ -2031,7 +2034,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Assistant biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist (including the listed classified-facility collaborating pharmacist). Only claim the Art. 64 allowance for the listed classified hospital, IRCCS or presidio. Art. 46 determines legal category by initial qualification."
+            "transformation": "Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility. Art. 46 determines legal category by initial qualification."
           },
           "pay_roles": [
             "scientific_assistant"
@@ -8970,6 +8973,10 @@
       },
       {
         "kind": "info",
+        "text": "Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility."
+      },
+      {
+        "kind": "info",
         "text": "PART-TIME SUPPLEMENTARY HOURS: the ore supplementari of a part-time worker take a 15% maggiorazione of the retribuzione oraria globale (Art. 22, CCNL 8 October 2020, p. 25), band OT_SUPPLEMENTARE for OvertimeKind.SUPPLEMENTARY."
       },
       {
@@ -9090,7 +9097,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "14a011eb779a2977f69413e8ee275eaf359db27c20d9f9088efdddac55cc0a48",
+    "source_hash": "1af9305fed0c54b22aa71779ce861c65a6de78bacd0164d5ab928f29061e9ffa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

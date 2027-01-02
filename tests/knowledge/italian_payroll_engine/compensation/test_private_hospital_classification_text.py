@@ -61,7 +61,7 @@ def test_entry_profile_prices_the_correct_grade(profile: str, gross: str) -> Non
         ("head_nurse", "2136.80"),
         ("head_midwife", "2136.80"),
         ("course_director", "2101.08"),
-        ("scientific_assistant", "2410.22"),
+        ("scientific_assistant", "2745.06"),
         ("classified_scientific_assistant", "2745.06"),
         ("scientific_coadjutor", "3389.52"),
         ("classified_scientific_coadjutor", "3535.85"),
@@ -74,13 +74,28 @@ def test_other_initial_qualifications_use_their_own_table_position(
     """Table 1 plus the relevant Art. 63 or 64 annual allowance divided by 12.
 
     Art. 63 adds 87.79/12 for the analyst and 428.66/12 for the clinical
-    heads. Art. 64 adds 4,018.03/12 for classified assistants, 5,438.29/12
+    heads. Art. 64 adds 4,018.03/12 for scientific assistants, 5,438.29/12
     or 7,194.24/12 for coadjutors, and 5,877.28/12 for the deputy director.
     """
     result = commercio_run(
         ccnl_id=_CCNL,
         level_code=f"profile:{profile}",
         employment_period=EmploymentPeriod(date(2025, 3, 1)),
+    )
+    assert result.period_gross == Decimal(gross)
+
+
+@pytest.mark.parametrize(
+    ("hired", "gross"), [(date(2021, 4, 1), "2745.06"), (date(2021, 3, 1), "2818.65")]
+)
+def test_scientific_assistant_allowance_in_an_ordinary_facility(
+    hired: date, gross: str
+) -> None:
+    """Art. 64: 2,410.22 + 334.84 before five years, + 408.43 from five."""
+    result = commercio_run(
+        ccnl_id=_CCNL,
+        level_code="profile:scientific_assistant",
+        employment_period=EmploymentPeriod(hired),
     )
     assert result.period_gross == Decimal(gross)
 
