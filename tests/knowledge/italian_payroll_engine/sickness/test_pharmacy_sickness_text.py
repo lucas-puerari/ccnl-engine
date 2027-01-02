@@ -111,6 +111,8 @@ def test_a_vertical_part_time_has_its_days_in_proportion(
 ) -> None:
     """Art. 15 c. 10: 180 days x 24 / 40 hours = 108, to 18 April 2026.
 
+    The clause names the days worked, 3 of 5: the same share with days of 8 hours.
+
     Three days a week from 1 January 2020: 962.82 a month at level 4 with three
     increments; the top-up of April is 962.82 x 0.3334 x 18 / 30.
     """

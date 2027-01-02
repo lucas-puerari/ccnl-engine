@@ -51,7 +51,7 @@ RURAL = "farmacie-rurali-sussidiate-h121"
 BOTH = [pytest.mark.census(URBAN), pytest.mark.census(RURAL)]
 #: A first day with no increment in 2026 and no 24 months of service.
 HIRED = date(2025, 3, 1)
-#: A first day with one increment from February 2026.
+#: A first day with one increment from January 2026.
 STEPPED = date(2024, 1, 1)
 EMPLOYER = EmployerProfile(
     headcount=Headcount(10),

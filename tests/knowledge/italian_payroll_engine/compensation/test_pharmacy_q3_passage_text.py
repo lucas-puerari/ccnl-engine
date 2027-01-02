@@ -50,6 +50,9 @@ def test_the_pharmacist_passes_after_24_months(
 ) -> None:
     """Two years end on 31 January 2026: from February 100.00 and one increment.
 
+    Art. 53 (p. 23): the increments start "dal primo giorno del mese immediatamente
+    successivo a quello in cui si compie il biennio".
+
     1,969.97 + 100.00 + 25.30 = 2,095.27 and 1,912.80 + 125.30 = 2,038.10; after 14
     years 130.00 and seven increments, the seventh from 1 January 2026.
     """

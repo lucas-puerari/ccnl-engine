@@ -202,7 +202,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_an_hour_late_costs_its_pay_and_an_equal_fine[farmacie-private-h121]"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+      "remediation": "The engine takes off the pay of the delay; the caller states the equal fine as a DisciplinaryFineEvent. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "disciplinary_deduction_sanctions",
@@ -607,7 +607,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_a_paid_leave_takes_nothing_off[bereavement_leave-5-32-farmacie-private-h121]"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+      "remediation": "The caller checks the four working days: the engine pays what is stated. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "paid_leave_marriage",
@@ -765,7 +765,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_ten_hours_added_by_an_elastic_clause[farmacie-private-h121]",
         "tests/knowledge/italian_payroll_engine/working_time/test_pharmacy_part_time_night_text.py::test_ten_hours_moved_by_an_elastic_clause[farmacie-private-h121]"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+      "remediation": "The caller checks the four months after each change, past which the 10% is not due: the engine pays what is stated. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "part_time_proportional",
@@ -1035,7 +1035,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_pharmacy_sickness_text.py::test_a_vertical_part_time_has_its_days_in_proportion[farmacie-private-h121]"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+      "remediation": "The engine takes the share of the hours, not of the days worked that art. 15 c. 10 names: equal for whole days (3 of 8 hours: 108 days), short for shorter ones (3 of 6 hours: 81 days in place of 108, about EUR 211 of top-up at level 4). The share of the days needs engine code. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "sickness_tuberculosis",
@@ -1573,7 +1573,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_a_paid_leave_takes_nothing_off[union_leave-2-8-farmacie-private-h121]"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+      "remediation": "The caller checks the limit of an hour and a half a year for each employee: the engine pays what is stated. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "union_leave_officer",
@@ -1590,7 +1590,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_pharmacy_leaves_text.py::test_a_paid_leave_takes_nothing_off[union_leave-2-8-farmacie-private-h121]"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes."
+      "remediation": "The caller checks the limit of 50 paid hours a year and states the eight further days as an unpaid absence: the engine pays what is stated. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "unpaid_leave_discretionary",
@@ -1641,7 +1641,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_pharmacy_pay_tables_text.py::test_fifty_covid_vaccinations_are_paid_two_euro_each[farmacie-private-h121]"
       ],
-      "remediation": "State the amount agreed (at least 2.00 a dose, or 200 a year) as a BonusEvent: the engine does not count the doses. Recheck the linked tests against the cited clause when the text changes."
+      "remediation": "Whether the amount is still due in 2026 and 2027 is not verified: the clause is experimental and tied to the national vaccination plan. State the amount agreed (at least 2.00 a dose, or 200 a year) as a BonusEvent: the engine does not count the doses. Recheck the linked tests against the cited clause when the text changes."
     },
     {
       "id": "worker_category_apprentice",
