@@ -124,6 +124,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_the_hour_of_a_longer_week[custodians]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_the_hour_of_a_longer_week[drivers]",
         "tests/unit/italian_payroll_engine/working_time/test_week_divisors.py::test_autorimesse_divides_by_the_divisor_of_the_role_week[44-191]"
       ],
       "remediation": "Recheck the linked test and values against Art. 40"
@@ -351,6 +353,12 @@
       "calculation": "function_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_the_function_allowance_of_a_quadro[fourteenth-6-Q1-67.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_the_function_allowance_of_a_quadro[fourteenth-6-Q2-51.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_the_function_allowance_of_a_quadro[regular-3-Q1-67.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_the_function_allowance_of_a_quadro[regular-3-Q2-51.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_the_function_allowance_of_a_quadro[thirteenth-12-Q1-67.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_the_function_allowance_of_a_quadro[thirteenth-12-Q2-51.00]",
         "tests/unit/italian_payroll_engine/compensation/test_autorimesse_quadri.py::test_function_allowance_in_month_extra_months_and_tfr[Q1-67.00]",
         "tests/unit/italian_payroll_engine/compensation/test_autorimesse_quadri.py::test_function_allowance_in_month_extra_months_and_tfr[Q2-51.00]"
       ],
@@ -459,7 +467,9 @@
       "calculation": "meal_benefit",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/meal/test_services.py::test_autorimesse_has_no_headcount_threshold[2026-10-16.00]"
+        "tests/integration/italian_payroll_engine/compensation/meal/test_services.py::test_autorimesse_has_no_headcount_threshold[2026-10-16.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_five_meal_tickets[2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_five_meal_tickets[march_2027]"
       ],
       "remediation": "Recheck the linked test and values against Art. 45"
     },
@@ -476,7 +486,8 @@
       "calculation": "meal_benefit",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/meal/test_services.py::test_autorimesse_has_no_headcount_threshold[2027-4-20.00]"
+        "tests/integration/italian_payroll_engine/compensation/meal/test_services.py::test_autorimesse_has_no_headcount_threshold[2027-4-20.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_five_meal_tickets[april_2027]"
       ],
       "remediation": "Recheck the linked test and values against Art. 44"
     },
@@ -768,7 +779,9 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/absence/insured/parental/test_adoption.py::test_the_adopted_child_is_paid_from_its_entry[from-entry]"
+        "tests/integration/italian_payroll_engine/absence/insured/parental/test_adoption.py::test_the_adopted_child_is_paid_from_its_entry[from-entry]",
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_parental_text.py::test_ten_days_of_leave[adopted_in_six_years]",
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_parental_text.py::test_ten_days_of_leave[adopted_past_six_years]"
       ],
       "remediation": "Recheck the linked test and values against Art. 68"
     },
@@ -800,7 +813,9 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/absence/insured/parental/test_handlers.py::test_autorimesse_prior_pieces_and_unknown_history"
+        "tests/integration/italian_payroll_engine/absence/insured/parental/test_handlers.py::test_autorimesse_prior_pieces_and_unknown_history",
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_parental_text.py::test_ten_days_of_leave[22_used]",
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_parental_text.py::test_ten_days_of_leave[first_days]"
       ],
       "remediation": "Recheck the linked test and values against Art. 68"
     },
@@ -817,7 +832,8 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/absence/insured/parental/hourly/test_autorimesse_hours.py::test_multiples_of_an_hour_make_a_day_of_leave"
+        "tests/integration/italian_payroll_engine/absence/insured/parental/hourly/test_autorimesse_hours.py::test_multiples_of_an_hour_make_a_day_of_leave",
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_parental_text.py::test_two_blocks_of_four_hours_are_a_day_of_leave"
       ],
       "remediation": "Recheck the linked test and values against Art. 79"
     },
@@ -1257,7 +1273,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[autorimesse-ic35-C1-2-0-2026-03-10-2026-05-09]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years[autorimesse-ic35-C1-2-0-2026-03-10-2026-05-09]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_the_two_months_of_notice_of_level_c1"
       ],
       "remediation": "Recheck the linked test and values against Art. 53"
     },
@@ -1379,7 +1396,9 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_autorimesse_viaggiante.py::test_the_quotas_of_the_driver[italy-whole]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_autorimesse_viaggiante.py::test_the_quotas_of_the_driver[italy-whole]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_one_day_of_travel_of_a_driver[abroad]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_one_day_of_travel_of_a_driver[italy]"
       ],
       "remediation": "Recheck the linked test and values against Art. 22"
     },
@@ -1396,7 +1415,13 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_autorimesse_viaggiante.py::test_board_in_kind_pays_by_the_hours_away[8-False-5.50]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_autorimesse_viaggiante.py::test_board_in_kind_pays_by_the_hours_away[8-False-5.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_one_day_of_travel_of_a_driver[kind_abroad_10h]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_one_day_of_travel_of_a_driver[kind_abroad_15h]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_one_day_of_travel_of_a_driver[kind_abroad_20h]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_one_day_of_travel_of_a_driver[kind_italy_10h]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_one_day_of_travel_of_a_driver[kind_italy_15h]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autorimesse_rows_text.py::test_one_day_of_travel_of_a_driver[kind_italy_20h]"
       ],
       "remediation": "Recheck the linked test and values against Art. 22"
     },
