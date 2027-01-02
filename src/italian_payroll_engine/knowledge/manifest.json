@@ -2578,7 +2578,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "bf969bc797f8ce275f6ee28f8a7477c627a698ba909e8cf91a62a645f8a574a2",
+      "source_hash": "9d13d2976434664257c8cf624e04b5709a232a8438eede2c1cd3aeff4b7fe945",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/alimentaristi-cooperative-e016.json.gz",
