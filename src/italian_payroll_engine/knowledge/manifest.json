@@ -4318,7 +4318,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6c6c5fe18cad4765cf0fbaa7a8b72d598c742a57d0320e351a92abf90792e867",
+      "source_hash": "5deaffb14b8bc8291833fb167513ce0d2aa47a835d20fc7ce99c5c5fdde43d95",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/operai-agricoli-florovivaisti.json.gz",

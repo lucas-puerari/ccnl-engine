@@ -27,6 +27,8 @@ from italian_payroll_engine.events import (
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
+    ShiftKind,
+    ShiftWorkEvent,
     TravelAllowanceEvent,
 )
 from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
@@ -176,3 +178,14 @@ def test_the_transfer_of_a_florovivaista() -> None:
     move = TravelAllowanceEvent(_DAY, 7, True, "none", relocation=True)
 
     assert posted(agri_run(move, sector=FLOWERS))["evt0"] == D("377.27")
+
+
+@pytest.mark.parametrize(("sector", "paid"), [("agricoli", "6.46"), (FLOWERS, "6.63")])
+def test_a_night_of_a_regular_shift(sector: str, paid: str) -> None:
+    """Arts. 43 and 44 (C p. 47-49): 10% alone, in place of 40% and 48%.
+
+    Eight hours at 1,364.33 / 169 and at 1,401.29 / 169.
+    """
+    shift = ShiftWorkEvent(_DAY, hours=D(8), kind=ShiftKind.NIGHT)
+
+    assert posted(agri_run(shift, sector=sector))["evt0"] == D(paid)

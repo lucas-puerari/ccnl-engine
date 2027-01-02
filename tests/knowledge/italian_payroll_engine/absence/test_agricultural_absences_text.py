@@ -35,6 +35,7 @@ from italian_payroll_engine.events import (
     StudyPermitKind,
     WorkInjuryEvent,
 )
+from italian_payroll_engine.inputs import EmploymentPeriod
 from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
     FLOWERS,
     PART_TIME,
@@ -207,3 +208,48 @@ def test_the_fine_of_a_florovivaista(sector: str, fine: str, withheld: str) -> N
 
     assert amounts(fined, "disciplinary_fine") == [D(withheld)]
     assert fined.period_gross == agri_run(sector=sector).period_gross
+
+
+def test_the_sickness_of_a_florovivaista_topped_up_by_the_cassa() -> None:
+    """Art. 62 (R p. 39): where the Cassa pays the indemnity, the firm pays none."""
+    ill = SicknessEpisode("a", _DAY, date(2026, 3, 15), inps_recognized=True)
+    member = {"extra_legem_fund_member": True}
+
+    found = posted(agri_run(ill, sector=FLOWERS, firm=member))
+
+    assert found["evt0_inps"] > 0
+    assert not {"evt0_intg", "evt0_crnz"} & found.keys()
+
+
+@pytest.mark.parametrize(
+    ("hired", "paid"),
+    [
+        (date(2026, 1, 1), "188.66"),
+        (date(2026, 2, 1), "175.18"),
+        (date(2026, 3, 1), "0"),
+    ],
+    ids=["fourteen-days", "from-the-thirty-first", "within-thirty-days"],
+)
+def test_the_sickness_of_a_fixed_term_florovivaista(hired: date, paid: str) -> None:
+    """Art. 62 (R p. 39): 25% of 53.90 from the 31st day from the hire.
+
+    2 to 15 March, 13.475 a day: 14 days, 188.66 as the two lines round; hired on 1
+    February the 2 March is the 30th day, 13 days, 175.18; hired on 1 March none.
+    """
+    ill = SicknessEpisode(
+        "a",
+        _DAY,
+        date(2026, 3, 15),
+        inps_recognized=True,
+        contractual_daily_wage_by_year={2026: D("53.90")},
+    )
+    found = posted(
+        otd_run(
+            "80",
+            ill,
+            sector=FLOWERS,
+            employment_period=EmploymentPeriod(hired),
+        )
+    )
+
+    assert found.get("evt0_intg", D(0)) + found.get("evt0_crnz", D(0)) == D(paid)

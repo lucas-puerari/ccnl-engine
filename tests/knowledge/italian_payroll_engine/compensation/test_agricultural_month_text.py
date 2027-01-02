@@ -216,3 +216,58 @@ def test_ten_days_at_a_higher_area() -> None:
     )
 
     assert posted(result)["base_salary"] == D("1379.61")
+
+
+@pytest.mark.parametrize(
+    ("sector", "level", "month", "paid"),
+    [
+        ("agricoli", "Area1", 5, "1458.61"),
+        ("agricoli", "Area2", 5, "1330.25"),
+        ("agricoli", "Area3", 5, "991.85"),
+        ("agricoli", "Area1", 6, "1533.00"),
+        ("agricoli", "Area2", 6, "1398.09"),
+        ("agricoli", "Area3", 6, "1042.43"),
+        (FLOWERS, "Area1", 5, "1492.27"),
+        (FLOWERS, "Area2", 5, "1367.21"),
+        (FLOWERS, "Area3", 5, "1284.40"),
+        (FLOWERS, "Area1", 6, "1568.38"),
+        (FLOWERS, "Area2", 6, "1436.94"),
+        (FLOWERS, "Area3", 6, "1349.90"),
+    ],
+    ids=[
+        f"{sector}-{area}-{table}"
+        for sector in ("agricoli", "florovivaisti")
+        for table in ("2025-table", "2026-table")
+        for area in ("Area1", "Area2", "Area3")
+    ],
+)
+def test_the_minimo_of_the_area(sector: str, level: str, month: int, paid: str) -> None:
+    """The month of a permanent worker at the minimo, May and June 2026.
+
+    Agreement of 27 October 2023, p. 4 and 6: 1,389.15, 1,266.90 and 944.62 raised
+    by 5% are 1,458.61, 1,330.25 and 991.85; the hours of the florovivaisti 8.83,
+    8.09 and 7.60.  Renewal, Allegato 1 (p. 52): 1,532.999, 1,398.093, 1,042.434
+    and 9.28033, 8.50259, 7.9876 an hour.  An hour is a 169th (Art. 50).
+    """
+    result = posted(agri_run(sector=sector, level=level, month=month))
+
+    assert result["base_salary"] == D(paid)
+
+
+@pytest.mark.parametrize(
+    ("year", "month"),
+    [(2026, 10), (2026, 11), (2027, 8)],
+    ids=["4-october-2026", "4-november-2026", "15-august-2027"],
+)
+def test_a_holiday_on_a_sunday(year: int, month: int) -> None:
+    """Art. 41 (R p. 25-26): one more 26th, (1,398.09 + 34.08) / 26 = 55.08."""
+    result = agri_run(
+        run=PayrollRun.regular(year, month), payment_date=date(year, month, 27)
+    )
+    paid = [
+        item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("sunday_holiday")
+    ]
+
+    assert paid == [D("55.08")]
