@@ -59,7 +59,7 @@ Se le tabelle non separano l'aliquota della categoria, non c'è esonero e hai `c
 
 Le fonti non chiariscono se il massimale inutilizzato si riporti al mese seguente né se l'addizionale NASpI della madre a termine entri nella base. Il motore non gestisce l'esonero parziale dei cc. 153-154 L. 199/2025 né l'orario ridotto dei genitori dei cc. 214-218: mancano i decreti.
 
-Le madri hanno un esonero sui propri contributi per la pensione (IVS). Indica in `Employment.mothers_exemption` almeno tre figli e la data di nascita del più giovane (art. 1 c. 180 L. 213/2023, circ. INPS 27/2024).
+Le madri con almeno tre figli hanno un esonero sui propri contributi per la pensione (IVS). Indica in `Employment.mothers_exemption` la data di nascita del figlio più giovane (art. 1 c. 180 L. 213/2023, circ. INPS 27/2024).
 
 La lavoratrice a tempo indeterminato non paga la sua quota IVS (`ivs_employee`) fino a 250,00 al mese. Vale fino alla paga di dicembre 2026, e non oltre il mese in cui il più giovane compie diciotto anni. Se il rapporto inizia o finisce nel mese, il limite è 8,06 al giorno; il tempo parziale non lo riduce.
 
