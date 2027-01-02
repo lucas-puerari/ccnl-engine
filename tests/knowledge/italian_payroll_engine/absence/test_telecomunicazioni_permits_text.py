@@ -34,6 +34,7 @@ from italian_payroll_engine.events import (
     StudyPermitEvent,
     StudyPermitKind,
 )
+from italian_payroll_engine.inputs import WeeklyHours, WorkPattern
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     cents,
     events_pay,
@@ -69,6 +70,37 @@ def test_hours_past_the_limit_are_refused(kind: StudyPermitKind, taken: int) -> 
     event = StudyPermitEvent(_DAY, kind, Decimal(8), hours_taken_before=Decimal(taken))
     with pytest.raises(InvalidInputError, match="8 hours"):
         run_tlc(events=(event,))
+
+
+_HALF = {
+    "weekly_hours": WeeklyHours(Decimal(20)),
+    "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+}
+_TWO_AND_A_HALF_DAYS = WorkPattern(
+    tuple(Decimal(hours) for hours in (8, 8, 4, 0, 0, 0, 0))
+)
+
+
+@pytest.mark.parametrize(
+    ("pattern", "granted"),
+    [
+        (None, 8),  # two days of four hours
+        (_TWO_AND_A_HALF_DAYS, 16),  # two days of eight hours
+    ],
+    ids=["horizontal", "vertical"],
+)
+def test_the_exam_days_of_a_part_timer(
+    pattern: WorkPattern | None, granted: int
+) -> None:
+    """Art. 34 c. 3, 20 hours of 40: "i due giorni lavorativi" are the worker's own."""
+    facts = _HALF if pattern is None else {**_HALF, "work_pattern": pattern}
+    kind = StudyPermitKind.EXAM_PREPARATION
+
+    within = StudyPermitEvent(_DAY, kind, Decimal(granted))
+    assert events_pay(run_tlc(events=(within,), employment=facts)) == []
+    past = StudyPermitEvent(_DAY, kind, Decimal(granted + 1))
+    with pytest.raises(InvalidInputError, match=f"{granted + 1} hours"):
+        run_tlc(events=(past,), employment=facts)
 
 
 def test_the_marriage_leave_is_paid_whole() -> None:

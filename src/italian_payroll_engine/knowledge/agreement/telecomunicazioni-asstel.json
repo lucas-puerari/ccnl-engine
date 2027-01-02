@@ -5607,7 +5607,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "a8d98201031c63eb900a3fcf3d953fb49808aaf5a3e6082e86107af04f4dcaa5",
+    "source_hash": "166b79f94ad51c917bfc60005d5cc2f69434e7469374b8c1f765cd27bc437349",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10040,7 +10040,8 @@
       "exam_preparation": {
         "per_event_hours": "16",
         "years": 1,
-        "part_time_proportional": false,
+        "part_time_proportional": true,
+        "vertical_whole": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -10049,18 +10050,18 @@
               "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
               "kind": "associazione",
               "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
-              "published_on": "2025-11-11"
+              "published_on": "2025-11-11",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
             },
             "page": "92",
             "section": "Art. 34 c. 3",
-            "quote": "per i due giorni lavorativi, precedenti la sessione di esami"
+            "quote": "permessi retribuiti per tutti i giorni di esame e per i due giorni lavorativi, precedenti la sessione di esami"
           },
-          "transformation": "Two working days of eight hours before the session, beside the exam days.",
+          "transformation": "Two working days of eight hours before the session, beside the exam days. A horizontal part-timer's days are of fewer hours: 16 in proportion. A vertical or mixed part-timer keeps two days of work of the full-time hours: c. 3 does not reduce them, where c. 4 reduces the nine days of the university students for the 'part-time verticale o misto'. A day shorter than the full-time one in a mixed week is the caller's to state.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "extraction_timestamp": "2027-01-02T18:00:00Z",
             "effective_from": "2026-01-01",
             "verification_status": "unverified"
           }

@@ -1732,9 +1732,11 @@
       "calculation": "paid_study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_study_hours_are_paid_in_the_month[exam_preparation-16]"
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_study_hours_are_paid_in_the_month[exam_preparation-16]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_the_exam_days_of_a_part_timer[horizontal]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_the_exam_days_of_a_part_timer[vertical]"
       ],
-      "remediation": "The exam days themselves are an absence the caller does not state: nothing is taken off"
+      "remediation": "The exam days themselves are an absence the caller does not state: nothing is taken off. The 16 hours are in proportion for a horizontal part time"
     },
     {
       "id": "paid_study_leave_university_nine_days",
