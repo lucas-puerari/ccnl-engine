@@ -94,6 +94,20 @@ def test_a_single_tranche_has_no_renewal_overlap(day: date) -> None:
     ) == Decimal(0)
 
 
+def test_a_recorded_move_without_a_renewal_uses_the_whole_promotion_rise() -> None:
+    """The hospital's single table tranche leaves the entire 69.07 available."""
+    cash = IndividualElement("superminimo", Decimal(100), as_of=_PRIME)
+    assert absorb_promotion(
+        _CCNL,
+        _CCNL.level_by_code("D1"),
+        (cash,),
+        {cash.code: cash.monthly},
+        _DAY,
+        _credit(_DAY, "D"),
+        ordinary_pricing=lambda *_: pytest.fail("there is no renewal to reprice"),
+    ) == {cash.code: Decimal("30.93")}
+
+
 def test_an_automatic_passage_prices_ordinary_pay_on_the_former_grade() -> None:
     """A D to D1 passage takes precedence over a recorded move from C."""
     level = _CCNL.level_by_code("D").model_copy(
