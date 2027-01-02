@@ -42,8 +42,8 @@ from italian_payroll_engine.inputs import (
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
+    from italian_payroll_engine import PeriodResult
     from italian_payroll_engine.events import WorkEvent
-    from italian_payroll_engine.results import PeriodResult
 
 pytestmark = pytest.mark.census("forze-polizia-ordinamento-civile")
 

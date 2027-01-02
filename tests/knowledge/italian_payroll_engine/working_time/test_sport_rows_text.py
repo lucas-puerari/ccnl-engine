@@ -29,6 +29,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -46,8 +47,10 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from italian_payroll_engine import PeriodResult
 from tests.knowledge.italian_payroll_engine.turismo_cases import run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine import PeriodResult
 
 pytestmark = pytest.mark.census("impianti-sportivi-sport")
 

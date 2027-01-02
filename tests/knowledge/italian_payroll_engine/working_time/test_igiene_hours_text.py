@@ -41,7 +41,7 @@ _DAY = date(2026, 3, 10)
 
 
 def _added(event: WorkEvent) -> Decimal:
-    """What one event adds to the March 2026 gross of level B1.
+    """Return what one event adds to the March 2026 gross of level B1.
 
     Returns:
         The difference from the month without the event.
