@@ -1684,11 +1684,11 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SCOPE: personale tecnico-amministrativo of the universities and AOU (Aree Operatori, Collaboratori, Funzionari, Elevate Professionalità) and Collaboratori ed esperti linguistici, from 1.1.2024 (new classification of art. 92 CCNL 18/1/2024 from 1.5.2024, the earlier areas transposed by its allegato F). Tables: CCNL 2022-2024 Tabelle B2-B4 and CCNL 2025-2027 Tabelle B2-B4. The tecnologi a tempo indeterminato (Tabella B2 from 1.3.2026, posizioni stipendiali) are modelled in universita-tecnologi-aran. Not modelled: the differenziali economici di professionalità, which the caller pays as allowances. The Elevate Professionalità have no overtime table (B4). (review of 2026-10-30)"
+        "text": "SCOPE: personale tecnico-amministrativo of the universities and AOU (Aree Operatori, Collaboratori, Funzionari, Elevate Professionalità) and Collaboratori ed esperti linguistici, from 1.1.2024 (new classification of art. 92 CCNL 18/1/2024 from 1.5.2024, the earlier areas transposed by its allegato F). Tables: CCNL 2022-2024 Tabelle B2-B4 and CCNL 2025-2027 Tabelle B2-B4. The tecnologi a tempo indeterminato (Tabella B2 from 1.3.2026, posizioni stipendiali) are modelled in universita-tecnologi-aran. Annex G (PDF p. 223) awards are entered as individual pay once awarded, not assumed from seniority. The Elevate Professionalità have no overtime table (B4). (review of 2026-10-30)"
       },
       {
         "kind": "info",
-        "text": "SHARED RULES CHECKED: the university staff's leave (CCNL 18.1.2024 art. 95, PDF p. 113: 'La durata delle ferie è di 32 giorni lavorativi', 30 for the first three years, on six working days) and sickness (CCNL Università 16.10.2008 art. 35, PDF p. 28-29, recalled by the 2024 text: 18 months over the three years, 'per i primi 9 mesi di assenza' full pay, 3 months at 90%, 6 months at 50%, further 18 months unpaid in grave cases) are the same as the scuola rules the file uses (https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf sha256 11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d; https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf sha256 53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f). The five-day week (28 days, 26 for new hires) and the 4 days of festività soppresse are not modelled apart."
+        "text": "UNIVERSITY LEAVE AND SICKNESS: CCNL 18.1.2024 art. 95(2–5), PDF p. 113, sets 32/30 days on six days or 28/26 on five, both modelled. Four festivities suppressed are not modelled separately. CCNL 16.10.2008 art. 35(8),(15), PDF pp. 28–29, pays 9 months at 100%, 3 at 90%, 6 at 50%, and allows 18 further unpaid months in serious cases. Fixed Ateneo is included after day 10 and in covered work injury under the declared reading of the retained 2000 art. 34(8)(a). Recognized service cause keeps the whole pay through the protected period (2008 art. 39(2))."
       },
       {
         "kind": "info",
@@ -1727,7 +1727,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "bcd39123efbb5ecfcf08e3d28dc1386a37702db494dc65cdf15a6d6cf1ac3570",
+    "source_hash": "1f8dc82a3393087a49da04efc0d9e0152f53d12f679a85b162bb66660cc68757",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

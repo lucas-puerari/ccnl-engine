@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 147 su 150 |
+| **Clausole con risposta** | 149 su 150 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -123,9 +123,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Premio di risultato | Art. 76 c. 4 | calcolata |
     | Premio di risultato | Art. 88 c. 9 | non cambia la busta paga |
     | Premio di risultato | Art. 89 | calcolata |
-    | Tredicesima | Art. 20 c. 9 | calcolata |
     | Tredicesima | Art. 7, comma 3; CCNL 16/10/2008 art. 93(1)(g) | calcolata |
     | Tredicesima | Art. 8 | calcolata |
+    | Tredicesima | Art. 94 c. 9 | calcolata |
 
 ??? note "Orario, straordinari e turni: 14 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -145,7 +145,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
-??? note "Ferie, permessi e congedi: 30 clausole, 21 calcolate"
+??? note "Ferie, permessi e congedi: 30 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
@@ -160,7 +160,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | Art. 89 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 94 c. 9 | non cambia la busta paga |
     | Ferie | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Ferie | Art. 95 c. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata, lettura da confermare |
+    | Ferie | Art. 95 c. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Ferie | Art. 95 c. 15 | calcolata |
     | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | calcolata |
     | Ferie | Art. 95 cc. 3-5 | calcolata |
@@ -198,7 +198,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo parentale | Art. 31 c. 4 | calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 25 clausole, 18 calcolate"
+??? note "Indennità, trasferte e rimborsi: 25 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per incarico aggiuntivo | Art. 75 c. 9 | calcolata |
@@ -215,7 +215,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di responsabilità | Art. 117 c. 1 | calcolata |
     | Indennità di responsabilità | Art. 91 cc. 2-4 | calcolata |
     | Indennità di rischio radiologico | Art. 92 | calcolata |
-    | Indennità fissa contrattuale | Art. 120 c. 5 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata, lettura da confermare |
+    | Indennità fissa contrattuale | Art. 120 c. 5 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Indennità fissa contrattuale | Art. 2 cc. 2, 3 | non cambia la busta paga |
     | Indennità lavoratori somministrati | Art. 106 c. 4 | calcolata |
     | Retribuzione di posizione | Art. 75 cc. 5-6 | calcolata |

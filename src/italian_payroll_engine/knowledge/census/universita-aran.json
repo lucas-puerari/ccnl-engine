@@ -85,7 +85,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_universita_leave_text.py::test_full_time_and_new_hire_monthly_leave[hired3-5-26]"
       ],
-      "remediation": "2024 art. 95(3-5), p. 111: five-day new hire earns 26/12 days, rising to 28/12 after three years."
+      "remediation": "2024 art. 95(3-5), p. 111: five-day new hire earns 26/12 days, rising to 28/12 after three years. The five-day schedule is distinct from the six-day schedule in the model."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -147,9 +147,9 @@
       "discriminant": "recall_expenses",
       "rule": "spese documentate per il viaggio di rientro in sede",
       "calculation": "annual_leave",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Physical p. 114: reimburses documented return travel, onward travel back to the leave location and costs of interrupted leave. Distinguish an employer-approved reimbursement from unused-leave cashout and from a daily mission allowance; do not infer a rate."
+      "remediation": "Art. 95(11), PDF p. 114, reimburses documented return and resumption travel and unused holiday costs; it also names a mission allowance for the travel time. Law 266/2005 art. 1(213) suppresses analogous public allowances. Do not infer a rate or convert the claim into leave cashout. A documented, applicable amount can be supplied separately."
     },
     {
       "id": "annual_leave_termination",
@@ -622,9 +622,9 @@
       "discriminant": "decentralised_monthly",
       "rule": "Restano confermati i valori della indennità di cui all’art. 41, comma 4 del CCNL",
       "calculation": "fixed_allowance",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Physical p. 143: the monthly allowance remains distinct from Ateneo and is financed by the decentralised fund of the three non-EP areas. Art. 87(3) excludes it from organisational position allowance absorption. No national worker rate is stated here. Verify the applicable local terms and payroll treatment."
+      "remediation": "Art. 120(5), PDF p. 143, keeps the locally priced allowance funded for the three non-EP areas; art. 87(3) excludes it from organisational position allowance absorption. 28 March 2006 art. 10(E) says it is not deductible except for strikes. The local amount and any strike adjustment must be supplied, not inferred from Ateneo."
     },
     {
       "id": "hardship_allowance_university",
@@ -1593,7 +1593,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
       ],
-      "remediation": "2024 art. 86(1), p. 103 and Annex G, p. 223: \"differenziali stipendiali\" are paid as caller-awarded individual pay; table figures cannot be read with certainty from the supplied extraction."
+      "remediation": "Annex G PDF p. 223 (printed p. 221): collaboratori EUR 1,350 annually per award, a maximum of five. Art. 86: employer-awarded amount is stated as an individual element paid over thirteen instalments, not awarded automatically by the engine."
     },
     {
       "id": "seniority_differential_ep",
@@ -1610,7 +1610,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
       ],
-      "remediation": "2024 art. 86(1), p. 103 and Annex G, p. 223: \"differenziali stipendiali\" are paid as caller-awarded individual pay; table figures cannot be read with certainty from the supplied extraction."
+      "remediation": "Annex G PDF p. 223 (printed p. 221): ep EUR 2,200 annually per award, a maximum of five. Art. 86: employer-awarded amount is stated as an individual element paid over thirteen instalments, not awarded automatically by the engine."
     },
     {
       "id": "seniority_differential_funzionari",
@@ -1625,9 +1625,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments",
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_other_annex_g_differentials[FUNZIONARIO-119.23]"
       ],
-      "remediation": "2024 art. 86(1), p. 101: \"differenziali stipendiali\" are caller-awarded individual pay in thirteen instalments; Annex G, p. 221 is an illegible image, so its figures are unverified."
+      "remediation": "Annex G PDF p. 223 (printed p. 221): funzionari EUR 1,550 annually per award, a maximum of five. Art. 86: employer-awarded amount is stated as an individual element paid over thirteen instalments, not awarded automatically by the engine."
     },
     {
       "id": "seniority_differential_operatori",
@@ -1642,9 +1643,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_operatori_awards_are_paid_in_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_operatori_awards_are_paid_in_thirteen_instalments",
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_other_annex_g_differentials[OPERATORE-92.31]"
       ],
-      "remediation": "2024 art. 86(1), p. 101: \"differenziali stipendiali\" are caller-awarded individual pay in thirteen instalments; Annex G, p. 221 is an illegible image, so its figures are unverified."
+      "remediation": "Annex G PDF p. 223 (printed p. 221): operatori EUR 1,200 annually per award, a maximum of five. Art. 86: employer-awarded amount is stated as an individual element paid over thirteen instalments, not awarded automatically by the engine."
     },
     {
       "id": "seniority_ria_acquired",
@@ -1678,7 +1680,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
       ],
-      "remediation": "2024 Annex G, p. 221 and art. 86(1), p. 101: \"differenziali stipendiali\" awarded by the employer are paid on thirteen instalments; image figures cannot be verified."
+      "remediation": "Annex G PDF p. 223, printed p. 221: annual EUR 2,200 EP, 1,550 Funzionari, 1,350 Collaboratori, 1,200 Operatori, at most five; art. 86 pays awards in thirteen instalments."
     },
     {
       "id": "seniority_university_fixed_term_service",
@@ -2106,8 +2108,8 @@
       "institute": "thirteenth_month",
       "variant": "probation_termination",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 20 c. 9"
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 94 c. 9"
       },
       "discriminant": "probation_termination",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — compresi i ratei della tredicesima mensilità;",
@@ -2116,7 +2118,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_probation_exit_keeps_the_accrued_thirteenth"
       ],
-      "remediation": "2008 art. 20 c. 9 p. 17 pays the accrued thirteenth to the last effective day of probation service."
+      "remediation": "CCNL 18/1/2024 art. 94(9), PDF p. 112, retains accrued thirteenth through the last day of effective probation service; it replaces 2008 art. 20(9)."
     },
     {
       "id": "thirteenth_month_reduced_pay",
