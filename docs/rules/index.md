@@ -2,7 +2,7 @@
 
 Leggi qui per capire da dove arrivano le regole del motore e quale versione hai usato. Le regole sono in file JSON (dati in formato testo), distribuiti nello stesso pacchetto del motore. L'insieme di questi file si chiama **bundle**. La [documentazione del bundle](../api/knowledge.md#layout) ne descrive la struttura.
 
-Codice e dati hanno versioni separate. La versione dei dati è `italian_payroll_engine.bundle_version`: unisce la serie di rilascio e il **digest** del manifest, cioè un'impronta calcolata dal suo contenuto. Il **manifest** è l'elenco dei file del bundle, con un'impronta (hash) per ciascuno. Prima di usare un file, il motore controlla che il contenuto corrisponda all'impronta. I file con un insieme di regole riportano la propria impronta anche in `ruleset.source_hash`, calcolata senza il campo stesso.
+Codice e dati hanno versioni separate. Il **manifest** è l'elenco dei file del bundle, con un'impronta (hash) per ciascuno, calcolata dal contenuto. La versione dei dati, `italian_payroll_engine.bundle_version`, unisce la serie di rilascio e il **digest**, cioè l'impronta del manifest. Prima di usare un file, il motore controlla che il contenuto corrisponda all'impronta. I file con un insieme di regole riportano la propria impronta anche in `ruleset.source_hash`, calcolata senza il campo stesso.
 
 ```python
 from italian_payroll_engine import PayrollEngine

@@ -11,9 +11,16 @@ Intercetta `PayrollEngineError` o una sua sottoclasse quando gestisci un ingress
 | `MissingRequiredFactError` | `missing_required_fact` | Il calcolo richiede un fatto non fornito da chi chiama |
 | `UnsupportedTaxYearError` | `unsupported_tax_year` | Mancano le tabelle fiscali per l'anno del pagamento |
 | `OutOfScopeError` | `out_of_scope` | Il motore non modella il calcolo richiesto |
-| `DataIntegrityError` | `data_integrity` | Un file incluso manca, è illeggibile, non è JSON o non corrisponde all'hash del manifesto, verificato una volta per risorsa; oppure l'esecuzione viola un'invariante di stato. Reinstalla il pacchetto |
+| `DataIntegrityError` | `data_integrity` | File incluso mancante, illeggibile, non JSON o non corrispondente all'hash del manifesto (verificato una volta per risorsa), oppure invariante di stato violata. Reinstalla il pacchetto |
 
-Gli ingressi sono dataclass immutabili, validati alla creazione. I validatori condivisi controllano tipo e intervallo degli scalari: gli importi `Decimal` devono essere finiti e avere valore assoluto inferiore a `1E+9`; un campo `int` non accetta `bool`; una data non accetta `datetime`; un enum accetta un membro o il suo valore stringa. Le raccolte sono controllate elemento per elemento e memorizzate come tuple o insiemi immutabili.
+Gli ingressi sono dataclass immutabili, validati alla creazione. I validatori condivisi controllano tipo e intervallo degli scalari:
+
+- gli importi `Decimal` devono essere finiti e avere valore assoluto inferiore a `1E+9`;
+- un campo `int` non accetta `bool`;
+- una data non accetta `datetime`;
+- un enum accetta un membro o il suo valore stringa.
+
+Le raccolte sono controllate elemento per elemento e memorizzate come tuple o insiemi immutabili.
 
 Un fatto mancante che riduce il risultato produce un `CalculationIssue`. Il suo `fact` indica il campo pubblico da compilare, per esempio `seniority`, `contribution_history`, `sector`, `activity`, `agreement_signed_on` o `employment_income`.
 

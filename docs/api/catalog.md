@@ -25,7 +25,9 @@ if not ruleset.is_verified:
 | `review_overdue(day)` | `True` se `review_due` precede `day`; blocca l'esecuzione `operational` pagata dopo tale data |
 | `axes` | `AssuranceAxes` del CCNL (`externally_compared`, `program_compared`); `None` per gli altri tipi |
 
-`ContractSummary.validity` è la `ValidityWindow` in cui ogni regola del CCNL nel bundle ha un valore: tabelle retributive, parametri e regole di lavoro. Include `first_day` e `last_day`, entrambi inclusi; `last_day` vale `None` se non c'è una scadenza. Un mese compreso non genera `MissingRuleError`. Fuori dalla finestra, l'errore compare quando il calcolo legge una regola non valida alla data richiesta.
+`ContractSummary.validity` è la `ValidityWindow` in cui ogni regola del CCNL nel bundle ha un valore: tabelle retributive, parametri e regole di lavoro. Include `first_day` e `last_day`, entrambi inclusi; `last_day` vale `None` se non c'è una scadenza.
+
+Un mese compreso non genera `MissingRuleError`. Fuori dalla finestra, l'errore compare quando il calcolo legge una regola non valida alla data richiesta.
 
 Alcuni CCNL hanno `first_day` dopo il 1 gennaio 2026. Per `universita-tecnologi-aran` è il 25 febbraio 2026: l'anno di competenza 2026 non calcola gennaio e febbraio ed è parziale. Vedi [Risultati](italian_payroll_engine.md#results).
 
@@ -39,7 +41,9 @@ contract.validity.first_day  # → datetime.date(2026, 2, 25)
 
 ## Famiglie contrattuali { #contract-families }
 
-Ogni CCNL indica in `meta.family` l'identificativo di una famiglia nel catalogo centrale. `list_families()` restituisce `ContractFamily` con `id`, `name`, `description` e `criteria`. La famiglia raggruppa contratti di un settore produttivo anche se cambiano dimensione, forma giuridica o firmatari del datore di lavoro: `metalmeccanica` include industria, piccola industria, cooperative e artigianato. Non seleziona regole e non dipende da `tax_sector` né dal codice CNEL.
+Ogni CCNL indica in `meta.family` l'identificativo di una famiglia nel catalogo centrale. `list_families()` restituisce `ContractFamily` con `id`, `name`, `description` e `criteria`.
+
+La famiglia raggruppa contratti di un settore produttivo anche se cambiano dimensione, forma giuridica o firmatari del datore di lavoro: `metalmeccanica` include industria, piccola industria, cooperative e artigianato. Non seleziona regole e non dipende da `tax_sector` né dal codice CNEL.
 
 Filtra con `engine.list_contracts(family=...)` o `search_ccnls(query, family=...)`, sia nel bundle sia in un repository personalizzato. Un identificativo assente dal catalogo genera `InvalidInputError`.
 

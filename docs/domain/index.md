@@ -1,6 +1,6 @@
 # Che cos'è un CCNL?
 
-Un **CCNL** (*Contratto Collettivo Nazionale di Lavoro*) regola il rapporto di lavoro di una categoria di lavoratori in Italia. Ti serve per conoscere minimi retributivi, scatti, orario, permessi e altre condizioni di un settore. Vincola i datori di lavoro associati ai firmatari o funzionalmente comparabili.
+Un **CCNL** (*Contratto Collettivo Nazionale di Lavoro*) regola il rapporto di lavoro di una categoria di lavoratori in Italia. Ti serve per conoscere minimi retributivi, scatti, orario, permessi e altre condizioni di un settore. Vincola i datori di lavoro associati ai firmatari e quelli che scelgono di applicarlo.
 
 ## Fondamento costituzionale { #constitutional-basis }
 

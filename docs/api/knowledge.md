@@ -6,7 +6,11 @@ Consulta il bundle dei dati quando devi verificare le fonti caricate dal motore 
 
 ## Struttura { #layout }
 
-Le risorse seguono il percorso `domain/dataset/year/scope.json` sotto `src/italian_payroll_engine/knowledge/`. `knowledge/manifest.json` indicizza ciascuna risorsa una sola volta: identità (`dataset_id`), percorso, dataset, anno, ambito, modello, versione dello schema, validità o motivo della sua assenza, identificativo e versione dell'insieme di regole, hash, responsabile e nome della copia compressa nel wheel. Ogni risorsa ha un hash del contenuto. I registri gestiti dal motore privi di un insieme di regole e i formati precedenti privi di versione esplicita dello schema riportano una nota al posto del metadato mancante.
+Le risorse seguono il percorso `domain/dataset/year/scope.json` sotto `src/italian_payroll_engine/knowledge/`.
+
+`knowledge/manifest.json` indicizza ciascuna risorsa una sola volta: identità (`dataset_id`), percorso, dataset, anno, ambito, modello, versione dello schema, validità o motivo della sua assenza, identificativo e versione dell'insieme di regole, hash, responsabile e nome della copia compressa nel wheel.
+
+Ogni risorsa ha un hash del contenuto. I registri gestiti dal motore privi di un insieme di regole e i formati precedenti privi di versione esplicita dello schema riportano una nota al posto del metadato mancante.
 
 | Dataset | Contenuto |
 |---|---|
@@ -30,4 +34,4 @@ Dopo aver modificato i dati, esegui `uv run python scripts/knowledge/manifest/bu
 
 ## Lettura dei dati { #reading-data }
 
-I loader e i lettori di `italian_payroll_engine.bundle` passano dal manifesto tramite `italian_payroll_engine.bundle.loaders`: non leggono percorsi assenti dal manifesto. Il wheel contiene ogni risorsa compressa sotto lo stesso percorso con estensione `.gz`. I loader validano il JSON con gli schemi pydantic del motore. Né il motore né i loader ricalcolano o memorizzano i dati da soli.
+I loader e i lettori di `italian_payroll_engine.bundle` passano dal manifesto tramite `italian_payroll_engine.bundle.loaders`: non leggono percorsi assenti dal manifesto. Il wheel contiene ogni risorsa compressa sotto lo stesso percorso con estensione `.gz`. I loader validano il JSON con gli schemi pydantic del motore. Il motore legge questi file e non li modifica.

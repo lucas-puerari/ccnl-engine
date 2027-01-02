@@ -18,11 +18,11 @@ Risultato:
 ## Termini della busta paga { #italian-payroll-terms }
 
 - **INPS, INAIL, IRPEF, TUIR:** l’ente di previdenza; l’assicurazione contro gli infortuni sul lavoro; l’imposta sul reddito delle persone fisiche; il testo unico delle imposte sui redditi.
-- **Paga base (minimo tabellare):** minimo mensile del livello CCNL (Voce `base_salary_earning`, totale `base_salary`).
+- **Paga base (minimo tabellare):** minimo mensile del livello CCNL (voce `base_salary_earning`, totale `base_salary`).
 - **Superminimo:** retribuzione pattuita oltre il minimo (`Employment.individual_elements`).
 - **Scatti di anzianità:** aumenti CCNL per anzianità di servizio (`Employment.seniority`, voce `seniority_earning`).
-- **Quadri, impiegati, operai:** categorie che modificano contributi e paga (`Employment.category` (`WorkerCategory`)).
-- **Tredicesima, quattordicesima:** mensilità aggiuntive (Esecuzioni `PayrollRun.thirteenth`, `.fourteenth`).
+- **Quadri, impiegati, operai:** categorie che modificano contributi e paga (`Employment.category`: `WorkerCategory`).
+- **Tredicesima, quattordicesima:** mensilità aggiuntive (esecuzioni `PayrollRun.thirteenth`, `.fourteenth`).
 - **Straordinari:** ore oltre l'orario, con maggiorazione CCNL (`OvertimeEvent`).
 - **Ferie, permessi, ex festività:** ferie annuali, ore di permesso retribuito e ore per festività soppresse (`LeaveTakenEvent`, saldi nello stato).
 - **Malattia:** indennità INPS e integrazione del datore (`SickLeaveEvent`, `SicknessEpisode`).
@@ -31,16 +31,16 @@ Risultato:
 - **Una tantum:** somma del rinnovo CCNL (`una_tantum` nei dati CCNL oppure evento se manca nei dati).
 - **Arretrati:** somme di periodi passati, a tassazione separata se di anni precedenti (`ArrearsEvent`).
 - **Premio di risultato:** premio di accordo di secondo livello, con possibile imposta sostitutiva (`BonusEvent` di tipo `productivity_bonus`).
-- **TFR (trattamento di fine rapporto):** somma maturata ogni mese e liquidata alla fine del rapporto (Totale `tfr`, `TerminationTFREvent`).
-- **Previdenza complementare:** fondo pensione (`Employment.pension_fund` (`PensionFundEnrolment`)).
+- **TFR (trattamento di fine rapporto):** somma maturata ogni mese e liquidata alla fine del rapporto (totale `tfr`, `TerminationTFREvent`).
+- **Previdenza complementare:** fondo pensione (`Employment.pension_fund`: `PensionFundEnrolment`).
 - **Enti bilaterali, fondi sanitari:** fondi previsti dal CCNL; quelli sanitari esterni al CCNL non sono calcolati (`EmployerProfile.contractual_funds`).
-- **Conguaglio:** ricalcolo di IRPEF e crediti a fine anno o rapporto (Ultima scadenza delle ritenute).
+- **Conguaglio:** ricalcolo di IRPEF e crediti a fine anno o rapporto (ultima scadenza delle ritenute).
 - **Addizionali regionale e comunale:** imposte locali sull'IRPEF (`PeriodFacts.regione`, `comune_belfiore`).
 - **Detrazioni (art. 12, 13 TUIR):** per familiari a carico e lavoro dipendente (`PeriodFacts.family_composition`, regole annue).
-- **Trattamento integrativo:** credito fino a 1.200 € annui per redditi bassi (Credito `trattamento_integrativo`).
+- **Trattamento integrativo:** credito fino a 1.200 € annui per redditi bassi (credito `trattamento_integrativo`).
 - **Convivente:** lavoratore domestico che vive presso il datore (CCNL `lavoro-domestico-convivente`).
 - **CNEL, ARAN:** archivio nazionale dei CCNL e agenzia che firma quelli pubblici (`ContractSummary.cnel_code`).
-- **UniEmens, F24, CU:** denuncia INPS, modello di versamento e certificazione annuale (Non prodotti; `remittance_summary()` dà gli importi F24 per codice tributo).
+- **UniEmens, F24, CU:** denuncia INPS, modello di versamento e certificazione annuale (non prodotti; `remittance_summary()` dà gli importi F24 per codice tributo).
 
 ## Termini del motore { #engine-terms }
 
