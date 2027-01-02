@@ -2418,24 +2418,22 @@
             ]
           },
           "months_per_year": 12,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-posteitaliane-uilposte2024-pdf",
-                "title": "ccnl-posteitaliane-uilposte2024-pdf",
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
                 "kind": "associazione",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf"
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
               },
-              "section": "Art. 21 Indennità di funzione"
+              "page": "55",
+              "section": "Art. 21 c. VIII; art. 78, p. 148",
+              "quote": "posizione retributiva A2 produzione 2.800,00 euro"
             },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-10T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-23"
-            }
+            "transformation": "Over twelve months, less the amount of the staff. In the TFR: art. 78 lists the \"indennità di funzione Quadri\" without a distinction between staff and produzione."
           }
         }
       ],
@@ -2699,24 +2697,22 @@
             ]
           },
           "months_per_year": 12,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-posteitaliane-uilposte2024-pdf",
-                "title": "ccnl-posteitaliane-uilposte2024-pdf",
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
                 "kind": "associazione",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf"
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
               },
-              "section": "Art. 21 Indennità di funzione"
+              "page": "55",
+              "section": "Art. 21 c. VIII; art. 78, p. 148",
+              "quote": "posizione retributiva A1 produzione 4.700,00 euro"
             },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-10T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-23"
-            }
+            "transformation": "Over twelve months, less the amount of the staff. In the TFR: art. 78 lists the \"indennità di funzione Quadri\" without a distinction between staff and produzione."
           }
         }
       ],
@@ -2745,7 +2741,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "f77b5684ec733e5d0e34bcdc3ab551a47be6a4b4eae9a10cad156c0bced8ad0d",
+    "source_hash": "010c6078ae6e86bd6ee27e902f3ebb0d1fccac68e8e8bdeddf96e5210f6bf474",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3006,50 +3002,6 @@
           ]
         },
         {
-          "code": "U_SUNDAY_3",
-          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
-          "work": "sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2024-07-23",
-                "valid_until": null,
-                "value": "0.228"
-              }
-            ]
-          },
-          "hours_paid_apart": false,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
-                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "kind": "associazione",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
-              },
-              "page": "179",
-              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
-              "quote": "A1 34,59 45,30 34,59 22,80"
-            },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
-              "effective_from": "2024-07-23",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
-            }
-          },
-          "levels": [
-            "A1"
-          ]
-        },
-        {
           "code": "U_NIGHT_6",
           "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
           "work": "night",
@@ -3078,50 +3030,6 @@
               "quote": "A2 37,87 49,59 37,87 24,96"
             },
             "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
-              "effective_from": "2024-07-23",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
-            }
-          },
-          "levels": [
-            "A2"
-          ]
-        },
-        {
-          "code": "U_SUNDAY_7",
-          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
-          "work": "sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2024-07-23",
-                "valid_until": null,
-                "value": "0.2496"
-              }
-            ]
-          },
-          "hours_paid_apart": false,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
-                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "kind": "associazione",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
-              },
-              "page": "179",
-              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
-              "quote": "A2 37,87 49,59 37,87 24,96"
-            },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3182,50 +3090,6 @@
           ]
         },
         {
-          "code": "U_SUNDAY_11",
-          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
-          "work": "sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2024-07-23",
-                "valid_until": null,
-                "value": "0.2899"
-              }
-            ]
-          },
-          "hours_paid_apart": false,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
-                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "kind": "associazione",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
-              },
-              "page": "179",
-              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
-              "quote": "B 43,99 57,61 43,99 28,99"
-            },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
-              "effective_from": "2024-07-23",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
-            }
-          },
-          "levels": [
-            "B"
-          ]
-        },
-        {
           "code": "U_NIGHT_14",
           "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
           "work": "night",
@@ -3254,50 +3118,6 @@
               "quote": "C 45,08 59,03 45,08 29,71"
             },
             "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
-              "effective_from": "2024-07-23",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
-            }
-          },
-          "levels": [
-            "C"
-          ]
-        },
-        {
-          "code": "U_SUNDAY_15",
-          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
-          "work": "sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2024-07-23",
-                "valid_until": null,
-                "value": "0.2971"
-              }
-            ]
-          },
-          "hours_paid_apart": false,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
-                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "kind": "associazione",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
-              },
-              "page": "179",
-              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
-              "quote": "C 45,08 59,03 45,08 29,71"
-            },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3358,50 +3178,6 @@
           ]
         },
         {
-          "code": "U_SUNDAY_19",
-          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
-          "work": "sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2024-07-23",
-                "valid_until": null,
-                "value": "0.3079"
-              }
-            ]
-          },
-          "hours_paid_apart": false,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
-                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "kind": "associazione",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
-              },
-              "page": "179",
-              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
-              "quote": "D 46,71 61,17 46,71 30,79"
-            },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
-              "effective_from": "2024-07-23",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
-            }
-          },
-          "levels": [
-            "D"
-          ]
-        },
-        {
           "code": "U_NIGHT_22",
           "description": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria",
           "work": "night",
@@ -3430,50 +3206,6 @@
               "quote": "E 50,92 66,68 50,92 33,56"
             },
             "transformation": "Lavoro notturno ordinario 21:00–07:00; maggiorazione oraria Hours paid apart: false (p. 86: \"Si considera lavoratore notturno qualsiasi lavoratore che svolga nel periodo notturno almeno\n     tre ore della sua prestazione giornaliera ordinaria ossia almeno tre ore comprese tra le 22:00\n     e le 07:00.\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
-              "effective_from": "2024-07-23",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
-            }
-          },
-          "levels": [
-            "E"
-          ]
-        },
-        {
-          "code": "U_SUNDAY_23",
-          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
-          "work": "sunday",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2024-07-23",
-                "valid_until": null,
-                "value": "0.3356"
-              }
-            ]
-          },
-          "hours_paid_apart": false,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
-                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "kind": "associazione",
-                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
-              },
-              "page": "179",
-              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
-              "quote": "E 50,92 66,68 50,92 33,56"
-            },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -3534,7 +3266,1765 @@
           ]
         },
         {
-          "code": "U_SUNDAY_27",
+          "code": "SUNDAY_A1",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.228"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day."
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "HOLIDAY_A1",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3459"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_A1",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.453"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "REST_DAY_A1",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3459"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "SUNDAY_A1_HALF",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.114"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV)."
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "HOLIDAY_A1_HALF",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.17295"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_A1_HALF",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2265"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday_half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "REST_DAY_A1_HALF",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.17295"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "A1 34,59 45,30 34,59 22,80"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "A1"
+          ]
+        },
+        {
+          "code": "SUNDAY_A2",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2496"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day."
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "HOLIDAY_A2",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3787"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_A2",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4959"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "REST_DAY_A2",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3787"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "SUNDAY_A2_HALF",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.1248"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV)."
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "HOLIDAY_A2_HALF",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.18935"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_A2_HALF",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.24795"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday_half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "REST_DAY_A2_HALF",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.18935"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "A2 37,87 49,59 37,87 24,96"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "A2"
+          ]
+        },
+        {
+          "code": "SUNDAY_B",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2899"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day."
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "HOLIDAY_B",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4399"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_B",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.5761"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "REST_DAY_B",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4399"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "SUNDAY_B_HALF",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.14495"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV)."
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "HOLIDAY_B_HALF",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.21995"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_B_HALF",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.28805"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday_half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "REST_DAY_B_HALF",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.21995"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "B 43,99 57,61 43,99 28,99"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "B"
+          ]
+        },
+        {
+          "code": "SUNDAY_C",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2971"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day."
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "HOLIDAY_C",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4508"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_C",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.5903"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "REST_DAY_C",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4508"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "SUNDAY_C_HALF",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.14855"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV)."
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "HOLIDAY_C_HALF",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2254"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_C_HALF",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.29515"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday_half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "REST_DAY_C_HALF",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2254"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "C 45,08 59,03 45,08 29,71"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "C"
+          ]
+        },
+        {
+          "code": "SUNDAY_D",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3079"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day."
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "HOLIDAY_D",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4671"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_D",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.6117"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "REST_DAY_D",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.4671"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "SUNDAY_D_HALF",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.15395"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV)."
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "HOLIDAY_D_HALF",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.23355"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_D_HALF",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.30585"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday_half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "REST_DAY_D_HALF",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.23355"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "D 46,71 61,17 46,71 30,79"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "D"
+          ]
+        },
+        {
+          "code": "SUNDAY_E",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3356"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day."
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "HOLIDAY_E",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.5092"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_E",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.6668"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "REST_DAY_E",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.5092"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "SUNDAY_E_HALF",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.1678"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV)."
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "HOLIDAY_E_HALF",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2546"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_E_HALF",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.3334"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday_half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "REST_DAY_E_HALF",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.2546"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "E 50,92 66,68 50,92 33,56"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "E"
+          ]
+        },
+        {
+          "code": "SUNDAY_F",
           "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
           "work": "sunday",
           "rate": {
@@ -3546,32 +5036,281 @@
               }
             ]
           },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
-                "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
                 "kind": "associazione",
                 "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
                 "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
               },
               "page": "179",
-              "section": "Allegato 11, Tabella Maggiorazioni (Art. 74)",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
               "quote": "F 54,99 72,01 54,99 36,24"
             },
-            "transformation": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera Hours paid apart: false (p. 85: \"Ai lavoratori turnisti che prestano attività lavorativa ordinaria di domenica, con relativo\n      spostamento del riposo settimanale, è riconosciuto il trattamento di cui all’art. 74, comma III.\").",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-28T00:00:00Z",
-              "effective_from": "2024-07-23",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-28-ai-poste-italiane-k700-time-supplements"
-            }
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day."
+          },
+          "levels": [
+            "F"
+          ]
+        },
+        {
+          "code": "HOLIDAY_F",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.5499"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "F 54,99 72,01 54,99 36,24"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "F"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_F",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.7201"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "F 54,99 72,01 54,99 36,24"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "F"
+          ]
+        },
+        {
+          "code": "REST_DAY_F",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.5499"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "F 54,99 72,01 54,99 36,24"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Half of it for work of at most half the hours of the day, two at least (art. 74 c. IV); the caller states service half_day. The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+          },
+          "levels": [
+            "F"
+          ]
+        },
+        {
+          "code": "SUNDAY_F_HALF",
+          "description": "Turnista: domenica ordinaria con riposo settimanale spostato; indennità giornaliera",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.1812"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Domenicale per turnisti; art. 74, Lavoro festivo c. III",
+              "quote": "F 54,99 72,01 54,99 36,24"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV)."
+          },
+          "levels": [
+            "F"
+          ]
+        },
+        {
+          "code": "HOLIDAY_F_HALF",
+          "description": "Lavoro in un giorno festivo; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.27495"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "F 54,99 72,01 54,99 36,24"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "F"
+          ]
+        },
+        {
+          "code": "SPECIAL_HOLIDAY_F_HALF",
+          "description": "Lavoro a Natale, Capodanno, Pasqua e Ferragosto; maggiorazione giornaliera",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.36005"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": null,
+          "service": "special_holiday_half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11, Festività \"Speciali\"; art. 74, Lavoro festivo c. II",
+              "quote": "F 54,99 72,01 54,99 36,24"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). The caller states the service of the day. Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING: the agreement does not say whether the hours of a public holiday are paid besides; the law does (L. 260/1949 art. 5), and no rest is given in their place. Art. 31 c. III lets the worker choose a day of rest in place of the overtime pay of at least four hours on a weekday holiday."
+          },
+          "levels": [
+            "F"
+          ]
+        },
+        {
+          "code": "REST_DAY_F_HALF",
+          "description": "Lavoro nel giorno di riposo settimanale; maggiorazione giornaliera",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.27495"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "service": "half_day",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "179",
+              "section": "Allegato 11; art. 74, Lavoro festivo",
+              "quote": "F 54,99 72,01 54,99 36,24"
+            },
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
           },
           "levels": [
             "F"
@@ -4978,6 +6717,26 @@
             "review_id": "2026-12-11-ai-poste-maternity-injury"
           }
         }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "148",
+          "section": "Art. 78",
+          "quote": "indennità per lavoro notturno e festivo, limitatamente ai casi in cui tali prestazioni vengano"
+        },
+        "transformation": "Night, holiday and Sunday premiums are in the TFR when the work is planned in the shifts (the event states regular); the list does not name overtime."
       }
     }
   }

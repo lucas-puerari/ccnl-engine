@@ -418,11 +418,13 @@
         "section": "Art. 37 IV"
       },
       "discriminant": "weekly_rest_four_hours",
-      "rule": "ccnl/poste-italiane-k700:compensatory_rest",
-      "calculation": "compensatory_rest",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant full day compensatory rest for >=4 weekly rest-day hours plus pay; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[rest-day]"
+      ],
+      "remediation": "Right from four hours on, when the worker rests another whole day; the caller checks the hours."
     },
     {
       "id": "disciplinary_deduction_fine_four_hours",
@@ -553,11 +555,13 @@
         "section": "Art. 21 VIII"
       },
       "discriminant": "funzione_a1_produzione",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify annual amount and staff/production eligibility against bundle and collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels[code=A1].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_function_allowance_is_in_the_tfr[a1-produzione]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "fixed_allowances_funzione_a1_staff",
@@ -568,11 +572,13 @@
         "section": "Art. 21 VIII"
       },
       "discriminant": "funzione_a1_staff",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify annual amount and staff/production eligibility against bundle and collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels[code=A1].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_function_allowance_is_in_the_tfr[a1-staff]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "fixed_allowances_funzione_a2_produzione",
@@ -583,11 +589,13 @@
         "section": "Art. 21 VIII"
       },
       "discriminant": "funzione_a2_produzione",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify annual amount and staff/production eligibility against bundle and collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels[code=A2].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_function_allowance_is_in_the_tfr[a2-produzione]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "fixed_allowances_funzione_a2_staff",
@@ -598,11 +606,13 @@
         "section": "Art. 21 VIII"
       },
       "discriminant": "funzione_a2_staff",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify annual amount and staff/production eligibility against bundle and collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels[code=A2].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_function_allowance_is_in_the_tfr[a2-staff]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "fixed_allowances_monoperatore",
@@ -1691,11 +1701,13 @@
         "section": "Art. 74; Allegato 11"
       },
       "discriminant": "festive_special_turnist",
-      "rule": "ccnl/poste-italiane-k700:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/festive_special_turnist under Art. 74; Allegato 11 (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[special-holiday]"
+      ],
+      "remediation": "The engine posts the premium and names the hours of a public holiday, 7.2 at 12.5476 (90.34) at level C, without paying them: posting the hours needs engine code."
     },
     {
       "id": "sunday_holiday_level_percentages",
@@ -1706,11 +1718,18 @@
         "section": "Allegato 11"
       },
       "discriminant": "level_percentages",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_*]",
-      "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_*] holds relevant values; collect an exact poste-italiane-k700 test for sunday_holiday_level_percentages asserting the source value and eligibility, and implement any missing condition."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[holiday-half-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[level-a1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[level-f]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[sunday-half-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[sunday]"
+      ],
+      "remediation": "The engine posts the premium and names the hours of a public holiday, 7.2 at 12.5476 (90.34) at level C, without paying them: posting the hours needs engine code."
     },
     {
       "id": "sunday_holiday_part_time",
@@ -1902,11 +1921,18 @@
         "section": "Art. 78"
       },
       "discriminant": "included_components",
-      "rule": "ccnl/poste-italiane-k700:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_tfr/included_components per Art. 78, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.supplement_tfr",
+      "calculation": "src/italian_payroll_engine: tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_function_allowance_is_in_the_tfr[a1-produzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_function_allowance_is_in_the_tfr[a1-staff]",
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_function_allowance_is_in_the_tfr[a2-produzione]",
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_planned_shifts_are_in_the_tfr[night]",
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_planned_shifts_are_in_the_tfr[occasional]",
+        "tests/knowledge/italian_payroll_engine/severance/test_poste_tfr_text.py::test_the_planned_shifts_are_in_the_tfr[sunday]"
+      ],
+      "remediation": "The allowance of blind switchboard operators, set by law, is stated by the caller."
     },
     {
       "id": "thirteenth_month_december_and_proration",

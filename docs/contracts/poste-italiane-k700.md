@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 16 su 156 |
+| **Clausole con risposta** | 24 su 156 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -76,7 +76,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Compenso per formazione | Art. 59 | non ancora calcolata |
     | Elementi retributivi fissi | Allegato 12 | non ancora calcolata |
-    | Elementi retributivi fissi (4 clausole) | Art. 21 VIII | calcolata, lettura da confermare |
+    | Elementi retributivi fissi (4 clausole) | Art. 21 VIII | calcolata |
     | Elementi retributivi fissi | Art. 71 | non ancora calcolata |
     | Elementi retributivi fissi | Art. 72 | non ancora calcolata |
     | Elementi retributivi fissi | Art. 73 | non ancora calcolata |
@@ -108,7 +108,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Quattordicesima | Art. 68 | calcolata |
     | Tredicesima | Art. 67 | calcolata, lettura da confermare |
 
-??? note "Orario, straordinari e turni: 16 clausole, 3 calcolate"
+??? note "Orario, straordinari e turni: 16 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Lavoro notturno | Allegato 11 | calcolata, lettura da confermare |
@@ -117,7 +117,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Reperibilità (2 clausole) | Art. 33 IV a | non ancora calcolata |
     | Reperibilità | Art. 33 IV b | non ancora calcolata |
     | Riposo compensativo | Art. 31 Festivo III | non ancora calcolata |
-    | Riposo compensativo | Art. 37 IV | non ancora calcolata |
+    | Riposo compensativo | Art. 37 IV | calcolata |
     | Riposo compensativo | Art. 8 | non ancora calcolata |
     | Straordinario | Allegato 16 | non ancora calcolata |
     | Straordinario | Art. 30 II d | non ancora calcolata |
@@ -127,14 +127,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Straordinario | Art. 32 II | non ancora calcolata |
     | Straordinario | Art. 74 II | calcolata |
 
-??? note "Domeniche e festività: 5 clausole, 2 calcolate"
+??? note "Domeniche e festività: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Allegato 11 | calcolata, lettura da confermare |
+    | Domeniche e festività | Allegato 11 | calcolata |
     | Domeniche e festività | Art. 37 Dichiarazione a verbale | non ancora calcolata |
     | Domeniche e festività | Art. 37 I | non ancora calcolata |
     | Domeniche e festività | Art. 37 V | calcolata, lettura da confermare |
-    | Domeniche e festività | Art. 74; Allegato 11 | non ancora calcolata |
+    | Domeniche e festività | Art. 74; Allegato 11 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 35 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -242,7 +242,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenuta disciplinare | Art. 54 III | non ancora calcolata |
     | Trattenute sindacali | Art. 11 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 10 clausole, 4 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 19 VII | non ancora calcolata |
@@ -254,7 +254,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 83 II | calcolata |
     | Preavviso | Art. 83 III | calcolata, lettura da confermare |
     | Preavviso | Art. 83 VII | non ancora calcolata |
-    | Trattamento di fine rapporto | Art. 78 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 78 | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
