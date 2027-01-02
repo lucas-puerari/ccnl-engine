@@ -124,3 +124,14 @@ def test_the_price_of_a_meal_follows_allegato_c() -> None:
     assert [meal.value_at(date(year, 1, 1)) for year in range(2018, 2022)] == [
         Decimal(price) for price in ("1.05", "1.25", "1.45", "1.65")
     ]
+
+
+def test_the_fourth_of_november_on_the_rest_day() -> None:
+    """Art. 133 c. 4: one day of pay, no premium, on the weekly rest.
+
+    Wednesday 4 November 2026, level 4: 1,692.69 / 26 = 65.10.
+    """
+    result = run(11, ccnl=CATERING, weekly_rest_day=Weekday.WEDNESDAY)
+    assert [
+        i.amount for i in result.pay_items if i.item_id.startswith("sunday_holiday_")
+    ] == [Decimal("65.10")]
