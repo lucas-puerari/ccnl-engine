@@ -218,6 +218,46 @@
       "requirement_ids": [
         "paid_leave_sixteen_hours"
       ]
+    },
+    {
+      "id": "holiday_bonus",
+      "variant": "ceramica_fifty_hours",
+      "clause": "Art. 36",
+      "page": 74,
+      "quote": "nella misura di 50 ore",
+      "requirement_ids": [
+        "holiday_bonus_ceramica_fifty_hours"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "fractions_by_sector",
+      "clause": "Arts. 53, 107, 116",
+      "page": 84,
+      "quote": "le frazioni di mese superiori a 15 giorni",
+      "requirement_ids": [
+        "thirteenth_month_fractions_by_sector"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "net_top_up",
+      "clause": "Art. 65",
+      "page": 86,
+      "quote": "fino a garantire il 100% della retribuzione di fatto netta mensile",
+      "requirement_ids": [
+        "maternity_net_top_up"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "terms_by_sector",
+      "clause": "Art. 65, Settore Chimica and Settore Ceramica",
+      "page": 87,
+      "quote": "per i primi 5 mesi di assenza",
+      "requirement_ids": [
+        "maternity_terms_by_sector"
+      ]
     }
   ],
   "perimeter_verified": false,
