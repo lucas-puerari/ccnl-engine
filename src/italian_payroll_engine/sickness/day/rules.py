@@ -266,7 +266,16 @@ def _post_cap(
         return kind
     if episode.serious_illness or day in (episode.excluded_comporto_days or ()):
         return kind
-    if not rules.inps_denied and illnesses_in_year(episode, earlier, day) <= limit:
+    if (
+        not rules.inps_denied
+        and illnesses_in_year(
+            episode,
+            earlier,
+            day,
+            therapy_only_exempt=rules.ccnl.post_inps_therapy_only_exempt,
+        )
+        <= limit
+    ):
         return kind
     return replace(kind, worker_rate=kind.inps_rate, ccnl_rate=None)
 

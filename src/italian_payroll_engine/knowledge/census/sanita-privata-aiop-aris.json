@@ -2639,9 +2639,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_private_hospital_annual_cap_text.py::test_two_or_three_illnesses_at_the_inps_limit"
+        "tests/knowledge/italian_payroll_engine/sickness/test_private_hospital_annual_cap_text.py::test_two_or_three_illnesses_at_the_inps_limit",
+        "tests/knowledge/italian_payroll_engine/sickness/test_private_hospital_annual_cap_text.py::test_therapy_only_spell_leaves_one_of_two_illnesses_available"
       ],
-      "remediation": "After 180 INPS days in the calendar year, integrate only where at most two distinct illnesses including the current one are recorded. Count certified relapses together; accept aggregate-only days with a notice."
+      "remediation": "After 180 INPS days in the calendar year, integrate ordinary sickness only where at most two distinct illnesses including the current one are recorded. Count certified relapses together; accept aggregate-only days with a notice. The text is silent on therapy-only episodes; under the declared worker-favourable reading an illness uses a slot only where it has ordinary sickness days in the year through the assessed day."
     },
     {
       "id": "specific_allowance_administrative_87_79",
