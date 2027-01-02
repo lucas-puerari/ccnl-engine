@@ -35,6 +35,51 @@
       "remediation": "The rule carries no reading status: another model still has to read Art. 68, point 7 - Retribuzione."
     },
     {
+      "id": "seniority_eyewear_increments",
+      "institute": "seniority",
+      "variant": "eyewear_increments",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 67, Settore occhialeria"
+      },
+      "discriminant": "eyewear_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#parameters.seniority_increments_by_subsector.occhialeria",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_an_eyewear_apprentice_has_six_euro_whatever_the_hire",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_five_increments_of_the_eyewear_sector[1-61.95]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_five_increments_of_the_eyewear_sector[2-67.15]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_five_increments_of_the_eyewear_sector[3-72.30]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_five_increments_of_the_eyewear_sector[4-82.65]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_five_increments_of_the_eyewear_sector[5-92.95]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_five_increments_of_the_eyewear_sector[6-108.45]"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 67, p. 89, on the page image."
+    },
+    {
+      "id": "seniority_promotion_keeps_amount",
+      "institute": "seniority",
+      "variant": "promotion_keeps_amount",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 67"
+      },
+      "discriminant": "promotion_keeps_amount",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#parameters.seniority_increments.on_promotion",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_a_promotion_keeps_the_amount_matured[None-hired0-promoted0-25.82]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_a_promotion_keeps_the_amount_matured[None-hired2-promoted2-33.04]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_a_promotion_keeps_the_amount_matured[None-hired4-promoted4-37.20]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_a_promotion_keeps_the_amount_matured[occhialeria-hired1-promoted1-45.45]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_a_promotion_keeps_the_amount_matured[occhialeria-hired3-promoted3-72.30]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_moda_artigianato_increments_text.py::test_a_promotion_keeps_the_amount_matured[occhialeria-hired5-promoted5-82.65]"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 67, pp. 88-89, on the change of level."
+    },
+    {
       "id": "sickness_certified_disability_comporto",
       "institute": "sickness",
       "variant": "certified_disability_comporto",

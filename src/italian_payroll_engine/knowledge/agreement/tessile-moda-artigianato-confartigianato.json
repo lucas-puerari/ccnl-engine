@@ -930,6 +930,35 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "on_promotion": {
+        "at_next_increment": false,
+        "kept_fixed": true,
+        "up_to_maximum": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "88",
+            "section": "Art. 67, Settore tessile, abbigliamento, calzaturiero e settore pulitintolavanderia",
+            "quote": "In caso di passaggio di livello successivo all'entrata in vigore della nuova regolamentazione, il lavoratore conserverà in cifra l'importo maturato ed avrà diritto ad ulteriori aumenti periodici di anzianità biennali del nuovo livello, fino a concorrenza con l'importo massimo raggiungibile del nuovo livello. La frazione di biennio, in corso al momento del passaggio di livello, sarà utile agli effetti della maturazione del successivo aumento periodico."
+          },
+          "transformation": "The increments matured keep the amount of the level of origin, the later ones take that of the new level, up to four times the amount of the new level, the last one in part (SeniorityFact.promotion).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-07-16",
+            "verification_status": "unverified"
+          }
+        }
       }
     },
     "accrual_rule": {
@@ -1003,6 +1032,152 @@
       }
     },
     "seniority_increments_by_subsector": {
+      "occhialeria": {
+        "cadence_months": 24,
+        "maximum_count": 5,
+        "amount_by_level": {
+          "6": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "21.69"
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "18.59"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "16.53"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "14.46"
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "13.43"
+              }
+            ]
+          },
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "12.39"
+              }
+            ]
+          }
+        },
+        "apprentice_amount": {
+          "periods": [
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": null,
+              "value": "6.00",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "96",
+                  "section": "Art. 68 punto 14",
+                  "quote": "A decorrere dal 1° gennaio 2025 gli apprendisti anche con rapporto in corso hanno diritto agli scatti di anzianità che vengono maturati ed erogati con le stesse modalità dei lavoratori qualificati. L'importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 6 euro, non rapportato alla percentuale di progressione retributiva."
+                },
+                "transformation": "6 EUR per increment of an apprentice, in every sector.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2025-01-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
+        },
+        "on_promotion": {
+          "at_next_increment": false,
+          "kept_fixed": true,
+          "up_to_maximum": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "89",
+              "section": "Art. 67, Settore occhialeria",
+              "quote": "In caso di passaggio di livello, l'importo degli aumenti periodici verrà congelato in cifra ed il lavoratore avrà diritto a maturare tanti aumenti periodici o frazioni di essi nel nuovo livello fino a raggiungere l'importo corrispondente a 5 aumenti del nuovo livello. La frazione di biennio in corso di maturazione all'atto del passaggio di livello, verrà considerata utile al fine della maturazione del successivo aumento periodico."
+            },
+            "transformation": "The increments matured keep the amount of the level of origin, the later ones take that of the new level, up to five times the amount of the new level, the last one in part (SeniorityFact.promotion).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "89",
+            "section": "Art. 67, Settore occhialeria",
+            "quote": "Il lavoratore ha diritto a maturare a partire dal 1° maggio 1996 per ogni biennio di servizio presso la stessa impresa, 5 aumenti periodici biennali che saranno riconosciuti nelle misure di seguito indicate per ciascun livello di appartenenza: 6° 21,69; 5° 18,59; 4° 16,53; 3° 14,46; 2° 13,43; 1° 12,39"
+          },
+          "transformation": "Five biennial increments at the amounts of the level (read on the page image), the same as in the text of 2017. The sector has no level 6S. Its apprentices matured none before 1 January 2025 (2017: 'Il lavoratore non apprendista ha diritto'), 6.00 from then; the norm that keeps 5.16 to the apprentices in service on 16 July 2024 (art. 68 point 14) names the other four sectors only.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-07-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
       "chimica": {
         "cadence_months": 24,
         "maximum_count": 5,
@@ -9908,7 +10083,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "03649c83d19a134e2f6777ff3c15d7703a362cc3adbb558414626c6df7243b84",
+    "source_hash": "7300fcae7a38b38575fd9f66dc75cfff635251f35fdb2546ab80a3e4ae4c3b25",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -148,6 +148,26 @@
       "requirement_ids": [
         "sickness_eyewear_clerical"
       ]
+    },
+    {
+      "id": "seniority",
+      "variant": "eyewear_increments",
+      "clause": "Art. 67, Settore occhialeria",
+      "page": 89,
+      "quote": "5 aumenti periodici biennali",
+      "requirement_ids": [
+        "seniority_eyewear_increments"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "promotion_keeps_amount",
+      "clause": "Art. 67",
+      "page": 88,
+      "quote": "conserverà in cifra l'importo maturato",
+      "requirement_ids": [
+        "seniority_promotion_keeps_amount"
+      ]
     }
   ],
   "perimeter_verified": false,
