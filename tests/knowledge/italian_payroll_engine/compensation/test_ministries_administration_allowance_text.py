@@ -165,6 +165,48 @@ def test_unstated_body_is_named_with_its_amount() -> None:
     assert "677.38 a month" in issue.message
 
 
+def _notices(level_code: str, *roles: str) -> list[str]:
+    """Run a month with these roles stated.
+
+    Returns:
+        The notices of an allowance whose role is not stated.
+    """
+    enac = EmployerProfile(headcount=Headcount(20), subsector="enac_ansfisa_ansv")
+    result = commercio_run(
+        ccnl_id=_CCNL,
+        level_code=level_code,
+        roles=frozenset(roles),
+        employer=None if level_code == "FUNZIONARI" else enac,
+    )
+    return [i.message for i in result.issues if i.code == "uncommon_role_unstated"]
+
+
+@pytest.mark.parametrize("roles", [(), ("bilingual_ministry_c1",)])
+def test_a_role_of_something_else_does_not_hide_the_body(
+    roles: tuple[str, ...],
+) -> None:
+    """The bilingual allowance says nothing of the body: 677.38 stays named."""
+    (message,) = _notices("FUNZIONARI", *roles)
+    assert "administration_customs_agency (IND_AMMINISTRAZIONE, 677.38" in message
+    assert "entity_non_economic_public_body (IND_ENTE, 146.06" in message
+    assert "bilingual" not in message
+    assert message.endswith("state one of them in Employment.roles")
+
+
+@pytest.mark.parametrize(
+    ("level_code", "role"),
+    [
+        pytest.param("FUNZIONARI", "administration_revenue_agency", id="ministry"),
+        pytest.param("FUNZIONARI", "qualification_agid", id="agid"),
+        pytest.param("PII4", "bilingual_ministry_c1", id="professional"),
+        pytest.param("ISPETTORE_SPECIALISTA", "bilingual_ministry_c1", id="inspector"),
+    ],
+)
+def test_no_notice_when_the_body_is_known(level_code: str, role: str) -> None:
+    """Professionals have no such allowance, inspectors 204.96 without a role."""
+    assert _notices(level_code, role) == []
+
+
 def test_specialist_inspectors_take_the_amount_of_the_funzionari() -> None:
     """Sequence of 16 June 2025 art. 5(5), PDF p. 96: 204.96, no role needed."""
     result = commercio_run(

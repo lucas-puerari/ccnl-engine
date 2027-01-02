@@ -983,6 +983,7 @@
           "role": "administration_environment",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1081,6 +1082,7 @@
           "role": "administration_education",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1179,6 +1181,7 @@
           "role": "administration_university",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1277,6 +1280,7 @@
           "role": "administration_agriculture",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1375,6 +1379,7 @@
           "role": "administration_foreign_affairs",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1473,6 +1478,7 @@
           "role": "administration_health",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1571,6 +1577,7 @@
           "role": "administration_defence",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1669,6 +1676,7 @@
           "role": "administration_labour",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1767,6 +1775,7 @@
           "role": "administration_interior",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1865,6 +1874,7 @@
           "role": "administration_enterprises",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -1963,6 +1973,7 @@
           "role": "administration_infrastructure",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2061,6 +2072,7 @@
           "role": "administration_culture",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2159,6 +2171,7 @@
           "role": "administration_tourism",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2257,6 +2270,7 @@
           "role": "administration_economy",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2355,6 +2369,7 @@
           "role": "administration_justice",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2453,6 +2468,7 @@
           "role": "administration_justice_penitentiary_juvenile",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 13,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2528,6 +2544,7 @@
           "role": "administration_labour_inspectorate",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2603,6 +2620,7 @@
           "role": "administration_medicines_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2678,6 +2696,7 @@
           "role": "administration_youth_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2776,6 +2795,7 @@
           "role": "administration_seized_assets_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2818,6 +2838,7 @@
           "role": "administration_customs_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2860,6 +2881,7 @@
           "role": "administration_revenue_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2902,6 +2924,7 @@
           "role": "entity_non_economic_public_body",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2944,6 +2967,7 @@
           "role": "administration_cnel",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -2991,6 +3015,7 @@
           "role": "entity_enac_ansfisa_ansv",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -3038,6 +3063,7 @@
           "role": "qualification_agid",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -3819,6 +3845,7 @@
           "role": "administration_environment",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -3917,6 +3944,7 @@
           "role": "administration_education",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4015,6 +4043,7 @@
           "role": "administration_university",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4113,6 +4142,7 @@
           "role": "administration_agriculture",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4211,6 +4241,7 @@
           "role": "administration_foreign_affairs",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4309,6 +4340,7 @@
           "role": "administration_health",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4407,6 +4439,7 @@
           "role": "administration_defence",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4505,6 +4538,7 @@
           "role": "administration_labour",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4603,6 +4637,7 @@
           "role": "administration_interior",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4701,6 +4736,7 @@
           "role": "administration_enterprises",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4799,6 +4835,7 @@
           "role": "administration_infrastructure",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4897,6 +4934,7 @@
           "role": "administration_culture",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -4995,6 +5033,7 @@
           "role": "administration_tourism",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5093,6 +5132,7 @@
           "role": "administration_economy",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5191,6 +5231,7 @@
           "role": "administration_justice",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5289,6 +5330,7 @@
           "role": "administration_justice_penitentiary_juvenile",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 13,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5364,6 +5406,7 @@
           "role": "administration_labour_inspectorate",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5439,6 +5482,7 @@
           "role": "administration_medicines_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5514,6 +5558,7 @@
           "role": "administration_youth_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5612,6 +5657,7 @@
           "role": "administration_seized_assets_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5654,6 +5700,7 @@
           "role": "administration_customs_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5696,6 +5743,7 @@
           "role": "administration_revenue_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5738,6 +5786,7 @@
           "role": "entity_non_economic_public_body",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5780,6 +5829,7 @@
           "role": "administration_cnel",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5827,6 +5877,7 @@
           "role": "entity_enac_ansfisa_ansv",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -5874,6 +5925,7 @@
           "role": "qualification_agid",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -6655,6 +6707,7 @@
           "role": "administration_environment",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -6753,6 +6806,7 @@
           "role": "administration_education",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -6851,6 +6905,7 @@
           "role": "administration_university",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -6949,6 +7004,7 @@
           "role": "administration_agriculture",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7047,6 +7103,7 @@
           "role": "administration_foreign_affairs",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7145,6 +7202,7 @@
           "role": "administration_health",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7243,6 +7301,7 @@
           "role": "administration_defence",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7341,6 +7400,7 @@
           "role": "administration_labour",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7439,6 +7499,7 @@
           "role": "administration_interior",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7537,6 +7598,7 @@
           "role": "administration_enterprises",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7635,6 +7697,7 @@
           "role": "administration_infrastructure",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7733,6 +7796,7 @@
           "role": "administration_culture",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7831,6 +7895,7 @@
           "role": "administration_tourism",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -7929,6 +7994,7 @@
           "role": "administration_economy",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8027,6 +8093,7 @@
           "role": "administration_justice",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8125,6 +8192,7 @@
           "role": "administration_justice_penitentiary_juvenile",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 13,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8200,6 +8268,7 @@
           "role": "administration_labour_inspectorate",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8275,6 +8344,7 @@
           "role": "administration_medicines_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8350,6 +8420,7 @@
           "role": "administration_youth_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8448,6 +8519,7 @@
           "role": "administration_seized_assets_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8490,6 +8562,7 @@
           "role": "administration_customs_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8532,6 +8605,7 @@
           "role": "administration_revenue_agency",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8574,6 +8648,7 @@
           "role": "entity_non_economic_public_body",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8616,6 +8691,7 @@
           "role": "administration_cnel",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8663,6 +8739,7 @@
           "role": "entity_enac_ansfisa_ansv",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -8710,6 +8787,7 @@
           "role": "qualification_agid",
           "excluded_roles": [],
           "uncommon_role": true,
+          "role_group": "administration_allowance",
           "months_per_year": 12,
           "tfr_relevant": false,
           "accessory_pay": true,
@@ -13285,7 +13363,7 @@
       },
       {
         "kind": "info",
-        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; with no roles at all a notice names it, with any other role it does not. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of shifts and of night and holiday work. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39). OPEN: overtime counts every individual element, while the text counts the differentials alone (c209278 art. 29(2)(a), p. 46): 100.00 a month of seniority, personal or position pay add 7.99 to ten hours at 15%. State OvertimeEvent.hourly_rate for a worker who has them."
+        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; until one is stated a notice names them with their amounts, whatever the other roles. A visit of art. 23 (c246097, p. 32) is a MedicalVisitEvent: without hours it is a whole day, paid without the accessory pay. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of shifts and of night and holiday work. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39). OPEN: overtime counts every individual element, while the text counts the differentials alone (c209278 art. 29(2)(a), p. 46): 100.00 a month of seniority, personal or position pay add 7.99 to ten hours at 15%. State OvertimeEvent.hourly_rate for a worker who has them."
       }
     ]
   },
@@ -13295,7 +13373,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "f5d37b82a99af5fe95ffff2de96f6bb81609ca3415c04a7e98050a118b2a5e00",
+    "source_hash": "da9652f9b848538f233a3efab0a5c8e74f8edf5ccf3e3dddf6f600804d12541b",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -13576,7 +13654,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "25-01-ccnl-definitivo-funzioni-centrali-triennio-2016-2018-firmato-12-2-2018-pdf",
@@ -13589,16 +13667,13 @@
               "section": "Art. 21 c. 4",
               "quote": "4. Per il lavoro ordinario notturno o festivo prestato da dipendenti non in turno, è dovuta una maggiorazione della retribuzione oraria di cui all’art. 70, comma 2, lett. a) nella misura del 20%. Tale maggiorazione è elevata al 30% nel caso di lavoro ordinario festivo-notturno."
             },
-            "transformation": "Lavoro ordinario notturno fuori turno, ore 22–6; non cumulabile come seconda maggiorazione con quella del turno.",
+            "transformation": "Lavoro ordinario notturno fuori turno, ore 22–6; non cumulabile come seconda maggiorazione con quella del turno. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
               "effective_from": "2018-02-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
+              "verification_status": "unverified"
             }
           },
           "individual_codes": [
@@ -13621,7 +13696,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "25-01-ccnl-definitivo-funzioni-centrali-triennio-2016-2018-firmato-12-2-2018-pdf",
@@ -13634,16 +13709,13 @@
               "section": "Art. 21 c. 4",
               "quote": "4. Per il lavoro ordinario notturno o festivo prestato da dipendenti non in turno, è dovuta una maggiorazione della retribuzione oraria di cui all’art. 70, comma 2, lett. a) nella misura del 20%. Tale maggiorazione è elevata al 30% nel caso di lavoro ordinario festivo-notturno."
             },
-            "transformation": "Lavoro ordinario festivo fuori turno; il festivo infrasettimanale non ordinario segue art. 21 c. 2.",
+            "transformation": "Lavoro ordinario festivo fuori turno; il festivo infrasettimanale non ordinario segue art. 21 c. 2. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
               "effective_from": "2018-02-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
+              "verification_status": "unverified"
             }
           },
           "individual_codes": [
@@ -13666,7 +13738,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "25-01-ccnl-definitivo-funzioni-centrali-triennio-2016-2018-firmato-12-2-2018-pdf",
@@ -13679,16 +13751,13 @@
               "section": "Art. 21 c. 4",
               "quote": "Tale maggiorazione è elevata al 30% nel caso di lavoro ordinario festivo-notturno."
             },
-            "transformation": "Lavoro ordinario festivo-notturno fuori turno.",
+            "transformation": "Lavoro ordinario festivo-notturno fuori turno. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
               "effective_from": "2018-02-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
+              "verification_status": "unverified"
             }
           },
           "individual_codes": [
@@ -13711,7 +13780,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "25-01-ccnl-definitivo-funzioni-centrali-triennio-2016-2018-firmato-12-2-2018-pdf",
@@ -13724,16 +13793,13 @@
               "section": "Art. 21 c. 1",
               "quote": "1. Il dipendente non in turno che, per particolari esigenze di servizio, non usufruisca del giorno di riposo settimanale, ha diritto al riposo compensativo delle ore lavorate, da fruire entro 15 giorni e comunque non oltre il bimestre successivo. Allo stesso deve essere, altresì, corrisposto, per ogni ora di lavoro effettivamente prestato, un compenso pari al 50% della retribuzione oraria di cui all’art. 70, comma 2, lett. a)."
             },
-            "transformation": "Dipendente non in turno privato del riposo settimanale: anche riposo compensativo.",
+            "transformation": "Dipendente non in turno privato del riposo settimanale: anche riposo compensativo. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
               "effective_from": "2018-02-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
+              "verification_status": "unverified"
             }
           },
           "individual_codes": [
@@ -13786,7 +13852,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ww-aranagenzia-it-wp-content-uploads-2026-08-2026-08-06-ccnl-cfc-2025-2027-1-pdf",
@@ -13799,16 +13865,13 @@
               "section": "Art. 28 c. 5 lett. a)",
               "quote": "a) turno diurno, antimeridiano e pomeridiano (tra le 6:00 e le 22:00): maggiorazione oraria del 10% della retribuzione di cui all’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio 2025;"
             },
-            "transformation": "Turno diurno 6–22.",
+            "transformation": "Turno diurno 6–22. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
               "effective_from": "2026-08-06",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
+              "verification_status": "unverified"
             }
           },
           "individual_codes": [
@@ -13861,7 +13924,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ww-aranagenzia-it-wp-content-uploads-2026-08-2026-08-06-ccnl-cfc-2025-2027-1-pdf",
@@ -13874,16 +13937,13 @@
               "section": "Art. 28 c. 5 lett. b)",
               "quote": "b) turno notturno o festivo: maggiorazione oraria del 30% della retribuzione di cui all’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio 2025;"
             },
-            "transformation": "Turno notturno (22–6) o festivo.",
+            "transformation": "Turno notturno (22–6) o festivo. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
               "effective_from": "2026-08-06",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
+              "verification_status": "unverified"
             }
           },
           "individual_codes": [
@@ -13936,7 +13996,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ww-aranagenzia-it-wp-content-uploads-2026-08-2026-08-06-ccnl-cfc-2025-2027-1-pdf",
@@ -13949,16 +14009,13 @@
               "section": "Art. 28 c. 5 lett. c)",
               "quote": "c) turno festivo-notturno: maggiorazione oraria del 50% della retribuzione di cui all’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio 2025;"
             },
-            "transformation": "Turno festivo-notturno.",
+            "transformation": "Turno festivo-notturno. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
               "effective_from": "2026-08-06",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
+              "verification_status": "unverified"
             }
           },
           "individual_codes": [
@@ -14549,7 +14606,7 @@
           "verified_at": "2026-10-12T08:35:16Z",
           "review_id": "2026-10-12-ai"
         },
-        "transformation": "An hour is the monthly pay over 156 (c. 3), a day over 30 (c. 4). C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; the strike has that of lett. b) (CCNL 12.2.2018 art. 81, PDF p. 93, on art. 70 of that CCNL). With the indennità di amministrazione in the file the two readings differ: see the reason strike."
+        "transformation": "An hour is the monthly pay over 156 (c. 3), a day over 30 (c. 4). C. 4 divides \"la corrispondente retribuzione mensile\" and does not say which notion of c. 2 an unpaid day takes; the strike has that of lett. b) (CCNL 12.2.2018 art. 81, PDF p. 93, on art. 70 of that CCNL). This file holds no element past lett. b), the indennità di amministrazione being no part of it, so every reading takes off the same amount."
       },
       "hours": {
         "method": "up_to_day",
@@ -14585,6 +14642,29 @@
         }
       },
       "base_excluded": [],
+      "base_excluded_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-funzioni-centrali-2022-2024",
+            "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+            "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924",
+            "published_on": "2025-01-27"
+          },
+          "page": "46",
+          "section": "Art. 29(4)",
+          "quote": "La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile\nper 30."
+        },
+        "transformation": "DECLARED READING: an unpaid day or hour divides the whole monthly pay, the administration or entity allowance in it. The clause divides \"la corrispondente retribuzione mensile\" without naming a notion of c. 2; a whole month not worked loses every element, c84769 art. 24(2), p. 30, cuts the accessory pay too for late hours not recovered, and the strike alone names lett. b) (c84769 art. 81(1), p. 93: see the reason strike). The record of the rule itself was written when the file had no such allowance: its last sentence, that every reading takes off the same amount, no longer holds.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T13:26:20.117139+00:00",
+          "verification_status": "unverified"
+        }
+      },
       "reasons": [
         {
           "reason": "paid_precautionary_suspension",
@@ -14965,7 +15045,8 @@
             },
             "transformation": "State medically certified qualifying treatment and adverse-effect dates in excluded_comporto_days. These days do not consume ordinary sickness limits and pay in full. Earlier text: c209278 art. 25."
           }
-        }
+        },
+        "medical_visit_hours_per_day": "6"
       },
       "provenance": {
         "status": "derived",
@@ -15021,7 +15102,58 @@
         "indennita_posizione_organizzativa",
         "indennita_specifiche_responsabilita",
         "retribuzione_di_posizione"
-      ]
+      ],
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-funzioni-centrali-2025-2027",
+            "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+            "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+            "published_on": "2026-08-06"
+          },
+          "page": "33",
+          "section": "Art. 23(1)-(7)",
+          "quote": "Nel caso di permesso fruito su base giornaliera, il trattamento economico accessorio\ndel lavoratore è sottoposto alla medesima decurtazione prevista dalla vigente\nlegislazione per i primi dieci giorni di ogni periodo di assenza per malattia."
+        },
+        "transformation": "Same clause since c84769 art. 35, pp. 38-39. Eighteen hours a year, travel included (c. 1, p. 32), in proportion for part time (c. 7). A whole day is a first sickness day: it loses the accessory pay (c. 6) and takes the scheduled hours from the eighteen (c. 5). Hours keep the accessory pay (c. 3 lett. b); they are paid at the rate of the next sickness day (c. 2) and six of them count as one day of sickness (c. 4). The eighteen hours are those of every worker: from the 60th birthday there are two more (c. 1-bis, from 7 August 2026), and the caller states the hours already used less those two. A visit that leaves the worker unfit for work is a sickness episode (cc. 11-12).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T13:26:57.607129+00:00",
+          "verification_status": "unverified"
+        }
+      },
+      "medical_visit_fixed_term_bank": {
+        "minimum_months": 6,
+        "round_half_up_only": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2025-2027",
+              "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+              "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+              "published_on": "2026-08-06"
+            },
+            "page": "45",
+            "section": "Art. 30(1)(d)-(e)",
+            "quote": "il numero massimo annuale dei permessi di cui alla lettera d) deve essere\nriproporzionato in relazione alla durata temporale nell’anno del contratto a termine\nstipulato"
+          },
+          "transformation": "From six continuous months of contract, extensions included (lett. d, p. 44), the eighteen hours follow the days of the contract in the year: from January to June, 18 x 181 / 365 = 8.93, rounded up to 9. A fraction under one half is not rounded and stays whole for the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T13:26:57.607129+00:00",
+            "verification_status": "unverified"
+          }
+        }
+      }
     },
     "notice": {
       "bands": [

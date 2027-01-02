@@ -1166,11 +1166,14 @@
         "section": "Art. 23(6)"
       },
       "discriminant": "daily_reduction",
-      "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/medical_visit_provenance",
       "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. c246097 art. 23(6), p. 33: a whole day of medical leave loses the accessory pay of a first sickness day, 468.61 / 30 = 15.62 for a Funzionario of the Revenue Agency. The engine pays the day whole: the medical permit needs the accessory cut of the sickness rules."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_medical_visits_text.py::test_a_whole_day_loses_the_accessory_pay",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_medical_visits_text.py::test_hours_keep_the_accessory_pay"
+      ],
+      "remediation": "c246097 art. 23(6), p. 33: a whole day is a first sickness day, 468.61 / 30 = 15.62 less for a Funzionario of the Revenue Agency. Hours keep the accessory pay (c. 3 lett. b). Stated with a MedicalVisitEvent."
     },
     {
       "id": "medical_leave_oncology_10_hours",
@@ -1200,9 +1203,9 @@
       "discriminant": "over_60",
       "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
       "calculation": "medical_leave",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "c246097, PDF p. 32: \"ulteriori 2 ore annuali\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
+      "remediation": "Open. c246097 art. 23(1-bis), p. 32: two more hours a year from the 60th birthday, paid like the others. The engine counts eighteen for every worker and refuses the nineteenth hour; until it reads the age, the caller states the hours already used less those two."
     },
     {
       "id": "medical_leave_part_time",
@@ -1213,11 +1216,14 @@
         "section": "Art. 23(7)"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/medical_visit_hours_limit",
       "calculation": "medical_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "c246097, PDF p. 33: \"si procede al riproporzionamento delle ore di permesso\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_medical_visits_text.py::test_eighteen_hours_a_year[half-time-nine]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_medical_visits_text.py::test_eighteen_hours_a_year[half-time-over-nine]"
+      ],
+      "remediation": "c246097 art. 23(7), p. 33: the eighteen hours follow the part time, nine at half time."
     },
     {
       "id": "medical_leave_standard",
@@ -1228,11 +1234,17 @@
         "section": "Art. 23(1)"
       },
       "discriminant": "standard",
-      "rule": "ccnl/funzioni-centrali-aran:medical_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/medical_visit_hours_limit",
       "calculation": "medical_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "c246097, PDF p. 32: \"18 ore annuali, comprensive anche dei tempi di percorrenza\". Paid hours or days: the monthly pay does not change, and the balance is the employer's."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_medical_visits_text.py::test_eighteen_hours_a_year[eighteen]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_medical_visits_text.py::test_eighteen_hours_a_year[over-eighteen]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_medical_visits_text.py::test_hours_follow_the_sickness_bands[day-270]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_medical_visits_text.py::test_hours_follow_the_sickness_bands[day-271]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_medical_visits_text.py::test_six_hours_of_visits_are_a_day_of_sickness"
+      ],
+      "remediation": "c246097 art. 23(1), (2) and (4), p. 32: eighteen hours a year at the rate of the sickness day, six of them one day of the comporto. The caller states the hours already used."
     },
     {
       "id": "military_leave_differential",

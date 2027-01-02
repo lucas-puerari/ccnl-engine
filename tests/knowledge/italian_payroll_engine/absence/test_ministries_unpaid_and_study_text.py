@@ -30,7 +30,9 @@ _REVENUE = frozenset({"administration_revenue_agency"})
     [
         pytest.param("7.2", 1, None, "89.89", id="day"),
         pytest.param("2", None, "unpaid_leave", "34.57", id="late-hours"),
+        pytest.param("7.2", None, "unpaid_leave", "89.89", id="hours-of-a-day"),
         pytest.param("2", None, "strike", "28.56", id="strike-hours"),
+        pytest.param("7.2", 1, "strike", "74.27", id="strike-day"),
     ],
 )
 def test_administration_allowance_in_an_unpaid_absence(
@@ -40,8 +42,9 @@ def test_administration_allowance_in_an_unpaid_absence(
 
     c209278 art. 29(4), p. 46: 2696.60 / 30 = 89.89 a day. c84769 art. 24(2),
     p. 30: unrecovered late hours also reduce accessory pay, 2696.60 / 156 x 2
-    = 34.57. Art. 81(1), p. 93: a strike leaves it out, 2227.99 / 156 x 2 =
-    28.56.
+    = 34.57. The hours of one date take a day at most: 124.46 is held to 89.89.
+    Art. 81(1), p. 93: a strike leaves it out, 2227.99 / 156 x 2 = 28.56 and
+    2227.99 / 30 = 74.27 for the whole day.
     """
     result = commercio_run(
         AbsenceEvent(
