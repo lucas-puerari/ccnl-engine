@@ -37,19 +37,19 @@ _CHAIN = MonthlyPayChain(
 
 
 def _run(ended: date, until: date | None = date(2026, 8, 1)) -> RunProration:
-    """Prorate June 2026 for a dismissal.
+    """Prorate the month of a dismissal.
 
     Returns:
         The proration of the run.
     """
     facts: dict[str, object] = {
         "employment_period": EmploymentPeriod(
-            started_on=date(2026, 5, 1),
+            started_on=date(2026, ended.month - 1, 1),
             ended_on=ended,
             ended_by=TerminationCause.DISMISSAL,
             probation_until=until,
         ),
-        "period_id": SimpleNamespace(year=2026, month=6),
+        "period_id": SimpleNamespace(year=2026, month=ended.month),
         "opening_state": SimpleNamespace(accrual=SimpleNamespace(competence_runs=())),
         "weekly_rest_day": Weekday.SUNDAY,
         "roles": frozenset(),
@@ -92,11 +92,16 @@ def _amounts(run: RunProration) -> tuple[Decimal, ...]:
         (date(2026, 6, 10), (1300, 130, 13, 18)),
         (date(2026, 6, 15), (1300, 130, 13, 26)),
         (date(2026, 6, 16), (2600, 260, 26, 28)),
+        (date(2026, 2, 10), (1300, 130, 13, 16)),
+        (date(2026, 2, 16), (2600, 260, 26, 26)),
     ],
-    ids=["the_10th", "the_15th", "the_16th"],
+    ids=["the_10th", "the_15th", "the_16th", "february", "february_end"],
 )
 def test_half_or_whole(ended: date, amounts: tuple[int, ...]) -> None:
-    """June 1 to 10, 15 and 16 have 9, 13 and 14 days but the Sundays."""
+    """By 26, June 1 to 10, 15 and 16 have 9, 13 and 14 days; February 8 and 13.
+
+    To the 15th February has 12 days and whole 24: the shares are of the month.
+    """
     run = _run(ended)
     assert _amounts(run) == _euro(*amounts)
     assert run.notice is None

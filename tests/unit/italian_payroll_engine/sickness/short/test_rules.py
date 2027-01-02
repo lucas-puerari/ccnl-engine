@@ -127,6 +127,16 @@ def test_an_exempt_event_is_neither_deducted_nor_counted(fact: str) -> None:
     assert doubled_days(_SPEC, (*_earlier(11), same), _START, _LAST) == 0
 
 
+def _first_of_january() -> SicknessEpisode:
+    first = date(2026, 1, 1)
+    return replace(_short(30), started_on=first, ended_on=date(2026, 1, 2))
+
+
+def _until_the_day_before() -> SicknessEpisode:
+    eve = _short(11).started_on - timedelta(days=1)
+    return replace(_short(30), started_on=eve - timedelta(days=1), ended_on=eve)
+
+
 _SERIOUS = replace(_short(5), serious_illness=True)
 _FREE = _SPEC.model_copy(
     update={
@@ -173,6 +183,9 @@ _FREE = _SPEC.model_copy(
         ((_old(date(2025, 12, 31)), *_earlier(6)), 1, 12, "45"),
         ((*_earlier(6), _short(12)), 1, 12, "45"),
         ((*_earlier(6), _short(11)), 1, 12, "45"),
+        ((_short(0, 13), _short(2)), 1, 15, "45"),
+        ((*_earlier(5), _first_of_january()), 1, 12, "45"),
+        ((_until_the_day_before(),), 0, 2, "0"),
     ],
 )
 def test_the_rank_past_the_free_sickness(
