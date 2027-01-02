@@ -414,7 +414,7 @@
           },
           "role": null,
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -432,7 +432,8 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
-            }
+            },
+            "transformation": "In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -528,7 +529,7 @@
               "section": "Art. 16 - Indennità di direzione di struttura complessa",
               "quote": "A decorrere dall’1.1.2024, il valore annuo lordo per tredici mensilità dell’indennità di direzione di struttura complessa di cui all’art. 80 del CCNL 23.1.2024, è rideterminato in € 11.157,00."
             },
-            "transformation": "Paid with the role 'direttore_sc', the dirigente with an incarico di direzione di struttura complessa (art. 22 c. 1 par. I lett. a CCNL 23.1.2024), on 13 payments; in the TFR base and in the end-of-service base: the INPDAP nota operativa n. 32 of 5 November 2008 lists the same indennità (then art. 41 c. 1 CCNL 8.6.2000) among the 'elementi retributivi' 'utili ai fini IPS' and adds 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'. Accessory for D.L. 112/2008 art. 71(1): CCNL 23 January 2024 art. 60(1)(b), printed p. 94.",
+            "transformation": "Paid with the role 'direttore_sc', the dirigente with an incarico di direzione di struttura complessa (art. 22 c. 1 par. I lett. a CCNL 23.1.2024), on 13 payments; in the TFR base and in the end-of-service base: the INPDAP nota operativa n. 32 of 5 November 2008 lists the same indennità (then art. 41 c. 1 CCNL 8.6.2000) among the 'elementi retributivi' 'utili ai fini IPS' and adds 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'. Accessory for D.L. 112/2008 art. 71(1): CCNL 23 January 2024 art. 60(1)(b), printed p. 94. In the TFR base: see the coverage note TFR BASE.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -649,7 +650,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -672,7 +673,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -730,7 +731,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -753,7 +754,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -811,7 +812,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -834,7 +835,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -892,7 +893,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -915,7 +916,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -973,7 +974,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -996,7 +997,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1054,7 +1055,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1077,7 +1078,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1135,7 +1136,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1158,7 +1159,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1216,7 +1217,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1239,7 +1240,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1297,7 +1298,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1320,7 +1321,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1378,7 +1379,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1401,7 +1402,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1459,7 +1460,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1482,7 +1483,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1540,7 +1541,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1563,7 +1564,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1621,7 +1622,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1644,7 +1645,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1702,7 +1703,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1725,7 +1726,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1783,7 +1784,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1806,7 +1807,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1864,7 +1865,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -1887,7 +1888,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -2492,10 +2493,11 @@
           },
           "role": "direttore_sc",
           "excluded_roles": [
-            "rapporto_non_esclusivo"
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -2518,7 +2520,7 @@
               "verification_status": "unverified",
               "effective_from": "2021-01-01"
             },
-            "transformation": "Use the non-medical health column; divide the annual amount by thirteen."
+            "transformation": "Use the non-medical health column; divide the annual amount by thirteen. In the TFR base: see the coverage note TFR BASE. Not due to the dirigenti delle professioni sanitarie (role professioni_sanitarie): coverage note EXCLUSIVITY AND THE HEALTH PROFESSIONS."
           },
           "part_time_proportionable": false
         },
@@ -2587,13 +2589,14 @@
           },
           "excluded_roles": [
             "direttore_sc",
-            "rapporto_non_esclusivo"
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie"
           ],
           "career_service": true,
           "service_months_threshold": 0,
           "service_months_until": 60,
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -2616,7 +2619,7 @@
               "verification_status": "unverified",
               "effective_from": "2021-01-01"
             },
-            "transformation": "Use the non-medical health column; divide the annual amount by thirteen."
+            "transformation": "Use the non-medical health column; divide the annual amount by thirteen. In the TFR base: see the coverage note TFR BASE. Not due to the dirigenti delle professioni sanitarie (role professioni_sanitarie): coverage note EXCLUSIVITY AND THE HEALTH PROFESSIONS."
           },
           "part_time_proportionable": false
         },
@@ -2685,13 +2688,14 @@
           },
           "excluded_roles": [
             "direttore_sc",
-            "rapporto_non_esclusivo"
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie"
           ],
           "career_service": true,
           "service_months_threshold": 60,
           "service_months_until": 180,
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -2714,7 +2718,7 @@
               "verification_status": "unverified",
               "effective_from": "2021-01-01"
             },
-            "transformation": "Use the non-medical health column; divide the annual amount by thirteen."
+            "transformation": "Use the non-medical health column; divide the annual amount by thirteen. In the TFR base: see the coverage note TFR BASE. Not due to the dirigenti delle professioni sanitarie (role professioni_sanitarie): coverage note EXCLUSIVITY AND THE HEALTH PROFESSIONS."
           },
           "part_time_proportionable": false
         },
@@ -2783,12 +2787,13 @@
           },
           "excluded_roles": [
             "direttore_sc",
-            "rapporto_non_esclusivo"
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie"
           ],
           "career_service": true,
           "service_months_threshold": 180,
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -2811,7 +2816,7 @@
               "verification_status": "unverified",
               "effective_from": "2021-01-01"
             },
-            "transformation": "Use the non-medical health column; divide the annual amount by thirteen.",
+            "transformation": "Use the non-medical health column; divide the annual amount by thirteen. In the TFR base: see the coverage note TFR BASE. Not due to the dirigenti delle professioni sanitarie (role professioni_sanitarie): coverage note EXCLUSIVITY AND THE HEALTH PROFESSIONS.",
             "note": "With month-level experience the overlap at the 15-year transition pays the higher rate from the 180-month band. The monthly increase is EUR 749.98."
           },
           "part_time_proportionable": false
@@ -3151,7 +3156,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "RETRIBUZIONE DI POSIZIONE (CCNL Area Sanità 2022-2024 of 27 February 2026, art. 14, PDF p. 19-22, https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf, sha256 78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a): 'Ad ogni dirigente è riconosciuta una retribuzione di posizione correlata a ciascuna delle tipologie d’incarico di cui all’art. 22 (Tipologie d’incarico) del CCNL 23.1.2024. Essa è fissa e ricorrente ed è corrisposta, con oneri a carico del fondo di cui all’art. 18, comma 1 (Fondi aziendali) per tredici mensilità.' It is a parte fissa by type of incarico (c. 3, from 1.1.2024, a year for 13 months: direzione di struttura complessa of the dirigenza sanitaria and of the professioni sanitarie 20.312,00; struttura semplice dipartimentale 14.935,00; struttura semplice 13.143,00; altissima professionalità 14.935,00 or 13.143,00; alta specializzazione 8.034,00; consulenza, studio, ricerca 6.798,00; incarico professionale iniziale 2.511,00) plus a parte variabile the Azienda grades within the maxima of c. 4 (c. 6-8); a dirigente with a non-exclusive relationship gets 65% of the parte fissa only (c. 9); art. 17 guarantees a minimum complessiva by seniority (6.798,00, 7.600,00, 9.100,00). Pass the signed appointment as an incarico role for the national fixed rate; do not also submit that fixed portion as an individual element. Submit only the employer-set variable portion as posizione_variabile, with extra_months selected as applicable. The guarantee, when due, absorbs this portion before paying the residual. TFS and TFR (INPDAP nota operativa n. 32 of 5 November 2008, Allegato n. 3 to the INPS messaggio n. 1281 of 29 March 2019, PDF p. 3, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf, sha256 0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172): 'Si rammenta che sono utili ai fini IPS i seguenti elementi retributivi: [...] - retribuzione di posizione nelle componenti minima unificata e variabile in godimento (per 13 mensilità)' and 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'."
+        "text": "RETRIBUZIONE DI POSIZIONE (CCNL Area Sanità 2022-2024 of 27 February 2026, art. 14, PDF p. 19-22, https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf, sha256 78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a): 'Ad ogni dirigente è riconosciuta una retribuzione di posizione correlata a ciascuna delle tipologie d’incarico di cui all’art. 22 (Tipologie d’incarico) del CCNL 23.1.2024. Essa è fissa e ricorrente ed è corrisposta, con oneri a carico del fondo di cui all’art. 18, comma 1 (Fondi aziendali) per tredici mensilità.' It is a parte fissa by type of incarico (c. 3, from 1.1.2024, a year for 13 months: direzione di struttura complessa of the dirigenza sanitaria and of the professioni sanitarie 20.312,00; struttura semplice dipartimentale 14.935,00; struttura semplice 13.143,00; altissima professionalità 14.935,00 or 13.143,00; alta specializzazione 8.034,00; consulenza, studio, ricerca 6.798,00; incarico professionale iniziale 2.511,00) plus a parte variabile the Azienda grades within the maxima of c. 4 (c. 6-8); a dirigente with a non-exclusive relationship gets 65% of the parte fissa only (c. 9); art. 17 guarantees a minimum complessiva by seniority (6.798,00, 7.600,00, 9.100,00). Pass the signed appointment as an incarico role for the national fixed rate; do not also submit that fixed portion as an individual element. Submit only the employer-set variable portion as posizione_variabile, with extra_months selected as applicable. The guarantee, when due, absorbs this portion before paying the residual. TFS and TFR (INPDAP nota operativa n. 32 of 5 November 2008, Allegato n. 3 to the INPS messaggio n. 1281 of 29 March 2019, PDF p. 3, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf, sha256 0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172): 'Si rammenta che sono utili ai fini IPS i seguenti elementi retributivi: [...] - retribuzione di posizione nelle componenti minima unificata e variabile in godimento (per 13 mensilità)' and 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'. The reading followed on the variable part is in the note TFR BASE."
       },
       {
         "kind": "info",
@@ -3216,6 +3221,14 @@
       {
         "kind": "info",
         "text": "For a specializzando covered by Art. 86(4) and (7), agreement signed 23 January 2024, PDF p. 124, state 32 weekly hours and a 38-hour full-time reference: EUR 3,846.60 x 32/38 gives EUR 3,239.24 of monthly tabellare. The training contract stipend is not added."
+      },
+      {
+        "kind": "info",
+        "text": "TFR BASE. CCNL integrativo of 10 February 2004, art. 34 c. 1 (Area III, sha256 19dbd6c659a1d9b3116762a140aa47b36159d801234d742e68a56b2731e9f514, PDF p. 23), still recalled by CCNL 23.1.2024 art. 18 c. 5 (PDF p. 30): 'la retribuzione annua da prendersi a base per la liquidazione del trattamento di fine rapporto di lavoro ricomprende le seguenti voci: a) stipendio tabellare [...] c) tredicesima mensilità; d) retribuzione individuale di anzianità [...] f) retribuzione di posizione, nella misura prevista dall'ultimo periodo dell'art. 7, comma 3 del CCNL II biennio economico 2000-2001; g) indennità di esclusività di rapporto per i dirigenti sanitari; h) indennità di struttura complessa, ove spettante'. So the tabellare, the national fixed position pay, the exclusivity, the specificity and the direction allowance are in the TFR base. INPDAP nota operativa n. 32 of 5 November 2008 (Allegato n. 3 to the INPS messaggio n. 1281 of 29 March 2019, PDF p. 3, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf, sha256 0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172) lists the same elements: 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'. DECLARED READING: the indennità di specificità sanitaria, created in 2024, counts too, since CCNL 23.1.2024 art. 66 c. 1 (PDF p. 101) gives it 'la medesima natura dell’indennità di specificità medico-veterinaria', which the same art. 34 counts for the medici. DECLARED READING: the variable position pay set by the Azienda is not counted, because lett. f) takes the position pay only at the national minimum; the INPDAP note conflicts with it and counts the position pay 'nelle componenti minima unificata e variabile in godimento'. State posizione_variabile with tfr_relevant=False, since an individual element enters the TFR base by default. The guaranteed top-up of CCNL 27.2.2026 art. 17 stays out as well: c. 4 says it 'è da intendersi come parte variabile della retribuzione di posizione'."
+      },
+      {
+        "kind": "info",
+        "text": "EXCLUSIVITY AND THE HEALTH PROFESSIONS. The dirigenti delle professioni sanitarie (infermieristiche, tecniche, della riabilitazione, della prevenzione e ostetrica) have no indennità di esclusività: state the role professioni_sanitarie, otherwise the engine pays it as to the other dirigenti sanitari. CCNL 23.1.2024 art. 19 c. 1 (PDF p. 30): the rapporto 'può essere esclusivo o non esclusivo, ad eccezione: - dei dirigenti delle professioni sanitarie'; art. 64 c. 1 (PDF p. 99) keeps the allowance for the Area III 'con riferimento alla sola dirigenza sanitaria' and c. 3, after L. 178/2020 art. 1 c. 407, sets it for the 'dirigenti medici, veterinari e sanitari'. They keep the tabellare, the specificità sanitaria (art. 66 c. 2 names them) and the whole fixed position pay (CCNL 27.2.2026 art. 14 c. 3 lists the 'Dirigenza professioni sanitarie'). DECLARED READING: the guaranteed minimum of art. 17, for the 'dirigenti con rapporto esclusivo', stays due to them, since the option for a non-exclusive rapporto is not open to them."
       }
     ]
   },
@@ -3225,7 +3238,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "f395a3b3cf4589196c35a7b752d017d93b36ab36aa83acdb43ee3ecdc0d47888",
+    "source_hash": "2a104883e4e87ab299d59e1e399e0398d34b965c01b8d141d2b95057c8d7fbf6",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4391,7 +4404,7 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf, p. 65 (sha256 de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l’ultimo episodio morboso in corso.' D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 23 January 2024 art. 60(1) and art. 66: tabular pay and health specificity are basic; the complex unit direction allowance is accessory. The renewal advance stays paid. CCNL 23 January 2024 art. 38(10)-(11) preserves accessory pay for certified post-hospital convalescence; art. 40(1)-(2) preserves individual pay for a recognised, still eligible service cause."
+        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 540, on top of the 540 days of one illness. Source: https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf, p. 65 (sha256 de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375): 'Ai fini della maturazione del predetto periodo, si sommano tutte le assenze per malattia intervenute nei tre anni precedenti l’ultimo episodio morboso in corso.' D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 23 January 2024 art. 60(1) and art. 66: tabular pay and health specificity are basic; the complex unit direction allowance is accessory. The renewal advance stays paid. CCNL 23 January 2024 art. 38(10)-(11) preserves accessory pay for certified post-hospital convalescence; art. 40(1)-(2) preserves individual pay for a recognised, still eligible service cause. The caller code posizione_variabile is accessory under CCNL 23 January 2024 art. 60(1)(b), so the first ten days of an ordinary illness pay without it."
       },
       "tiers": [
         {
@@ -4419,7 +4432,10 @@
       ],
       "first_days_without_accessory_pay": 10,
       "hospital_convalescence_preserves_accessory": true,
-      "service_cause_full_pay": true
+      "service_cause_full_pay": true,
+      "individual_accessory_pay_codes": [
+        "posizione_variabile"
+      ]
     },
     "notice": {
       "bands": [

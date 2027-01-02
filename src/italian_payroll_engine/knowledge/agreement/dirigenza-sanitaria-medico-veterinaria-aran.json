@@ -388,7 +388,7 @@
           },
           "role": null,
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -414,7 +414,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "8,476.34 a year with the tredicesima over 13 months = 652.03 from 2019 (CCNL 19.12.2019 art. 90 bis c. 1, PDF p. 109, https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf, sha256 32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9: 'A decorrere dal 31/12/2018 ed a valere dall’anno successivo, l’indennità di specificità medico – veterinaria [...] è rideterminata in € 8.476,34 annui lordi comprensivi della tredicesima mensilità'); 9,162.22 / 13 = 704.79 from 2022; 9,466.00 / 13 = 728.15 from the year after 31 December 2024 (CCNL 27 febbraio 2026 art. 15 c. 1, PDF p. 23)."
+            "transformation": "8,476.34 a year with the tredicesima over 13 months = 652.03 from 2019 (CCNL 19.12.2019 art. 90 bis c. 1, PDF p. 109, https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf, sha256 32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9: 'A decorrere dal 31/12/2018 ed a valere dall’anno successivo, l’indennità di specificità medico – veterinaria [...] è rideterminata in € 8.476,34 annui lordi comprensivi della tredicesima mensilità'); 9,162.22 / 13 = 704.79 from 2022; 9,466.00 / 13 = 728.15 from the year after 31 December 2024 (CCNL 27 febbraio 2026 art. 15 c. 1, PDF p. 23). In the TFR base: see the coverage note TFR BASE."
           },
           "excluded_roles": [
             "ex_secondo_livello"
@@ -498,7 +498,7 @@
           },
           "role": "direttore_sc",
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "derived",
@@ -515,7 +515,7 @@
               "section": "Art. 16 - Indennità di direzione di struttura complessa",
               "quote": "A decorrere dall’1.1.2024, il valore annuo lordo per tredici mensilità dell’indennità di direzione di struttura complessa di cui all’art. 80 del CCNL 23.1.2024, è rideterminato in € 11.157,00."
             },
-            "transformation": "Paid with the role 'direttore_sc', the dirigente with an incarico di direzione di struttura complessa (art. 22 c. 1 par. I lett. a CCNL 23.1.2024), on 13 payments; TFR relevance as the indennità di specificità of the same ruleset. Accessory for D.L. 112/2008 art. 71(1): CCNL 23 January 2024 art. 60(1)(b), printed p. 94.",
+            "transformation": "Paid with the role 'direttore_sc', the dirigente with an incarico di direzione di struttura complessa (art. 22 c. 1 par. I lett. a CCNL 23.1.2024), on 13 payments. Accessory for D.L. 112/2008 art. 71(1): CCNL 23 January 2024 art. 60(1)(b), printed p. 94. In the TFR base: see the coverage note TFR BASE.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -636,7 +636,7 @@
           },
           "role": "ex_secondo_livello",
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -662,7 +662,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "Specificità of the dirigenti of ex II livello (role ex_secondo_livello), in place of the ordinary one: 12.266,64 from 2022, 12.898,64 from 2024, 13.202,42 from 2025, annual over 13."
+            "transformation": "Specificità of the dirigenti of ex II livello (role ex_secondo_livello), in place of the ordinary one: 12.266,64 from 2022, 12.898,64 from 2024, 13.202,42 from 2025, annual over 13. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -720,7 +720,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -746,7 +746,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -804,7 +804,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -830,7 +830,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -888,7 +888,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -914,7 +914,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -972,7 +972,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -998,7 +998,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1056,7 +1056,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1082,7 +1082,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1140,7 +1140,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1166,7 +1166,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1224,7 +1224,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1250,7 +1250,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1308,7 +1308,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1334,7 +1334,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1392,7 +1392,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1418,7 +1418,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1476,7 +1476,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1502,7 +1502,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1560,7 +1560,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1586,7 +1586,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1644,7 +1644,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1670,7 +1670,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1728,7 +1728,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1754,7 +1754,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1812,7 +1812,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1838,7 +1838,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1896,7 +1896,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -1922,7 +1922,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1980,7 +1980,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -2006,7 +2006,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -2064,7 +2064,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -2090,7 +2090,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -2148,7 +2148,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -2174,7 +2174,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -2232,7 +2232,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -2258,7 +2258,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -2316,7 +2316,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -2342,7 +2342,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. TFR not attested by the texts."
+            "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The incarichi professionali have the 2022 values of art. 69 c. 3; the others no value before 2024 in the texts read (missing gap). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -2413,7 +2413,7 @@
             "rapporto_non_esclusivo"
           ],
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -2439,7 +2439,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
+            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto. In the TFR base: see the coverage note TFR BASE."
           },
           "part_time_proportionable": false
         },
@@ -2514,7 +2514,7 @@
           "service_months_threshold": 0,
           "service_months_until": 60,
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -2540,7 +2540,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
+            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto. In the TFR base: see the coverage note TFR BASE."
           },
           "part_time_proportionable": false
         },
@@ -2615,7 +2615,7 @@
           "service_months_threshold": 60,
           "service_months_until": 180,
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -2641,7 +2641,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
+            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto. In the TFR base: see the coverage note TFR BASE."
           },
           "part_time_proportionable": false
         },
@@ -2715,7 +2715,7 @@
           "career_service": true,
           "service_months_threshold": 180,
           "months_per_year": 13,
-          "tfr_relevant": false,
+          "tfr_relevant": true,
           "contribution_relevant": true,
           "provenance": {
             "status": "verified",
@@ -2741,7 +2741,7 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto.",
+            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto. In the TFR base: see the coverage note TFR BASE.",
             "note": "With month-level experience the overlap at the 15-year transition pays the higher rate from the 180-month band. The monthly increase is EUR 360.45."
           },
           "part_time_proportionable": false
@@ -4224,6 +4224,10 @@
       {
         "kind": "info",
         "text": "For a specializzando covered by Art. 86(4) and (7), agreement signed 23 January 2024, PDF p. 124, state 32 weekly hours and a 38-hour full-time reference: EUR 3,846.60 x 32/38 gives EUR 3,239.24 of monthly tabellare. The training contract stipend is not added."
+      },
+      {
+        "kind": "info",
+        "text": "TFR BASE. CCNL integrativo of 10 February 2004, art. 34 c. 1 (Area IV, sha256 b4ee0264ffa735f8e01255a57730c790e11c0de2728bc88b691d27f1503d9601, PDF p. 25), still recalled by CCNL 23.1.2024 art. 18 c. 5 (PDF p. 30): 'la retribuzione annua da prendersi a base per la liquidazione del trattamento di fine rapporto di lavoro ricomprende le seguenti voci: a) stipendio tabellare [...] c) tredicesima mensilità; d) retribuzione individuale di anzianità [...] f) retribuzione di posizione nella misura prevista dall’ultimo periodo dell’art. 8, comma 3 del CCNL 8 giugno 2000, II biennio economico 2000-2001; g) indennità di specificità medica, nella misura in godimento; h) indennità di esclusività, nella misura in godimento; i) indennità di struttura complessa, ove spettante'. So the tabellare, the national fixed position pay, the exclusivity, the specificity and the direction allowance are in the TFR base. INPDAP nota operativa n. 31 of 5 November 2008 (Allegato n. 2 to the INPS messaggio n. 1281 of 29 March 2019, PDF p. 3, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%202.pdf, sha256 423b08a4bc294bc68b36ea250a24c52613ee364a3b5a2be9316fe7d8cd7dd83e) lists the same elements: 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'. DECLARED READING: the variable position pay set by the Azienda is not counted, because lett. f) takes the position pay only at the national minimum; the INPDAP note conflicts with it and counts the position pay 'nelle componenti minima unificata e variabile in godimento'. State posizione_variabile with tfr_relevant=False, since an individual element enters the TFR base by default. The guaranteed top-up of CCNL 27.2.2026 art. 17 stays out as well: c. 4 says it 'è da intendersi come parte variabile della retribuzione di posizione'."
       }
     ]
   },
@@ -4233,7 +4237,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "3f995c03878ca83bc721abece0db45a3742bfd64ec4afdcd4de61522b6f715e6",
+    "source_hash": "61a71a4c5ed49c3a2402efb6f82a40c65b372b383c7fa4dad104dfe39653c269",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

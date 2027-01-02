@@ -245,9 +245,6 @@ def test_the_thirty_first_day_of_the_sickness_of_the_child(ccnl: str) -> None:
         assert _tfr(result) == Decimal(post.tfr)
     else:
         common = Decimal(post.month) - Decimal(post.five)
-        if ccnl.startswith("dirigenza-sanitaria-"):
-            # Only the table and renewal advance of the two posts are relevant.
-            common = (Decimal("3846.60") + Decimal("38.47")) * 21 / 26
         if ccnl == "istruzione-ricerca-aran":
             common = Decimal("2105.69") * 25 / 30
             assert found["tfr_employer"] == Decimal("134.76")

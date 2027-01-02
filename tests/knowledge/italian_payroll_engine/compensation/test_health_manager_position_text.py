@@ -210,6 +210,31 @@ def test_exclusivity_is_paid_in_full_at_reduced_hours(
     assert exclusivity == {f"allowance_ESCLUSIVITA_{code}": Decimal(monthly)}
 
 
+@pytest.mark.census(_HEALTH)
+@pytest.mark.parametrize(
+    ("hired", "director"), [(2024, False), (2019, False), (2008, False), (2000, True)]
+)
+def test_health_professions_have_no_exclusivity(hired: int, director: bool) -> None:
+    """Art. 19(1), p. 30, and art. 64, p. 99 (CCNL of 23 January 2024).
+
+    The managers of the health professions are outside the choice between an
+    exclusive and a non-exclusive appointment, and the allowance is of the
+    "dirigenti medici, veterinari e sanitari" only. At any length of service
+    they keep tabellare 3,846.60, specificity 124.19 and the whole fixed
+    position, 522.92 or 1,562.46 for a complex structure.
+    """
+    post = "incarico_sc_medica" if director else "incarico_professionale"
+    roles = {"professioni_sanitarie", post} | ({"direttore_sc"} if director else set())
+    pay = _march(_HEALTH, roles, hired)
+    assert not any(key.startswith("allowance_ESCLUSIVITA") for key in pay)
+    code = "SC_MEDICA" if director else "PROFESSIONALE"
+    assert pay[f"allowance_POSIZIONE_FISSA_{code}"] == Decimal(
+        "1562.46" if director else "522.92"
+    )
+    assert pay["base_salary"] == Decimal("3846.60")
+    assert pay["allowance_SPECIFICITA_SANITARIA"] == Decimal("124.19")
+
+
 @pytest.mark.parametrize(
     ("agreement", "code", "monthly"),
     [
