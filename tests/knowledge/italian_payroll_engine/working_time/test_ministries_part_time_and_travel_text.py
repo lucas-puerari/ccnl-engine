@@ -8,10 +8,14 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.events import OvertimeEvent, TravelAllowanceEvent
-from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.inputs import LeaveBalance, WeeklyHours
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.working_time.types import OvertimeKind
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+)
 
 pytestmark = pytest.mark.census("funzioni-centrali-aran")
 _CCNL = "funzioni-centrali-aran"
@@ -65,6 +69,25 @@ def test_banked_hours_pay_only_the_premium() -> None:
     account = {b.bucket: b.accrued for b in result.leave_balances}
     assert item.amount == Decimal("19.11")
     assert account[LeaveBucket.BANCA_ORE] == 10
+
+
+def test_banked_hours_left_are_paid_in_december() -> None:
+    """Art. 27(2), p. 33: usable "entro l'anno successivo", our declared reading.
+
+    Ten hours of 2025 left in December 2026 at 1834.56 / 156: 117.60. The ten
+    hours of 2026 stay in the account.
+    """
+    left = tuple(
+        LeaveBalance(LeaveBucket.BANCA_ORE, year, Decimal(10) * 12, Decimal(0))
+        for year in (2025, 2026)
+    )
+    result = commercio_run(
+        month=12,
+        ccnl_id=_CCNL,
+        level_code="ASSISTENTI",
+        opening=fresh_tax_year(2026, leave_balances=left),
+    )
+    assert amounts(result, "leave_banca_ore") == [Decimal("117.60")]
 
 
 @pytest.mark.parametrize(

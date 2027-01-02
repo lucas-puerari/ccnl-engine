@@ -8,7 +8,7 @@
 | **Codice CNEL** | S005 |
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 146 su 169 |
+| **Clausole con risposta** | 144 su 170 |
 | **Ultimo controllo** | 25 dicembre 2026 |
 
 ## Minimo per livello
@@ -101,7 +101,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Tabella 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Minimo tabellare | Tabella 3 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Minimo tabellare | Tabella 4 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
-    | Retribuzione base | Art. 29(2)(a) | calcolata |
+    | Retribuzione base | Art. 29(2)(a) | calcolata, lettura da confermare |
     | Retribuzione base | Art. 29(2)(b) | calcolata |
     | Retribuzione base | Art. 29(2)(c) | calcolata, lettura da confermare |
 
@@ -124,7 +124,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Tredicesima | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Tredicesima | Art. 45(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
 
-??? note "Orario, straordinari e turni: 19 clausole, 17 calcolate"
+??? note "Orario, straordinari e turni: 20 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 27(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
@@ -138,6 +138,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Orario di lavoro | Art. 18(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Reperibilità (2 clausole) | Art. 20(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Ritardi e presenze | Art. 24(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
+    | Straordinario | - | lettura da completare |
     | Straordinario | Art. 14(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non cambia la busta paga |
     | Straordinario | Art. 25(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Straordinario | Art. 25(5)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
@@ -151,10 +152,10 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività | Art. 29(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Riposo settimanale | Art. 21(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 29 clausole, 18 calcolate"
+??? note "Ferie, permessi e congedi: 29 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo per disintossicazione | Art. 45(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
+    | Congedo per disintossicazione | Art. 45(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Congedo per disintossicazione | Art. 45(1)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non cambia la busta paga |
     | Congedo per servizio militare | Art. 48(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Congedo per vittime di violenza | Art. 27(1-4) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |

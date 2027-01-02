@@ -13285,7 +13285,21 @@
       },
       {
         "kind": "info",
-        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; with no roles at all a notice names it. Salary differentials go in Employment.individual_elements and enter the hour of overtime and shifts. Individual seniority pay (RIA), personal and position allowances stated there would enter that hour too, which the text excludes: state the hourly rate on the event. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness, as the text says (c209278 art. 24(10)(a), p. 39)."
+        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; with no roles at all a notice names it, with any other role it does not. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of shifts and of night and holiday work. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39)."
+      },
+      {
+        "kind": "simplification",
+        "capability": "overtime",
+        "monetary_impact": "yes",
+        "text": "Overtime counts every individual element the caller states. The text counts the differentials alone (c209278 art. 29(2)(a), p. 46), so individual seniority pay, personal and position allowances raise the overtime hour: 100.00 a month of them add 7.99 to ten hours at 15%.",
+        "limitation": {
+          "variant": "overtime_counts_seniority_and_position_pay",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "status": "open",
+          "remediation": "Let an overtime band name the individual elements of its hour, as the supplement bands do. Until then state OvertimeEvent.hourly_rate for a worker who has those elements."
+        }
       }
     ]
   },
@@ -13295,7 +13309,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "08b13aaf52406c093df91ace34f54413b13fcf1481cbaa40af7768de00ea30a1",
+    "source_hash": "307b408826b314739a5ee80998c8bd3c7b8da4ba286a677e97b9c3939a954e8e",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -13600,7 +13614,11 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
             }
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "U_HOLIDAY_1",
@@ -13641,7 +13659,11 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
             }
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "U_NIGHT_HOLIDAY_2",
@@ -13682,7 +13704,11 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
             }
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "U_REST_DAY_3",
@@ -13723,7 +13749,11 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
             }
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "U_DAY_SHIFT_4",
@@ -13794,7 +13824,11 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
             }
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "U_NIGHT_SHIFT_5",
@@ -13865,7 +13899,11 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
             }
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "U_NIGHT_HOLIDAY_SHIFT_6",
@@ -13936,7 +13974,11 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-funzioni-centrali-aran-time-supplements"
             }
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "ROTATING_HOLIDAY",
@@ -14032,7 +14074,11 @@
               "effective_from": "2026-08-06"
             },
             "transformation": "Day shift on a holiday other than a midweek public holiday."
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "MIDWEEK_HOLIDAY_DAY",
@@ -14128,7 +14174,11 @@
               "effective_from": "2026-08-06"
             },
             "transformation": "Day shift on a midweek public holiday."
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "MIDWEEK_HOLIDAY_NIGHT",
@@ -14224,7 +14274,11 @@
               "effective_from": "2026-08-06"
             },
             "transformation": "Night shift on a midweek public holiday; use 100% instead of 50%."
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         },
         {
           "code": "MIDWEEK_HOLIDAY_NIGHT_SHIFT",
@@ -14320,7 +14374,11 @@
               "effective_from": "2026-08-06"
             },
             "transformation": "Night shift on a midweek public holiday stated as holiday work; use 100% instead of 50%."
-          }
+          },
+          "individual_codes": [
+            "differenziale_stipendiale",
+            "differenziale_stipendiale_2022"
+          ]
         }
       ],
       "hourly_base_yearly_payments": 13,
@@ -14406,7 +14464,7 @@
             "section": "Art. 29(2)(a)",
             "quote": "retribuzione base mensile: è costituita dal valore economico mensile dello stipendio\ntabellare e dei differenziali stipendiali in godimento"
           },
-          "transformation": "The salary differentials the caller states as individual elements enter the hour of overtime, shifts and unpaid hours. The hour leaves out the individual seniority pay and personal or position allowances (lett. b): this rule cannot tell them apart, so the caller states the hourly rate of a worker who has them.",
+          "transformation": "The salary differentials the caller states as individual elements enter the hour of overtime and of unpaid hours. Shift, night and holiday supplements name the two codes of a differential and take no other element. Overtime cannot name codes: individual seniority pay and personal or position allowances (lett. b) would enter too, so the caller states the hourly rate of a worker who has them.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",

@@ -128,6 +128,31 @@ def test_differential_enters_the_overtime_and_shift_hour() -> None:
     assert paid == {"_evt0": Decimal("154.50"), "_evt1": Decimal("29.76")}
 
 
+@pytest.mark.parametrize(
+    ("code", "amount"),
+    [
+        pytest.param("differenziale_stipendiale", "29.76", id="differential"),
+        pytest.param("differenziale_stipendiale_2022", "29.76", id="differential-2022"),
+        pytest.param("ria", "28.22", id="ria"),
+        pytest.param("indennita_posizione_organizzativa", "28.22", id="position"),
+    ],
+)
+def test_shift_hour_takes_the_differentials_alone(code: str, amount: str) -> None:
+    """c246097 art. 28, p. 40, on c209278 art. 29(2)(a), p. 46: eight night hours.
+
+    1834.56 / 156 x 0.30 x 8 = 28.22; with a differential of 100.00 it is
+    1934.56 / 156 x 0.30 x 8 = 29.76.
+    """
+    result = commercio_run(
+        ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT),
+        ccnl_id=_CCNL,
+        level_code="ASSISTENTI",
+        individual_elements=_element(code, "100.00"),
+    )
+    (item,) = [i for i in result.pay_items if i.item_id.endswith("_evt0")]
+    assert item.amount == Decimal(amount)
+
+
 def test_fine_cap_counts_the_differential() -> None:
     """c84769 art. 61(1)(c): four hours, (2227.99 + 173.08) / 156 x 4 = 61.57."""
     result = commercio_run(

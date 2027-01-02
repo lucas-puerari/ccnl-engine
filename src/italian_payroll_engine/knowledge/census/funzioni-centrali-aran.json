@@ -980,6 +980,7 @@
       "calculation": "hour_bank",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_banked_hours_left_are_paid_in_december",
         "tests/knowledge/italian_payroll_engine/working_time/test_ministries_part_time_and_travel_text.py::test_banked_hours_pay_only_the_premium"
       ],
       "remediation": "c84769 art. 27(2), p. 33. DECLARED READING: hours left at the end of the next year are paid with that December's pay. Hours whose payment the worker asks for are stated as not banked."
@@ -1362,6 +1363,22 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "c209278, PDF p. 24: \"non è possibile effettuare lavoro straordinario\". A ban on the work, not a pay rule: no overtime is stated on those days."
+    },
+    {
+      "id": "overtime_counts_seniority_and_position_pay",
+      "institute": "overtime",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "Overtime counts every individual element the caller states. The text counts the differentials alone (c209278 art. 29(2)(a), p. 46), so individual seniority pay, personal and position allowances raise the overtime hour: 100.00 a month of them add 7.99 to ten hours at 15%.",
+      "calculation": "ccnl/funzioni-centrali-aran:coverage.notes",
+      "state": "absent",
+      "remediation": "Let an overtime band name the individual elements of its hour, as the supplement bands do. Until then state OvertimeEvent.hourly_rate for a worker who has those elements.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "funzioni-centrali-aran/overtime_counts_seniority_and_position_pay"
+        ]
+      }
     },
     {
       "id": "overtime_daytime_15",
@@ -1836,16 +1853,11 @@
         "section": "Art. 45(1)(a)"
       },
       "discriminant": "treatment",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "rule": "ccnl/funzioni-centrali-aran:rehabilitation_leave (no bundle value/reader)",
       "calculation": "rehabilitation_leave",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[beyond-protected-days]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[first-at-50]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[first-at-90]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[last-full-day]"
-      ],
-      "remediation": "c84769 art. 45(1)(a), p. 48: the pay of the sickness article, nothing past eighteen months. The caller states the recovery project as a sickness episode of its own."
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Open. c84769 art. 45(1)(a), p. 48: the recovery project is paid like sickness and nothing is due past eighteen months. Stated as a sickness episode the month is paid right, but its days also use up the ordinary three years of sickness: it needs a count of its own."
     },
     {
       "id": "rehabilitation_leave_two_hours",
@@ -1905,14 +1917,14 @@
       "discriminant": "monthly_definition",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/individual_elements",
       "calculation": "salary_base",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_differential_enters_the_overtime_and_shift_hour",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_fine_cap_counts_the_differential",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-funzionari]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-funzionari]"
       ],
-      "remediation": "Tabellare plus the differentials the caller states. Limit: seniority pay, personal and position allowances stated as individual elements would enter the same hour, which art. 29(2)(a) excludes; the rule has no list of codes for overtime, so the caller states the hourly rate of those workers."
+      "remediation": "Partly computed: the differentials enter the hour of overtime, shifts and the fine cap. Still open: overtime also counts individual seniority pay, personal and position allowances, which c209278 art. 29(2)(a), p. 46, leaves out. The overtime bands need the list of codes the supplement bands have; until then the caller states the hourly rate."
     },
     {
       "id": "salary_base_monthly_individual",
@@ -1928,9 +1940,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-ria]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_shift_hour_takes_the_differentials_alone[ria]"
       ],
-      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. It is no part of the overtime hour (c209278 art. 29(2)(a), p. 46): with RIA the caller states the hourly rate on the overtime event."
+      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. Shifts leave it out of the hour; overtime counts it, against c209278 art. 29(2)(a), p. 46 (see salary_base_monthly_definition)."
     },
     {
       "id": "salary_differential_area",
@@ -1951,7 +1964,9 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-operatori]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-assistenti]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-funzionari]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-operatori]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-operatori]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_shift_hour_takes_the_differentials_alone[differential-2022]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_shift_hour_takes_the_differentials_alone[differential]"
       ],
       "remediation": "The caller states the differentials awarded, each at a thirteenth of the annual amount of Table 1 (c151362, p. 78); they enter the hour of overtime and shifts (c209278 art. 29(2)(a), p. 46). The selection and the largest number of differentials are the administration's."
     },
@@ -2075,7 +2090,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-ria]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]"
       ],
-      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. It is no part of the overtime hour (c209278 art. 29(2)(a), p. 46): with RIA the caller states the hourly rate on the overtime event."
+      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. Shifts leave it out of the hour; overtime counts it, against c209278 art. 29(2)(a), p. 46 (see salary_base_monthly_definition)."
     },
     {
       "id": "screening_leave_over_50_2027",
@@ -2106,9 +2121,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-ria]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_shift_hour_takes_the_differentials_alone[ria]"
       ],
-      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. It is no part of the overtime hour (c209278 art. 29(2)(a), p. 46): with RIA the caller states the hourly rate on the overtime event."
+      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. Shifts leave it out of the hour; overtime counts it, against c209278 art. 29(2)(a), p. 46 (see salary_base_monthly_definition)."
     },
     {
       "id": "shift_work_daytime",

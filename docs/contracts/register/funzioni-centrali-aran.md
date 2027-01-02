@@ -10,7 +10,7 @@
 | **Lavoratori** | 192.966 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 146 su 169 |
+| **Clausole con risposta** | 144 su 170 |
 
 [← Scheda del contratto](../funzioni-centrali-aran.md)
 
@@ -40,9 +40,9 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | | |
 |---|---|
 | **Calcolo di base** | ✅ |
-| **Limiti di questo contratto** | — |
+| **Limiti di questo contratto** | overtime |
 
-Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
@@ -196,7 +196,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
-Nessun limite ancora valido registrato per questo contratto.
+!!! note "funzioni-centrali-aran/overtime_counts_seniority_and_position_pay · overtime · effetto sugli importi: yes · open"
+    Overtime counts every individual element the caller states. The text counts the differentials alone (c209278 art. 29(2)(a), p. 46), so individual seniority pay, personal and position allowances raise the overtime hour: 100.00 a month of them add 7.99 to ten hours at 15%.
+
+    **Quando:** voce informativa, non associata ai calcoli.
+
+    **Come si risolve:** Let an overtime band name the individual elements of its hour, as the supplement bands do. Until then state OvertimeEvent.hourly_rate for a worker who has those elements.
 
 ### Voci chiuse
 
@@ -238,7 +243,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     PENSION FUND. Perseo Sirio (1% + 1% of the retribuzione utile ai fini del TFR). Enrolment is a fact: the silenzio-assenso of the hires from 2 January 2019 (accordo ARAN 16/09/2021) is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual.
     
-    WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; with no roles at all a notice names it. Salary differentials go in Employment.individual_elements and enter the hour of overtime and shifts. Individual seniority pay (RIA), personal and position allowances stated there would enter that hour too, which the text excludes: state the hourly rate on the event. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness, as the text says (c209278 art. 24(10)(a), p. 39).
+    WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; with no roles at all a notice names it, with any other role it does not. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of shifts and of night and holiday work. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39).
     
     SALARY TABLES: 1.11.2022-31.12.2023 CCNL 9.5.2022 Tabella H (new classification from 1.11.2022; elevate professionalità art. 53: 35,000 a year with the tredicesima); 2024 CCNL 27.1.2025 Tabella 2; 2025, 2026, 2027 CCNL 6.8.2026 Tabella 3. Monthly = annual / 12, the tredicesima paid apart. Hourly divisor 156 (art. 29 c. 3), daily 30 (art. 29 c. 4).
     
