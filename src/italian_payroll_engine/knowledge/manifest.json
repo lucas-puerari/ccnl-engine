@@ -2778,7 +2778,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "05265ffbd692c288bbe319cb2cba641f7119f86e367e09575d9fd5653a6629b2",
+      "source_hash": "777c15f843ba142db8a3de132c2a41ffbb18798f9d5d73df011742c8f89a908b",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/bcc-credito-cooperativo.json.gz",
