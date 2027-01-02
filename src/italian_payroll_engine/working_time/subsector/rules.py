@@ -32,7 +32,10 @@ from italian_payroll_engine.working_time.subsector.own.rules import (
     own_parameters,
     own_work_rules,
 )
-from italian_payroll_engine.working_time.subsector.validators import check_subsector
+from italian_payroll_engine.working_time.subsector.validators import (
+    check_subsector,
+    own_levels_text,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
@@ -43,7 +46,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.working_time.models import OvertimeBand
     from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
-__all__ = ["subsectors_of", "with_subsector"]
+__all__ = ["check_level", "subsectors_of", "with_subsector"]
 
 
 def subsectors_of(ccnl: CCNL) -> frozenset[str]:
@@ -112,6 +115,7 @@ def with_subsector(
     category: WorkerCategory | None,
     *,
     level_code: str | None = None,
+    headcount: int | None = None,
 ) -> tuple[CCNL, bool]:
     """Return the CCNL with the overtime bands and levels of the run only.
 
@@ -123,6 +127,8 @@ def with_subsector(
             (:mod:`~italian_payroll_engine.working_time.category.services`).
         level_code: ``Employment.level_code``, checked against the
             sub-sectors its level exists in; ``None`` skips the check.
+        headcount: Employees of the employer, which a sub-sector may read its
+            monthly payments by; ``None`` when not known.
 
     Returns:
         The CCNL, unchanged when no band names a sub-sector or a category,
@@ -134,8 +140,10 @@ def with_subsector(
     """
     known = subsectors_of(ccnl)
     check_subsector(ccnl.meta, subsector, known)
-    _check_level(ccnl, subsector, level_code)
-    ccnl = _with_sector_rules(_with_levels(ccnl, subsector), subsector, category)
+    check_level(ccnl, subsector, level_code)
+    ccnl = _with_sector_rules(
+        _with_levels(ccnl, subsector), subsector, category, headcount
+    )
     rules = ccnl.work_rules
     supplements = None if rules is None else rules.time_supplements
     bands: tuple[OvertimeBand | SupplementBand, ...] = (
@@ -167,7 +175,7 @@ def with_subsector(
     return ccnl.model_copy(update={"work_rules": work}), unknown
 
 
-def _check_level(ccnl: CCNL, subsector: str | None, level_code: str | None) -> None:
+def check_level(ccnl: CCNL, subsector: str | None, level_code: str | None) -> None:
     """Raise when the level of the run exists only for other sub-sectors.
 
     A level the stated sub-sector's table does not print
@@ -180,7 +188,7 @@ def _check_level(ccnl: CCNL, subsector: str | None, level_code: str | None) -> N
     level = next((lv for lv in ccnl.levels if lv.code == level_code), None)
     if level is not None and subsector in level.absent_subsectors:
         msg = f"level {level.code!r} of {ccnl.meta.ccnl_id} is not in the table "
-        msg += f"of the sub-sector {subsector!r}"
+        msg += f"of the sub-sector {subsector!r}{own_levels_text(ccnl, subsector)}"
         raise InvalidInputError(
             msg, field="Employment.level_code", feature="employer_facts"
         )
@@ -253,7 +261,10 @@ def _in_sector(
 
 
 def _with_sector_rules(
-    ccnl: CCNL, subsector: str | None, category: WorkerCategory | None
+    ccnl: CCNL,
+    subsector: str | None,
+    category: WorkerCategory | None,
+    headcount: int | None = None,
 ) -> CCNL:
     """Return the CCNL with the seniority, apprenticeship and rules of the sub-sector.
 
@@ -281,7 +292,7 @@ def _with_sector_rules(
     if own is not None:
         changed["seniority_increments"] = own
     if rules is not None:
-        changed.update(own_parameters(parameters, rules, category))
+        changed.update(own_parameters(parameters, rules, category, headcount))
     update: dict[str, object] = {
         "apprenticeship": tracks,
         "parameters": parameters.model_copy(update=changed),

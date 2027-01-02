@@ -9,10 +9,11 @@ they are not applied and a short event has a notice.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 from pydantic import ValidationError
@@ -24,7 +25,11 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay
-from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
+from italian_payroll_engine.sickness.short.models import (
+    ShortDeductionBand,
+    ShortSicknessAllowance,
+    ShortSicknessDeductions,
+)
 from italian_payroll_engine.sickness.short.rules import (
     _for_hours,
     applied_rules,
@@ -63,6 +68,18 @@ def _short(n: int, days: int = 2, relapse_of: str | None = None) -> SicknessEpis
     )
 
 
+def _old(last: date) -> SicknessEpisode:
+    """Return an episode begun in December 2025.
+
+    Returns:
+        The episode, to ``last``.
+    """
+    return SicknessEpisode("old", date(2025, 12, 20), last)
+
+
+_LAST = date(2026, 12, 31)
+
+
 def _earlier(count: int, days: int = 2) -> tuple[SicknessEpisode, ...]:
     return tuple(_short(n, days) for n in range(count))
 
@@ -91,6 +108,92 @@ def test_the_rank_counts_the_short_events_of_the_year() -> None:
     old = SicknessEpisode("old", date(2025, 12, 1), date(2025, 12, 2))
     now = _short(9)
     assert short_rank(_SPEC, now, (*_earlier(3), long, relapse, old)) == (4, 6)
+
+
+@pytest.mark.parametrize("fact", ["stated", "hospital", "serious"])
+def test_an_exempt_event_is_neither_deducted_nor_counted(fact: str) -> None:
+    """Art. 43 G c. 3, for the event of the run and for an earlier one."""
+    facts: dict[str, dict[str, Any]] = {
+        "stated": {"short_absence_exempt": True},
+        "hospital": {"hospital_stays": ((_short(5).started_on, _short(5).ended_on),)},
+        "serious": {"serious_illness": True},
+    }
+    exempt = replace(_short(5), **facts[fact])
+    span = (exempt.started_on, exempt.ended_on)
+    assert with_short_deduction(_pay(), exempt, span, _terms(_earlier(5))) == _pay()
+    assert short_rank(_SPEC, _short(6), (*_earlier(5), exempt)) == (6, 10)
+    assert doubled_days(_SPEC, (*_earlier(11), _short(11)), _START, _LAST) == 2
+    same = replace(_short(11), **facts["stated"])
+    assert doubled_days(_SPEC, (*_earlier(11), same), _START, _LAST) == 0
+
+
+def _first_of_january() -> SicknessEpisode:
+    first = date(2026, 1, 1)
+    return replace(_short(30), started_on=first, ended_on=date(2026, 1, 2))
+
+
+def _until_the_day_before() -> SicknessEpisode:
+    eve = _short(11).started_on - timedelta(days=1)
+    return replace(_short(30), started_on=eve - timedelta(days=1), ended_on=eve)
+
+
+_SERIOUS = replace(_short(5), serious_illness=True)
+_FREE = _SPEC.model_copy(
+    update={
+        "max_days": 6,
+        "bands": (
+            ShortDeductionBand(from_event=1, amount=Decimal(45)),
+            ShortDeductionBand(from_event=5, amount=Decimal(40)),
+        ),
+        "early_from_event": None,
+        "early_after_days": None,
+        "double_from_event": None,
+        "allowance": ShortSicknessAllowance(events=6, days=13),
+    }
+)
+
+
+@pytest.mark.parametrize(
+    ("earlier", "rank", "days", "amount"),
+    [
+        (_earlier(0), 0, 0, "0"),
+        (_earlier(5), 0, 10, "0"),
+        (_earlier(6), 1, 12, "45"),
+        (_earlier(9), 4, 18, "45"),
+        (_earlier(10), 5, 20, "40"),
+        (tuple(reversed(_earlier(10))), 5, 20, "40"),
+        ((_short(0, 13),), 0, 13, "0"),
+        ((_short(0, 14),), 1, 14, "45"),
+        ((_short(0, 14), _short(2, 7)), 1, 21, "45"),
+        ((_short(0, 14), _short(2, 6)), 2, 20, "45"),
+        ((_short(0, 14), _short(2, 2, relapse_of="e0")), 1, 16, "45"),
+        ((*_earlier(5), _short(5, relapse_of="e4")), 0, 12, "0"),
+        ((*_earlier(5), _short(5, relapse_of="e4"), _short(6)), 1, 14, "45"),
+        ((*_earlier(5), _SERIOUS), 0, 10, "0"),
+        (
+            (replace(_short(5), serious_illness=True), *_earlier(5), _short(6)),
+            1,
+            12,
+            "45",
+        ),
+        ((_old(date(2026, 1, 13)),), 0, 13, "0"),
+        ((_old(date(2026, 1, 14)),), 1, 14, "45"),
+        ((_old(date(2025, 12, 31)), *_earlier(5)), 0, 10, "0"),
+        ((_old(date(2026, 1, 1)), *_earlier(5)), 0, 11, "0"),
+        ((_old(date(2025, 12, 31)), *_earlier(6)), 1, 12, "45"),
+        ((*_earlier(6), _short(12)), 1, 12, "45"),
+        ((*_earlier(6), _short(11)), 1, 12, "45"),
+        ((_short(0, 13), _short(2)), 1, 15, "45"),
+        ((*_earlier(5), _first_of_january()), 1, 12, "45"),
+        ((_until_the_day_before(),), 0, 2, "0"),
+    ],
+)
+def test_the_rank_past_the_free_sickness(
+    earlier: tuple[SicknessEpisode, ...], rank: int, days: int, amount: str
+) -> None:
+    """Appendix B p. 200: free to 6 events and 13 days, then four at 45."""
+    assert short_rank(_FREE, _short(11), earlier) == (rank, days)
+    assert _FREE.amount(rank, days) == Decimal(amount)
 
 
 def _terms(
@@ -161,6 +264,11 @@ def test_the_notice_of_a_short_event() -> None:
         CalculationStatus.PROVISIONAL,
         "sickness",
         False,
+    )
+    assert notice.message == (
+        "the CCNL deducts 35.00 or 45.00 EUR on the repeated short sickness events "
+        "of a year, only in a company whose yearly absence rate reached 4.7%: not "
+        "applied; state EmployerProfile.options['short_sickness_deductions']"
     )
     assert short_notice(_SPEC, _short(0, days=6)) is None
     assert short_notice(None, _short(0)) is None

@@ -1495,8 +1495,8 @@
       "variant": "research_classification_transition",
       "clause": "Art. 16 c. 2",
       "text": 2,
-      "page": 25,
-      "quote": "mantenuto a titolo di differenziale economico di professionalità",
+      "page": 27,
+      "quote": "diversamente, sarà assegnatario di un incarico di base remunerato\ncon una indennità di funzione composta di una parte fissa pari a quella prevista per\nl’incarico che sarebbe stato attribuito",
       "requirement_ids": [
         "base_salary_research_classification_transition"
       ]
@@ -1616,8 +1616,8 @@
       "variant": "criminal_balance",
       "clause": "Art. 68 cc. 8-9",
       "text": 3,
-      "page": 81,
-      "quote": "a titolo di indennità verrà conguagliato con quanto dovuto al dipendente se fosse rimasto in servizio",
+      "page": 82,
+      "quote": "conguagliato con quanto dovuto al dipendente se fosse rimasto in servizio, escluse le\nindennità o i compensi connessi alla presenza in servizio",
       "requirement_ids": [
         "disciplinary_suspension_criminal_balance"
       ]
@@ -1921,6 +1921,17 @@
     },
     {
       "id": "overtime",
+      "variant": "function_absorption_historical",
+      "text": 1,
+      "page": 52,
+      "clause": "Art. 32 c. 6",
+      "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata\nassorbe il compenso per il lavoro straordinario",
+      "requirement_ids": [
+        "overtime_function_absorption_historical"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "function_absorption_over_5000",
       "text": 0,
       "page": 34,
@@ -2080,6 +2091,14 @@
       "page": 23,
       "quote": "E’ istituito, senza incremento di spesa, nel ruolo tecnico dell’area dei professionisti",
       "reason": "New professional profile/entry requirement; area salary is in the pay table."
+    },
+    {
+      "institute": "occupational_profile",
+      "clause": "Art. 17 c. 2",
+      "text": 0,
+      "page": 24,
+      "quote": "entra in vigore dalla data di recepimento dei predetti Accordi con\nspecifico DPCM",
+      "reason": "Adoption creates profile eligibility; no independent pay amount. The caller certifies eligibility before selecting the profile allowance in Tabella 4."
     },
     {
       "institute": "selection_process",

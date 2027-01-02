@@ -114,14 +114,27 @@ def test_the_position_allowance_absorbs_the_overtime() -> None:
 
 
 @pytest.mark.parametrize(
-    ("role", "amount"),
-    [("incarico_elevato", "0"), ("incarico_medio", "16.58")],
-    ids=["9501-a-year", "4000-a-year"],
+    ("level", "role", "amount"),
+    [
+        ("PROFESSIONISTI", "incarico_elevato", "0"),
+        ("PROFESSIONISTI", "incarico_medio", "16.58"),
+        ("ASSISTENTI", "incarico_medio", "15.28"),
+    ],
+    ids=["9501-a-year", "4000-a-year", "assistant"],
 )
-def test_an_assignment_over_5000_absorbs_the_overtime(role: str, amount: str) -> None:
-    """2,076.58 x 13/12 / 156 x 1.15 is 16.58 for who holds the smaller one."""
+def test_an_assignment_over_5000_absorbs_the_overtime(
+    level: str, role: str, amount: str
+) -> None:
+    """Art. 23 c. 6 p. 34: below the threshold, the normal tariff applies.
+
+    Art. 47 cc. 7-8 p. 70: tabellare x 13/12 / 156 x 1.15 gives 16.58
+    on 2,076.58 or 15.28 on the Assistenti table of 1,913.48.
+    """
     result = run(
-        3, OvertimeEvent(_DAY, Decimal(1)), roles=frozenset({"infermiere", role})
+        3,
+        OvertimeEvent(_DAY, Decimal(1)),
+        level=level,
+        roles=frozenset({"infermiere", role}),
     )
 
     assert paid(result, "_evt0") == Decimal(amount)
@@ -543,6 +556,47 @@ def test_the_hours_pay_between_the_two_signatures() -> None:
         assert units["U_UNIT_6"].value_at(day) == Decimal("1.50")
         assert turn.value_at(day) == Decimal("21.60")
     assert turn.periods[0].valid_from == date(2022, 11, 3)
+
+
+@pytest.mark.parametrize(
+    ("day", "supplement", "paid_hour", "amount"),
+    [
+        (date(2023, 1, 1), "0", False, "0.00"),
+        (date(2024, 6, 1), "0", False, "0.00"),
+        (date(2025, 10, 27), "0", False, "0.00"),
+        (date(2025, 10, 28), "0.15", True, "165.84"),
+    ],
+    ids=["start", "historical", "last-day", "new-signature"],
+)
+def test_medium_assignment_overtime_bands_at_the_signature(
+    day: date, supplement: str, paid_hour: bool, amount: str
+) -> None:
+    """Art. 32 c. 6 p. 52 absorbs all ordinary overtime until the new signature.
+
+    Compare ten daytime hours at the 2024 table: 24,918.93 / 12 x 13 / 12
+    / 156 x 1.15 x 10 = EUR 165.84 (Art. 47 cc. 7-8 p. 70), or zero if
+    absorbed. The same normal rate applies from 28 Oct 2025 if the award
+    does not exceed EUR 5,000 (2022-2024 Art. 23 c. 6 p. 34). Public runs
+    do not cover the historical dates; check the dated tariff directly.
+    """
+    rules = load_ccnl("sanita-aran").work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    [(band, rate)] = [
+        (band, period.value)
+        for band in rules.time_supplements.role_overtime_bands
+        if band.role == "incarico_medio"
+        and "weekday" in band.applies_to_kinds
+        and "PROFESSIONISTI" in band.levels
+        if (period := band.rate.period_at(day)) is not None and period.value is not None
+    ]
+    assert rate is not None
+    assert rate == Decimal(supplement)
+    assert band.hour_paid is paid_hour
+    hourly = Decimal("24918.93") / 12 * 13 / 12 / 156
+    assert (10 * hourly * (Decimal(band.hour_paid) + rate)).quantize(
+        Decimal("0.01")
+    ) == Decimal(amount)
 
 
 def test_the_additional_services_start_the_day_after_the_signature() -> None:

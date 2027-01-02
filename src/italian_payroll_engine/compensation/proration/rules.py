@@ -53,7 +53,7 @@ than the divisor (27 Mondays to Saturdays) pays the full month.
 from __future__ import annotations
 
 import calendar
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -157,6 +157,8 @@ class MonthProration:
             any number of them under ``less_hours``);
             ``None`` pays the days covered.
         least: Units paid at least when the days not covered are deducted.
+        fixed_units: Units a clause pays whatever the days of the span;
+            ``None`` counts them.
     """
 
     method: DailyDivisorMethod
@@ -167,6 +169,7 @@ class MonthProration:
     daily_hours: Decimal | None = None
     absent_days: int | None = None
     least: Decimal = _ZERO
+    fixed_units: Decimal | None = None
 
     @classmethod
     def of(
@@ -229,12 +232,22 @@ class MonthProration:
         """Payable days, or payable hours for ``by_hourly``.
 
         The divisor less the days not covered when those are deducted,
-        never below :attr:`least`.
+        never below :attr:`least`; :attr:`fixed_units` when a clause sets them.
         """
+        if self.fixed_units is not None:
+            return self.fixed_units
         each = self.daily_hours or _ONE
         if self.absent_days is not None:
             return max(self.divisor - self.absent_days * each, self.least)
         return self.days * each
+
+    def paying(self, share: Decimal) -> MonthProration:
+        """Return the proration that pays ``share`` of the month.
+
+        Returns:
+            A copy worth that share of the divisor, whatever its days.
+        """
+        return replace(self, fixed_units=self.divisor * share)
 
     @property
     def absent_hours(self) -> Decimal | None:

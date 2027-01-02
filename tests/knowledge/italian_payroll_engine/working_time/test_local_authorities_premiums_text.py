@@ -249,15 +249,19 @@ def test_holiday_and_rest_day_premiums(
 
 @pytest.mark.parametrize(
     ("hours", "amount"),
-    [("1.25", "20.16"), ("1", "16.13"), ("3", "48.39")],
-    ids=["clothing", "between-offices", "driver"],
+    [("1.25", "20.16"), ("1", "16.13"), ("3", "48.39"), ("2", "32.26")],
+    ids=["clothing", "between-offices", "driver", "driver-below-weekly-limit"],
 )
-def test_working_time_beyond_the_week_is_overtime(hours: str, amount: str) -> None:
+def test_authorised_overtime_includes_qualifying_travel(
+    hours: str, amount: str
+) -> None:
     """Authorised time at 14.02535 x 1.15 = 16.12915 an hour.
 
     2019-2021 Art. 105(1), p. 120: five times 15 minutes to change clothes;
-    Art. 29(10), p. 41: one hour between two offices; Art. 57(2), p. 69:
-    three hours of a driver. Inside the 36 hours they change no pay.
+    Art. 29(10), p. 41: one hour between two offices. Art. 57(1)(g) and (2),
+    p. 69: three hours of a driver's authorised travel or custody above
+    the ordinary day cost 48.39; two such hours cost 32.26 even if the
+    week stays within 36 hours. The caller classifies authorised hours.
     """
     event = OvertimeEvent(_MARCH, hours=Decimal(hours), kind=OvertimeKind.WEEKDAY)
     assert _pay(event) == Decimal(amount)

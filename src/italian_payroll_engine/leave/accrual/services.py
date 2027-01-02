@@ -213,12 +213,13 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     competence = ctx.contract.tctx.competence
     unpaid = month_absences(ctx, suspended)
     abolished = next((p for p in rules.permits if p.abolished_festivities), None)
+    days = DEFAULT_ABOLISHED_DAYS if abolished is None else abolished.abolished_days
     scheduled = festivities_served(
         competence,
         period,
         unpaid.whole | suspended,
         _week_hours(request),
-        days=DEFAULT_ABOLISHED_DAYS if abolished is None else abolished.abolished_days,
+        days=days,
         patron=None if abolished is None else request.employer.patron_saint_day,
     )
     # Commercio art. 193: past day 180 of an injury the permits stop too.
@@ -264,7 +265,9 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         else None,
         week_days=5 if cut.fifths else request.full_time_week_days or 5,
         sick_twelfths=_sick_twelfths(ctx, rules),
-        festivities=festivities_served(competence, period, unpaid.whole | suspended),
+        festivities=festivities_served(
+            competence, period, unpaid.whole | suspended, days=days
+        ),
         scheduled_festivities=scheduled,
         quadro=ctx.worker_category is WorkerCategory.QUADRO,
         headcount=request.employer.headcount.value,
