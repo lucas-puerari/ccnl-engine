@@ -369,11 +369,14 @@ def classify_days(
     span: tuple[date, date],
     history: SicknessHistory,
     rules: SickPayRules,
+    *,
+    alternate_basis_days: frozenset[date] = frozenset(),
 ) -> tuple[SickDaySegment, ...]:
     """Return the sick days of ``span`` grouped by treatment.
 
     Returns:
-        The segments of ``span`` in day order, using ``history`` and ``rules``.
+        The segments of ``span`` in day order, using ``history`` and ``rules``;
+        dates with a separate pay basis never share a segment with other dates.
     """
     history.check(episode, span[0])
     inps = used_before(episode, span[0], history, rules, _walk)
@@ -382,6 +385,7 @@ def classify_days(
         last = segments[-1] if segments else None
         if (
             last is not None
+            and (last.first in alternate_basis_days) == (day in alternate_basis_days)
             and _same_accessory_window(episode, last, day, index, rules.ccnl)
             and all(getattr(last, k) == v for k, v in vars(treatment).items())
             and not gross_holiday_boundary(

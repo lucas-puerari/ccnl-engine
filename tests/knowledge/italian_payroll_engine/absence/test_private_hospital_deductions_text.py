@@ -12,7 +12,9 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.events import AbsenceEvent, OvertimeEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, IndividualElement
+from italian_payroll_engine.sickness.models import SicknessEpisode
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
@@ -63,6 +65,44 @@ def test_unpaid_absence_uses_the_38_hour_divisor() -> None:
     """D4: two hours lose 2,209.98 x 2 / (26 x 6.33) = 26.86."""
     event = AbsenceEvent(_DAY, Decimal(2), no_pay_due=False, suspends_accrual=False)
     assert _deduction(event, level="D4") == Decimal("26.86")
+
+
+def test_closed_basis_includes_awards_and_leaves_monthly_allowances_whole() -> None:
+    """D: (1953.87 + 51.60 + 100) / 26 = 80.98; one daytime OT hour = 16.20.
+
+    Monthly radiation (103.29) and protected coordination (129.11) are
+    both still paid and neither enters the hourly or daily quota.
+    """
+    result = commercio_run(
+        AbsenceEvent(_DAY, Decimal(6), working_days=1),
+        OvertimeEvent(date(2026, 3, 11), Decimal(1)),
+        ccnl_id=_CCNL,
+        level_code="D",
+        roles=frozenset({
+            "legacy_health_profession",
+            "radiation_risk",
+            "protected_healthcare_coordinator",
+        }),
+        individual_elements=(IndividualElement("frozen_ria", Decimal(100)),),
+        employment_period=EmploymentPeriod(date(1999, 1, 1)),
+    )
+    assert result.unpaid_absence_deduction == Decimal("80.98")
+    assert result.period_gross == Decimal("2354.07")
+
+
+def test_certified_therapy_takes_the_58_quota_but_ordinary_sickness_does_not() -> None:
+    """Art. 43 p. 59 points certified days to Art. 58; ordinary carenza stays global.
+
+    A1: 1506.44 / 26 = 57.94. Ordinary carenza also pays the daily
+    radiation allowance (103.29 / 26 = 3.97), or 61.91 in all.
+    """
+    ordinary = SicknessEpisode("ordinary", _DAY, _DAY)
+    certified = SicknessEpisode("therapy", _DAY, _DAY, excluded_comporto_days=(_DAY,))
+    roles = frozenset({"radiation_risk"})
+    regular = commercio_run(ordinary, ccnl_id=_CCNL, level_code="A1", roles=roles)
+    protected = commercio_run(certified, ccnl_id=_CCNL, level_code="A1", roles=roles)
+    assert regular.period_gross == Decimal("1671.64")
+    assert protected.period_gross == Decimal("1667.67")
 
 
 def test_only_unrecovered_permission_hours_are_deducted() -> None:

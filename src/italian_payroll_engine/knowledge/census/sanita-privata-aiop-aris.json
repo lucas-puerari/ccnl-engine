@@ -34,9 +34,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_daily_or_hourly_quota[full-day]",
         "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_daily_or_hourly_quota[two-hours]",
-        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_38_hour_divisor"
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_38_hour_divisor",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_closed_basis_includes_awards_and_leaves_monthly_allowances_whole"
       ],
-      "remediation": "Price a whole unpaid day by 26 and shorter absences by the distinct 36- and 38-hour quotas."
+      "remediation": "Use the Art. 58 closed list for both quotas. Declared reading: Arts. 61–64 monthly allowances are not deducted; daily ones require actual work."
     },
     {
       "id": "annual_leave_donated_days",
@@ -235,9 +236,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_36_hours",
-        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_38_hours"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_38_hours",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_closed_basis_includes_awards_and_leaves_monthly_allowances_whole"
       ],
-      "remediation": "Recheck at the next renewal."
+      "remediation": "Divide position pay, RIA, personal awards and higher duties by 26, then by 6 or 6.33 for the hour."
     },
     {
       "id": "base_salary_eadr_conglobated",
@@ -2283,9 +2285,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_therapy_text.py::test_a_certified_therapy_day_pays_the_daily_quota_past_day_365"
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_therapy_text.py::test_a_certified_therapy_day_pays_the_daily_quota_past_day_365",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_certified_therapy_takes_the_58_quota_but_ordinary_sickness_does_not"
       ],
-      "remediation": "Pay the full Art. 58 daily quota on certified therapy and incapacitating after-effect dates, even after ordinary full pay is exhausted."
+      "remediation": "Pay the full Art. 58 daily target on certified therapy and incapacitating after-effect dates even after ordinary full pay is exhausted. Ordinary sickness and statutory INPS keep their separate bases."
     },
     {
       "id": "specific_allowance_administrative_87_79",

@@ -7,6 +7,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.absence.month.rules import whole_month_pay
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
@@ -114,6 +115,36 @@ def _with_superminimo() -> MonthlyPayChain:
         seniority=Decimal("50.00"),
         allowances=((element, Decimal("168.00")),),
     )
+
+
+def test_closed_hourly_basis_leaves_an_explicit_gross_basis_independent() -> None:
+    """The contracted quota counts only RIA, personal awards and higher duties."""
+    hospital = load_ccnl("sanita-privata-aiop-aris")
+    allowance = hospital.levels[0].fixed_allowances[0]
+    chain = _with_superminimo()
+    chain = MonthlyPayChain(
+        chain.base,
+        chain.seniority,
+        (
+            *chain.allowances,
+            (allowance, Decimal("103.29")),
+            (
+                allowance.model_copy(update={"code": "LEGACY_HEALTH_PROFESSION"}),
+                Decimal("51.60"),
+            ),
+            (allowance.model_copy(update={"code": "HIGHER_DUTIES"}), Decimal("69.07")),
+            (allowance.model_copy(update={"code": "UNRELATED"}), Decimal("22.00")),
+        ),
+    )
+    terms = _terms(ccnl=hospital, chain=chain, pay_chain=chain)
+    closed = terms.base(_DAY, "rate", "overtime")
+    gross = terms.base(
+        _DAY, "rate", "sickness", HourlyBaseMethod.GROSS_INCL_ALLOWANCES, excluded=()
+    )
+    assert closed.monthly == Decimal("1838.67")
+    assert closed.rate == Decimal("1838.67") / Decimal(156)
+    assert gross.monthly == Decimal("1963.96")
+    assert whole_month_pay(terms) == Decimal("1838.67")
 
 
 def test_individual_elements_need_the_ccnl_rule() -> None:

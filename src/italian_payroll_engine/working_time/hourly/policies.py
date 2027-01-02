@@ -261,8 +261,13 @@ class HourlyTerms:
         named = method or level_method(self.level, supplements.hourly_base_method)
         left_out = supplements.hourly_base_excluded if excluded is None else excluded
         elements = supplements.hourly_base_elements
+        codes = supplements.hourly_base_allowances if method is None else None
         parts_of_base = with_hourly_rates(
-            components(chain, named, left_out), chain, elements.by_hour, day, divisor
+            components(chain, named, left_out, allowances=codes),
+            chain,
+            elements.by_hour,
+            day,
+            divisor,
         )
         personal = individual(chain)
         state = "none"

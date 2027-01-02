@@ -239,6 +239,14 @@ def _lost(terms: HourlyTerms) -> list[tuple[Allowance, Decimal]]:
     """
     chain = terms.pay_chain
     pairs = () if chain is None else chain.allowances
+    supplements = terms.supplements
+    named = None if supplements is None else supplements.hourly_base_allowances
+    if named is not None:
+        return [
+            (a, v)
+            for a, v in pairs
+            if not a.in_kind and (a.individual or a.code in named)
+        ]
     return [
         (a, v)
         for a, v in pairs

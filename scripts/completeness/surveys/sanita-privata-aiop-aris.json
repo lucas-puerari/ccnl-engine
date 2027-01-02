@@ -26,7 +26,7 @@
       "clause": "Art. 58",
       "text": 0,
       "page": 88,
-      "quote": "la retribuzione mensile sarà decurtata in rapporto e nella misura della durata della prestazione lavorativa non esplicata",
+      "quote": "la retribuzione mensile sarà decurtata in rapporto e nella misura della durata della prestazione lavorativa non esplicata, facendosi riferimento ai parametri retributivi, orari e giornalieri, come innanzi",
       "requirement_ids": [
         "absence_deduction_unpaid_absence"
       ]
@@ -147,7 +147,7 @@
       "clause": "Art. 58",
       "text": 0,
       "page": 88,
-      "quote": "L'importo della paga oraria è determinato dividendo la paga giornaliera, come sopra calcolata, per 6, ovvero per 6,33 per coloro che effettuano l'orario di lavoro di 38 ore.",
+      "quote": "retribuzione come da relativa posizione; - retribuzione individuale di anzianità \"ad personam\"; - assegno \"ad personam\"; - indennità per mansioni superiori.",
       "requirement_ids": [
         "base_salary_daily_hourly_divisors"
       ]
@@ -1479,7 +1479,7 @@
       "clause": "Art. 43",
       "text": 0,
       "page": 59,
-      "quote": "In tali giornate il dipendente ha diritto all'intero trattamento economico previsto dall'art. 58 del presente c.c.n.l.",
+      "quote": "In tali giornate il dipendente ha diritto all'intero trattamento economico previsto dall'art. 58 del presente c.c.n.l. […] Rientrano nella disciplina delle patologie gravi, anche i giorni di assenza dovuti agli effetti collaterali delle medesime terapie, comportanti incapacità lavorativa.",
       "requirement_ids": [
         "sickness_lifesaving_full_pay"
       ]
