@@ -766,15 +766,43 @@
         "section": "Arts. 49, 111, 115"
       },
       "discriminant": "saturday_chimica_ceramica",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sunday_holidays",
-      "calculation": "sunday_holiday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules.chimica.sunday_holidays",
+      "calculation": "holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[ceramica-74.99-62.37]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[chimica-76.28-63.44]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[vetro-76.28-63.44]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_sunday_holiday_is_still_paid_in_every_sector[ceramica-1680.80-155.45]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_sunday_holiday_is_still_paid_in_every_sector[chimica-1716.46-158.75]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[ceramica-1621.73-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[ceramica-1621.73-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[chimica-1649.46-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[chimica-1649.46-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[concia-1649.46-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[concia-1649.46-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[vetro-1649.46-impiegato]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_liberation_day_on_a_saturday[vetro-1649.46-operaio]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_textile_area_keeps_the_saturday[impiegato-59.66]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_the_textile_area_keeps_the_saturday[operaio-71.72]"
       ],
-      "remediation": "DECLARED READING, worker-favourable, by maintainer decision of 2026-12-07: a holiday on a Saturday is paid in the chimica, vetro, concia and ceramica too. Arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and art. 49 is silent on the Saturday for the Area Chimica/Ceramica (pp. 81-82): the stricter reading would give nothing. To review if the parties or a court say otherwise."
+      "remediation": "A holiday on a Saturday is paid in the Area Tessile/Moda alone: arts. 111 and 115 stand under its headings (pp. 126, 131) and art. 49 (pp. 81-82) is silent on the Saturday for the chimica, the vetro, the concia and the ceramica. This replaces the reading of 2026-12-07. Open to review: the measure of a holiday on a Sunday there is that of arts. 111 and 115, a declared reading."
+    },
+    {
+      "id": "sunday_work_ceramica",
+      "institute": "sunday_work",
+      "variant": "ceramica",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 43, Settore Ceramica, points 6-8"
+      },
+      "discriminant": "ceramica",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_ceramic_sunday_asks_whether_the_worker_is_on_shifts",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_ceramic_sunday_depends_on_the_shifts[False-26.25]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_ceramic_sunday_depends_on_the_shifts[True-7.50]"
+      ],
+      "remediation": "35% for who is not on shifts (the Sunday is a festività, art. 49 p. 82), 10% in a day shift in rotation, 20% at night (HolidayWorkKind.NIGHT_HOLIDAY_SHIFT). The caller states HolidayWorkEvent.in_periodic_shift. Another model still has to read pp. 78 and 82."
     },
     {
       "id": "thirteenth_month_fractions_by_sector",

@@ -1357,8 +1357,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day-after-two-earlier]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day-after-two-earlier]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day]"
       ],
       "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
     },
@@ -1416,10 +1416,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[up-to-45]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[past-45]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[across-45]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[past-45]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[saturday-past-45]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[up-to-45]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours_without_the_week_ask_for_it"
       ],
       "remediation": "Art. 26 c. 3. The caller states the hours of the week before the event."
@@ -2798,8 +2798,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_indemnity_in_lieu[june]",
         "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_indemnity_in_lieu[july]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_indemnity_in_lieu[june]",
         "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_worker_who_resigns_owes_the_same"
       ],
       "remediation": "Art. 50; recheck at the next renewal."

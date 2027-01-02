@@ -231,3 +231,22 @@ class TestTerms:
             True,
             True,
         )
+
+    def test_a_band_with_a_rate_for_the_shifts_covers_everyone(self) -> None:
+        """Ceramica art. 43: 35% on a Sunday, 10% in a shift in rotation."""
+        band = SupplementBand(
+            code="S",
+            description="sunday",
+            work=SupplementWork.SUNDAY,
+            rate=TimeSeries.model_validate(_series("0.35")),
+            hours_paid_apart=False,
+            excludes_periodic_shift=True,
+            periodic_shift_rate=Decimal("0.10"),
+            provenance=_provenance(),
+        )
+        plain = band.model_copy(
+            update={"excludes_periodic_shift": False, "periodic_shift_rate": None}
+        )
+        alone = band.model_copy(update={"periodic_shift_rate": None})
+        assert overlap.supplement_terms(band) == overlap.supplement_terms(plain)
+        assert overlap.supplement_terms(alone) != overlap.supplement_terms(plain)

@@ -458,6 +458,16 @@
       "requirement_ids": [
         "sunday_holiday_saturday_chimica_ceramica"
       ]
+    },
+    {
+      "id": "sunday_work",
+      "variant": "ceramica",
+      "clause": "Art. 43, Settore Ceramica, points 6-8",
+      "page": 78,
+      "quote": "lavoro nei giorni domenicali per gli addetti a turni",
+      "requirement_ids": [
+        "sunday_work_ceramica"
+      ]
     }
   ],
   "perimeter_verified": false,

@@ -125,6 +125,10 @@ def overtime_terms(band: OvertimeBand) -> Hashable:
 def supplement_terms(band: SupplementBand) -> Hashable:
     """Return the terms of a supplement band but its rate and scope.
 
+    A band that leaves out the workers on shifts and has a rate of its own for
+    them covers every worker, as one without the exclusion does (ceramica
+    artigianato art. 43: 35% on a Sunday, 10% in a shift in rotation).
+
     Returns:
         The work, role, service, shift exclusion and addition of ``band``.
     """
@@ -132,7 +136,7 @@ def supplement_terms(band: SupplementBand) -> Hashable:
         band.work,
         band.role,
         band.service,
-        band.excludes_periodic_shift,
+        band.excludes_periodic_shift and band.periodic_shift_rate is None,
         band.added,
     )
 

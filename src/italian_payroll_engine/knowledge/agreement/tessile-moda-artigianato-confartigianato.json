@@ -12274,7 +12274,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "5f773bd2505cf92aa794ccb963243c6fe341fda6b3842337d57f6bb93f4c19d0",
+    "source_hash": "c2659d2058402e67f681bda8f942ea0c3b5521a998b1adb5d90811b0a78aaa5c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13622,47 +13622,47 @@
         },
         {
           "code": "U_SUNDAY_8",
-          "description": "Domenica in turno diurno avvicendato; maggiorazione non cumulabile.",
+          "description": "Ceramica: ordinary hours on a Sunday, 35%; 10% in a day shift in rotation",
           "work": "sunday",
           "rate": {
             "periods": [
               {
                 "valid_from": "2017-12-14",
                 "valid_until": null,
-                "value": "0.10"
+                "value": "0.35"
               }
             ]
           },
           "hours_paid_apart": false,
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "ww-cna-it-wp-content-uploads-2021-01-ccnl-area-tessile-moda-chimica-ceramica-pdf",
-                "title": "CCNL Area Tessile Moda Chimica Ceramica",
-                "kind": "associazione",
-                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
-                "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
-              },
-              "page": "70",
-              "section": "Art. 43, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle, n. 7",
-              "quote": "7) lavoro nei giorni domenicali per gli addetti a turni 10% avvicendati nei turni diurni"
-            },
-            "transformation": "Domenica in turno diurno avvicendato; maggiorazione non cumulabile.",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2017-12-14",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-tessile-moda-artigianato-confartigianato-time-supplements"
-            }
-          },
           "subsectors": [
             "ceramica"
-          ]
+          ],
+          "excludes_periodic_shift": true,
+          "periodic_shift_rate": "0.10",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78, 81-82",
+              "section": "Art. 43, Settore Ceramica, points 6-8; art. 49, Area Chimica/Ceramica",
+              "quote": "6) lavoro festivo 35%; 7) lavoro nei giorni domenicali per gli addetti a turni avvicendati nei turni diurni 10%; 8) lavoro nei giorni domenicali per gli addetti a turni avvicendati nei turni notturni 20% [...] Art. 49: Sono considerate festività: a) le domeniche oppure i giorni di riposo compensativo"
+            },
+            "transformation": "The 10% is of the workers on shifts in rotation alone (HolidayWorkEvent.in_periodic_shift); for the others the Sunday is a festività (art. 49), so the work on it has the 35% of the lavoro festivo. The supplement alone: the month holds the hours, the rest being on another day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T18:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
         },
         {
           "code": "U_NIGHT_HOLIDAY_SHIFT_9",
@@ -14462,7 +14462,7 @@
               "section": "Art. 111 Festività - Trattamento economico (operai); Art. 49",
               "quote": "In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto ivi compresa, per coloro che nella settimana in cui cadono le suddette festività abbiano prestato lavoro a squadre, la relativa percentuale dell'1,05%. La festività coincidente con altre festività sarà compensata, con ulteriori 8 ore della retribuzione di fatto. [...] Per ciò che riguarda il trattamento economico delle festività si rimanda agli articoli 111 (Parte operai) e 115 (Parte quadri, impiegati e intermedi). [...] Relativamente al trattamento economico della festività civile del 4 novembre, spostata alla domenica (legge n. 54/1977), vale quanto previsto per le festività cadenti in domenica dagli articoli 111 (Parte operai) e 115 (Parte quadri, impiegati e intermedi)."
             },
-            "transformation": "Operai and apprentices: a holiday of Art. 49 (patron saint and 4 November on its Sunday included) falling on a Sunday, on a Saturday or on another holiday pays 8 hours of the retribuzione di fatto (the monthly pay over the hourly divisor, times 8). Same text in the signed stesura of 16 July 2024 (Confartigianato Vicenza, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, pp. 128 and 131, read on the page images). DECLARED READING for the Area Chimica/Ceramica: the clause applies to its sub-sectors too, on a Saturday as on a Sunday, by maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). In the signed stesura arts. 111 and 115 stand under the headings 'Parte Operai [...] Area Tessile/Moda' (p. 126) and 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda' (p. 131), and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; the Area Chimica/Ceramica of art. 49 (pp. 81-82) lists its holidays, pays 4 November 'come festività coincidente con la domenica' and is silent on a holiday on a Saturday. The stricter reading would give nothing for it.",
+            "transformation": "Operai and apprentices: a holiday of Art. 49 (patron saint and 4 November on its Sunday included) falling on a Sunday, on a Saturday or on another holiday pays 8 hours of the retribuzione di fatto (the monthly pay over the hourly divisor, times 8). Same text in the signed stesura of 16 July 2024 (Confartigianato Vicenza, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, pp. 128 and 131, read on the page images). The clause is of the Area Tessile/Moda alone: the chimica, the vetro, the concia and the ceramica have their own in subsector_rules, without the Saturday.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -14490,7 +14490,7 @@
           "section": "Art. 115 Trattamento economico per le festività (quadri, impiegati e intermedi); Art. 49",
           "quote": "Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato quando l' orario di lavoro è distribuito su 5 giorni settimanali, verrà corrisposto in aggiunta alla retribuzione di fatto, un importo pari ad un ventiseiesimo della retribuzione stessa. [...] Per ciò che riguarda il trattamento economico delle festività si rimanda agli articoli 111 (Parte operai) e 115 (Parte quadri, impiegati e intermedi). [...] Relativamente al trattamento economico della festività civile del 4 novembre, spostata alla domenica (legge n. 54/1977), vale quanto previsto per le festività cadenti in domenica dagli articoli 111 (Parte operai) e 115 (Parte quadri, impiegati e intermedi)."
         },
-        "transformation": "Impiegati, intermedi and quadri: a holiday of Art. 49 (patron saint and 4 November on its Sunday included) falling on a Sunday, on another holiday or on a Saturday pays a further 1/26 of the retribuzione di fatto. The Saturday holds on a week of 5 days: the engine pays it on every week, the 5-day week being the norm of Art. 38 (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). Same text in the signed stesura of 16 July 2024 (Confartigianato Vicenza, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, pp. 128 and 131, read on the page images). DECLARED READING for the Area Chimica/Ceramica: the clause applies to its sub-sectors too, on a Saturday as on a Sunday, by maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). In the signed stesura arts. 111 and 115 stand under the headings 'Parte Operai [...] Area Tessile/Moda' (p. 126) and 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda' (p. 131), and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; the Area Chimica/Ceramica of art. 49 (pp. 81-82) lists its holidays, pays 4 November 'come festività coincidente con la domenica' and is silent on a holiday on a Saturday. The stricter reading would give nothing for it.",
+        "transformation": "Impiegati, intermedi and quadri: a holiday of Art. 49 (patron saint and 4 November on its Sunday included) falling on a Sunday, on another holiday or on a Saturday pays a further 1/26 of the retribuzione di fatto. The Saturday holds on a week of 5 days: the engine pays it on every week, the 5-day week being the norm of Art. 38 (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). Same text in the signed stesura of 16 July 2024 (Confartigianato Vicenza, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, pp. 128 and 131, read on the page images). The clause is of the Area Tessile/Moda alone: the chimica, the vetro, the concia and the ceramica have their own in subsector_rules, without the Saturday.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -16419,6 +16419,96 @@
               "verification_status": "unverified"
             }
           }
+        },
+        "sunday_holidays": {
+          "holidays": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26",
+            "patron",
+            "11-04"
+          ],
+          "divisor": "26",
+          "on_saturday": false,
+          "on_coincident_holiday": true,
+          "by_category": {
+            "operaio": {
+              "holidays": [
+                "01-01",
+                "01-06",
+                "easter_monday",
+                "04-25",
+                "05-01",
+                "06-02",
+                "08-15",
+                "11-01",
+                "12-08",
+                "12-25",
+                "12-26",
+                "patron",
+                "11-04"
+              ],
+              "hours": "8",
+              "on_saturday": false,
+              "on_coincident_holiday": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "81-82, 126-128",
+                  "section": "Arts. 49, 111",
+                  "quote": "Art. 111, 'Parte Operai [...] Area Tessile/Moda': In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto. Art. 115, 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda': Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato. Art. 49, Area Chimica/Ceramica: Sono considerate festività: a) le domeniche oppure i giorni di riposo compensativo [...]. La festività del 4 novembre [...] retribuita come festività coincidente con la domenica."
+                },
+                "transformation": "Operai and apprentices: 8 hours of the retribuzione di fatto. No Saturday: arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; art. 49 lists those of the Area Chimica/Ceramica (pp. 81-82) and says nothing of a Saturday. This replaces the reading of 2026-12-07, which paid the Saturday here too: two later readings of the signed text agree that it does not. DECLARED READING, unchanged: the day of a Sunday (L. 260/1949 art. 5 for the civil holidays, 4 November by art. 49) and of a holiday on another one is paid to the whole list and at the measure of arts. 111 and 115, which the area names nowhere.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "81-82, 131",
+              "section": "Arts. 49, 115",
+              "quote": "Art. 111, 'Parte Operai [...] Area Tessile/Moda': In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto. Art. 115, 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda': Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato. Art. 49, Area Chimica/Ceramica: Sono considerate festività: a) le domeniche oppure i giorni di riposo compensativo [...]. La festività del 4 novembre [...] retribuita come festività coincidente con la domenica."
+            },
+            "transformation": "Impiegati, intermedi and quadri: a twenty-sixth of the month. No Saturday: arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; art. 49 lists those of the Area Chimica/Ceramica (pp. 81-82) and says nothing of a Saturday. This replaces the reading of 2026-12-07, which paid the Saturday here too: two later readings of the signed text agree that it does not. DECLARED READING, unchanged: the day of a Sunday (L. 260/1949 art. 5 for the civil holidays, 4 November by art. 49) and of a holiday on another one is paid to the whole list and at the measure of arts. 111 and 115, which the area names nowhere.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T18:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
         }
       },
       "vetro": {
@@ -17796,6 +17886,96 @@
               "verification_status": "unverified"
             }
           }
+        },
+        "sunday_holidays": {
+          "holidays": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26",
+            "patron",
+            "11-04"
+          ],
+          "divisor": "26",
+          "on_saturday": false,
+          "on_coincident_holiday": true,
+          "by_category": {
+            "operaio": {
+              "holidays": [
+                "01-01",
+                "01-06",
+                "easter_monday",
+                "04-25",
+                "05-01",
+                "06-02",
+                "08-15",
+                "11-01",
+                "12-08",
+                "12-25",
+                "12-26",
+                "patron",
+                "11-04"
+              ],
+              "hours": "8",
+              "on_saturday": false,
+              "on_coincident_holiday": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "81-82, 126-128",
+                  "section": "Arts. 49, 111",
+                  "quote": "Art. 111, 'Parte Operai [...] Area Tessile/Moda': In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto. Art. 115, 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda': Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato. Art. 49, Area Chimica/Ceramica: Sono considerate festività: a) le domeniche oppure i giorni di riposo compensativo [...]. La festività del 4 novembre [...] retribuita come festività coincidente con la domenica."
+                },
+                "transformation": "Operai and apprentices: 8 hours of the retribuzione di fatto. No Saturday: arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; art. 49 lists those of the Area Chimica/Ceramica (pp. 81-82) and says nothing of a Saturday. This replaces the reading of 2026-12-07, which paid the Saturday here too: two later readings of the signed text agree that it does not. DECLARED READING, unchanged: the day of a Sunday (L. 260/1949 art. 5 for the civil holidays, 4 November by art. 49) and of a holiday on another one is paid to the whole list and at the measure of arts. 111 and 115, which the area names nowhere.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "81-82, 131",
+              "section": "Arts. 49, 115",
+              "quote": "Art. 111, 'Parte Operai [...] Area Tessile/Moda': In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto. Art. 115, 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda': Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato. Art. 49, Area Chimica/Ceramica: Sono considerate festività: a) le domeniche oppure i giorni di riposo compensativo [...]. La festività del 4 novembre [...] retribuita come festività coincidente con la domenica."
+            },
+            "transformation": "Impiegati, intermedi and quadri: a twenty-sixth of the month. No Saturday: arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; art. 49 lists those of the Area Chimica/Ceramica (pp. 81-82) and says nothing of a Saturday. This replaces the reading of 2026-12-07, which paid the Saturday here too: two later readings of the signed text agree that it does not. DECLARED READING, unchanged: the day of a Sunday (L. 260/1949 art. 5 for the civil holidays, 4 November by art. 49) and of a holiday on another one is paid to the whole list and at the measure of arts. 111 and 115, which the area names nowhere.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T18:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
         }
       },
       "ceramica": {
@@ -18632,6 +18812,96 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "sunday_holidays": {
+          "holidays": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26",
+            "patron",
+            "11-04"
+          ],
+          "divisor": "26",
+          "on_saturday": false,
+          "on_coincident_holiday": true,
+          "by_category": {
+            "operaio": {
+              "holidays": [
+                "01-01",
+                "01-06",
+                "easter_monday",
+                "04-25",
+                "05-01",
+                "06-02",
+                "08-15",
+                "11-01",
+                "12-08",
+                "12-25",
+                "12-26",
+                "patron",
+                "11-04"
+              ],
+              "hours": "8",
+              "on_saturday": false,
+              "on_coincident_holiday": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "81-82, 126-128",
+                  "section": "Arts. 49, 111",
+                  "quote": "Art. 111, 'Parte Operai [...] Area Tessile/Moda': In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto. Art. 115, 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda': Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato. Art. 49, Area Chimica/Ceramica: Sono considerate festività: a) le domeniche oppure i giorni di riposo compensativo [...]. La festività del 4 novembre [...] retribuita come festività coincidente con la domenica."
+                },
+                "transformation": "Operai and apprentices: 8 hours of the retribuzione di fatto. No Saturday: arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; art. 49 lists those of the Area Chimica/Ceramica (pp. 81-82) and says nothing of a Saturday. This replaces the reading of 2026-12-07, which paid the Saturday here too: two later readings of the signed text agree that it does not. DECLARED READING, unchanged: the day of a Sunday (L. 260/1949 art. 5 for the civil holidays, 4 November by art. 49) and of a holiday on another one is paid to the whole list and at the measure of arts. 111 and 115, which the area names nowhere.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "81-82, 131",
+              "section": "Arts. 49, 115",
+              "quote": "Art. 111, 'Parte Operai [...] Area Tessile/Moda': In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto. Art. 115, 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda': Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato. Art. 49, Area Chimica/Ceramica: Sono considerate festività: a) le domeniche oppure i giorni di riposo compensativo [...]. La festività del 4 novembre [...] retribuita come festività coincidente con la domenica."
+            },
+            "transformation": "Impiegati, intermedi and quadri: a twenty-sixth of the month. No Saturday: arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; art. 49 lists those of the Area Chimica/Ceramica (pp. 81-82) and says nothing of a Saturday. This replaces the reading of 2026-12-07, which paid the Saturday here too: two later readings of the signed text agree that it does not. DECLARED READING, unchanged: the day of a Sunday (L. 260/1949 art. 5 for the civil holidays, 4 November by art. 49) and of a holiday on another one is paid to the whole list and at the measure of arts. 111 and 115, which the area names nowhere.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T18:00:00Z",
               "effective_from": "2024-07-16",
               "verification_status": "unverified"
             }
@@ -20058,6 +20328,96 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "sunday_holidays": {
+          "holidays": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26",
+            "patron",
+            "11-04"
+          ],
+          "divisor": "26",
+          "on_saturday": false,
+          "on_coincident_holiday": true,
+          "by_category": {
+            "operaio": {
+              "holidays": [
+                "01-01",
+                "01-06",
+                "easter_monday",
+                "04-25",
+                "05-01",
+                "06-02",
+                "08-15",
+                "11-01",
+                "12-08",
+                "12-25",
+                "12-26",
+                "patron",
+                "11-04"
+              ],
+              "hours": "8",
+              "on_saturday": false,
+              "on_coincident_holiday": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "81-82, 126-128",
+                  "section": "Arts. 49, 111",
+                  "quote": "Art. 111, 'Parte Operai [...] Area Tessile/Moda': In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto. Art. 115, 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda': Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato. Art. 49, Area Chimica/Ceramica: Sono considerate festività: a) le domeniche oppure i giorni di riposo compensativo [...]. La festività del 4 novembre [...] retribuita come festività coincidente con la domenica."
+                },
+                "transformation": "Operai and apprentices: 8 hours of the retribuzione di fatto. No Saturday: arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; art. 49 lists those of the Area Chimica/Ceramica (pp. 81-82) and says nothing of a Saturday. This replaces the reading of 2026-12-07, which paid the Saturday here too: two later readings of the signed text agree that it does not. DECLARED READING, unchanged: the day of a Sunday (L. 260/1949 art. 5 for the civil holidays, 4 November by art. 49) and of a holiday on another one is paid to the whole list and at the measure of arts. 111 and 115, which the area names nowhere.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "81-82, 131",
+              "section": "Arts. 49, 115",
+              "quote": "Art. 111, 'Parte Operai [...] Area Tessile/Moda': In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto. Art. 115, 'Parte Quadri Impiegati Intermedi- Area Tessile/Moda': Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato. Art. 49, Area Chimica/Ceramica: Sono considerate festività: a) le domeniche oppure i giorni di riposo compensativo [...]. La festività del 4 novembre [...] retribuita come festività coincidente con la domenica."
+            },
+            "transformation": "Impiegati, intermedi and quadri: a twenty-sixth of the month. No Saturday: arts. 111 and 115 stand under headings of the 'Area Tessile/Moda' alone (pp. 126, 131) and speak of the holidays 'di cui all'art. 49 Area Tessile/Moda'; art. 49 lists those of the Area Chimica/Ceramica (pp. 81-82) and says nothing of a Saturday. This replaces the reading of 2026-12-07, which paid the Saturday here too: two later readings of the signed text agree that it does not. DECLARED READING, unchanged: the day of a Sunday (L. 260/1949 art. 5 for the civil holidays, 4 November by art. 49) and of a holiday on another one is paid to the whole list and at the measure of arts. 111 and 115, which the area names nowhere.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T18:00:00Z",
               "effective_from": "2024-07-16",
               "verification_status": "unverified"
             }
