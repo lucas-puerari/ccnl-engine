@@ -5,9 +5,9 @@ the hour the day over the daily hours, a sixth of the week: 39 hours give 195.
 Art. 11 of 1980 (p. 29): overtime 10% and festive work 20%, on the hourly quota
 with the ratei of the 13th and 14th (x 14 / 12).  Night work is 20% in rotating
 shifts and 30% outside from 1 January 1984: the compilation still prints 10%
-and 15%, the note closing art. 17 of the Testo unico (CNEL 735, quoted by the
-agreement data) raises them.  Art. 20 c. 3 and 11 (pp. 10-11): shares of the
-daily pay.  Art. 20/B (pp. 11-12): 13.27, 26.55 and 39.82.
+and 15%, the note closing art. 17 of the Testo unico (CNEL deposit 735) raises
+them: "dal 10% al 20% [...] dal 15% al 30%".  Art. 20 c. 3 and 11 (pp. 10-11):
+shares of the daily pay.  Art. 20/B (pp. 11-12): 13.27, 26.55 and 39.82.
 
 Parameter 140: retribuzione normale 1,597.65.
 """
@@ -53,10 +53,12 @@ def _run(
     event: WorkEvent,
     category: WorkerCategory = WorkerCategory.OPERAIO,
     subsector: str | None = None,
+    month: int = 3,
     **worker: object,
 ) -> PeriodResult:
     return commercio_run(
         event,
+        month=month,
         ccnl_id="autoferrotranvieri-internavigatori",
         level_code="140",
         category=category,
@@ -107,7 +109,9 @@ def test_the_hour_of_a_six_day_week(week: int | None, amount: str) -> None:
         ),
         # 8 x 1,597.65 x 14 / 12 / 195 x 20%
         (
-            HolidayWorkEvent(_DAY, hours=Decimal(8), kind=HolidayWorkKind.HOLIDAY),
+            HolidayWorkEvent(
+                date(2026, 4, 6), hours=Decimal(8), kind=HolidayWorkKind.HOLIDAY
+            ),
             "holiday_work",
             "15.29",
         ),
@@ -116,7 +120,9 @@ def test_the_hour_of_a_six_day_week(week: int | None, amount: str) -> None:
 )
 def test_the_premiums_of_art_11(event: WorkEvent, capability: str, amount: str) -> None:
     """The percentage of the clause on the hour with the ratei."""
-    assert _premium(_run(event), capability) == Decimal(amount)
+    result = _run(event, month=event.event_date.month)
+
+    assert _premium(result, capability) == Decimal(amount)
 
 
 def _trip(**facts: object) -> TravelAllowanceEvent:
