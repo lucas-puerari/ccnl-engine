@@ -41,9 +41,24 @@ notice_indemnity_due 4868.89
 
 ## Preavviso di cessazione { #notice-of-termination }
 
-L'art. 2118 c.c. rinvia al CCNL per il tempo indeterminato. `work_rules.notice` contiene fasce per livello, causa (`dismissal`, `resignation`), massimo di anzianità in mesi, durata e indennità in mensilità. Parte il giorno dopo la ricezione dell'atto, o dal successivo 1 o 16 (`starts: first_or_sixteenth`), o 1 o 15 (`first_or_fifteenth`). `first_or_sixteenth_with_gap` parte il giorno dopo la ricezione e somma i giorni fino al prossimo 1 o 16 alla fascia e all'indennità. `fifteenth_or_month_end_with_gap` parte dal 15 o dall'ultimo giorno del mese non precedente l'inizio e somma i giorni anteriori. Secondo gli artt. 1187 e 2963 c.c. un mese finisce nel giorno corrispondente alla ricezione dell'atto (28 febbraio: 28 marzo; 31 gennaio: 28 febbraio), poi si sommano i giorni. `starts_from` attiva una nuova decorrenza; gli atti anteriori partono il giorno dopo.
+L'art. 2118 c.c. rinvia al CCNL per il tempo indeterminato. `work_rules.notice` contiene fasce per livello, causa (`dismissal`, `resignation`), massimo di anzianità in mesi, durata e indennità in mensilità.
 
-Misura l'anzianità alla data di ricezione dell'atto: cinque anni e dieci giorni superano «fino a 5 anni». `completed_months` ignora frazioni di mese. `working_days` esclude domeniche, festivi nazionali e, sulla settimana corta, sabati. L'indennità usa 26 giorni mensili su sei giorni, 22 su cinque, senza dipendere dal giorno dell'atto. Nel preavviso parziale conta i giorni lavorativi residui: dieci dal 11 marzo 2026, uscita venerdì 13 o domenica 15, lasciano sette dal 16 al 24 marzo, pari a 7/10. Le assenze documentate sospensive spostano la scadenza dei giorni lavorativi corrispondenti.
+Il preavviso parte il giorno dopo la ricezione dell'atto, oppure come indica `starts`:
+
+| `starts` | Da quando parte |
+|---|---|
+| `first_or_sixteenth` | dal successivo 1 o 16 |
+| `first_or_fifteenth` | dal successivo 1 o 15 |
+| `first_or_sixteenth_with_gap` | dal giorno dopo la ricezione; i giorni fino al prossimo 1 o 16 si sommano alla fascia e all'indennità |
+| `fifteenth_or_month_end_with_gap` | dal 15 o dall'ultimo giorno del mese non precedente l'inizio, sommando i giorni anteriori |
+
+Secondo gli artt. 1187 e 2963 c.c. un mese finisce nel giorno corrispondente alla ricezione dell'atto (28 febbraio: 28 marzo; 31 gennaio: 28 febbraio), poi si sommano i giorni. `starts_from` attiva una nuova decorrenza; gli atti anteriori partono il giorno dopo.
+
+Misura l'anzianità alla data di ricezione dell'atto: cinque anni e dieci giorni superano «fino a 5 anni». `completed_months` ignora frazioni di mese.
+
+`working_days` esclude domeniche, festivi nazionali e, sulla settimana corta, sabati. L'indennità usa 26 giorni mensili su sei giorni, 22 su cinque, senza dipendere dal giorno dell'atto.
+
+Nel preavviso parziale conta i giorni lavorativi residui: dieci dal 11 marzo 2026, uscita venerdì 13 o domenica 15, lasciano sette dal 16 al 24 marzo, pari a 7/10. Le assenze documentate sospensive spostano la scadenza dei giorni lavorativi corrispondenti.
 
 `suspended_by` elenca `sickness` (episodi documentati), `injury`, `ferie`, `unpaid` (`AbsenceEvent`, Confimi art. 68). `suspended_on` limita la sospensione a una causa di cessazione; senza indicazione vale per licenziamento e dimissioni. AGIDAE art. 87 c. 2 sospende solo per malattia. Una clausola sul licenziamento non sospende le dimissioni.
 
@@ -68,21 +83,51 @@ Passa `NoticeIndemnityEvent(received_on=...)` nell'ultimo cedolino. Indica `Empl
 
 ## Chi deve il preavviso { #who-owes-notice }
 
-L'indennità copre il preavviso non lavorato. `EmploymentPeriod.ended_by` e `just_cause` sono obbligatori quando pertinenti, altrimenti `missing_fact`. Il datore paga per licenziamento senza giusta causa o morte (art. 2118 c.c.; fascia propria possibile, FISM art. 90), oppure per dimissioni per giusta causa (art. 2119 c. 1). Licenziamento per giusta causa e accordo consensuale non generano indennità. Per dimissioni senza giusta causa deve il lavoratore: importo della fascia oppure sola paga mensile senza ratei aggiuntivi con `worker_debt_without_ratei` (Farmacie private art. 75). Indica se il datore lo trattiene in `NoticeIndemnityEvent.withheld_from_worker`, altrimenti compare `notice_owed_by_worker`. La trattenuta prende il netto residuo dopo tutte le voci, compreso il TFR liquidato, senza cambiare imponibili INPS e IRPEF né TFR maturato: trattamento provvisorio senza istruzioni INPS o Agenzia delle Entrate. L'eccedenza è `notice_worker_debt_residual`.
+L'indennità copre il preavviso non lavorato. `EmploymentPeriod.ended_by` e `just_cause` sono obbligatori quando pertinenti, altrimenti `missing_fact`.
 
-Se il datore abbrevia di propria iniziativa il preavviso dopo le dimissioni (`NoticeIndemnityEvent.ended_by_employer`), il lavoratore non deve nulla. Il datore paga i giorni residui con `early_end_indemnity: true` (Commercio art. 256), non li paga con `false` (FISM art. 88); senza regola compare `notice_early_end_rule_missing`. Se la proprietà è cambiata da poco (`NoticeIndemnityEvent.ownership_changed_on`), alcuni CCNL esentano chi si dimette subito senza preavviso e gli pagano parte dell'indennità di licenziamento (`ownership_change`; Unionchimica art. 49: un terzo ai quadri entro 90 giorni). Tale somma è a tassazione separata e fuori da INPS e TFR. Altri raddoppiano il preavviso per licenziamento (`ownership_doubling`; Portieri art. 143). Anche per il debito da dimissioni occorrono CCNL, anzianità e ruolo se la fascia lo richiede: altrimenti compare il dato mancante e nessun debito.
+- Il datore paga per licenziamento senza giusta causa o morte (art. 2118 c.c.; fascia propria possibile, FISM art. 90), oppure per dimissioni per giusta causa (art. 2119 c. 1).
+- Licenziamento per giusta causa e accordo consensuale non generano indennità.
+- Per dimissioni senza giusta causa deve il lavoratore: importo della fascia oppure sola paga mensile senza ratei aggiuntivi con `worker_debt_without_ratei` (Farmacie private art. 75).
 
-Per lavoro intermittente `notice.intermittent` (allegato 4 FISM) può rapportare il preavviso alle ore dell'ultimo anno, indicate con `NoticeIndemnityEvent.hours_worked_last_year`. Se `fixed_term_end.worker_owes` (Turismo artt. 211 e 262 cc. 2-3) impone la paga fino alla scadenza per dimissioni anticipate del lavoratore o licenziamento per sua colpa, lo stesso dato decide la trattenuta; il licenziamento per giusta causa genera il debito solo con `EmploymentPeriod.disciplinary_dismissal=True`. Se tutte le fasce di un livello dipendono dalla categoria (Tabacco art. 39, livello 3B per impiegati e operai) o escludono un ruolo (Vetro art. 73, qualifica speciale), passa `Employment.category`, altrimenti `notice_category_unknown`. Senza `Employment.full_time_week_days` una fascia lavorativa presume sei giorni e segnala `notice_week_days_assumed` anche con `notice_worked`.
+Indica se il datore lo trattiene in `NoticeIndemnityEvent.withheld_from_worker`, altrimenti compare `notice_owed_by_worker`. La trattenuta prende il netto residuo dopo tutte le voci, compreso il TFR liquidato, senza cambiare imponibili INPS e IRPEF né TFR maturato: trattamento provvisorio senza istruzioni INPS o Agenzia delle Entrate. L'eccedenza è `notice_worker_debt_residual`.
+
+Se il datore abbrevia di propria iniziativa il preavviso dopo le dimissioni (`NoticeIndemnityEvent.ended_by_employer`), il lavoratore non deve nulla. Il datore paga i giorni residui con `early_end_indemnity: true` (Commercio art. 256), non li paga con `false` (FISM art. 88); senza regola compare `notice_early_end_rule_missing`.
+
+Se la proprietà è cambiata da poco (`NoticeIndemnityEvent.ownership_changed_on`), alcuni CCNL esentano chi si dimette subito senza preavviso e gli pagano parte dell'indennità di licenziamento (`ownership_change`; Unionchimica art. 49: un terzo ai quadri entro 90 giorni). Tale somma è a tassazione separata e fuori da INPS e TFR. Altri raddoppiano il preavviso per licenziamento (`ownership_doubling`; Portieri art. 143).
+
+Anche per il debito da dimissioni occorrono CCNL, anzianità e ruolo se la fascia lo richiede: altrimenti compare il dato mancante e nessun debito.
+
+Per lavoro intermittente `notice.intermittent` (allegato 4 FISM) può rapportare il preavviso alle ore dell'ultimo anno, indicate con `NoticeIndemnityEvent.hours_worked_last_year`.
+
+Se `fixed_term_end.worker_owes` (Turismo artt. 211 e 262 cc. 2-3) impone la paga fino alla scadenza per dimissioni anticipate del lavoratore o licenziamento per sua colpa, lo stesso dato decide la trattenuta; il licenziamento per giusta causa genera il debito solo con `EmploymentPeriod.disciplinary_dismissal=True`.
+
+Se tutte le fasce di un livello dipendono dalla categoria (Tabacco art. 39, livello 3B per impiegati e operai) o escludono un ruolo (Vetro art. 73, qualifica speciale), passa `Employment.category`, altrimenti `notice_category_unknown`.
+
+Senza `Employment.full_time_week_days` una fascia lavorativa presume sei giorni e segnala `notice_week_days_assumed` anche con `notice_worked`.
 
 ## Calcolo dell'importo { #how-the-amount-is-measured }
 
-La fascia dipende dall'anzianità alla ricezione. Il motore usa la paga mensile dell'art. 2121 c.c., le mensilità della fascia e la quota di preavviso non lavorato nella sua unità, giorni di calendario o lavorativi. `notice_indemnity_due` espone `notice_days`, `unworked_days`, `indemnity_months`, `monthly_pay`; se tutto è lavorato restituisce `notice_worked` senza voce. L'indennità entra nell'imponibile INPS (art. 12 c. 4 lett. b L. 153/1969), non nel TFR salvo `tfr_base`: Cass. 19 gennaio 2023 n. 1581, dopo Cass. 21216/2009 e 17248/2015. La paga dell'art. 2121 comprende ogni voce continuativa e i suoi ratei: voce mensile per numero di erogazioni annue diviso dodici. Una voce pagata dodici volte non aggiunge ratei; l'EDR incluso nella tredicesima ma non nella quattordicesima aggiunge un rateo; gli scatti non aggiungono il rateo di una mensilità in cui non entrano.
+La fascia dipende dall'anzianità alla ricezione. Il motore usa la paga mensile dell'art. 2121 c.c., le mensilità della fascia e la quota di preavviso non lavorato nella sua unità, giorni di calendario o lavorativi.
+
+`notice_indemnity_due` espone `notice_days`, `unworked_days`, `indemnity_months`, `monthly_pay`; se tutto è lavorato restituisce `notice_worked` senza voce.
+
+L'indennità entra nell'imponibile INPS (art. 12 c. 4 lett. b L. 153/1969), non nel TFR salvo `tfr_base`: Cass. 19 gennaio 2023 n. 1581, dopo Cass. 21216/2009 e 17248/2015.
+
+La paga dell'art. 2121 comprende ogni voce continuativa e i suoi ratei: voce mensile per numero di erogazioni annue diviso dodici. Una voce pagata dodici volte non aggiunge ratei; l'EDR incluso nella tredicesima ma non nella quattordicesima aggiunge un rateo; gli scatti non aggiungono il rateo di una mensilità in cui non entrano.
 
 ## Imposte e contributi { #tax-and-contributions }
 
-Tassazione separata, art. 17 c. 1 lett. a TUIR: il motore sottrae i contributi INPS del lavoratore e usa l'aliquota della liquidazione TFR del cedolino, art. 19 c. 2. Questi contributi non riducono l'imponibile ordinario. La loro quota è proporzionale a quella dell'indennità nell'imponibile del mese, non viene ricalcolata: se l'indennità è tutta la paga, assorbe tutti i contributi e l'imponibile ordinario è zero. Senza liquidazione TFR tassata nello stesso cedolino non trattiene imposta sull'indennità e segnala `notice_indemnity_tax_rate_unknown`. Un datore non sostituto d'imposta, come una famiglia per lavoro domestico, non trattiene: decisione `not_withholding_agent`, senza richiesta di aliquota.
+Tassazione separata, art. 17 c. 1 lett. a TUIR: il motore sottrae i contributi INPS del lavoratore e usa l'aliquota della liquidazione TFR del cedolino, art. 19 c. 2.
 
-Per il solo licenziamento il CCNL può aggiungere anzianità convenzionale per titoli (Commercio allegato 6: massimo 36 mesi; `NoticeIndemnityEvent.conventional_seniority_months`). L'interesse sul TFR pagato in ritardo (`WorkRules.late_tfr_interest`, Commercio art. 255: dopo 45 giorni, tasso ufficiale più due punti) usa `TerminationTFREvent.official_rate`, matura per giorno ed è tassato all'aliquota TFR. Se manca il tasso compare `tfr_late_interest_rate_unstated`, non bloccante.
+Questi contributi non riducono l'imponibile ordinario. La loro quota è proporzionale a quella dell'indennità nell'imponibile del mese, non viene ricalcolata: se l'indennità è tutta la paga, assorbe tutti i contributi e l'imponibile ordinario è zero.
+
+Senza liquidazione TFR tassata nello stesso cedolino non trattiene imposta sull'indennità e segnala `notice_indemnity_tax_rate_unknown`.
+
+Un datore non sostituto d'imposta, come una famiglia per lavoro domestico, non trattiene: decisione `not_withholding_agent`, senza richiesta di aliquota.
+
+Per il solo licenziamento il CCNL può aggiungere anzianità convenzionale per titoli (Commercio allegato 6: massimo 36 mesi; `NoticeIndemnityEvent.conventional_seniority_months`).
+
+L'interesse sul TFR pagato in ritardo (`WorkRules.late_tfr_interest`, Commercio art. 255: dopo 45 giorni, tasso ufficiale più due punti) usa `TerminationTFREvent.official_rate`, matura per giorno ed è tassato all'aliquota TFR. Se manca il tasso compare `tfr_late_interest_rate_unstated`, non bloccante.
 
 Un CCNL con un elenco tassativo della base TFR lo dichiara in `WorkRules.tfr_base`: le mensilità aggiuntive escluse per tipo, i primi scatti di anzianità esclusi per valore e la giornata della festività caduta di domenica (Servizi ambientali art. 71: fuori la tredicesima e i primi 3,5 scatti; la quattordicesima entra intera). Chi era in servizio a una certa data può conservare un elenco proprio (`HireCohort.tfr_base`): senza data di assunzione compare `hire_cohort_unknown`.
 
@@ -90,4 +135,8 @@ Un CCNL con un elenco tassativo della base TFR lo dichiara in `WorkRules.tfr_bas
 
 Il cedolino di chiusura del tempo indeterminato o apprendistato, mensile di `EmploymentPeriod.ended_on` oppure di cessazione, registra `naspi_dismissal` a carico del datore (L. 92/2012 art. 2 cc. 31-32). L'importo è il 41% del massimale mensile NASpI dell'anno finale (2026: 1.584,70 €, INPS circ. 4/2026) per ogni dodici mesi di anzianità negli ultimi tre anni. Un mese con almeno 15 giorni di calendario conta intero: importo annuo diviso 12, per i mesi, troncando i centesimi (INPS circ. 44/2013 par. 2 e nota 6). Per 36 mesi nel 2026: 1.949,19 €.
 
-È dovuto per licenziamento e dimissioni per giusta causa, non per dimissioni ordinarie, accordo, morte o fine di un tempo determinato (circ. 44/2013 par. 1). Il lavoro domestico è escluso (INPS circ. 25/2013 p. 3): la famiglia finanzia la NASpI nei contributi orari. Se mancano `ended_by` o `just_cause` nelle dimissioni compare `missing_fact`; senza massimale annuo nel bundle, `naspi_dismissal_rule_missing`. Un cedolino dello stesso rapporto che l'ha già registrato evita duplicati. Tutele di maternità, conciliazione, licenziamento collettivo del c. 35 ed esclusioni del c. 34 non sono rappresentabili: `naspi_dismissal_exceptions` limita solo il costo del datore.
+È dovuto per licenziamento e dimissioni per giusta causa, non per dimissioni ordinarie, accordo, morte o fine di un tempo determinato (circ. 44/2013 par. 1). Il lavoro domestico è escluso (INPS circ. 25/2013 p. 3): la famiglia finanzia la NASpI nei contributi orari.
+
+Se mancano `ended_by` o `just_cause` nelle dimissioni compare `missing_fact`; senza massimale annuo nel bundle, `naspi_dismissal_rule_missing`. Un cedolino dello stesso rapporto che l'ha già registrato evita duplicati.
+
+Tutele di maternità, conciliazione, licenziamento collettivo del c. 35 ed esclusioni del c. 34 non sono rappresentabili: `naspi_dismissal_exceptions` limita solo il costo del datore.
