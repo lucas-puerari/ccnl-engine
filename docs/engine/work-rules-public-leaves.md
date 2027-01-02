@@ -25,9 +25,7 @@ I primi giorni di congedo parentale consumano i mesi all'80%.
 
 Il congedo straordinario è fissato dalla legge e non richiede una clausola. L'ultima paga include il rateo della 13ª; il massimale è il totale annuo meno i contributi pensionistici dell'amministrazione (`extraordinary_leave.yearly_totals`).
 
-Per la malattia del figlio passa in `AbsenceEvent` con causa `child_sickness` sia `child_born_on` sia `child_paid_days_before`: se manca uno dei due dati, ciascuno è un `missing_fact`.
-
-Le Forze di polizia contano cinque giorni lavorativi annui: servono anche `working_days`. Per loro il primo giorno di un congedo straordinario perde un terzo della paga (L. 537/1993 art. 3 c. 39): passa solo quel giorno con causa `extraordinary_leave_first_day`; gli altri sono pagati interi e non chiedono eventi.
+Per la malattia del figlio passa in `AbsenceEvent` con causa `child_sickness` sia `child_born_on` sia `child_paid_days_before`: se manca uno dei due dati, ciascuno è un `missing_fact`. Per la malattia del figlio le Forze di polizia contano cinque giorni lavorativi annui: servono anche `working_days`. Per loro il primo giorno di un congedo straordinario perde un terzo della paga (L. 537/1993 art. 3 c. 39): passa solo quel giorno con causa `extraordinary_leave_first_day`; gli altri sono pagati interi e non chiedono eventi.
 
 Il congedo per violenza dura 90 giorni lavorativi, oppure il `max_days` della clausola, 120 in Istruzione e Ricerca.
 
