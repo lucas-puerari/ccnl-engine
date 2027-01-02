@@ -20,7 +20,6 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
-from typing import Any
 from decimal import Decimal
 
 import pytest
@@ -37,7 +36,7 @@ from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
 pytestmark = pytest.mark.census("telecomunicazioni-asstel")
 
 
-def _accrued(**employment: Any) -> dict[str, Decimal]:
+def _accrued(**employment: int | bool | None) -> dict[str, Decimal]:
     result = run_tlc(employment=employment)
     return {
         b.bucket.value: round(b.accrued_twelfths / 12, 2) for b in result.leave_balances
@@ -70,8 +69,9 @@ def test_a_month_accrues_a_twelfth_of_each_account() -> None:
 def test_fifteen_shifts_a_week_accrue_eighty_hours(
     qualifying: bool | None, hours: str
 ) -> None:
-    """Art. 26 c. 9 p. 75: 'comprendendo il turno notturno e/o quelli di sabato e domenica'.
+    """Art. 26 c. 9 p. 75 requires a qualifying roster.
 
+    'comprendendo il turno notturno e/o quelli di sabato e domenica'.
     72 / 12 = 6 hours without a qualifying roster; (72 + 8) / 12 = 6.67 with it.
     Eight hours at 1988.73 / 173 are EUR 91.96 if paid out.
     """

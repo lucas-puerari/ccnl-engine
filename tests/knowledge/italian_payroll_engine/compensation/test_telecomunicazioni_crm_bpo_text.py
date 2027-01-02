@@ -178,7 +178,7 @@ def test_an_apprentice_bound_for_the_third_level() -> None:
     ids=["below", "straddles", "above"],
 )
 def test_two_supplementary_hours(before: int, paid: str) -> None:
-    """CRM Art. 2 p. 132: 'nei limiti del 25% dell’orario settimanale'.
+    """CRM Art. 2 p. 132: 'nei limiti del 25% dell'orario settimanale'.
 
     At 20 hours/week the threshold is five hours. Two more hours cost
     1938.73 / 173 times 2.30, 2.33 or 2.36, depending on the split.

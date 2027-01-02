@@ -45,7 +45,6 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-
 from italian_payroll_engine.period.services import bundled_repository
 
 _MULTI = "multiservizi-anip"
@@ -216,7 +215,8 @@ def test_telecomunicazioni_continuous_injury_extension() -> None:
     assert decision.inputs["indemnity"] == Decimal("63.83")
     assert decision.inputs["integration"] == Decimal(0)
     work = bundled_repository().load_ccnl(_TLC).work_rules
-    assert work is not None and work.insured_absence is not None
+    assert work is not None
+    assert work.insured_absence is not None
     injury = work.insured_absence.injury
     assert injury is not None
     assert [(b.day_from, b.rate) for b in injury.integration_bands] == [
