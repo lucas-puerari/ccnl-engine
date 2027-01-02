@@ -1912,9 +1912,11 @@
       "calculation": "src/italian_payroll_engine: holiday_work",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_a_day_of_rest_takes_the_place_of_the_hours[special-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_hours_of_a_holiday_are_paid_besides[special-holiday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[special-holiday]"
       ],
-      "remediation": "The engine posts the premium and names the hours of a public holiday, 7.2 at 12.5476 (90.34) at level C, without paying them: posting the hours needs engine code."
+      "remediation": "The hours of a public holiday are paid besides the premium, 90.34 euro for 7.2 hours at level C, unless the caller states the kind holiday_compensatory_rest."
     },
     {
       "id": "sunday_holiday_level_percentages",
@@ -1929,6 +1931,9 @@
       "calculation": "src/italian_payroll_engine: holiday_work",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_a_day_of_rest_takes_the_place_of_the_hours[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_hours_of_a_holiday_are_paid_besides[holiday-half-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_hours_of_a_holiday_are_paid_besides[holiday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[holiday-half-day]",
         "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[holiday]",
         "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[level-a1]",
@@ -1936,7 +1941,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[sunday-half-day]",
         "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_the_premium_of_the_day[sunday]"
       ],
-      "remediation": "The engine posts the premium and names the hours of a public holiday, 7.2 at 12.5476 (90.34) at level C, without paying them: posting the hours needs engine code."
+      "remediation": "The hours of a public holiday are paid besides the premium, 90.34 euro for 7.2 hours at level C, unless the caller states the kind holiday_compensatory_rest."
     },
     {
       "id": "sunday_holiday_part_time",
