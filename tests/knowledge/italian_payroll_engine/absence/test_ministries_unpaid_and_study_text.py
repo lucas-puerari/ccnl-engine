@@ -16,7 +16,7 @@ from italian_payroll_engine.events import (
     StudyPermitEvent,
     StudyPermitKind,
 )
-from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, Permanent
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("funzioni-centrali-aran")
@@ -74,8 +74,8 @@ def test_precautionary_suspension_keeps_the_pay() -> None:
         commercio_run(longer, ccnl_id=_CCNL, level_code="ASSISTENTI")
 
 
-def _study(hours: int, before: int, **worker: object) -> Decimal:
-    """Run a month with approved study hours.
+def _study(hours: int, before: int, *, fixed_term: bool = False) -> Decimal:
+    """Run a month with approved study hours, in a term to June if asked.
 
     Returns:
         The pay of the month.
@@ -83,7 +83,15 @@ def _study(hours: int, before: int, **worker: object) -> Decimal:
     event = StudyPermitEvent(
         _DAY, StudyPermitKind.RIGHT_TO_STUDY, Decimal(hours), Decimal(before)
     )
-    result = commercio_run(event, ccnl_id=_CCNL, level_code="ASSISTENTI", **worker)
+    term = FixedTerm(term_ends_on=date(2026, 6, 30))
+    hired = date(2026 if fixed_term else 2020, 1, 1)
+    result = commercio_run(
+        event,
+        ccnl_id=_CCNL,
+        level_code="ASSISTENTI",
+        contract_type=term if fixed_term else Permanent(),
+        employment_period=EmploymentPeriod(hired),
+    )
     return sum(
         (i.amount for i in result.pay_items if i.kind == "base_salary_earning"),
         Decimal(0),
@@ -99,13 +107,9 @@ def test_study_hours_stop_at_150_a_year() -> None:
 
 def test_study_hours_of_a_fixed_term() -> None:
     """Art. 26(2), p. 41: January to June is 181 days, 150 x 181/365 = 74.38."""
-    term = {
-        "contract_type": FixedTerm(term_ends_on=date(2026, 6, 30)),
-        "employment_period": EmploymentPeriod(date(2026, 1, 1)),
-    }
-    assert _study(4, 70, **term) == Decimal("1834.56")
+    assert _study(4, 70, fixed_term=True) == Decimal("1834.56")
     with pytest.raises(InvalidInputError, match="hours of right_to_study"):
-        _study(5, 70, **term)
+        _study(5, 70, fixed_term=True)
 
 
 def test_medical_hours_keep_the_whole_pay() -> None:

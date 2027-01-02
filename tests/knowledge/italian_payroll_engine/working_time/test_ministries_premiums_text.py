@@ -189,6 +189,8 @@ def test_holiday_shift_rates_by_agreement(
 ) -> None:
     """c84769 art. 19(5) p. 27: 30% + 10 and 50% + 10 points; then c209278 p. 32."""
     rules = bundled_repository().load_ccnl("funzioni-centrali-aran").work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
     band = next(b for b in rules.time_supplements.supplement_bands if b.code == code)
     assert band.rate.value_at(date(2025, 1, 27)) == Decimal(until_january_2025)
     assert band.rate.value_at(date(2025, 1, 28)) == Decimal(after)

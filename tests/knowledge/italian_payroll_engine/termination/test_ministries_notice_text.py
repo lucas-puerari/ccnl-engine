@@ -100,7 +100,9 @@ def test_automatic_ends_owe_no_notice(
         employment_period=EmploymentPeriod(date(2025, 2, 10), end, cause),
     )
     assert not [i for i in result.issues if i.code == "notice_exemption_missing"]
-    assert sum(d.amount for d in result.decisions if "notice" in d.reason_code) == 0
+    assert (
+        sum(d.amount or 0 for d in result.decisions if "notice" in d.reason_code) == 0
+    )
 
 
 @pytest.mark.parametrize(
