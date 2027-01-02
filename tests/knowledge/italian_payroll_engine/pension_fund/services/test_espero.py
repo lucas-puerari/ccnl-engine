@@ -18,6 +18,7 @@ January 2026, hired that month:
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -25,10 +26,12 @@ import pytest
 
 from italian_payroll_engine import Employment
 from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
     PensionFundEnrolment,
     Permanent,
     PublicEndOfService,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )
@@ -87,6 +90,50 @@ def test_one_percent_each_with_the_tfr_notional(
     assert decision.inputs["solidarity"] == Decimal(solidarity)
     assert decision.inputs["tfr_to_fund"] == "notional"
     assert _entry(result, "pension_fund_tfr") == 0
+
+
+@pytest.mark.parametrize(
+    ("agreement", "level"),
+    [
+        pytest.param(
+            agreement, level, id=agreement, marks=pytest.mark.census(agreement)
+        )
+        for agreement, level in (
+            ("istruzione-ricerca-aran", "DOCENTE_SECONDARIA"),
+            ("afam-aran", "OPERATORE"),
+        )
+    ],
+)
+def test_paper_enrolment_costs_the_worker_the_joining_fee(
+    agreement: str, level: str
+) -> None:
+    """EUR 2.58 once on paper, nothing through the site or the salary portal.
+
+    Cost sheet in force from 17 December 2026, p. 1, "Spese di adesione";
+    statute art. 7 c. 1 a): through the site of the fund or the salary portal
+    "il costo una tantum non verrà addebitato all'associato".
+    """
+    paper, online = (
+        commercio_run(
+            ccnl_id=agreement,
+            level_code=level,
+            month=12,
+            employment_period=EmploymentPeriod(date(2026, 1, 1)),
+            pension_fund=PensionFundEnrolment(
+                "ESPERO",
+                Decimal("0.01"),
+                tfr_to_fund=True,
+                enrolled_on=date(2026, 12, 17),
+                paper_enrolment=on_paper,
+            ),
+        )
+        for on_paper in (True, False)
+    )
+    for account, fee in (
+        ("pension_fund_employee", "2.58"),
+        ("pension_fund_employer", "0"),
+    ):
+        assert _entry(paper, account) - _entry(online, account) == Decimal(fee)
 
 
 @pytest.mark.parametrize("fund", ["ESPERO", "PERSEO_SIRIO"])

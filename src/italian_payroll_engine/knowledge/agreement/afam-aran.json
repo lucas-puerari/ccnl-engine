@@ -6475,7 +6475,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "d7c04b2103d96a50b9006c1de06c9cdb43a1e94a943caeca3b8fb2f25f0064b8",
+    "source_hash": "cab151966203c8af22956ea2908095f2fe5dc8e7b908c0e11f95874aab870079",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6649,7 +6649,35 @@
             "transformation": "Four separate paid rest days in the academic year; tracked apart from ferie as day-valued giornate_permesso."
           }
         }
-      ]
+      ],
+      "termination": {
+        "ferie_divisor": "30",
+        "permits_hourly": false,
+        "requires_cashout_eligibility": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-afam-2002-2005",
+              "title": "CCNL AFAM 16 febbraio 2005",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+              "published_on": "2005-02-16",
+              "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+            },
+            "page": "8-9",
+            "section": "Art. 9 cc. 1, 8, 13",
+            "quote": "qualora le ferie spettanti a tale data non siano state fruite per esigenze di servizio, si procede al pagamento sostitutivo delle stesse sulla base del trattamento economico di cui al comma 1."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "The days of leave left at the end of the employment are paid on the normal pay of art. 9 c. 1, overtime and pay tied to actual work left out. The employer states the eligibility: leave not taken for service needs, or a teacher leaving in the probation, whose days are due in any case (CCNL 4 August 2010 art. 10 c. 6, PDF p. 7). DECLARED READING: no AFAM text divides the month for a day of leave; the by-30 day of the absences (work_rules.absence_rules.daily_divisor_method) is used, as in the school, university and research sections. The four rest days of c. 6 are not paid."
+        }
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -7533,14 +7561,15 @@
           "status": "derived",
           "location": {
             "source_document": {
-              "document_id": "ccnl-ir-2016-2018",
-              "title": "CCNL Istruzione e Ricerca 2016-2018",
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
               "kind": "amministrazione",
-              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/02/CCNL-Istruzione-e-Ricerca-del-19_4_2018-firmato-SNALS-il-06_9_2018.pdf",
-              "sha256": "01412bd8eb7ce17d029392c4aee131609c8379b9cbe50c1ffe53d9c3e4846cfc"
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
             },
-            "page": "128",
-            "section": "Art. 101 c. 3",
+            "page": "185",
+            "section": "Art. 154 c. 3",
             "quote": "multa di importo pari a quattro ore di retribuzione"
           },
           "transformation": "For the fine only, divide monthly pay by 324 annual teaching hours / 12, pursuant to CCNL AFAM 4 August 2010 art. 12 p. 8. This does not set an hourly divisor for other pay."
@@ -7654,6 +7683,29 @@
           "transformation": "Reimburse documented travel in both directions and approved prepaid or incurred costs for the unused leave period. Pay approved receipts in full, using the employer-supplied exempt portion. No separate domestic flat mission allowance: the existing domestic travel rule records its statutory suppression."
         }
       }
+    },
+    "agile_claim_exclusions": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-ir-2019-2021",
+          "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+          "kind": "amministrazione",
+          "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+          "published_on": "2024-01-18",
+          "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+        },
+        "page": "25",
+        "section": "Art. 14 c. 3",
+        "quote": "non è possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in condizioni di rischio."
+      },
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2027-01-02T15:00:00Z",
+        "verification_status": "unverified"
+      },
+      "transformation": "Check employer-confirmed formal agile dates against dated overtime, missions and hardship or risk claims before pricing. Ordinary pay is not reduced. Resolve conflicting dates rather than silently denying worked time. Split aggregated travel claims by date if agile dates are present. This rule does not apply to ordinary work merely performed off site."
     }
   },
   "verification": {

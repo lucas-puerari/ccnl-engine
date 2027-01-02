@@ -896,11 +896,13 @@
         "section": "Art. 14 c. 3"
       },
       "discriminant": "agile_excluded",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.time_supplements.overtime_bands — Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è possibile effettuare lavoro straordinario",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.agile_claim_exclusions",
       "calculation": "overtime",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "2019-2021 art. 14(3), p. 23: \"non è possibile effettuare lavoro straordinario\" on agile days; nothing is owed by payroll."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_agile_text.py::test_the_common_clause_holds_in_the_other_sections[universita-aran]"
+      ],
+      "remediation": "2019-2021 art. 14(3), PDF p. 25: overtime dated on a formally agile day (PeriodFacts.agile_work_days) is refused before it is paid."
     },
     {
       "id": "overtime_areas",
@@ -1804,7 +1806,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[universita-aran-COLLABORATORE-1528.12]"
       ],
-      "remediation": "2024 art. 105(1)(b), pp. 124-125: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted. The same 2008 art. 35(15) reading includes Ateneo after day ten in the paid bands."
+      "remediation": "2024 art. 105(1)(b), PDF pp. 126-127: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted. The same 2008 art. 35(15) reading includes Ateneo after day ten in the paid bands."
     },
     {
       "id": "sickness_full_reduced_bands",
@@ -1992,7 +1994,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_public_fixed_term_notice_text.py::test_contract_notice[universita-aran-COLLABORATORE-dismissal-3-229.47]"
       ],
-      "remediation": "2024 art. 105(4) pp. 125-126 or art. 142(4) p. 169: derived from EmploymentPeriod.hired_on and FixedTerm.term_ends_on, at most 30 days; resignation halves with upward rounding. The employer pays a partial block in the worker's favour; the worker owes only complete blocks."
+      "remediation": "2024 art. 105(4) PDF p. 128 or art. 142(4) PDF p. 171: derived from EmploymentPeriod.hired_on and FixedTerm.term_ends_on, at most 30 days; resignation halves with upward rounding. The employer pays a partial block in the worker's favour; the worker owes only complete blocks."
     },
     {
       "id": "termination_notice_resignation",

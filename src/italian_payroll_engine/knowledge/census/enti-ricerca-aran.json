@@ -777,11 +777,13 @@
         "section": "Art. 14"
       },
       "discriminant": "agile_no_overtime",
-      "rule": "no computing bundle path; signed clause",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.agile_claim_exclusions",
       "calculation": "overtime",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "2019-2021 art. 14(3) p. 23: \"Nelle giornate in cui la prestazione lavorativa viene svolta in modalità agile non è possibile effettuare lavoro straordinario\"; nothing is owed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_agile_text.py::test_the_common_clause_holds_in_the_other_sections[enti-ricerca-aran]"
+      ],
+      "remediation": "2019-2021 art. 14(3), PDF p. 25: overtime dated on a formally agile day (PeriodFacts.agile_work_days) is refused before it is paid."
     },
     {
       "id": "overtime_compensatory_bank",
@@ -1661,7 +1663,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[enti-ricerca-aran-VI-1555.26]"
       ],
-      "remediation": "2024 art. 142(1)(b), pp. 167-168: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted."
+      "remediation": "2024 art. 142(1)(b), PDF p. 170: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted."
     },
     {
       "id": "sickness_medical_visits_hourly_exception",
@@ -1781,7 +1783,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_public_fixed_term_notice_text.py::test_contract_notice[enti-ricerca-aran-VI-dismissal-3-235.10]"
       ],
-      "remediation": "2024 art. 105(4) pp. 125-126 or art. 142(4) p. 169: derived from EmploymentPeriod.hired_on and FixedTerm.term_ends_on, at most 30 days; resignation halves with upward rounding. The employer pays a partial block in the worker's favour; the worker owes only complete blocks."
+      "remediation": "2024 art. 105(4) PDF p. 128 or art. 142(4) PDF p. 171: derived from EmploymentPeriod.hired_on and FixedTerm.term_ends_on, at most 30 days; resignation halves with upward rounding. The employer pays a partial block in the worker's favour; the worker owes only complete blocks."
     },
     {
       "id": "termination_notice_fixed_term_expiry",
