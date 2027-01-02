@@ -105,6 +105,44 @@ def test_new_qd3_step_absorbs_only_the_bare_step_differential() -> None:
     assert _pay("QD3", 3, months=48, elements=(guarantee,)) == Decimal("4552.10")
 
 
+def test_two_personal_balances_share_one_step_without_the_guarantee() -> None:
+    """The 109.61 step exhausts 100.00 and takes only 9.61 from 150.00."""
+    elements = tuple(
+        IndividualElement(
+            code, Decimal(balance), as_of=date(2026, 2, 1), steps_only=True
+        )
+        for code, balance in (("first", "100.00"), ("second", "150.00"))
+    )
+    before, after = (
+        commercio_run(
+            ccnl_id="bancari-abi",
+            level_code="QD3",
+            month=month,
+            employment_period=EmploymentPeriod(date(2022, 3, 15)),
+            individual_elements=elements,
+        )
+        for month in (2, 3)
+    )
+    assert before.period_gross == Decimal("4606.02")  # 4356.02 + 250.00
+    assert after.period_gross == Decimal("4646.88")  # 4396.88 + 109.61 + 140.39
+    assert {
+        d.inputs["element"]: d.amount for d in after.decisions if "element" in d.inputs
+    } == {"first": Decimal("0.00"), "second": Decimal("140.39")}
+
+
+@pytest.mark.parametrize(
+    ("personal", "total"),
+    [("40.85", "4496.87"), ("40.86", "4496.88"), ("40.87", "4496.89")],
+)
+def test_a_table_rise_is_shared_with_the_guarantee(personal: str, total: str) -> None:
+    """The guarantee can use the unused cent, not another 2.07 of the rise."""
+    as_of = date(2026, 2, 1)
+    guarantee = IndividualElement("ex_intesa_2007", Decimal(100), True, as_of)
+    ordinary = IndividualElement("ordinary", Decimal(personal), True, as_of)
+    assert _pay("QD3", 2, elements=(guarantee, ordinary)) == Decimal(total)
+    assert _pay("QD3", 3, elements=(guarantee, ordinary)) == Decimal(total)
+
+
 def test_no_element_when_the_table_already_exceeds_three_thousand() -> None:
     """Art. 94(3): 429.33 * 13 = 5581.29, so no ex intesa element."""
     before = _pay("QD2", 2)

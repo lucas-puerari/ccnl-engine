@@ -111,6 +111,7 @@ def _category_chain(
             weekly_hours=_hours_value(request.weekly_hours) if part_time else None,
             full_time_weekly_hours=_hours_value(request.full_time_weekly_hours),
             hired_on=hired_on,
+            ended_on=getattr(request.employment_period, "ended_on", None),
         ),
         service=ChainSeniority(
             months=months,

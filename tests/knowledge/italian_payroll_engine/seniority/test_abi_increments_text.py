@@ -8,13 +8,25 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine import PayrollRun
+from italian_payroll_engine import (
+    CompetenceYearPlan,
+    Employment,
+    PayrollEngine,
+    PayrollRun,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.inputs import (
+    EarnedIncrements,
     EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
     SeniorityPromotion,
+    SenioritySource,
     WeeklyHours,
 )
+from italian_payroll_engine.ledger.models import AccountKind
 from tests.knowledge.italian_payroll_engine.compensation.test_abi_tables_and_hours_text import (  # noqa: E501
     _run,
 )
@@ -47,6 +59,83 @@ def test_an_area_worker_gets_the_first_increment_after_four_years() -> None:
     after = _run("3A1", PayrollRun.regular(2026, 3), hired=date(2022, 3, 1))
     assert before.period_gross == Decimal("2742.34")
     assert after.period_gross - before.period_gross == Decimal("49.54")
+
+
+@pytest.mark.parametrize(
+    ("month", "gross"), [(2, "2715.28"), (3, "2791.88"), (4, "2791.88")]
+)
+def test_a_mid_month_hire_is_paid_from_the_maturation_month(
+    month: int, gross: str
+) -> None:
+    """The March minimum of 2742.34 takes the 49.54 step from 1 March."""
+    result = _run("3A1", PayrollRun.regular(2026, month), hired=date(2022, 3, 15))
+    assert result.period_gross == Decimal(gross)
+
+
+@pytest.mark.parametrize(("last_day", "step"), [(14, "0.00"), (15, "24.77")])
+def test_the_step_must_mature_by_the_last_day_of_employment(
+    last_day: int, step: str
+) -> None:
+    """Art. 103 starts the 49.54 step; 15/30 paid days yield 24.77."""
+    result = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        employment_period=EmploymentPeriod(date(2022, 3, 15), date(2026, 3, last_day)),
+    )
+    decision = next(d for d in result.decisions if d.capability == "seniority")
+    assert decision.amount == Decimal(step)
+    assert decision.inputs["months_at_run"] == str(47 if last_day == 14 else 48)
+
+
+@pytest.mark.parametrize(("award_day", "count"), [(14, 0), (15, 1)])
+def test_a_nomination_award_counts_completed_months_on_its_actual_day(
+    award_day: int, count: int
+) -> None:
+    """Either a zero award before maturity or one stated step pays 109.61."""
+    fact = SeniorityFact(
+        314,
+        date(2026, 3, award_day),
+        SenioritySource.EMPLOYER_RECORDS,
+        promotion=SeniorityPromotion(date(2022, 3, 15), "QD2"),
+        earned=EarnedIncrements(count, count * Decimal("109.61")),
+    )
+    result = commercio_run(ccnl_id="bancari-abi", level_code="QD3", seniority=fact)
+    assert result.period_gross == Decimal("4506.49")  # 4396.88 + 109.61
+
+
+def test_the_year_plan_and_tfr_use_the_march_step() -> None:
+    """TFR: 201.13 - 13.58 in February, 206.81 - 13.96 in March."""
+    hired = date(2022, 3, 15)
+    plan = CompetenceYearPlan(
+        year=2026,
+        employment=Employment(
+            ccnl_id="bancari-abi",
+            level_code="3A1",
+            contract_type=Permanent(),
+            employment_period=EmploymentPeriod(hired),
+            seniority=SeniorityFact(
+                0, hired, SenioritySource.EMPLOYER_RECORDS, apprenticeship_months=0
+            ),
+            pension_fund=NoPensionFund(),
+            tfr_treasury_fund=False,
+            roles=frozenset(),
+        ),
+        employer=EmployerProfile(headcount=Headcount(20)),
+    )
+    runs = {
+        r.run: r
+        for r in PayrollEngine.bundled().calculate_competence_year(plan).period_results
+    }
+    feb, mar = (runs[PayrollRun.regular(2026, m)] for m in (2, 3))
+    assert (feb.period_gross, mar.period_gross) == (
+        Decimal("2715.28"),
+        Decimal("2791.88"),
+    )
+    assert [
+        sum(e.amount for e in r.ledger_entries if e.account is AccountKind.TFR_ACCRUAL)
+        for r in (feb, mar)
+    ] == [Decimal("187.55"), Decimal("192.85")]
+    assert runs[PayrollRun.thirteenth(2026, 12)].period_gross == Decimal("2791.88")
 
 
 def test_the_1994_area_cohort_gets_twelve_not_eight() -> None:

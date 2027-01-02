@@ -56,7 +56,7 @@ def test_former_second_area_uses_the_preserved_mission_band(
 
 
 def test_former_second_area_uses_the_preserved_notice() -> None:
-    """Maximum pension: 45 days before, two monthly pays under annex 6."""
+    """Annex 6: 45 days or two months; March base is 2479.45 + 2 x 34.66."""
     worker = Leaver(
         "bancari-abi",
         "1e2A",
@@ -76,4 +76,4 @@ def test_former_second_area_uses_the_preserved_notice() -> None:
         )
         assert [
             i.amount for i in result.pay_items if i.kind == "notice_indemnity_item"
-        ] == [(Decimal("2514.11") * 13 / 12 * months).quantize(Decimal("0.01"))]
+        ] == [(Decimal("2548.77") * 13 / 12 * months).quantize(Decimal("0.01"))]

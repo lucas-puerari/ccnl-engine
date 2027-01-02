@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.inputs import (
     EarnedIncrements,
@@ -23,7 +24,11 @@ from italian_payroll_engine.inputs import (
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.services import bundled_policies
-from italian_payroll_engine.seniority.promotion.services import _kept_from_higher_level
+from italian_payroll_engine.seniority.promotion.services import (
+    _earlier_nomination_notice,
+    _kept_from_higher_level,
+    seniority_issues,
+)
 from tests.unit.italian_payroll_engine.builders import run_context
 
 if TYPE_CHECKING:
@@ -100,6 +105,78 @@ def test_multiservizi_keeps_only_clerks_increments(
     else:
         assert issue is not None
         assert comparison in issue.message
+
+
+@pytest.mark.parametrize(
+    ("hired", "earlier", "notice", "step"),
+    [
+        (date(2010, 1, 1), None, True, "438.44"),
+        (date(2010, 1, 1), date(2022, 3, 15), False, "109.61"),
+        (date(1995, 7, 1), None, False, "767.27"),
+        (date(1995, 7, 2), None, True, "767.27"),
+    ],
+)
+def test_qd4_asks_for_an_unstated_qd3_nomination(
+    hired: date, earlier: date | None, notice: bool, step: str
+) -> None:
+    """The hire clock is used only when there is no recorded restart."""
+    previous = None if earlier is None else SeniorityPromotion(earlier, "QD2")
+    fact = replace(
+        SeniorityFact(
+            0, hired, SenioritySource.EMPLOYER_RECORDS, apprenticeship_months=0
+        ),
+        promotion=SeniorityPromotion(date(2026, 3, 31), "QD3", earlier=previous),
+    )
+    ctx = run_context(
+        "bancari-abi", "QD4", seniority=fact, employment_period=EmploymentPeriod(hired)
+    )
+    issues = seniority_issues(ctx)
+    assert ctx.chain.seniority == Decimal(step)
+    if notice:
+        (issue,) = issues
+        assert issue.code == "earlier_nomination_assumed_absent"
+        assert issue.fact == "seniority"
+        assert "SeniorityPromotion.earlier" in issue.message
+        assert issue.status is CalculationStatus.PROVISIONAL
+        assert not issue.blocks
+        assert issue.capability == "seniority"
+        assert issue.source is not None
+        assert issue.source.page == "86, 227, 249"
+        assert "hired at QD3" in issue.message
+    else:
+        assert issues == ()
+
+
+@pytest.mark.parametrize(
+    ("effective", "raised"), [(date(2026, 3, 31), True), (date(2026, 4, 1), False)]
+)
+def test_earlier_nomination_notice_starts_in_the_passage_month(
+    effective: date, raised: bool
+) -> None:
+    """A future passage cannot affect this month's clock."""
+    hired = date(2022, 3, 15)
+    fact = replace(
+        SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        promotion=SeniorityPromotion(effective, "QD3"),
+    )
+    ctx = run_context(
+        "bancari-abi", "QD4", seniority=fact, employment_period=EmploymentPeriod(hired)
+    )
+    ccnl = ctx.contract.ccnl
+    rules = ccnl.parameters.seniority_increments.model_copy(update={"provenance": None})
+    changed = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={"seniority_increments": rules}
+            )
+        }
+    )
+    issue = _earlier_nomination_notice(
+        replace(ctx, contract=replace(ctx.contract, ccnl=changed))
+    )
+    assert (issue is not None) is raised
+    if issue is not None:
+        assert issue.source is None
 
 
 class _TestAgreement(BundledKnowledgeRepository):

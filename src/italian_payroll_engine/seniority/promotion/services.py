@@ -14,8 +14,13 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.seniority.cadence.rules import months_before_change
+from italian_payroll_engine.seniority.maturation.rules import (
+    seniority_months_at,
+    step_service_date,
+)
+from italian_payroll_engine.seniority.promotion.policies import restart_passage
 from italian_payroll_engine.seniority.repricing.rules import promoted_seniority
-from italian_payroll_engine.seniority.services import run_seniority, seniority_months_at
+from italian_payroll_engine.seniority.services import run_seniority
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -33,8 +38,53 @@ def seniority_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         The issue of a missing fact and the notice of the increments kept from
         a higher level, when raised.
     """
-    issues = (run_seniority(ctx).issue(), _kept_from_higher_level(ctx))
+    run = run_seniority(ctx)
+    issues = (
+        run.issue(),
+        _kept_from_higher_level(ctx),
+        _earlier_nomination_notice(ctx) if run.increments else None,
+    )
     return tuple(issue for issue in issues if issue is not None)
+
+
+def _earlier_nomination_notice(ctx: RunContext) -> CalculationIssue | None:
+    """Flag the hire clock assumed for an incomplete nomination history.
+
+    Returns:
+        A non-blocking notice when a passage between restart grades has no
+        known nomination from below, otherwise None.
+    """
+    contract, request = ctx.contract, ctx.request
+    rules = contract.ccnl.parameters.seniority_increments
+    period = request.employment_period
+    passage = restart_passage(
+        rules,
+        contract.level.code,
+        request.seniority,
+        getattr(period, "started_on", None),
+    )
+    if passage is None or passage.from_level not in rules.restart_on_promotion:
+        return None
+    cutoff = step_service_date(
+        contract.tctx.pay,
+        rules.step_start.for_category(ctx.worker_category),
+        getattr(period, "ended_on", None),
+    )
+    if passage.effective_on > cutoff:
+        return None
+    return CalculationIssue(
+        code="earlier_nomination_assumed_absent",
+        capability="seniority",
+        message=(
+            f"the step clock assumes the worker was hired at {passage.from_level}; "
+            "if they reached it by nomination, state the earlier nomination "
+            "as SeniorityPromotion.earlier"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        blocks=False,
+        source=None if rules.provenance is None else rules.provenance.location,
+        fact="seniority",
+    )
 
 
 def _kept_from_higher_level(ctx: RunContext) -> CalculationIssue | None:
@@ -50,7 +100,12 @@ def _kept_from_higher_level(ctx: RunContext) -> CalculationIssue | None:
     if fact is None or fact.promotion is None or fact.earned is not None:
         return None
     day, passage = ctx.contract.tctx.competence, fact.promotion
-    months = seniority_months_at(fact, day, rules.mid_month_days)
+    months = seniority_months_at(
+        fact,
+        day,
+        rules.step_start.for_category(ctx.worker_category),
+        getattr(request.employment_period, "ended_on", None),
+    )
     if (
         months is None
         or not ctx.chain.seniority

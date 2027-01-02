@@ -95,7 +95,13 @@ def test_resolve_chain_forwards_facts_and_gates_the_maxed_raise(
         )
         terms.assert_called_once_with(chain, False, _ROLES, _HIRED, _DAY)
     reset.assert_called_once_with(
-        ccnl.parameters.seniority_increments, "4", fact, _HIRED, _DAY
+        ccnl.parameters.seniority_increments,
+        "4",
+        fact,
+        _HIRED,
+        _DAY,
+        category=worker.category,
+        ended_on=worker.ended_on,
     )
     if mode == "apprentice":
         cohort.assert_called_once_with(ccnl, level, apprentice, _HIRED)
@@ -118,9 +124,10 @@ def test_resolve_chain_forwards_facts_and_gates_the_maxed_raise(
     [
         (date(2000, 1, 1), date(2026, 2, 1), 83, date(2026, 2, 1), "80"),
         (date(2000, 1, 1), date(2026, 2, 1), 83, _DAY, "189.61"),
-        (date(2000, 1, 1), _DAY, 84, _DAY, "80"),
-        (date(2000, 1, 1), _DAY, 84, date(2029, 2, 1), "80"),
-        (date(2000, 1, 1), _DAY, 84, date(2029, 3, 1), "189.61"),
+        (date(2000, 1, 1), _DAY, 84, _DAY, "189.61"),
+        (date(2000, 1, 1), date(2026, 3, 15), 84, _DAY, "80"),
+        (date(2000, 1, 1), date(2026, 3, 15), 84, date(2029, 2, 15), "80"),
+        (date(2000, 1, 1), date(2026, 3, 15), 84, date(2029, 3, 15), "189.61"),
         (date(1995, 7, 1), date(2026, 2, 1), 83, _DAY, "189.61"),
         (date(1995, 7, 2), date(2026, 2, 1), 46, _DAY, "189.61"),
     ],
@@ -138,7 +145,7 @@ def test_stated_pay_uses_the_nomination_clock_only_for_new_steps(
         promotion=SeniorityPromotion(date(2022, 3, 15), "QD2"),
     )
     service = ChainSeniority(
-        months=fact.months_at(day),
+        months=fact.months_in_month(day.year, day.month),
         increment_months=None,
         level_started_on=None,
         fact=fact,

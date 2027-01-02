@@ -121,7 +121,7 @@
       },
       {
         "kind": "source",
-        "text": "SENIORITY (art. 47, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 63, read on the page image): nine biennial increments (c. 1, 4), from the first day of the month after the biennium (c. 2), or of its own month when 'i giorni nel mese in cui si compie il biennio di servizio - oltre il termine di compimento del biennio stesso - siano superiori a 15' (c. 3, seniority_increments.mid_month_days); on a promotion 'il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza' and the fraction of biennium in progress counts (c. 5): the engine keeps the matured increments at the amounts of the level of origin (SeniorityFact.promotion) and prices the later ones at the new level (on_promotion.kept_fixed)."
+        "text": "SENIORITY (art. 47, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 63, read on the page image): nine biennial increments (c. 1, 4), from the first day of the month after the biennium (c. 2), or of its own month when 'i giorni nel mese in cui si compie il biennio di servizio - oltre il termine di compimento del biennio stesso - siano superiori a 15' (c. 3, seniority_increments.step_start.default); on a promotion 'il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza' and the fraction of biennium in progress counts (c. 5): the engine keeps the matured increments at the amounts of the level of origin (SeniorityFact.promotion) and prices the later ones at the new level (on_promotion.kept_fixed)."
       },
       {
         "kind": "source",
@@ -812,7 +812,9 @@
         ]
       },
       "apprenticeship_credit_share": "1",
-      "mid_month_days": 15,
+      "step_start": {
+        "default": 15
+      },
       "on_promotion": {
         "at_next_increment": false,
         "kept_fixed": true,
@@ -830,7 +832,7 @@
             "section": "Art. 47 cc. 3 and 5",
             "quote": "Qualora però i giorni nel mese in cui si compie il biennio di servizio - oltre il termine di compimento del biennio stesso - siano superiori a 15, il mese si considera convenzionalmente interamente lavorato e lo scatto, di conseguenza, viene anticipato al primo giorno del mese stesso. [...] Nel caso di passaggio di livello il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza. La frazione di biennio in corso al momento di detto passaggio, è utile agli effetti della maturazione del successivo aumento"
           },
-          "transformation": "An increment runs from the first day of the month its biennium completes in when more than 15 days of the month remain (seniority_increments.mid_month_days), else from the next month (c. 2). On a promotion (SeniorityFact.promotion) the increments matured keep the amounts of the level of origin and the later ones take the new level's (kept_fixed); the fraction of biennium in progress counts.",
+          "transformation": "An increment runs from the first day of the month its biennium completes in when more than 15 days of the month remain (seniority_increments.step_start.default), else from the next month (c. 2). On a promotion (SeniorityFact.promotion) the increments matured keep the amounts of the level of origin and the later ones take the new level's (kept_fixed); the fraction of biennium in progress counts.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -4657,7 +4659,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
-    "source_hash": "b4ebfcc4a61801a29258d1308787095313f223145b640f5973e11a132f0ae34d",
+    "source_hash": "ad043517f87c463bf649fb9ba2900a49a9d8683584abc6f93d8c588ec3aa87e8",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

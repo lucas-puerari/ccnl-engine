@@ -22,6 +22,7 @@ class ChainWorker:
     hired_on: date | None
     weekly_hours: Decimal | None
     full_time_weekly_hours: Decimal | None
+    ended_on: date | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

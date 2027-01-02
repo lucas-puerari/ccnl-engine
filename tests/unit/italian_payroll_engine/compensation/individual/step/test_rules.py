@@ -100,20 +100,23 @@ def test_the_steps_count_the_service_at_the_first_of_each_month(
         return next(steps)
 
     monkeypatch.setattr(_RULES + "_resolve_seniority_count", count)
-    ccnl = SimpleNamespace(parameters=SimpleNamespace(seniority_increments="table"))
+    ccnl = load_ccnl("commercio-confcommercio")
     rule = SimpleNamespace(level="QD3", bare_step_difference=Decimal(10))
     fact = SeniorityFact(
         months, on, SenioritySource.PAYSLIP, step_months_adjustment=adjustment
     )
     value = _relative_steps(
-        cast("CCNL", ccnl),
+        ccnl,
         cast("RelativeAbsorption", rule),
         fact,
         date(2026, 2, 15),
         date(2026, 3, 31),
     )
     assert value == Decimal(20)
-    assert asked == [("table", "QD3", None, service, None) for service in counted]
+    assert asked == [
+        (ccnl.parameters.seniority_increments, "QD3", None, service, None)
+        for service in counted
+    ]
 
 
 @pytest.mark.parametrize(

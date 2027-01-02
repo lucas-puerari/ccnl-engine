@@ -28,7 +28,7 @@ from italian_payroll_engine.compensation.individual.inputs import FEATURE
 from italian_payroll_engine.compensation.individual.step.rules import (
     paid_step_increase,
     relative_reduction,
-    shared_step_absorption,
+    shared_absorption,
     step_increase,
 )
 from italian_payroll_engine.compensation.models import Allowance
@@ -142,7 +142,7 @@ def with_individual_elements(
         )
         for e in elements
     )
-    shared = shared_step_absorption(
+    shared = shared_absorption(
         ccnl, worker.code, elements, day, seniority, request, category
     )
     amounts = {
@@ -181,40 +181,35 @@ def _amount_on(
     Returns:
         The monthly pay and the applicable relative clause, if any.
     """
-    relative = ccnl.parameters.relative_individual_absorption
+    relative = _relative_clause(ccnl, level, element)
     if element.as_of is None:
         return element.monthly, None
+    if shared is not None:
+        return element.monthly - shared, relative
     if element.steps_only:
-        steps = (
-            shared
-            if shared is not None
-            else paid_step_increase(
-                ccnl,
-                level.code,
-                seniority,
-                element.as_of,
-                day,
-                request=request,
-                category=category,
-            )
-        )
-        return monthly_on(element, level, day, steps=steps), None
-    if not element.absorbable:
-        return element.monthly, None
-    if relative is not None and (level.code, element.code) == (
-        relative.level,
-        relative.code,
-    ):
-        absorbed = relative_reduction(
+        steps = paid_step_increase(
             ccnl,
-            relative,
-            seniority if shared is None else None,
+            level.code,
+            seniority,
             element.as_of,
             day,
             request=request,
             category=category,
         )
-        return max(_ZERO, element.monthly - absorbed - (shared or _ZERO)), relative
+        return monthly_on(element, level, day, steps=steps), None
+    if not element.absorbable:
+        return element.monthly, None
+    if relative is not None:
+        absorbed = relative_reduction(
+            ccnl,
+            relative,
+            seniority,
+            element.as_of,
+            day,
+            request=request,
+            category=category,
+        )
+        return max(_ZERO, element.monthly - absorbed), relative
     return monthly_on(
         element,
         level,
@@ -222,6 +217,25 @@ def _amount_on(
         ccnl.parameters.minimum_not_absorbed_from,
         step_increase(ccnl, level.code, seniority, element.as_of, day),
     ), None
+
+
+def _relative_clause(
+    ccnl: CCNL, level: Level, element: IndividualElement
+) -> RelativeAbsorption | None:
+    """Find the guarantee clause of the element.
+
+    Returns:
+        The clause for an absorbable guarantee in its designated grade, else None.
+    """
+    relative = ccnl.parameters.relative_individual_absorption
+    if (
+        relative is not None
+        and element.absorbable
+        and not element.steps_only
+        and (level.code, element.code) == (relative.level, relative.code)
+    ):
+        return relative
+    return None
 
 
 def _outside_tfr(ccnl: CCNL) -> bool:
@@ -406,7 +420,7 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
     day = contract.tctx.pay
     ccnl = contract.ccnl
     ruleset = ccnl.ruleset
-    shared = shared_step_absorption(
+    shared = shared_absorption(
         ccnl,
         contract.level.code,
         elements,

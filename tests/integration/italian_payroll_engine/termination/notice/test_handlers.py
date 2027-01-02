@@ -1168,7 +1168,7 @@ def test_a_notice_counted_in_scheduled_hours_states_them() -> None:
 
 
 def test_a_resignation_for_just_cause_adds_its_award() -> None:
-    """ABI art. 88 c. 4: ten years, four months of 2,841.42 besides the notice."""
+    """ABI art. 88 c. 4: ten years, four months of 2,890.96 besides the notice."""
     ended = date(2026, 3, 15)
     result = commercio_run(
         NoticeIndemnityEvent(ended),
@@ -1180,7 +1180,7 @@ def test_a_resignation_for_just_cause_adds_its_award() -> None:
     awards = [
         i.amount for i in result.pay_items if i.kind == "resignation_indemnity_item"
     ]
-    assert awards == [Decimal("11365.68")]
+    assert awards == [Decimal("11563.84")]
     assert "resignation_retirement_conditions_unknown" in {
         issue.code for issue in result.issues
     }

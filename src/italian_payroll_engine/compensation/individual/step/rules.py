@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
+from itertools import pairwise
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.cadence.rules import months_before_change
 from italian_payroll_engine.seniority.clock.services import service_clocks
-from italian_payroll_engine.seniority.maturation.rules import next_january_months
+from italian_payroll_engine.seniority.maturation.rules import (
+    next_january_months,
+    step_service_date,
+)
 from italian_payroll_engine.seniority.promotion.policies import (
     award_months,
     promotion_months,
@@ -146,7 +152,12 @@ def _payable_span(
     """
     rules = ccnl.parameters.seniority_increments
     if request is None:
-        service = fact.service_months_on(at.replace(day=1)) or 0
+        service = (
+            fact.service_months_on(
+                step_service_date(at, rules.step_start.for_category(category))
+            )
+            or 0
+        )
         standalone = max(0, service + (fact.step_months_adjustment or 0))
         if fact.earned is None:
             return 0, _resolve_seniority_count(
@@ -164,9 +175,22 @@ def _payable_span(
     months, adjusted = service_clocks(ccnl, request, category, at, level)
     at_change = months_before_change(rules.cadence_change, fact)
     hired = getattr(request.employment_period, "started_on", None)
-    reset = promotion_months(rules, level, fact, hired, at)
-    if fact.earned is not None and months is not None:
-        then, now = award_months(rules, level, fact, hired, months, reset)
+    reset = promotion_months(
+        rules,
+        level,
+        fact,
+        hired,
+        at,
+        category=category,
+        ended_on=getattr(request.employment_period, "ended_on", None),
+    )
+    stated_clock = (
+        months if rules.step_start.for_category(category) != "same_month" else adjusted
+    )
+    if fact.earned is not None and stated_clock is not None:
+        then, now = award_months(
+            rules, level, fact, hired, stated_clock, reset, category=category
+        )
         return earned_increment_span(
             rules,
             level,
@@ -182,7 +206,22 @@ def _payable_span(
     )
 
 
-def shared_step_absorption(
+@dataclass(frozen=True, slots=True)
+class _Claim:
+    element: IndividualElement
+    start: date
+    guarantee: bool
+
+
+@dataclass(frozen=True, slots=True)
+class _Rise:
+    day: date
+    amount: Decimal
+    guarantee_limit: Decimal
+    step: bool = False
+
+
+def shared_absorption(
     ccnl: CCNL,
     level: str,
     elements: tuple[IndividualElement, ...],
@@ -191,56 +230,135 @@ def shared_step_absorption(
     request: PeriodCalculationRequest | None,
     category: WorkerCategory | None,
 ) -> dict[str, Decimal]:
-    """Allocate each step once when a relative guarantee and personal pay coexist.
+    """Allocate each ABI pay rise once across personal pay and the guarantee.
 
     Returns:
-        The step absorption per participating element. Personal amounts use
-        the step first, then the guarantee takes up to the bare differential
-        from what is left. Without both types, the ordinary rules apply.
+        The total reduction of every participating balance, including zero
+        when nothing has been absorbed, in priority order.
     """
     relative = ccnl.parameters.relative_individual_absorption
-    if relative is None or level != relative.level:
+    if relative is None:
         return {}
-    claims = _step_claims(elements, relative)
+    claims = _claims(ccnl, level, elements, relative)
     if not claims:
         return {}
-    absorbed = dict.fromkeys(claims, Decimal(0))
-    first = min(start for start, _, _ in claims.values())
-    for paid_on, amount in paid_steps(
-        ccnl, level, seniority, first, day, request=request, category=category
-    ):
-        available = amount
-        for code, (start, monthly, limit) in claims.items():
-            # This monthly relative clause pays a step from the first of its month.
-            if paid_on.replace(day=1) <= start:
-                continue
-            take = min(available, limit, monthly - absorbed[code])
-            absorbed[code] += take
-            available -= take
+    first = min(c.start for c in claims)
+    step_claims = [c.start for c in claims if c.element.steps_only or c.guarantee]
+    rises = list(_table_rises(ccnl, level, relative, first, day))
+    if step_claims:
+        rises.extend(
+            _Rise(
+                paid_on.replace(day=1), amount, relative.bare_step_difference, step=True
+            )
+            for paid_on, amount in paid_steps(
+                ccnl,
+                level,
+                seniority,
+                min(step_claims),
+                day,
+                request=request,
+                category=category,
+            )
+        )
+    absorbed = dict.fromkeys((c.element.code for c in claims), Decimal(0))
+    for rise in sorted(rises, key=lambda r: r.day):
+        _allocate_rise(
+            rise, claims, absorbed, ccnl.parameters.minimum_not_absorbed_from
+        )
     return absorbed
 
 
-def _step_claims(
-    elements: tuple[IndividualElement, ...], relative: RelativeAbsorption
-) -> dict[str, tuple[date, Decimal, Decimal]]:
-    """Gather the dated balances that share steps with the guarantee.
+def _claims(
+    ccnl: CCNL,
+    level: str,
+    elements: tuple[IndividualElement, ...],
+    relative: RelativeAbsorption,
+) -> list[_Claim]:
+    """Collect dated absorbable balances, personal amounts first.
 
     Returns:
-        Grant date, balance and per-step cap by element code, in priority
-        order; empty when there is no pair to coordinate.
+        Eligible balances in the order they shall absorb each rise.
+
+    Raises:
+        InvalidInputError: An ordinary absorbable balance needs a wage table
+            in force on its statement date.
     """
-    personal: dict[str, tuple[date, Decimal, Decimal]] = {}
-    guarantee = None
+    personal: list[_Claim] = []
+    guarantee: list[_Claim] = []
+    minima = ccnl.level_by_code(level).base_salary
     for element in elements:
-        if (start := element.as_of) is None:
+        start = element.as_of
+        if start is None or not (element.steps_only or element.absorbable):
             continue
-        if element.steps_only:
-            personal[element.code] = (start, element.monthly, element.monthly)
-        elif element.code == relative.code and element.absorbable:
-            guarantee = (start, element.monthly, relative.bare_step_difference)
-    if not personal or guarantee is None:
-        return {}
-    return {**personal, relative.code: guarantee}
+        is_guarantee = not element.steps_only and (level, element.code) == (
+            relative.level,
+            relative.code,
+        )
+        if not (element.steps_only or is_guarantee):
+            base = minima.period_at(start)
+            if base is None or base.value is None:
+                msg = (
+                    f"IndividualElement {element.code!r} is stated on {start}, "
+                    f"a day the level {level} has no minimo to absorb from"
+                )
+                raise InvalidInputError(
+                    msg, field="IndividualElement.as_of", feature="base_salary"
+                )
+        (guarantee if is_guarantee else personal).append(
+            _Claim(element, start, is_guarantee)
+        )
+    return personal + guarantee
+
+
+def _table_rises(
+    ccnl: CCNL, level: str, relative: RelativeAbsorption, first: date, day: date
+) -> Iterator[_Rise]:
+    """Walk increases of the minimum after the first balance was stated.
+
+    Yields:
+        Each rise, with its differential cap for the promotion guarantee.
+    """
+    target = ccnl.level_by_code(level).base_salary
+    comparison = ccnl.level_by_code(relative.comparison_level).base_salary
+    for previous, period in pairwise(target.periods):
+        at = period.valid_from
+        if not first < at <= day or previous.value is None or period.value is None:
+            continue
+        amount = period.value - previous.value
+        if amount > 0:
+            limit = Decimal(0)
+            if level == relative.level:
+                comparator_rise = comparison.value_at(at) - comparison.value_at(
+                    at - timedelta(days=1)
+                )
+                limit = max(Decimal(0), amount - comparator_rise)
+            yield _Rise(at, amount, limit)
+
+
+def _allocate_rise(
+    rise: _Rise,
+    claims: list[_Claim],
+    absorbed: dict[str, Decimal],
+    protected_from: date | None,
+) -> None:
+    """Spend the rise once, up to each still-eligible balance."""
+    left = rise.amount
+    for claim in claims:
+        element = claim.element
+        if rise.day <= claim.start or (
+            not claim.guarantee and rise.step != element.steps_only
+        ):
+            continue
+        if (
+            not (claim.guarantee or rise.step)
+            and protected_from is not None
+            and rise.day >= protected_from
+        ):
+            continue
+        cap = rise.guarantee_limit if claim.guarantee else left
+        take = min(left, cap, element.monthly - absorbed[element.code])
+        absorbed[element.code] += take
+        left -= take
 
 
 def paid_step_increase(

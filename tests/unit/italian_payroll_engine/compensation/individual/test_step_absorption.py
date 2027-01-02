@@ -11,7 +11,11 @@ from unittest.mock import Mock
 
 import pytest
 
-from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.agreement.validity.rules import (
+    SalaryGapKind,
+    TimeSeries,
+    ValidityPeriod,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.individual import rules
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
@@ -23,10 +27,14 @@ from italian_payroll_engine.compensation.individual.rules import (
     monthly_on,
     with_individual_elements,
 )
-from italian_payroll_engine.compensation.individual.step.rules import step_increase
+from italian_payroll_engine.compensation.individual.step.rules import (
+    shared_absorption,
+    step_increase,
+)
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     SeniorityPromotion,
@@ -430,6 +438,154 @@ def test_only_the_unused_part_of_each_step_can_reduce_the_guarantee(
     assert tuple(
         line.monthly.value_at(day) for line in level.fixed_allowances[-2:]
     ) == (Decimal(paid[0]), Decimal(paid[1]))
+
+
+@pytest.mark.parametrize(
+    ("level", "day", "left"),
+    [
+        ("QD3", date(2026, 2, 28), ("100", "150")),
+        ("QD3", _MAR, ("0", "140.39")),
+        ("3A4", _MAR, ("50.46", "150")),
+    ],
+)
+def test_multiple_personal_steps_spend_only_one_rise(
+    level: str, day: date, left: tuple[str, str]
+) -> None:
+    """109.61 goes to the first balance up to 100 and only 9.61 to the second."""
+    fact = SeniorityFact(0, date(2022, 3, 15), SenioritySource.PAYSLIP)
+    elements = (
+        IndividualElement("one", Decimal(100), as_of=_FEB, steps_only=True),
+        IndividualElement("two", Decimal(150), as_of=_FEB, steps_only=True),
+    )
+    request = replace(
+        _QD3_REQUEST, seniority=fact, level_code=level, individual_elements=elements
+    )
+    changed = with_individual_elements(
+        _abi(), level, elements, day, fact, request=request
+    )
+    lines = changed.level_by_code(level).fixed_allowances[-2:]
+    assert tuple(line.monthly.value_at(day) for line in lines) == tuple(
+        map(Decimal, left)
+    )
+
+
+@pytest.mark.parametrize(
+    ("personal", "statement", "protected", "left"),
+    [
+        ("40.85", _FEB, None, ("99.99", "0")),
+        ("40.86", _FEB, None, ("100", "0")),
+        ("40.87", _FEB, None, ("100", "0.01")),
+        ("38.78", _FEB, None, ("97.93", "0")),
+        ("38.79", _FEB, None, ("97.93", "0")),
+        ("38.80", _FEB, None, ("97.94", "0")),
+        ("40.85", _MAR, None, ("97.93", "40.85")),
+        ("40.85", _FEB, _MAR, ("97.93", "40.85")),
+        ("40.85", _FEB, date(2026, 3, 2), ("99.99", "0")),
+    ],
+)
+def test_table_rise_caps_both_personal_and_guarantee_absorption(
+    personal: str, statement: date, protected: date | None, left: tuple[str, str]
+) -> None:
+    """A 40.86 raise goes to personal pay then to the guarantee up to 2.07."""
+    ccnl = _abi()
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={"minimum_not_absorbed_from": protected}
+            )
+        }
+    )
+    elements = (
+        IndividualElement("ex_intesa_2007", Decimal(100), absorbable=True, as_of=_FEB),
+        IndividualElement("own", Decimal(personal), absorbable=True, as_of=statement),
+    )
+    changed = with_individual_elements(ccnl, "QD3", elements, _MAR)
+    lines = changed.level_by_code("QD3").fixed_allowances[-2:]
+    assert tuple(line.monthly.value_at(_MAR) for line in lines) == tuple(
+        map(Decimal, left)
+    )
+
+
+@pytest.mark.parametrize(
+    ("end_day", "adjustment", "step", "personal"),
+    [
+        (14, 0, "0", "200"),
+        (15, 0, "109.61", "90.39"),
+        (15, -1, "0", "200"),
+        (15, 1, "109.61", "200"),
+    ],
+)
+def test_nomination_pay_and_absorption_share_the_time_limit(
+    end_day: int, adjustment: int, step: str, personal: str
+) -> None:
+    """The hire clock is 73+ months but nomination reaches 48 on 15 March.
+
+    A delay moves the step to April, after departure. An advance pays it
+    in February, when the balance was stated, so there is no absorption.
+    """
+    fact = replace(_RESTARTED, step_months_adjustment=adjustment)
+    balance = IndividualElement("one", Decimal(200), as_of=_FEB, steps_only=True)
+    request = replace(
+        _QD3_REQUEST,
+        employment_period=EmploymentPeriod(date(2020, 1, 1), date(2026, 3, end_day)),
+        seniority=fact,
+        individual_elements=(balance,),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    assert ctx.regular_chain.seniority == Decimal(step)
+    assert {a.code: amt for a, amt in ctx.regular_chain.allowances}[
+        balance.code
+    ] == Decimal(personal)
+    (decision,) = individual_element_decisions(ctx)
+    assert decision.amount == Decimal(personal)
+
+
+def test_protected_elements_never_claim_a_rise() -> None:
+    """A dated but non-absorbable balance does not enter the allocation."""
+    protected = IndividualElement("own", Decimal(100), as_of=_FEB)
+    assert shared_absorption(_abi(), "QD3", (protected,), _MAR, None, None, None) == {}
+
+
+def test_absorption_needs_an_ordinary_minimum_on_the_statement_date() -> None:
+    """An ordinary balance cannot be priced before the first ABI table."""
+    element = IndividualElement(
+        "own", Decimal(100), absorbable=True, as_of=date(2010, 1, 1)
+    )
+    with pytest.raises(InvalidInputError, match="QD3 has no minimo to absorb from"):
+        shared_absorption(_abi(), "QD3", (element,), _MAR, None, None, None)
+
+
+def test_a_pay_cut_or_gap_cannot_absorb_ordinary_personal_pay() -> None:
+    """Only a proved positive rise counts, not a cut or a missing wage."""
+    ccnl = _abi()
+    start = date(2026, 1, 1)
+    apr, may, jun = (date(2026, m, 1) for m in (4, 5, 6))
+    minima = TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=start, valid_until=_MAR, value=Decimal(100)),
+            ValidityPeriod(valid_from=_MAR, valid_until=apr, value=Decimal(90)),
+            ValidityPeriod(
+                valid_from=apr, valid_until=may, gap_kind=SalaryGapKind.MISSING
+            ),
+            ValidityPeriod(valid_from=may, valid_until=jun, value=Decimal(88)),
+            ValidityPeriod(valid_from=jun, valid_until=None, value=Decimal(100)),
+        )
+    )
+    level = ccnl.level_by_code("QD4").model_copy(update={"base_salary": minima})
+    ccnl = ccnl.model_copy(
+        update={"levels": (level, *[lv for lv in ccnl.levels if lv.code != "QD4"])}
+    )
+    personal = IndividualElement("own", Decimal(50), absorbable=True, as_of=_FEB)
+    assert shared_absorption(ccnl, "QD4", (personal,), may, None, None, None) == {
+        "own": Decimal(0)
+    }
+    assert shared_absorption(ccnl, "QD4", (personal,), jun, None, None, None) == {
+        "own": Decimal(12)
+    }
+    with pytest.raises(InvalidInputError, match="QD4 has no minimo to absorb from"):
+        shared_absorption(
+            ccnl, "QD4", (replace(personal, as_of=apr),), jun, None, None, None
+        )
 
 
 def test_a_balance_stated_midmonth_cannot_absorb_the_step_already_paid() -> None:

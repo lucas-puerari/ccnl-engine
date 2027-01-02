@@ -48,12 +48,10 @@ class SeniorityFact:
     """Recognised seniority of the worker, for seniority increments.
 
     The seniority is a fact as of a date: the engine ages it to each run.
-    The increments and the service-gated allowances of a run use the
-    months of service completed by the first day of its competence month,
-    so an increment matured during a month is paid from the next one, and
-    service starting within the month counts zero months (see
-    :meth:`months_in_month`).  A month is complete on the same day of the
-    following month.
+    Ordinary service uses the months completed by the first day of the
+    competence month (see :meth:`months_in_month`). The CCNL's step-start
+    rule decides when a matured increment starts to pay. A month of
+    service is complete on the same day of the following month.
 
     Use :meth:`since` when the caller knows the date the recognised
     seniority starts from instead of a count of months.
@@ -70,9 +68,9 @@ class SeniorityFact:
             the CCNL table of the run, up to its maximum count.  ``None``
             prices every increment by that table.
         promotion: The last change of level (:class:`SeniorityPromotion`),
-            read only by a CCNL that reprices the earlier increments at the
-            next increment; ``None`` when the level never changed or the
-            change is older than the last increment.
+            read by agreements that restart the clock or reprice earlier
+            increments. Under a restart rule, state the nomination even
+            after a step has matured on the new clock.
         birth_date: Date of birth of the worker, read only by a CCNL that
             counts the increments from an age (Turismo Art. 158 c. 2: from
             the eighteenth birthday); ``None`` counts them from the start.

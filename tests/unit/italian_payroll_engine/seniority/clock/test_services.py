@@ -6,6 +6,7 @@ counts 61 on the first of March.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -31,6 +32,7 @@ from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.age.models import SeniorityAge
 from italian_payroll_engine.seniority.clock.services import service_clocks
 from italian_payroll_engine.seniority.freeze.models import SeniorityFreeze
+from italian_payroll_engine.seniority.models import StepStart
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -67,7 +69,7 @@ def _abi(**increments: object) -> CCNL:
     """
     ccnl = load_ccnl("bancari-abi")
     rules = ccnl.parameters.seniority_increments.model_copy(
-        update={"freezes": (), **increments}
+        update={"freezes": (), "step_start": StepStart(), **increments}
     )
     parameters = ccnl.parameters.model_copy(update={"seniority_increments": rules})
     return ccnl.model_copy(update={"parameters": parameters})
@@ -185,11 +187,92 @@ def test_increments_of_a_closed_cohort_are_kept_from_later_hires() -> None:
     assert _clocks(ccnl, request) == (0, 0)
 
 
-@pytest.mark.parametrize(("days", "months"), [(None, 23), (15, 24)])
-def test_a_month_completed_by_mid_month_counts(days: int | None, months: int) -> None:
-    """23 months on 15 February are 24 on 15 March."""
-    request = _request(_fact(23, date(2026, 2, 15)))
-    assert _clocks(_abi(mid_month_days=days), request) == (months, months)
+@pytest.mark.parametrize(
+    ("timing", "anniversary", "months"),
+    [
+        (StepStart(), 15, 23),
+        (StepStart(default=15), 15, 24),
+        (StepStart(default=15), 16, 23),
+        (StepStart(default="same_month"), 16, 24),
+    ],
+)
+def test_a_month_completed_by_mid_month_counts(
+    timing: StepStart, anniversary: int, months: int
+) -> None:
+    """Only the historical remaining-days rule keeps its legacy reference."""
+    request = _request(_fact(23, date(2026, 2, anniversary)))
+    ordinary = months if isinstance(timing.default, int) else 23
+    assert _clocks(_abi(step_start=timing), request) == (ordinary, months)
+
+
+@pytest.mark.parametrize(
+    ("category", "end", "steps"),
+    [
+        (None, None, 47),
+        (WorkerCategory.OPERAIO, None, 47),
+        (WorkerCategory.IMPIEGATO, None, 48),
+        (WorkerCategory.IMPIEGATO, date(2026, 3, 14), 47),
+        (WorkerCategory.IMPIEGATO, date(2026, 3, 15), 48),
+        (WorkerCategory.IMPIEGATO, date(2026, 4, 1), 48),
+    ],
+)
+def test_a_category_can_advance_only_its_steps(
+    category: WorkerCategory | None, end: date | None, steps: int
+) -> None:
+    """Service reaches 48 months on 15 March; the employment end is inclusive."""
+    timing = StepStart(by_category={WorkerCategory.IMPIEGATO: "same_month"})
+    start = date(2022, 3, 15)
+    request = replace(
+        _request(_fact(0, start)), employment_period=EmploymentPeriod(start, end)
+    )
+    assert _clocks(_abi(step_start=timing), request, category) == (47, steps)
+
+
+@pytest.mark.parametrize(
+    ("given_day", "credited", "adjustment", "months"),
+    [
+        (14, 12, -1, 47),
+        (15, 12, 0, 48),
+        (15, 10, 0, 47),
+        (15, 10, 1, 48),
+    ],
+)
+def test_credit_and_adjustment_apply_to_the_same_month_clock(
+    given_day: int, credited: int, adjustment: int, months: int
+) -> None:
+    """The March clock reaches 42, plus half the training and the adjustment."""
+    request = _request(
+        _fact(
+            41,
+            date(2026, 2, given_day),
+            apprenticeship_months=credited,
+            step_months_adjustment=adjustment,
+        ),
+        hired=None,
+    )
+    assert _clocks(_abi(step_start=StepStart(default="same_month")), request) == (
+        41,
+        months,
+    )
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "steps"),
+    [
+        (date(2026, 3, 15), date(2026, 4, 1), 47),
+        (date(2026, 3, 16), date(2026, 4, 1), 48),
+        (date(2026, 3, 1), date(2026, 3, 15), 48),
+        (date(2026, 3, 1), date(2026, 3, 16), 47),
+        (date(2026, 4, 1), date(2026, 5, 1), 48),
+    ],
+)
+def test_a_freeze_covers_the_anniversary_from_its_first_day_not_its_last(
+    first: date, last: date, steps: int
+) -> None:
+    """A 15 March anniversary counts only if it falls outside the freeze."""
+    freeze = SeniorityFreeze(valid_from=first, valid_until=last)
+    ccnl = _abi(step_start=StepStart(default="same_month"), freezes=(freeze,))
+    assert _clocks(ccnl, _request(_fact(0, date(2022, 3, 15)))) == (47, steps)
 
 
 def test_next_january_keeps_only_the_months_of_the_past_year() -> None:

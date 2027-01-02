@@ -42,7 +42,9 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "higher_duties_passage_reached notice asks for the fact",
     ),
     "SeniorityPromotion.earlier": absence_is_fact(
-        "no promotion before the last one, or an increment matured between them"
+        "no earlier nomination that restarts the step clock; for repricing only, "
+        "an earlier promotion may also be omitted when its increments no longer "
+        "need to be kept"
     ),
     "SicknessEpisode.thermal_cure": absence_is_fact("an illness, not a cure"),
     "PersonalWithholding.damage": absence_is_fact("no damage the CCNL measures"),

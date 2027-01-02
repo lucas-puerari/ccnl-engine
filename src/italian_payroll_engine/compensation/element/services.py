@@ -133,15 +133,22 @@ def _resolve_chain(
     """
     seniority = service.fact
     increment_months = service.increment_months
-    at_change = months_before_change(
-        ccnl.parameters.seniority_increments.cadence_change, seniority
+    rules = ccnl.parameters.seniority_increments
+    stated_clock = (
+        service.months
+        if increment_months is None
+        or rules.step_start.for_category(worker.category) != "same_month"
+        else increment_months
     )
+    at_change = months_before_change(rules.cadence_change, seniority)
     reset = promotion_months(
-        ccnl.parameters.seniority_increments,
+        rules,
         level.code,
         seniority,
         worker.hired_on,
         as_of,
+        category=worker.category,
+        ended_on=worker.ended_on,
     )
     if reset is not None:
         increment_months = reset
@@ -191,12 +198,17 @@ def _resolve_chain(
         if (
             seniority is not None
             and seniority.earned is not None
-            and service.months is not None
+            and stated_clock is not None
             and eligible_for_seniority
         ):
-            rules = ccnl.parameters.seniority_increments
             then, now = award_months(
-                rules, level.code, seniority, worker.hired_on, service.months, reset
+                rules,
+                level.code,
+                seniority,
+                worker.hired_on,
+                stated_clock,
+                reset,
+                category=worker.category,
             )
             with rule_scope(feature="seniority"):
                 stated = earned_seniority(
@@ -214,7 +226,7 @@ def _resolve_chain(
         elif (
             seniority is not None
             and seniority.promotion is not None
-            and service.months is not None
+            and stated_clock is not None
             and _reprices_on_promotion(ccnl, worker.category)
             and eligible_for_seniority
         ):
@@ -224,7 +236,7 @@ def _resolve_chain(
                     level.code,
                     seniority.promotion,
                     seniority,
-                    service.months,
+                    stated_clock,
                     as_of,
                     worker_category=worker.category,
                     roles=worker.roles,

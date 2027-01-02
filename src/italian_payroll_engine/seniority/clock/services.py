@@ -14,11 +14,15 @@ from italian_payroll_engine.seniority.credit.rules import credited_increment_mon
 from italian_payroll_engine.seniority.freeze.rules import (
     freezes_at,
     freezes_of_hire,
+    matured_without_freeze,
     months_in_cohort,
     months_without_freeze,
 )
-from italian_payroll_engine.seniority.maturation.rules import next_january_months
-from italian_payroll_engine.seniority.services import seniority_months_at
+from italian_payroll_engine.seniority.maturation.rules import (
+    next_january_months,
+    seniority_months_at,
+    step_service_date,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -26,6 +30,39 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.seniority.inputs import SeniorityFact
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
+
+
+def _clock_at(
+    rules: SeniorityIncrements,
+    fact: SeniorityFact,
+    raw: int,
+    worker_category: WorkerCategory | None,
+    day: date,
+    level: str,
+    hired: date | None,
+    *,
+    same_month: bool = False,
+) -> int:
+    """Apply the cohort, age and freeze rules to one cutoff.
+
+    Returns:
+        The eligible months, before adjustment or apprenticeship credit.
+    """
+    months = months_from_age(
+        raw,
+        age_rule(rules.counted_from_age, worker_category),
+        fact.birth_date,
+        hired,
+        day,
+    )
+    freezes = freezes_of_hire(freezes_at(rules, level), raw, day, hired)
+    if same_month:
+        months = matured_without_freeze(months, freezes, fact, day)
+    else:
+        months = months_without_freeze(months, freezes, fact.as_of, day)
+    return months_in_cohort(months, rules.hired_until, day, hired)
 
 
 def service_clocks(
@@ -40,51 +77,42 @@ def service_clocks(
     Returns:
         Ordinary service and service for increments, before a nomination reset.
     """
-    hired_on = getattr(request.employment_period, "started_on", None)
-    service_on = service_pay_date(pay, ccnl, request.employment_period)
-    months = seniority_months_at(
-        request.seniority,
-        service_on,
-        ccnl.parameters.seniority_increments.mid_month_days,
+    fact, period = request.seniority, request.employment_period
+    if fact is None:
+        return None, None
+    hired = None if period is None else period.started_on
+    service_on = service_pay_date(pay, ccnl, period)
+    rules = ccnl.parameters.seniority_increments
+    timing = rules.step_start.for_category(worker_category)
+    # The legacy remaining-days clause keeps its existing service reference.
+    ordinary = (
+        seniority_months_at(
+            fact, service_on, timing if isinstance(timing, int) else "next_month"
+        )
+        or 0
     )
-    if months is not None and seniority_conversion(ccnl, request):
-        months = kept_seniority_months(request)
-    elif months is not None and request.seniority is not None:
-        increments = ccnl.parameters.seniority_increments
-        months = months_without_freeze(
-            months_from_age(
-                months,
-                age_rule(increments.counted_from_age, worker_category),
-                request.seniority.birth_date,
-                hired_on,
-                service_on,
-            ),
-            freezes_of_hire(
-                freezes_at(increments, level_code),
-                months,
-                service_on,
-                hired_on,
-            ),
-            request.seniority.as_of,
-            service_on,
+    if seniority_conversion(ccnl, request):
+        months = step_months = kept_seniority_months(request)
+    else:
+        months = _clock_at(
+            rules, fact, ordinary, worker_category, service_on, level_code, hired
         )
-        months = months_in_cohort(
-            months,
-            increments.hired_until,
-            service_on,
-            hired_on,
-        )
-    # An unknown apprenticeship duration counts the service alone (a lower
-    # bound); other service-gated elements use the ordinary service months.
-    increment_months = credited_increment_months(
-        months, ccnl.parameters.seniority_increments, request
-    )
-    if increment_months is not None and request.seniority is not None:
-        increment_months = max(
-            0, increment_months + (request.seniority.step_months_adjustment or 0)
-        )
-        if ccnl.parameters.seniority_increments.effective_from == "next_january":
-            increment_months = next_january_months(
-                request.seniority, pay, increment_months
+        step_months = months
+        if timing == "same_month":
+            end = None if period is None else period.ended_on
+            cutoff = step_service_date(service_on, timing, end)
+            step_months = _clock_at(
+                rules,
+                fact,
+                fact.service_months_on(cutoff) or 0,
+                worker_category,
+                cutoff,
+                level_code,
+                hired,
+                same_month=True,
             )
+    credited = credited_increment_months(step_months, rules, request) or 0
+    increment_months = max(0, credited + (fact.step_months_adjustment or 0))
+    if rules.effective_from == "next_january":
+        increment_months = next_january_months(fact, pay, increment_months)
     return months, increment_months
