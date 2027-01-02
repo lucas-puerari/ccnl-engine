@@ -65,7 +65,7 @@ Usa una bozza per stime o prove, non per presentare un netto certo. Per un contr
 
 ## Cosa non viene verificato { #what-is-not-verified }
 
-Il bundle contiene <!-- trust:reference-cases -->81<!-- /trust:reference-cases --> casi tabellari: <!-- trust:reference-cases-verified -->17<!-- /trust:reference-cases-verified --> confrontati con un cedolino o esempio ufficiale, <!-- trust:reference-cases-generated -->31<!-- /trust:reference-cases-generated --> con un altro programma su dati fittizi e <!-- trust:reference-cases-source-linked -->33<!-- /trust:reference-cases-source-linked --> collegati solo alle tabelle modellate. Non verificano un cedolino completo. Vedi [Criteri delle prove](../contributing/quality-and-review.md#reference-case-verification-status) e [come confrontare il tuo caso](comparing-payroll-results.md).
+Il bundle contiene <!-- trust:reference-cases -->82<!-- /trust:reference-cases --> casi tabellari: <!-- trust:reference-cases-verified -->17<!-- /trust:reference-cases-verified --> confrontati con un cedolino o esempio ufficiale, <!-- trust:reference-cases-generated -->32<!-- /trust:reference-cases-generated --> con un altro programma su dati fittizi e <!-- trust:reference-cases-source-linked -->33<!-- /trust:reference-cases-source-linked --> collegati solo alle tabelle modellate. Non verificano un cedolino completo. Vedi [Criteri delle prove](../contributing/quality-and-review.md#reference-case-verification-status) e [come confrontare il tuo caso](comparing-payroll-results.md).
 
 ## Note sulla copertura e semplificazioni { #coverage-notes-and-simplifications }
 

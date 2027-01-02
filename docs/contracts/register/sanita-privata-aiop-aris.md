@@ -335,8 +335,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 
 ### Confronti { #confronti }
 
-- Pacchetti (scenari, importi, esiti e limiti): nessuno.
-- Casi di riferimento: nessuno.
+- Pacchetti (scenari, importi, esiti e limiti): [ordinary_month_typed_pay](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/validation_packet/sanita-privata-aiop-aris_ordinary_month_typed_pay.json).
+- Casi di riferimento: [D_2026_generated](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/reference_case/sanita-privata-aiop-aris_D_2026_generated.json).
 - Altre prove: [buste paga osservate](https://github.com/lucas-puerari/italian-payroll-engine/tree/main/tests/knowledge/italian_payroll_engine/period/observed_payslip), [calcoli manuali](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/tests/knowledge/italian_payroll_engine/period/sector/scenarios.json).
 
 ## Dati

@@ -128,6 +128,7 @@ _EXTRA = {
     "bancari-abi_ordinary_month_own_table",
     "bancari-abi_ordinary_month_typed_pay",
     _ABI_ORACLE,
+    "sanita-privata-aiop-aris_ordinary_month_typed_pay",
     f"{_CATERING}_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table_october",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
@@ -225,6 +226,13 @@ _PROVIDED = {
         "tfr",
     ),
     "bancari-abi_ordinary_month_typed_pay": (
+        "employee_contributions",
+        "employer_contributions",
+        "net",
+        "tax",
+        "tfr",
+    ),
+    "sanita-privata-aiop-aris_ordinary_month_typed_pay": (
         "employee_contributions",
         "employer_contributions",
         "net",

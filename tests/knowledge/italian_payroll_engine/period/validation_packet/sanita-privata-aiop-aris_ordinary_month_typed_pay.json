@@ -1,0 +1,187 @@
+{
+  "_description": "Sanità privata AIOP/ARIS, non-medical staff, level D, March 2026: ordinary full-time month compared with another payroll program on fictitious data, on a pay typed from the signed table.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/sanita-privata-aiop-aris/typed-D-2026-03",
+    "kind": "provider_output",
+    "sha256": "1d0c308eec1986575dce1d4f8d2ff4c8a4dca95e27675a5f523670df7ac048c7"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network), after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables. Contract detail 155 ('Case di cura (personale non medico)', CNEL code T011), level D, 26 days, 13 payments.",
+    "obtained_on": "2027-01-02",
+    "independence": "Independent software with its own INPS row, IRPEF and TFR, not derived from italian-payroll-engine. The pay is typed: its table of this CCNL stops at 1 January 2011, 1883.15 for level D, and 70.72 was typed on top to reach the 1953.87 of the table signed on 8 October 2020. So the comparison proves contributions, tax, net and TFR over that pay, not the pay table: base salary, gross and employer cost are not confirmed. INPS is its row 486, 'Ospedali e case di cura (con CUAF)' (worker 9.19%, employer 28.98%, INPS table 7.24, dated 2011), its only row for the staff of private hospitals that pay the CUAF, chosen by its name and not changed.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "sanita-privata-aiop-aris",
+    "level_code": "D",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 36,
+    "full_time_weekly_hours": 36,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "25400.31",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "inail_rate": "0",
+    "leave_carried": "none"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1953.87",
+      "perimeter": "Monthly table pay of the level, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The provider does not confirm the pay: its table of this CCNL stops at 1 January 2011 (level D 1857.33 plus 25.82), and the 70.72 up to the 1953.87 of Table 1 of the CCNL of 8 October 2020, in force from 1 July 2020, was typed by us."
+    },
+    {
+      "output": "gross",
+      "value": "1953.87",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1953.87 on both sides because it was typed: not an independent amount."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "190.65",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 179.57 = 1954 x 9.19%; engine 190.65 = 1954 x 9.75667%. The IVS share is 179.57 on both sides. The +11.08 is two contributions due from 1 January 2022 that the provider row, dated 2011, does not hold: 5.86 of CIGS (1954 x 0.30%) and 5.21 of FIS (1954 x a third of 0.80%); the last 0.01 is rounding, as each side rounds its own total once (190.6453 and 179.5726)."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "588.41",
+      "perimeter": "INPS contributions due by the employer for the run, INAIL excluded on both sides",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 566.27 = 1954 x 28.98%; engine 588.41. The +22.14 is the employer share of the same two contributions: 11.72 of CIGS (1954 x 0.60%) and 10.42 of FIS (1954 x two thirds of 0.80%). Every other rate is equal: 23.81% IVS, 1.31% and 0.30% NASpI, 0.20% TFR guarantee fund, 0.68% CUAF, 2.44% sickness, 0.24% maternity. No INAIL in the provider; zero was set on the engine side only to align the comparison."
+    },
+    {
+      "output": "tax",
+      "value": "118.91",
+      "perimeter": "IRPEF after deductions plus surtaxes, the surtaxes being zero on both sides",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 122.59 = 408.09 - 200.57 - 84.93; engine 118.91 = 405.54 - 201.70 - 84.93. The further deduction is equal (1000 x 31/365). The -3.68 is -2.55 of gross tax, 23% of the 11.08 more of INPS, which is not taxable, and -1.13 of ordinary deduction, higher on the lower income of the year: 22922.03 in the engine, while the provider amounts are consistent with 13 x 1774.30 = 23065.87. The provider exports its total deduction, 285.50, not the income it projects."
+    },
+    {
+      "output": "net",
+      "value": "1644.31",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1651.71 = 1953.87 - 179.57 - 122.59; engine 1644.31 = 1953.87 - 190.65 - 118.91. The -7.40 is 11.08 more of INPS and 3.68 less of tax."
+    },
+    {
+      "output": "tfr",
+      "value": "134.96",
+      "perimeter": "TFR accrued in the run, after the 0.50% statutory pension offset",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "1953.87 / 13.5 - 0.50% x 1954 = 134.96 on both sides (art. 2120 c.c.; offset of art. 3 L. 297/1982)."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2677.24",
+      "perimeter": "Gross pay, employer INPS and TFR of the run, INAIL excluded",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Engine total only, 1953.87 + 588.41 + 134.96, without INAIL: the provider stores no employer cost, and the gross in it was typed."
+    }
+  ],
+  "limits": [
+    {
+      "limit": "The pay of the level is not compared: it was typed.",
+      "text_evidence": "CCNL of 8 October 2020, Table 1, p. 104: 'D 1.953,87'."
+    },
+    {
+      "limit": "The amounts are those of a worker with no role that carries an allowance. The inputs of a packet cannot state the roles, so the engine keeps its warning that they are missing.",
+      "text_evidence": "CCNL of 8 October 2020, arts. 61 and 62: the allowances by service, shift and function are not part of this case."
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2027-01-02",
+    "owner": "maintainer",
+    "review_by": "2027-07-02"
+  },
+  "versions": {
+    "engine": "0.1.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "employee_contributions": "179.57",
+      "employer_contributions": "566.27",
+      "tax": "122.59",
+      "net": "1651.71",
+      "tfr": "134.96"
+    },
+    "pending": [
+      "base_salary",
+      "gross",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "The pay was typed: no evidence for base salary, gross and employer cost.",
+      "No INAIL and no employer cost total in the provider.",
+      "The provider calendar has 22 days of 8 hours, not the 36-hour week: a full month is paid whole, so working time and proration are not tested."
+    ],
+    "perimeter": {
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run, INAIL excluded on both sides",
+      "tax": "IRPEF after deductions plus surtaxes, the surtaxes being zero on both sides",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, after the 0.50% statutory pension offset"
+    },
+    "tolerances": {
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2027-01-02",
+    "reason": "Same synthetic inputs computed by an independent payroll program, on typed pay",
+    "closure_evidence": "TFR equal. Engine minus provider: +11.08 employee and +22.14 employer contributions, the CIGS and FIS rates in force from 2022; -3.68 tax, from those contributions; -7.40 net, the sum of the two. The pay was typed and is not counted.",
+    "artifact_sha256": "1d0c308eec1986575dce1d4f8d2ff4c8a4dca95e27675a5f523670df7ac048c7",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}
