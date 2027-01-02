@@ -9,14 +9,16 @@ Q, conventional base 2077.84 (the table of the CCNL: 42.24 employer, 27.01
 employee): employer 2077.84 x 2.033% = 42.2424 -> 42.24, plus 22 + 5 =
 69.24, solidarity 6.924 -> 6.92; employee 2077.84 x 1.30% = 27.01192 ->
 27.01.  At 2% the employee rate goes on the TFR base (c. 9): March 2026,
-3518.41 + 10.33 EDR = 3528.74 x 2% = 70.5748 -> 70.57; the closed list of
-art. 71 cc. 2-3 (p. 177) leaves out the 50.00 of the indennita integrativa.
+3518.41 + 10.33 EDR + 135.00 of the quadri (p. 63) + 153.32 ad personam of who
+was a Q on 31 January 2026 (p. 69) = 3817.06 x 2% = 76.3412 -> 76.34; the closed
+list of art. 71 cc. 2-3 (p. 177) leaves out the 50.00 of the indennita
+integrativa, in the pay of the month: 3867.06.
 Not enrolled: 15.00, solidarity 1.50.
 
 A month paid in part (c. 8, "commisurato alla retribuzione corrisposta"):
-one unpaid day of 8 hours at 20 EUR leaves 3418.74 of 3578.74, a share of
-0.955291527...; the conventional base 1984.94..., employer 40.35 + 21.02
-(22 in that share) + 5 = 66.37, employee 25.80.
+one unpaid day of 8 hours at 20 EUR leaves 3707.06 of 3867.06, a share of
+0.958624898...; the conventional base 1991.86..., employer 40.49 + 21.09
+(22 in that share) + 5 = 66.58, employee 25.89.
 """
 
 from __future__ import annotations
@@ -109,9 +111,9 @@ def test_enrolled_on_the_conventional_base(contract: Permanent | FixedTerm) -> N
 
 
 def test_higher_employee_rate_on_the_tfr_base() -> None:
-    """2% of 3578.74 = 71.57; the employer part stays on the conventional base."""
+    """2% of 3817.06 = 76.34; the employer part stays on the conventional base."""
     result = _march(_enrolled(rate="0.02"))
-    assert _entry(result, "pension_fund_employee") == Decimal("70.57")
+    assert _entry(result, "pension_fund_employee") == Decimal("76.34")
     assert _entry(result, "pension_fund_employer") == Decimal("69.24")
 
 
@@ -143,7 +145,7 @@ def test_month_without_pay_owes_the_insurance_alone() -> None:
     absence = AbsenceEvent(
         event_date=date(2026, 3, 1),
         hours=Decimal(1),
-        hourly_rate=Decimal("3578.74"),
+        hourly_rate=Decimal("3867.06"),
         end_date=date(2026, 3, 31),
         suspends_accrual=False,
         no_pay_due=True,
@@ -163,17 +165,17 @@ def test_month_paid_in_part_owes_the_share_paid() -> None:
         no_pay_due=True,
     )
     result = _march(_enrolled(), events=(absence,))
-    assert _entry(result, "pension_fund_employer") == Decimal("66.37")
-    assert _entry(result, "pension_fund_employee") == Decimal("25.80")
+    assert _entry(result, "pension_fund_employer") == Decimal("66.58")
+    assert _entry(result, "pension_fund_employee") == Decimal("25.89")
     (decision,) = [
         d for d in result.decisions if d.capability == "pension_fund_contribution"
     ]
-    assert decision.inputs["paid_share"] == Decimal("3418.74") / Decimal("3578.74")
+    assert decision.inputs["paid_share"] == Decimal("3707.06") / Decimal("3867.06")
     assert not any("fund_paid_month" in i for i in _limitations(result))
 
 
 def test_converted_seniority_stays_whole_in_a_month_paid_in_part() -> None:
-    """Lett. A bis: 66.37 + the unscaled January award 30.72 = 97.09."""
+    """Lett. A bis: 66.58 + the unscaled January award 30.72 = 97.30."""
     since = date(2022, 3, 1)
     enrolment = PensionFundEnrolment(
         "PREVIAMBIENTE",
@@ -203,7 +205,7 @@ def test_converted_seniority_stays_whole_in_a_month_paid_in_part() -> None:
         events=(absence,),
         current_year=employment_only(),
     )
-    assert _entry(result, "pension_fund_employer") == Decimal("97.09")
+    assert _entry(result, "pension_fund_employer") == Decimal("97.30")
 
 
 @pytest.mark.parametrize(

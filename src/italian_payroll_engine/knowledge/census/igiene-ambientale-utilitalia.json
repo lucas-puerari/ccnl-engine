@@ -128,14 +128,16 @@
       "variant": "abolished_holidays",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 21"
+        "section": "Art. 21 c. 1"
       },
       "discriminant": "abolished_holidays",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 21); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[abolished_holiday_leave]",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for annual_leave_abolished_holidays. Pay three former-holiday days or one daily global rate per unused day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[abolished_holiday_leave-24-3]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason abolished_holiday_leave: the month stays whole. Three days a year, each for a worker in force on its date (c. 3): the yearly count is the caller's."
     },
     {
       "id": "annual_leave_asso_pre_2003_grandfathered",
@@ -825,14 +827,27 @@
       "variant": "ad_personam_a1_q",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 15"
+        "section": "Ipotesi 9 dicembre 2025, lett. D n. 3 c"
       },
       "discriminant": "ad_personam_a1_q",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 15); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[Q].fixed_allowances[AD_PERSONAM_2026]",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for base_salary_ad_personam_a1_q. Preserve fixed nonabsorbable Q/A1 salary difference after classification transition."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[a1-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[a1-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[a1-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[hired_later-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[hired_later-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[hired_later-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[other_level-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[other_level-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[other_level-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[q-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[q-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_old_base_of_q_and_a1[q-thirteenth]"
+      ],
+      "remediation": "Owed to who was in the level on 31 January 2026: state the employment period. Amounts: the old base less the new one."
     },
     {
       "id": "base_salary_apprentice_percentages",
@@ -895,14 +910,27 @@
       "variant": "assoambiente_2008_personal",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 32"
+        "section": "Appendice B Art. 32, abrogazioni cc. 1-2"
       },
       "discriminant": "assoambiente_2008_personal",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances[AD_PERSONAM_2008_A]",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for base_salary_assoambiente_2008_personal. Preserve €14.91/6.97/10.07/11.88 legacy allowances for qualifying May 2008 cohort"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[a-14.91-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[a-14.91-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[a-14.91-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[b-6.97-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[b-6.97-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[b-6.97-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[c-10.07-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[c-10.07-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[c-10.07-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[k-11.88-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[k-11.88-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[k-11.88-thirteenth]"
+      ],
+      "remediation": "State the role ad_personam_2008_a, _b, _c or _k of who meets the conditions of c. 3: in force on 1 May 2008 and on those duties in April 2008."
     },
     {
       "id": "base_salary_assoambiente_2008_personal_eligibility",
@@ -910,14 +938,27 @@
       "variant": "assoambiente_2008_personal_eligibility",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 32"
+        "section": "Appendice B Art. 32, abrogazioni c. 3"
       },
       "discriminant": "assoambiente_2008_personal_eligibility",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances[AD_PERSONAM_2008_A]",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for base_salary_assoambiente_2008_personal_eligibility. Apply May 2008 personal allowances only to eligible incumbent workers and coordinate exclusions from new premiums"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[a-14.91-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[a-14.91-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[a-14.91-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[b-6.97-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[b-6.97-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[b-6.97-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[c-10.07-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[c-10.07-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[c-10.07-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[k-11.88-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[k-11.88-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[k-11.88-thirteenth]"
+      ],
+      "remediation": "State the role ad_personam_2008_a, _b, _c or _k of who meets the conditions of c. 3: in force on 1 May 2008 and on those duties in April 2008."
     },
     {
       "id": "base_salary_assoambiente_existing_higher_grade",
@@ -1171,14 +1212,17 @@
       "variant": "higher_duties_appendix_a",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice A Art. 16"
+        "section": "Appendice A Art. 16 c. 2"
       },
       "discriminant": "higher_duties_appendix_a",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice A Art. 16); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.higher_duties",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for base_salary_higher_duties_appendix_a. Pay higher-duties level B during qualifying temporary assignment"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_a_month_of_higher_duties[b1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_a_month_of_higher_duties[b2]"
+      ],
+      "remediation": "State Employment.higher_duties. DECLARED: the difference is base pay and enters the TFR base."
     },
     {
       "id": "base_salary_historical_levels",
@@ -1375,7 +1419,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for base_salary_probation. Implement pay at contractual level during probation and half/full month on employer termination."
+      "remediation": "Art. 5 c. 11, p. 19: dismissed in probation, half or the whole global pay of the month. The rule exists (work_rules.probation_exit) but keeps the 50.00 of the indennita integrativa, which art. 27 c (p. 92) leaves out: it needs an excluded list. At C1 dismissed on 8 September 498.25 are missing today; with the rule as it is they would be 509.80."
     },
     {
       "id": "base_salary_renewal_tranches",
@@ -1694,14 +1738,16 @@
       "variant": "daily_five_percent_base",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 a"
+        "section": "Art. 32 lett. a"
       },
       "discriminant": "daily_five_percent_base",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 a); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for cash_handling_daily_five_percent_base. Pay daily 5 percent of grade base daily pay to eligible cash handlers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[cash_handling-82.60]"
+      ],
+      "remediation": "State the role cash_handling and the days in PeriodFacts.allowance_eligible_days. DECLARED: the daily share is rounded to the cent, 4.13, before the days."
     },
     {
       "id": "cash_handling_former_july_2016_five_percent",
@@ -1739,14 +1785,16 @@
       "variant": "standard",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32 lett. a"
       },
       "discriminant": "standard",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for cash_handling_standard. Implement and exercise cash_handling/standard: Art. 32, PDF p. 102, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[cash_handling-82.60]"
+      ],
+      "remediation": "State the role cash_handling and the days in PeriodFacts.allowance_eligible_days. DECLARED: the daily share is rounded to the cent, 4.13, before the days."
     },
     {
       "id": "company_supplement_apprentice",
@@ -1814,14 +1862,19 @@
       "variant": "fine_up_to_four_hours",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 68 comma 1 b"
+        "section": "Art. 68 c. 1 b"
       },
       "discriminant": "fine_up_to_four_hours",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 68 comma 1 b); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.fine_caps",
       "calculation": "disciplinary_deductions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for disciplinary_deductions_fine_up_to_four_hours. Calculate disciplinary fine capped at four hours of Art. 27 wage and suspension 2/5/10 days without global pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_a_fine[40.00-40.00]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_a_fine[50.86-50.86]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_a_fine[50.87-50.86]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_a_fine[60.00-50.86]"
+      ],
+      "remediation": "State a DisciplinaryFineEvent; a fine above the limit is cut to it with a notice."
     },
     {
       "id": "disciplinary_deductions_precautionary_suspension_paid_or_unpaid",
@@ -1844,14 +1897,16 @@
       "variant": "assisted",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32 lett. e c. 2"
       },
       "discriminant": "assisted",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "driver_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for driver_allowance_assisted. Implement and exercise driver_allowance/assisted: Art. 32, PDF p. 103, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[driver_with_mate-10.00]"
+      ],
+      "remediation": "State the role driver_with_mate and the days in PeriodFacts.allowance_eligible_days."
     },
     {
       "id": "driver_allowance_assisted_level_3_half_euro",
@@ -1859,14 +1914,16 @@
       "variant": "assisted_level_3_half_euro",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 e"
+        "section": "Art. 32 lett. e c. 2"
       },
       "discriminant": "assisted_level_3_half_euro",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 e); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "driver_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for driver_allowance_assisted_level_3_half_euro. Pay level-3 driver assisted EUR 0.50 per worked day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[driver_with_mate-10.00]"
+      ],
+      "remediation": "State the role driver_with_mate and the days in PeriodFacts.allowance_eligible_days."
     },
     {
       "id": "driver_allowance_solo",
@@ -1874,14 +1931,16 @@
       "variant": "solo",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32 lett. e c. 1"
       },
       "discriminant": "solo",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "driver_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for driver_allowance_solo. Implement and exercise driver_allowance/solo: Art. 32, PDF p. 103, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[driver_alone-20.00]"
+      ],
+      "remediation": "State the role driver_alone and the days in PeriodFacts.allowance_eligible_days."
     },
     {
       "id": "driver_allowance_solo_level_3_one_euro",
@@ -1889,14 +1948,16 @@
       "variant": "solo_level_3_one_euro",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 e"
+        "section": "Art. 32 lett. e c. 1"
       },
       "discriminant": "solo_level_3_one_euro",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 e); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "driver_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for driver_allowance_solo_level_3_one_euro. Pay level-3 driver solo EUR 1 per worked day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[driver_alone-20.00]"
+      ],
+      "remediation": "State the role driver_alone and the days in PeriodFacts.allowance_eligible_days."
     },
     {
       "id": "edr_standard",
@@ -2344,14 +2405,18 @@
       "variant": "quadro_fourteen_months",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 15 disciplina quadri comma 8"
+        "section": "Art. 15, Quadri, c. 8"
       },
       "discriminant": "quadro_fourteen_months",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 15 disciplina quadri comma 8); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[Q].fixed_allowances[IND_FUNZIONE_QUADRI]",
       "calculation": "function_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for function_allowance_quadro_fourteen_months. Pay quadro function allowance EUR 135 in fourteen months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_quadri[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_quadri[month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_quadri[thirteenth]"
+      ],
+      "remediation": "Paid to every level Q; it is in the TFR base (art. 71 c. 2)."
     },
     {
       "id": "hardship_allowance_funeral_exhumation_12_17_euros",
@@ -2577,14 +2642,16 @@
       "variant": "asso_daily_026",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 32 L"
+        "section": "Appendice B Art. 32 lett. l"
       },
       "discriminant": "asso_daily_026",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 32 L); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "laundry_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for laundry_allowance_asso_daily_026. Pay €0.26 per eligible day for specified worker clothing categories."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[laundry_appendix_b-5.20]"
+      ],
+      "remediation": "State the role laundry_appendix_b and the days: the employers of the CCNL of 6 December 2016 that do not wash the clothes."
     },
     {
       "id": "laundry_allowance_assoambiente",
@@ -2592,14 +2659,16 @@
       "variant": "assoambiente",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Appendice B Art. 32 lett. l"
       },
       "discriminant": "assoambiente",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "laundry_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for laundry_allowance_assoambiente. Implement and exercise laundry_allowance/assoambiente: Art. 32, PDF p. 106, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[laundry_appendix_b-5.20]"
+      ],
+      "remediation": "State the role laundry_appendix_b and the days: the employers of the CCNL of 6 December 2016 that do not wash the clothes."
     },
     {
       "id": "laundry_allowance_assoambiente_legacy",
@@ -2607,14 +2676,16 @@
       "variant": "assoambiente_legacy",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 32"
+        "section": "Appendice B Art. 32 lett. l"
       },
       "discriminant": "assoambiente_legacy",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "laundry_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for laundry_allowance_assoambiente_legacy. Daily laundry €0.26 for eligible workers"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[laundry_appendix_b-5.20]"
+      ],
+      "remediation": "State the role laundry_appendix_b and the days: the employers of the CCNL of 6 December 2016 that do not wash the clothes."
     },
     {
       "id": "laundry_allowance_former_2016_0_26_daily",
@@ -2622,14 +2693,16 @@
       "variant": "former_2016_0_26_daily",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 l"
+        "section": "Appendice B Art. 32 lett. l"
       },
       "discriminant": "former_2016_0_26_daily",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 l); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.daily_presence_allowances",
       "calculation": "laundry_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for laundry_allowance_former_2016_0_26_daily. Apply daily EUR 0.26 for eligible earlier-2016 employer cohort."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_twenty_days_in_a_role[laundry_appendix_b-5.20]"
+      ],
+      "remediation": "State the role laundry_appendix_b and the days: the employers of the CCNL of 6 December 2016 that do not wash the clothes."
     },
     {
       "id": "leave_donation_colleagues_families",
@@ -2667,14 +2740,27 @@
       "variant": "asso_pre_2008_four_personal_rates",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 32 transitoria"
+        "section": "Appendice B Art. 32, abrogazioni cc. 1-2"
       },
       "discriminant": "asso_pre_2008_four_personal_rates",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 32 transitoria); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances[AD_PERSONAM_2008_A]",
       "calculation": "legacy_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for legacy_allowance_asso_pre_2008_four_personal_rates. Preserve May 2008 eligible personal allowances €14.91/6.97/10.07/11.88 over 14 months, included in TFR."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[a-14.91-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[a-14.91-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[a-14.91-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[b-6.97-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[b-6.97-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[b-6.97-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[c-10.07-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[c-10.07-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[c-10.07-thirteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[k-11.88-fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[k-11.88-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_allowances_of_before_2008[k-11.88-thirteenth]"
+      ],
+      "remediation": "State the role ad_personam_2008_a, _b, _c or _k of who meets the conditions of c. 3: in force on 1 May 2008 and on those duties in April 2008."
     },
     {
       "id": "legacy_allowance_special_company_pre_2003",
@@ -2987,7 +3073,7 @@
       "calculation": "on_call",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for on_call_callout. Implement and exercise on_call/callout: Art. 32, PDF p. 105, including applicable amount, eligibility and timing."
+      "remediation": "Art. 32 h c. 6, p. 105: a call pays an hour and a half at the overtime rate of its kind, 1.5 x 2218.50 / 169 x 1.13 = 22.25 on a weekday. Needs an engine rule: a call paid in hours at the rate of its day; the existing call fee is one amount."
     },
     {
       "id": "on_call_callout_one_point_five_hours",
@@ -3055,14 +3141,17 @@
       "variant": "holiday",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32 lett. h c. 7 c"
       },
       "discriminant": "holiday",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.standby_rules.bands",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for on_call_holiday. Implement and exercise on_call/holiday: Art. 32, PDF p. 105, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired0-holiday]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired1-holiday]"
+      ],
+      "remediation": "State a StandbyEvent for each kind of day. The amounts hold the share of every institute and of the TFR (c. 8)."
     },
     {
       "id": "on_call_holiday_ten_euro",
@@ -3070,14 +3159,17 @@
       "variant": "holiday_ten_euro",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 h comma 7"
+        "section": "Art. 32 lett. h c. 7 c"
       },
       "discriminant": "holiday_ten_euro",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 h comma 7); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.standby_rules.bands",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for on_call_holiday_ten_euro. Pay EUR 10 per holiday on call."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired0-holiday]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired1-holiday]"
+      ],
+      "remediation": "State a StandbyEvent for each kind of day. The amounts hold the share of every institute and of the TFR (c. 8)."
     },
     {
       "id": "on_call_weekday_offday_seven_euro",
@@ -3085,14 +3177,17 @@
       "variant": "weekday_offday_seven_euro",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 h comma 7"
+        "section": "Art. 32 lett. h c. 7 b"
       },
       "discriminant": "weekday_offday_seven_euro",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 h comma 7); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.standby_rules.bands",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for on_call_weekday_offday_seven_euro. Pay EUR 7 for weekday on-call unscheduled workday."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired0-free_weekday]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired1-free_weekday]"
+      ],
+      "remediation": "State a StandbyEvent for each kind of day. The amounts hold the share of every institute and of the TFR (c. 8)."
     },
     {
       "id": "on_call_weekday_rest",
@@ -3100,14 +3195,17 @@
       "variant": "weekday_rest",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32 lett. h c. 7 b"
       },
       "discriminant": "weekday_rest",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.standby_rules.bands",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for on_call_weekday_rest. Implement and exercise on_call/weekday_rest: Art. 32, PDF p. 105, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired0-free_weekday]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired1-free_weekday]"
+      ],
+      "remediation": "State a StandbyEvent for each kind of day. The amounts hold the share of every institute and of the TFR (c. 8)."
     },
     {
       "id": "on_call_weekday_work",
@@ -3115,14 +3213,19 @@
       "variant": "weekday_work",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32 lett. h c. 7 a"
       },
       "discriminant": "weekday_work",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.standby_rules.bands",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for on_call_weekday_work. Implement and exercise on_call/weekday_work: Art. 32, PDF p. 105, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired0-day_of_work]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired0-five_days]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired1-day_of_work]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired1-five_days]"
+      ],
+      "remediation": "State a StandbyEvent for each kind of day. The amounts hold the share of every institute and of the TFR (c. 8)."
     },
     {
       "id": "on_call_weekday_workday_five_euro",
@@ -3130,14 +3233,19 @@
       "variant": "weekday_workday_five_euro",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 h comma 7"
+        "section": "Art. 32 lett. h c. 7 a"
       },
       "discriminant": "weekday_workday_five_euro",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 h comma 7); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.standby_rules.bands",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for on_call_weekday_workday_five_euro. Pay EUR 5 for weekday on-call scheduled workday."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired0-day_of_work]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired0-five_days]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired1-day_of_work]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_on_call[hired1-five_days]"
+      ],
+      "remediation": "State a StandbyEvent for each kind of day. The amounts hold the share of every institute and of the TFR (c. 8)."
     },
     {
       "id": "one_off_arrears_2025",
@@ -3430,14 +3538,16 @@
       "variant": "continuous_cycle_20_minutes",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 17 regolamentazione comma 2"
+        "section": "Art. 17"
       },
       "discriminant": "continuous_cycle_20_minutes",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 17 regolamentazione comma 2); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[shift_break]",
       "calculation": "paid_break",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_break_continuous_cycle_20_minutes. Pay twenty-minute break on continuous rotating shifts and exclusively night shifts."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[shift_break-7-21]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason shift_break: the month stays whole. A break paid in the shift needs no event at all."
     },
     {
       "id": "paid_leave_abolished_holiday_three_days",
@@ -3445,14 +3555,16 @@
       "variant": "abolished_holiday_three_days",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 21 comma 1"
+        "section": "Art. 21 c. 1"
       },
       "discriminant": "abolished_holiday_three_days",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 21 comma 1); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[abolished_holiday_leave]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_abolished_holiday_three_days. Three paid days for abolished holidays."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[abolished_holiday_leave-24-3]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason abolished_holiday_leave: the month stays whole. Three days a year, each for a worker in force on its date (c. 3): the yearly count is the caller's."
     },
     {
       "id": "paid_leave_abolished_holiday_unused_cashout",
@@ -3467,7 +3579,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_abolished_holiday_unused_cashout. Pay daily global wage for each unused abolished-holiday day in December."
+      "remediation": "Art. 21 c. 2, p. 84: a day not taken in the year is paid with the daily share of December, 2228.83 / 26 = 85.72, 257.17 for the three. Missing in the engine: leave.accrual counts the abolished holidays of its default calendar (19 March, Ascension, Corpus Domini, 29 June) and reads abolished_days only with abolished_scheduled_only, and a deadline without a termination basis pays nothing."
     },
     {
       "id": "paid_leave_asso_legacy_unused_january_payout",
@@ -3493,11 +3605,14 @@
         "section": "Appendice B Art. 37"
       },
       "discriminant": "asso_one_day_childbirth",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 37); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[birth_of_a_child]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_asso_one_day_childbirth. Pay one day leave on childbirth for former Assoambiente cohort."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_day_past_the_clause_is_refused[birth_of_a_child-2]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[birth_of_a_child-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason birth_of_a_child: the month stays whole. For the employers of the CCNL of 6 December 2016."
     },
     {
       "id": "paid_leave_asso_pre_2017_thirty_hours",
@@ -3520,14 +3635,16 @@
       "variant": "asso_school_exams_3_6_12_days",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 41"
+        "section": "Appendice B Art. 41 A c. 2"
       },
       "discriminant": "asso_school_exams_3_6_12_days",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 41); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[study_exam_appendix_b]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_asso_school_exams_3_6_12_days. Pay 3/6/12 days for elementary/middle/high school exams, twice per qualification."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[study_exam_appendix_b-16-2]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason study_exam_appendix_b: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_asso_study_150_hours",
@@ -3535,14 +3652,16 @@
       "variant": "asso_study_150_hours",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 41"
+        "section": "Appendice B Art. 41 A c. 5"
       },
       "discriminant": "asso_study_150_hours",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 41); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[study_hours_appendix_b]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_asso_study_150_hours. Pay up to 150 study hours/year for qualifying school attendance with attendance documentation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[study_hours_appendix_b-16-2]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason study_hours_appendix_b: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_asso_university_two_days_exam",
@@ -3550,14 +3669,16 @@
       "variant": "asso_university_two_days_exam",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 41"
+        "section": "Appendice B Art. 41 A c. 3"
       },
       "discriminant": "asso_university_two_days_exam",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 41); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[study_exam_appendix_b]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_asso_university_two_days_exam. Pay two days per university exam."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[study_exam_appendix_b-16-2]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason study_exam_appendix_b: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_assoambiente_pre_2017",
@@ -3595,14 +3716,16 @@
       "variant": "bereavement_three_days",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 51 A comma 1"
+        "section": "Art. 51 A c. 1"
       },
       "discriminant": "bereavement_three_days",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 51 A comma 1); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[bereavement_or_serious_illness]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_bereavement_three_days. Pay three days per year for death or documented grave illness of qualifying family member."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[bereavement_or_serious_illness-24-3]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason bereavement_or_serious_illness: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_birth_assoambiente",
@@ -3613,11 +3736,14 @@
         "section": "Appendice B Art. 37"
       },
       "discriminant": "birth_assoambiente",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 37); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[birth_of_a_child]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_birth_assoambiente. Pay one day at birth of child for Assoambiente cohort"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_day_past_the_clause_is_refused[birth_of_a_child-2]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[birth_of_a_child-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason birth_of_a_child: the month stays whole. For the employers of the CCNL of 6 December 2016."
     },
     {
       "id": "paid_leave_court_testimony",
@@ -3625,14 +3751,16 @@
       "variant": "court_testimony",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 rimborsi B"
+        "section": "Art. 32, rimborsi B"
       },
       "discriminant": "court_testimony",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 rimborsi B); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[court_witness]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_court_testimony. Pay global wage during employer-requested judicial testimony, net of statutory allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[court_witness-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason court_witness: the month stays whole."
     },
     {
       "id": "paid_leave_disability_child_two_hours",
@@ -3640,14 +3768,16 @@
       "variant": "disability_child_two_hours",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 46 a comma 1"
+        "section": "Art. 46 a) c. 1"
       },
       "discriminant": "disability_child_two_hours",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 46 a comma 1); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_disability_child_two_hours. Pay two hours per day for parent caring for severely disabled child under age three."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_the_permits_for_a_disability[two_hours]"
+      ],
+      "remediation": "State a DisabilityPermitEvent: the INPS indemnity is advanced and the month is paid whole."
     },
     {
       "id": "paid_leave_disability_global_wage",
@@ -3655,14 +3785,17 @@
       "variant": "disability_global_wage",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 46 a comma 10"
+        "section": "Art. 46 a) c. 10"
       },
       "discriminant": "disability_global_wage",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 46 a comma 10); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_disability_global_wage. Use global wage for paid disability-related leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_the_permits_for_a_disability[three_days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_the_permits_for_a_disability[two_hours]"
+      ],
+      "remediation": "State a DisabilityPermitEvent: the INPS indemnity is advanced and the month is paid whole."
     },
     {
       "id": "paid_leave_disability_three_days_month",
@@ -3670,14 +3803,16 @@
       "variant": "disability_three_days_month",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 46 a comma 2"
+        "section": "Art. 46 a) cc. 2-3"
       },
       "discriminant": "disability_three_days_month",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 46 a comma 2); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_disability_three_days_month. Pay three days monthly for eligible severe disability caregiver."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_the_permits_for_a_disability[three_days]"
+      ],
+      "remediation": "State a DisabilityPermitEvent: the INPS indemnity is advanced and the month is paid whole."
     },
     {
       "id": "paid_leave_disabled_care_monthly",
@@ -3685,14 +3820,16 @@
       "variant": "disabled_care_monthly",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 46"
+        "section": "Art. 46 a) cc. 2-3"
       },
       "discriminant": "disabled_care_monthly",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 46); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_disabled_care_monthly. Pay three global-rate days monthly for qualifying disabled care"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_the_permits_for_a_disability[three_days]"
+      ],
+      "remediation": "State a DisabilityPermitEvent: the INPS indemnity is advanced and the month is paid whole."
     },
     {
       "id": "paid_leave_disabled_child_hours",
@@ -3700,14 +3837,16 @@
       "variant": "disabled_child_hours",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 46"
+        "section": "Art. 46 a) c. 1"
       },
       "discriminant": "disabled_child_hours",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 46); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_disabled_child_hours. Pay two hours daily for severely disabled child under three"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_the_permits_for_a_disability[two_hours]"
+      ],
+      "remediation": "State a DisabilityPermitEvent: the INPS indemnity is advanced and the month is paid whole."
     },
     {
       "id": "paid_leave_elected_office",
@@ -3715,14 +3854,16 @@
       "variant": "elected_office",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 38"
+        "section": "Art. 38 c. 3"
       },
       "discriminant": "elected_office",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 38); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[elected_office]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_elected_office. Implement and exercise paid_leave/elected_office: Art. 38, PDF p. 112, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[elected_office-4-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason elected_office: the month stays whole."
     },
     {
       "id": "paid_leave_elected_office_duties",
@@ -3730,14 +3871,16 @@
       "variant": "elected_office_duties",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 38 comma 3"
+        "section": "Art. 38 c. 3"
       },
       "discriminant": "elected_office_duties",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 38 comma 3); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[elected_office]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_elected_office_duties. Pay global wage for eligible public elective duties."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[elected_office-4-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason elected_office: the month stays whole."
     },
     {
       "id": "paid_leave_election_duties",
@@ -3745,14 +3888,16 @@
       "variant": "election_duties",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 39"
+        "section": "Art. 39 c. 2"
       },
       "discriminant": "election_duties",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 39); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_election_duties. Implement and exercise paid_leave/election_duties: Art. 39, PDF p. 112, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_sunday_at_the_polling_station"
+      ],
+      "remediation": "State the holidays and free days at the station in a PollingDutyEvent, paid or rested. The day also enters the TFR base of the month: the list of art. 71 does not name it (6.49 for a day at C1)."
     },
     {
       "id": "paid_leave_election_office_extra_days",
@@ -3760,14 +3905,16 @@
       "variant": "election_office_extra_days",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 39 comma 2"
+        "section": "Art. 39 c. 2"
       },
       "discriminant": "election_office_extra_days",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 39 comma 2); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_election_office_extra_days. Compensate election administration days falling on holiday or non-workday with pay or time off."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_sunday_at_the_polling_station"
+      ],
+      "remediation": "State the holidays and free days at the station in a PollingDutyEvent, paid or rested. The day also enters the TFR base of the month: the list of art. 71 does not name it (6.49 for a day at C1)."
     },
     {
       "id": "paid_leave_election_scrutineer_global_pay",
@@ -3775,14 +3922,16 @@
       "variant": "election_scrutineer_global_pay",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Allegato 8 Art. 8 comma 3"
+        "section": "Allegato 8 Art. 8 c. 3"
       },
       "discriminant": "election_scrutineer_global_pay",
-      "rule": "No value-bearing bundle field or engine path for this clause (Allegato 8 Art. 8 comma 3); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[rsu_polling_station]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_election_scrutineer_global_pay. Pay global wages to election president/scrutineers for election days and days preceding/following election."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[rsu_polling_station-24-3]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason rsu_polling_station: the month stays whole."
     },
     {
       "id": "paid_leave_electoral_commission_global_pay",
@@ -3790,14 +3939,16 @@
       "variant": "electoral_commission_global_pay",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Allegato 8 Art. 5 comma 6"
+        "section": "Allegato 8 Art. 5 c. 6"
       },
       "discriminant": "electoral_commission_global_pay",
-      "rule": "No value-bearing bundle field or engine path for this clause (Allegato 8 Art. 5 comma 6); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[rsu_election_commission]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_electoral_commission_global_pay. Pay global wage for necessary electoral commission work."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[rsu_election_commission-4-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason rsu_election_commission: the month stays whole."
     },
     {
       "id": "paid_leave_exam_assoambiente",
@@ -3805,14 +3956,16 @@
       "variant": "exam_assoambiente",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 41"
+        "section": "Appendice B Art. 41 A c. 2"
       },
       "discriminant": "exam_assoambiente",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 41); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[study_exam_appendix_b]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_exam_assoambiente. Pay 3/6/12 examination days for qualifying students"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[study_exam_appendix_b-16-2]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason study_exam_appendix_b: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_family_emergency",
@@ -3820,14 +3973,16 @@
       "variant": "family_emergency",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 51"
+        "section": "Art. 51 A c. 1"
       },
       "discriminant": "family_emergency",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 51); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[bereavement_or_serious_illness]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_family_emergency. Pay three days per year for bereavement or serious family illness"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[bereavement_or_serious_illness-24-3]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason bereavement_or_serious_illness: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_funeral_union_four_hours_per_worker",
@@ -3850,14 +4005,16 @@
       "variant": "job_search_during_notice",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 69 comma 7"
+        "section": "Art. 69 c. 7"
       },
       "discriminant": "job_search_during_notice",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 69 comma 7); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[job_search_in_notice]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_job_search_during_notice. Pay job-search leave during notice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[job_search_in_notice-4-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason job_search_in_notice: the month stays whole."
     },
     {
       "id": "paid_leave_marriage",
@@ -3868,11 +4025,14 @@
         "section": "Art. 40"
       },
       "discriminant": "marriage",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 40); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[marriage_leave]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_marriage. Implement and exercise paid_leave/marriage: Art. 40, PDF p. 113, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_day_past_the_clause_is_refused[marriage_leave-16]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[marriage_leave-88-15]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason marriage_leave: the month stays whole. A sixteenth day in one go is refused. What the INPS pays is set off: DisabilityPermitEvent of the marriage kind when it is due."
     },
     {
       "id": "paid_leave_marriage_fifteen_days",
@@ -3883,11 +4043,14 @@
         "section": "Art. 40"
       },
       "discriminant": "marriage_fifteen_days",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 40); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[marriage_leave]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_marriage_fifteen_days. Grant fifteen paid calendar marriage days, net of INPS allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_day_past_the_clause_is_refused[marriage_leave-16]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[marriage_leave-88-15]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason marriage_leave: the month stays whole. A sixteenth day in one go is refused. What the INPS pays is set off: DisabilityPermitEvent of the marriage kind when it is due."
     },
     {
       "id": "paid_leave_marriage_probation_seven_days",
@@ -3898,11 +4061,14 @@
         "section": "Art. 40"
       },
       "discriminant": "marriage_probation_seven_days",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 40); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[marriage_leave_in_probation]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_marriage_probation_seven_days. Pay first seven marriage-leave days during probation, remaining eight unpaid."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_day_past_the_clause_is_refused[marriage_leave_in_probation-8]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[marriage_leave_in_probation-40-7]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason marriage_leave_in_probation: the month stays whole. State the other eight days as an unpaid absence."
     },
     {
       "id": "paid_leave_marrow_donation",
@@ -3910,14 +4076,16 @@
       "variant": "marrow_donation",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 49"
+        "section": "Art. 49 c. 1"
       },
       "discriminant": "marrow_donation",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 49); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[marrow_donor_tests]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_marrow_donation. Pay global salary for donor eligibility testing"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[marrow_donor_tests-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason marrow_donor_tests: the month stays whole."
     },
     {
       "id": "paid_leave_marrow_donor_tests",
@@ -3925,14 +4093,16 @@
       "variant": "marrow_donor_tests",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 49 comma 1"
+        "section": "Art. 49 c. 1"
       },
       "discriminant": "marrow_donor_tests",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 49 comma 1); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[marrow_donor_tests]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_marrow_donor_tests. Pay global wage for marrow donor preparatory exams and analyses."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[marrow_donor_tests-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason marrow_donor_tests: the month stays whole."
     },
     {
       "id": "paid_leave_multiple_bereavements",
@@ -3940,14 +4110,16 @@
       "variant": "multiple_bereavements",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 51"
+        "section": "Art. 51 A c. 10"
       },
       "discriminant": "multiple_bereavements",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 51); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[bereavement_or_serious_illness]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_multiple_bereavements. Pay separate three-day entitlements for multiple bereavements in year"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[bereavement_or_serious_illness-24-3]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason bereavement_or_serious_illness: the month stays whole. Three more days for each death. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_multiple_family_deaths",
@@ -3955,14 +4127,16 @@
       "variant": "multiple_family_deaths",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 51 A comma 10"
+        "section": "Art. 51 A c. 10"
       },
       "discriminant": "multiple_family_deaths",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 51 A comma 10); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[bereavement_or_serious_illness]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_multiple_family_deaths. Pay separate three-day leave for each qualifying family death in one year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[bereavement_or_serious_illness-24-3]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason bereavement_or_serious_illness: the month stays whole. Three more days for each death. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_notice_job_search",
@@ -3970,14 +4144,16 @@
       "variant": "notice_job_search",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 69"
+        "section": "Art. 69 c. 7"
       },
       "discriminant": "notice_job_search",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 69); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[job_search_in_notice]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_notice_job_search. Pay global salary for leave to search for new job during notice"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[job_search_in_notice-4-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason job_search_in_notice: the month stays whole."
     },
     {
       "id": "paid_leave_optional_training_ordinary_pay",
@@ -3985,14 +4161,16 @@
       "variant": "optional_training_ordinary_pay",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 42 comma 9"
+        "section": "Art. 42 c. 9"
       },
       "discriminant": "optional_training_ordinary_pay",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 42 comma 9); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.paid_training",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_optional_training_ordinary_pay. Pay ordinary salary without overtime premium for optional off-hours training."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_training_outside_the_shift"
+      ],
+      "remediation": "State a TrainingHoursEvent. The hours also enter the TFR base of the month: the list of art. 71 does not name them."
     },
     {
       "id": "paid_leave_pre_2017_full_time",
@@ -4045,14 +4223,16 @@
       "variant": "rlssa_12_30_46_hours_by_company_size",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 63 D commi 9-10"
+        "section": "Art. 63 D c. 9"
       },
       "discriminant": "rlssa_12_30_46_hours_by_company_size",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 63 D commi 9-10); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[safety_representative]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_rlssa_12_30_46_hours_by_company_size. Compute globally paid safety-representative leave at 12/30/46 hours annually by employer size and extra paid statutory meeting leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[safety_representative-12-2]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason safety_representative: the month stays whole. 12, 30 or 46 hours a year by the size of the firm: the yearly count is the caller's."
     },
     {
       "id": "paid_leave_rsu_2016_assoambiente",
@@ -4060,14 +4240,16 @@
       "variant": "rsu_2016_assoambiente",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 B"
+        "section": "Art. 57 B c. 1 b"
       },
       "discriminant": "rsu_2016_assoambiente",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 B); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_representative]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_rsu_2016_assoambiente. Annual paid RSU pool two hours per head in prior 2016 Assoambiente cohort"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_representative-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_representative: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_rsu_2016_utilitalia",
@@ -4075,14 +4257,16 @@
       "variant": "rsu_2016_utilitalia",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 B"
+        "section": "Art. 57 B c. 1 a"
       },
       "discriminant": "rsu_2016_utilitalia",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 B); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_representative]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_rsu_2016_utilitalia. Annual paid RSU pool one hour per head in 2016 Utilitalia cohort"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_representative-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_representative: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_rsu_pool_former_2016_december",
@@ -4090,14 +4274,16 @@
       "variant": "rsu_pool_former_2016_december",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 B comma 1 b"
+        "section": "Art. 57 B c. 1 b"
       },
       "discriminant": "rsu_pool_former_2016_december",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 B comma 1 b); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_representative]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_rsu_pool_former_2016_december. Pay global wage from union leave pool of two hours per headcount in former December-2016 employers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_representative-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_representative: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_rsu_pool_former_2016_july",
@@ -4105,14 +4291,16 @@
       "variant": "rsu_pool_former_2016_july",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 B comma 1 a"
+        "section": "Art. 57 B c. 1 a"
       },
       "discriminant": "rsu_pool_former_2016_july",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 B comma 1 a); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_representative]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_rsu_pool_former_2016_july. Pay global wage from union leave pool of one hour per January 1 headcount in former July-2016 employers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_representative-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_representative: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_safety_rep_mandate",
@@ -4120,14 +4308,16 @@
       "variant": "safety_rep_mandate",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 63 D"
+        "section": "Art. 63 D c. 9"
       },
       "discriminant": "safety_rep_mandate",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 63 D); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[safety_representative]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_safety_rep_mandate. Pay 12/30/46 annual hours by company headcount for safety representative"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[safety_representative-12-2]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason safety_representative: the month stays whole. 12, 30 or 46 hours a year by the size of the firm: the yearly count is the caller's."
     },
     {
       "id": "paid_leave_safety_rep_statutory_duties",
@@ -4135,14 +4325,16 @@
       "variant": "safety_rep_statutory_duties",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 63 D"
+        "section": "Art. 63 D c. 10"
       },
       "discriminant": "safety_rep_statutory_duties",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 63 D); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[safety_representative]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_safety_rep_statutory_duties. Pay extra hours for statutory safety duties"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[safety_representative-12-2]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason safety_representative: the month stays whole. The hours of the duties of the law come on top of the yearly ones."
     },
     {
       "id": "paid_leave_student_exams",
@@ -4150,14 +4342,16 @@
       "variant": "student_exams",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 41"
+        "section": "Art. 41 A c. 4"
       },
       "discriminant": "student_exams",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 41); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[study_exam]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_student_exams. Implement and exercise paid_leave/student_exams: Art. 41, PDF p. 113, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[study_exam-96-16]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason study_exam: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_student_training",
@@ -4195,14 +4389,16 @@
       "variant": "study_150_hours_assoambiente",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 41"
+        "section": "Appendice B Art. 41 A c. 5"
       },
       "discriminant": "study_150_hours_assoambiente",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 41); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[study_hours_appendix_b]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_study_150_hours_assoambiente. Grant up to 150 annual paid hours for qualifying studies, within workforce caps"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[study_hours_appendix_b-16-2]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason study_hours_appendix_b: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_study_exam_days",
@@ -4210,14 +4406,16 @@
       "variant": "study_exam_days",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 41 A comma 4"
+        "section": "Art. 41 A c. 4"
       },
       "discriminant": "study_exam_days",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 41 A comma 4); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[study_exam]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_study_exam_days. Pay 3/6/12 days for school exams, two days per university exam (three attempts maximum)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[study_exam-96-16]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason study_exam: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_study_hourly_individual",
@@ -4240,14 +4438,16 @@
       "variant": "union_assemblies",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 58"
+        "section": "Art. 58, 3 c. 1"
       },
       "discriminant": "union_assemblies",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 58); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_assembly]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_assemblies. Pay global salary for max ten hours of assemblies per year and two per meeting"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_assembly-2-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_assembly: the month stays whole. Ten hours a year, two for each assembly (c. 3): the yearly count is the caller's."
     },
     {
       "id": "paid_leave_union_directors",
@@ -4255,14 +4455,16 @@
       "variant": "union_directors",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 D"
+        "section": "Art. 57 D c. 2"
       },
       "discriminant": "union_directors",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 D); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_governing_body]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_directors. Annual paid director leave pool 72/108/165/198 hours by headcount"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_governing_body-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_governing_body: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_union_full_time_release",
@@ -4270,14 +4472,16 @@
       "variant": "union_full_time_release",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 E"
+        "section": "Art. 57 E cc. 4 e 6"
       },
       "discriminant": "union_full_time_release",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 E); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_secondment]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_full_time_release. Pay full global salary during approved union release, max 11 months and applicable employer pool; continue accruals"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_secondment-120-21]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_secondment: the month stays whole. Seniority, leave, extra months and TFR go on (c. 6)."
     },
     {
       "id": "paid_leave_union_governing_bodies_72_to_198_hours",
@@ -4285,14 +4489,16 @@
       "variant": "union_governing_bodies_72_to_198_hours",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 D comma 2"
+        "section": "Art. 57 D c. 2"
       },
       "discriminant": "union_governing_bodies_72_to_198_hours",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 D comma 2); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_governing_body]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_governing_bodies_72_to_198_hours. Calculate paid union director leave pool 72/108/165/198h by employer headcount."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_governing_body-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_governing_body: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_union_meetings_ten_hours",
@@ -4300,14 +4506,16 @@
       "variant": "union_meetings_ten_hours",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 58 punto 3"
+        "section": "Art. 58, 3 c. 1"
       },
       "discriminant": "union_meetings_ten_hours",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 58 punto 3); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_assembly]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_meetings_ten_hours. Pay up to ten annual hours per employee for union assemblies, maximum two hours per assembly."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_assembly-2-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_assembly: the month stays whole. Ten hours a year, two for each assembly (c. 3): the yearly count is the caller's."
     },
     {
       "id": "paid_leave_union_officers_assoambiente",
@@ -4315,14 +4523,16 @@
       "variant": "union_officers_assoambiente",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 C"
+        "section": "Art. 57 C c. 1 b"
       },
       "discriminant": "union_officers_assoambiente",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 C); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_officer]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_officers_assoambiente. Annual union officers paid leave pool five hours per employee in Assoambiente cohort"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_officer-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_officer: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_union_officers_december_2016_pool",
@@ -4330,14 +4540,16 @@
       "variant": "union_officers_december_2016_pool",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 C comma 1 b"
+        "section": "Art. 57 C c. 1 b"
       },
       "discriminant": "union_officers_december_2016_pool",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 C comma 1 b); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_officer]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_officers_december_2016_pool. Pay union officer global-wage leave pool based on five hours per headcount in former December-2016 employers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_officer-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_officer: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_union_officers_july_2016_pool",
@@ -4345,14 +4557,16 @@
       "variant": "union_officers_july_2016_pool",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 C comma 1 a"
+        "section": "Art. 57 C c. 1 a"
       },
       "discriminant": "union_officers_july_2016_pool",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 C comma 1 a); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_officer]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_officers_july_2016_pool. Pay union officer global-wage leave based on 5h30m per headcount in former July-2016 employers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_officer-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_officer: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_union_officers_utilitalia",
@@ -4360,14 +4574,16 @@
       "variant": "union_officers_utilitalia",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 C"
+        "section": "Art. 57 C c. 1 a"
       },
       "discriminant": "union_officers_utilitalia",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 C); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_officer]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_officers_utilitalia. Annual union officers paid leave pool 5h30 per employee in Utilitalia cohort"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_officer-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_officer: the month stays whole. The pool of hours of the firm is the union's and the caller's to count."
     },
     {
       "id": "paid_leave_union_secondment_global_pay",
@@ -4375,14 +4591,16 @@
       "variant": "union_secondment_global_pay",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 57 E comma 4"
+        "section": "Art. 57 E cc. 4 e 6"
       },
       "discriminant": "union_secondment_global_pay",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 57 E comma 4); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[union_secondment]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_union_secondment_global_pay. Pay global wage for full-month or longer permitted union secondment and include leave, TFR, seniority accruals."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[union_secondment-120-21]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason union_secondment: the month stays whole. Seniority, leave, extra months and TFR go on (c. 6)."
     },
     {
       "id": "paid_leave_university_exams_assoambiente",
@@ -4390,14 +4608,16 @@
       "variant": "university_exams_assoambiente",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 41"
+        "section": "Appendice B Art. 41 A c. 3"
       },
       "discriminant": "university_exams_assoambiente",
-      "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 41); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[study_exam_appendix_b]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_university_exams_assoambiente. Pay two days per university exam"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[study_exam_appendix_b-16-2]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason study_exam_appendix_b: the month stays whole. The yearly count is the caller's."
     },
     {
       "id": "paid_leave_voluntary_training",
@@ -4405,14 +4625,16 @@
       "variant": "voluntary_training",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 42"
+        "section": "Art. 42 c. 9"
       },
       "discriminant": "voluntary_training",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 42); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.paid_training",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for paid_leave_voluntary_training. Implement and exercise paid_leave/voluntary_training: Art. 42, PDF p. 117, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_training_outside_the_shift"
+      ],
+      "remediation": "State a TrainingHoursEvent. The hours also enter the TFR base of the month: the list of art. 71 does not name them."
     },
     {
       "id": "part_time_contract_transfer_multiple_appalti",
@@ -4435,14 +4657,17 @@
       "variant": "elastic_20_percent",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 10 comma 12"
+        "section": "Art. 10 c. 12"
       },
       "discriminant": "elastic_20_percent",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 10 comma 12); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for part_time_elastic_20_percent. Calculate hourly global wage plus 20 percent for elastic clause hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[added]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[moved]"
+      ],
+      "remediation": "Hours added are paid at 120%; hours only moved are already in the month and add the 20%."
     },
     {
       "id": "part_time_elastic_hours",
@@ -4453,11 +4678,14 @@
         "section": "Art. 10 c. 12"
       },
       "discriminant": "elastic_hours",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 10 c. 12); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for part_time_elastic_hours. Pay hourly global compensation plus 20% for hours shifted under elastic clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[added]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[moved]"
+      ],
+      "remediation": "Hours added are paid at 120%; hours only moved are already in the month and add the 20%."
     },
     {
       "id": "part_time_minimum_hours",
@@ -4528,11 +4756,14 @@
         "section": "Art. 10 c. 19"
       },
       "discriminant": "supplemental_over_40",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 10 c. 19); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplementary_excess",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for part_time_supplemental_over_40. Pay global hourly compensation plus 30% above 40% yearly."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[past_40_percent]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[up_to_40_percent]"
+      ],
+      "remediation": "State the hours of supplementary work already done in the year and the agreed hours of the year: the 40% is read on them."
     },
     {
       "id": "part_time_supplemental_under_40",
@@ -4543,11 +4774,14 @@
         "section": "Art. 10 c. 19"
       },
       "discriminant": "supplemental_under_40",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 10 c. 19); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for part_time_supplemental_under_40. Pay global hourly compensation plus 13% for supplemental hours within 40% yearly."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[first_hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[up_to_40_percent]"
+      ],
+      "remediation": "State the hours of supplementary work already done in the year and the agreed hours of the year: the 40% is read on them."
     },
     {
       "id": "part_time_supplementary_over_40",
@@ -4555,14 +4789,17 @@
       "variant": "supplementary_over_40",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 10 comma 19"
+        "section": "Art. 10 c. 19"
       },
       "discriminant": "supplementary_over_40",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 10 comma 19); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplementary_excess",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for part_time_supplementary_over_40. Pay supplementary work beyond 40 percent at global hourly pay plus 30 percent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[past_40_percent]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[up_to_40_percent]"
+      ],
+      "remediation": "State the hours of supplementary work already done in the year and the agreed hours of the year: the 40% is read on them."
     },
     {
       "id": "part_time_supplementary_under_40",
@@ -4570,14 +4807,17 @@
       "variant": "supplementary_under_40",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 10 comma 19"
+        "section": "Art. 10 c. 19"
       },
       "discriminant": "supplementary_under_40",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 10 comma 19); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for part_time_supplementary_under_40. Pay supplementary work within 40 percent at global hourly pay plus 13 percent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[first_hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_part_time_text.py::test_ten_hours_of_a_part_time_worker[up_to_40_percent]"
+      ],
+      "remediation": "State the hours of supplementary work already done in the year and the agreed hours of the year: the 40% is read on them."
     },
     {
       "id": "pay_premium_noncumulative_maximum",
@@ -4780,14 +5020,18 @@
       "variant": "family",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 34"
+        "section": "Art. 34 A c. 4"
       },
       "discriminant": "family",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 34); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.travel_allowance.relocation_months",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for relocation_allowance_family. Implement and exercise relocation_allowance/family: Art. 34, PDF p. 110, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_a_transfer[0-2228.83]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_a_transfer[1-2674.60]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_a_transfer[2-3120.36]"
+      ],
+      "remediation": "State the transfer and the dependants who move in a TravelAllowanceEvent. The travel, the removal and up to four months of rent are refunds of the expense: state them as documented."
     },
     {
       "id": "relocation_allowance_transfer_100km_family",
@@ -4795,14 +5039,18 @@
       "variant": "transfer_100km_family",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 34 A comma 4"
+        "section": "Art. 34 A c. 4"
       },
       "discriminant": "transfer_100km_family",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 34 A comma 4); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.travel_allowance.relocation_months",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for relocation_allowance_transfer_100km_family. Pay one global monthly wage plus one fifth per moving dependent on employer transfer over 100 km."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_a_transfer[0-2228.83]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_a_transfer[1-2674.60]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_a_transfer[2-3120.36]"
+      ],
+      "remediation": "State the transfer and the dependants who move in a TravelAllowanceEvent. The travel, the removal and up to four months of rent are refunds of the expense: state them as documented."
     },
     {
       "id": "role_allowance_quadri",
@@ -4810,14 +5058,18 @@
       "variant": "quadri",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 15"
+        "section": "Art. 15, Quadri, c. 8"
       },
       "discriminant": "quadri",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 15); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[Q].fixed_allowances[IND_FUNZIONE_QUADRI]",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for role_allowance_quadri. Pay quadri function allowance EUR 135 in 14 monthly payments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_quadri[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_quadri[month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_allowances_text.py::test_the_quadri[thirteenth]"
+      ],
+      "remediation": "Paid to every level Q; it is in the TFR base (art. 71 c. 2)."
     },
     {
       "id": "seniority_apprentice_conversion",
@@ -7091,11 +7343,16 @@
         "section": "Art. 5 c. 12"
       },
       "discriminant": "probation",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 5 c. 12); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.accrual_rule",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_tfr_probation. Implement 15-day fraction rule for accrued TFR, 13th, 14th and leave upon termination."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_fraction_of_a_month_at_the_end_of_a_probation[fifteen_days-dismissal]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_fraction_of_a_month_at_the_end_of_a_probation[fifteen_days-resignation]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_fraction_of_a_month_at_the_end_of_a_probation[fourteen_days-dismissal]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_fraction_of_a_month_at_the_end_of_a_probation[fourteen_days-resignation]"
+      ],
+      "remediation": "The ratei of the 13th and 14th and the leave count fifteen calendar days as a month; the TFR accrues on the pay of the days."
     },
     {
       "id": "thirteenth_month_all",
@@ -7508,14 +7765,18 @@
       "variant": "monthly_deduction",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 58"
+        "section": "Art. 58, 2 c. 2"
       },
       "discriminant": "monthly_deduction",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 58); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for union_dues_monthly_deduction. With signed delegation deduct 1% of base parametric pay in fourteen installments"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_dues_of_a_member[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_dues_of_a_member[month]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_dues_of_a_member[thirteenth]"
+      ],
+      "remediation": "State Employment.union_dues_from. A proxy above 1% is not modelled: no amount is in the text."
     },
     {
       "id": "union_dues_one_percent_base_fourteen_months",
@@ -7523,14 +7784,18 @@
       "variant": "one_percent_base_fourteen_months",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 58 punto 2"
+        "section": "Art. 58, 2 c. 2"
       },
       "discriminant": "one_percent_base_fourteen_months",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 58 punto 2); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for union_dues_one_percent_base_fourteen_months. Withhold approved union dues at one percent base pay across fourteen monthly payments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_dues_of_a_member[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_dues_of_a_member[month]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_igiene_withholdings_text.py::test_the_dues_of_a_member[thirteenth]"
+      ],
+      "remediation": "State Employment.union_dues_from. A proxy above 1% is not modelled: no amount is in the text."
     },
     {
       "id": "union_election_pay_election_commission",
@@ -7538,14 +7803,16 @@
       "variant": "election_commission",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Allegato 8 art. 5 comma 6"
+        "section": "Allegato 8 Art. 5 c. 6"
       },
       "discriminant": "election_commission",
-      "rule": "No value-bearing bundle field or engine path for this clause (Allegato 8 art. 5 comma 6); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[rsu_election_commission]",
       "calculation": "union_election_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for union_election_pay_election_commission. Pay global remuneration for time strictly necessary for election commission; add election-duty paid-time rule"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[rsu_election_commission-4-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason rsu_election_commission: the month stays whole."
     },
     {
       "id": "union_election_pay_polling_staff",
@@ -7553,14 +7820,16 @@
       "variant": "polling_staff",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Allegato 8 art. 8 comma 3"
+        "section": "Allegato 8 Art. 8 c. 3"
       },
       "discriminant": "polling_staff",
-      "rule": "No value-bearing bundle field or engine path for this clause (Allegato 8 art. 8 comma 3); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[rsu_polling_station]",
       "calculation": "union_election_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for union_election_pay_polling_staff. Pay global remuneration for poll chair and scrutineers election day plus preceding and following days"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[rsu_polling_station-24-3]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason rsu_polling_station: the month stays whole."
     },
     {
       "id": "union_leave_funeral_rsu",
@@ -8156,11 +8425,13 @@
         "section": "Art. 17"
       },
       "discriminant": "continuous_shift_break",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 17); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[shift_break]",
       "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for working_hours_continuous_shift_break. Pay 20-minute break for eligible continuous-cycle shifts and night-only workers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[shift_break-7-21]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason shift_break: the month stays whole. A break paid in the shift needs no event at all."
     },
     {
       "id": "working_hours_funeral_38_weekly",

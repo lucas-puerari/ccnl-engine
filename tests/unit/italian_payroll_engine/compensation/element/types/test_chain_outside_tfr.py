@@ -13,7 +13,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 
 _D = Decimal
 _LEVEL = load_ccnl("igiene-ambientale-utilitalia").level_by_code("C1")
-_EDR, _MONTHLY = _LEVEL.fixed_allowances
+_EDR, _MONTHLY = _LEVEL.fixed_allowances[:2]
 _CHAIN = MonthlyPayChain(
     base=_D("2148.77"),
     seniority=_D("73.80"),

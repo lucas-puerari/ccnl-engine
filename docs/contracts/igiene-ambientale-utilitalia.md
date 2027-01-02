@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 75 su 526 |
+| **Clausole con risposta** | 168 su 526 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -97,7 +97,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 59 clausole, 20 calcolate"
+??? note "Paga base: 59 clausole, 24 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 15 nota 7 | non ancora calcolata |
@@ -116,7 +116,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare (2 clausole) | Allegato 9 premessa | non ancora calcolata |
     | Minimo tabellare | Allegato 9 tabella | non ancora calcolata |
     | Minimo tabellare | Appendice 3 punto 2 | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Appendice A Art. 16 | non ancora calcolata |
+    | Minimo tabellare | Appendice A Art. 16 | non ancora calcolata |
+    | Minimo tabellare | Appendice A Art. 16 c. 2 | calcolata |
     | Minimo tabellare | Appendice A Art. 16 comma 7 | non ancora calcolata |
     | Minimo tabellare | Appendice A Art. 16 commi 2-5 | non ancora calcolata |
     | Minimo tabellare | Appendice A Art. 8 | non ancora calcolata |
@@ -124,13 +125,14 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Appendice B Art. 15 | non ancora calcolata |
     | Minimo tabellare | Appendice B Art. 16 | non ancora calcolata |
     | Minimo tabellare | Appendice B Art. 16 comma 8 | non ancora calcolata |
-    | Minimo tabellare (2 clausole) | Appendice B Art. 32 | non ancora calcolata |
+    | Minimo tabellare | Appendice B Art. 32, abrogazioni c. 3 | calcolata |
+    | Minimo tabellare | Appendice B Art. 32, abrogazioni cc. 1-2 | calcolata |
     | Minimo tabellare | Art. 11 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 14 | calcolata |
     | Minimo tabellare | Art. 14 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 15 | calcolata |
     | Minimo tabellare (3 clausole) | Art. 15 | calcolata, lettura da confermare |
-    | Minimo tabellare (2 clausole) | Art. 15 | non ancora calcolata |
+    | Minimo tabellare | Art. 15 | non ancora calcolata |
     | Minimo tabellare | Art. 15 comma 4 | non ancora calcolata |
     | Minimo tabellare (3 clausole) | Art. 27 | calcolata |
     | Minimo tabellare (2 clausole) | Art. 27 | calcolata, lettura da confermare |
@@ -144,6 +146,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Art. 67 | non ancora calcolata |
     | Minimo tabellare | Art. 67 comma 6 | non ancora calcolata |
     | Minimo tabellare | Art. 68 | non ancora calcolata |
+    | Minimo tabellare | Ipotesi 9 dicembre 2025, lett. D n. 3 c | calcolata |
     | Retribuzione tutelata nel trasferimento | Art. 34 | non ancora calcolata |
     | Superminimo aziendale | Art. 14 comma 9 | non ancora calcolata |
     | Superminimo aziendale | Art. 6 comma 12 | non ancora calcolata |
@@ -229,7 +232,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Tredicesima | Art. 31 A | calcolata |
     | Una tantum contrattuale | Ipotesi 9 dicembre 2025, d | calcolata |
 
-??? note "Orario, straordinari e turni: 62 clausole, 20 calcolate"
+??? note "Orario, straordinari e turni: 62 clausole, 28 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore (2 clausole) | Art. 22 | non ancora calcolata |
@@ -250,19 +253,22 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Lavoro notturno | Art. 19 comma 13 | non ancora calcolata |
     | Maggiorazioni retributive | Art. 19 comma 14 | non ancora calcolata |
     | Orario di lavoro | Allegato 9 b | non ancora calcolata |
-    | Orario di lavoro (2 clausole) | Art. 17 | non ancora calcolata |
+    | Orario di lavoro | Art. 17 | calcolata |
+    | Orario di lavoro | Art. 17 | non ancora calcolata |
     | Orario di lavoro | Art. 18 | non ancora calcolata |
     | Orario flessibile (2 clausole) | Art. 18 B comma 5 | non ancora calcolata |
     | Orario ordinario | Art. 17 comma 1 | non ancora calcolata |
     | Orario ordinario | Art. 17 comma 9 | non ancora calcolata |
     | Orario ordinario | Art. 17 trasporto lunga percorrenza | non ancora calcolata |
     | Orario ordinario | Art. 18 A comma 4 | non ancora calcolata |
-    | Pausa retribuita | Art. 17 regolamentazione comma 2 | non ancora calcolata |
+    | Pausa retribuita | Art. 17 | calcolata |
     | Reperibilità (3 clausole) | Allegato 9 c | non ancora calcolata |
-    | Reperibilità (4 clausole) | Art. 32 | non ancora calcolata |
+    | Reperibilità | Art. 32 | non ancora calcolata |
     | Reperibilità | Art. 32 h comma 6 | non ancora calcolata |
-    | Reperibilità (3 clausole) | Art. 32 h comma 7 | non ancora calcolata |
     | Reperibilità | Art. 32 h comma 9 | non ancora calcolata |
+    | Reperibilità (2 clausole) | Art. 32 lett. h c. 7 a | calcolata |
+    | Reperibilità (2 clausole) | Art. 32 lett. h c. 7 b | calcolata |
+    | Reperibilità (2 clausole) | Art. 32 lett. h c. 7 c | calcolata |
     | Straordinario | Allegato 4 | non ancora calcolata |
     | Straordinario | Allegato 9 b | non ancora calcolata |
     | Straordinario | Allegato 9 b 2 | non ancora calcolata |
@@ -289,14 +295,14 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività (2 clausole) | Art. 32 lett. c | calcolata |
     | Retribuzione festività soppresse (3 clausole) | Appendice A Art. 21 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 81 clausole, 6 calcolate"
+??? note "Ferie, permessi e congedi: 81 clausole, 60 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze non retribuite | Art. 36 comma 3 | non ancora calcolata |
     | Cessione solidale delle ferie | Art. 46 B | non ancora calcolata |
     | Ferie (2 clausole) | Appendice B Art. 21 | non ancora calcolata |
     | Ferie | Art. 17 | non ancora calcolata |
-    | Ferie | Art. 21 | non ancora calcolata |
+    | Ferie | Art. 21 c. 1 | calcolata |
     | Ferie | Art. 23 | calcolata, lettura da confermare |
     | Ferie (2 clausole) | Art. 23 c. 2 | calcolata |
     | Ferie (2 clausole) | Art. 23 c. 3 | calcolata |
@@ -304,54 +310,44 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Ferie | Art. 46 | non ancora calcolata |
     | Permessi per festività soppresse | Appendice A Art. 21 | non ancora calcolata |
     | Permessi per festività soppresse | Appendice A Art. 21 tabella | non ancora calcolata |
-    | Permessi retribuiti | Allegato 8 Art. 5 comma 6 | non ancora calcolata |
-    | Permessi retribuiti | Allegato 8 Art. 8 comma 3 | non ancora calcolata |
+    | Permessi retribuiti | Allegato 8 Art. 5 c. 6 | calcolata |
+    | Permessi retribuiti | Allegato 8 Art. 8 c. 3 | calcolata |
     | Permessi retribuiti | Allegato 9 g | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Appendice A Art. 17 | non ancora calcolata |
     | Permessi retribuiti | Appendice A Art. 17 norma | non ancora calcolata |
     | Permessi retribuiti (3 clausole) | Appendice B Art. 17 | non ancora calcolata |
     | Permessi retribuiti | Appendice B Art. 17 commi 4-5 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Appendice B Art. 37 | non ancora calcolata |
-    | Permessi retribuiti (6 clausole) | Appendice B Art. 41 | non ancora calcolata |
-    | Permessi retribuiti | Art. 21 comma 1 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Appendice B Art. 37 | calcolata |
+    | Permessi retribuiti (2 clausole) | Appendice B Art. 41 A c. 2 | calcolata |
+    | Permessi retribuiti (2 clausole) | Appendice B Art. 41 A c. 3 | calcolata |
+    | Permessi retribuiti (2 clausole) | Appendice B Art. 41 A c. 5 | calcolata |
+    | Permessi retribuiti | Art. 21 c. 1 | calcolata |
     | Permessi retribuiti | Art. 21 comma 2 | non ancora calcolata |
-    | Permessi retribuiti | Art. 32 rimborsi B | non ancora calcolata |
-    | Permessi retribuiti | Art. 38 | non ancora calcolata |
-    | Permessi retribuiti | Art. 38 comma 3 | non ancora calcolata |
-    | Permessi retribuiti | Art. 39 | non ancora calcolata |
-    | Permessi retribuiti | Art. 39 comma 2 | non ancora calcolata |
-    | Permessi retribuiti (3 clausole) | Art. 40 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 41 | non ancora calcolata |
+    | Permessi retribuiti | Art. 32, rimborsi B | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 38 c. 3 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 39 c. 2 | calcolata |
+    | Permessi retribuiti (3 clausole) | Art. 40 | calcolata |
+    | Permessi retribuiti | Art. 41 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 41 A c. 4 | calcolata |
     | Permessi retribuiti | Art. 41 A comma 10 | non ancora calcolata |
-    | Permessi retribuiti | Art. 41 A comma 4 | non ancora calcolata |
     | Permessi retribuiti | Art. 41 A comma 5 | non ancora calcolata |
-    | Permessi retribuiti | Art. 42 | non ancora calcolata |
-    | Permessi retribuiti | Art. 42 comma 9 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 46 | non ancora calcolata |
-    | Permessi retribuiti | Art. 46 a comma 1 | non ancora calcolata |
-    | Permessi retribuiti | Art. 46 a comma 10 | non ancora calcolata |
-    | Permessi retribuiti | Art. 46 a comma 2 | non ancora calcolata |
-    | Permessi retribuiti | Art. 49 | non ancora calcolata |
-    | Permessi retribuiti | Art. 49 comma 1 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 51 | non ancora calcolata |
-    | Permessi retribuiti | Art. 51 A comma 1 | non ancora calcolata |
-    | Permessi retribuiti | Art. 51 A comma 10 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 57 B | non ancora calcolata |
-    | Permessi retribuiti | Art. 57 B comma 1 a | non ancora calcolata |
-    | Permessi retribuiti | Art. 57 B comma 1 b | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 57 C | non ancora calcolata |
-    | Permessi retribuiti | Art. 57 C comma 1 a | non ancora calcolata |
-    | Permessi retribuiti | Art. 57 C comma 1 b | non ancora calcolata |
-    | Permessi retribuiti | Art. 57 D | non ancora calcolata |
-    | Permessi retribuiti | Art. 57 D comma 2 | non ancora calcolata |
-    | Permessi retribuiti | Art. 57 E | non ancora calcolata |
-    | Permessi retribuiti | Art. 57 E comma 4 | non ancora calcolata |
-    | Permessi retribuiti | Art. 58 | non ancora calcolata |
-    | Permessi retribuiti | Art. 58 punto 3 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 63 D | non ancora calcolata |
-    | Permessi retribuiti | Art. 63 D commi 9-10 | non ancora calcolata |
-    | Permessi retribuiti | Art. 69 | non ancora calcolata |
-    | Permessi retribuiti | Art. 69 comma 7 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 42 c. 9 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 46 a) c. 1 | calcolata |
+    | Permessi retribuiti | Art. 46 a) c. 10 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 46 a) cc. 2-3 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 49 c. 1 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 51 A c. 1 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 51 A c. 10 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 57 B c. 1 a | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 57 B c. 1 b | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 57 C c. 1 a | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 57 C c. 1 b | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 57 D c. 2 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 57 E cc. 4 e 6 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 58, 3 c. 1 | calcolata |
+    | Permessi retribuiti | Art. 63 D c. 10 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 63 D c. 9 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 69 c. 7 | calcolata |
     | Permessi sindacali retribuiti | Allegato 9 g | non ancora calcolata |
 
 ??? note "Malattia e infortunio: 30 clausole, 25 calcolate"
@@ -391,26 +387,21 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo di maternità | Art. 45 | calcolata |
     | Congedo di maternità | Art. 45 A comma 2 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 62 clausole, 6 calcolate"
+??? note "Indennità, trasferte e rimborsi: 62 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità aziendale speciale | Appendice A Art. 27 | non ancora calcolata |
     | Indennità di acqua alta | Art. 32 | non ancora calcolata |
     | Indennità di acqua alta | Art. 32 i | non ancora calcolata |
     | Indennità di cassa (2 clausole) | Appendice A Art. 32 | non ancora calcolata |
-    | Indennità di cassa | Art. 32 | non ancora calcolata |
-    | Indennità di cassa | Art. 32 a | non ancora calcolata |
+    | Indennità di cassa (2 clausole) | Art. 32 lett. a | calcolata |
     | Indennità di disagio (3 clausole) | Allegato 9 d | non ancora calcolata |
-    | Indennità di funzione | Art. 15 | non ancora calcolata |
-    | Indennità di funzione | Art. 15 disciplina quadri comma 8 | non ancora calcolata |
-    | Indennità di guida (2 clausole) | Art. 32 | non ancora calcolata |
-    | Indennità di guida (2 clausole) | Art. 32 e | non ancora calcolata |
-    | Indennità di lavaggio | Appendice B Art. 32 | non ancora calcolata |
-    | Indennità di lavaggio | Appendice B Art. 32 L | non ancora calcolata |
-    | Indennità di lavaggio | Art. 32 | non ancora calcolata |
-    | Indennità di lavaggio | Art. 32 l | non ancora calcolata |
-    | Indennità di trasferimento (2 clausole) | Art. 34 | non ancora calcolata |
-    | Indennità di trasferimento | Art. 34 A comma 4 | non ancora calcolata |
+    | Indennità di funzione (2 clausole) | Art. 15, Quadri, c. 8 | calcolata |
+    | Indennità di guida (2 clausole) | Art. 32 lett. e c. 1 | calcolata |
+    | Indennità di guida (2 clausole) | Art. 32 lett. e c. 2 | calcolata |
+    | Indennità di lavaggio (4 clausole) | Appendice B Art. 32 lett. l | calcolata |
+    | Indennità di trasferimento | Art. 34 | non ancora calcolata |
+    | Indennità di trasferimento (2 clausole) | Art. 34 A c. 4 | calcolata |
     | Indennità di trasferta | Appendice B Art. 37 | non ancora calcolata |
     | Indennità di trasferta | Art. 12 | non ancora calcolata |
     | Indennità di trasferta | Art. 32 | non ancora calcolata |
@@ -425,7 +416,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità per sgombero neve | Art. 32 | non ancora calcolata |
     | Indennità personale pregressa | Appendice A Art. 27 dichiarazione | non ancora calcolata |
     | Indennità personale pregressa | Appendice B Art. 32 disposizioni | non ancora calcolata |
-    | Indennità personale pregressa | Appendice B Art. 32 transitoria | non ancora calcolata |
+    | Indennità personale pregressa | Appendice B Art. 32, abrogazioni cc. 1-2 | calcolata |
     | Indennità professionali (3 clausole) | Allegato 9 d | non ancora calcolata |
     | Indennità professionali | Art. 14 | non ancora calcolata |
     | Rimborso patente e CQC (2 clausole) | Appendice B Art. 32 rimborsi | non ancora calcolata |
@@ -444,18 +435,16 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Vitto e alloggio (2 clausole) | Art. 32 | non ancora calcolata |
     | Vitto e alloggio | Art. 32 rimborsi E | non ancora calcolata |
 
-??? note "Part-time e contratti a termine: 15 clausole, 0 calcolate"
+??? note "Part-time e contratti a termine: 15 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Contratto a tempo determinato | Art. 11 comma 15 | non ancora calcolata |
     | Lavoro in somministrazione | Art. 13 comma 4 | non ancora calcolata |
     | Part-time | Allegato 4 | non ancora calcolata |
     | Part-time | Appendice B Art. 6 | non ancora calcolata |
-    | Part-time | Art. 10 c. 12 | non ancora calcolata |
-    | Part-time (2 clausole) | Art. 10 c. 19 | non ancora calcolata |
+    | Part-time (2 clausole) | Art. 10 c. 12 | calcolata |
+    | Part-time (4 clausole) | Art. 10 c. 19 | calcolata |
     | Part-time | Art. 10 cc. 22-26 | non ancora calcolata |
-    | Part-time | Art. 10 comma 12 | non ancora calcolata |
-    | Part-time (2 clausole) | Art. 10 comma 19 | non ancora calcolata |
     | Part-time | Art. 10 comma 26 | non ancora calcolata |
     | Part-time | Art. 10 comma 6 | non ancora calcolata |
     | Prosecuzione del contratto a termine (2 clausole) | Art. 11 comma 13 | non ancora calcolata |
@@ -498,17 +487,16 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Sostegno alla retribuzione | Allegato 12 Art. 6 | non ancora calcolata |
     | Sostegno alla retribuzione | Allegato 12 Art. 6 comma 2 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Retribuzione per elezioni sindacali | Allegato 8 art. 5 comma 6 | non ancora calcolata |
-    | Retribuzione per elezioni sindacali | Allegato 8 art. 8 comma 3 | non ancora calcolata |
-    | Trattenute disciplinari | Art. 68 comma 1 b | non ancora calcolata |
+    | Retribuzione per elezioni sindacali | Allegato 8 Art. 5 c. 6 | calcolata |
+    | Retribuzione per elezioni sindacali | Allegato 8 Art. 8 c. 3 | calcolata |
+    | Trattenute disciplinari | Art. 68 c. 1 b | calcolata |
     | Trattenute disciplinari | Art. 68 comma 5 | non ancora calcolata |
-    | Trattenute sindacali | Art. 58 | non ancora calcolata |
-    | Trattenute sindacali | Art. 58 punto 2 | non ancora calcolata |
+    | Trattenute sindacali (2 clausole) | Art. 58, 2 c. 2 | calcolata |
 
-??? note "Fine del rapporto e TFR: 46 clausole, 20 calcolate"
+??? note "Fine del rapporto e TFR: 46 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo TFR | Allegato 10 punti 2-4 | non ancora calcolata |
@@ -542,7 +530,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattamento di fine rapporto (3 clausole) | Appendice A Art. 71 | calcolata |
     | Trattamento di fine rapporto | Appendice A Art. 71 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 44 bis comma 4 | non ancora calcolata |
-    | Trattamento di fine rapporto | Art. 5 c. 12 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 5 c. 12 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 71 cc. 2-3 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 71 norma speciale | calcolata |
     | Trattamento di fine rapporto | Art. 9 comma 3 | non ancora calcolata |

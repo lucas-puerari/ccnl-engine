@@ -118,10 +118,10 @@
     {
       "id": "annual_leave",
       "variant": "abolished_holidays",
-      "clause": "Art. 21",
+      "clause": "Art. 21 c. 1",
       "text": 0,
       "page": 84,
-      "quote": "tre\ngiorni di permesso individuale",
+      "quote": "sono riconosciuti tre giorni di permesso individuale, con decorrenza della retribuzione globale, da fruire, su richiesta del lavoratore, compatibilmente con provate esigenze di servizio.",
       "requirement_ids": [
         "annual_leave_abolished_holidays"
       ]
@@ -602,10 +602,10 @@
     {
       "id": "base_salary",
       "variant": "ad_personam_a1_q",
-      "clause": "Art. 15",
+      "clause": "Ipotesi 9 dicembre 2025, lett. D n. 3 c",
       "text": 0,
       "page": 69,
-      "quote": "sotto forma di assegni ad personam in cifra",
+      "quote": "c. I lavoratori inquadrati nei nuovi livelli Al e Q mantengono la differenza rispetto all'attuale retribuzione base sotto forma di assegni ad personam in cifra ssa non rivalutabile né assorbibile, neanche in caso di passaggio di livello e/o di passaggio di gestione ai sensi dell'art. 6 del CCNL.",
       "requirement_ids": [
         "base_salary_ad_personam_a1_q"
       ]
@@ -646,10 +646,10 @@
     {
       "id": "base_salary",
       "variant": "assoambiente_2008_personal",
-      "clause": "Appendice B Art. 32",
+      "clause": "Appendice B Art. 32, abrogazioni cc. 1-2",
       "text": 0,
       "page": 196,
-      "quote": "trattamento ad personam, corrisposto per 14 mensilità",
+      "quote": "2. Le indennità di cui al precedente comma sono trasformate in trattamento ad personam, incluso nella retribuzione individuale di cui all'art. 27, comma 3, e utile ai ni del trattamento di ne rapporto. A decorrere dalla retribuzione relativa al mese di maggio 2008, tale trattamento ad personam, corrisposto per 14 mensilità, spetta esclusivamente ai dipendenti individuati dal successivo comma 3, secondo le seguenti misure mensili: - lett. a): € 14,91 - lett. b): € 6,97 - lett. c): € 10,07 - lett. k): € 11,88.",
       "requirement_ids": [
         "base_salary_assoambiente_2008_personal"
       ]
@@ -657,10 +657,10 @@
     {
       "id": "base_salary",
       "variant": "assoambiente_2008_personal_eligibility",
-      "clause": "Appendice B Art. 32",
+      "clause": "Appendice B Art. 32, abrogazioni c. 3",
       "text": 0,
       "page": 197,
-      "quote": "in forza all'1-5-2008",
+      "quote": "3. Al pertinente trattamento ad personam di cui al precedente comma hanno diritto esclusivamente i dipendenti, in forza all'1-5-2008 e addetti nel mese di aprile 2008 a una delle attività il cui svolgimento dava titolo alla corresponsione delle indennità di cui all'art. 31, comma 6, lett. a), b), c), k) del CCNL 30-4-2003, in possesso dei seguenti requisiti:",
       "requirement_ids": [
         "base_salary_assoambiente_2008_personal_eligibility"
       ]
@@ -844,10 +844,10 @@
     {
       "id": "base_salary",
       "variant": "higher_duties_appendix_a",
-      "clause": "Appendice A Art. 16",
+      "clause": "Appendice A Art. 16 c. 2",
       "text": 0,
       "page": 181,
-      "quote": "trattamento economico corrispondente all'attività svolta",
+      "quote": "2. Il lavoratore che, in forma esplicita e dietro preciso mandato scritto da parte dell'Azienda, sia assegnato temporaneamente a svolgere mansioni appartenenti ad un superiore livello di inquadramento, ha diritto al trattamento economico corrispondente all'attività svolta con il riconoscimento della posizione parametrale B, ove prevista, per il periodo relativo alla sua effettuazione.",
       "requirement_ids": [
         "base_salary_higher_duties_appendix_a"
       ]
@@ -1218,10 +1218,10 @@
     {
       "id": "cash_handling",
       "variant": "daily_five_percent_base",
-      "clause": "Art. 32 a",
-      "text": 2,
-      "page": 100,
-      "quote": "pari al 5% della retribuzione base parametrale",
+      "clause": "Art. 32 lett. a",
+      "text": 0,
+      "page": 102,
+      "quote": "L'indennità giornaliera di maneggio denaro, pari al 5% della retribuzione base parametrale giornaliera del livello di appartenenza, viene riconosciuta al dipendente addetto a operazioni di riscossione e pagamento che comportino maneggio di denaro con oneri per errori per ogni giornata di effettiva prestazione.",
       "requirement_ids": [
         "cash_handling_daily_five_percent_base"
       ]
@@ -1251,10 +1251,10 @@
     {
       "id": "cash_handling",
       "variant": "standard",
-      "clause": "Art. 32",
+      "clause": "Art. 32 lett. a",
       "text": 0,
       "page": 102,
-      "quote": "pari al 5% della retribuzione base parametrale",
+      "quote": "L'indennità giornaliera di maneggio denaro, pari al 5% della retribuzione base parametrale giornaliera del livello di appartenenza, viene riconosciuta al dipendente addetto a operazioni di riscossione e pagamento che comportino maneggio di denaro con oneri per errori per ogni giornata di effettiva prestazione.",
       "requirement_ids": [
         "cash_handling_standard"
       ]
@@ -1306,10 +1306,10 @@
     {
       "id": "disciplinary_deductions",
       "variant": "fine_up_to_four_hours",
-      "clause": "Art. 68 comma 1 b",
-      "text": 2,
-      "page": 171,
-      "quote": "multa non superiore a 4 ore di retribuzione",
+      "clause": "Art. 68 c. 1 b",
+      "text": 0,
+      "page": 169,
+      "quote": "b) multa non superiore a 4 ore di retribuzione di cui all'art. 27 del presente CCNL;",
       "requirement_ids": [
         "disciplinary_deductions_fine_up_to_four_hours"
       ]
@@ -1328,10 +1328,10 @@
     {
       "id": "driver_allowance",
       "variant": "assisted",
-      "clause": "Art. 32",
+      "clause": "Art. 32 lett. e c. 2",
       "text": 0,
       "page": 103,
-      "quote": "giornaliera di € 0,50",
+      "quote": "2. Allo stesso conducente che svolge servizio di carico, scarico e attività accessorie, per ogni giornata di effettiva prestazione, in concorso con altro operatore, viene corrisposta un'indennità giornaliera di € 0,50",
       "requirement_ids": [
         "driver_allowance_assisted"
       ]
@@ -1339,10 +1339,10 @@
     {
       "id": "driver_allowance",
       "variant": "assisted_level_3_half_euro",
-      "clause": "Art. 32 e",
-      "text": 2,
-      "page": 102,
-      "quote": "un’indennità giornaliera di € 0,50 per ogni giornata di effettiva prestazione",
+      "clause": "Art. 32 lett. e c. 2",
+      "text": 0,
+      "page": 103,
+      "quote": "2. Allo stesso conducente che svolge servizio di carico, scarico e attività accessorie, per ogni giornata di effettiva prestazione, in concorso con altro operatore, viene corrisposta un'indennità giornaliera di € 0,50",
       "requirement_ids": [
         "driver_allowance_assisted_level_3_half_euro"
       ]
@@ -1350,10 +1350,10 @@
     {
       "id": "driver_allowance",
       "variant": "solo",
-      "clause": "Art. 32",
+      "clause": "Art. 32 lett. e c. 1",
       "text": 0,
       "page": 103,
-      "quote": "giornaliera di € 1,00",
+      "quote": "1. Al conducente operatore unico di livello 3º dell'Area Conduzione, viene corrisposta un'indennità giornaliera di € 1,00 per ogni giornata di effettiva prestazione.",
       "requirement_ids": [
         "driver_allowance_solo"
       ]
@@ -1361,10 +1361,10 @@
     {
       "id": "driver_allowance",
       "variant": "solo_level_3_one_euro",
-      "clause": "Art. 32 e",
-      "text": 2,
-      "page": 102,
-      "quote": "dennità giornaliera di € 1,00 per ogni giornata di effettiva prestazione.",
+      "clause": "Art. 32 lett. e c. 1",
+      "text": 0,
+      "page": 103,
+      "quote": "1. Al conducente operatore unico di livello 3º dell'Area Conduzione, viene corrisposta un'indennità giornaliera di € 1,00 per ogni giornata di effettiva prestazione.",
       "requirement_ids": [
         "driver_allowance_solo_level_3_one_euro"
       ]
@@ -1658,10 +1658,10 @@
     {
       "id": "function_allowance",
       "variant": "quadro_fourteen_months",
-      "clause": "Art. 15 disciplina quadri comma 8",
-      "text": 2,
-      "page": 73,
-      "quote": "un’indennità di funzione di euro 135,00,",
+      "clause": "Art. 15, Quadri, c. 8",
+      "text": 0,
+      "page": 63,
+      "quote": "8. Dalla data del 1º novembre 2010, viene attribuita un'indennità di funzione di euro 135,00, erogata per 14 mensilità",
       "requirement_ids": [
         "function_allowance_quadro_fourteen_months"
       ]
@@ -1823,10 +1823,10 @@
     {
       "id": "laundry_allowance",
       "variant": "asso_daily_026",
-      "clause": "Appendice B Art. 32 L",
-      "text": 2,
-      "page": 199,
-      "quote": "Indennità giornaliera per lavaggio indumenti pari a € 0,26",
+      "clause": "Appendice B Art. 32 lett. l",
+      "text": 0,
+      "page": 195,
+      "quote": "b) Indennità giornaliera per lavaggio indumenti pari a € 0,26 riconosciuta ai dipendenti di cui all'art. 66, lettera \"C\", commi 3 e 5.",
       "requirement_ids": [
         "laundry_allowance_asso_daily_026"
       ]
@@ -1834,10 +1834,10 @@
     {
       "id": "laundry_allowance",
       "variant": "assoambiente",
-      "clause": "Art. 32",
+      "clause": "Appendice B Art. 32 lett. l",
       "text": 0,
-      "page": 106,
-      "quote": "€ 0,26",
+      "page": 195,
+      "quote": "b) Indennità giornaliera per lavaggio indumenti pari a € 0,26 riconosciuta ai dipendenti di cui all'art. 66, lettera \"C\", commi 3 e 5.",
       "requirement_ids": [
         "laundry_allowance_assoambiente"
       ]
@@ -1845,10 +1845,10 @@
     {
       "id": "laundry_allowance",
       "variant": "assoambiente_legacy",
-      "clause": "Appendice B Art. 32",
+      "clause": "Appendice B Art. 32 lett. l",
       "text": 0,
       "page": 195,
-      "quote": "pari a € 0,26",
+      "quote": "b) Indennità giornaliera per lavaggio indumenti pari a € 0,26 riconosciuta ai dipendenti di cui all'art. 66, lettera \"C\", commi 3 e 5.",
       "requirement_ids": [
         "laundry_allowance_assoambiente_legacy"
       ]
@@ -1856,10 +1856,10 @@
     {
       "id": "laundry_allowance",
       "variant": "former_2016_0_26_daily",
-      "clause": "Art. 32 l",
-      "text": 2,
-      "page": 104,
-      "quote": "indennità giornaliera pari a € 0,26",
+      "clause": "Appendice B Art. 32 lett. l",
+      "text": 0,
+      "page": 195,
+      "quote": "b) Indennità giornaliera per lavaggio indumenti pari a € 0,26 riconosciuta ai dipendenti di cui all'art. 66, lettera \"C\", commi 3 e 5.",
       "requirement_ids": [
         "laundry_allowance_former_2016_0_26_daily"
       ]
@@ -1889,10 +1889,10 @@
     {
       "id": "legacy_allowance",
       "variant": "asso_pre_2008_four_personal_rates",
-      "clause": "Appendice B Art. 32 transitoria",
-      "text": 2,
-      "page": 200,
-      "quote": "€ 14,91",
+      "clause": "Appendice B Art. 32, abrogazioni cc. 1-2",
+      "text": 0,
+      "page": 196,
+      "quote": "- lett. a): € 14,91 - lett. b): € 6,97 - lett. c): € 10,07 - lett. k): € 11,88.",
       "requirement_ids": [
         "legacy_allowance_asso_pre_2008_four_personal_rates"
       ]
@@ -2164,10 +2164,10 @@
     {
       "id": "on_call",
       "variant": "holiday",
-      "clause": "Art. 32",
+      "clause": "Art. 32 lett. h c. 7 c",
       "text": 0,
       "page": 105,
-      "quote": "€ 10,00 per ogni giornata",
+      "quote": "c) € 10,00 per ogni giornata festiva, ivi compresa quella di riposo.",
       "requirement_ids": [
         "on_call_holiday"
       ]
@@ -2175,10 +2175,10 @@
     {
       "id": "on_call",
       "variant": "holiday_ten_euro",
-      "clause": "Art. 32 h comma 7",
-      "text": 2,
-      "page": 103,
-      "quote": "€ 10,00 per ogni giornata festiva",
+      "clause": "Art. 32 lett. h c. 7 c",
+      "text": 0,
+      "page": 105,
+      "quote": "c) € 10,00 per ogni giornata festiva, ivi compresa quella di riposo.",
       "requirement_ids": [
         "on_call_holiday_ten_euro"
       ]
@@ -2186,10 +2186,10 @@
     {
       "id": "on_call",
       "variant": "weekday_offday_seven_euro",
-      "clause": "Art. 32 h comma 7",
-      "text": 2,
-      "page": 103,
-      "quote": "€ 7,00 per ogni giornata non festiva",
+      "clause": "Art. 32 lett. h c. 7 b",
+      "text": 0,
+      "page": 105,
+      "quote": "b) € 7,00 per ogni giornata non festiva, dal lunedì al sabato, non coincidente con la giornata di turno programmato di lavoro normale;",
       "requirement_ids": [
         "on_call_weekday_offday_seven_euro"
       ]
@@ -2197,10 +2197,10 @@
     {
       "id": "on_call",
       "variant": "weekday_rest",
-      "clause": "Art. 32",
+      "clause": "Art. 32 lett. h c. 7 b",
       "text": 0,
       "page": 105,
-      "quote": "€ 7,00 per ogni giornata",
+      "quote": "b) € 7,00 per ogni giornata non festiva, dal lunedì al sabato, non coincidente con la giornata di turno programmato di lavoro normale;",
       "requirement_ids": [
         "on_call_weekday_rest"
       ]
@@ -2208,10 +2208,10 @@
     {
       "id": "on_call",
       "variant": "weekday_work",
-      "clause": "Art. 32",
+      "clause": "Art. 32 lett. h c. 7 a",
       "text": 0,
       "page": 105,
-      "quote": "€ 5,00 per ogni giornata",
+      "quote": "a) € 5,00 per ogni giornata dal lunedì al sabato, coincidente con la giornata di turno programmato di lavoro normale;",
       "requirement_ids": [
         "on_call_weekday_work"
       ]
@@ -2219,10 +2219,10 @@
     {
       "id": "on_call",
       "variant": "weekday_workday_five_euro",
-      "clause": "Art. 32 h comma 7",
-      "text": 2,
-      "page": 103,
-      "quote": "€ 5,00 per ogni giornata dal lunedì al sabato",
+      "clause": "Art. 32 lett. h c. 7 a",
+      "text": 0,
+      "page": 105,
+      "quote": "a) € 5,00 per ogni giornata dal lunedì al sabato, coincidente con la giornata di turno programmato di lavoro normale;",
       "requirement_ids": [
         "on_call_weekday_workday_five_euro"
       ]
@@ -2406,10 +2406,10 @@
     {
       "id": "paid_break",
       "variant": "continuous_cycle_20_minutes",
-      "clause": "Art. 17 regolamentazione comma 2",
-      "text": 2,
-      "page": 79,
-      "quote": "una pausa di 20 minuti, con decorrenza della retribuzione",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 76,
+      "quote": "ad una pausa di 20 minuti, con decorrenza della retribuzione globale",
       "requirement_ids": [
         "paid_break_continuous_cycle_20_minutes"
       ]
@@ -2417,10 +2417,10 @@
     {
       "id": "paid_leave",
       "variant": "abolished_holiday_three_days",
-      "clause": "Art. 21 comma 1",
-      "text": 2,
-      "page": 86,
-      "quote": "sono riconosciuti tre giorni di permesso individuale",
+      "clause": "Art. 21 c. 1",
+      "text": 0,
+      "page": 84,
+      "quote": "sono riconosciuti tre giorni di permesso individuale, con decorrenza della retribuzione globale, da fruire, su richiesta del lavoratore, compatibilmente con provate esigenze di servizio.",
       "requirement_ids": [
         "paid_leave_abolished_holiday_three_days"
       ]
@@ -2451,9 +2451,9 @@
       "id": "paid_leave",
       "variant": "asso_one_day_childbirth",
       "clause": "Appendice B Art. 37",
-      "text": 2,
-      "page": 202,
-      "quote": "In occasione della nascita di un figlio è riconosciuto al lavoratore un giorno di permesso",
+      "text": 0,
+      "page": 198,
+      "quote": "è riconosciuto al lavoratore un giorno di permesso",
       "requirement_ids": [
         "paid_leave_asso_one_day_childbirth"
       ]
@@ -2472,10 +2472,10 @@
     {
       "id": "paid_leave",
       "variant": "asso_school_exams_3_6_12_days",
-      "clause": "Appendice B Art. 41",
-      "text": 2,
-      "page": 202,
-      "quote": "giorni tre per esami di licenza elementare;",
+      "clause": "Appendice B Art. 41 A c. 2",
+      "text": 0,
+      "page": 198,
+      "quote": "- giorni tre per esami di licenza elementare; - giorni sei per esami di licenza media inferiore; - giorni dodici per esami di licenza media superiore.",
       "requirement_ids": [
         "paid_leave_asso_school_exams_3_6_12_days"
       ]
@@ -2483,10 +2483,10 @@
     {
       "id": "paid_leave",
       "variant": "asso_study_150_hours",
-      "clause": "Appendice B Art. 41",
-      "text": 2,
-      "page": 202,
-      "quote": "nel limite massimo di 150 ore procapite all’anno",
+      "clause": "Appendice B Art. 41 A c. 5",
+      "text": 0,
+      "page": 199,
+      "quote": "hanno diritto a permessi, con decorrenza della retribuzione globale, nel limite massimo di 150 ore procapite all'anno",
       "requirement_ids": [
         "paid_leave_asso_study_150_hours"
       ]
@@ -2494,10 +2494,10 @@
     {
       "id": "paid_leave",
       "variant": "asso_university_two_days_exam",
-      "clause": "Appendice B Art. 41",
-      "text": 2,
-      "page": 202,
-      "quote": "hanno diritto per ogni esame a due permessi giornalieri",
+      "clause": "Appendice B Art. 41 A c. 3",
+      "text": 0,
+      "page": 199,
+      "quote": "3. I lavoratori studenti che devono sostenere prove di esame presso facoltà universitarie hanno diritto per ogni esame a due permessi giornalieri, con decorrenza della retribuzione globale,",
       "requirement_ids": [
         "paid_leave_asso_university_two_days_exam"
       ]
@@ -2527,10 +2527,10 @@
     {
       "id": "paid_leave",
       "variant": "bereavement_three_days",
-      "clause": "Art. 51 A comma 1",
-      "text": 2,
+      "clause": "Art. 51 A c. 1",
+      "text": 0,
       "page": 132,
-      "quote": "tre giorni lavorativi di permesso retribuito all’anno",
+      "quote": "hanno diritto a tre giorni lavorativi di permesso retribuito all'anno",
       "requirement_ids": [
         "paid_leave_bereavement_three_days"
       ]
@@ -2541,7 +2541,7 @@
       "clause": "Appendice B Art. 37",
       "text": 0,
       "page": 198,
-      "quote": "un giorno di permesso",
+      "quote": "è riconosciuto al lavoratore un giorno di permesso",
       "requirement_ids": [
         "paid_leave_birth_assoambiente"
       ]
@@ -2549,10 +2549,10 @@
     {
       "id": "paid_leave",
       "variant": "court_testimony",
-      "clause": "Art. 32 rimborsi B",
-      "text": 2,
-      "page": 105,
-      "quote": "È corrisposta la retribuzione globale al lavoratore intimato dall’autorità giudiziaria",
+      "clause": "Art. 32, rimborsi B",
+      "text": 0,
+      "page": 106,
+      "quote": "È corrisposta la retribuzione globale al lavoratore intimato dall'autorità giudiziaria",
       "requirement_ids": [
         "paid_leave_court_testimony"
       ]
@@ -2560,10 +2560,10 @@
     {
       "id": "paid_leave",
       "variant": "disability_child_two_hours",
-      "clause": "Art. 46 a comma 1",
-      "text": 2,
-      "page": 127,
-      "quote": "due ore di",
+      "clause": "Art. 46 a) c. 1",
+      "text": 0,
+      "page": 128,
+      "quote": "chiedere ai rispettivi datori di lavoro di usufruire di due ore di permesso giornaliero retribuito.",
       "requirement_ids": [
         "paid_leave_disability_child_two_hours"
       ]
@@ -2571,10 +2571,10 @@
     {
       "id": "paid_leave",
       "variant": "disability_global_wage",
-      "clause": "Art. 46 a comma 10",
-      "text": 2,
+      "clause": "Art. 46 a) c. 10",
+      "text": 0,
       "page": 129,
-      "quote": "Ai fini del presente articolo si fa riferimento alla retribuzione globale.",
+      "quote": "del presente articolo si fa riferimento alla retribuzione globale.",
       "requirement_ids": [
         "paid_leave_disability_global_wage"
       ]
@@ -2582,10 +2582,10 @@
     {
       "id": "paid_leave",
       "variant": "disability_three_days_month",
-      "clause": "Art. 46 a comma 2",
-      "text": 2,
-      "page": 127,
-      "quote": "tre giorni di permesso mensile retribuito",
+      "clause": "Art. 46 a) cc. 2-3",
+      "text": 0,
+      "page": 128,
+      "quote": "diritto a fruire di tre giorni di permesso mensile retribuito anche in maniera continuativa.",
       "requirement_ids": [
         "paid_leave_disability_three_days_month"
       ]
@@ -2593,10 +2593,10 @@
     {
       "id": "paid_leave",
       "variant": "disabled_care_monthly",
-      "clause": "Art. 46",
+      "clause": "Art. 46 a) cc. 2-3",
       "text": 0,
       "page": 128,
-      "quote": "tre giorni di permesso mensile retribuito",
+      "quote": "diritto a fruire di tre giorni di permesso mensile retribuito anche in maniera continuativa.",
       "requirement_ids": [
         "paid_leave_disabled_care_monthly"
       ]
@@ -2604,10 +2604,10 @@
     {
       "id": "paid_leave",
       "variant": "disabled_child_hours",
-      "clause": "Art. 46",
+      "clause": "Art. 46 a) c. 1",
       "text": 0,
       "page": 128,
-      "quote": "due ore di permesso giornaliero retribuito",
+      "quote": "chiedere ai rispettivi datori di lavoro di usufruire di due ore di permesso giornaliero retribuito.",
       "requirement_ids": [
         "paid_leave_disabled_child_hours"
       ]
@@ -2615,10 +2615,10 @@
     {
       "id": "paid_leave",
       "variant": "elected_office",
-      "clause": "Art. 38",
+      "clause": "Art. 38 c. 3",
       "text": 0,
       "page": 112,
-      "quote": "con decorrenza della retribuzione",
+      "quote": "l'azienda, su richiesta del dipendente, riconoscerà allo stesso un permesso per il tempo strettamente necessario all'espletamento del mandato, con decorrenza della retribuzione globale.",
       "requirement_ids": [
         "paid_leave_elected_office"
       ]
@@ -2626,10 +2626,10 @@
     {
       "id": "paid_leave",
       "variant": "elected_office_duties",
-      "clause": "Art. 38 comma 3",
-      "text": 2,
-      "page": 111,
-      "quote": "con decorrenza della retribuzione globale.",
+      "clause": "Art. 38 c. 3",
+      "text": 0,
+      "page": 112,
+      "quote": "l'azienda, su richiesta del dipendente, riconoscerà allo stesso un permesso per il tempo strettamente necessario all'espletamento del mandato, con decorrenza della retribuzione globale.",
       "requirement_ids": [
         "paid_leave_elected_office_duties"
       ]
@@ -2637,10 +2637,10 @@
     {
       "id": "paid_leave",
       "variant": "election_duties",
-      "clause": "Art. 39",
+      "clause": "Art. 39 c. 2",
       "text": 0,
       "page": 112,
-      "quote": "pagamento di speci che quote retributive",
+      "quote": "2. I giorni di assenza dal lavoro compresi nel periodo di cui al comma 1 sono considerati, a tutti gli effetti giorni di attività lavorativa. Pertanto i lavoratori di cui al comma 1 hanno diritto al pagamento di speci che quote retributive, in aggiunta alla ordinaria retribuzione mensile, ovvero a riposi compensativi, per i giorni festivi o non lavorativi eventualmente compresi nel periodo di svolgimento delle operazioni elettorali.",
       "requirement_ids": [
         "paid_leave_election_duties"
       ]
@@ -2648,10 +2648,10 @@
     {
       "id": "paid_leave",
       "variant": "election_office_extra_days",
-      "clause": "Art. 39 comma 2",
-      "text": 2,
-      "page": 111,
-      "quote": "specifiche quote retributive, in aggiunta alla ordinaria retribuzione",
+      "clause": "Art. 39 c. 2",
+      "text": 0,
+      "page": 112,
+      "quote": "2. I giorni di assenza dal lavoro compresi nel periodo di cui al comma 1 sono considerati, a tutti gli effetti giorni di attività lavorativa. Pertanto i lavoratori di cui al comma 1 hanno diritto al pagamento di speci che quote retributive, in aggiunta alla ordinaria retribuzione mensile, ovvero a riposi compensativi, per i giorni festivi o non lavorativi eventualmente compresi nel periodo di svolgimento delle operazioni elettorali.",
       "requirement_ids": [
         "paid_leave_election_office_extra_days"
       ]
@@ -2659,10 +2659,10 @@
     {
       "id": "paid_leave",
       "variant": "election_scrutineer_global_pay",
-      "clause": "Allegato 8 Art. 8 comma 3",
-      "text": 2,
-      "page": 281,
-      "quote": "dà luogo alla corresponsione della retribuzione globale.",
+      "clause": "Allegato 8 Art. 8 c. 3",
+      "text": 0,
+      "page": 284,
+      "quote": "3. Per i Presidenti e per gli scrutatori, la durata delle operazioni elettorali, comprendente il giorno antecedente alla votazione e quello successivo alla chiusura dei seggi, dà luogo alla corresponsione della retribuzione globale.",
       "requirement_ids": [
         "paid_leave_election_scrutineer_global_pay"
       ]
@@ -2670,10 +2670,10 @@
     {
       "id": "paid_leave",
       "variant": "electoral_commission_global_pay",
-      "clause": "Allegato 8 Art. 5 comma 6",
-      "text": 2,
-      "page": 280,
-      "quote": "I componenti della Commissione elettorale hanno diritto alla corresponsione della",
+      "clause": "Allegato 8 Art. 5 c. 6",
+      "text": 0,
+      "page": 283,
+      "quote": "6. I componenti della Commissione elettorale hanno diritto alla corresponsione della retribuzione globale per il tempo strettamente necessario allo svolgimento delle attività di competenza.",
       "requirement_ids": [
         "paid_leave_electoral_commission_global_pay"
       ]
@@ -2681,10 +2681,10 @@
     {
       "id": "paid_leave",
       "variant": "exam_assoambiente",
-      "clause": "Appendice B Art. 41",
+      "clause": "Appendice B Art. 41 A c. 2",
       "text": 0,
       "page": 198,
-      "quote": "giorni tre per esami di licenza elementare",
+      "quote": "- giorni tre per esami di licenza elementare; - giorni sei per esami di licenza media inferiore; - giorni dodici per esami di licenza media superiore.",
       "requirement_ids": [
         "paid_leave_exam_assoambiente"
       ]
@@ -2692,10 +2692,10 @@
     {
       "id": "paid_leave",
       "variant": "family_emergency",
-      "clause": "Art. 51",
+      "clause": "Art. 51 A c. 1",
       "text": 0,
       "page": 132,
-      "quote": "tre giorni lavorativi di permesso retribuito all'anno",
+      "quote": "hanno diritto a tre giorni lavorativi di permesso retribuito all'anno",
       "requirement_ids": [
         "paid_leave_family_emergency"
       ]
@@ -2714,10 +2714,10 @@
     {
       "id": "paid_leave",
       "variant": "job_search_during_notice",
-      "clause": "Art. 69 comma 7",
-      "text": 2,
-      "page": 177,
-      "quote": "permessi per ricerca di nuova occupazione, con decorrenza della retribuzione globale.",
+      "clause": "Art. 69 c. 7",
+      "text": 0,
+      "page": 176,
+      "quote": "7. Durante il periodo di preavviso l'Azienda concederà al lavoratore permessi per ricerca di nuova occupazione, con decorrenza della retribuzione globale.",
       "requirement_ids": [
         "paid_leave_job_search_during_notice"
       ]
@@ -2728,7 +2728,7 @@
       "clause": "Art. 40",
       "text": 0,
       "page": 113,
-      "quote": "pari a quindici giorni",
+      "quote": "Al lavoratore che contrae matrimonio, viene concesso un permesso retribuito pari a quindici giorni di calendario da usufruire entro trenta giorni dalla data del matrimonio.",
       "requirement_ids": [
         "paid_leave_marriage"
       ]
@@ -2737,9 +2737,9 @@
       "id": "paid_leave",
       "variant": "marriage_fifteen_days",
       "clause": "Art. 40",
-      "text": 2,
-      "page": 112,
-      "quote": "un permesso retribuito pari a quindici",
+      "text": 0,
+      "page": 113,
+      "quote": "Al lavoratore che contrae matrimonio, viene concesso un permesso retribuito pari a quindici giorni di calendario da usufruire entro trenta giorni dalla data del matrimonio.",
       "requirement_ids": [
         "paid_leave_marriage_fifteen_days"
       ]
@@ -2748,9 +2748,9 @@
       "id": "paid_leave",
       "variant": "marriage_probation_seven_days",
       "clause": "Art. 40",
-      "text": 2,
-      "page": 112,
-      "quote": "retribuito per i primi sette giorni e non retribuito",
+      "text": 0,
+      "page": 113,
+      "quote": "Al lavoratore in prova detto permesso sarà retribuito per i primi sette giorni e non retribuito per i successivi otto giorni;",
       "requirement_ids": [
         "paid_leave_marriage_probation_seven_days"
       ]
@@ -2758,10 +2758,10 @@
     {
       "id": "paid_leave",
       "variant": "marrow_donation",
-      "clause": "Art. 49",
+      "clause": "Art. 49 c. 1",
       "text": 0,
       "page": 131,
-      "quote": "permessi retribuiti, con decorrenza della retribuzione globale",
+      "quote": "1. Al dipendente donatore di midollo osseo l'azienda riconosce permessi retribuiti, con decorrenza della retribuzione globale",
       "requirement_ids": [
         "paid_leave_marrow_donation"
       ]
@@ -2769,10 +2769,10 @@
     {
       "id": "paid_leave",
       "variant": "marrow_donor_tests",
-      "clause": "Art. 49 comma 1",
-      "text": 2,
+      "clause": "Art. 49 c. 1",
+      "text": 0,
       "page": 131,
-      "quote": "permessi retribuiti, con",
+      "quote": "1. Al dipendente donatore di midollo osseo l'azienda riconosce permessi retribuiti, con decorrenza della retribuzione globale",
       "requirement_ids": [
         "paid_leave_marrow_donor_tests"
       ]
@@ -2780,10 +2780,10 @@
     {
       "id": "paid_leave",
       "variant": "multiple_bereavements",
-      "clause": "Art. 51",
+      "clause": "Art. 51 A c. 10",
       "text": 0,
       "page": 133,
-      "quote": "corrispondenti periodi di tre giorni di permesso retribuito",
+      "quote": "il lavoratore ha diritto a corrispondenti periodi di tre giorni di permesso retribuito",
       "requirement_ids": [
         "paid_leave_multiple_bereavements"
       ]
@@ -2791,10 +2791,10 @@
     {
       "id": "paid_leave",
       "variant": "multiple_family_deaths",
-      "clause": "Art. 51 A comma 10",
-      "text": 2,
+      "clause": "Art. 51 A c. 10",
+      "text": 0,
       "page": 133,
-      "quote": "corrispondenti periodi di tre giorni di permesso retribuito",
+      "quote": "il lavoratore ha diritto a corrispondenti periodi di tre giorni di permesso retribuito",
       "requirement_ids": [
         "paid_leave_multiple_family_deaths"
       ]
@@ -2802,10 +2802,10 @@
     {
       "id": "paid_leave",
       "variant": "notice_job_search",
-      "clause": "Art. 69",
+      "clause": "Art. 69 c. 7",
       "text": 0,
       "page": 176,
-      "quote": "permessi per ricerca di nuova occupazione",
+      "quote": "7. Durante il periodo di preavviso l'Azienda concederà al lavoratore permessi per ricerca di nuova occupazione, con decorrenza della retribuzione globale.",
       "requirement_ids": [
         "paid_leave_notice_job_search"
       ]
@@ -2813,10 +2813,10 @@
     {
       "id": "paid_leave",
       "variant": "optional_training_ordinary_pay",
-      "clause": "Art. 42 comma 9",
-      "text": 2,
-      "page": 116,
-      "quote": "con decorrenza dell’ordinaria retribuzione senza diritto alla maggiorazione",
+      "clause": "Art. 42 c. 9",
+      "text": 0,
+      "page": 117,
+      "quote": "le attività formative di carattere non obbligatorio possono collocarsi al di fuori dell'orario di lavoro, con decorrenza dell'ordinaria retribuzione",
       "requirement_ids": [
         "paid_leave_optional_training_ordinary_pay"
       ]
@@ -2857,10 +2857,10 @@
     {
       "id": "paid_leave",
       "variant": "rlssa_12_30_46_hours_by_company_size",
-      "clause": "Art. 63 D commi 9-10",
-      "text": 2,
-      "page": 157,
-      "quote": "12 ore annue di permesso nelle aziende che occupano fino a 5 lavoratori ovvero 30 ore annue",
+      "clause": "Art. 63 D c. 9",
+      "text": 0,
+      "page": 155,
+      "quote": "12 ore annue di permesso",
       "requirement_ids": [
         "paid_leave_rlssa_12_30_46_hours_by_company_size"
       ]
@@ -2868,10 +2868,10 @@
     {
       "id": "paid_leave",
       "variant": "rsu_2016_assoambiente",
-      "clause": "Art. 57 B",
+      "clause": "Art. 57 B c. 1 b",
       "text": 0,
       "page": 139,
-      "quote": "2 ore per il numero dei dipendenti",
+      "quote": "2 ore per il numero dei dipendenti in forza",
       "requirement_ids": [
         "paid_leave_rsu_2016_assoambiente"
       ]
@@ -2879,10 +2879,10 @@
     {
       "id": "paid_leave",
       "variant": "rsu_2016_utilitalia",
-      "clause": "Art. 57 B",
+      "clause": "Art. 57 B c. 1 a",
       "text": 0,
       "page": 138,
-      "quote": "1 ora per il numero dei dipendenti",
+      "quote": "1 ora per il numero dei dipendenti in forza",
       "requirement_ids": [
         "paid_leave_rsu_2016_utilitalia"
       ]
@@ -2890,9 +2890,9 @@
     {
       "id": "paid_leave",
       "variant": "rsu_pool_former_2016_december",
-      "clause": "Art. 57 B comma 1 b",
-      "text": 2,
-      "page": 140,
+      "clause": "Art. 57 B c. 1 b",
+      "text": 0,
+      "page": 139,
       "quote": "2 ore per il numero dei dipendenti in forza",
       "requirement_ids": [
         "paid_leave_rsu_pool_former_2016_december"
@@ -2901,9 +2901,9 @@
     {
       "id": "paid_leave",
       "variant": "rsu_pool_former_2016_july",
-      "clause": "Art. 57 B comma 1 a",
-      "text": 2,
-      "page": 139,
+      "clause": "Art. 57 B c. 1 a",
+      "text": 0,
+      "page": 138,
       "quote": "1 ora per il numero dei dipendenti in forza",
       "requirement_ids": [
         "paid_leave_rsu_pool_former_2016_july"
@@ -2912,7 +2912,7 @@
     {
       "id": "paid_leave",
       "variant": "safety_rep_mandate",
-      "clause": "Art. 63 D",
+      "clause": "Art. 63 D c. 9",
       "text": 0,
       "page": 155,
       "quote": "12 ore annue di permesso",
@@ -2923,10 +2923,10 @@
     {
       "id": "paid_leave",
       "variant": "safety_rep_statutory_duties",
-      "clause": "Art. 63 D",
+      "clause": "Art. 63 D c. 10",
       "text": 0,
       "page": 155,
-      "quote": "aggiuntivi a quelli previsti dal precedente comma 9",
+      "quote": "aggiuntivi a quelli previsti",
       "requirement_ids": [
         "paid_leave_safety_rep_statutory_duties"
       ]
@@ -2934,10 +2934,10 @@
     {
       "id": "paid_leave",
       "variant": "student_exams",
-      "clause": "Art. 41",
+      "clause": "Art. 41 A c. 4",
       "text": 0,
       "page": 113,
-      "quote": "giorni dodici, per esami di licenza media superiore",
+      "quote": "in occasione degli esami, otterranno permessi retribuiti nelle seguenti misure: - giorni tre, per esami di licenza elementare; - giorni sei, per esami di licenza media inferiore; - giorni dodici, per esami di licenza media superiore; - due giorni, per ciascun esame universitario sostenuto.",
       "requirement_ids": [
         "paid_leave_student_exams"
       ]
@@ -2967,10 +2967,10 @@
     {
       "id": "paid_leave",
       "variant": "study_150_hours_assoambiente",
-      "clause": "Appendice B Art. 41",
+      "clause": "Appendice B Art. 41 A c. 5",
       "text": 0,
       "page": 199,
-      "quote": "150 ore procapite all'anno",
+      "quote": "hanno diritto a permessi, con decorrenza della retribuzione globale, nel limite massimo di 150 ore procapite all'anno",
       "requirement_ids": [
         "paid_leave_study_150_hours_assoambiente"
       ]
@@ -2978,10 +2978,10 @@
     {
       "id": "paid_leave",
       "variant": "study_exam_days",
-      "clause": "Art. 41 A comma 4",
-      "text": 2,
-      "page": 112,
-      "quote": "giorni dodici, per esami di licenza media superiore;",
+      "clause": "Art. 41 A c. 4",
+      "text": 0,
+      "page": 113,
+      "quote": "in occasione degli esami, otterranno permessi retribuiti nelle seguenti misure: - giorni tre, per esami di licenza elementare; - giorni sei, per esami di licenza media inferiore; - giorni dodici, per esami di licenza media superiore; - due giorni, per ciascun esame universitario sostenuto.",
       "requirement_ids": [
         "paid_leave_study_exam_days"
       ]
@@ -3000,10 +3000,10 @@
     {
       "id": "paid_leave",
       "variant": "union_assemblies",
-      "clause": "Art. 58",
+      "clause": "Art. 58, 3 c. 1",
       "text": 0,
       "page": 143,
-      "quote": "nei limiti di 10 ore annue pro capite",
+      "quote": "nei limiti di 10 ore annue pro capite per le quali viene corrisposta la retribuzione globale",
       "requirement_ids": [
         "paid_leave_union_assemblies"
       ]
@@ -3011,10 +3011,10 @@
     {
       "id": "paid_leave",
       "variant": "union_directors",
-      "clause": "Art. 57 D",
+      "clause": "Art. 57 D c. 2",
       "text": 0,
       "page": 140,
-      "quote": "72 ore nelle aziende da 16 a 200 dipendenti",
+      "quote": "- 72 ore nelle aziende da 16 a 200 dipendenti; - 108 ore nelle aziende da 201 a 1000 dipendenti; - 165 ore nelle aziende da 1001 dipendenti no a 3000; - 198 ore nelle aziende da 3001 dipendenti in poi.",
       "requirement_ids": [
         "paid_leave_union_directors"
       ]
@@ -3022,10 +3022,10 @@
     {
       "id": "paid_leave",
       "variant": "union_full_time_release",
-      "clause": "Art. 57 E",
+      "clause": "Art. 57 E cc. 4 e 6",
       "text": 0,
       "page": 141,
-      "quote": "con corresponsione della retribuzione globale",
+      "quote": "4. L'aspettativa retribuita per motivi sindacali è attribuita e fruita, con corresponsione della retribuzione globale, per periodi continuativi di durata non inferiore al mese29 e non superiore a 11 mesi nell'anno civile riferiti al medesimo dipendente.",
       "requirement_ids": [
         "paid_leave_union_full_time_release"
       ]
@@ -3033,10 +3033,10 @@
     {
       "id": "paid_leave",
       "variant": "union_governing_bodies_72_to_198_hours",
-      "clause": "Art. 57 D comma 2",
-      "text": 2,
-      "page": 141,
-      "quote": "72 ore nelle aziende da 16 a 200 dipendenti;",
+      "clause": "Art. 57 D c. 2",
+      "text": 0,
+      "page": 140,
+      "quote": "- 72 ore nelle aziende da 16 a 200 dipendenti; - 108 ore nelle aziende da 201 a 1000 dipendenti; - 165 ore nelle aziende da 1001 dipendenti no a 3000; - 198 ore nelle aziende da 3001 dipendenti in poi.",
       "requirement_ids": [
         "paid_leave_union_governing_bodies_72_to_198_hours"
       ]
@@ -3044,10 +3044,10 @@
     {
       "id": "paid_leave",
       "variant": "union_meetings_ten_hours",
-      "clause": "Art. 58 punto 3",
-      "text": 2,
-      "page": 144,
-      "quote": "10 ore annue pro capite per le quali viene corrisposta la retribuzione globale",
+      "clause": "Art. 58, 3 c. 1",
+      "text": 0,
+      "page": 143,
+      "quote": "nei limiti di 10 ore annue pro capite per le quali viene corrisposta la retribuzione globale",
       "requirement_ids": [
         "paid_leave_union_meetings_ten_hours"
       ]
@@ -3055,10 +3055,10 @@
     {
       "id": "paid_leave",
       "variant": "union_officers_assoambiente",
-      "clause": "Art. 57 C",
+      "clause": "Art. 57 C c. 1 b",
       "text": 0,
       "page": 139,
-      "quote": "5 ore per il numero dei dipendenti",
+      "quote": "5 ore per il numero dei dipendenti in forza",
       "requirement_ids": [
         "paid_leave_union_officers_assoambiente"
       ]
@@ -3066,9 +3066,9 @@
     {
       "id": "paid_leave",
       "variant": "union_officers_december_2016_pool",
-      "clause": "Art. 57 C comma 1 b",
-      "text": 2,
-      "page": 140,
+      "clause": "Art. 57 C c. 1 b",
+      "text": 0,
+      "page": 139,
       "quote": "5 ore per il numero dei dipendenti in forza",
       "requirement_ids": [
         "paid_leave_union_officers_december_2016_pool"
@@ -3077,9 +3077,9 @@
     {
       "id": "paid_leave",
       "variant": "union_officers_july_2016_pool",
-      "clause": "Art. 57 C comma 1 a",
-      "text": 2,
-      "page": 140,
+      "clause": "Art. 57 C c. 1 a",
+      "text": 0,
+      "page": 139,
       "quote": "5 ore e 30 minuti per il numero dei dipendenti in forza",
       "requirement_ids": [
         "paid_leave_union_officers_july_2016_pool"
@@ -3088,10 +3088,10 @@
     {
       "id": "paid_leave",
       "variant": "union_officers_utilitalia",
-      "clause": "Art. 57 C",
+      "clause": "Art. 57 C c. 1 a",
       "text": 0,
       "page": 139,
-      "quote": "5 ore e 30 minuti per il numero dei",
+      "quote": "5 ore e 30 minuti per il numero dei dipendenti in forza",
       "requirement_ids": [
         "paid_leave_union_officers_utilitalia"
       ]
@@ -3099,10 +3099,10 @@
     {
       "id": "paid_leave",
       "variant": "union_secondment_global_pay",
-      "clause": "Art. 57 E comma 4",
-      "text": 2,
-      "page": 142,
-      "quote": "con corresponsione della retribuzione globale",
+      "clause": "Art. 57 E cc. 4 e 6",
+      "text": 0,
+      "page": 141,
+      "quote": "4. L'aspettativa retribuita per motivi sindacali è attribuita e fruita, con corresponsione della retribuzione globale, per periodi continuativi di durata non inferiore al mese29 e non superiore a 11 mesi nell'anno civile riferiti al medesimo dipendente.",
       "requirement_ids": [
         "paid_leave_union_secondment_global_pay"
       ]
@@ -3110,10 +3110,10 @@
     {
       "id": "paid_leave",
       "variant": "university_exams_assoambiente",
-      "clause": "Appendice B Art. 41",
+      "clause": "Appendice B Art. 41 A c. 3",
       "text": 0,
       "page": 199,
-      "quote": "due permessi giornalieri",
+      "quote": "3. I lavoratori studenti che devono sostenere prove di esame presso facoltà universitarie hanno diritto per ogni esame a due permessi giornalieri, con decorrenza della retribuzione globale,",
       "requirement_ids": [
         "paid_leave_university_exams_assoambiente"
       ]
@@ -3121,10 +3121,10 @@
     {
       "id": "paid_leave",
       "variant": "voluntary_training",
-      "clause": "Art. 42",
+      "clause": "Art. 42 c. 9",
       "text": 0,
       "page": 117,
-      "quote": "con decorrenza dell'ordinaria retribuzione",
+      "quote": "le attività formative di carattere non obbligatorio possono collocarsi al di fuori dell'orario di lavoro, con decorrenza dell'ordinaria retribuzione",
       "requirement_ids": [
         "paid_leave_voluntary_training"
       ]
@@ -3143,10 +3143,10 @@
     {
       "id": "part_time",
       "variant": "elastic_20_percent",
-      "clause": "Art. 10 comma 12",
-      "text": 2,
-      "page": 37,
-      "quote": "della retribuzione globale maggiorata del 20%, comprensivo",
+      "clause": "Art. 10 c. 12",
+      "text": 0,
+      "page": 28,
+      "quote": "12. Per le sole ore prestate a seguito dell'esercizio della variazione o della modi ca disposte dall'azienda ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati nell'atto di instaurazione del rapporto a tempo parziale (ovvero di trasformazione del rapporto di lavoro da tempo pieno a tempo parziale, ovvero di modi ca degli stessi), compete al lavoratore la corresponsione della quota oraria - determinata ai sensi dell'art. 28 del presente CCNL - della retribuzione globale maggiorata del 20%",
       "requirement_ids": [
         "part_time_elastic_20_percent"
       ]
@@ -3157,7 +3157,7 @@
       "clause": "Art. 10 c. 12",
       "text": 0,
       "page": 28,
-      "quote": "retribuzione globale maggiorata del 20%",
+      "quote": "12. Per le sole ore prestate a seguito dell'esercizio della variazione o della modi ca disposte dall'azienda ai sensi del comma precedente, al di fuori degli orari o degli schemi concordati nell'atto di instaurazione del rapporto a tempo parziale (ovvero di trasformazione del rapporto di lavoro da tempo pieno a tempo parziale, ovvero di modi ca degli stessi), compete al lavoratore la corresponsione della quota oraria - determinata ai sensi dell'art. 28 del presente CCNL - della retribuzione globale maggiorata del 20%",
       "requirement_ids": [
         "part_time_elastic_hours"
       ]
@@ -3212,7 +3212,7 @@
       "clause": "Art. 10 c. 19",
       "text": 0,
       "page": 29,
-      "quote": "maggiorata del 30%, comprensivo",
+      "quote": "prestazioni di lavoro supplementare effettuate oltre tale limite, si darà luogo alla corresponsione della quota oraria - determinata ai sensi dell'art. 28 del presente CCNL - della retribuzione globale maggiorata del 30%",
       "requirement_ids": [
         "part_time_supplemental_over_40"
       ]
@@ -3223,7 +3223,7 @@
       "clause": "Art. 10 c. 19",
       "text": 0,
       "page": 29,
-      "quote": "maggiorata del 13%, comprensivo",
+      "quote": "19. Per le prestazioni di lavoro supplementare effettuate entro il limite massimo complessivo annuale di ore pro capite pari al 40% della prestazione concordata, si darà luogo alla corresponsione della quota oraria - determinata ai sensi dell'art. 28 del presente CCNL - della retribuzione globale maggiorata del 13%",
       "requirement_ids": [
         "part_time_supplemental_under_40"
       ]
@@ -3231,10 +3231,10 @@
     {
       "id": "part_time",
       "variant": "supplementary_over_40",
-      "clause": "Art. 10 comma 19",
-      "text": 2,
-      "page": 38,
-      "quote": "della retribuzione globale maggiorata del 30%, comprensivo",
+      "clause": "Art. 10 c. 19",
+      "text": 0,
+      "page": 29,
+      "quote": "prestazioni di lavoro supplementare effettuate oltre tale limite, si darà luogo alla corresponsione della quota oraria - determinata ai sensi dell'art. 28 del presente CCNL - della retribuzione globale maggiorata del 30%",
       "requirement_ids": [
         "part_time_supplementary_over_40"
       ]
@@ -3242,10 +3242,10 @@
     {
       "id": "part_time",
       "variant": "supplementary_under_40",
-      "clause": "Art. 10 comma 19",
-      "text": 2,
-      "page": 38,
-      "quote": "della retribuzione globale maggiorata del 13%, comprensivo dell’incidenza sugli istituti",
+      "clause": "Art. 10 c. 19",
+      "text": 0,
+      "page": 29,
+      "quote": "19. Per le prestazioni di lavoro supplementare effettuate entro il limite massimo complessivo annuale di ore pro capite pari al 40% della prestazione concordata, si darà luogo alla corresponsione della quota oraria - determinata ai sensi dell'art. 28 del presente CCNL - della retribuzione globale maggiorata del 13%",
       "requirement_ids": [
         "part_time_supplementary_under_40"
       ]
@@ -3396,10 +3396,10 @@
     {
       "id": "relocation_allowance",
       "variant": "family",
-      "clause": "Art. 34",
+      "clause": "Art. 34 A c. 4",
       "text": 0,
       "page": 110,
-      "quote": "pari ad una mensilità di retribuzione globale",
+      "quote": "al dipendente viene corrisposta una somma, a carattere di elargizione una tantum, pari ad una mensilità di retribuzione globale, maggiorata di 1/5 per ogni familiare a carico che si trasferisca con lui.",
       "requirement_ids": [
         "relocation_allowance_family"
       ]
@@ -3407,10 +3407,10 @@
     {
       "id": "relocation_allowance",
       "variant": "transfer_100km_family",
-      "clause": "Art. 34 A comma 4",
-      "text": 2,
-      "page": 108,
-      "quote": "pari ad una mensilità di retribuzione globale, maggiorata di 1/5 per ogni",
+      "clause": "Art. 34 A c. 4",
+      "text": 0,
+      "page": 110,
+      "quote": "al dipendente viene corrisposta una somma, a carattere di elargizione una tantum, pari ad una mensilità di retribuzione globale, maggiorata di 1/5 per ogni familiare a carico che si trasferisca con lui.",
       "requirement_ids": [
         "relocation_allowance_transfer_100km_family"
       ]
@@ -3418,10 +3418,10 @@
     {
       "id": "role_allowance",
       "variant": "quadri",
-      "clause": "Art. 15",
+      "clause": "Art. 15, Quadri, c. 8",
       "text": 0,
       "page": 63,
-      "quote": "un'indennità di funzione di euro 135,00, erogata",
+      "quote": "8. Dalla data del 1º novembre 2010, viene attribuita un'indennità di funzione di euro 135,00, erogata per 14 mensilità",
       "requirement_ids": [
         "role_allowance_quadri"
       ]
@@ -4906,7 +4906,7 @@
       "clause": "Art. 5 c. 12",
       "text": 0,
       "page": 19,
-      "quote": "sussistono tra le parti tutti i diritti e gli obblighi del presente contratto, salvo quanto diversamente",
+      "quote": "12. Per quanto riguarda la corresponsione dei ratei di 13ma, 14ma mensilità, ferie e T.F.R., sia che la risoluzione del rapporto di lavoro avvenga per dimissioni sia per recesso da parte dell'azienda, le frazioni di mese pari o superiori a 15 giorni di calendario sono considerate come mese intero,",
       "requirement_ids": [
         "termination_tfr_probation"
       ]
@@ -5244,10 +5244,10 @@
     {
       "id": "union_dues",
       "variant": "monthly_deduction",
-      "clause": "Art. 58",
+      "clause": "Art. 58, 2 c. 2",
       "text": 0,
       "page": 143,
-      "quote": "1% della retribuzione base parametrale per quattordici mensilità",
+      "quote": "La sua misura è confermata nel valore dell'1% della retribuzione base parametrale per quattordici mensilità.",
       "requirement_ids": [
         "union_dues_monthly_deduction"
       ]
@@ -5255,10 +5255,10 @@
     {
       "id": "union_dues",
       "variant": "one_percent_base_fourteen_months",
-      "clause": "Art. 58 punto 2",
-      "text": 2,
-      "page": 144,
-      "quote": "dell’1% della retribuzione base parametrale per quattordici mensilità.",
+      "clause": "Art. 58, 2 c. 2",
+      "text": 0,
+      "page": 143,
+      "quote": "La sua misura è confermata nel valore dell'1% della retribuzione base parametrale per quattordici mensilità.",
       "requirement_ids": [
         "union_dues_one_percent_base_fourteen_months"
       ]
@@ -5266,10 +5266,10 @@
     {
       "id": "union_election_pay",
       "variant": "election_commission",
-      "clause": "Allegato 8 art. 5 comma 6",
+      "clause": "Allegato 8 Art. 5 c. 6",
       "text": 0,
       "page": 283,
-      "quote": "I componenti della Commissione elettorale hanno diritto alla corresponsione della retribuzione",
+      "quote": "6. I componenti della Commissione elettorale hanno diritto alla corresponsione della retribuzione globale per il tempo strettamente necessario allo svolgimento delle attività di competenza.",
       "requirement_ids": [
         "union_election_pay_election_commission"
       ]
@@ -5277,10 +5277,10 @@
     {
       "id": "union_election_pay",
       "variant": "polling_staff",
-      "clause": "Allegato 8 art. 8 comma 3",
+      "clause": "Allegato 8 Art. 8 c. 3",
       "text": 0,
       "page": 284,
-      "quote": "Per i Presidenti e per gli scrutatori, la durata delle operazioni elettorali, comprendente il giorno",
+      "quote": "3. Per i Presidenti e per gli scrutatori, la durata delle operazioni elettorali, comprendente il giorno antecedente alla votazione e quello successivo alla chiusura dei seggi, dà luogo alla corresponsione della retribuzione globale.",
       "requirement_ids": [
         "union_election_pay_polling_staff"
       ]
@@ -5720,7 +5720,7 @@
       "clause": "Art. 17",
       "text": 0,
       "page": 76,
-      "quote": "una pausa di 20 minuti, con decorrenza della retribuzione globale",
+      "quote": "ad una pausa di 20 minuti, con decorrenza della retribuzione globale",
       "requirement_ids": [
         "working_hours_continuous_shift_break"
       ]

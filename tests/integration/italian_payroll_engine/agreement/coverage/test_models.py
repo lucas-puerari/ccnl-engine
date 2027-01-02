@@ -51,6 +51,9 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     ("noleggio-autobus-conducente-anav", _NOT_APPLICABLE, date(2025, 7, 1)): 11,
     # Art. G37 ter: the DPI contribution from 1 July 2025.
     ("trasporto-aereo-assaeroporti", _NOT_APPLICABLE, date(2025, 7, 1)): 11,
+    # Agreement of 9 December 2025, D n. 3 c: the ad personam of Q and A1 starts
+    # with the new scale of 1 February 2026.
+    ("igiene-ambientale-utilitalia", _NOT_APPLICABLE, date(2026, 2, 1)): 2,
     # Art. 47: the ETDR of the educatori D1 from 1 January 2025.
     ("cooperative-sociali", _NOT_APPLICABLE, date(2025, 1, 1)): 1,
     # Art. 66 CCNL 23.1.2024: the specificità sanitaria from 1 January 2022.
