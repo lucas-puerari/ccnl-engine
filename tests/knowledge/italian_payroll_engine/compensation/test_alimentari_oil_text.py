@@ -246,3 +246,28 @@ def test_an_apprentice_climbs_to_level_7(months: int, gross: str) -> None:
         months, training_ends_on=date(2028, 12, 31), hired_on_unemployment_benefit=False
     )
     assert _run(contract=apprentice).period_gross == Decimal(gross)
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_notice_of_the_intermedi_and_operai() -> None:
+    """P. 286, II: levels 5 and 7, 4 and 7 years; p. 150, III: 12 and 20 days."""
+    rules = load_ccnl(_ID).work_rules
+    assert rules is not None
+    notice = rules.subsector_rules[_OIL].notice
+    assert notice is not None
+    assert [
+        (b.levels, b.up_to_months, b.days)
+        for b in notice.bands
+        if b.roles == ("intermedio",)
+    ] == [
+        (("OL5",), 48, 30),
+        (("OL5",), 84, 55),
+        (("OL5",), None, 70),
+        (("OL7",), 48, 15),
+        (("OL7",), 84, 30),
+        (("OL7",), None, 45),
+    ]
+    assert [(b.up_to_months, b.days) for b in notice.bands if _O in b.categories] == [
+        (48, 12),
+        (None, 20),
+    ]

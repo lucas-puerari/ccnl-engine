@@ -1,0 +1,190 @@
+"""Cash handling and the sales staff of the Alimentari.
+
+CCNL of 1 March 2024 (sha256
+11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c, PDF pages):
+Art. 56 (p. 126), Annex 5 (p. 297) and the protocol of the viaggiatori o
+piazzisti, Arts. 6, 10 and 13 (pp. 168-174), whose I category is level 2 and
+whose II category is level 3.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
+    TerminationCause,
+    WorkerCategory,
+)
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+
+_ID = "alimentari-federalimentare"
+_O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
+_SALES = ("sales_representative", "travelling_salesperson")
+_MARCH = PayrollRun.regular(2026, 3)
+_THIRTEENTH = PayrollRun.thirteenth(2026, 12)
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("level", "category", "subsector", "role", "run", "amount"),
+    [
+        ("3", _I, "carni", "maneggio_denaro", _MARCH, ["146.19"]),
+        ("3", _I, "carni", "maneggio_denaro", _THIRTEENTH, ["146.19"]),
+        ("3", _O, "carni", "maneggio_denaro", _MARCH, []),
+        ("3", _O, "avicoli", "maneggio_denaro_avicoli", _MARCH, ["146.19"]),
+        ("2", _I, "carni", "maneggio_denaro_vendita", _MARCH, ["163.69"]),
+        ("3", _I, "carni", "maneggio_denaro_vendita", _MARCH, ["135.75"]),
+        ("2", _I, "carni", "maneggio_denaro_vendita", _THIRTEENTH, []),
+        ("5", _O, "saccarifero", "maneggio_denaro", _MARCH, ["92.14"]),
+    ],
+    ids=[
+        "clerk",
+        "clerk-thirteenth",
+        "operaio",
+        "poultry-operaio",
+        "sales-first-category",
+        "sales-second-category",
+        "sales-thirteenth",
+        "sugar",
+    ],
+)
+def test_the_cash_handling_allowance(
+    level: str,
+    category: WorkerCategory,
+    subsector: str,
+    role: str,
+    run: PayrollRun,
+    amount: list[str],
+) -> None:
+    """7% of minimo and contingenza for the clerks, 6.5% in sales, 5% in sugar.
+
+    Level 3: 1566.16 + 522.32 = 2088.48, 7% is 146.19 and 6.5% is 135.75.
+    Level 2: 1987.80 + 530.51 = 2518.31, 6.5% is 163.69, "per dodici
+    mensilità".  Sugar level 5 (p. 220): 1325.21 + 517.65 = 1842.86, 5% is
+    92.14, the fixed production premium left out (p. 212).
+    """
+    result = commercio_run(
+        run=run,
+        payment_date=date(2026, run.month, 27),
+        ccnl_id=_ID,
+        level_code=level,
+        category=category,
+        roles=frozenset({role}),
+        employer=EmployerProfile(
+            headcount=Headcount(50), subsector=subsector, second_level_premium=True
+        ),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert [i.amount for i in result.pay_items if "MANEGGIO_DENARO" in i.item_id] == [
+        Decimal(a) for a in amount
+    ]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("category", "amount"), [(_O, "26.50"), (_I, "39.76")], ids=["operaio", "impiegato"]
+)
+def test_the_zone_increase_of_the_sugar_industry(
+    category: WorkerCategory, amount: str
+) -> None:
+    """Punto 26, pp. 230-231: 2% and 3% of the minimo of level 5, 1325.21."""
+    result = commercio_run(
+        ccnl_id=_ID,
+        level_code="5",
+        category=category,
+        roles=frozenset({"sugar_zone_genova_milano_roma"}),
+        employer=EmployerProfile(
+            headcount=Headcount(50), subsector="saccarifero", second_level_premium=True
+        ),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert [
+        i.amount for i in result.pay_items if "MAGGIORAZIONE_ZONA" in i.item_id
+    ] == [Decimal(amount)]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize("role", _SALES)
+@pytest.mark.parametrize(
+    ("months", "earlier_days", "rate", "beyond"),
+    [
+        (60, 151, "1", False),
+        (60, 152, "0.50", False),
+        (60, 242, "0.50", False),
+        (60, 243, None, True),
+        (84, 182, "1", False),
+        (84, 183, "0.50", False),
+        (84, 364, "0.50", False),
+        (84, 365, None, True),
+    ],
+)
+def test_the_sickness_pay_of_the_sales_staff(
+    role: str, months: int, earlier_days: int, rate: str | None, beyond: bool
+) -> None:
+    """Art. 10, p. 171: 5 whole and 3 half months to six years, then 6 and 6.
+
+    A month is a twelfth of 365 days: 152, 243 and 183 days.
+    """
+    rules = load_ccnl(_ID).work_rules
+    assert rules is not None
+    sick = rules.sickness_rules_by_role[role]
+    assert sick.cumulation is not None
+    new = SicknessEpisode("new", date(2026, 3, 2), date(2026, 3, 11))
+    last = date(2026, 2, 27)
+    earlier = SicknessEpisode(
+        "earlier", date.fromordinal(last.toordinal() - earlier_days + 1), last
+    )
+    worker = SicknessWorker(
+        seniority=SeniorityFact(months, new.started_on, SenioritySource.PAYSLIP)
+    )
+    treatment = CumulativeTreatment(sick, sick.cumulation, new, (earlier,), worker)
+    day = treatment.day(1, new.started_on)
+    assert day.beyond_comporto is beyond
+    if rate is not None:
+        assert day.rate == Decimal(rate)
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize("role", _SALES)
+@pytest.mark.parametrize("subsector", [None, "birra_malto", "avicoli", "saccarifero"])
+def test_the_notice_of_the_sales_staff(role: str, subsector: str | None) -> None:
+    """Art. 13, p. 174: terms at 5 and 10 years; "ridotti alla metà" on resignation."""
+    rules = load_ccnl(_ID).work_rules
+    assert rules is not None
+    notice = (
+        rules.notice if subsector is None else rules.subsector_rules[subsector].notice
+    )
+    assert notice is not None
+    table = {
+        ("2", TerminationCause.DISMISSAL): ((1, 0), (0, 45), (2, 15)),
+        ("2", TerminationCause.RESIGNATION): ((0, 15), (0, 22), (1, 7)),
+        ("3", TerminationCause.DISMISSAL): ((0, 15), (0, 30), (0, 60)),
+        ("3", TerminationCause.RESIGNATION): ((0, 7), (0, 15), (0, 30)),
+    }
+    for (level, cause), terms in table.items():
+        override = notice.level_override(level, frozenset({role}))
+        assert override is not None
+        found = [
+            notice.band(override.table_level, cause, months, _I, part_month=True)
+            for months in (59, 60, 119, 120)  # and some days
+        ]
+        assert [(b.months or 0, b.days or 0) for b in found if b] == [
+            terms[0],
+            terms[1],
+            terms[1],
+            terms[2],
+        ], (level, cause)
+        assert notice.level_override(level, frozenset()) is None

@@ -116,7 +116,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-federalimentare",
       "ruleset_version": "2026.2",
-      "source_hash": "2a5a6d8eb01ffccebffe2ae8f89f1d69bfc0e08cdec52c4a1a91876c35489b8d",
+      "source_hash": "fcaa5057fe6a3350d71bf363546612f1d488353b1d2ca750b01b557d773cf4e5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/alimentari-federalimentare.json.gz"
@@ -2538,7 +2538,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "c90267c46b37003378f060a4540e511e19c0530210ddb678bb21d241801b431e",
+      "source_hash": "d1271bf50db61facf993a57ef5819853997cf14a2ca6a5155be7a3c62a553f8d",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/alimentari-federalimentare.json.gz",

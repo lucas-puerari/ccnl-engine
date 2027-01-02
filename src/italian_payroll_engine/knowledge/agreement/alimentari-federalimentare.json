@@ -53,7 +53,7 @@
       },
       {
         "kind": "info",
-        "text": "CONTINGENCY ALLOWANCE: the amounts frozen at 1 November 1991 of Art. 52: 1S=545.72, 1=538.70, 2=530.51, 3A=525.83, 3=522.32, 4=519.99, 5=517.65, 6=515.31. The oleario-margariniero categories 1-10 and the viaggiatori o piazzisti tables are outside the 8 modelled levels. So is the element of Art. 51 bis of the sector olio e margarina, which has a table of its own (47.17 EUR at category 1 to 21.74 at category 10 from 1 January 2023)."
+        "text": "CONTINGENCY ALLOWANCE: the amounts frozen at 1 November 1991 of Art. 52: 1S=545.72, 1=538.70, 2=530.51, 3A=525.83, 3=522.32, 4=519.99, 5=517.65, 6=515.31. The I and II category of the viaggiatori o piazzisti are levels 2 and 3, with the roles sales_representative or travelling_salesperson."
       },
       {
         "kind": "info",
@@ -77,7 +77,7 @@
       },
       {
         "kind": "info",
-        "text": "HEALTH AND BILATERAL FUNDS (artt. 74 bis-quinquies, pp. 155-158): FASA EUR 12 (16 from 2025) for the permanent workers and the fixed terms of at least nine months in the calendar year, Cassa maternità EUR 3.50 (4.50), Cassa rischio vita EUR 30 a year and bilateralità EUR 2 (2.50) a month are modelled, with the EDR of EUR 20 of an employer outside the bilateralità, and the reduced bilateralità of EUR 1.50 (2.00 from 2025) of a company with better union-leave terms (fund bilateralita_aspettativa_sindacale). From 1 June 2029 the worker's optional EUR 2 a month to FASA, without which the enrolment and the company contribution end (art. 74 quater), is modelled: Employment.fund_opt_ins."
+        "text": "HEALTH AND BILATERAL FUNDS (artt. 74 bis-quinquies, pp. 155-158): FASA EUR 12 (16 from 2025) for the permanent workers and the fixed terms of at least nine months in the calendar year, Cassa maternità EUR 3.50 (4.50), Cassa rischio vita EUR 30 a year and bilateralità EUR 2 (2.50) a month are modelled, with the EDR of EUR 20 of an employer outside the bilateralità (not paid to a fixed term of fewer than nine months, whom no fund covers, although art. 74 bis grants it to each worker), and the reduced bilateralità of EUR 1.50 (2.00 from 2025) of a company with better union-leave terms (fund bilateralita_aspettativa_sindacale). From 1 June 2029 the worker's optional EUR 2 a month to FASA, without which the enrolment and the company contribution end (art. 74 quater), is modelled: Employment.fund_opt_ins."
       },
       {
         "kind": "info",
@@ -94,6 +94,14 @@
       {
         "kind": "info",
         "text": "Sugar-industry supplementary rule 25 (PDF p. 230): the once-only award at 25 uninterrupted years, one normal month for the impiegati and 200 normal hours over 174 (punto 14, PDF p. 212) for the operai, and the ratei of 7 and 8 hours a whole year when the employment ends before by death or permanent incapacity (EmploymentPeriod.permanent_incapacity), are modelled for the sugar branch. The uninterrupted company or group service, with the conventional seniority of a direct sugar-sector transfer the dichiarazione aggiuntiva extends to the award, is EmploymentPeriod.uninterrupted_service_started_on."
+      },
+      {
+        "kind": "info",
+        "text": "OIL AND MARGARINE (sub-sector olio_margarina): the ten categories are the levels OL1 to OL10 from 1 September 2024, with their own steps, divisor 175, notice, overtime and apprenticeship. Not modelled: the quattordicesima of 35% and 50% in firms of up to 10 and 40 permanent staff (the engine pays it whole), the 46% of the continuous night shift, the sum of shift and Sunday or holiday premiums, the 30% over 2024 hours a year, and the annual leave and hour reductions of the sector."
+      },
+      {
+        "kind": "info",
+        "text": "SUGAR (sub-sector saccarifero, with the role sugar_industry for the steps, the award and the higher duties): the fixed production premium, divisor 174, premiums, leave, notice of the operai and sickness of the clerks are modelled. Not modelled: the quattordicesima at 226 hours (the engine pays one month of 174 hours), the 80% for a call from home, the 10% of the night guards, the 20% of flexible hours and the extra hours of three-shift workers."
       }
     ]
   },
@@ -1457,6 +1465,101 @@
               "review_id": "2026-12-23-ai-second-level-element"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_AVICOLI",
+          "description": "Indennità di maneggio denaro degli operai delle specie avicole, Art. 56 e Allegato 5",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_avicoli",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 297",
+              "section": "Art. 56; Allegato 5",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza. [Allegato 5] conformemente a quanto già stabilito dal precedente contratto per l’industria della macellazione e lavorazione delle specie avicole, l’indennità maneggio denaro spetta a tutti i dipendenti indipendentemente dalla qualifica"
+            },
+            "transformation": "The same 7% for the operai of the poultry industry, whom Annex 5 adds: the caller states the role 'maneggio_denaro_avicoli'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "operaio"
+          ]
         }
       ],
       "provenance": {
@@ -1896,6 +1999,101 @@
               "review_id": "2026-12-23-ai-second-level-element"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_AVICOLI",
+          "description": "Indennità di maneggio denaro degli operai delle specie avicole, Art. 56 e Allegato 5",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_avicoli",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 297",
+              "section": "Art. 56; Allegato 5",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza. [Allegato 5] conformemente a quanto già stabilito dal precedente contratto per l’industria della macellazione e lavorazione delle specie avicole, l’indennità maneggio denaro spetta a tutti i dipendenti indipendentemente dalla qualifica"
+            },
+            "transformation": "The same 7% for the operai of the poultry industry, whom Annex 5 adds: the caller states the role 'maneggio_denaro_avicoli'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "operaio"
+          ]
         }
       ],
       "provenance": {
@@ -2335,6 +2533,101 @@
               "review_id": "2026-12-23-ai-second-level-element"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_AVICOLI",
+          "description": "Indennità di maneggio denaro degli operai delle specie avicole, Art. 56 e Allegato 5",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_avicoli",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 297",
+              "section": "Art. 56; Allegato 5",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza. [Allegato 5] conformemente a quanto già stabilito dal precedente contratto per l’industria della macellazione e lavorazione delle specie avicole, l’indennità maneggio denaro spetta a tutti i dipendenti indipendentemente dalla qualifica"
+            },
+            "transformation": "The same 7% for the operai of the poultry industry, whom Annex 5 adds: the caller states the role 'maneggio_denaro_avicoli'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "operaio"
+          ]
         }
       ],
       "provenance": {
@@ -2775,6 +3068,146 @@
               "review_id": "2026-12-23-ai-second-level-element"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_AVICOLI",
+          "description": "Indennità di maneggio denaro degli operai delle specie avicole, Art. 56 e Allegato 5",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_avicoli",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 297",
+              "section": "Art. 56; Allegato 5",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza. [Allegato 5] conformemente a quanto già stabilito dal precedente contratto per l’industria della macellazione e lavorazione delle specie avicole, l’indennità maneggio denaro spetta a tutti i dipendenti indipendentemente dalla qualifica"
+            },
+            "transformation": "The same 7% for the operai of the poultry industry, whom Annex 5 adds: the caller states the role 'maneggio_denaro_avicoli'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_VVPP",
+          "description": "Indennità di maneggio denaro dei viaggiatori o piazzisti, Protocollo Art. 6",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_vendita",
+          "uncommon_role": true,
+          "percentage_rate": "0.065",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "168",
+              "section": "Protocollo viaggiatori o piazzisti, Art. 6",
+              "quote": "ha diritto ad una indennità pari al 6,50% dei rispettivi minimi tabellari mensili e dell’indennità di contingenza. Detti importi saranno corrisposti, a ragione della natura specifica dell’indennità, per dodici mensilità."
+            },
+            "transformation": "6.50% of the minimo and the contingenza on 12 months, out of the 13th and the 14th. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro_vendita'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -3214,6 +3647,101 @@
               "review_id": "2026-12-23-ai-second-level-element"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_AVICOLI",
+          "description": "Indennità di maneggio denaro degli operai delle specie avicole, Art. 56 e Allegato 5",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_avicoli",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 297",
+              "section": "Art. 56; Allegato 5",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza. [Allegato 5] conformemente a quanto già stabilito dal precedente contratto per l’industria della macellazione e lavorazione delle specie avicole, l’indennità maneggio denaro spetta a tutti i dipendenti indipendentemente dalla qualifica"
+            },
+            "transformation": "The same 7% for the operai of the poultry industry, whom Annex 5 adds: the caller states the role 'maneggio_denaro_avicoli'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "operaio"
+          ]
         }
       ],
       "provenance": {
@@ -3654,6 +4182,146 @@
               "review_id": "2026-12-23-ai-second-level-element"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_AVICOLI",
+          "description": "Indennità di maneggio denaro degli operai delle specie avicole, Art. 56 e Allegato 5",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_avicoli",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 297",
+              "section": "Art. 56; Allegato 5",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza. [Allegato 5] conformemente a quanto già stabilito dal precedente contratto per l’industria della macellazione e lavorazione delle specie avicole, l’indennità maneggio denaro spetta a tutti i dipendenti indipendentemente dalla qualifica"
+            },
+            "transformation": "The same 7% for the operai of the poultry industry, whom Annex 5 adds: the caller states the role 'maneggio_denaro_avicoli'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "operaio"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_VVPP",
+          "description": "Indennità di maneggio denaro dei viaggiatori o piazzisti, Protocollo Art. 6",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_vendita",
+          "uncommon_role": true,
+          "percentage_rate": "0.065",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "168",
+              "section": "Protocollo viaggiatori o piazzisti, Art. 6",
+              "quote": "ha diritto ad una indennità pari al 6,50% dei rispettivi minimi tabellari mensili e dell’indennità di contingenza. Detti importi saranno corrisposti, a ragione della natura specifica dell’indennità, per dodici mensilità."
+            },
+            "transformation": "6.50% of the minimo and the contingenza on 12 months, out of the 13th and the 14th. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro_vendita'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "months_per_year": 12
         }
       ],
       "provenance": {
@@ -4093,6 +4761,101 @@
               "review_id": "2026-12-23-ai-second-level-element"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_AVICOLI",
+          "description": "Indennità di maneggio denaro degli operai delle specie avicole, Art. 56 e Allegato 5",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_avicoli",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 297",
+              "section": "Art. 56; Allegato 5",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza. [Allegato 5] conformemente a quanto già stabilito dal precedente contratto per l’industria della macellazione e lavorazione delle specie avicole, l’indennità maneggio denaro spetta a tutti i dipendenti indipendentemente dalla qualifica"
+            },
+            "transformation": "The same 7% for the operai of the poultry industry, whom Annex 5 adds: the caller states the role 'maneggio_denaro_avicoli'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "operaio"
+          ]
         }
       ],
       "provenance": {
@@ -4572,6 +5335,101 @@
               "review_id": "2026-12-23-ai-second-level-element"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro degli impiegati, Art. 56",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 123",
+              "section": "Art. 56; Art. 54",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza."
+            },
+            "transformation": "7% of the minimo and the contingenza, individual elements and steps out. DECLARED READING: the 13th and the 14th are 'pari alla retribuzione mensile di fatto percepita dal lavoratore' (Art. 54) and hold it. Listed in the TFR base (Art. 73). The caller states the role 'maneggio_denaro'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "code": "MANEGGIO_DENARO_AVICOLI",
+          "description": "Indennità di maneggio denaro degli operai delle specie avicole, Art. 56 e Allegato 5",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro_avicoli",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "126, 297",
+              "section": "Art. 56; Allegato 5",
+              "quote": "L’impiegato la cui mansione normale e continuativa consiste nel maneggio di denaro per pagamenti e riscossioni, con responsabilità per errori, anche finanziaria, ha diritto ad una particolare indennità mensile pari al 7 per cento del minimo tabellare di livello di appartenenza e dell’ex indennità di contingenza. [Allegato 5] conformemente a quanto già stabilito dal precedente contratto per l’industria della macellazione e lavorazione delle specie avicole, l’indennità maneggio denaro spetta a tutti i dipendenti indipendentemente dalla qualifica"
+            },
+            "transformation": "The same 7% for the operai of the poultry industry, whom Annex 5 adds: the caller states the role 'maneggio_denaro_avicoli'.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "operaio"
+          ]
         }
       ],
       "category": "quadro",
@@ -8664,7 +9522,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "2a5a6d8eb01ffccebffe2ae8f89f1d69bfc0e08cdec52c4a1a91876c35489b8d",
+    "source_hash": "fcaa5057fe6a3350d71bf363546612f1d488353b1d2ca750b01b557d773cf4e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8703,7 +9561,10 @@
         "MANCATA_CONTRATTAZIONE",
         "IAR",
         "PREMIO_CAMPAGNA",
-        "IND_FUNZIONE_QUADRO"
+        "IND_FUNZIONE_QUADRO",
+        "MANEGGIO_DENARO",
+        "MANEGGIO_DENARO_AVICOLI",
+        "MANEGGIO_DENARO_VVPP"
       ],
       "individual_elements": {
         "in_hourly_base": "included",
@@ -21061,6 +21922,128 @@
             "operaio"
           ],
           "starts": "day_after"
+        },
+        {
+          "levels": [
+            "VP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "VP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "days": 45
+        },
+        {
+          "levels": [
+            "VP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "VP1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "VP1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 22
+        },
+        {
+          "levels": [
+            "VP1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "months": 1,
+          "days": 7
+        },
+        {
+          "levels": [
+            "VP2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "VP2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "days": 30
+        },
+        {
+          "levels": [
+            "VP2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "days": 60
+        },
+        {
+          "levels": [
+            "VP2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 7
+        },
+        {
+          "levels": [
+            "VP2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 15
+        },
+        {
+          "levels": [
+            "VP2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 30
         }
       ],
       "starts": "first_or_sixteenth",
@@ -21075,21 +22058,138 @@
             "published_on": "2024-03-01",
             "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
           },
-          "page": "149-151",
-          "section": "Art. 72 - Preavviso di licenziamento e di dimissioni",
-          "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti."
+          "page": "149-151, 174",
+          "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+          "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
         },
-        "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules).",
+        "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules). Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T04:32:03+00:00",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:00:00Z",
           "effective_from": "2023-12-01",
           "verification_status": "unverified"
-        },
-        "note": "Art. 21, source p. 50: «con un periodo di preavviso di 15 giorni»; «Il periodo di preavviso può essere sostituito dalla corrispondente indennità.» Only at training end, with apprentice pay maintained during notice."
+        }
       },
-      "apprentice_end_days": 15
+      "apprentice_end_days": 15,
+      "levels_by_role": [
+        {
+          "level": "2",
+          "role": "sales_representative",
+          "table_level": "VP1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "149-151, 174",
+              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+            },
+            "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules). Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "level": "2",
+          "role": "travelling_salesperson",
+          "table_level": "VP1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "149-151, 174",
+              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+            },
+            "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules). Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "level": "3",
+          "role": "sales_representative",
+          "table_level": "VP2",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "149-151, 174",
+              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+            },
+            "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules). Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "level": "3",
+          "role": "travelling_salesperson",
+          "table_level": "VP2",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "149-151, 174",
+              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+            },
+            "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules). Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     "sunday_holidays": {
       "holidays": [
@@ -21759,6 +22859,128 @@
                 "operaio"
               ],
               "starts": "day_after"
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 1
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "days": 45
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 2,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "days": 22
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "days": 7
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "days": 30
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 60
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "days": 7
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 30
             }
           ],
           "starts": "first_or_sixteenth",
@@ -21773,21 +22995,138 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "150-151",
-              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni",
-              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti."
+              "page": "150-151, 174",
+              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
             },
-            "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day.",
+            "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6.2-sol",
-              "extraction_timestamp": "2026-12-31T04:32:03+00:00",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
               "verification_status": "unverified"
-            },
-            "note": "Art. 21, source p. 50: «con un periodo di preavviso di 15 giorni»; «Il periodo di preavviso può essere sostituito dalla corrispondente indennità.» Only at training end, with apprentice pay maintained during notice."
+            }
           },
-          "apprentice_end_days": 15
+          "apprentice_end_days": 15,
+          "levels_by_role": [
+            {
+              "level": "2",
+              "role": "sales_representative",
+              "table_level": "VP1",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "150-151, 174",
+                  "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "level": "2",
+              "role": "travelling_salesperson",
+              "table_level": "VP1",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "150-151, 174",
+                  "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "level": "3",
+              "role": "sales_representative",
+              "table_level": "VP2",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "150-151, 174",
+                  "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "level": "3",
+              "role": "travelling_salesperson",
+              "table_level": "VP2",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "150-151, 174",
+                  "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         }
       },
       "avicoli": {
@@ -22168,6 +23507,128 @@
                 "impiegato",
                 "quadro"
               ]
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 1
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "days": 45
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 2,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "days": 22
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "days": 7
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "days": 30
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 60
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "days": 7
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 30
             }
           ],
           "starts": "first_or_sixteenth",
@@ -22182,11 +23643,11 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "150, 151",
-              "section": "Art. 72 III; Nota a verbale avicoli",
-              "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [III. Operai] Il licenziamento dell’operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana [Avicoli] I termini di preavviso per il caso di licenziamento di lavoratori che abbiano superato il periodo di prova, sono stabiliti come segue"
+              "page": "150, 151, 174",
+              "section": "Art. 72 III; Nota a verbale avicoli; Protocollo viaggiatori o piazzisti, Art. 13",
+              "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [III. Operai] Il licenziamento dell’operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana [Avicoli] I termini di preavviso per il caso di licenziamento di lavoratori che abbiano superato il periodo di prova, sono stabiliti come segue [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
             },
-            "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days. The note changes the length of the notice only: the notice of an operaio runs from any day, as the general Art. 72 III says.",
+            "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days. The note changes the length of the notice only: the notice of an operaio runs from any day, as the general Art. 72 III says. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -22195,7 +23656,125 @@
               "verification_status": "unverified"
             }
           },
-          "apprentice_end_days": 15
+          "apprentice_end_days": 15,
+          "levels_by_role": [
+            {
+              "level": "2",
+              "role": "sales_representative",
+              "table_level": "VP1",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "150, 151, 174",
+                  "section": "Art. 72 III; Nota a verbale avicoli; Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [III. Operai] Il licenziamento dell’operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana [Avicoli] I termini di preavviso per il caso di licenziamento di lavoratori che abbiano superato il periodo di prova, sono stabiliti come segue [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days. The note changes the length of the notice only: the notice of an operaio runs from any day, as the general Art. 72 III says. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "level": "2",
+              "role": "travelling_salesperson",
+              "table_level": "VP1",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "150, 151, 174",
+                  "section": "Art. 72 III; Nota a verbale avicoli; Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [III. Operai] Il licenziamento dell’operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana [Avicoli] I termini di preavviso per il caso di licenziamento di lavoratori che abbiano superato il periodo di prova, sono stabiliti come segue [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days. The note changes the length of the notice only: the notice of an operaio runs from any day, as the general Art. 72 III says. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "level": "3",
+              "role": "sales_representative",
+              "table_level": "VP2",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "150, 151, 174",
+                  "section": "Art. 72 III; Nota a verbale avicoli; Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [III. Operai] Il licenziamento dell’operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana [Avicoli] I termini di preavviso per il caso di licenziamento di lavoratori che abbiano superato il periodo di prova, sono stabiliti come segue [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days. The note changes the length of the notice only: the notice of an operaio runs from any day, as the general Art. 72 III says. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "level": "3",
+              "role": "travelling_salesperson",
+              "table_level": "VP2",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "150, 151, 174",
+                  "section": "Art. 72 III; Nota a verbale avicoli; Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [III. Operai] Il licenziamento dell’operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana [Avicoli] I termini di preavviso per il caso di licenziamento di lavoratori che abbiano superato il periodo di prova, sono stabiliti come segue [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days. The note changes the length of the notice only: the notice of an operaio runs from any day, as the general Art. 72 III says. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         }
       },
       "saccarifero": {
@@ -22913,6 +24492,128 @@
                 "operaio"
               ],
               "starts": "same_day"
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 1
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "days": 45
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 2,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "days": 22
+            },
+            {
+              "levels": [
+                "VP1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "days": 7
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "days": 30
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 60
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "days": 7
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "days": 15
+            },
+            {
+              "levels": [
+                "VP2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 30
             }
           ],
           "starts": "first_or_sixteenth",
@@ -22927,11 +24628,11 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "225-226",
-              "section": "Disposizioni specifiche industria saccarifera, punto 22 (sostituisce l'art. 72)",
-              "quote": "1° Super e 1° 90 120 150; 2° 40 60 90; 3° e 3°A 30 45 60; Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. [...] III. Operai. [...] - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. Se la disdetta del rapporto di lavoro è data dal lavoratore, i termini di cui sopra sono ridotti alla metà. I termini per la disdetta del rapporto cominceranno a decorrere: [...] - per gli operai: dal giorno della comunicazione."
+              "page": "225-226, 174",
+              "section": "Disposizioni specifiche industria saccarifera, punto 22 (sostituisce l'art. 72); Protocollo viaggiatori o piazzisti, Art. 13",
+              "quote": "1° Super e 1° 90 120 150; 2° 40 60 90; 3° e 3°A 30 45 60; Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. [...] III. Operai. [...] - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. Se la disdetta del rapporto di lavoro è data dal lavoratore, i termini di cui sopra sono ridotti alla metà. I termini per la disdetta del rapporto cominceranno a decorrere: [...] - per gli operai: dal giorno della comunicazione. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
             },
-            "transformation": "The terms of the impiegati and of the intermedi are those of the general Art. 72. An operaio who resigns gives half, 6 or 10 days, and the notice of an operaio starts on the day of the act. Half of 45 days is taken as 22. No half is printed for the intermedi.",
+            "transformation": "The terms of the impiegati and of the intermedi are those of the general Art. 72. An operaio who resigns gives half, 6 or 10 days, and the notice of an operaio starts on the day of the act. Half of 45 days is taken as 22. No half is printed for the intermedi. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -22940,7 +24641,125 @@
               "verification_status": "unverified"
             }
           },
-          "apprentice_end_days": 15
+          "apprentice_end_days": 15,
+          "levels_by_role": [
+            {
+              "level": "2",
+              "role": "sales_representative",
+              "table_level": "VP1",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "225-226, 174",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 22 (sostituisce l'art. 72); Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "1° Super e 1° 90 120 150; 2° 40 60 90; 3° e 3°A 30 45 60; Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. [...] III. Operai. [...] - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. Se la disdetta del rapporto di lavoro è data dal lavoratore, i termini di cui sopra sono ridotti alla metà. I termini per la disdetta del rapporto cominceranno a decorrere: [...] - per gli operai: dal giorno della comunicazione. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "The terms of the impiegati and of the intermedi are those of the general Art. 72. An operaio who resigns gives half, 6 or 10 days, and the notice of an operaio starts on the day of the act. Half of 45 days is taken as 22. No half is printed for the intermedi. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "level": "2",
+              "role": "travelling_salesperson",
+              "table_level": "VP1",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "225-226, 174",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 22 (sostituisce l'art. 72); Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "1° Super e 1° 90 120 150; 2° 40 60 90; 3° e 3°A 30 45 60; Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. [...] III. Operai. [...] - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. Se la disdetta del rapporto di lavoro è data dal lavoratore, i termini di cui sopra sono ridotti alla metà. I termini per la disdetta del rapporto cominceranno a decorrere: [...] - per gli operai: dal giorno della comunicazione. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "The terms of the impiegati and of the intermedi are those of the general Art. 72. An operaio who resigns gives half, 6 or 10 days, and the notice of an operaio starts on the day of the act. Half of 45 days is taken as 22. No half is printed for the intermedi. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "level": "3",
+              "role": "sales_representative",
+              "table_level": "VP2",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "225-226, 174",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 22 (sostituisce l'art. 72); Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "1° Super e 1° 90 120 150; 2° 40 60 90; 3° e 3°A 30 45 60; Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. [...] III. Operai. [...] - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. Se la disdetta del rapporto di lavoro è data dal lavoratore, i termini di cui sopra sono ridotti alla metà. I termini per la disdetta del rapporto cominceranno a decorrere: [...] - per gli operai: dal giorno della comunicazione. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "The terms of the impiegati and of the intermedi are those of the general Art. 72. An operaio who resigns gives half, 6 or 10 days, and the notice of an operaio starts on the day of the act. Half of 45 days is taken as 22. No half is printed for the intermedi. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "level": "3",
+              "role": "travelling_salesperson",
+              "table_level": "VP2",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "225-226, 174",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 22 (sostituisce l'art. 72); Protocollo viaggiatori o piazzisti, Art. 13",
+                  "quote": "1° Super e 1° 90 120 150; 2° 40 60 90; 3° e 3°A 30 45 60; Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. [...] III. Operai. [...] - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. Se la disdetta del rapporto di lavoro è data dal lavoratore, i termini di cui sopra sono ridotti alla metà. I termini per la disdetta del rapporto cominceranno a decorrere: [...] - per gli operai: dal giorno della comunicazione. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+                },
+                "transformation": "The terms of the impiegati and of the intermedi are those of the general Art. 72. An operaio who resigns gives half, 6 or 10 days, and the notice of an operaio starts on the day of the act. Half of 45 days is taken as 22. No half is printed for the intermedi. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         },
         "allowances_by_level": {
           "6": [
@@ -23227,6 +25046,142 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro dell'industria saccarifera, punto 18",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "percentage_rate": "0.05",
+              "percentage_base_allowances": [
+                "CONTINGENZA"
+              ],
+              "percentage_include_individual": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "220, 212",
+                  "section": "Disposizioni specifiche industria saccarifera, punti 18 e 14",
+                  "quote": "All’incaricato di normale maneggio di denaro con oneri per errori verrà corrisposta una particolare indennità commisurata al 5% sulla retribuzione normale mensile. [Punto 14] si terrà conto anche del premio di produzione fisso mensile [...] eccezion fatta [...] per i seguenti istituti: [...] Indennità maneggio denaro"
+                },
+                "transformation": "5% of the normal pay: minimo, merit, steps and contingenza, the fixed premium out; whatever the category.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "percentage_include_seniority": true
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_OPERAI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.02",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.02 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "operaio"
+              ]
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_IMPIEGATI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.03",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.03 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "impiegato",
+                "quadro"
+              ]
             }
           ],
           "5": [
@@ -23513,6 +25468,142 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro dell'industria saccarifera, punto 18",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "percentage_rate": "0.05",
+              "percentage_base_allowances": [
+                "CONTINGENZA"
+              ],
+              "percentage_include_individual": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "220, 212",
+                  "section": "Disposizioni specifiche industria saccarifera, punti 18 e 14",
+                  "quote": "All’incaricato di normale maneggio di denaro con oneri per errori verrà corrisposta una particolare indennità commisurata al 5% sulla retribuzione normale mensile. [Punto 14] si terrà conto anche del premio di produzione fisso mensile [...] eccezion fatta [...] per i seguenti istituti: [...] Indennità maneggio denaro"
+                },
+                "transformation": "5% of the normal pay: minimo, merit, steps and contingenza, the fixed premium out; whatever the category.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "percentage_include_seniority": true
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_OPERAI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.02",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.02 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "operaio"
+              ]
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_IMPIEGATI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.03",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.03 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "impiegato",
+                "quadro"
+              ]
             }
           ],
           "4": [
@@ -23799,6 +25890,142 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro dell'industria saccarifera, punto 18",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "percentage_rate": "0.05",
+              "percentage_base_allowances": [
+                "CONTINGENZA"
+              ],
+              "percentage_include_individual": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "220, 212",
+                  "section": "Disposizioni specifiche industria saccarifera, punti 18 e 14",
+                  "quote": "All’incaricato di normale maneggio di denaro con oneri per errori verrà corrisposta una particolare indennità commisurata al 5% sulla retribuzione normale mensile. [Punto 14] si terrà conto anche del premio di produzione fisso mensile [...] eccezion fatta [...] per i seguenti istituti: [...] Indennità maneggio denaro"
+                },
+                "transformation": "5% of the normal pay: minimo, merit, steps and contingenza, the fixed premium out; whatever the category.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "percentage_include_seniority": true
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_OPERAI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.02",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.02 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "operaio"
+              ]
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_IMPIEGATI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.03",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.03 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "impiegato",
+                "quadro"
+              ]
             }
           ],
           "3": [
@@ -24086,6 +26313,142 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro dell'industria saccarifera, punto 18",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "percentage_rate": "0.05",
+              "percentage_base_allowances": [
+                "CONTINGENZA"
+              ],
+              "percentage_include_individual": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "220, 212",
+                  "section": "Disposizioni specifiche industria saccarifera, punti 18 e 14",
+                  "quote": "All’incaricato di normale maneggio di denaro con oneri per errori verrà corrisposta una particolare indennità commisurata al 5% sulla retribuzione normale mensile. [Punto 14] si terrà conto anche del premio di produzione fisso mensile [...] eccezion fatta [...] per i seguenti istituti: [...] Indennità maneggio denaro"
+                },
+                "transformation": "5% of the normal pay: minimo, merit, steps and contingenza, the fixed premium out; whatever the category.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "percentage_include_seniority": true
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_OPERAI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.02",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.02 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "operaio"
+              ]
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_IMPIEGATI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.03",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.03 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "impiegato",
+                "quadro"
+              ]
             }
           ],
           "3A": [
@@ -24372,6 +26735,142 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro dell'industria saccarifera, punto 18",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "percentage_rate": "0.05",
+              "percentage_base_allowances": [
+                "CONTINGENZA"
+              ],
+              "percentage_include_individual": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "220, 212",
+                  "section": "Disposizioni specifiche industria saccarifera, punti 18 e 14",
+                  "quote": "All’incaricato di normale maneggio di denaro con oneri per errori verrà corrisposta una particolare indennità commisurata al 5% sulla retribuzione normale mensile. [Punto 14] si terrà conto anche del premio di produzione fisso mensile [...] eccezion fatta [...] per i seguenti istituti: [...] Indennità maneggio denaro"
+                },
+                "transformation": "5% of the normal pay: minimo, merit, steps and contingenza, the fixed premium out; whatever the category.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "percentage_include_seniority": true
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_OPERAI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.02",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.02 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "operaio"
+              ]
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_IMPIEGATI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.03",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.03 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "impiegato",
+                "quadro"
+              ]
             }
           ],
           "2": [
@@ -24659,6 +27158,142 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro dell'industria saccarifera, punto 18",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "percentage_rate": "0.05",
+              "percentage_base_allowances": [
+                "CONTINGENZA"
+              ],
+              "percentage_include_individual": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "220, 212",
+                  "section": "Disposizioni specifiche industria saccarifera, punti 18 e 14",
+                  "quote": "All’incaricato di normale maneggio di denaro con oneri per errori verrà corrisposta una particolare indennità commisurata al 5% sulla retribuzione normale mensile. [Punto 14] si terrà conto anche del premio di produzione fisso mensile [...] eccezion fatta [...] per i seguenti istituti: [...] Indennità maneggio denaro"
+                },
+                "transformation": "5% of the normal pay: minimo, merit, steps and contingenza, the fixed premium out; whatever the category.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "percentage_include_seniority": true
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_OPERAI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.02",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.02 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "operaio"
+              ]
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_IMPIEGATI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.03",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.03 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "impiegato",
+                "quadro"
+              ]
             }
           ],
           "1": [
@@ -24945,6 +27580,142 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro dell'industria saccarifera, punto 18",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "percentage_rate": "0.05",
+              "percentage_base_allowances": [
+                "CONTINGENZA"
+              ],
+              "percentage_include_individual": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "220, 212",
+                  "section": "Disposizioni specifiche industria saccarifera, punti 18 e 14",
+                  "quote": "All’incaricato di normale maneggio di denaro con oneri per errori verrà corrisposta una particolare indennità commisurata al 5% sulla retribuzione normale mensile. [Punto 14] si terrà conto anche del premio di produzione fisso mensile [...] eccezion fatta [...] per i seguenti istituti: [...] Indennità maneggio denaro"
+                },
+                "transformation": "5% of the normal pay: minimo, merit, steps and contingenza, the fixed premium out; whatever the category.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "percentage_include_seniority": true
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_OPERAI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.02",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.02 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "operaio"
+              ]
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_IMPIEGATI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.03",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.03 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "impiegato",
+                "quadro"
+              ]
             }
           ],
           "1S": [
@@ -25273,6 +28044,97 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro dell'industria saccarifera, punto 18",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "percentage_rate": "0.05",
+              "percentage_base_allowances": [
+                "CONTINGENZA"
+              ],
+              "percentage_include_individual": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "220, 212",
+                  "section": "Disposizioni specifiche industria saccarifera, punti 18 e 14",
+                  "quote": "All’incaricato di normale maneggio di denaro con oneri per errori verrà corrisposta una particolare indennità commisurata al 5% sulla retribuzione normale mensile. [Punto 14] si terrà conto anche del premio di produzione fisso mensile [...] eccezion fatta [...] per i seguenti istituti: [...] Indennità maneggio denaro"
+                },
+                "transformation": "5% of the normal pay: minimo, merit, steps and contingenza, the fixed premium out; whatever the category.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "percentage_include_seniority": true
+            },
+            {
+              "code": "MAGGIORAZIONE_ZONA_IMPIEGATI",
+              "description": "Maggiorazione di zona dell'industria saccarifera, punto 26",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2023-12-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "sugar_zone_genova_milano_roma",
+              "uncommon_role": true,
+              "percentage_rate": "0.03",
+              "percentage_base_allowances": [],
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-industria-alimentare-2024-03-01",
+                    "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                    "published_on": "2024-03-01",
+                    "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+                  },
+                  "page": "230-231",
+                  "section": "Disposizioni specifiche industria saccarifera, punto 26",
+                  "quote": "Per i comuni di Genova, Milano e Roma i minimi tabellari saranno maggiorati del 2% per gli operai e del 3% per gli impiegati."
+                },
+                "transformation": "0.03 of the minimo alone, in every month, as part of the minimo. The caller states the role 'sugar_zone_genova_milano_roma' for a workplace in one of the three municipalities.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2023-12-01",
+                  "verification_status": "unverified"
+                }
+              },
+              "eligible_categories": [
+                "impiegato",
+                "quadro"
+              ]
             }
           ]
         },
@@ -26243,6 +29105,102 @@
               }
             }
           ]
+        }
+      }
+    },
+    "sickness_rules_by_role": {
+      "sales_representative": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "net_basis": false,
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": null,
+          "reduced_integration_rate": "0.50",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 152,
+              "comporto_days": 243,
+              "window_months": 17
+            },
+            {
+              "seniority_months_from": 72,
+              "full_pay_days": 183,
+              "comporto_days": 365
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-industria-alimentare-2024-03-01",
+              "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+              "published_on": "2024-03-01",
+              "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+            },
+            "page": "171",
+            "section": "Protocollo viaggiatori o piazzisti, Art. 10",
+            "quote": "a) Fino a 6 anni 8 5 3 b) Oltre i 6 anni 12 6 6 Per il trattamento economico spettante durante il periodo di malattia o di infortunio si fa riferimento alla normale retribuzione di fatto. [...] Cesseranno per l’azienda gli obblighi di cui alla precedente tabella, qualora il lavoratore raggiunga, in complesso, durante 17 mesi consecutivi, i limiti massimi previsti alla lettera a), e durante 24 mesi consecutivi i limiti previsti alla lettera b), anche in caso di diverse malattie."
+          },
+          "transformation": "Whole pay for 5 or 6 months, half for 3 or 6 more, in place of Art. 47. The days counted over several sicknesses need months in days: a twelfth of 365 each, 152, 183 and 243 days. Gross pay: the clause names no net amount.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2023-12-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "travelling_salesperson": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "net_basis": false,
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": null,
+          "reduced_integration_rate": "0.50",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 152,
+              "comporto_days": 243,
+              "window_months": 17
+            },
+            {
+              "seniority_months_from": 72,
+              "full_pay_days": 183,
+              "comporto_days": 365
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-industria-alimentare-2024-03-01",
+              "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+              "published_on": "2024-03-01",
+              "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+            },
+            "page": "171",
+            "section": "Protocollo viaggiatori o piazzisti, Art. 10",
+            "quote": "a) Fino a 6 anni 8 5 3 b) Oltre i 6 anni 12 6 6 Per il trattamento economico spettante durante il periodo di malattia o di infortunio si fa riferimento alla normale retribuzione di fatto. [...] Cesseranno per l’azienda gli obblighi di cui alla precedente tabella, qualora il lavoratore raggiunga, in complesso, durante 17 mesi consecutivi, i limiti massimi previsti alla lettera a), e durante 24 mesi consecutivi i limiti previsti alla lettera b), anche in caso di diverse malattie."
+          },
+          "transformation": "Whole pay for 5 or 6 months, half for 3 or 6 more, in place of Art. 47. The days counted over several sicknesses need months in days: a twelfth of 365 each, 152, 183 and 243 days. Gross pay: the clause names no net amount.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2023-12-01",
+            "verification_status": "unverified"
+          }
         }
       }
     }
