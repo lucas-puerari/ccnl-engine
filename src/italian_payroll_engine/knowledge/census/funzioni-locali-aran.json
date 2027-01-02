@@ -1225,13 +1225,9 @@
       "discriminant": "hourly_basis",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor: the tabellare with its thirteenth share over 156, without the compartment, police and education allowances",
       "calculation": "overtime",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_asks_for_the_hour_of_a_worker_with_personal_pay",
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_hour_of_a_worker_with_a_differential",
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[daytime]"
-      ],
-      "remediation": "With individual elements the engine asks for OvertimeEvent.hourly_rate: (tabellare + differentials + personal allowances of Art. 74(2)(b), p. 94) x 13/12 / 156, without RIA and position pay. To compute it, the rule of the individual elements needs a list of codes for the overtime hour."
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Right for a worker without individual elements: 14.03 in March 2026. With them the engine stops and asks for OvertimeEvent.hourly_rate: (tabellare + differentials + personal allowances of Art. 74(2)(b), p. 94) x 13/12 / 156, without RIA and position pay. Engine: a list of element codes for the overtime hour."
     },
     {
       "id": "overtime_midweek_holiday",
@@ -1947,7 +1943,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_day_shift",
         "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_night_shift"
       ],
-      "remediation": "Use ShiftWorkEvent only for approved hours in the monthly rotation; an ordinary night or holiday is not a rotating shift. A rostered day shift on a Sunday is a HolidayWorkEvent with service festive_day_shift, in place of the ShiftWorkEvent DAY."
+      "remediation": "Use ShiftWorkEvent only for approved hours in the monthly rotation; an ordinary night or holiday is not a rotating shift. A rostered day shift on a Sunday is a HolidayWorkEvent with service festive_day_shift, in place of the ShiftWorkEvent DAY. Stated as ShiftWorkEvent DAY it is paid 10% without a notice, 10.36 and not 31.07 for eight hours. Engine: price a DAY shift on a Sunday with the 30% band."
     },
     {
       "id": "sickness_final_six_months",
@@ -2479,7 +2475,7 @@
         "section": "Art. 75(9)"
       },
       "discriminant": "reduced_absence",
-      "rule": "Not computed. Art. 75(9), PDF p. 96: the daily share is cut as the pay is; c. 7: none for the days without pay. 2025-2027 Art. 29(2-bis), PDF p. 37, keeps it whole in parental leave.",
+      "rule": "Not computed. Art. 75(9), PDF p. 96: the daily share is cut as the pay is; c. 7: none for the days without pay. Parental leave keeps it whole: 2022-2024 Art. 35(2-bis), PDF p. 49, for the leave of cc. 2 and 3, and 2025-2027 Art. 29(2-bis), PDF p. 37, for «tutti i periodi di congedo parentale».",
       "calculation": "",
       "state": "absent",
       "scenarios": [],

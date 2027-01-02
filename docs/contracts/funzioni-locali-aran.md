@@ -8,7 +8,7 @@
 | **Codice CNEL** | S105 |
 | **Ultimo rinnovo** | 28 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 155 su 169 |
+| **Clausole con risposta** | 154 su 169 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -141,7 +141,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Reperibilità | Art. 59(2)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Straordinario | Art. 26(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Straordinario | Art. 26(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Straordinario | Art. 32(4) | calcolata |
+    | Straordinario | Art. 32(4) | calcolata, lettura da confermare |
     | Straordinario (3 clausole) | Art. 32(5) | calcolata |
     | Straordinario | Art. 32(5), PDF p. 43; art. 30(5), PDF p. 42 | calcolata |
     | Straordinario | Art. 33(1) | non ancora calcolata |

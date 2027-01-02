@@ -56,7 +56,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 19 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | logistica | 531.762 | 2024 | ✅ | — | 183 / 29 / 0 / 0 | 151 su 151 | 🤖 |
 | 20 | C030 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | metalmeccanico | 513.858 | 2024 | ✅ | — | 177 / 41 / 0 / 0 | 203 su 203 | 🤖 |
 | 21 | C018 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | metalmeccanico | 383.068 | 2026 | ⏳ | base_salary (dal 01/06/2027) | 106 / 15 / 0 / 0 | 185 su 185 | 🤖 |
-| 22 | S105 | [CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN](funzioni-locali-aran.md) | Pubblica Amministrazione | 382.820 | 2026 | ✅ | — | 22 / 37 / 0 / 0 | 155 su 169 | 📝 |
+| 22 | S105 | [CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN](funzioni-locali-aran.md) | Pubblica Amministrazione | 382.820 | 2026 | ✅ | — | 22 / 37 / 0 / 0 | 154 su 169 | 📝 |
 | 23 | T151 | [CCNL Cooperative Sociali (Confcooperative/Legacoop/AGCI)](cooperative-sociali.md) | servizi socio-assistenziali | 370.134 | 2024 | ✅ | — | 80 / 59 / 0 / 0 | 117 su 117 | 🤖 |
 | 24 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | multiservizi | 368.373 | 2021 | ⚠️ | base_salary | 143 / 16 / 0 / 0 | 78 su 81 | 📝 |
 | 25 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | multiservizi | 368.373 | 2025 | ⏳ | base_salary (dal 01/03/2029) | 173 / 24 / 0 / 0 | 78 su 78 | 🤖 |
