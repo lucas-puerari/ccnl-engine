@@ -3,7 +3,7 @@
 - B cc. 1-2: the job is kept for 365 calendar days in the last 1,095; the pay is
   whole for as long (C c. 1).  From 1 January 2025 they end on 31 December.
 - B cc. 3-4: up to 120 days in hospital and 300 of a serious illness stay out.
-- Apprentices, art. 14 (p. 42): 240 days.
+- Apprentices, art. 14 (p. 42): 240 days, and 80 or 200 in hospital.
 - G c. 1, in a firm with a yearly rate of 4.7% or more: an event of at most five
   days loses 35.00 from the sixth of the year (the fifth when the days of before
   are more than 13) and 45.00 from the ninth; in proportion for part time.
@@ -208,3 +208,38 @@ def test_the_days_in_hospital(
         serious_illness=serious,
     )
     assert _paid(episode, month=1) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("first", "stay", "serious", "paid"),
+    [
+        (date(2025, 2, 15), 90, False, False),
+        (date(2025, 2, 16), 90, False, True),
+        (date(2024, 10, 18), 210, True, False),
+        (date(2024, 10, 19), 210, True, True),
+    ],
+    ids=["hospital", "hospital_one_day_left", "serious", "serious_one_day_left"],
+)
+def test_the_days_in_hospital_of_an_apprentice(
+    first: date,
+    stay: int,
+    serious: bool,
+    paid: bool,
+) -> None:
+    """P. 42: 240 + 80 or 200 days end on 31 December 2025."""
+    learner = worker(
+        hired=date(2024, 5, 1),
+        contract_type=Apprentice(
+            months_elapsed=20, hired_on_unemployment_benefit=False
+        ),
+        category=WorkerCategory.IMPIEGATO,
+    )
+    episode = SicknessEpisode(
+        "long",
+        first,
+        date(2026, 1, 31),
+        inps_recognized=True,
+        hospital_stays=((first + timedelta(9), first + timedelta(8 + stay)),),
+        serious_illness=serious,
+    )
+    assert (_paid(episode, month=1, employment=learner) > 0) is paid

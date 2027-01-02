@@ -2186,14 +2186,14 @@
       "variant": "trip_meals_over_7_hours",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 33 comma 4 a"
+        "section": "Art. 33 c. 4 a"
       },
       "discriminant": "trip_meals_over_7_hours",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 33 comma 4 a); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "expense_reimbursement",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 109: \"rimborso delle spese effettivamente sostenute per il vitto\"."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 108: \"spetta al dipendente il rimborso delle spese effettivamente sostenute per il vitto, nei limiti della normalità\"."
     },
     {
       "id": "fixed_term_continuation_days_1_to_10",
@@ -3436,9 +3436,9 @@
       "discriminant": "long_haul",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 17); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "overtime",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 77: \"Le maggiorazioni per lavoro straordinario saranno riconosciute oltre\"."
+      "remediation": "P. 77 c. 5: overtime starts past the ordinary hours of D.Lgs. 234/2007, averaged over four weeks, only under the agreement of c. 6. The engine starts it past the 38 of everyone. Needs a threshold by regime of hours."
     },
     {
       "id": "overtime_part_time_2022_declaration",
@@ -5716,10 +5716,14 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital_of_an_apprentice[hospital]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital_of_an_apprentice[hospital_one_day_left]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital_of_an_apprentice[serious]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_in_hospital_of_an_apprentice[serious_one_day_left]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_an_apprentice[240_days_before]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_days_of_an_apprentice[one_day_left]"
       ],
-      "remediation": "The 240 days; the days of hospital of an apprentice are read from the same window."
+      "remediation": "240 days, and up to 80 in hospital or 200 of a serious illness left out. State the stays and whether the illness is serious."
     },
     {
       "id": "sickness_apprentice_240_days",
@@ -6278,9 +6282,9 @@
       "discriminant": "long_distance_drivers",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 17 trasporto lunga percorrenza); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "standard_hours",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 77: \"l'orario ordinario di lavoro può essere esteso ai sensi del D. Lgs. n. 234/2007.\"."
+      "remediation": "P. 77 cc. 1-4: the ordinary hours may follow D.Lgs. 234/2007 under an agreement of c. 6, without driving breaks. The engine has the 38 of everyone. Needs the hours of that regime."
     },
     {
       "id": "standard_hours_multiperiod_no_overtime",
@@ -7828,7 +7832,7 @@
       "calculation": "travel_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 198: \"mantenimento ai soli dipendenti in forza al 30-4-2008\"."
+      "remediation": "Repealed from 1 May 2008 and kept as company agreements had it for the staff of 30 April 2008: the text sets no national amount. State what the company pays. P. 198: \"mantenimento ai soli dipendenti in forza al 30-4-2008\"."
     },
     {
       "id": "travel_allowance_company_agreement",

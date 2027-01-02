@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 255 su 526 |
+| **Clausole con risposta** | 253 su 526 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -261,7 +261,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Orario flessibile (2 clausole) | Art. 18 B comma 5 | non ancora calcolata |
     | Orario ordinario | Art. 17 comma 1 | non ancora calcolata |
     | Orario ordinario | Art. 17 comma 9 | non ancora calcolata |
-    | Orario ordinario | Art. 17 trasporto lunga percorrenza | non cambia la busta paga |
+    | Orario ordinario | Art. 17 trasporto lunga percorrenza | non ancora calcolata |
     | Orario ordinario | Art. 18 A comma 4 | non ancora calcolata |
     | Pausa retribuita | Art. 17 | calcolata |
     | Reperibilità (3 clausole) | Allegato 9 c | non ancora calcolata |
@@ -274,7 +274,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Straordinario | Allegato 4 | non ancora calcolata |
     | Straordinario | Allegato 9 b | non ancora calcolata |
     | Straordinario | Allegato 9 b 2 | non ancora calcolata |
-    | Straordinario | Art. 17 | non cambia la busta paga |
+    | Straordinario | Art. 17 | non ancora calcolata |
     | Straordinario (2 clausole) | Art. 19 | calcolata |
     | Straordinario | Art. 19 | calcolata, lettura da confermare |
     | Straordinario | Art. 19 comma 1 | non ancora calcolata |
@@ -429,7 +429,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Rimborso spese | Art. 32 rimborsi A | non cambia la busta paga |
     | Rimborso spese | Art. 32 rimborsi C | non cambia la busta paga |
     | Rimborso spese | Art. 32 rimborsi D | non cambia la busta paga |
-    | Rimborso spese | Art. 33 comma 4 a | non cambia la busta paga |
+    | Rimborso spese | Art. 33 c. 4 a | non cambia la busta paga |
     | Rimborso spese | Art. 34 A c. 4 | non cambia la busta paga |
     | Rimborso spese per testimonianza | Art. 32, rimborsi B | calcolata |
     | Vitto e alloggio (2 clausole) | Allegato 9 e | non ancora calcolata |

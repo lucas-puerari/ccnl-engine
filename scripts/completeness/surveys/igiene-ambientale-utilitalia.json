@@ -1482,10 +1482,10 @@
     {
       "id": "expense_reimbursement",
       "variant": "trip_meals_over_7_hours",
-      "clause": "Art. 33 comma 4 a",
+      "clause": "Art. 33 c. 4 a",
       "text": 0,
-      "page": 109,
-      "quote": "rimborso delle spese effettivamente sostenute per il vitto",
+      "page": 108,
+      "quote": "spetta al dipendente il rimborso delle spese effettivamente sostenute per il vitto, nei limiti della normalità",
       "requirement_ids": [
         "expense_reimbursement_trip_meals_over_7_hours"
       ]
