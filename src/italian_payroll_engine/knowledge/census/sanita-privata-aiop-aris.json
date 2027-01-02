@@ -2384,6 +2384,21 @@
       "remediation": "No overtime surcharge on ordinary Sunday except the holiday turn allowance; tests prove two bands, but do not prove monthly salary treatment for changed rest day."
     },
     {
+      "id": "sunday_holiday_weekly_rest_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "weekly_rest_coincidence",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 31, last paragraph"
+      },
+      "discriminant": "weekly_rest_coincidence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A listed holiday on the scheduled weekly rest gives a further day of rest arranged with the employer, not another payroll credit. Keep the statutory Sunday payment where due."
+    },
+    {
       "id": "supplementary_work_part_time",
       "institute": "supplementary_work",
       "variant": "part_time",

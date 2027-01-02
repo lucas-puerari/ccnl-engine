@@ -1540,6 +1540,17 @@
     },
     {
       "id": "sunday_holiday",
+      "variant": "weekly_rest_coincidence",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 42,
+      "quote": "il lavoratore ha diritto di fruire di un ulteriore giorno di riposo",
+      "requirement_ids": [
+        "sunday_holiday_weekly_rest_coincidence"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
       "variant": "sunday_shift",
       "clause": "Art. 30",
       "text": 0,

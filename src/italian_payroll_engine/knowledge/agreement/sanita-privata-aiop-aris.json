@@ -7805,7 +7805,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "5b60a52ae430f1e70cca0971e00813d9a2cb70eb62b19f23f54459e744c619b6",
+    "source_hash": "f2f3def499c7436e7c27c2c857c9b1110dd545b4e1de62cc718c2f3fe35a25b6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9640,7 +9640,7 @@
           "quote": "Qualora la festivita' ricorra nel giorno di domenica, spettera' ai lavoratori stessi, oltre la normale retribuzione globale di fatto giornaliera, compreso ogni elemento accessorio, anche una ulteriore retribuzione corrispondente all'aliquota giornaliera",
           "section": "L. 260/1949, art. 5"
         },
-        "transformation": "The CCNL text read is silent on the holidays falling on a Sunday: the law pays the civil holidays only (documents read: https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf, sha256 183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442)"
+        "transformation": "Art. 31, last paragraph (p. 42), gives a further day of rest when any listed holiday, including the patron saint, coincides with the worker's weekly rest. The employer schedules the day with the worker; it is not a payroll credit. Under the standing reading this right does not replace the statutory daily payment for the three listed civil holidays falling on a Sunday (documents read: https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf, sha256 183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442)"
       }
     },
     "travel_allowance": {
