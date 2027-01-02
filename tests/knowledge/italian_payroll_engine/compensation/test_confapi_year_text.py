@@ -196,9 +196,7 @@ def test_the_eleven_hours_of_who_was_under_the_parte_prima() -> None:
     Under the Parte prima on 31 December 2008, hired that month: five scatti.
     (2,245.87 + 10.33 + 5 x 29.64) = 2,404.40; / 173 x 670 / 60 = 155.20.
     """
-    result = run(
-        12, hired=date(2008, 12, 1), roles=frozenset({"former_part_one_2008"})
-    )
+    result = run(12, hired=date(2008, 12, 1), roles=frozenset({"former_part_one_2008"}))
 
     assert [
         i.amount

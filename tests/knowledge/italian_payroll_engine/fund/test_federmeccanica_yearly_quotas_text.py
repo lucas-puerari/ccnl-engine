@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid, run
+from tests.knowledge.italian_payroll_engine.federmeccanica_cases import run
 
 pytestmark = pytest.mark.census("metalmeccanico-federmeccanica")
 
