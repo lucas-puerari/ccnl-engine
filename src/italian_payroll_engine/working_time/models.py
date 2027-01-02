@@ -205,7 +205,7 @@ class TimeSupplements(BaseModel):
     ``overtime_exempt_quota`` is the extra premium of the overtime past the
     yearly 'quote esenti' (:class:`OvertimeExemptQuota`);
     ``supplementary_excess`` the rate of the part-time supplementary hours
-    past a share of the agreed annual hours (:class:`SupplementaryExcess`);
+    past a share of the agreed time (:class:`SupplementaryExcess`);
     ``multiweek_excess`` the points added to the multi-week premiums past some hours,
     ``annual_limits`` those of the year; ``elastic_allowance`` what replaces them.
     ``overtime_assignment_absorption`` uses a certified recurring assignment value.

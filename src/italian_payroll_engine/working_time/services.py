@@ -211,7 +211,7 @@ def _with_yearly_rules(
 def _with_supplementary_excess(
     event: OvertimeEvent, paid: OvertimeEvent, bands: CCNLOvertimeBands
 ) -> tuple[OvertimeEvent, CalculationDecision | None, CalculationIssue | None]:
-    """Pay the supplementary hours past the yearly share at their rate.
+    """Pay the supplementary hours past the share at their rate.
 
     The hours within the share keep the base band; a multiplier the caller
     states is applied as given.
@@ -225,8 +225,8 @@ def _with_supplementary_excess(
     rule = present(bands.supplementary_excess)
     if excess.unknown:
         fact = (
-            "supplementary_hours_before"
-            if event.supplementary_hours_before is None
+            rule.hours_before_fact
+            if rule.hours_before(event) is None
             else rule.agreed_hours_fact
         )
         return paid, None, missing_fact(SUPPLEMENTARY_UNKNOWN, fact)
