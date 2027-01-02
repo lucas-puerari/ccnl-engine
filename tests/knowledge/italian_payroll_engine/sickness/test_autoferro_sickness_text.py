@@ -1,0 +1,146 @@
+"""Autoferrotranvieri: sick pay of permanent, fixed-term, trainee, auxiliary staff.
+
+Accordo of 28 November 2015 (CNEL deposit 1567).  All. 3, pp. 68-70: permanent
+staff have the whole pay for 180 days and half up to 540; a serious illness is
+paid "nella misura del 100% per i primi 18 mesi e senza retribuzione per gli
+ulteriori dodici mesi"; "per i contratti a tempo determinato valgono le norme
+di legge" (art. 3 c. 9).  Art. 22 c. 11, p. 39: an apprentice has "50% [...] per
+i primi 3 giorni".  Allegato A of 2000, arts. 7 and 8 (kept by All. 3 art. 1
+c. 5 and art. 3 c. 10): the auxiliary staff have 100% for three days, 75% from
+the 4th to the 20th and 100% after.
+
+September 2026: 30 days, 26 of them payable.  The first three days of a sick
+month are 1, 2 and 3 September.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import Any
+
+import pytest
+
+from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
+from italian_payroll_engine.inputs import Apprentice, FixedTerm, WorkerCategory
+from tests.knowledge.italian_payroll_engine.autoferro_cases import CCNL, paid, run
+
+pytestmark = pytest.mark.census(CCNL)
+
+_PARTS = ("_abs", "_inps", "_crnz", "_intg")
+_END = date(2026, 9, 30)
+
+
+def _sick(since: date, *, serious: bool = False, **worker: Any) -> list[Decimal]:
+    """Run a sick September 2026.
+
+    Returns:
+        The absence, the INPS indemnity, the waiting days and the top-up.
+    """
+    result = run(SicknessEpisode("s", since, _END, serious_illness=serious), **worker)
+    return [sum(paid(result, f"_evt0{p}"), Decimal(0)) for p in _PARTS]
+
+
+@pytest.mark.parametrize(
+    ("since", "serious", "top_up"),
+    [
+        (date(2026, 1, 1), False, "1023.06"),
+        (date(2026, 1, 1), True, "2046.12"),
+        (date(2025, 2, 1), True, "0"),
+    ],
+    ids=["month-9", "month-9-serious", "month-20-serious"],
+)
+def test_a_long_illness(since: date, serious: bool, top_up: str) -> None:
+    """Parametro 175 and three scatti: 1,965.57 + 80.55 = 2,046.12 a month.
+
+    Past day 180 an ordinary illness has half, 1,023.06; a serious one the
+    whole pay to day 540 and nothing from day 541 (1 February 2025 and 541
+    days is 26 July 2026).
+    """
+    amounts = _sick(since, serious=serious)
+
+    assert amounts == [Decimal("2046.12"), Decimal(0), Decimal(0), Decimal(top_up)]
+
+
+def test_a_fixed_term_operaio_has_the_indemnity_of_the_law() -> None:
+    """INPS alone: 2,046.12 / 26 = 78.70 a day, 50% for 17 days, 2/3 for 10."""
+    permanent = _sick(date(2026, 9, 1))
+    fixed = _sick(date(2026, 9, 1), contract_type=FixedTerm(planned_months=24))
+
+    assert permanent[2] == Decimal("236.09")
+    assert fixed == [permanent[0], permanent[1], Decimal(0), Decimal(0)]
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO])
+@pytest.mark.parametrize(
+    ("since", "total"),
+    [(date(2026, 9, 1), "2046.12"), (date(2026, 8, 1), "1023.06")],
+    ids=["first-month", "second-month"],
+)
+def test_a_fixed_term_clerk_has_the_pay_of_the_1924_law(
+    category: WorkerCategory, since: date, total: str
+) -> None:
+    """R.D.L. 1825/1924 art. 6: whole pay for a month, half for the next two.
+
+    INPS does not insure the clerks of the sector.  From 1 August the whole of
+    September is past day 30 (half: 1,023.06).
+    """
+    amounts = _sick(
+        since, category=category, contract_type=FixedTerm(planned_months=24)
+    )
+
+    assert amounts[1] == Decimal(0)
+    assert amounts[2] + amounts[3] == Decimal(total)
+
+
+def test_an_apprentice_has_half_the_pay_of_the_waiting_days() -> None:
+    """Parametro 140: half the three days, then the whole pay.
+
+    1,677.65 x 3 / 26 = 193.58 and, of the three scatti, 64.38 x 3 / 26 = 7.43:
+    half of 201.01 is 100.51 (100.505); without the clause the whole 201.01.
+    """
+    amounts = _sick(
+        date(2026, 9, 1), level="140", contract_type=Apprentice(months_elapsed=10)
+    )
+
+    assert amounts[0] == Decimal("1742.03")
+    assert amounts[2] == Decimal("100.51")
+    assert sum(amounts[1:]) == Decimal("1641.53")
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])
+def test_the_auxiliary_staff_have_75_per_cent_from_day_4_to_20(
+    category: WorkerCategory,
+) -> None:
+    """100%, 75% and 100%, whoever pays them.
+
+    Parametro 154: 1,790.40 + 70.80 = 1,861.20, over 26 = 71.5846 a day.  Three
+    days whole, 14 at 75% (the 4th to the 20th less three Sundays) and nine
+    whole are 22.5 days: 1,610.65, INPS included; without this rule 1,861.20.
+    """
+    amounts = _sick(date(2026, 9, 1), level="154", category=category)
+
+    assert sum(amounts[1:]) == Decimal("1610.65")
+
+
+def test_an_auxiliary_apprentice_has_the_indemnity_alone() -> None:
+    """ "Le indennità a carico del datore di lavoro non sono dovute"."""
+    amounts = _sick(
+        date(2026, 9, 1), level="151", contract_type=Apprentice(months_elapsed=10)
+    )
+
+    assert amounts[2:] == [Decimal(0), Decimal(0)]
+
+
+def test_the_injury_of_the_auxiliary_staff() -> None:
+    """Allegato A art. 8: 60%, then 90% and 100% of the net day.
+
+    Parametro 151: 1,835.67 / 26 = 70.6027.  Three waiting days x 60% = 127.09.
+    Then 14 days at 90% and 8 whole, 70.6027 x 20.6 = 1,454.41, less the INAIL
+    indemnity 1,835.67 x 14 / 12 / 30 x 60% x 26 = 1,113.64 taken to the gross
+    of the 9.35667% of contributions, 1,228.59: 225.82.
+    """
+    result = run(WorkInjuryEvent(date(2026, 9, 1), _END), level="151")
+
+    assert paid(result, "_evt0_crnz") == [Decimal("127.09")]
+    assert paid(result, "_evt0_intg") == [Decimal("225.82")]

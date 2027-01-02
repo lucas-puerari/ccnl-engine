@@ -89,7 +89,7 @@
       },
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated (TOTALE). base_salary per level = tabellare (Sep 2023) + contingenza (frozen since 1992) + TDR (Trattamento Distinto della Retribuzione, 51.65 EUR at par.175) + mensa (16.53 EUR/month, in retribuzione normale per Art. 43) + indennita di funzione (72.30 EUR for par.250, 51.65 EUR for par.230, 0 for all others). Sources: UilTrasporti official salary table PDF (March 2025); Thaler 2022 CCNL summary (contingenza and TDR tables)."
+        "text": "SALARY MODEL: conglobated (TOTALE). base_salary per level = tabellare (Sep 2023) + contingenza (frozen since 1992) + TDR (Trattamento Distinto della Retribuzione, 51.65 EUR at par.175) + mensa (16.53 EUR/month, in retribuzione normale per Art. 43) (the indennita di funzione, 72.30 EUR at par.250 and 51.65 EUR at par.230, is apart: INDENNITA_FUNZIONE, of the quadri alone). Sources: UilTrasporti official salary table PDF (March 2025); Thaler 2022 CCNL summary (contingenza and TDR tables)."
       },
       {
         "kind": "info",
@@ -129,7 +129,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY (Art. 22 Contratto di apprendistato professionalizzante, cc. 9-10, p. 150 of the CCNL TPL testo integrato published by AMT Genova, https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf, sha256 288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36): 'L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità di servizio, con esclusione dei primi 24 mesi ai soli fini della maturazione degli aumenti periodici di anzianità. 10. Agli apprendisti spettano il trattamento economico [...] secondo quanto previsto dai singoli CCNL.' Reading: the apprentice matures the aumenti periodici after the first 24 months and is paid them at the amounts of the level (seniority_increments.apprentice_level_amount); the exclusion of the first 24 months is in the months the caller states in Employment.seniority."
+        "text": "APPRENTICE SENIORITY: art. 22 of the accordo 28 November 2015 (CNEL deposit 1567, signed, sha256 a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed), c. 10, p. 39: 'Al termine del contratto di apprendistato, in caso di prosecuzione del rapporto di lavoro, l'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità di servizio'. The whole apprenticeship counts for the scatti of a worker who is kept on: state the seniority from the day of the hire. The older text left the first 24 months out; the clause of 2015 does not. DECLARED READING, during the apprenticeship: the scatti are paid at the amounts of the level as they fall due (seniority_increments.apprentice_level_amount). C. 9, p. 38, gives the apprentice 'gli istituti previsti dal presente contratto, in quanto applicabili', and then lists for the trattamento economico the tabellare, contingenza, TDR, mensa and some premiums without naming the scatti: the text is not clear, and the reading more favourable to the worker is kept. The other reading pays none until the apprenticeship ends."
       },
       {
         "kind": "source",
@@ -141,7 +141,7 @@
       },
       {
         "kind": "source",
-        "text": "TRASFERTA: art. 20 of the CCNL 23 luglio 1976 (ASSTRA companies, ex Federtrasporti) pays shares of the quota giornaliera of the retribuzione normale (monthly pay over 30): diaria parziale 15% and intera 50% past 7 and 12 hours away in the road services, 4 and 7 in rail (EmployerProfile.subsector 'ferrovie'), 5 and 8 in inland navigation ('navigazione'), plus the pernottazione 40% on a night away. Art. 20/B (ANAV companies, ex ANAC, subsector 'anav') pays 13.27, 26.55 or 39.82 past 7, 14 or 21 hours to the travelling staff, 39.82 a day past 21 hours of mission to the impiegati. An employer stating no sub-sector is priced with the ASSTRA road rule, the general one and the higher, with a notice that does not block the payment (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The diaria ridotta of art. 21, the concorso pasti and the pernottamento indemnity of art. 20/B c. 2 are separate allowances the caller states."
+        "text": "TRASFERTA: art. 20 of the CCNL 23 luglio 1976 (ASSTRA companies, ex Federtrasporti) pays shares of the quota giornaliera of the retribuzione normale (monthly pay over 30): diaria parziale 15% and intera 50% past 7 and 12 hours away in the road services, 4 and 7 in rail (EmployerProfile.subsector 'ferrovie'), 5 and 8 in inland navigation ('navigazione'), plus the pernottazione 40% on a night away. Art. 20/B (ANAV companies, ex ANAC, subsector 'anav') pays 13.27, 26.55 or 39.82 past 7, 14 or 21 hours to the travelling staff, 39.82 a day past 21 hours of mission to the impiegati. An employer stating no sub-sector is priced with the ASSTRA road rule, the general one and the higher, with a notice that does not block the payment (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The diaria ridotta of art. 21, the concorso pasti and the pernottamento indemnity of art. 20/B c. 2 are separate allowances the caller states. FROZEN AMOUNTS, not modelled: the rises since 28 November 2015 do not reach the trasferta. Accordo 2015 art. 30 lett. A, p. 49: 'nello stesso periodo di vigenza restano congelati gli importi attualmente riconosciuti a titolo di trasferta' (worded for the term of that agreement); the list of what each rise moves leaves it out: 2015 art. 39, p. 59: 'sono soggetti a rivalutazione esclusivamente i seguenti istituti nazionali: lavoro straordinario, festivo e notturno, diaria ridotta e TFR', accordo 10 May 2022 art. 3, p. 2, the same list, and intesa 11 December 2024 point 1, p. 2, the list without the diaria ridotta, every other amount 'in cifra fissa'. The engine takes the shares of today's pay: at parametro 175 from August 2026 a whole diaria is 32.76 EUR, 26.93 due. The share must be taken of the pay less the rises since 2015 (350 EUR at 175 from August 2026), a deduction the engine cannot state yet."
       },
       {
         "kind": "source",
@@ -1023,9 +1023,9 @@
         ]
       },
       "permanent_only": true,
-      "part_time_proportional": false,
+      "part_time_proportional": true,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "fondo-priamo-scheda-destinatari-2026",
@@ -1038,17 +1038,39 @@
           "section": "I destinatari e i contributi, CCNL Autoferrotranvieri Internavigatori",
           "quote": "A decorrere da gennaio 2017, è, inoltre, previsto un contributo “contrattuale” annuo lordo pari a 90 € annui (dei cui 81,60 destinati a Priamo), per tutti i lavoratori del settore cui si applica il CCNL Autoferrotranvieri Internavigatori (Mobilità/Tpl)"
         },
-        "transformation": "81.60 EUR a year to the fund, 6.80 a month on 12 monthly payments, for every permanent worker, apprentices included (accordo of 28 November 2015 as applied from 2018); not reproportioned for part time (fixed amount).",
+        "transformation": "81.60 EUR a year to the fund, 6.80 a month on 12 monthly payments, for every permanent worker, apprentices included (accordo of 28 November 2015 as applied from 2018); in proportion for part time (verbale of 5 April 2017).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2018-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-11-14-ai-autoferrotranvieri-priamo"
-        }
+          "verification_status": "unverified"
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "verbale-priamo-2017-04-05",
+                "title": "Verbale di accordo 5 aprile 2017, art. 38 lett. a) of the accordo 28 novembre 2015, signed scan",
+                "kind": "associazione",
+                "published_on": "2017-04-05",
+                "url": "https://www.agens.it/wp-content/uploads/2017/04/Allegato_08.pdf",
+                "sha256": "ca3be09351e0a9bad10e0de1443c263cfa159e840a82eb2a36be5b7f40b24428"
+              },
+              "section": "points 1 and 3",
+              "quote": "Per il personale impiegato con contratto a tempo parziale [...] importo sarà riproporzionato in rapporto alla durata dei periodi di servizio effettivamente resi",
+              "page": "1"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2017-07-01"
+            }
+          }
+        ]
       }
     },
     "solidarity_fund": {
@@ -1165,7 +1187,49 @@
         },
         "transformation": "Use 1 July, the first day in the contractual payment interval."
       }
-    }
+    },
+    "daily_presence_allowances": [
+      {
+        "code": "INDENNITA_RETRIBUZIONE_FERIE",
+        "description": "Indennità retribuzione ferie, 8.00 EUR for each day of ferie taken",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2022-07-01",
+              "valid_until": null,
+              "value": "8.00"
+            }
+          ]
+        },
+        "day_kind": "eligible",
+        "ferie_from": "2022-07-01",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-151623",
+              "title": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+              "published_on": "2022-05-10",
+              "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773"
+            },
+            "section": "art. 4 c. 2",
+            "quote": "“indennità retribuzione ferie” del valore di euro 8,00 giornalieri da corrispondersi al lavoratore esclusivamente nelle giornate di ferie di cui al comma 1 dell'art. 10 del C.C.N.L. 12 marzo 1980",
+            "page": "2"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-07-01"
+          },
+          "transformation": "Paid on the days of ferie of art. 10 c. 1 alone, not on the four days of art. 29 of 2015; 'comprensiva dell'incidenza su tutti gli istituti di legge e di contratto' and out of the TFR. DECLARED READING: the leave not taken that is paid at the end carries it too, because 'La retribuzione delle predette giornate è costituita' by the retribuzione normale 'oltre che dalla indennità retribuzione ferie'; on the other reading ('esclusivamente nelle giornate di ferie') the day paid at the end is without the 8 euro. A company agreement on leave pay in force on 10 May 2022 replaces it ('è sostituita'): an employer that has one leaves these amounts out."
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -11006,7 +11070,7 @@
           {
             "valid_from": "2024-12-11",
             "valid_until": "2025-03-01",
-            "value": "2260.68",
+            "value": "2209.03",
             "provenance": {
               "status": "derived",
               "location": {
@@ -11023,13 +11087,14 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "transformation": "The total of the table less the indennità di funzione of 51.65, which is of the quadri alone (INDENNITA_FUNZIONE)."
             }
           },
           {
             "valid_from": "2025-03-01",
             "valid_until": "2026-08-01",
-            "value": "2339.54",
+            "value": "2287.89",
             "provenance": {
               "status": "derived",
               "location": {
@@ -11046,13 +11111,14 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "transformation": "The total of the table less the indennità di funzione of 51.65, which is of the quadri alone (INDENNITA_FUNZIONE)."
             }
           },
           {
             "valid_from": "2026-08-01",
             "valid_until": null,
-            "value": "2470.97",
+            "value": "2419.32",
             "provenance": {
               "status": "derived",
               "location": {
@@ -11069,7 +11135,8 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "transformation": "The total of the table less the indennità di funzione of 51.65, which is of the quadri alone (INDENNITA_FUNZIONE)."
             }
           }
         ]
@@ -11293,6 +11360,45 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "INDENNITA_FUNZIONE",
+          "description": "Indennità di funzione of the quadri, retribuzione normale for 14 months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "51.65"
+              }
+            ]
+          },
+          "eligible_categories": [
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-728",
+                "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+                "published_on": "2000-11-27",
+                "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+              },
+              "section": "art. 3 lett. f",
+              "quote": "indennità di funzione per i Quadri di cui al punto 6, lett. a), Accordo nazionale 2.10.89"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2000-11-27"
+            },
+            "transformation": "Art. 2 lett. A point 8: the quadri 'sono individuati dall'azienda tra i lavoratori' of area 1, so a worker at 250 or 230 whom the company does not name a quadro has none."
+          }
         }
       ],
       "provenance": {
@@ -11323,7 +11429,7 @@
           {
             "valid_from": "2024-12-11",
             "valid_until": "2025-03-01",
-            "value": "2428.52",
+            "value": "2356.22",
             "provenance": {
               "status": "derived",
               "location": {
@@ -11340,13 +11446,14 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "transformation": "The total of the table less the indennità di funzione of 72.30, which is of the quadri alone (INDENNITA_FUNZIONE)."
             }
           },
           {
             "valid_from": "2025-03-01",
             "valid_until": "2026-08-01",
-            "value": "2514.23",
+            "value": "2441.93",
             "provenance": {
               "status": "derived",
               "location": {
@@ -11363,13 +11470,14 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "transformation": "The total of the table less the indennità di funzione of 72.30, which is of the quadri alone (INDENNITA_FUNZIONE)."
             }
           },
           {
             "valid_from": "2026-08-01",
             "valid_until": null,
-            "value": "2657.09",
+            "value": "2584.79",
             "provenance": {
               "status": "derived",
               "location": {
@@ -11386,7 +11494,8 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "transformation": "The total of the table less the indennità di funzione of 72.30, which is of the quadri alone (INDENNITA_FUNZIONE)."
             }
           }
         ]
@@ -11610,6 +11719,45 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "INDENNITA_FUNZIONE",
+          "description": "Indennità di funzione of the quadri, retribuzione normale for 14 months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "72.30"
+              }
+            ]
+          },
+          "eligible_categories": [
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-728",
+                "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+                "published_on": "2000-11-27",
+                "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+              },
+              "section": "art. 3 lett. f",
+              "quote": "indennità di funzione per i Quadri di cui al punto 6, lett. a), Accordo nazionale 2.10.89"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2000-11-27"
+            },
+            "transformation": "Art. 2 lett. A point 8: the quadri 'sono individuati dall'azienda tra i lavoratori' of area 1, so a worker at 250 or 230 whom the company does not name a quadro has none."
+          }
         }
       ],
       "provenance": {
@@ -11686,7 +11834,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "90cd4bddf51dde98a5a96d0b1e9f43c311c78aecae264fddc780b3377baf637d",
+    "source_hash": "1e448274ffa55a4bcf6ed64d1b069565bc3a0ac23632edaff1445a5cbefaede5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12568,14 +12716,10 @@
       ]
     },
     "leave_rules": {
-      "default_annual_days": "24",
+      "default_annual_days": "25",
       "entitlement_tiers": [
         {
           "service_months_min": 0,
-          "annual_days": "24"
-        },
-        {
-          "service_months_min": 120,
           "annual_days": "25"
         },
         {
@@ -12587,61 +12731,142 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "autoferrotranvieri-internavigatori",
-            "title": "CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.contratticcnl.it/autoferrotranvieri/"
+            "document_id": "cnel-151623",
+            "title": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+            "published_on": "2022-05-10",
+            "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773"
           },
-          "section": "Ferie — 24 gg (<10aa), 25 gg (11-20aa), 26 gg (>20aa)"
+          "section": "art. 4 c. 3 (art. 10 c. 1 of the CCNL 12 marzo 1980)",
+          "quote": "25 giorni lavorativi per gli agenti con anzianità di servizio fino al 20° anno incluso; - 26 giorni lavorativi per gli agenti con anzianità di servizio superiore al 20° anno e per gli agenti cui è attribuito un parametro retributivo pari o superiore a 202 della nuova scala parametrale",
+          "page": "2"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:00:00Z",
           "verification_status": "unverified",
-          "effective_from": "1976-07-23"
+          "effective_from": "2022-07-01"
+        },
+        "transformation": "'Fino al 20° anno incluso' ends after 240 completed months of service."
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-735",
+              "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+              "published_on": "1976-07-23",
+              "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+            },
+            "section": "art. 5 (CCNL 12 marzo 1980, art. 10)",
+            "quote": "la frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "1976-07-23"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "26"
+            }
+          ],
+          "day_hours": "6.5",
+          "abolished_festivities": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1567",
+                "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+                "published_on": "2015-11-28",
+                "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+              },
+              "section": "art. 29 c. 1",
+              "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+              "page": "48"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2015-11-28"
+            },
+            "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "30",
+        "permits_hourly": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-735",
+              "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+              "published_on": "1976-07-23",
+              "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+            },
+            "section": "art. 15",
+            "quote": "Gli importi giornalieri della retribuzione [...] si determinano dividendo per 30 i rispettivi importi mensili"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "1976-07-23"
+          },
+          "transformation": "DECLARED READING: the day of leave left at the end is a thirtieth of the month, the general rule of art. 15: no later text sets another divisor for leave. Art. 29 c. 2 of 2015 (p. 48) pays an abolished holiday not taken at the same daily pay."
         }
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "1",
-      "full_pay_integration_rate": "1",
-      "cumulation": {
-        "window_years": 4,
-        "reset_after_days": null,
-        "reduced_integration_rate": "0.50",
-        "bands": [
-          {
-            "seniority_months_from": 0,
-            "full_pay_days": 180,
-            "comporto_days": 540,
-            "window_months": 42
-          }
-        ]
-      },
+      "carenza_integration_rate": "0",
+      "full_pay_integration_rate": "0",
+      "max_duration_days": 180,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-            "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-            "kind": "associazione",
-            "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-            "published_on": "2013-02-01",
-            "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+            "document_id": "cnel-1567",
+            "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+            "published_on": "2015-11-28",
+            "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
           },
-          "page": "119-124",
-          "section": "Accordo nazionale 19 settembre 2005, Trattamento di malattia, art. 1 punti 3, 5, 7 and art. 4; Accordo nazionale 15 novembre 2005 (ANAV), art. 1 punto 5",
-          "quote": "3. Il lavoratore assente per malattia ha diritto alla conservazione del posto per un periodo di comporto secco (relativo, quindi, ad un solo evento morboso) pari a 18 mesi. Nel caso di più assenze per malattia in relazione a diversi eventi morbosi, il periodo di conservazione del posto (comporto per sommatoria) è pari a 18 mesi, tale periodo si intende riferito alle assenze complessivamente verificatesi in un arco temporale di 42 mesi consecutivi. [...] 5. L’indennità di malattia spetta per 18 mesi. Durante i primi 6 mesi di conservazione del posto di cui al precedente punto 3., al lavoratore con contratto a tempo indeterminato [...] 7. Dopo i primi 6 mesi, al lavoratore assente per malattia o infortunio non sul lavoro spetta un trattamento pari a quello indicato al terzo alinea dell’art. 4, punto 1. del presente accordo. [...] per i primi sei mesi (3 giorni di carenza a carico dell’azienda +177 giorni sussidiati dall’INPS) l’azienda garantirà un trattamento complessivo per malattia o infortunio non sul lavoro pari alla somma degli istituti economici nazionali ed aziendali compresi nella base di calcolo utilizzata dall’INPS per determinare l’indennità di malattia a suo carico"
+          "section": "All. 3 art. 3 c. 9; All. 4 art. 3 c. 9, p. 79",
+          "quote": "Per i contratti a tempo determinato valgono le norme di legge vigenti in materia.",
+          "page": "70"
         },
-        "transformation": "Art. 1 p. 3: the sick days of the 42 consecutive months that end on the day are summed; the job is kept 18 months of them (540 days, the months of 30 days of the ANAV text, where six months are '3 giorni [...] +177 giorni'), one illness alike. P. 5: the first 6 months of the comporto (180 days, the 3 carenza days included) are paid the whole INPS base; p. 7 and art. 4: the later days half of the reference pay. Stored as a cumulation of one band over a 42-month window: 180 days at 100%, 50% up to 540. Read on 2026-10-31.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-31T12:00:00Z",
-          "effective_from": "2005-09-19",
-          "verification_status": "unverified"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:00:00Z",
+          "verification_status": "unverified",
+          "effective_from": "2005-01-01"
         },
-        "note": "Not modelled: two thirds instead of half of the reference pay past six months when the worker has more than two dependants (art. 4); the 30 months of comporto, 18 paid in full, of the serious illnesses of p. 4; the own rules of the area operativa staff of all. A) A.N. 27 novembre 2000 and of the apprentices (180 days in the calendar year). The source is a compilation of the signatory union that reproduces the national agreements; later renewals were not checked for changes to them."
+        "transformation": "A fixed-term operaio has the INPS indemnity alone, no waiting days and no top-up. The permanent staff, the clerks, the apprentices and the auxiliary staff have the rules of their own kind."
       }
     },
     "parental_hourly": {
@@ -12674,7 +12899,7 @@
         "TRATT_INTEGRATIVO_50"
       ],
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-tpl-integrato-art16",
@@ -12687,18 +12912,16 @@
           "section": "CCNL 23 luglio 1976, art. 16",
           "quote": "quando le festività coincidono con il giorno di riposo (domenicale o periodico) regolarmente goduto, essi hanno diritto ad un'altra giornata di vacanza da aggiungersi al periodo i ferie annuali, oppure, ove ciò non sia possibile, ad una giornata di retribuzione normale."
         },
-        "transformation": "The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay. Where the rest day cannot be given the CCNL pays a day instead: not modelled. The EDR 2024 stays out of the daily quota: it 'non rientra nella retribuzione normale' and 'è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4): the quota of L. 260/1949 art. 5 is a legal institute (excluded EDR_2024).",
+        "transformation": "The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota, a thirtieth of the month (art. 15 of 1976, CNEL deposit 735, a typed transcription: 'dividendo per 30 i rispettivi importi mensili') and the rest day is not pay. Where the rest day cannot be given the CCNL pays a day instead: not modelled. The EDR 2024 stays out of the daily quota: it 'non rientra nella retribuzione normale' and 'è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4): the quota of L. 260/1949 art. 5 is a legal institute (excluded EDR_2024).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-10T18:19:34Z",
           "effective_from": "1976-07-23",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-10T18:19:34Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
+          "verification_status": "unverified"
         }
-      }
+      },
+      "divisor": 30
     },
     "travel_allowance": {
       "bands": [
@@ -13819,7 +14042,1173 @@
           "extraction_timestamp": "2026-12-31T11:54:29Z",
           "verification_status": "unverified"
         },
-        "transformation": "Apply the positive pay gap to the assignment days. The caller maps the grade to the current level and does not infer a promotion from the payroll run. Substitution of an absent worker is outside this allowance; any separate right to higher pay is outside this clause."
+        "transformation": "Apply the positive pay gap to the assignment days. The EDR 2024 and the trattamento integrativo are no part of the pay compared: neither 'fa parte della retribuzione normale' (intesa 11 dicembre 2024, p. 2) and both are due at either parametro. 'Non è considerata reggenza [...] la sostituzione di agenti di grado superiore assenti per malattia od in aspettativa': HigherDuties.replaces_absent is true for these two absences alone, false for a colleague on leave or on any other absence. The caller maps the grade to the current level and does not infer a promotion from the payroll run."
+      },
+      "left_out": [
+        "EDR_2024",
+        "TRATT_INTEGRATIVO",
+        "TRATT_INTEGRATIVO_50"
+      ]
+    },
+    "leave_rules_by_level": {
+      "202": {
+        "default_annual_days": "26",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "26"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-151623",
+              "title": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+              "published_on": "2022-05-10",
+              "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773"
+            },
+            "section": "art. 4 c. 3 (art. 10 c. 1 of the CCNL 12 marzo 1980)",
+            "quote": "25 giorni lavorativi per gli agenti con anzianità di servizio fino al 20° anno incluso; - 26 giorni lavorativi per gli agenti con anzianità di servizio superiore al 20° anno e per gli agenti cui è attribuito un parametro retributivo pari o superiore a 202 della nuova scala parametrale",
+            "page": "2"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-07-01"
+          },
+          "transformation": "'Fino al 20° anno incluso' ends after 240 completed months of service."
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 5 (CCNL 12 marzo 1980, art. 10)",
+              "quote": "la frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "26"
+              }
+            ],
+            "day_hours": "6.5",
+            "abolished_festivities": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-1567",
+                  "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+                  "published_on": "2015-11-28",
+                  "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+                },
+                "section": "art. 29 c. 1",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "page": "48"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T15:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2015-11-28"
+              },
+              "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "30",
+          "permits_hourly": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 15",
+              "quote": "Gli importi giornalieri della retribuzione [...] si determinano dividendo per 30 i rispettivi importi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            },
+            "transformation": "DECLARED READING: the day of leave left at the end is a thirtieth of the month, the general rule of art. 15: no later text sets another divisor for leave. Art. 29 c. 2 of 2015 (p. 48) pays an abolished holiday not taken at the same daily pay."
+          }
+        }
+      },
+      "205": {
+        "default_annual_days": "26",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "26"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-151623",
+              "title": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+              "published_on": "2022-05-10",
+              "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773"
+            },
+            "section": "art. 4 c. 3 (art. 10 c. 1 of the CCNL 12 marzo 1980)",
+            "quote": "25 giorni lavorativi per gli agenti con anzianità di servizio fino al 20° anno incluso; - 26 giorni lavorativi per gli agenti con anzianità di servizio superiore al 20° anno e per gli agenti cui è attribuito un parametro retributivo pari o superiore a 202 della nuova scala parametrale",
+            "page": "2"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-07-01"
+          },
+          "transformation": "'Fino al 20° anno incluso' ends after 240 completed months of service."
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 5 (CCNL 12 marzo 1980, art. 10)",
+              "quote": "la frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "26"
+              }
+            ],
+            "day_hours": "6.5",
+            "abolished_festivities": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-1567",
+                  "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+                  "published_on": "2015-11-28",
+                  "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+                },
+                "section": "art. 29 c. 1",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "page": "48"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T15:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2015-11-28"
+              },
+              "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "30",
+          "permits_hourly": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 15",
+              "quote": "Gli importi giornalieri della retribuzione [...] si determinano dividendo per 30 i rispettivi importi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            },
+            "transformation": "DECLARED READING: the day of leave left at the end is a thirtieth of the month, the general rule of art. 15: no later text sets another divisor for leave. Art. 29 c. 2 of 2015 (p. 48) pays an abolished holiday not taken at the same daily pay."
+          }
+        }
+      },
+      "210": {
+        "default_annual_days": "26",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "26"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-151623",
+              "title": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+              "published_on": "2022-05-10",
+              "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773"
+            },
+            "section": "art. 4 c. 3 (art. 10 c. 1 of the CCNL 12 marzo 1980)",
+            "quote": "25 giorni lavorativi per gli agenti con anzianità di servizio fino al 20° anno incluso; - 26 giorni lavorativi per gli agenti con anzianità di servizio superiore al 20° anno e per gli agenti cui è attribuito un parametro retributivo pari o superiore a 202 della nuova scala parametrale",
+            "page": "2"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-07-01"
+          },
+          "transformation": "'Fino al 20° anno incluso' ends after 240 completed months of service."
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 5 (CCNL 12 marzo 1980, art. 10)",
+              "quote": "la frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "26"
+              }
+            ],
+            "day_hours": "6.5",
+            "abolished_festivities": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-1567",
+                  "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+                  "published_on": "2015-11-28",
+                  "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+                },
+                "section": "art. 29 c. 1",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "page": "48"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T15:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2015-11-28"
+              },
+              "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "30",
+          "permits_hourly": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 15",
+              "quote": "Gli importi giornalieri della retribuzione [...] si determinano dividendo per 30 i rispettivi importi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            },
+            "transformation": "DECLARED READING: the day of leave left at the end is a thirtieth of the month, the general rule of art. 15: no later text sets another divisor for leave. Art. 29 c. 2 of 2015 (p. 48) pays an abolished holiday not taken at the same daily pay."
+          }
+        }
+      },
+      "230": {
+        "default_annual_days": "26",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "26"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-151623",
+              "title": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+              "published_on": "2022-05-10",
+              "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773"
+            },
+            "section": "art. 4 c. 3 (art. 10 c. 1 of the CCNL 12 marzo 1980)",
+            "quote": "25 giorni lavorativi per gli agenti con anzianità di servizio fino al 20° anno incluso; - 26 giorni lavorativi per gli agenti con anzianità di servizio superiore al 20° anno e per gli agenti cui è attribuito un parametro retributivo pari o superiore a 202 della nuova scala parametrale",
+            "page": "2"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-07-01"
+          },
+          "transformation": "'Fino al 20° anno incluso' ends after 240 completed months of service."
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 5 (CCNL 12 marzo 1980, art. 10)",
+              "quote": "la frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "26"
+              }
+            ],
+            "day_hours": "6.5",
+            "abolished_festivities": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-1567",
+                  "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+                  "published_on": "2015-11-28",
+                  "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+                },
+                "section": "art. 29 c. 1",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "page": "48"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T15:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2015-11-28"
+              },
+              "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "30",
+          "permits_hourly": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 15",
+              "quote": "Gli importi giornalieri della retribuzione [...] si determinano dividendo per 30 i rispettivi importi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            },
+            "transformation": "DECLARED READING: the day of leave left at the end is a thirtieth of the month, the general rule of art. 15: no later text sets another divisor for leave. Art. 29 c. 2 of 2015 (p. 48) pays an abolished holiday not taken at the same daily pay."
+          }
+        }
+      },
+      "250": {
+        "default_annual_days": "26",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "26"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-151623",
+              "title": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+              "published_on": "2022-05-10",
+              "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773"
+            },
+            "section": "art. 4 c. 3 (art. 10 c. 1 of the CCNL 12 marzo 1980)",
+            "quote": "25 giorni lavorativi per gli agenti con anzianità di servizio fino al 20° anno incluso; - 26 giorni lavorativi per gli agenti con anzianità di servizio superiore al 20° anno e per gli agenti cui è attribuito un parametro retributivo pari o superiore a 202 della nuova scala parametrale",
+            "page": "2"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-07-01"
+          },
+          "transformation": "'Fino al 20° anno incluso' ends after 240 completed months of service."
+        },
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 5 (CCNL 12 marzo 1980, art. 10)",
+              "quote": "la frazione di mese superiore ai 15 giorni sarà considerata, a questi effetti, come mese intero"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "26"
+              }
+            ],
+            "day_hours": "6.5",
+            "abolished_festivities": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-1567",
+                  "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+                  "published_on": "2015-11-28",
+                  "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+                },
+                "section": "art. 29 c. 1",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "page": "48"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T15:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "2015-11-28"
+              },
+              "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
+            }
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "30",
+          "permits_hourly": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Testo unico 23 luglio 1976, updated to 1989 (CNEL deposit 735, typed transcription without signatures or pages)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "published_on": "1976-07-23",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "section": "art. 15",
+              "quote": "Gli importi giornalieri della retribuzione [...] si determinano dividendo per 30 i rispettivi importi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "1976-07-23"
+            },
+            "transformation": "DECLARED READING: the day of leave left at the end is a thirtieth of the month, the general rule of art. 15: no later text sets another divisor for leave. Art. 29 c. 2 of 2015 (p. 48) pays an abolished holiday not taken at the same daily pay."
+          }
+        }
+      }
+    },
+    "sickness_rules_by_category": {
+      "operaio": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "permanent_only": true,
+        "cumulation": {
+          "window_years": 4,
+          "reset_after_days": null,
+          "reduced_integration_rate": "0.50",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 180,
+              "comporto_days": 540,
+              "window_months": 42,
+              "serious_full_pay_days": 540,
+              "serious_comporto_days": 900,
+              "serious_steps": [
+                {
+                  "day_from": 541,
+                  "day_until": 901,
+                  "integration_rate": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-1567",
+              "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+              "published_on": "2015-11-28",
+              "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+            },
+            "section": "All. 3 (accordo 19 settembre 2005) art. 1 cc. 3-7; All. 4 (ANAV, accordo 15 novembre 2005) art. 1 cc. 4-5, p. 77-78",
+            "quote": "il periodo di comporto sia secco che per sommatoria è elevato a 30 mesi durante i quali al lavoratore sarà corrisposta una indennità [...] nella misura del 100% per i primi 18 mesi e senza retribuzione per gli ulteriori dodici mesi",
+            "page": "68-70"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2005-01-01"
+          },
+          "transformation": "Art. 1 p. 3: the sick days of the 42 consecutive months that end on the day are summed; the job is kept 18 months of them (540 days, the months of 30 days of the ANAV text, where six months are '3 giorni [...] +177 giorni'), one illness alike. P. 5: the first 6 months of the comporto (180 days, the 3 carenza days included) are paid the whole INPS base; p. 7 and art. 4: the later days half of the reference pay. Stored as a cumulation of one band over a 42-month window: 180 days at 100%, 50% up to 540. P. 4: a serious illness is kept 30 months, 18 (540 days) paid in full and 12 unpaid. 'Al lavoratore con contratto a tempo indeterminato': the permanent staff alone.",
+          "note": "Not modelled: from month 7 the worker with more than two dependants has two thirds, not half, and the base is tabellare, contingenza, scatti, TDR and ad personam alone (art. 4, p. 70); the loss of the top-up after a missed visit (art. 3 c. 3); the health leave of 12 months (art. 4 c. 1)."
+        }
+      },
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 4,
+          "reset_after_days": null,
+          "reduced_integration_rate": "0.50",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 180,
+              "comporto_days": 540,
+              "window_months": 42,
+              "serious_full_pay_days": 540,
+              "serious_comporto_days": 900,
+              "serious_steps": [
+                {
+                  "day_from": 541,
+                  "day_until": 901,
+                  "integration_rate": "0"
+                }
+              ]
+            }
+          ],
+          "term_bands": [
+            {
+              "term_months_until": 120,
+              "seniority_months_from": 0,
+              "full_pay_days": 30,
+              "comporto_days": 90,
+              "window_months": 12,
+              "steps": [
+                {
+                  "day_from": 31,
+                  "day_until": 91,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-1567",
+              "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+              "published_on": "2015-11-28",
+              "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+            },
+            "section": "All. 3 (accordo 19 settembre 2005) art. 1 cc. 3-7; All. 4 (ANAV, accordo 15 novembre 2005) art. 1 cc. 4-5, p. 77-78",
+            "quote": "il periodo di comporto sia secco che per sommatoria è elevato a 30 mesi durante i quali al lavoratore sarà corrisposta una indennità [...] nella misura del 100% per i primi 18 mesi e senza retribuzione per gli ulteriori dodici mesi",
+            "page": "68-70"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2005-01-01"
+          },
+          "transformation": "Art. 1 p. 3: the sick days of the 42 consecutive months that end on the day are summed; the job is kept 18 months of them (540 days, the months of 30 days of the ANAV text, where six months are '3 giorni [...] +177 giorni'), one illness alike. P. 5: the first 6 months of the comporto (180 days, the 3 carenza days included) are paid the whole INPS base; p. 7 and art. 4: the later days half of the reference pay. Stored as a cumulation of one band over a 42-month window: 180 days at 100%, 50% up to 540. P. 4: a serious illness is kept 30 months, 18 (540 days) paid in full and 12 unpaid. 'Al lavoratore con contratto a tempo indeterminato': the permanent staff alone.",
+          "note": "Not modelled: from month 7 the worker with more than two dependants has two thirds, not half, and the base is tabellare, contingenza, scatti, TDR and ad personam alone (art. 4, p. 70); the loss of the top-up after a missed visit (art. 3 c. 3); the health leave of 12 months (art. 4 c. 1).",
+          "corroboration": [
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "rdl-1825-1924-art-6",
+                  "title": "R.D.L. 13 novembre 1924, n. 1825, art. 6",
+                  "kind": "legge",
+                  "published_on": "1924-11-22",
+                  "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=024U1825&art.idArticolo=6&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1924-11-22&art.progressivo=0",
+                  "sha256": "c2778b2503a6b99e837737c27571499365221534d2effd6d460747894eeb7897"
+                },
+                "section": "art. 6",
+                "quote": "Nel caso di cui alla lettera a) l'impiegato avra' diritto alla intera retribuzione per il primo mese e alla meta' di essa per i successivi due mesi"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T15:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "1924-11-22"
+              },
+              "transformation": "DECLARED READING: 'Per i contratti a tempo determinato valgono le norme di legge' (All. 3 art. 3 c. 9, p. 70). INPS pays no sickness to the clerks of the sector, so a fixed-term one keeps the pay of this law: 30 days in full and 60 at half, the job for three months, counted over twelve."
+            }
+          ]
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 4,
+          "reset_after_days": null,
+          "reduced_integration_rate": "0.50",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 180,
+              "comporto_days": 540,
+              "window_months": 42,
+              "serious_full_pay_days": 540,
+              "serious_comporto_days": 900,
+              "serious_steps": [
+                {
+                  "day_from": 541,
+                  "day_until": 901,
+                  "integration_rate": "0"
+                }
+              ]
+            }
+          ],
+          "term_bands": [
+            {
+              "term_months_until": 120,
+              "seniority_months_from": 0,
+              "full_pay_days": 30,
+              "comporto_days": 90,
+              "window_months": 12,
+              "steps": [
+                {
+                  "day_from": 31,
+                  "day_until": 91,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-1567",
+              "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+              "published_on": "2015-11-28",
+              "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+            },
+            "section": "All. 3 (accordo 19 settembre 2005) art. 1 cc. 3-7; All. 4 (ANAV, accordo 15 novembre 2005) art. 1 cc. 4-5, p. 77-78",
+            "quote": "il periodo di comporto sia secco che per sommatoria è elevato a 30 mesi durante i quali al lavoratore sarà corrisposta una indennità [...] nella misura del 100% per i primi 18 mesi e senza retribuzione per gli ulteriori dodici mesi",
+            "page": "68-70"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2005-01-01"
+          },
+          "transformation": "Art. 1 p. 3: the sick days of the 42 consecutive months that end on the day are summed; the job is kept 18 months of them (540 days, the months of 30 days of the ANAV text, where six months are '3 giorni [...] +177 giorni'), one illness alike. P. 5: the first 6 months of the comporto (180 days, the 3 carenza days included) are paid the whole INPS base; p. 7 and art. 4: the later days half of the reference pay. Stored as a cumulation of one band over a 42-month window: 180 days at 100%, 50% up to 540. P. 4: a serious illness is kept 30 months, 18 (540 days) paid in full and 12 unpaid. 'Al lavoratore con contratto a tempo indeterminato': the permanent staff alone.",
+          "note": "Not modelled: from month 7 the worker with more than two dependants has two thirds, not half, and the base is tabellare, contingenza, scatti, TDR and ad personam alone (art. 4, p. 70); the loss of the top-up after a missed visit (art. 3 c. 3); the health leave of 12 months (art. 4 c. 1).",
+          "corroboration": [
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "rdl-1825-1924-art-6",
+                  "title": "R.D.L. 13 novembre 1924, n. 1825, art. 6",
+                  "kind": "legge",
+                  "published_on": "1924-11-22",
+                  "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=024U1825&art.idArticolo=6&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1924-11-22&art.progressivo=0",
+                  "sha256": "c2778b2503a6b99e837737c27571499365221534d2effd6d460747894eeb7897"
+                },
+                "section": "art. 6",
+                "quote": "Nel caso di cui alla lettera a) l'impiegato avra' diritto alla intera retribuzione per il primo mese e alla meta' di essa per i successivi due mesi"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T15:00:00Z",
+                "verification_status": "unverified",
+                "effective_from": "1924-11-22"
+              },
+              "transformation": "DECLARED READING: 'Per i contratti a tempo determinato valgono le norme di legge' (All. 3 art. 3 c. 9, p. 70). INPS pays no sickness to the clerks of the sector, so a fixed-term one keeps the pay of this law: 30 days in full and 60 at half, the job for three months, counted over twelve."
+            }
+          ]
+        }
+      }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "0.50",
+      "full_pay_integration_rate": "1",
+      "comporto_calendar_year": true,
+      "max_duration_days": 180,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-1567",
+            "title": "Accordo nazionale 28 novembre 2015, signed (CNEL deposit 1567)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1567",
+            "published_on": "2015-11-28",
+            "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
+          },
+          "section": "art. 22 c. 11",
+          "quote": "l'apprendista ha diritto ad un trattamento assistenziale a carico del datore di lavoro pari al 50% della retribuzione normale per i primi 3 giorni e al 100% della retribuzione normale dal 4° giorno al 180° giorno",
+          "page": "39"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:00:00Z",
+          "verification_status": "unverified",
+          "effective_from": "2015-11-28"
+        },
+        "note": "Not modelled: a company with fewer than 26 employees owes from day 4 the amount of INPS alone, here paid at 100%; the 180 days are of a contract of 36 months and fall in proportion for a shorter one."
+      }
+    },
+    "sickness_rules_by_level": {
+      "138": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "apprentices_excluded": true,
+        "integration_follows_indemnity": true,
+        "day_bands": [
+          {
+            "day_from": 1,
+            "day_until": 4,
+            "integration_rate": "1"
+          },
+          {
+            "day_from": 4,
+            "day_until": 21,
+            "integration_rate": "0.75"
+          },
+          {
+            "day_from": 21,
+            "integration_rate": "1"
+          }
+        ],
+        "comporto_calendar_year": false,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-728",
+              "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+              "published_on": "2000-11-27",
+              "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+            },
+            "section": "Allegato A (addetti ai servizi ausiliari per la mobilità) art. 7",
+            "quote": "1) 100% per i primi 3 giorni (periodo di carenza); 2) 75% per i giorni dal 4° al 20°; 3) 100% per i giorni dal 21° in poi della retribuzione giornaliera"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2000-11-27"
+          },
+          "transformation": "Kept in force by All. 3 art. 1 c. 5 (p. 69: 'con esclusione del personale di cui all'all. A) all'A.N. 27 novembre 2000') and art. 3 c. 10 (p. 70) of 2015. Parametri 138, 151 and 154 hold this staff alone; at 100 to 121, 170 and 178 it shares the parametro with other staff and the general rule is used. DECLARED READING: an auxiliary apprentice has the INPS indemnity alone ('Le indennità a carico del datore di lavoro non sono dovute agli apprendisti'), the special rule kept in force, not art. 22 c. 11 of 2015. The staff in service before 27 November 2000 may keep the older treatment."
+        }
+      },
+      "151": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "apprentices_excluded": true,
+        "integration_follows_indemnity": true,
+        "day_bands": [
+          {
+            "day_from": 1,
+            "day_until": 4,
+            "integration_rate": "1"
+          },
+          {
+            "day_from": 4,
+            "day_until": 21,
+            "integration_rate": "0.75"
+          },
+          {
+            "day_from": 21,
+            "integration_rate": "1"
+          }
+        ],
+        "comporto_calendar_year": false,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-728",
+              "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+              "published_on": "2000-11-27",
+              "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+            },
+            "section": "Allegato A (addetti ai servizi ausiliari per la mobilità) art. 7",
+            "quote": "1) 100% per i primi 3 giorni (periodo di carenza); 2) 75% per i giorni dal 4° al 20°; 3) 100% per i giorni dal 21° in poi della retribuzione giornaliera"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2000-11-27"
+          },
+          "transformation": "Kept in force by All. 3 art. 1 c. 5 (p. 69: 'con esclusione del personale di cui all'all. A) all'A.N. 27 novembre 2000') and art. 3 c. 10 (p. 70) of 2015. Parametri 138, 151 and 154 hold this staff alone; at 100 to 121, 170 and 178 it shares the parametro with other staff and the general rule is used. DECLARED READING: an auxiliary apprentice has the INPS indemnity alone ('Le indennità a carico del datore di lavoro non sono dovute agli apprendisti'), the special rule kept in force, not art. 22 c. 11 of 2015. The staff in service before 27 November 2000 may keep the older treatment."
+        }
+      },
+      "154": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "apprentices_excluded": true,
+        "integration_follows_indemnity": true,
+        "day_bands": [
+          {
+            "day_from": 1,
+            "day_until": 4,
+            "integration_rate": "1"
+          },
+          {
+            "day_from": 4,
+            "day_until": 21,
+            "integration_rate": "0.75"
+          },
+          {
+            "day_from": 21,
+            "integration_rate": "1"
+          }
+        ],
+        "comporto_calendar_year": false,
+        "max_duration_days": 180,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-728",
+              "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+              "published_on": "2000-11-27",
+              "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+            },
+            "section": "Allegato A (addetti ai servizi ausiliari per la mobilità) art. 7",
+            "quote": "1) 100% per i primi 3 giorni (periodo di carenza); 2) 75% per i giorni dal 4° al 20°; 3) 100% per i giorni dal 21° in poi della retribuzione giornaliera"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2000-11-27"
+          },
+          "transformation": "Kept in force by All. 3 art. 1 c. 5 (p. 69: 'con esclusione del personale di cui all'all. A) all'A.N. 27 novembre 2000') and art. 3 c. 10 (p. 70) of 2015. Parametri 138, 151 and 154 hold this staff alone; at 100 to 121, 170 and 178 it shares the parametro with other staff and the general rule is used. DECLARED READING: an auxiliary apprentice has the INPS indemnity alone ('Le indennità a carico del datore di lavoro non sono dovute agli apprendisti'), the special rule kept in force, not art. 22 c. 11 of 2015. The staff in service before 27 November 2000 may keep the older treatment."
+        }
+      }
+    },
+    "injury_rules_by_level": {
+      "138": {
+        "carenza_rate": "0.60",
+        "net_basis": true,
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "0.90"
+          },
+          {
+            "day_from": 21,
+            "rate": "1"
+          }
+        ],
+        "apprentice_bands": [
+          {
+            "day_from": 1,
+            "rate": "0.80"
+          },
+          {
+            "day_from": 21,
+            "rate": "0.90"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-728",
+              "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+              "published_on": "2000-11-27",
+              "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+            },
+            "section": "Allegato A (addetti ai servizi ausiliari per la mobilità) art. 8",
+            "quote": "1) 60% per i primi 3 giorni (periodo di carenza); 2) 90% per i giorni dal 5° al 20°; 3) 100% per i giorni dal 21° in poi della retribuzione giornaliera netta"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2000-11-27"
+          },
+          "transformation": "Kept in force by All. 3 art. 3 c. 10 of 2015 (p. 70). Apprentices: 'rispettivamente nell'80% e nel 90%'. Parametri 138, 151 and 154 hold this staff alone."
+        }
+      },
+      "151": {
+        "carenza_rate": "0.60",
+        "net_basis": true,
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "0.90"
+          },
+          {
+            "day_from": 21,
+            "rate": "1"
+          }
+        ],
+        "apprentice_bands": [
+          {
+            "day_from": 1,
+            "rate": "0.80"
+          },
+          {
+            "day_from": 21,
+            "rate": "0.90"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-728",
+              "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+              "published_on": "2000-11-27",
+              "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+            },
+            "section": "Allegato A (addetti ai servizi ausiliari per la mobilità) art. 8",
+            "quote": "1) 60% per i primi 3 giorni (periodo di carenza); 2) 90% per i giorni dal 5° al 20°; 3) 100% per i giorni dal 21° in poi della retribuzione giornaliera netta"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2000-11-27"
+          },
+          "transformation": "Kept in force by All. 3 art. 3 c. 10 of 2015 (p. 70). Apprentices: 'rispettivamente nell'80% e nel 90%'. Parametri 138, 151 and 154 hold this staff alone."
+        }
+      },
+      "154": {
+        "carenza_rate": "0.60",
+        "net_basis": true,
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "0.90"
+          },
+          {
+            "day_from": 21,
+            "rate": "1"
+          }
+        ],
+        "apprentice_bands": [
+          {
+            "day_from": 1,
+            "rate": "0.80"
+          },
+          {
+            "day_from": 21,
+            "rate": "0.90"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-728",
+              "title": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+              "published_on": "2000-11-27",
+              "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+            },
+            "section": "Allegato A (addetti ai servizi ausiliari per la mobilità) art. 8",
+            "quote": "1) 60% per i primi 3 giorni (periodo di carenza); 2) 90% per i giorni dal 5° al 20°; 3) 100% per i giorni dal 21° in poi della retribuzione giornaliera netta"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2000-11-27"
+          },
+          "transformation": "Kept in force by All. 3 art. 3 c. 10 of 2015 (p. 70). Apprentices: 'rispettivamente nell'80% e nel 90%'. Parametri 138, 151 and 154 hold this staff alone."
+        }
       }
     }
   },

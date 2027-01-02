@@ -78,11 +78,11 @@ def _starts(request: PeriodCalculationRequest, kind: RunKind) -> list[tuple[int,
 @pytest.mark.census("autoferrotranvieri-internavigatori")
 @pytest.mark.parametrize(
     ("replacement", "expected"),
-    [(False, "35.32"), (True, "0")],
+    [(False, "78.18"), (True, "0")],
     ids=["reggenza", "substitution"],
 )
 def test_reggenza_excludes_substitution(replacement: bool, expected: str) -> None:
-    """Pay 1,367.15 - (1,288.97 + 42.86) = 35.32, or zero to a substitute."""
+    """1,367.15 - 1,288.97 = 78.18 without the EDR, or zero to a substitute."""
     request = _request(
         HigherDuties("110", date(2026, 3, 1), replaces_absent=replacement),
         ccnl_id="autoferrotranvieri-internavigatori",
