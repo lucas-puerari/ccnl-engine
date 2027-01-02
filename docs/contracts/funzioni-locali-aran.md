@@ -8,7 +8,7 @@
 | **Codice CNEL** | S105 |
 | **Ultimo rinnovo** | 28 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 154 su 169 |
+| **Clausole con risposta** | 158 su 169 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -156,7 +156,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività | Art. 26(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Domeniche e festività | Art. 26(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 30 clausole, 16 calcolate"
+??? note "Ferie, permessi e congedi: 30 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 27(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non cambia la busta paga |
@@ -168,11 +168,11 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Ferie | 2025-2027 Art. 30(3), PDF p. 39; prima 2022-2024 Art. 28(3), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Ferie | 2025-2027 Art. 30(5), PDF p. 40; prima 2022-2024 Art. 28(7), PDF p. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Ferie | Art. 22(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Ferie | Art. 28(11) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Ferie | Art. 28(18) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Ferie | Art. 28(11) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Ferie | Art. 28(18) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 28(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Ferie | Art. 28(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Ferie | Art. 30(1-bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non ancora calcolata |
+    | Ferie | Art. 28(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Ferie | Art. 30(1-bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Ferie | Art. 31(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non cambia la busta paga |
     | Ferie | Art. 39(2) | non cambia la busta paga |
     | Ferie | Art. 52(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |

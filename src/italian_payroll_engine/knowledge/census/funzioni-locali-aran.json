@@ -11,11 +11,16 @@
         "section": "Art. 28(18)"
       },
       "discriminant": "cashout_basis",
-      "rule": "Not computed. Art. 28(18), PDF p. 41, prices a day on Art. 74(2)(c) of 2019-2021 over 26: tabellare, differentials, RIA, position pay and continuing personal items, without the compartment allowance. March 2026 Istruttore: 2,019.63/26 = 77.68.",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine: an exclusion list by allowance code in the leave termination basis, which takes the whole fixed pay (78.91 a day), and the pay of the year in which the days were not used, by balance year."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/termination — Art. 28(18), PDF p. 41: a day on Art. 74(2)(c) of 2019-2021 over 26, without the allowances named in excluded",
+      "calculation": "leave_termination",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_a_share_of_the_extended_time_is_out_of_the_day",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_half_time_is_paid_half_a_day",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_position_pay_is_in_the_day",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_day_leaves_the_compartment_allowance_out"
+      ],
+      "remediation": "State every accessory individual element with the codes posizione_eq (in the base), elemento_garanzia and tempo_potenziato_ridotto (out of it). The pay is that in force at the exit: days not used in an older year need the pay of that year, state the amount apart."
     },
     {
       "id": "annual_leave_donated",
@@ -166,11 +171,19 @@
         "section": "Art. 30(1-bis)"
       },
       "discriminant": "prior_allowance_3_euro",
-      "rule": "Not computed. 2025-2027 Art. 30(1-bis), PDF p. 38, from 1 January 2027: shift, external service and working conditions pay of the calendar year before, over 12 and over 26, for each day of ferie, only if at least EUR 3.",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine: one optional input with the total of the year before, times the days of ferie taken. A total of 1,200 gives 3.85 a day, 107.69 for 28 days; 900 gives 2.88 and nothing."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/prior_year_allowance — 2025-2027 Art. 30(1-bis), PDF p. 39, from 1 January 2027 (c. 18, p. 41): shift, external service and working conditions pay of the calendar year before, over 12 and over 26, for each day of ferie, only if at least EUR 3",
+      "calculation": "ferie_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_clause_waits_for_2027_and_asks_for_the_total",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_ferie_carry_the_allowances_of_the_year_before[a-month]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_ferie_carry_the_allowances_of_the_year_before[none]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_ferie_carry_the_allowances_of_the_year_before[one-cent-less]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_ferie_carry_the_allowances_of_the_year_before[ten-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_ferie_carry_the_allowances_of_the_year_before[three-euro]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_ferie_carry_the_allowances_of_the_year_before[under]"
+      ],
+      "remediation": "State PeriodFacts.prior_year_work_allowances, the gross total of the three allowances received from 1 January to 31 December of the year before, zero for none. Unstated, a run with ferie pays no share and gives the notice prior_year_work_allowances_unknown."
     },
     {
       "id": "annual_leave_six_day",
@@ -199,11 +212,14 @@
         "section": "Art. 28(6)"
       },
       "discriminant": "suppressed_holidays",
-      "rule": "Not computed. Art. 28(6), PDF p. 39; 2025-2027 Art. 30(4), p. 38: four days within the calendar year. Not used, they are paid as a day of ferie (2019-2021 Art. 74(5), p. 95).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine: a bucket of four days in the year, apart from the ferie that carry over, priced by annual_leave_cashout_basis. Four days of an Istruttore are 310.71."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/permits — bucket ex_festivita of 28.8 hours, four days of 7.2. Art. 28(6), PDF p. 39; 2025-2027 Art. 30(4), p. 39. Not used, a day is paid as one of ferie (Art. 28(19), PDF p. 41)",
+      "calculation": "leave_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_four_days_of_the_year_are_paid_as_ferie[four]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_four_days_of_the_year_are_paid_as_ferie[three]"
+      ],
+      "remediation": "Take a day as a LeaveTakenEvent EX_FESTIVITA of 7.2 hours whatever the week. The days belong to the calendar year: leave a balance of an earlier year out of the opening state, the engine does not cancel it."
     },
     {
       "id": "annual_leave_termination_proration",
@@ -232,11 +248,14 @@
         "section": "Art. 28(11)"
       },
       "discriminant": "unused_exit",
-      "rule": "Not computed. Art. 28(11), PDF p. 40: days left are paid only at the end of the employment, within the limits of the law.",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Set leave_rules.termination with ferie_divisor 26 and requires_cashout_eligibility once the day is priced by annual_leave_cashout_basis; setting it before would pay 1.23 a day too much."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/termination — Art. 28(11), PDF p. 40: days left are paid only at the end of the employment, within the limits of the law",
+      "calculation": "leave_termination",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_nothing_is_paid_where_the_law_forbids_it",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_leave_pay_text.py::test_the_day_leaves_the_compartment_allowance_out"
+      ],
+      "remediation": "State EmploymentPeriod.leave_cashout_eligible: unstated, the engine pays nothing and says so. A resignation usually gives no right to it (D.L. 95/2012 Art. 5(8)); the engine does not decide it."
     },
     {
       "id": "base_salary_2024_levels",
@@ -868,7 +887,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[eq-lower-area]"
       ],
-      "remediation": "State the position pay of the appointment over thirteen; the range is the authority's choice and is not checked. It is accessory pay (Art. 16(1)): in the first ten days of sickness the engine does not withhold it, state the month net of it."
+      "remediation": "State the position pay of the appointment over thirteen; the range is the authority's choice and is not checked. Use the code posizione_eq: the engine knows it as accessory pay (Art. 16(1)) and leaves it out in the first ten days of sickness."
     },
     {
       "id": "eq_position_no_management_instructor",
@@ -885,7 +904,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[eq-instructor]"
       ],
-      "remediation": "State the position pay of the appointment over thirteen; the range is the authority's choice and is not checked. No higher-duty pay beside it (Art. 19(4)). It is accessory pay (Art. 16(1)): in the first ten days of sickness the engine does not withhold it, state the month net of it."
+      "remediation": "State the position pay of the appointment over thirteen; the range is the authority's choice and is not checked. No higher-duty pay beside it (Art. 19(4)). Use the code posizione_eq: the engine knows it as accessory pay (Art. 16(1)) and leaves it out in the first ten days of sickness."
     },
     {
       "id": "eq_position_ordinary",
@@ -900,9 +919,11 @@
       "calculation": "IndividualElement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[eq-ordinary]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[eq-ordinary]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_position_pay_is_out_in_the_first_ten_days[day-11]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_position_pay_is_out_in_the_first_ten_days[position]"
       ],
-      "remediation": "State the position pay of the appointment over thirteen; the range is the authority's choice and is not checked. It is accessory pay (Art. 16(1)): in the first ten days of sickness the engine does not withhold it, state the month net of it."
+      "remediation": "State the position pay of the appointment over thirteen; the range is the authority's choice and is not checked. Use the code posizione_eq: the engine knows it as accessory pay (Art. 16(1)) and leaves it out in the first ten days of sickness."
     },
     {
       "id": "eq_position_part_time",
@@ -934,9 +955,10 @@
       "calculation": "IndividualElement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[eq-shared]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[eq-shared]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_position_pay_is_out_in_the_first_ten_days[second-authority]"
       ],
-      "remediation": "State the two shares, each already set by its authority for the hours served there."
+      "remediation": "State the two shares, each already set by its authority for the hours served there. Use the code posizione_eq and posizione_eq_ente_utilizzatore: accessory pay, out in the first ten days of sickness."
     },
     {
       "id": "eq_position_shared_travel_supplement",
@@ -951,9 +973,10 @@
       "calculation": "IndividualElement",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[eq-shared-supplement]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_personal_pay_text.py::test_personal_pay_of_the_month_and_of_the_thirteenth[eq-shared-supplement]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_position_pay_is_out_in_the_first_ten_days[supplement]"
       ],
-      "remediation": "State the supplement granted by the host authority; the ceiling is not checked."
+      "remediation": "State the supplement granted by the host authority; the ceiling is not checked. Use the code maggiorazione_posizione_eq: accessory pay, out in the first ten days of sickness."
     },
     {
       "id": "eq_position_termination_on_revocation",
@@ -1935,15 +1958,20 @@
         "section": "Art. 25(1-2)"
       },
       "discriminant": "rotating",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands, the 30% of the festive day shift with the service festive_day_shift, read by working_time/supplement/bands/rules.py; test the monthly rotation eligibility of Art. 25(2)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands; U_DAY_SHIFT_4 has 30% on a Sunday and 100% on a holiday of another weekday (Art. 25(5)(b), (d) and (5-bis)), read by working_time/supplement/policies.py; test the monthly rotation eligibility of Art. 25(2)",
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[sunday-day-shift]",
         "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_day_shift",
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_night_shift"
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_night_shift",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_day_shift_of_a_sunday_or_a_holiday[holiday-saturday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_day_shift_of_a_sunday_or_a_holiday[holiday-sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_day_shift_of_a_sunday_or_a_holiday[midweek-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_day_shift_of_a_sunday_or_a_holiday[saturday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_day_shift_of_a_sunday_or_a_holiday[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_the_patron_saint_day_is_a_midweek_holiday"
       ],
-      "remediation": "Use ShiftWorkEvent only for approved hours in the monthly rotation; an ordinary night or holiday is not a rotating shift. A rostered day shift on a Sunday is a HolidayWorkEvent with service festive_day_shift, in place of the ShiftWorkEvent DAY. Stated as ShiftWorkEvent DAY it is paid 10% without a notice, 10.36 and not 31.07 for eight hours. Engine: price a DAY shift on a Sunday with the 30% band."
+      "remediation": "Use ShiftWorkEvent only for approved hours in the monthly rotation; an ordinary night or holiday is not a rotating shift. The engine reads Sundays and holidays by itself for a DAY shift, the patron saint day from EmployerProfile.patron_saint_day. A festive night is a HolidayWorkEvent NIGHT_HOLIDAY_SHIFT at 50% (letter c): stated as ShiftWorkEvent NIGHT it is paid 30%."
     },
     {
       "id": "sickness_final_six_months",

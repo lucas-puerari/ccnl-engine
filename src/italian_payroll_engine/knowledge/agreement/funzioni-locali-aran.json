@@ -2232,7 +2232,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "c3473d39f15925b8261030b2626a90a96c8a63a07eb39ff0b15b97af76828f3f",
+    "source_hash": "e70ca87ff2080cf7cfba729a758d85254ae6f8d5bb14cfa15577d62af2028b0c",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2574,46 +2574,6 @@
           }
         },
         {
-          "code": "FESTIVE_DAY_SHIFT",
-          "description": "Scheduled day shift (06:00-22:00) worked on a Sunday or another festive day that is not a midweek holiday",
-          "work": "holiday",
-          "service": "festive_day_shift",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2022-11-17",
-                "valid_until": null,
-                "value": "0.30"
-              }
-            ]
-          },
-          "hours_paid_apart": false,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-funzioni-locali-2022-2024",
-                "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-                "published_on": "2026-02-23",
-                "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
-              },
-              "page": "36",
-              "section": "Art. 25 c. 5(b)",
-              "quote": "b) turno notturno o festivo: maggiorazione oraria del 30% della retribuzione di cui\nall’art. 74, comma 2, lett. c) del CCNL 16.11.2022;"
-            },
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-6",
-              "extraction_timestamp": "2027-01-02T13:00:00Z",
-              "verification_status": "unverified",
-              "effective_from": "2026-02-24"
-            },
-            "note": "The same rate applied from 17 November 2022 under 2019-2021 Art. 30 c. 5(b), PDF p. 42. Letter (d) pays the midweek holiday shift apart, at 100%, so the festive shift of letter (b) is that of a Sunday. State it with HolidayWorkEvent kind HOLIDAY and service festive_day_shift, in place of the ShiftWorkEvent DAY of the same hours, which pays the 10% of letter (a): eight hours of an Istruttore in March 2026 earn EUR 31.07, not 10.36."
-          }
-        },
-        {
           "code": "U_NIGHT_0",
           "description": "Lavoro ordinario notturno senza rotazione per turno (22:00–06:00).",
           "work": "night",
@@ -2779,7 +2739,7 @@
         },
         {
           "code": "U_DAY_SHIFT_4",
-          "description": "Turno diurno antimeridiano o pomeridiano, 06:00–22:00.",
+          "description": "Turno diurno antimeridiano o pomeridiano, 06:00–22:00; festivo di domenica, festivo infrasettimanale negli altri giorni festivi.",
           "work": "day_shift",
           "rate": {
             "periods": [
@@ -2792,31 +2752,32 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "w-aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+                "document_id": "ccnl-funzioni-locali-2022-2024",
                 "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
                 "kind": "amministrazione",
                 "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23",
                 "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
               },
               "page": "36",
-              "section": "Art. 25 c. 5 lett. a",
-              "quote": "a) turno diurno, antimeridiano e pomeridiano (tra le 6,00 e le 22,00): maggiorazione oraria del 10% della retribuzione di cui all’art. 74, comma 2, lett. c) del CCNL 16.11.2022;"
+              "section": "Art. 25 c. 5 lett. a, b, d; c. 5-bis",
+              "quote": "b) turno notturno o festivo: maggiorazione oraria del 30% della retribuzione di cui\nall’art. 74, comma 2, lett. c) del CCNL 16.11.2022;"
             },
-            "transformation": "Turno diurno antimeridiano o pomeridiano, 06:00–22:00. Before the CCNL of 23 February 2026 the same rates were in art. 23 c. 5 of the CCNL Funzioni Locali 2019-2021 of 16 November 2022 (https://www.funzionepubblica.gov.it/media/h0vjkvvb/ccnl_comparto_funzioni_locali_2019-2021.pdf, sha256 28153c7ff296f9f4d9b22d0dd56e0f7e051af9848b2f3a8d7d0eac5ba35b89ee): 'a) turno diurno [...] maggiorazione oraria del 10% [...] b) turno notturno o festivo: maggiorazione oraria del 30% [...] c) turno festivo-notturno: maggiorazione oraria del 50%'.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2022-11-16",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-locali-aran-time-supplements"
-            }
-          }
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-16"
+            },
+            "transformation": "Letter a, 10%: 'turno diurno, antimeridiano e pomeridiano (tra le 6,00 e le 22,00)'. Letter b, 30%, on a Sunday. Letter d and c. 5-bis, 100%, on a national holiday or the patron saint day of another weekday: 'L’attività prestata in giorno festivo infrasettimanale da parte del personale turnista, da titolo all’indennità di cui al comma 5, lett. d)'. The same rates are in 2019-2021 Art. 30 c. 5, PDF p. 42.",
+            "note": "Eight hours of an Istruttore in March 2026: 10.36 on a weekday, 31.07 on a Sunday. A local agreement under Art. 7 c. 4(ac) can replace the 100% with a rest: state then the supplement amount. The patron saint day is read from EmployerProfile.patron_saint_day."
+          },
+          "sunday_rate": "0.30",
+          "holiday_rate": "1"
         },
         {
           "code": "U_NIGHT_SHIFT_5",
@@ -3262,6 +3223,115 @@
           "effective_from": "2026-02-24"
         },
         "transformation": "28 days on a five-day week, 26 for the first three years of recognised public service through December 2026. State seniority including earlier public service at any administration. The 2025-2027 Art. 30 cc. 2-3, 18 (PDF pp. 39 and 41) replaces Art. 28 on 1 January 2027 and does not keep a lower entry tier. Art. 52 c. 1(a) still points to the displaced tier for fixed terms; from January 2027 apply the current entitlement to both contract types in the worker's favour. The difference is two days per year, worth EUR 158.14 at the 2027 Istruttore tabellare over 26, without assuming entitlement to cashout."
+      },
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": false,
+        "ferie_in_tfr": false,
+        "permits_in_tfr": false,
+        "requires_cashout_eligibility": true,
+        "excluded": [
+          "INDENNITA_COMPARTO",
+          "INDENNITA_VIGILANZA",
+          "INDENNITA_VIGILANZA_SENZA_L65",
+          "INDENNITA_PROFESSIONALE_EDUCATIVA",
+          "INDENNITA_NIDO_MESE_SCOLASTICO",
+          "INDENNITA_TEMPO_POTENZIATO",
+          "elemento_garanzia",
+          "tempo_potenziato_ridotto"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-locali-2022-2024",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+            },
+            "page": "41",
+            "section": "Art. 28 cc. 11, 18 (PDF pp. 40-41)",
+            "quote": "riferimento all’anno di mancata fruizione, prendendo a base di calcolo la nozione di\nretribuzione di cui all’art.74, comma 2, lett. c), del CCNL 16.11.2022; trova in ogni\ncaso applicazione la disciplina di cui al comma 4 del medesimo art. 74."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T13:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-24"
+          },
+          "transformation": "2019-2021 Art. 74(2)(c) and (4), PDF p. 95: tabellare, differentials, RIA, position pay and continuing personal pay, over 26; the compartment allowance and the other allowances are in letter d alone. 2025-2027 Art. 30 cc. 9 and 16, PDF pp. 40-41, keep the rule from 1 January 2027. Out of the TFR: not in the list of Art. 49(1) of the CCNL of 14 September 2000, PDF pp. 58-59.",
+          "note": "Paid only where the law allows it: state EmploymentPeriod.leave_cashout_eligible. DECLARED READING: days carried into the next year can still be taken until 30 June (Art. 28 c. 14), so the year in which they are not taken is that of the exit, whose pay is used. Days of an older year need the pay of that year: state the amount apart."
+        }
+      },
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "28.8"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "day_hours": "7.2",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2022-2024",
+                "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23",
+                "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+              },
+              "page": "39",
+              "section": "Art. 28 cc. 6, 19 (PDF pp. 39, 41)",
+              "quote": "quattro giornate di riposo da fruire nell’anno"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-24"
+            },
+            "transformation": "Four days of 36/5 hours. Not taken, a day is paid as one of ferie: c. 19, PDF p. 41, 'il trattamento economico è lo stesso previsto per i giorni di ferie', as 2019-2021 Art. 74 c. 5, PDF p. 95. 2025-2027 Art. 30 cc. 4 and 17, PDF pp. 39 and 41, say the same from 1 January 2027.",
+            "note": "Count a day as 7.2 hours whatever the week. DECLARED READING: the days mature by twelfths in the year of hire and of exit, as the ferie. They are for the calendar year alone: the engine does not cancel a balance of an earlier year, the caller leaves it out."
+          }
+        }
+      ],
+      "prior_year_allowance": {
+        "divisor": "312",
+        "minimum": "3",
+        "valid_from": "2027-01-01",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-fl-2025-2027",
+              "title": "CCNL Comparto Funzioni Locali 2025-2027",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+              "published_on": "2026-10-28",
+              "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+            },
+            "page": "39",
+            "section": "Art. 30 cc. 1-bis, 18 (PDF pp. 39, 41)",
+            "quote": "complessivamente percepite dal dipendente nell’anno (01/01-31/12) diviso per 12 e\ndiviso per 26."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T13:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2027-01-01"
+          },
+          "transformation": "12 x 26 = 312. 'corrisposta solo nel caso in cui il valore calcolato ai sensi del precedente periodo risulti almeno pari ad euro 3'. The total holds the shift allowance (Art. 25) and the external service allowance (Art. 47) of the CCNL of 23 February 2026 and the working conditions allowance (Art. 84-bis) of that of 16 November 2022, received from 1 January to 31 December of the year before. In force on 1 January 2027 (c. 18); the agreement was signed on 28 October 2026.",
+          "note": "Paid for each day of ferie taken, not for the four days of c. 4 nor in the cash-out, whose base is Art. 74(2)(c). Out of the TFR, as the three allowances it is measured on."
+        }
       }
     },
     "sickness_rules": {
@@ -3426,7 +3496,13 @@
           "effective_from": "2026-10-29"
         },
         "note": "2022-2024 Art. 33 (PDF pp. 44-45) had the same 18-hour limit and pay rules. An hourly visit preserves fixed accessory pay; a whole-day visit spends the actual rostered hours and takes the ordinary sickness deduction. The later Art. 32 adds GP visits and a fresh bank on qualifying appointment or promotion. State employer-certified eligibility and prior usage; the handler does not yet scale the part-time bank or convert six hourly hours to one day of comporto."
-      }
+      },
+      "individual_accessory_pay_codes": [
+        "posizione_eq",
+        "posizione_eq_ente_utilizzatore",
+        "maggiorazione_posizione_eq",
+        "tempo_potenziato_ridotto"
+      ]
     },
     "notice": {
       "bands": [

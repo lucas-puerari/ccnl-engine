@@ -70,13 +70,13 @@ def _elements(held: dict[str, str]) -> tuple[IndividualElement, ...]:
         # Art. 18(5), p. 29: two authorities, then 30% of 1,000 more.
         (
             "FUNZIONARI_EQ",
-            {"posizione_eq_a": "600.00", "posizione_eq_b": "400.00"},
+            {"posizione_eq": "600.00", "posizione_eq_ente_utilizzatore": "400.00"},
             "3228.35",
             "3192.02",
         ),
         (
             "FUNZIONARI_EQ",
-            {"posizione_eq": "1000.00", "maggiorazione_sedi": "300.00"},
+            {"posizione_eq": "1000.00", "maggiorazione_posizione_eq": "300.00"},
             "3528.35",
             "3492.02",
         ),

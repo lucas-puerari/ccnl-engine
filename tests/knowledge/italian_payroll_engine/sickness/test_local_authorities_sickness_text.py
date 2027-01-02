@@ -17,7 +17,12 @@ import pytest
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.events import MedicalVisitEvent
-from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, WorkerCategory
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    IndividualElement,
+    WorkerCategory,
+)
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
@@ -216,3 +221,37 @@ def test_probation_keeps_the_ordinary_sickness_pay() -> None:
     )
     assert _amounts(result, "absence_deduction") == [Decimal("78.91")]
     assert _amounts(result, "sickness_item") == [Decimal("77.68")]
+
+
+@pytest.mark.parametrize(
+    ("code", "last", "deduction", "paid"),
+    [
+        ("posizione_eq", 2, "117.37", "77.68"),
+        ("posizione_eq_ente_utilizzatore", 2, "117.37", "77.68"),
+        ("maggiorazione_posizione_eq", 2, "117.37", "77.68"),
+        ("tempo_potenziato_ridotto", 2, "117.37", "77.68"),
+        ("ria", 2, "117.37", "116.14"),
+        ("posizione_eq", 13, "1291.10", "933.85"),
+    ],
+    ids=["position", "second-authority", "supplement", "extended", "ria", "day-11"],
+)
+def test_position_pay_is_out_in_the_first_ten_days(
+    code: str, last: int, deduction: str, paid: str
+) -> None:
+    """Art. 36(11)(a), pp. 50-51: no "compenso accessorio" up to the tenth day.
+
+    With 1,000 a month a day is 3,051.69/26 = 117.37; without the two
+    allowances 2,019.63/26 = 77.68. The RIA is fixed pay and stays: 116.14.
+    From 2 to 13 March there are eleven working days: nine in the first ten
+    days at 77.68 and, from the eleventh day, two at 117.37 (933.85 after the
+    cents of the two lines).
+    """
+    result = commercio_run(
+        SicknessEpisode("ordinary", _MARCH, date(2026, 3, last)),
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        category=WorkerCategory.IMPIEGATO,
+        individual_elements=(IndividualElement(code, Decimal(1000)),),
+    )
+    assert _amounts(result, "absence_deduction") == [Decimal(deduction)]
+    assert sum(_amounts(result, "sickness_item")) == Decimal(paid)
