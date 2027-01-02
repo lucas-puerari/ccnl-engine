@@ -15,7 +15,7 @@ paid as the maternity.
 
 Art. 44 c. 2 pays the leave "con esclusione [...] delle indennità per prestazioni
 disagiate, pericolose o dannose per la salute": the radiological risk allowance,
-103.29 a month (CCNL 2.11.2022 art. 109, p. 151), which makes 2,401.50.
+103.29 a month (CCNL 2.11.2022 art. 109, p. 152), which makes 2,401.50.
 
 A nurse of 2,298.21 a month.  Five days are 2,298.21 / 26 x 5 = 441.95.  Of the
 month the ente withholds 8.85% for the pension, 0.35% for the credit fund and,

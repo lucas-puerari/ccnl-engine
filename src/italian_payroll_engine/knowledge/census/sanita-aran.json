@@ -1320,7 +1320,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[violence-half-day]",
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_the_radiological_allowance_is_out_of_the_leave[violence]"
       ],
-      "remediation": "PDF p. 64: the leave takes 103.29 a month, 19.86 for five days, off a worker with the radiological risk allowance: maternity, paternity, the thirty paid parental and child sickness days, and the leave of the 2022 signature Art. 53 c. 3 (p. 77). Declared reading: the later parental days keep their share of it. Permits, rests and marriage leave pay it."
+      "remediation": "PDF p. 64: the leave takes 103.29 a month, 19.86 for five days, off a worker with the radiological risk allowance: maternity, paternity, the thirty paid parental and child sickness days, and the leave of the 2022 signature Art. 53 c. 3 (p. 77). Declared reading: the later parental days keep their share of it (82.63 a month at 80%, 30.99 at 30%), since c. 2 cuts there only the pay tied to actual presence and this is a monthly amount for the period of exposure. Permits, rests and marriage leave pay it."
     },
     {
       "id": "part_time_fixed_periodic_pay",
