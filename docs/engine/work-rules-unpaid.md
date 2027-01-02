@@ -52,11 +52,11 @@ Invia tutte le assenze del mese. Quelle senza `hourly_rate` condividono il calco
 
 Se le assenze senza paga coprono tutti i giorni pagabili, imposta `no_pay_due=True`: la decisione `whole_month_without_pay` trattiene tutta la paga del periodo di rapporto, anche nel part time o senza quota verificata. Le assenze pagate anche solo in parte dal datore non contano.
 
-Le voci con `absence_relevant=False` restano solo se c'è un giorno lavorato o una festività pagata a parte. Le voci `owed_without_pay` restano sempre. Di un elemento territoriale già ridotto, il motore sottrae solo il residuo. Nel lavoro domestico il vitto e alloggio dati in natura restano per intero nella base TFR.
+Le voci con `absence_relevant=False` restano solo se c'è un giorno lavorato o una festività pagata a parte. Le voci `owed_without_pay` restano sempre. Di un elemento territoriale già ridotto, il motore sottrae solo il residuo. Nel lavoro domestico vitto e alloggio in natura lasciano intera la base TFR.
 
 ### Se combini più eventi
 
-Il motore sottrae prima le sospensioni, poi i congedi non pagati dal datore, infine le assenze non retribuite. L'ordine di invio non conta. Se tutti i giorni pagabili sono coperti, congedi e assenze non pagati prendono anche il residuo (`rest_of_month_without_pay`). Indennità e integrazioni restano a parte. Lo sciopero no: con una malattia può dare `sickness_month_quota_mismatch`.
+Il motore sottrae prima le sospensioni, poi i congedi non pagati dal datore, infine le assenze non retribuite. L'ordine di invio non conta. Se tutti i giorni pagabili sono coperti, congedi e assenze non pagati prendono anche il residuo (`rest_of_month_without_pay`). Indennità e integrazioni restano a parte. Lo sciopero non prende il residuo: con una malattia può dare `sickness_month_quota_mismatch`.
 
 Non mettere un congedo e un'altra assenza nello stesso giorno, salvo ore e giorno dell'infortunio. Malattia, maternità, paternità, infortunio, richiamo e sospensioni integrate mantengono le proprie quote. Il motore limita alla paga le quote a giorni, ma non quelle a ore (riposi per allattamento, permessi della legge 104 a ore). Se queste portano la trattenuta oltre la paga, rifiuta il cedolino.
 
