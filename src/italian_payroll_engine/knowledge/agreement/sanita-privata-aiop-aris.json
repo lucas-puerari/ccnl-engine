@@ -9234,7 +9234,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "0549e577a8c7bff52b888ec5071ff1e0ff53534d6d7583fe32ce16716342818e",
+    "source_hash": "baa9a5147b08feab3c2a3877e0004948a42a759ef57a32300121737d8437c85a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11042,7 +11042,11 @@
             "verification_status": "unverified",
             "effective_from": "2020-10-09"
           },
-          "transformation": "Use a certified FlexibilityWeekEvent for the planned hours, not an OvertimeEvent. Programme weeks run between 28 and 44 hours, with upper weeks for no more than four months of the year and an annual budget consistent with the grade 36/38-hour week. The employer certifies that schedule; only actually unplanned excess remains overtime. A planned week earns no separate permit or cash premium under this clause."
+          "transformation": "Art. 18(1), (4): the ordinary grade week is 38 hours at D4, DS4 and E/E1/E2, 36 elsewhere. The flexible week spans 28–44 hours. Certify the high periods total at most four months in the year (or at most 17 whole high weeks when certifying whole weeks). An unstated duration is flagged. Scheduled excess is not overtime or supplementary work; a high week grants no additional permit or pay."
+        },
+        "schedule": {
+          "minimum_weekly_hours": "28",
+          "maximum_high_months": 4
         }
       }
     },

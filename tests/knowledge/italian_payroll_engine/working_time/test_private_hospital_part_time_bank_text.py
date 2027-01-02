@@ -7,6 +7,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     FlexibilityWeekEvent,
     LeaveBucket,
@@ -63,6 +64,38 @@ def test_programmed_multiweek_hours_are_not_paid_as_overtime() -> None:
     assert [d.inputs["permit_hours"] for d in decisions] == [Decimal(0)] * 2
     assert planned.period_gross == Decimal("1506.44")
     assert with_extra.period_gross == Decimal("1518.03")
+
+
+@pytest.mark.parametrize(
+    ("grade", "salary", "normal", "excess"),
+    [
+        ("D3", "2147.12", 36, 8),
+        ("D4", "2209.98", 38, 6),
+        ("DS3", "2345.38", 36, 8),
+        ("DS4", "2418.05", 38, 6),
+        ("E", "2410.22", 38, 6),
+        ("E1", "2936.33", 38, 6),
+        ("E2", "3554.39", 38, 6),
+    ],
+    ids=["D3", "D4", "DS3", "DS4", "E", "E1", "E2"],
+)
+def test_four_month_schedule_uses_the_grade_week(
+    grade: str, salary: str, normal: int, excess: int
+) -> None:
+    """The 44-hour scheduled week adds no premium to the Table 1 grade salary."""
+    event = FlexibilityWeekEvent(_DAY, Decimal(44), programme_high_months=4)
+    result = commercio_run(event, ccnl_id=_CCNL, level_code=grade)
+    (decision,) = (d for d in result.decisions if d.reason_code == "flexibility_week")
+    assert decision.inputs["normal_weekly_hours"] == Decimal(normal)
+    assert decision.inputs["planned_excess_hours"] == Decimal(excess)
+    assert result.period_gross == Decimal(salary)
+
+
+def test_five_high_months_cannot_be_a_payroll_exempt_schedule() -> None:
+    """Art. 18(4) limits the high periods, not the length of the annual budget."""
+    event = FlexibilityWeekEvent(_DAY, Decimal(44), programme_high_months=5)
+    with pytest.raises(InvalidInputError, match="at most 4 months"):
+        commercio_run(event, ccnl_id=_CCNL, level_code="D4")
 
 
 @pytest.mark.parametrize(

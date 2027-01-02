@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
-__all__ = ["FlexibilityBand", "FlexibilityPermits"]
+__all__ = ["FlexibilityBand", "FlexibilityPermits", "FlexibilitySchedule"]
 
 _MINUTES = Decimal(60)
 _ZERO = Decimal(0)
@@ -57,6 +57,20 @@ class FlexibilityBand(BaseModel):
         )
 
 
+class FlexibilitySchedule(BaseModel):
+    """Limits of a flexible schedule with low and high periods (AIOP/ARIS Art. 18).
+
+    Attributes:
+        minimum_weekly_hours: Shortest scheduled week.
+        maximum_high_months: Maximum total duration of the above-normal periods.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    minimum_weekly_hours: Decimal = Field(gt=0)
+    maximum_high_months: int = Field(ge=1, le=12)
+
+
 class FlexibilityPermits(BaseModel):
     """The permits of a yearly programme of flexibility.
 
@@ -76,6 +90,8 @@ class FlexibilityPermits(BaseModel):
             year whose pay settles the hours not taken.
         premium_band: Code of the overtime band whose premium the hours
             not taken are paid with; ``None`` for no premium.
+        schedule: Limits and a grade-dependent normal week for a planned
+            annual schedule; absent where only accrued permits are modelled.
         provenance: Source of the clause.
     """
 
@@ -87,6 +103,7 @@ class FlexibilityPermits(BaseModel):
     calendar_year: bool = False
     payout_months_after: int = Field(ge=0, le=12)
     premium_band: str | None = None
+    schedule: FlexibilitySchedule | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

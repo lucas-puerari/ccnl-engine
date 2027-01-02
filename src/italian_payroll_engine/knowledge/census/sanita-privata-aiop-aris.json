@@ -1442,9 +1442,17 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_programmed_multiweek_hours_are_not_paid_as_overtime"
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_programmed_multiweek_hours_are_not_paid_as_overtime",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[D3]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[D4]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[DS3]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[DS4]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[E]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[E1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[E2]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_five_high_months_cannot_be_a_payroll_exempt_schedule"
       ],
-      "remediation": "Keep wages unchanged for authorised 28-44 hour schedule weeks; pay the ordinary premium only on actual extra time outside the programme."
+      "remediation": "Keep wages unchanged for authorised 28-44 hour schedule weeks; pay the ordinary premium only on actual extra time outside the programme. Art. 18(1), (4): the ordinary grade week is 38 hours at D4, DS4 and E/E1/E2, 36 elsewhere. The flexible week spans 28–44 hours. Certify the high periods total at most four months in the year (or at most 17 whole high weeks when certifying whole weeks). An unstated duration is flagged. Scheduled excess is not overtime or supplementary work; a high week grants no additional permit or pay."
     },
     {
       "id": "overtime_telework_requested",

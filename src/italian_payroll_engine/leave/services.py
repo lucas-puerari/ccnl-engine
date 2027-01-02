@@ -41,6 +41,7 @@ from italian_payroll_engine.leave.deadline.rules import (
     deadline_of,
     lapsing_year,
 )
+from italian_payroll_engine.leave.flexibility.rules import with_grade_week
 from italian_payroll_engine.leave.flexibility.services import (
     accrue_weeks,
     flexibility_payout,
@@ -80,8 +81,15 @@ def leave_rules(ctx: RunContext) -> LeaveRules | None:
         The rules, ``None`` when the CCNL file has none.
     """
     work = ctx.contract.ccnl.work_rules
-    rules = None if work is None else work.leave_rules
-    return None if rules is None else rules.for_roles(ctx.request.roles)
+    if work is None or work.leave_rules is None:
+        return None
+    rules = work.leave_rules.for_roles(ctx.request.roles)
+    flex = rules.flexibility
+    if flex is None or flex.schedule is None:
+        return rules
+    return with_grade_week(
+        rules, work, ctx.contract.level.code, ctx.contract.tctx.competence
+    )
 
 
 def leave_terms(ctx: RunContext) -> LeaveTerms:

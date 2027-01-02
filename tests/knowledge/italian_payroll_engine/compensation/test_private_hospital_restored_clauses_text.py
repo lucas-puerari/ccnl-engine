@@ -18,7 +18,7 @@ _CCNL = "sanita-privata-aiop-aris"
 
 
 def test_incapacity_reassignment_retains_previous_pay() -> None:
-    """Art. 17: C 1,803.61 plus the retained D–C difference of 150.26."""
+    """Art. 17: C 1,803.61 plus the retained D minus C difference of 150.26."""
     ordinary = commercio_run(ccnl_id=_CCNL, level_code="C")
     protected = commercio_run(
         ccnl_id=_CCNL,
@@ -50,7 +50,7 @@ def test_fixed_term_continuation_prices_days_nine_ten_and_eleven(
 
 
 def test_four_hour_fine_is_a_net_withholding() -> None:
-    """Art. 42: cap 4 × 1,953.87/156 = 50.10; do not reduce gross."""
+    """Art. 42: cap 4 x 1,953.87/156 = 50.10; do not reduce gross."""
     for asked, withheld in (("50.09", "50.09"), ("50.10", "50.10"), ("50.11", "50.10")):
         result = commercio_run(
             DisciplinaryFineEvent(date(2026, 3, 10), Decimal(asked)),

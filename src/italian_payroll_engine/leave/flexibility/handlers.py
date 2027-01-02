@@ -13,6 +13,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
+from italian_payroll_engine.leave.flexibility.rules import schedule_decision
 
 if TYPE_CHECKING:
     from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
@@ -104,6 +105,7 @@ def _handle_flexibility_week(
     terms = ctx.leave
     rules = None if terms is None else terms.rules
     flex = None if rules is None else rules.flexibility
+    schedule_inputs, duration_issues = schedule_decision(event, flex)
     _check_programme(event, flex)
     stated = event.hours_worked, event.programme_hours, event.programme_weeks
     decision = CalculationDecision(
@@ -121,6 +123,7 @@ def _handle_flexibility_week(
         inputs={
             "hours_worked": event.hours_worked,
             "permit_hours": Decimal(0) if flex is None else flex.hours_for(*stated),
+            **schedule_inputs,
         },
         source=None if flex is None else flex.provenance.location,
         amount=Decimal(0),
@@ -130,4 +133,4 @@ def _handle_flexibility_week(
         if flex is not None and flex.needs_programme(*stated)
         else []
     )
-    return EventEffect(decisions=[decision], issues=issues)
+    return EventEffect(decisions=[decision], issues=[*issues, *duration_issues])
