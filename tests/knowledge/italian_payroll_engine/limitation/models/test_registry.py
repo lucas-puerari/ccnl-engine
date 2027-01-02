@@ -305,6 +305,7 @@ def test_unsourced_midpoint_components_are_an_open_limitation(
         and track.provenance.location is not None
         and track.provenance.location.page == "35"
         for track in federlegno.apprenticeship
+        if isinstance(track, ApprenticeshipUnderClassification)
     )
 
 

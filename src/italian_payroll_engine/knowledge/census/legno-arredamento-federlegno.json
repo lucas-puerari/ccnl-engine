@@ -73,7 +73,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Engine work needed. 2010 art. 124 (PDF p. 143): 30 calendar days of leave for an apprentice up to 16 years, about 26 days of a six-day week against 24, near 170 euro a year at AE1. Missing: an age limit in the leave rules."
+      "remediation": "Engine work needed. 2010 art. 124 (PDF p. 143): 30 calendar days of leave for an apprentice up to 16 years in place of four weeks, two days more, about 120 euro a year at AE1. Missing: an age limit in the leave rules."
     },
     {
       "id": "annual_leave_four_weeks",
@@ -157,7 +157,7 @@
       "calculation": "apprentice_higher_education_levels_training",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Engine work needed. 2016 text, PDF p. 45: two levels below for the first half of the contract and one below for the second, one below for a contract up to a year; training in the firm at 10%. Missing: periods as a share of the agreed length of the contract. 191.68 euro a month at AS1 between two levels and one."
+      "remediation": "Engine work needed. 2016 text, PDF p. 45: two levels below for the first half of the contract and one below for the second, one below for a contract up to a year; training in the firm at 10%. Missing: periods as a share of the agreed length of the contract. At AS1 191.68 euro a month below the level in the first half and 95.56 in the second."
     },
     {
       "id": "apprentice_notice_at_current_level_2016",

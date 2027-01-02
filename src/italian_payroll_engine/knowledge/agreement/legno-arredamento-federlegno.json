@@ -78,11 +78,11 @@
       },
       {
         "kind": "source",
-        "text": "SENIORITY: biennial cadence (24 months), maximum 5 increments; amounts from previdenza-professionisti.it (2025, unchanged since 2009). AS2 (9.66) and AC1 (10.76) have different increment amounts despite sharing the same base pay. valid_from 2023-07-01 assumed equal to the first tranche; the 2023 renewal did not modify seniority increments."
+        "text": "SENIORITY: biennial cadence (24 months), maximum 5 increments; amounts of 1 January 2009 (CCNL of 2010, PDF p. 90) and of 1 January 2027 (ipotesi of 3 September 2026, PDF p. 35). AS2 and AC1 have the same increment, 9.66 and then 11.59. valid_from 2023-07-01 is the first tranche of the data; the 2023 renewal did not modify the increments."
       },
       {
         "kind": "info",
-        "text": "CONTINGENZA: 12 salary bands for 16 level codes. Levels AE4 and AS1 share the same base pay and contingenza (band 4). Levels AC1 and AS2 share the same base pay and contingenza (band 5); AS2 has a different seniority increment from AC1. Levels AC2, AC3 and AS4 share the same base pay and contingenza (band 7). All contingenza values from CNEL F051 PDF."
+        "text": "CONTINGENZA: 12 salary bands for 16 level codes. Levels AE4 and AS1 share the same base pay and contingenza (band 4). Levels AC1 and AS2 share the same base pay and contingenza (band 5) and the seniority increment. Levels AC2, AC3 and AS4 share the same base pay and contingenza (band 7). All contingenza values from CNEL F051 PDF."
       },
       {
         "kind": "simplification",
@@ -1634,7 +1634,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -1690,7 +1691,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -1782,7 +1784,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "operaio",
@@ -2019,7 +2022,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -2075,7 +2079,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -2167,7 +2172,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -2404,7 +2410,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -2460,7 +2467,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -2552,7 +2560,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -2783,7 +2792,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -2839,7 +2849,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -2931,7 +2942,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "impiegato",
@@ -3162,7 +3174,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -3218,7 +3231,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -3310,7 +3324,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -3546,7 +3561,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -3602,7 +3618,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -3694,7 +3711,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -3930,7 +3948,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -3986,7 +4005,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -4078,7 +4098,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -4308,7 +4329,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -4364,7 +4386,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -4456,7 +4479,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -4692,7 +4716,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -4748,7 +4773,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -4840,7 +4866,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -5076,7 +5103,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -5132,7 +5160,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -5224,7 +5253,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -5460,7 +5490,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -5516,7 +5547,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -5608,7 +5640,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -5844,7 +5877,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -5900,7 +5934,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -5992,7 +6027,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -6228,7 +6264,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -6284,7 +6321,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -6376,7 +6414,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "impiegato",
@@ -6614,7 +6653,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -6670,7 +6710,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -6762,7 +6803,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "impiegato",
@@ -7000,7 +7042,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -7056,7 +7099,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -7148,7 +7192,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "impiegato",
@@ -7386,7 +7431,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EDR",
@@ -7442,7 +7488,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "IND_FUNZIONE_AD3",
@@ -7473,7 +7520,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         },
         {
           "code": "EGR",
@@ -7565,7 +7613,8 @@
               "effective_from": "2010-05-12",
               "verification_status": "unverified"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "quadro",
@@ -8162,7 +8211,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "b091e95777c957d5e8ef2756ce01f6dd67b9fae916901a0c038dfa44e2dcdf17",
+    "source_hash": "491493402448414a6b952192c5185ae19d8680b451dde0a3a9eaa132fa516216",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
