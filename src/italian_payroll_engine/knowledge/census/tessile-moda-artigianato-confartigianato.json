@@ -69,6 +69,74 @@
       "remediation": "The rule carries no reading status: another model still has to read Art. 68, point 7 - Retribuzione."
     },
     {
+      "id": "bilateral_funds_ebna",
+      "institute": "bilateral_funds",
+      "variant": "ebna",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 23"
+      },
+      "discriminant": "ebna",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#parameters.health_funds",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_follows_the_hours_of_a_part_timer",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds0-30.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds1-25.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds2-55.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[None]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[chimica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[occhialeria]"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 23, pp. 23-24."
+    },
+    {
+      "id": "cash_handling_six_per_cent",
+      "institute": "cash_handling",
+      "variant": "six_per_cent",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 86, 114"
+      },
+      "discriminant": "six_per_cent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#levels",
+      "calculation": "cash_handling",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_who_handles_money[None-4-impiegato-97.08]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_who_handles_money[None-4-operaio-0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_who_handles_money[ceramica-D-operaio-97.30]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_who_handles_money[chimica-3-operaio-98.97]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_who_handles_money[occhialeria-4-impiegato-100.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_who_handles_money[vetro-3-impiegato-98.97]"
+      ],
+      "remediation": "The rule is derived: another model still has to read arts. 86 and 114, pp. 114 and 131."
+    },
+    {
+      "id": "health_fund_sanarti",
+      "institute": "health_fund",
+      "variant": "sanarti",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 24"
+      },
+      "discriminant": "sanarti",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_a_short_fixed_term_is_not_enrolled",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds0-30.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds1-25.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds2-55.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[None]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[chimica]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[occhialeria]"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 24, p. 25; the effects of the 25.00 on the other institutes are our reading."
+    },
+    {
       "id": "holiday_bonus_ceramica_fifty_hours",
       "institute": "holiday_bonus",
       "variant": "ceramica_fifty_hours",

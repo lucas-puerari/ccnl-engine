@@ -258,6 +258,36 @@
       "requirement_ids": [
         "maternity_terms_by_sector"
       ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "ebna",
+      "clause": "Art. 23",
+      "page": 24,
+      "quote": "pari ad euro 11,65 mensili per dodici mensilità",
+      "requirement_ids": [
+        "bilateral_funds_ebna"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti",
+      "clause": "Art. 24",
+      "page": 25,
+      "quote": "Il contributo pari a € 10,42 mensili per 12 mensilità",
+      "requirement_ids": [
+        "health_fund_sanarti"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "six_per_cent",
+      "clause": "Arts. 86, 114",
+      "page": 114,
+      "quote": "indennità mensile pari al 6%",
+      "requirement_ids": [
+        "cash_handling_six_per_cent"
+      ]
     }
   ],
   "perimeter_verified": false,

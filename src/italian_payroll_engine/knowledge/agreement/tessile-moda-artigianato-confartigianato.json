@@ -1611,7 +1611,117 @@
         "verification_status": "unverified"
       }
     },
-    "net_cap_after_training": true
+    "net_cap_after_training": true,
+    "health_funds": [
+      {
+        "code": "ebna",
+        "description": "Bilateralità artigiana EBNA, quota fissa (accordo interconfederale 17 dicembre 2021)",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-05-01",
+                "valid_until": null,
+                "value": "11.65"
+              }
+            ]
+          }
+        },
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-05-01",
+                "valid_until": null,
+                "value": "30.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "solidarity_rate": "0.031359",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "23-24",
+            "section": "Art. 23 Diritto alle prestazioni della bilateralità",
+            "quote": "con decorrenza dal 1° maggio 2022, [...] la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65 mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato). [...] A partire dal 1° maggio 2022, le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30,00 lordi mensili per 13 mensilità, con le modalità previste dagli accordi interconfederali in essere [p. 23] 4. a decorrere dal 1° luglio 2010, Le imprese non aderenti alla bilateralità e che non versano il relativo contributo dovranno erogare a ciascun lavoratore un importo forfetario pari a € 25 lordi mensili per tredici mensilità. Tale importo, non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR. [...] In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro [...] Per gli apprendisti, l'importo andrà riproporzionato alla percentuale di retribuzione riconosciuta."
+          },
+          "transformation": "EUR 11.65 a month on 12 months from the employer, in full for part-time workers and apprentices; an employer outside the bilateralità owes the worker EUR 30 a month on 13 months, outside the TFR, by the hours of a part-timer and the percentage of an apprentice. The element is pay of the month (art. 33 n. 2 lists the 25 euro of this article in the retribuzione di fatto). The FSBA is Parameters.solidarity_fund. solidarity_rate: INPS 10% (L. 166/1991 art. 9-bis) on the EUR 43.84 a year of the EUR 139.80 that pay for services and the EBR, as EBNA states for the artisan firms (\"Contributo di solidarietà\", http://www.ebna.it/wp-content/uploads/2024/11/CONTRIBUTO_DI_SOLIDARIETA-1.pdf, sha256 77c72ce5232dd5ac9da2d3cec642642ee98682f8d9679b312c3575536a14c2eb), taken from the other artisan agreements of the bundle; the employer's cost only.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2022-05-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "sanarti",
+        "description": "SAN.ARTI., assistenza sanitaria integrativa dell'artigianato",
+        "permanent_only": false,
+        "minimum_fixed_term_months": 12,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-05-01",
+                "valid_until": null,
+                "value": "10.42"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.1",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-05-01",
+                "valid_until": null,
+                "value": "25.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "25",
+            "section": "Art. 24 Assistenza sanitaria integrativa - San.Arti",
+            "quote": "A partire dal 1 febbraio 2013, sono pertanto iscritti al Fondo - Sanarti i dipendenti a tempo indeterminato a cui trova applicazione il presente CCNL, ivi compresi gli apprendisti nonché i lavoratori con contratto a tempo determinato di durata almeno pari a 12 mesi; le iscrizioni non sono dovute nei casi di contratti a termine instaurati per durate inferiori, e successivamente prorogati o rinnovati fino a superare la soglia dei 12 mesi. Il contributo pari a € 10,42 mensili per 12 mensilità è versato al Fondo [...] La mancata iscrizione al suddetto fondo sanitario, SAN.ARTI. determina l'obbligo per il datore di lavoro di erogare un importo forfetario che dovrà essere chiaramente indicato in busta paga sotto la voce \"elemento aggiuntivo della retribuzione\" (E.A.R.) pari a 25€ lordi mensili per 13 mensilità così come previsto dal presente CCNL."
+          },
+          "transformation": "EUR 10.42 a month on 12 months from the employer, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis); EUR 25 a month on 13 months to the worker who is not enrolled. DECLARED READING: an E.A.R. 'così come previsto dal presente CCNL' has the effects of the one of art. 23, on every institute 'escluso il TFR', by the hours of a part-timer and the percentage of an apprentice.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2022-05-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -1750,7 +1860,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "131",
+              "section": "Art. 114 Indennità per maneggio denaro - Cauzione",
+              "quote": "L'impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità anche finanziaria per l'errore ha diritto ad una particolare indennità mensile pari al 6% minimo contrattuale di stipendio mensile del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "6% of the minimo, which holds the contingenza; the impiegati of the Area Tessile/Moda alone. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -2696,7 +2852,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "131",
+              "section": "Art. 114 Indennità per maneggio denaro - Cauzione",
+              "quote": "L'impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità anche finanziaria per l'errore ha diritto ad una particolare indennità mensile pari al 6% minimo contrattuale di stipendio mensile del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "6% of the minimo, which holds the contingenza; the impiegati of the Area Tessile/Moda alone. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -3642,7 +3844,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "131",
+              "section": "Art. 114 Indennità per maneggio denaro - Cauzione",
+              "quote": "L'impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità anche finanziaria per l'errore ha diritto ad una particolare indennità mensile pari al 6% minimo contrattuale di stipendio mensile del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "6% of the minimo, which holds the contingenza; the impiegati of the Area Tessile/Moda alone. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -4588,7 +4836,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "131",
+              "section": "Art. 114 Indennità per maneggio denaro - Cauzione",
+              "quote": "L'impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità anche finanziaria per l'errore ha diritto ad una particolare indennità mensile pari al 6% minimo contrattuale di stipendio mensile del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "6% of the minimo, which holds the contingenza; the impiegati of the Area Tessile/Moda alone. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -5534,7 +5828,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "131",
+              "section": "Art. 114 Indennità per maneggio denaro - Cauzione",
+              "quote": "L'impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità anche finanziaria per l'errore ha diritto ad una particolare indennità mensile pari al 6% minimo contrattuale di stipendio mensile del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "6% of the minimo, which holds the contingenza; the impiegati of the Area Tessile/Moda alone. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -6352,7 +6692,50 @@
         "chimica",
         "vetro"
       ],
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "114",
+              "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+            },
+            "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "verified",
@@ -6690,6 +7073,51 @@
               "review_id": "2026-12-24-ai-tessile-moda-artigianato-occhialeria-quadri"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "131",
+              "section": "Art. 114 Indennità per maneggio denaro - Cauzione",
+              "quote": "L'impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità anche finanziaria per l'errore ha diritto ad una particolare indennità mensile pari al 6% minimo contrattuale di stipendio mensile del livello di appartenenza e dell'indennità di contingenza."
+            },
+            "transformation": "6% of the minimo, which holds the contingenza; the impiegati of the Area Tessile/Moda alone. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "eligible_categories": [
+            "impiegato"
+          ]
         }
       ],
       "category": null,
@@ -7625,7 +8053,6 @@
           }
         ]
       },
-      "fixed_allowances": [],
       "category": "quadro",
       "provenance": {
         "status": "derived",
@@ -8102,6 +8529,48 @@
               "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
             }
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "114",
+              "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+            },
+            "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": null,
@@ -8267,7 +8736,50 @@
       "subsectors": [
         "ceramica"
       ],
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "114",
+              "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+            },
+            "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "verified",
@@ -8431,7 +8943,50 @@
       "subsectors": [
         "ceramica"
       ],
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "114",
+              "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+            },
+            "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "verified",
@@ -8595,7 +9150,50 @@
       "subsectors": [
         "ceramica"
       ],
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "114",
+              "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+            },
+            "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "verified",
@@ -8759,7 +9357,50 @@
       "subsectors": [
         "ceramica"
       ],
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "114",
+              "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+            },
+            "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "verified",
@@ -8923,7 +9564,50 @@
       "subsectors": [
         "ceramica"
       ],
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "114",
+              "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+            },
+            "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "verified",
@@ -9087,7 +9771,50 @@
       "subsectors": [
         "ceramica"
       ],
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "114",
+              "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+            },
+            "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "verified",
@@ -9251,7 +9978,50 @@
       "subsectors": [
         "ceramica"
       ],
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "114",
+              "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+            },
+            "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "verified",
@@ -10083,7 +10853,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "f179333a7e7065c79751b66879ffc8be813bdfd27d9c37bdffb3e1b34967bb9b",
+    "source_hash": "f9aa05a33d8eb2fb961759400cc563ce52b9312e9f9aff37a67518b1b333b6fe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13548,6 +14318,272 @@
               "verification_status": "unverified"
             }
           }
+        },
+        "allowances_by_level": {
+          "1": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "2": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "3": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "4": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "5": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "6": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         }
       },
       "vetro": {
@@ -14360,6 +15396,272 @@
               "verification_status": "unverified"
             }
           }
+        },
+        "allowances_by_level": {
+          "1": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "2": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "3": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "4": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "5": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "6": [
+            {
+              "code": "MANEGGIO_DENARO",
+              "description": "Indennità di maneggio denaro, 6% del minimo (artt. 86 e 114)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "maneggio_denaro",
+              "uncommon_role": true,
+              "apprenticeship_pct_relevant": false,
+              "percentage_rate": "0.06",
+              "percentage_include_individual": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "114",
+                  "section": "Art. 86 Indennità maneggio denaro e cauzione per l'Area Chimica/Ceramica",
+                  "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossione e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della Retribuzione tabellare."
+                },
+                "transformation": "6% of the minimo of the level, for every worker of the Area Chimica/Ceramica. State the role maneggio_denaro (Employment.roles). In the thirteenth and the TFR, as the clause leaves it out of neither.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ]
         }
       },
       "ceramica": {
