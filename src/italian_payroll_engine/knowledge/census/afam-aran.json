@@ -976,6 +976,26 @@
       "remediation": "Art. 42(10-11) pp. 30-31, \"proporzionale alla prestazione lavorativa\": half-time salary and CIA halve, horizontal leave stays 26 days."
     },
     {
+      "id": "pension_fund_espero_cash_base",
+      "institute": "pension_fund",
+      "variant": "espero_cash_base",
+      "source": {
+        "document_id": "fondo-espero-scheda-destinatari-2026",
+        "section": "Public schedule note (4); founding agreement art. 11(2)"
+      },
+      "discriminant": "espero_cash_base",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.employer_funds[0].contribution_base",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[OPERATORE-False-15.24]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[DOCENTE_PRIMA_FASCIA-False-27.55]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[DOCENTE_PRIMA_FASCIA-True-25.23]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[RICERCATORE-False-21.68]"
+      ],
+      "remediation": "Each party pays 1% on tabellare by band (including conglobated IIS), thirteenth and professional pay. RPR is read as the research counterpart of RPD. CIA and other unnamed accessories are not in the cash contribution base; the statutory TFR base and notional fund allocation are separate."
+    },
+    {
       "id": "pension_fund_espero_joining_fee",
       "institute": "pension_fund",
       "variant": "espero_joining_fee",

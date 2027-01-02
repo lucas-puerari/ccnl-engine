@@ -60,6 +60,12 @@
       "sha256": "4d80caf3b1ace80bc67a897b297481d516dd62e50b5040a3d7c5e60fd3642047",
       "version": "AFAM second economic biennium 2008-2009, 4 August 2010",
       "signed_on": "2010-08-04"
+    },
+    {
+      "url": "https://www.fondoespero.it/cms/resource/open/585/accordo-istitutivo-compressed.pdf",
+      "sha256": "bf5cb2874af1b5274dcb1c1a643763ce0304d2e09451859d67a487c2e15bb2c0",
+      "version": "Accordo istitutivo Fondo Scuola Espero",
+      "signed_on": "2001-03-14"
     }
   ],
   "institutes": [
@@ -1260,6 +1266,17 @@
       "quote": "il periodo dell'allontanamento cautelativo deve essere computato nella sanzione",
       "requirement_ids": [
         "disciplinary_suspension_paid_hold_same_month_sanction"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "espero_cash_base",
+      "text": 10,
+      "page": 7,
+      "clause": "Art. 11, comma 2; see also Espero contribution sheet p. 3 n. 4",
+      "quote": "posizione stipendiale, indennità integrativa speciale e tredicesima mensilità",
+      "requirement_ids": [
+        "pension_fund_espero_cash_base"
       ]
     }
   ],

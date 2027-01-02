@@ -4524,7 +4524,16 @@
             }
           ]
         },
-        "contribution_base": "tfr_base",
+        "contribution_base": "contractual_minimum",
+        "minimum_seniority": true,
+        "minimum_allowances": [
+          "RPD_0",
+          "RPD_15",
+          "RPD_28",
+          "RPR_0",
+          "RPR_15",
+          "RPR_28"
+        ],
         "provenance": {
           "status": "verified",
           "location": {
@@ -4539,7 +4548,7 @@
             "section": "Destinatari; tabella DIPENDENTI PUBBLICI (D.Lgs. 124/1993)",
             "quote": "a) i dipendenti statali della scuola (compresi i dipendenti dell'AFAM) [...] DIPENDENTI PUBBLICI D.Lgs. 124/1993) [...] Assunti dopo il 31-dic-2000 ovvero a tempo determinato 100% 1% 1%"
           },
-          "transformation": "1% from the employer and at least 1% from the worker of an enrolled AFAM employee, as for the scuola (istruzione-ricerca-aran ESPERO); the TFR share of a public employee is figurative (INPS ex INPDAP) and not paid by the employer in the month.",
+          "transformation": "For the cash shares, the founding agreement art. 11(2) names posizione stipendiale, IIS and thirteenth; the fund sheet p. 3 n. 4 adds retribuzione professionale (read to include AFAM RPD and RPR). Seniority bands are part of the tabellare and IIS is conglobated. CIA is not named. Public TFR allocated to the fund remains notional.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -6442,7 +6451,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "7192181f804c63a05f3fc03e6f899d137871d7ca13be417a307a2f4aa35ad29e",
+    "source_hash": "5ce6b8939d5d5031404fbabf2e656702afdc5bcadbc818cafdaa9212037626cc",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
