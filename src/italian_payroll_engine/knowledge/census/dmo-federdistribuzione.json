@@ -1120,7 +1120,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_dmo_ordinary_premiums.py::test_the_night_premium_is_on_the_actual_pay"
+        "tests/integration/italian_payroll_engine/working_time/test_dmo_ordinary_premiums.py::test_the_night_premium_is_on_the_actual_pay",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_night_premium_of_art_134_is_on_the_actual_pay"
       ],
       "remediation": "Recheck actual-pay base and 15%."
     },
@@ -1520,6 +1521,8 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_dmo_fonte_support_text.py::test_the_employer_rate_of_a_support_contract[False-28.26]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_dmo_fonte_support_text.py::test_the_employer_rate_of_a_support_contract[True-19.14]",
         "tests/unit/italian_payroll_engine/pension_fund/test_support_contract.py::test_the_support_contract_rate[support]"
       ],
       "remediation": "Recheck 24-month continuation and wage base."
@@ -1885,7 +1888,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_dmo_ordinary_premiums.py::test_the_ordinary_hour_premiums[event0-holiday_work-DMO_DOMENICA-25.45]"
+        "tests/integration/italian_payroll_engine/working_time/test_dmo_ordinary_premiums.py::test_the_ordinary_hour_premiums[event0-holiday_work-DMO_DOMENICA-25.45]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_dmo_overtime_text.py::test_the_ordinary_hours_of_a_day_of_rest[sunday]"
       ],
       "remediation": "Recheck 30% base, alternative rest-day schedules."
     },
@@ -2232,7 +2236,8 @@
       "calculation": "territorial_supplement",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_provincial_third_element.py::test_the_provincial_element_replaces_the_national_one[run0-dmo-federdistribuzione]"
+        "tests/integration/italian_payroll_engine/compensation/test_provincial_third_element.py::test_the_provincial_element_replaces_the_national_one[run0-dmo-federdistribuzione]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_dmo_pay_text.py::test_a_provincial_element_of_art_198_is_paid_on_top_of_the_level"
       ],
       "remediation": "Supply province-specific contractual amount through employer second-level facts."
     },
