@@ -188,6 +188,36 @@
       "requirement_ids": [
         "holiday_work_ordinary_hours"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "days_by_sector",
+      "clause": "Art. 52",
+      "page": 83,
+      "quote": "un periodo di ferie pari a 4 settimane",
+      "requirement_ids": [
+        "annual_leave_days_by_sector"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays",
+      "clause": "Art. 49",
+      "page": 81,
+      "quote": "4 giorni di riposo compensativo retribuito",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "sixteen_hours",
+      "clause": "Arts. 49, 50",
+      "page": 81,
+      "quote": "permessi retribuiti pari a 16 ore annue",
+      "requirement_ids": [
+        "paid_leave_sixteen_hours"
+      ]
     }
   ],
   "perimeter_verified": false,

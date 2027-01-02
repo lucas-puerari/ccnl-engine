@@ -18,6 +18,40 @@
       "remediation": "Review Art. 37 independently before enabling the missed-hours rule. Level 1: EUR 1,454.41 times 8 over 173 = EUR 67.26, versus EUR 55.94 at 1/26. The Art. 46 team quota uses 156."
     },
     {
+      "id": "annual_leave_days_by_sector",
+      "institute": "annual_leave",
+      "variant": "days_by_sector",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 52"
+      },
+      "discriminant": "days_by_sector",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[None-18-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[None-19-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[ceramica-16-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[ceramica-17-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[chimica-16-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[chimica-17-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_left_at_the_end[None-5-paid0]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_left_at_the_end[None-6-paid1]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_left_at_the_end[chimica-5-paid2]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[None-hired0-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[None-hired1-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[None-hired2-6-24-25.36]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[ceramica-hired7-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[ceramica-hired8-5-21-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[chimica-hired4-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[chimica-hired5-5-22-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[occhialeria-hired3-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[vetro-hired6-5-23-32]"
+      ],
+      "remediation": "The rule is derived: another model still has to read arts. 52 and 53, pp. 83-84. The sub-sectors chimica, vetro and ceramica have the days of a five-day week only."
+    },
+    {
       "id": "apprenticeship_confirmed_net_cap",
       "institute": "apprenticeship",
       "variant": "confirmed_net_cap",
@@ -79,6 +113,81 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_ordinary_night_hours[occhialeria-23.99]"
       ],
       "remediation": "The rule is derived: another model still has to read art. 43, pp. 77-78, on the night supplement."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 49"
+      },
+      "discriminant": "abolished_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_abolished_holidays_of_the_chemical_year_end_in_december",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[None-18-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[None-19-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[ceramica-16-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[ceramica-17-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[chimica-16-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[chimica-17-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_hours_of_2025_left[None-1-paid0]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_hours_of_2025_left[None-12-paid1]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_hours_of_2025_left[chimica-1-paid2]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_left_at_the_end[None-5-paid0]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_left_at_the_end[None-6-paid1]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_left_at_the_end[chimica-5-paid2]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[None-hired0-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[None-hired1-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[None-hired2-6-24-25.36]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[ceramica-hired7-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[ceramica-hired8-5-21-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[chimica-hired4-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[chimica-hired5-5-22-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[occhialeria-hired3-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[vetro-hired6-5-23-32]"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 49, pp. 81-82; the accrual in twelfths of the textile days is our reading."
+    },
+    {
+      "id": "paid_leave_sixteen_hours",
+      "institute": "paid_leave",
+      "variant": "sixteen_hours",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 49, 50"
+      },
+      "discriminant": "sixteen_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[None-18-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[None-19-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[ceramica-16-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[ceramica-17-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[chimica-16-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_first_month[chimica-17-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_hours_of_2025_left[None-1-paid0]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_hours_of_2025_left[None-12-paid1]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_hours_of_2025_left[chimica-1-paid2]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_left_at_the_end[None-5-paid0]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_left_at_the_end[None-6-paid1]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_left_at_the_end[chimica-5-paid2]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[None-hired0-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[None-hired1-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[None-hired2-6-24-25.36]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[ceramica-hired7-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[ceramica-hired8-5-21-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[chimica-hired4-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[chimica-hired5-5-22-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[occhialeria-hired3-5-20-32]",
+        "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[vetro-hired6-5-23-32]"
+      ],
+      "remediation": "The rule is derived: another model still has to read arts. 49 and 50, pp. 81-83."
     },
     {
       "id": "seniority_eyewear_increments",

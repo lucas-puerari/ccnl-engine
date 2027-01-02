@@ -10083,7 +10083,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "b94fd986dd2f9c181f274bb322451e1a4ce504dd5c8ffcad4ad4df83b52b7187",
+    "source_hash": "5570f31eb6e12e53e527aa268ae4c306a7c807e0a65f34449db642c940d007cb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11771,32 +11771,254 @@
         {
           "service_months_min": 0,
           "annual_days": "20"
-        },
-        {
-          "service_months_min": 120,
-          "annual_days": "22"
-        },
-        {
-          "service_months_min": 180,
-          "annual_days": "23"
         }
       ],
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-tessile-moda-artigianato-confartigianato-2022",
-            "title": "CCNL Moda Artigianato – Tessile, Abbigliamento e Affini (Confartigianato) 2022",
-            "kind": "tabella_retributiva",
-            "url": "https://www.kitech.it/ccnl/tessile-abbigliamento-artigianato"
+            "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+            "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+            "kind": "associazione",
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "published_on": "2024-07-16",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
           },
-          "section": "Art. ferie"
+          "page": "83",
+          "section": "Art. 52, Area Tessile/Moda",
+          "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di ferie pari a 4 settimane. [...] Ogni periodo settimanale verrà compensato con la retribuzione di fatto corrispondente all'orario settimanale contrattuale. In caso di godimento frazionato, il periodo settimanale equivarrà a 5 giorni lavorativi qualora vi sia una distribuzione dell'orario settimanale su 5 giorni. [...] Al lavoratore che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese pari o superiore a 2 settimane."
         },
+        "transformation": "Four weeks, whatever the service: 20 days on five days a week. The 22 and 23 days past 10 and 15 years are of the chimica, gomma plastica and vetro alone.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-09-07"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-07-16",
+          "verification_status": "unverified"
+        }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "24",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "24"
+            }
+          ],
+          "ferie_divisor": "25.95",
+          "permit_hours": [
+            {
+              "bucket": "ex_festivita",
+              "hours": "25.36",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "81",
+                  "section": "Art. 49, Area Tessile/Moda",
+                  "quote": "C) I lavoratori usufruiranno di 4 giorni di riposo compensativo retribuito (8 ore per regime di prestazione su 5 giorni e 6,34 ore per prestazione su 6 giorni, a parità di retribuzione rispetto alle 40 ore) in relazione alla soppressione delle festività di cui alla legge n. 54/1977."
+                },
+                "transformation": "4 days of 6.34 hours on six days a week.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "83",
+              "section": "Art. 52, Area Tessile/Moda",
+              "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di ferie pari a 4 settimane. [...] Ogni periodo settimanale verrà compensato con la retribuzione di fatto corrispondente all'orario settimanale contrattuale. In caso di godimento frazionato, il periodo settimanale equivarrà a 5 giorni lavorativi qualora vi sia una distribuzione dell'orario settimanale su 5 giorni. [...] Al lavoratore che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese pari o superiore a 2 settimane."
+            },
+            "transformation": "Four weeks of six days: 24 days of a sixth of 40 hours, 173 x 6 / 40 = 25.95 the divisor of a day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "two_weeks",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "83",
+            "section": "Art. 52, Area Tessile/Moda",
+            "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di ferie pari a 4 settimane. [...] Ogni periodo settimanale verrà compensato con la retribuzione di fatto corrispondente all'orario settimanale contrattuale. In caso di godimento frazionato, il periodo settimanale equivarrà a 5 giorni lavorativi qualora vi sia una distribuzione dell'orario settimanale su 5 giorni. [...] Al lavoratore che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese pari o superiore a 2 settimane."
+          },
+          "transformation": "A twelfth for each month, or part of two weeks or more.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-07-16",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "month_credit": "two_weeks",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "81-82",
+              "section": "Art. 49, Area Tessile/Moda",
+              "quote": "C) I lavoratori usufruiranno di 4 giorni di riposo compensativo retribuito (8 ore per regime di prestazione su 5 giorni e 6,34 ore per prestazione su 6 giorni, a parità di retribuzione rispetto alle 40 ore) in relazione alla soppressione delle festività di cui alla legge n. 54/1977. D) [...] Il lavoratore ha diritto a permessi retribuiti pari a 16 ore annue. [...] Qualora le parti verifichino che per ragioni indipendenti da reciproche volontà tali permessi non venissero fruiti, in tutto o in parte, gli stessi verranno monetizzati entro la fine dell'anno solare successivo a quello di maturazione e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza. Le medesime scadenze si applicano anche ai riposi compensativi di cui all'art. 49 Area Tessile/Moda lett. C). Per i criteri di maturazione, si fa riferimento alle vigenti disposizioni sul godimento delle ferie (in dodicesimi)."
+            },
+            "transformation": "4 days of 8 hours a year. DECLARED READING: in twelfths like the 16 hours, as the clause gives the two the same deadlines and states no other accrual.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "16"
+            }
+          ],
+          "month_credit": "two_weeks",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "81-82",
+              "section": "Art. 49, Area Tessile/Moda",
+              "quote": "D) [...] Il lavoratore ha diritto a permessi retribuiti pari a 16 ore annue. [...] Qualora le parti verifichino che per ragioni indipendenti da reciproche volontà tali permessi non venissero fruiti, in tutto o in parte, gli stessi verranno monetizzati entro la fine dell'anno solare successivo a quello di maturazione e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza. Le medesime scadenze si applicano anche ai riposi compensativi di cui all'art. 49 Area Tessile/Moda lett. C). Per i criteri di maturazione, si fa riferimento alle vigenti disposizioni sul godimento delle ferie (in dodicesimi)."
+            },
+            "transformation": "16 hours a year in twelfths, by the month rule of the ferie (art. 52).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
+      "permit_deadline": {
+        "carry_until_month": 12,
+        "carry_years": 1,
+        "buckets": [
+          "ex_festivita",
+          "rol"
+        ],
+        "carry_fixed": true,
+        "permits_hourly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "81-82",
+            "section": "Art. 49, Area Tessile/Moda",
+            "quote": "D) [...] Il lavoratore ha diritto a permessi retribuiti pari a 16 ore annue. [...] Qualora le parti verifichino che per ragioni indipendenti da reciproche volontà tali permessi non venissero fruiti, in tutto o in parte, gli stessi verranno monetizzati entro la fine dell'anno solare successivo a quello di maturazione e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza. Le medesime scadenze si applicano anche ai riposi compensativi di cui all'art. 49 Area Tessile/Moda lett. C). Per i criteri di maturazione, si fa riferimento alle vigenti disposizioni sul godimento delle ferie (in dodicesimi)."
+          },
+          "transformation": "The hours of a year not taken are paid with the December pay of the next year, at the hourly pay then in force. Lett. C alone would pay the 4 days right after the year; lett. D puts both on its own deadline.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-07-16",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "21.625",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "74, 83",
+            "section": "Arts. 37, 49 and 52, Area Tessile/Moda",
+            "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto ad un periodo di ferie pari a 4 settimane. [...] Ogni periodo settimanale verrà compensato con la retribuzione di fatto corrispondente all'orario settimanale contrattuale. In caso di godimento frazionato, il periodo settimanale equivarrà a 5 giorni lavorativi qualora vi sia una distribuzione dell'orario settimanale su 5 giorni. [...] Al lavoratore che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese pari o superiore a 2 settimane. [p. 74] La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173."
+          },
+          "transformation": "A day of ferie is 8 hours at 1/173 of the month: 173 / 8 = 21.625.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-07-16",
+            "verification_status": "unverified"
+          }
         }
       }
     },
@@ -13069,6 +13291,235 @@
               }
             }
           }
+        },
+        "leave_rules": {
+          "default_annual_days": "20",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "20"
+            },
+            {
+              "service_months_min": 120,
+              "annual_days": "22"
+            },
+            {
+              "service_months_min": 180,
+              "annual_days": "23"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "84",
+              "section": "Art. 52, Settore Chimico, Gomma-Plastica, Vetro",
+              "quote": "i lavoratori di età superiore a 16 anni, che hanno una anzianità di 12 mesi consecutivi presso la stessa azienda, hanno diritto ogni anno ad un periodo di ferie con la retribuzione commisurata all'orario contrattuale pari a: - 4 settimane (pari a 160 ore) fino a 10 anni di anzianità; - 4 settimane e 2 giorni (pari a 176 ore) oltre i 10 anni di anzianità; - 4 settimane e 3 giorni (pari a 184 ore) oltre i 15 anni di anzianità."
+            },
+            "transformation": "160, 176 and 184 hours, 20, 22 and 23 days of 8 hours; 30 calendar days of an apprentice up to 16 years are not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "ferie_accrual": {
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "84",
+                "section": "Art. 53, Area Chimica/Ceramica",
+                "quote": "Per tutti gli istituti contrattuali che maturano in ragione d'anno nel caso di inizio o di cessazione del rapporto di lavoro nel corso dell'anno, al lavoratore saranno corrisposti tanti dodicesimi dei predetti istituti per quanti sono i mesi di servizio prestato presso l'impresa. A tal fine le frazioni di mese superiori a 15 giorni, daranno luogo alla maturazione di 1/12."
+              },
+              "transformation": "A month served for more than 15 days counts whole.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          "permits": [
+            {
+              "bucket": "ex_festivita",
+              "annual_hours": [
+                {
+                  "hours": "32"
+                }
+              ],
+              "month_credit": "more_than_half",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "82, 84",
+                  "section": "Arts. 49 and 53, Area Chimica/Ceramica",
+                  "quote": "In relazione alle quattro festività religiose soppresse dalla legge n. 54/1977 e successive modificazioni [...] si conviene che i lavoratori fruiranno di altrettanti permessi giornalieri retribuiti. [...] Il godimento dei permessi di cui sopra deve realizzarsi entro il 31 dicembre di ogni anno e non è cumulabile di anno in anno. [p. 84] Per tutti gli istituti contrattuali che maturano in ragione d'anno nel caso di inizio o di cessazione del rapporto di lavoro nel corso dell'anno, al lavoratore saranno corrisposti tanti dodicesimi dei predetti istituti per quanti sono i mesi di servizio prestato presso l'impresa. A tal fine le frazioni di mese superiori a 15 giorni, daranno luogo alla maturazione di 1/12."
+                },
+                "transformation": "4 days of 8 hours a year, in twelfths.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "bucket": "rol",
+              "annual_hours": [
+                {
+                  "hours": "16"
+                }
+              ],
+              "month_credit": "more_than_half",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "83",
+                  "section": "Art. 50, Settore Chimico, Gomma-Plastica, Vetro",
+                  "quote": "a partire dal 1° luglio 1991 ogni lavoratore avrà diritto a permessi retribuiti pari a 16 ore per anno solare. [...] matureranno per le frazioni di anno in dodicesimi considerando un dodicesimo la frazione di mese superiore a 15 giorni. Tali permessi dovranno essere utilizzati nel corso dell'anno. La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo."
+                },
+                "transformation": "16 hours a year, in twelfths.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "permit_deadline": {
+            "carry_until_month": 1,
+            "buckets": [
+              "rol"
+            ],
+            "carry_fixed": true,
+            "permits_hourly": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "83",
+                "section": "Art. 50, Settore Chimico, Gomma-Plastica, Vetro",
+                "quote": "a partire dal 1° luglio 1991 ogni lavoratore avrà diritto a permessi retribuiti pari a 16 ore per anno solare. [...] matureranno per le frazioni di anno in dodicesimi considerando un dodicesimo la frazione di mese superiore a 15 giorni. Tali permessi dovranno essere utilizzati nel corso dell'anno. La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo."
+              },
+              "transformation": "The hours of a year not taken are paid with the pay of January.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            },
+            "apart": {
+              "carry_until_month": 12,
+              "carry_years": 0,
+              "buckets": [
+                "ex_festivita"
+              ],
+              "carry_fixed": true,
+              "permits_hourly": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "82",
+                  "section": "Art. 49, Area Chimica/Ceramica",
+                  "quote": "In relazione alle quattro festività religiose soppresse dalla legge n. 54/1977 e successive modificazioni [...] si conviene che i lavoratori fruiranno di altrettanti permessi giornalieri retribuiti. [...] Il godimento dei permessi di cui sopra deve realizzarsi entro il 31 dicembre di ogni anno e non è cumulabile di anno in anno."
+                },
+                "transformation": "The 4 days do not pass to the next year. DECLARED READING: those not taken are paid with the December pay, as the clause does not say that they are lost.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          },
+          "termination": {
+            "ferie_divisor": "21.625",
+            "permits_hourly": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "74, 84",
+                "section": "Arts. 37 and 52, Settore Chimico, Gomma-Plastica, Vetro",
+                "quote": "i lavoratori di età superiore a 16 anni, che hanno una anzianità di 12 mesi consecutivi presso la stessa azienda, hanno diritto ogni anno ad un periodo di ferie con la retribuzione commisurata all'orario contrattuale pari a: - 4 settimane (pari a 160 ore) fino a 10 anni di anzianità; - 4 settimane e 2 giorni (pari a 176 ore) oltre i 10 anni di anzianità; - 4 settimane e 3 giorni (pari a 184 ore) oltre i 15 anni di anzianità. [p. 74] La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173."
+              },
+              "transformation": "A day of ferie is 8 hours at 1/173 of the month: 173 / 8 = 21.625.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          }
         }
       },
       "vetro": {
@@ -13624,6 +14075,235 @@
               }
             }
           }
+        },
+        "leave_rules": {
+          "default_annual_days": "20",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "20"
+            },
+            {
+              "service_months_min": 120,
+              "annual_days": "22"
+            },
+            {
+              "service_months_min": 180,
+              "annual_days": "23"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "84",
+              "section": "Art. 52, Settore Chimico, Gomma-Plastica, Vetro",
+              "quote": "i lavoratori di età superiore a 16 anni, che hanno una anzianità di 12 mesi consecutivi presso la stessa azienda, hanno diritto ogni anno ad un periodo di ferie con la retribuzione commisurata all'orario contrattuale pari a: - 4 settimane (pari a 160 ore) fino a 10 anni di anzianità; - 4 settimane e 2 giorni (pari a 176 ore) oltre i 10 anni di anzianità; - 4 settimane e 3 giorni (pari a 184 ore) oltre i 15 anni di anzianità."
+            },
+            "transformation": "160, 176 and 184 hours, 20, 22 and 23 days of 8 hours; 30 calendar days of an apprentice up to 16 years are not modelled.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "ferie_accrual": {
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "84",
+                "section": "Art. 53, Area Chimica/Ceramica",
+                "quote": "Per tutti gli istituti contrattuali che maturano in ragione d'anno nel caso di inizio o di cessazione del rapporto di lavoro nel corso dell'anno, al lavoratore saranno corrisposti tanti dodicesimi dei predetti istituti per quanti sono i mesi di servizio prestato presso l'impresa. A tal fine le frazioni di mese superiori a 15 giorni, daranno luogo alla maturazione di 1/12."
+              },
+              "transformation": "A month served for more than 15 days counts whole.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          "permits": [
+            {
+              "bucket": "ex_festivita",
+              "annual_hours": [
+                {
+                  "hours": "32"
+                }
+              ],
+              "month_credit": "more_than_half",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "82, 84",
+                  "section": "Arts. 49 and 53, Area Chimica/Ceramica",
+                  "quote": "In relazione alle quattro festività religiose soppresse dalla legge n. 54/1977 e successive modificazioni [...] si conviene che i lavoratori fruiranno di altrettanti permessi giornalieri retribuiti. [...] Il godimento dei permessi di cui sopra deve realizzarsi entro il 31 dicembre di ogni anno e non è cumulabile di anno in anno. [p. 84] Per tutti gli istituti contrattuali che maturano in ragione d'anno nel caso di inizio o di cessazione del rapporto di lavoro nel corso dell'anno, al lavoratore saranno corrisposti tanti dodicesimi dei predetti istituti per quanti sono i mesi di servizio prestato presso l'impresa. A tal fine le frazioni di mese superiori a 15 giorni, daranno luogo alla maturazione di 1/12."
+                },
+                "transformation": "4 days of 8 hours a year, in twelfths.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "bucket": "rol",
+              "annual_hours": [
+                {
+                  "hours": "16"
+                }
+              ],
+              "month_credit": "more_than_half",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "83",
+                  "section": "Art. 50, Settore Chimico, Gomma-Plastica, Vetro",
+                  "quote": "a partire dal 1° luglio 1991 ogni lavoratore avrà diritto a permessi retribuiti pari a 16 ore per anno solare. [...] matureranno per le frazioni di anno in dodicesimi considerando un dodicesimo la frazione di mese superiore a 15 giorni. Tali permessi dovranno essere utilizzati nel corso dell'anno. La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo."
+                },
+                "transformation": "16 hours a year, in twelfths.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "permit_deadline": {
+            "carry_until_month": 1,
+            "buckets": [
+              "rol"
+            ],
+            "carry_fixed": true,
+            "permits_hourly": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "83",
+                "section": "Art. 50, Settore Chimico, Gomma-Plastica, Vetro",
+                "quote": "a partire dal 1° luglio 1991 ogni lavoratore avrà diritto a permessi retribuiti pari a 16 ore per anno solare. [...] matureranno per le frazioni di anno in dodicesimi considerando un dodicesimo la frazione di mese superiore a 15 giorni. Tali permessi dovranno essere utilizzati nel corso dell'anno. La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo."
+              },
+              "transformation": "The hours of a year not taken are paid with the pay of January.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            },
+            "apart": {
+              "carry_until_month": 12,
+              "carry_years": 0,
+              "buckets": [
+                "ex_festivita"
+              ],
+              "carry_fixed": true,
+              "permits_hourly": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "82",
+                  "section": "Art. 49, Area Chimica/Ceramica",
+                  "quote": "In relazione alle quattro festività religiose soppresse dalla legge n. 54/1977 e successive modificazioni [...] si conviene che i lavoratori fruiranno di altrettanti permessi giornalieri retribuiti. [...] Il godimento dei permessi di cui sopra deve realizzarsi entro il 31 dicembre di ogni anno e non è cumulabile di anno in anno."
+                },
+                "transformation": "The 4 days do not pass to the next year. DECLARED READING: those not taken are paid with the December pay, as the clause does not say that they are lost.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          },
+          "termination": {
+            "ferie_divisor": "21.625",
+            "permits_hourly": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "74, 84",
+                "section": "Arts. 37 and 52, Settore Chimico, Gomma-Plastica, Vetro",
+                "quote": "i lavoratori di età superiore a 16 anni, che hanno una anzianità di 12 mesi consecutivi presso la stessa azienda, hanno diritto ogni anno ad un periodo di ferie con la retribuzione commisurata all'orario contrattuale pari a: - 4 settimane (pari a 160 ore) fino a 10 anni di anzianità; - 4 settimane e 2 giorni (pari a 176 ore) oltre i 10 anni di anzianità; - 4 settimane e 3 giorni (pari a 184 ore) oltre i 15 anni di anzianità. [p. 74] La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173."
+              },
+              "transformation": "A day of ferie is 8 hours at 1/173 of the month: 173 / 8 = 21.625.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          }
         }
       },
       "ceramica": {
@@ -14150,6 +14830,231 @@
                 "verified_at": "2026-12-23T18:08:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
+            }
+          }
+        },
+        "leave_rules": {
+          "default_annual_days": "20",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "20"
+            },
+            {
+              "service_months_min": 144,
+              "annual_days": "21"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "84",
+              "section": "Art. 52, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+              "quote": "Il lavoratore che abbia un'anzianità di dodici mesi consecutivi presso la stessa impresa ha diritto ogni anno ad un periodo di ferie con la corresponsione della retribuzione di fatto nella misura di 4 settimane pari a 160 ore lavorative. Per i lavoratori con anzianità superiore a 12 anni, viene riconosciuto, a decorrere dall'1-7-1996, un ulteriore giorno di ferie, pari a 8 ore"
+            },
+            "transformation": "160 hours, 20 days of 8 hours, and one more past 12 years of service.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "ferie_accrual": {
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "84",
+                "section": "Art. 53, Area Chimica/Ceramica",
+                "quote": "Per tutti gli istituti contrattuali che maturano in ragione d'anno nel caso di inizio o di cessazione del rapporto di lavoro nel corso dell'anno, al lavoratore saranno corrisposti tanti dodicesimi dei predetti istituti per quanti sono i mesi di servizio prestato presso l'impresa. A tal fine le frazioni di mese superiori a 15 giorni, daranno luogo alla maturazione di 1/12."
+              },
+              "transformation": "A month served for more than 15 days counts whole.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          "permits": [
+            {
+              "bucket": "ex_festivita",
+              "annual_hours": [
+                {
+                  "hours": "32"
+                }
+              ],
+              "month_credit": "more_than_half",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "82, 84",
+                  "section": "Arts. 49 and 53, Area Chimica/Ceramica",
+                  "quote": "In relazione alle quattro festività religiose soppresse dalla legge n. 54/1977 e successive modificazioni [...] si conviene che i lavoratori fruiranno di altrettanti permessi giornalieri retribuiti. [...] Il godimento dei permessi di cui sopra deve realizzarsi entro il 31 dicembre di ogni anno e non è cumulabile di anno in anno. [p. 84] Per tutti gli istituti contrattuali che maturano in ragione d'anno nel caso di inizio o di cessazione del rapporto di lavoro nel corso dell'anno, al lavoratore saranno corrisposti tanti dodicesimi dei predetti istituti per quanti sono i mesi di servizio prestato presso l'impresa. A tal fine le frazioni di mese superiori a 15 giorni, daranno luogo alla maturazione di 1/12."
+                },
+                "transformation": "4 days of 8 hours a year, in twelfths.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "bucket": "rol",
+              "annual_hours": [
+                {
+                  "hours": "16"
+                }
+              ],
+              "month_credit": "more_than_half",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "83",
+                  "section": "Art. 50, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+                  "quote": "a partire dal 1° gennaio 1993, ogni lavoratore avrà diritto a permessi retribuiti, pari a 16 ore per anno solare. [...] I permessi matureranno per le frazioni di anno in dodicesimi, considerando un dodicesimo la frazione di mese superiore a 15 giorni. Tali permessi dovranno essere utilizzati nel corso dell'anno. In caso di non utilizzo, saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo."
+                },
+                "transformation": "16 hours a year, in twelfths.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "permit_deadline": {
+            "carry_until_month": 1,
+            "buckets": [
+              "rol"
+            ],
+            "carry_fixed": true,
+            "permits_hourly": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "83",
+                "section": "Art. 50, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+                "quote": "a partire dal 1° gennaio 1993, ogni lavoratore avrà diritto a permessi retribuiti, pari a 16 ore per anno solare. [...] I permessi matureranno per le frazioni di anno in dodicesimi, considerando un dodicesimo la frazione di mese superiore a 15 giorni. Tali permessi dovranno essere utilizzati nel corso dell'anno. In caso di non utilizzo, saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo."
+              },
+              "transformation": "The hours of a year not taken are paid with the pay of January.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            },
+            "apart": {
+              "carry_until_month": 12,
+              "carry_years": 0,
+              "buckets": [
+                "ex_festivita"
+              ],
+              "carry_fixed": true,
+              "permits_hourly": true,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "82",
+                  "section": "Art. 49, Area Chimica/Ceramica",
+                  "quote": "In relazione alle quattro festività religiose soppresse dalla legge n. 54/1977 e successive modificazioni [...] si conviene che i lavoratori fruiranno di altrettanti permessi giornalieri retribuiti. [...] Il godimento dei permessi di cui sopra deve realizzarsi entro il 31 dicembre di ogni anno e non è cumulabile di anno in anno."
+                },
+                "transformation": "The 4 days do not pass to the next year. DECLARED READING: those not taken are paid with the December pay, as the clause does not say that they are lost.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          },
+          "termination": {
+            "ferie_divisor": "21.625",
+            "permits_hourly": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "74, 84",
+                "section": "Arts. 37 and 52, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+                "quote": "Il lavoratore che abbia un'anzianità di dodici mesi consecutivi presso la stessa impresa ha diritto ogni anno ad un periodo di ferie con la corresponsione della retribuzione di fatto nella misura di 4 settimane pari a 160 ore lavorative. Per i lavoratori con anzianità superiore a 12 anni, viene riconosciuto, a decorrere dall'1-7-1996, un ulteriore giorno di ferie, pari a 8 ore [p. 74] La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173."
+              },
+              "transformation": "A day of ferie is 8 hours at 1/173 of the month: 173 / 8 = 21.625.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
               }
             }
           }
