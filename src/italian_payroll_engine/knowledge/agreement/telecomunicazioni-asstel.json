@@ -5608,7 +5608,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "97a9fd3abea28345901cdcb128040c2d7fea0b7c286201dfeb597b7c211c47c7",
+    "source_hash": "3c3fc82a451d31ada97ccfa360286f9971ccf6ff61dabcc1a9d2843d96f1ede0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5778,7 +5778,6 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday",
             "holiday_compensatory_rest"
           ],
           "provenance": {
@@ -6079,7 +6078,6 @@
             ]
           },
           "applies_to_kinds": [
-            "night_sunday",
             "night_holiday_compensatory_rest"
           ],
           "provenance": {
@@ -6130,7 +6128,6 @@
             ]
           },
           "applies_to_kinds": [
-            "night_sunday",
             "night_holiday_compensatory_rest"
           ],
           "provenance": {
@@ -6728,7 +6725,7 @@
               {
                 "valid_from": "2020-11-12",
                 "valid_until": null,
-                "value": "0.15"
+                "value": "0"
               }
             ]
           },
@@ -6737,24 +6734,18 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
-                "title": "ccnl tlc testo definitivo finale 26042021 1",
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                 "kind": "associazione",
-                "url": "https://www.asstel.it/wp-content/uploads/2023/04/ccnl-tlc-testo-definitivo-finale-26042021-1.pdf",
-                "sha256": "3703628d2e6c783bd4d0dd922271b479876843711dbd14b0f89b3fc6bd3948a8"
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
               },
-              "page": "61",
-              "section": "Art. 30 c. 12",
-              "quote": "Lavoro festivo con riposo 15% 15% compensativo"
+              "page": "80",
+              "section": "Art. 29 c. 2",
+              "quote": "questa ultima è considerata giorno lavorativo, mentre è considerato festivo a tutti gli effetti il giorno fissato in sostituzione del riposo settimanale."
             },
-            "transformation": "Sunday worked with the weekly rest on another day. DECLARED READING for a worker on shifts: art. 28 c. 5 (p. 78), on a holiday that falls on a Sunday, adds 'i compensi previsti dall'art. 30' for who works that Sunday and rests on another day, and the row has a column for the shifts. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place, with no premium: 13.52 for eight hours of level C1. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-6",
-              "extraction_timestamp": "2027-01-02T14:00:00Z",
-              "effective_from": "2020-11-12",
-              "verification_status": "unverified"
-            }
+            "transformation": "Ordinary Sunday with weekly rest elsewhere: no holiday premium. Use a festive kind on a named holiday."
           },
           "base": "minimo_anzianita_e_contingenza"
         },
@@ -6997,6 +6988,39 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "U_NIGHT_SUNDAY",
+          "description": "Lavoro notturno ordinario domenicale dei turnisti con riposo settimanale in altro giorno",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-11-12",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "83",
+              "section": "Art. 30 c. 12",
+              "quote": "Lavoro notturno                                      15%                                 32%"
+            },
+            "transformation": "For a rotating worker, ordinary Sunday night takes the 15% night-shift rate; art. 29 c. 2, p. 80. Use the festive night-shift kind on a named holiday."
+          },
+          "base": "minimo_anzianita_e_contingenza"
         }
       ],
       "overtime_bank_share": "0.50",
@@ -8743,7 +8767,6 @@
                 ]
               },
               "applies_to_kinds": [
-                "sunday",
                 "holiday_compensatory_rest"
               ],
               "provenance": {
@@ -9044,7 +9067,6 @@
                 ]
               },
               "applies_to_kinds": [
-                "night_sunday",
                 "night_holiday_compensatory_rest"
               ],
               "provenance": {
@@ -9095,7 +9117,6 @@
                 ]
               },
               "applies_to_kinds": [
-                "night_sunday",
                 "night_holiday_compensatory_rest"
               ],
               "provenance": {
@@ -9646,7 +9667,7 @@
                   {
                     "valid_from": "2020-11-12",
                     "valid_until": null,
-                    "value": "0.15"
+                    "value": "0"
                   }
                 ]
               },
@@ -9662,18 +9683,11 @@
                     "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
                     "published_on": "2025-11-11"
                   },
-                  "page": "83",
-                  "section": "Art. 30 c. 12",
-                  "quote": "Lavoro festivo con riposo 15% 15%"
+                  "page": "80",
+                  "section": "Art. 29 c. 2",
+                  "quote": "questa ultima è considerata giorno lavorativo, mentre è considerato festivo a tutti gli effetti il giorno fissato in sostituzione del riposo settimanale."
                 },
-                "transformation": "Sunday worked with the weekly rest on another day. DECLARED READING for a worker on shifts: art. 28 c. 5 (p. 78), on a holiday that falls on a Sunday, adds 'i compensi previsti dall'art. 30' for who works that Sunday and rests on another day, and the row has a column for the shifts. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place, with no premium: 13.17 for eight hours of level CRM-C1 in April 2026 (12.82 up to March). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
-                "extraction": {
-                  "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2027-01-02T14:00:00Z",
-                  "effective_from": "2026-01-01",
-                  "verification_status": "unverified"
-                }
+                "transformation": "Ordinary Sunday with weekly rest elsewhere: no holiday premium. Use a festive kind on a named holiday."
               },
               "base": "minimo_anzianita_e_contingenza"
             },
@@ -9920,6 +9934,39 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "U_NIGHT_SUNDAY",
+              "description": "Lavoro notturno ordinario domenicale dei turnisti con riposo settimanale in altro giorno",
+              "work": "night_sunday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2020-11-12",
+                    "valid_until": null,
+                    "value": "0.15"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                    "kind": "associazione",
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
+                  },
+                  "page": "83",
+                  "section": "Art. 30 c. 12",
+                  "quote": "Lavoro notturno                                      15%                                 32%"
+                },
+                "transformation": "For a rotating worker, ordinary Sunday night takes the 15% night-shift rate; art. 29 c. 2, p. 80. Use the festive night-shift kind on a named holiday."
+              },
+              "base": "minimo_anzianita_e_contingenza"
             }
           ],
           "overtime_bank_share": "0.50",

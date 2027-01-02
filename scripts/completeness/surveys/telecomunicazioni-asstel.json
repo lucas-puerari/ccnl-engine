@@ -550,6 +550,16 @@
       ]
     },
     {
+      "id": "equalisation_element",
+      "variant": "unprotected_absence",
+      "clause": "Art. 56 c. 3",
+      "page": 125,
+      "quote": "La prestazione di lavoro superiore a 15 giorni sarà considerata, a questi effetti, come mese intero",
+      "requirement_ids": [
+        "equalisation_element_unprotected_absence"
+      ]
+    },
+    {
       "id": "fixed_allowance",
       "variant": "c4_59_39",
       "clause": "Allegato 1",
@@ -969,6 +979,17 @@
     },
     {
       "id": "overtime",
+      "variant": "ordinary_sunday_rotating_roster",
+      "clause": "Art. 29 c. 2",
+      "text": 0,
+      "page": 80,
+      "quote": "questa ultima è considerata giorno lavorativo, mentre è considerato festivo a tutti gli effetti il giorno fissato in sostituzione del riposo settimanale.",
+      "requirement_ids": [
+        "overtime_ordinary_sunday_rotating_roster"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "over_40",
       "clause": "Art. 30",
       "text": 0,
@@ -1068,6 +1089,16 @@
     },
     {
       "id": "paid_leave",
+      "variant": "marriage_clerk_in_probation",
+      "clause": "Art. 32 c. 5",
+      "page": 88,
+      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni consecutivi, da fruire di norma entro trenta giorni dalla celebrazione del matrimonio, con corresponsione della retribuzione.",
+      "requirement_ids": [
+        "paid_leave_marriage_clerk_in_probation"
+      ]
+    },
+    {
+      "id": "paid_leave",
       "variant": "marriage_fifteen_days",
       "clause": "Art. 32",
       "text": 0,
@@ -1075,6 +1106,16 @@
       "quote": "5. Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni",
       "requirement_ids": [
         "paid_leave_marriage_fifteen_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_operaio_in_probation",
+      "clause": "Art. 32 c. 5",
+      "page": 88,
+      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni",
+      "requirement_ids": [
+        "paid_leave_marriage_operaio_in_probation"
       ]
     },
     {
@@ -1673,6 +1714,17 @@
     },
     {
       "id": "sunday_holiday",
+      "variant": "ordinary_sunday_rotating_roster",
+      "clause": "Art. 29 c. 2",
+      "text": 0,
+      "page": 80,
+      "quote": "questa ultima è considerata giorno lavorativo, mentre è considerato festivo a tutti gli effetti il giorno fissato in sostituzione del riposo settimanale.",
+      "requirement_ids": [
+        "sunday_holiday_ordinary_sunday_rotating_roster"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
       "variant": "substitute_rest_day",
       "clause": "Art. 29 comma 2",
       "text": 0,
@@ -2054,36 +2106,6 @@
       "quote": "determinato, al trattamento economico nelle misure e per i periodi fissati al comma 10 dell’art.",
       "requirement_ids": [
         "workplace_injury_sick_pay_schedule"
-      ]
-    },
-    {
-      "id": "equalisation_element",
-      "variant": "unprotected_absence",
-      "clause": "Art. 56 c. 3",
-      "page": 125,
-      "quote": "La prestazione di lavoro superiore a 15 giorni sarà considerata, a questi effetti, come mese intero",
-      "requirement_ids": [
-        "equalisation_element_unprotected_absence"
-      ]
-    },
-    {
-      "id": "paid_leave",
-      "variant": "marriage_operaio_in_probation",
-      "clause": "Art. 32 c. 5",
-      "page": 88,
-      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni",
-      "requirement_ids": [
-        "paid_leave_marriage_operaio_in_probation"
-      ]
-    },
-    {
-      "id": "paid_leave",
-      "variant": "marriage_clerk_in_probation",
-      "clause": "Art. 32 c. 5",
-      "page": 88,
-      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni consecutivi, da fruire di norma entro trenta giorni dalla celebrazione del matrimonio, con corresponsione della retribuzione.",
-      "requirement_ids": [
-        "paid_leave_marriage_clerk_in_probation"
       ]
     }
   ],

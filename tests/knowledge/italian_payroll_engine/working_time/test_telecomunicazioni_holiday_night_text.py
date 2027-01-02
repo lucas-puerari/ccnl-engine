@@ -54,7 +54,7 @@ _SUNDAY = date(2026, 4, 12)
         (_K.REST_DAY, _SUNDAY, ["45.06", "91.96"]),
         (_K.HOLIDAY_COMPENSATORY_REST, _EASTER_MONDAY, ["13.52"]),
         (_K.NIGHT_HOLIDAY_COMPENSATORY_REST, _EASTER_MONDAY, ["49.56"]),
-        (_K.SUNDAY, _SUNDAY, ["13.52"]),
+        (_K.SUNDAY, _SUNDAY, ["0.00"]),
     ],
     ids=[
         "holiday",
@@ -71,6 +71,36 @@ def test_eight_holiday_hours(kind: HolidayWorkKind, day: date, paid: list[str]) 
     event = HolidayWorkEvent(day, hours=Decimal(8), kind=kind)
 
     assert sorted(events_pay(run_tlc(4, events=(event,)))) == paid
+
+
+@pytest.mark.parametrize(
+    ("level", "subsector", "night", "festive_night"),
+    [("C1", None, "13.52", "45.06"), ("CRM-C1", "crm_bpo", "13.17", "43.90")],
+)
+def test_rotating_sundays_and_named_holidays(
+    level: str, subsector: str | None, night: str, festive_night: str
+) -> None:
+    """Art. 29 c. 2 p. 80: 'questa ultima è considerata giorno lavorativo'.
+
+    Art. 30 c. 12 p. 83: eight hours at 0% on an ordinary Sunday by day,
+    15% for ordinary night on shifts, 50% for a festive night with rest.
+    January general TEM 1948.73 and April CRM TEM 1898.73, each / 173.
+    Art. 28 cc. 3-5 p. 78 preserves the named holiday rules on 1 November.
+    """
+    employer = {} if subsector is None else {"subsector": subsector}
+    for month, day, kind, expected in (
+        (4, _SUNDAY, _K.SUNDAY, "0.00"),
+        (4, _SUNDAY, _K.NIGHT_SUNDAY, night),
+        (
+            11,
+            date(2026, 11, 1),
+            _K.NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST,
+            festive_night,
+        ),
+    ):
+        event = HolidayWorkEvent(day, hours=Decimal(8), kind=kind)
+        result = run_tlc(month, level=level, employer=employer, events=(event,))
+        assert events_pay(result) == [expected]
 
 
 def test_eight_night_hours() -> None:

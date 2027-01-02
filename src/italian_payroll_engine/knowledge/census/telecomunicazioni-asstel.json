@@ -1475,10 +1475,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[holiday-with-rest]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[sunday-with-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[holiday-with-rest]"
       ],
-      "remediation": "The caller states that a rest is given. DECLARED READING for the Sunday of who works on shifts"
+      "remediation": "Named holidays retain the festive rates. An ordinary Sunday worked with weekly rest elsewhere is a workday (Art. 29 c. 2, p. 80)."
     },
     {
       "id": "overtime_night_holiday",
@@ -1496,11 +1495,9 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-shifts]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-with-rest-shifts]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday-with-rest]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest-shifts]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-sunday-with-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-holiday]"
       ],
-      "remediation": "The caller states that a rest is given, and the shifts"
+      "remediation": "Named holidays retain the festive rates. An ordinary Sunday worked with weekly rest elsewhere is a workday (Art. 29 c. 2, p. 80)."
     },
     {
       "id": "overtime_night_other",
@@ -1535,6 +1532,24 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[night-shifts]"
       ],
       "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
+    },
+    {
+      "id": "overtime_ordinary_sunday_rotating_roster",
+      "institute": "overtime",
+      "variant": "ordinary_sunday_rotating_roster",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 29 c. 2"
+      },
+      "discriminant": "ordinary_sunday_rotating_roster",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_crm_ordinary_sunday_overtime",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours"
+      ],
+      "remediation": "Day overtime takes 25% then 30%; rotating night 40% then 45% (Art. 30 c. 11, p. 82). Named holidays take festive rates."
     },
     {
       "id": "overtime_over_40",
@@ -2633,10 +2648,9 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[holiday-with-rest]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[sunday-with-rest]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_eight_holiday_hours[holiday-with-rest]"
       ],
-      "remediation": "Recheck art. 30 c. 12 at the next renewal"
+      "remediation": "Named holidays retain the festive rates. An ordinary Sunday worked with weekly rest elsewhere is a workday (Art. 29 c. 2, p. 80)."
     },
     {
       "id": "sunday_holiday_festivo_worked",
@@ -2671,6 +2685,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_table_text.py::test_holidays_on_a_rest_day[1-and-4-november]"
       ],
       "remediation": "Recheck art. 28 c. 7 at the next renewal"
+    },
+    {
+      "id": "sunday_holiday_ordinary_sunday_rotating_roster",
+      "institute": "sunday_holiday",
+      "variant": "ordinary_sunday_rotating_roster",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 29 c. 2"
+      },
+      "discriminant": "ordinary_sunday_rotating_roster",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_rotating_sundays_and_named_holidays"
+      ],
+      "remediation": "No daytime premium; rotating ordinary night 15% (Art. 30 c. 12, p. 83). State night_sunday for a rotating Sunday night, not the festive kind."
     },
     {
       "id": "sunday_holiday_substitute_rest_day",
