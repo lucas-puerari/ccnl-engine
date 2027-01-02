@@ -84,6 +84,12 @@ class EqualisationElement(BaseModel):
             (``PriorYearTaxFacts.unpaid_absence_days``) over the days of the
             year, "in proporzione alle giornate di effettiva prestazione"
             (Turismo art. 13 c. 5), instead of its months over twelve.
+        protected_months_only: Whether a month lost to an absence the clause does
+            not protect is not served (``PriorYearTaxFacts``
+            ``.unprotected_absence_months``; Telecomunicazioni art. 56 c. 3: "a tal
+            fine vengono fatti salvi" the permits of L. 104/1992, the maternity
+            leave, the permits of art. 7 D.Lgs. 119/2011 and the pregnancy at
+            risk).
         employer_option: Whether the employer option ``guarantee_element``
             settles it in cash, as welfare or not at all (Turismo art. 13
             cc. 10, 11 and 13).
@@ -132,6 +138,7 @@ class EqualisationElement(BaseModel):
     platform_month: int | None = Field(default=None, ge=1)
     month_min_days: int = Field(default=16, ge=1, le=31)
     worked_days: bool = False
+    protected_months_only: bool = False
     employer_option: bool = False
     welfare_yearly: Decimal | None = Field(default=None, gt=0)
     termination_ratei: bool = False

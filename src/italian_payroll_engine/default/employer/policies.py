@@ -324,6 +324,14 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "day of employment, with a missing_fact unpaid_absence_days when the "
         "element is owed",
     ),
+    "PriorYearTaxFacts.unprotected_absence_months": requires_fact(
+        "base_salary",
+        "prior_year.unprotected_absence_months",
+        _REPORTED,
+        "unknown months lost to an unprotected absence: an element paid by the "
+        "months worked in the year before (Telecomunicazioni art. 56 c. 3) counts "
+        "them all, with a provisional notice when the element is owed",
+    ),
     "Employment.weekly_shifts": requires_fact(
         "leave",
         "employment.weekly_shifts",

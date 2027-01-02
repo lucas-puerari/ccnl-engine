@@ -190,6 +190,10 @@ _NOT_EXERCISED: dict[str, str] = {
         "italian_payroll_engine/compensation/equalisation/test_pay_above.py "
         "exercises the missing fact and the stated pay"
     ),
+    "PriorYearTaxFacts.unprotected_absence_months": (
+        "honoured by the non-blocking unprotected_absence_months_unknown notice of "
+        "the April run of Telecomunicazioni, not a blocker; its unit tests show it"
+    ),
     "PriorYearTaxFacts.unpaid_absence_days": (
         "read only in November 2027 by the Turismo guarantee element of a firm "
         "without second-level bargaining, which no registry pair reaches; tests/"

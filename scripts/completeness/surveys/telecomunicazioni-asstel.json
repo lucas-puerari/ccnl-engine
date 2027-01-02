@@ -2055,6 +2055,16 @@
       "requirement_ids": [
         "workplace_injury_sick_pay_schedule"
       ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "unprotected_absence",
+      "clause": "Art. 56 c. 3",
+      "page": 125,
+      "quote": "La prestazione di lavoro superiore a 15 giorni sarà considerata, a questi effetti, come mese intero",
+      "requirement_ids": [
+        "equalisation_element_unprotected_absence"
+      ]
     }
   ],
   "exclusions": [

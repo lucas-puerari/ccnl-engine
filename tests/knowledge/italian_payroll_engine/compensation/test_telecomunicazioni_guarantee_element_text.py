@@ -26,6 +26,7 @@ from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     FixedTerm,
+    PriorYearTaxFacts,
     RunKind,
     WeeklyHours,
 )
@@ -62,6 +63,35 @@ def test_the_element_is_paid_in_april(
     )
 
     assert events_pay(result) == paid
+
+
+@pytest.mark.parametrize(
+    ("lost", "paid"),
+    [(0, ["260.00"]), (3, ["195.00"]), (12, [])],  # 260 x 9 / 12
+)
+def test_the_months_of_an_unprotected_absence_are_not_paid(
+    lost: int, paid: list[str]
+) -> None:
+    """C. 3: "tanti dodicesimi quanti sono i mesi di servizio prestati".
+
+    A month with more than 15 days of work is whole, and "vengono fatti salvi" the
+    permits of L. 104/1992 and of art. 7 D.Lgs. 119/2011, the maternity leave and
+    the pregnancy at risk: three months of a long sickness of 2025 are not.
+    """
+    facts = PriorYearTaxFacts(
+        pay_above_ccnl=Decimal(0), unprotected_absence_months=lost
+    )
+
+    assert events_pay(run_tlc(4, employer=_NO_BONUS, prior_year=facts)) == paid
+
+
+def test_the_months_lost_are_asked_without_a_block() -> None:
+    """Not stated, the whole 260.00 is paid with a notice."""
+    result = run_tlc(4, employer=_NO_BONUS)
+
+    (issue,) = [i for i in result.issues if i.fact == "unprotected_absence_months"]
+    assert not issue.blocks
+    assert events_pay(result) == ["260.00"]
 
 
 def test_an_unstated_bonus_stops_the_april_run() -> None:

@@ -189,6 +189,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "tfr_treasury_fund": "Employment.tfr_treasury_fund",
     "pay_above_ccnl": "PriorYearTaxFacts.pay_above_ccnl",
     "unpaid_absence_days": "PriorYearTaxFacts.unpaid_absence_days",
+    "unprotected_absence_months": "PriorYearTaxFacts.unprotected_absence_months",
     "extra_deduction": "PensionFundEnrolment.extra_deduction",
     "in_periodic_shift": "OvertimeEvent.in_periodic_shift",
     "third_shift_week": "OvertimeEvent.third_shift_week",

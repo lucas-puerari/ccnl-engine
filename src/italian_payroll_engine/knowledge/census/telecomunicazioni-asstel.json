@@ -847,6 +847,26 @@
       "remediation": "Art. 56 c. 2 leaves fixed-term staff of more than six months to the firm"
     },
     {
+      "id": "equalisation_element_unprotected_absence",
+      "institute": "equalisation_element",
+      "variant": "unprotected_absence",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 56 c. 3"
+      },
+      "discriminant": "unprotected_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_months_lost_are_asked_without_a_block",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_months_of_an_unprotected_absence_are_not_paid[0-paid0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_months_of_an_unprotected_absence_are_not_paid[12-paid2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_months_of_an_unprotected_absence_are_not_paid[3-paid1]"
+      ],
+      "remediation": "The caller states the months of the year before lost to an absence c. 3 does not protect (PriorYearTaxFacts.unprotected_absence_months). Another model still has to read c. 3."
+    },
+    {
       "id": "fixed_allowance_c4_59_39",
       "institute": "fixed_allowance",
       "variant": "c4_59_39",

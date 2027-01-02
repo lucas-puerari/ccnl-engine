@@ -1190,9 +1190,9 @@
           },
           "page": "125",
           "section": "Art. 56 cc. 1-4",
-          "quote": "ai dipendenti assunti a tempo indeterminato in forza nelle aziende prive di contrattazione di secondo livello riguardante il premio di risultato [...] un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di presenza di un trattamento economico aggiuntivo a quello fissato dal CCNL"
+          "quote": "ai dipendenti assunti a tempo indeterminato in forza nelle aziende prive di contrattazione di secondo livello riguardante il premio di risultato [...] un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di presenza di un trattamento economico aggiuntivo a quello fissato dal CCNL [...] corrisposto pro-quota con riferimento a tanti dodicesimi quanti sono i mesi di servizio prestati dal lavoratore nell’anno precedente. A tal fine vengono fatti salvi i giorni di permesso mensili previsti dalla l. 104/1992, e le assenze dal servizio a titolo di congedo di maternità, i permessi ex art. 7 D.Lgs 119 del 2011, nonché i casi di assenza per gravidanze a rischio. La prestazione di lavoro superiore a 15 giorni sarà considerata, a questi effetti, come mese intero."
         },
-        "transformation": "Paid in April for the twelfths worked the year before by who had no result bonus and nothing above the CCNL (EmployerProfile.second_level_premium, PriorYearTaxFacts.pay_above_ccnl), out of the TFR. Permanent staff alone, apprentices included: c. 2 leaves to the firm whether fixed-term staff of more than six months have it, and the employer then states it as a bonus. DECLARED READING of c. 4: who leaves is paid also the months of the current year, since the amount matures month by month.",
+        "transformation": "Paid in April for the twelfths worked the year before by who had no result bonus and nothing above the CCNL (EmployerProfile.second_level_premium, PriorYearTaxFacts.pay_above_ccnl), out of the TFR. Permanent staff alone, apprentices included: c. 2 leaves to the firm whether fixed-term staff of more than six months have it, and the employer then states it as a bonus. DECLARED READING of c. 4: who leaves is paid also the months of the current year, since the amount matures month by month. A month with at most 15 days of work for an absence c. 3 does not protect is not counted: PriorYearTaxFacts.unprotected_absence_months states them, and without it every month counts, with a notice. Not computed: the same months of the current year for who leaves, up to 21.67 each, which the run counts as worked.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1201,7 +1201,8 @@
           "verification_status": "unverified"
         }
       },
-      "permanent_only": true
+      "permanent_only": true,
+      "protected_months_only": true
     }
   },
   "levels": [
@@ -5607,7 +5608,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "166b79f94ad51c917bfc60005d5cc2f69434e7469374b8c1f765cd27bc437349",
+    "source_hash": "3806e492b0d61b8527ef90b6eae4e17e298db466714dba0f7b34f111031452d1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

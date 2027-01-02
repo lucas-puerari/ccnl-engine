@@ -14,6 +14,8 @@ from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
     [
         ({"unpaid_absence_days": -1}, "unpaid_absence_days"),
         ({"unpaid_absence_days": 367}, "unpaid_absence_days"),
+        ({"unprotected_absence_months": -1}, "unprotected_absence_months"),
+        ({"unprotected_absence_months": 13}, "unprotected_absence_months"),
         ({"arrears_unused_deductions": Decimal(-1)}, "arrears_unused_deductions"),
         ({"pay_above_ccnl": Decimal(-1)}, "pay_above_ccnl"),
         ({"employment_income": Decimal(-1)}, "employment_income"),
@@ -53,3 +55,10 @@ def test_zero_amounts_and_two_years_are_valid() -> None:
 def test_maximum_absence_days_are_valid() -> None:
     """A leap year can have 366 unpaid absence days."""
     assert PriorYearTaxFacts(unpaid_absence_days=366).unpaid_absence_days == 366
+
+
+@pytest.mark.parametrize("months", [0, 12])
+def test_the_months_lost_go_from_none_to_the_year(months: int) -> None:
+    """Zero is a known value, twelve a year without a month of work."""
+    facts = PriorYearTaxFacts(unprotected_absence_months=months)
+    assert facts.unprotected_absence_months == months
