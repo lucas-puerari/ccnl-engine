@@ -45,27 +45,27 @@ Per i costruttori e i valori predefiniti leggi le [API degli eventi](../api/even
 
 ## Trasferta { #travelallowanceevent }
 
-`days`, `outside_municipality`, `meals_lodging` (obbligatorio), `daily_amount` oppure `hours_away`, `tfr_base`, `abroad`, `host_province`. È un'indennità giornaliera in denaro. Fuori comune è esente da INPS e IRPEF fino a 46,48 € al giorno (77,47 € all'estero); il limite scende di un terzo o due terzi se vitto o alloggio sono rimborsati o forniti (art. 51 c. 5 TUIR, art. 12 c. 2 L. 153/1969). Nel comune è tutta imponibile.
+`days`, `outside_municipality`, `meals_lodging` (obbligatorio), `daily_amount` oppure `hours_away`, `tfr_base`, `abroad`, `host_province`. Indennità giornaliera in denaro. Fuori comune è esente da INPS e IRPEF fino a 46,48 € al giorno (77,47 € all'estero); il limite scende di un terzo o due terzi se vitto o alloggio sono rimborsati o forniti (art. 51 c. 5 TUIR, art. 12 c. 2 L. 153/1969). Nel comune è tutta imponibile.
 
-Senza `daily_amount` il motore prende l'importo dal CCNL (`work_rules.travel_allowance`): una fascia di `hours_away` per il personale viaggiante Logistica, art. 62, oppure `quotas` per i pasti e il pernottamento (Federmeccanica art. 7). Due pasti e pernottamento danno la trasferta intera; altrimenti valgono le singole quote indicate con `meals` e `overnight`.
+Senza `daily_amount` il motore usa il CCNL (`work_rules.travel_allowance`): una fascia di `hours_away` per il personale viaggiante Logistica, art. 62, oppure `quotas` per i pasti e il pernottamento (Federmeccanica art. 7). Due pasti e pernottamento danno la trasferta intera; altrimenti valgono le singole quote indicate con `meals` e `overnight`.
 
 La base TFR prende nulla, tutto o la parte oltre l'esenzione secondo `tfr_base` o il CCNL. Il motore rifiuta un `trasfertista`, chi per contratto lavora in luoghi sempre diversi (art. 51 c. 6).
 
 Per Federmeccanica art. 7:
 
 - `harsh_site` aumenta ogni importo del 10% (alta montagna, sottosuolo);
-- `sick_days` e `sick_days_before` (quest'ultimo indica i giorni già pagati da altro evento o elaborazione) limitano a dieci i giorni di malattia in trasferta;
+- `sick_days` e `sick_days_before` (quest'ultimo indica i giorni già pagati da altro evento o esecuzione) limitano a dieci i giorni di malattia in trasferta;
 - `travel_hours` paga ciascuna ora di viaggio fuori orario all'85% della paga oraria, come retribuzione imponibile; i giorni di viaggio sono eventi separati.
 
-Se `travel_hours` è omesso, l'indennità viene comunque pagata (senza indennità l'evento è rifiutato); un avviso non bloccante chiede il campo, anche 0. Non si applica al quadro, al livello A1 o a `personale_direttivo`, che non ricevono quella paga.
+Per Federmeccanica, se `travel_hours` è omesso, l'indennità viene comunque pagata (senza indennità l'evento è rifiutato); un avviso non bloccante chiede il campo, anche 0. Non si applica al quadro, al livello A1 o a `personale_direttivo`, che non ricevono quella paga.
 
 Per Edilizia ANCE operai art. 21 A, nei giorni con pernottamento `host_province` indica la provincia del cantiere: l'indennità territoriale maggiore si paga sulle ore ordinarie come retribuzione ordinaria.
 
 Forze di polizia: un evento è una missione intera. `mission_hours` ne indica tutte le ore e `days` le date che tocca: oltre le 24 ore ogni ora in più vale 0,40 euro.
 
-`travel_hours` aggiunge 8,00 euro per ogni ora di viaggio oltre il turno, se non è già pagata come straordinario; indica la media per giorno.
+Nella polizia, `travel_hours` aggiunge 8,00 euro per ogni ora di viaggio oltre il turno, se non è già pagata come straordinario; indica la media per giorno.
 
-Con `relocation` e senza `daily_amount` il trasferimento d'autorità paga una volta 1.500,00 euro se un familiare a carico si trasferisce (`dependants`, `dependent_children`), 775,00 altrimenti. Vale senza alloggio di servizio: lo verifichi tu.
+Nella polizia, con `relocation` e senza `daily_amount` il trasferimento d'autorità paga una volta 1.500,00 euro se un familiare a carico si trasferisce (`dependants`, `dependent_children`), 775,00 altrimenti. Vale senza alloggio di servizio: lo verifichi tu.
 
 ## Reperibilità { #standbyevent }
 
