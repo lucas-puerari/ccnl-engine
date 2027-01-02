@@ -1224,7 +1224,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/istituzioni-servizi-socio-assistenziali-anaste",
       "ruleset_version": "2026.2",
-      "source_hash": "4eefe1b8c31c47e4db02426295f103d89046d9dfcf2c8921899d61b57733b364",
+      "source_hash": "a9039f476cf06f3ce1b2aa1715159b00c6feffd6854e0b16be1834215cd37d6b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/istituzioni-servizi-socio-assistenziali-anaste.json.gz"
@@ -3838,7 +3838,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "001945b36c1529e00af568e8020c21e86b12391fb30b2784e95708e848ed9df3",
+      "source_hash": "1a2e297fcb59e3b17c6dd07418da899914a6720ef66073898932b2a6b94f9116",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/istituzioni-servizi-socio-assistenziali-anaste.json.gz",

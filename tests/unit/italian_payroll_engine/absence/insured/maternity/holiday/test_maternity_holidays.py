@@ -27,7 +27,7 @@ from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 
-def _pay(ccnl_id: str, year: int = 2026) -> InsuredPay:
+def _pay(ccnl_id: str, year: int = 2026, withheld: Decimal = Decimal(0)) -> InsuredPay:
     rules = load_ccnl(ccnl_id).work_rules
     assert rules is not None
     assert rules.insured_absence is not None
@@ -49,6 +49,7 @@ def _pay(ccnl_id: str, year: int = 2026) -> InsuredPay:
         maternity,
         Decimal(100),
         load_national_holidays().between(first, last),
+        withheld=withheld,
     )
 
 
@@ -70,6 +71,16 @@ def test_may_day_reaches_daily_pay(ccnl_id: str, extra: str) -> None:
     result = _pay(ccnl_id)
     assert result.indemnity == Decimal(2480)
     assert result.integration == Decimal(extra)
+
+
+def test_maternity_holiday_does_not_offset_withheld_inps() -> None:
+    """May Day: 100 - 72 - 768/31 = 3.23, on top of the 768.00."""
+    result = _pay(
+        "istituzioni-servizi-socio-assistenziali-anaste", withheld=Decimal("0.10")
+    )
+    assert result.indemnity == Decimal("2480.00")
+    assert result.insurer_ratei == Decimal("248.00")
+    assert result.integration == Decimal("771.23")
 
 
 def test_a_sunday_may_day_is_topped_up_once() -> None:
