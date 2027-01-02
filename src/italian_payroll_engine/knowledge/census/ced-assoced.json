@@ -973,9 +973,10 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ced_fixed_shift_text.py::test_the_fixed_night_or_holiday_shift_pays_a_quarter_more",
         "tests/unit/italian_payroll_engine/compensation/element/test_ced_fixed_shift.py::test_fixed_shift_allowance[3-roles0-465.43]",
-        "tests/unit/italian_payroll_engine/compensation/element/test_ced_fixed_shift.py::test_fixed_shift_allowance[Q-roles1-737.12]",
-        "tests/unit/italian_payroll_engine/compensation/element/test_ced_fixed_shift.py::test_fixed_shift_allowance[3-roles2-0]"
+        "tests/unit/italian_payroll_engine/compensation/element/test_ced_fixed_shift.py::test_fixed_shift_allowance[3-roles2-0]",
+        "tests/unit/italian_payroll_engine/compensation/element/test_ced_fixed_shift.py::test_fixed_shift_allowance[Q-roles1-737.12]"
       ],
       "remediation": "None: collected ced-assoced Art. 111 lett. b tests assert 25% of actual monthly pay, including Q function allowance and zero without the role."
     },
