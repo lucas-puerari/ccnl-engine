@@ -156,10 +156,24 @@ def test_the_two_scales_do_not_mix(level: str, subsector: str) -> None:
             "31.24",
             id="night-shift-34",
         ),
+        pytest.param(
+            ShiftWorkEvent(
+                _DAY,
+                hours=Decimal(8),
+                kind=ShiftKind.NIGHT,
+                service="continuous_seven_day_rotation",
+            ),
+            "42.27",
+            id="night-shift-continuous-46",
+        ),
     ],
 )
 def test_the_hours_over_the_divisor_175(event: WorkEvent, amount: str) -> None:
-    """Pp. 269-270 and 276: (1492.72 + 517.21) / 175 = 11.48531, 91.8825 for 8 h."""
+    """Oil point 9(5), p. 269: "nell’ intero arco settimanale di 7 giorni 46%".
+
+    Point 16, p. 275: (1492.72 + 517.21) x 8/175 = 91.8825 for eight hours.
+    The ordinary 34% pays EUR 31.24; the continuous 46% pays EUR 42.27.
+    """
     assert [i.amount for i in _run(event).pay_items if i.item_id.endswith("_evt0")] == [
         Decimal(amount)
     ]
@@ -189,14 +203,15 @@ def test_the_printed_rates(category: WorkerCategory, night: str) -> None:
         ("holiday", "48"): "0.70",
     }
     assert {
-        b.work.value: str(b.rate.periods[-1].value)
+        (b.work.value, b.service): str(b.rate.periods[-1].value)
         for b in supplements.supplement_bands
     } == {
-        "holiday": "0.50",
-        "night": night,
-        "day_shift": "0.04",
-        "night_shift": "0.34",
-        "sunday": "0.30",
+        ("holiday", None): "0.50",
+        ("night", None): night,
+        ("day_shift", None): "0.04",
+        ("night_shift", None): "0.34",
+        ("night_shift", "continuous_seven_day_rotation"): "0.46",
+        ("sunday", None): "0.30",
     }
 
 

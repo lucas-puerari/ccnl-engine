@@ -10026,7 +10026,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "0618f7f44034b17e4c559696ebeffb3b092cd9718e1fd4da67e20e6f24d42a6c",
+    "source_hash": "6334a96273065c291991035048ed2c6a3a0dcf25008498ecd7a46dee9f1a1490",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21842,7 +21842,7 @@
         },
         {
           "code": "OLIO_TURNO_NOTTURNO",
-          "description": "Night shift; the 46% of the continuous cycle on seven days is not in this band (olio e margarina)",
+          "description": "Ordinary rotating night shift (olio e margarina)",
           "work": "night_shift",
           "rate": {
             "periods": [
@@ -21872,7 +21872,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 9 (sostituisce l'art. 31)",
               "quote": "5) Lavoro effettuato in turni avvicendati: [...] b) turno notturno 34%"
             },
-            "transformation": "Night shift; the 46% of the continuous cycle on seven days is not in this band, over 175.",
+            "transformation": "Use 34% when the event does not declare the seven-day continuous rotation; the distinct service band pays 46%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -21881,6 +21881,49 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "OLIO_TURNO_NOTTURNO_CICLO_CONTINUO",
+          "description": "Night shift on three rotating shifts over all seven days (olio e margarina)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0.46"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "subsectors": [
+            "olio_margarina"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "269",
+              "section": "Disposizioni specifiche industria olearia e margariniera, punto 9 (sostituisce l'art. 31)",
+              "quote": "turno notturno in lavorazioni a ciclo continuo intendendosi come tali quelle che si svolgono su tre turni avvicendati nell’ intero arco settimanale di 7 giorni 46%"
+            },
+            "transformation": "Use 46% of the hourly base for a ShiftWorkEvent with service continuous_seven_day_rotation. The ordinary night rotation remains 34%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2024-09-01",
+              "verification_status": "unverified"
+            }
+          },
+          "service": "continuous_seven_day_rotation"
         },
         {
           "code": "OLIO_DOMENICA",

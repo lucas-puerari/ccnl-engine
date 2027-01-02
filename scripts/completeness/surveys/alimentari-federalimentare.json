@@ -967,6 +967,17 @@
       "quote": "Tale importo sarà incrementato di 4 euro/mese a\n      partire dal 1° gennaio 2025"
     },
     {
+      "id": "health_fund",
+      "variant": "fasa_family_2",
+      "clause": "Art. 74 quater",
+      "requirement_ids": [
+        "health_fund_fasa_family_2"
+      ],
+      "text": 0,
+      "page": 157,
+      "quote": "ciascun familiare fiscalmente a carico dei lavoratori di cui\n      al primo comma può essere iscritto al FASA attraverso un versamento mensile pari a 2 euro per\n      12 mensilità."
+    },
+    {
       "id": "higher_duties",
       "variant": "oil_20_days_substitute",
       "clause": "Oil Art. 27",
@@ -1870,6 +1881,17 @@
     },
     {
       "id": "pension_fund",
+      "variant": "alifond_tfr_quota_2_percent",
+      "clause": "Art. 74",
+      "requirement_ids": [
+        "pension_fund_alifond_tfr_quota_2_percent"
+      ],
+      "text": 0,
+      "page": 155,
+      "quote": "una quota del T.F.R. di tutti gli altri lavoratori aderenti, pari al 2% della retribuzione assun-\n           ta a base per la determinazione dello stesso T.F.R."
+    },
+    {
+      "id": "pension_fund",
       "variant": "pre_1993_optional_full_tfr",
       "clause": "Annex 34",
       "requirement_ids": [
@@ -2080,13 +2102,24 @@
     {
       "id": "shift_work",
       "variant": "oil_day_4_night_34_continuous_46",
-      "clause": "Oil Art. 31",
+      "clause": "Oil point 9(5) (replaces Art. 31)",
       "requirement_ids": [
         "shift_work_oil_day_4_night_34_continuous_46"
       ],
       "text": 0,
-      "page": 270,
-      "quote": "turno notturno 34%"
+      "page": 269,
+      "quote": "turno notturno in lavorazioni a ciclo continuo intendendosi come tali quelle che si svolgono su tre turni avvicendati nell’ intero arco settimanale di 7 giorni 46%"
+    },
+    {
+      "id": "shift_work",
+      "variant": "oil_sunday_holiday_cumulation",
+      "clause": "Oil point 9 (replaces Art. 31)",
+      "requirement_ids": [
+        "shift_work_oil_sunday_holiday_cumulation"
+      ],
+      "text": 0,
+      "page": 269,
+      "quote": "alle percentuali sopra previste per il lavoro effettuato in turni avvicendati andrà aggiunta la percentuale di maggiorazione di cui al precedente punto 6)"
     },
     {
       "id": "shift_work",
@@ -3616,28 +3649,6 @@
       "text": 0,
       "page": 231,
       "quote": "gli operai e del 3% per gli impiegati."
-    },
-    {
-      "id": "health_fund",
-      "variant": "fasa_family_2",
-      "clause": "Art. 74 quater",
-      "requirement_ids": [
-        "health_fund_fasa_family_2"
-      ],
-      "text": 0,
-      "page": 157,
-      "quote": "ciascun familiare fiscalmente a carico dei lavoratori di cui\n      al primo comma può essere iscritto al FASA attraverso un versamento mensile pari a 2 euro per\n      12 mensilità."
-    },
-    {
-      "id": "pension_fund",
-      "variant": "alifond_tfr_quota_2_percent",
-      "clause": "Art. 74",
-      "requirement_ids": [
-        "pension_fund_alifond_tfr_quota_2_percent"
-      ],
-      "text": 0,
-      "page": 155,
-      "quote": "una quota del T.F.R. di tutti gli altri lavoratori aderenti, pari al 2% della retribuzione assun-\n           ta a base per la determinazione dello stesso T.F.R."
     }
   ],
   "exclusions": [

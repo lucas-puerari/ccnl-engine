@@ -3204,14 +3204,33 @@
       "variant": "oil_day_4_night_34_continuous_46",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Oil Art. 31"
+        "section": "Oil point 9(5) (replaces Art. 31)"
       },
       "discriminant": "oil_day_4_night_34_continuous_46",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[day-shift-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[night-shift-34]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_the_hours_over_the_divisor_175[night-shift-continuous-46]"
+      ],
+      "remediation": "Declare ShiftWorkEvent.service as continuous_seven_day_rotation for three rotating shifts across all seven days; otherwise the ordinary night band remains 34%. Adding the 30% Sunday or 50% holiday premium to the shift premium still needs separate treatment."
+    },
+    {
+      "id": "shift_work_oil_sunday_holiday_cumulation",
+      "institute": "shift_work",
+      "variant": "oil_sunday_holiday_cumulation",
+      "source": {
+        "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
+        "section": "Oil point 9 (replaces Art. 31)"
+      },
+      "discriminant": "oil_sunday_holiday_cumulation",
+      "rule": "No implemented equivalent",
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The 4% and 34% of oil point 9, 5) (PDF p. 270) are in the supplement bands. Missing: the 46% of the night shift on a continuous cycle of seven days, which needs the shift pattern as a fact, and the sum of the shift premium with the 30% of the Sunday and the 50% of the holiday."
+      "remediation": "Oil point 9, PDF p. 269: on the same rotating shift add the Sunday 30% or holiday 50% to the shift rate. Preserve these specific additions instead of taking only the greater percentage."
     },
     {
       "id": "shift_work_sugar_day_10_night_30",
