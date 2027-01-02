@@ -61,7 +61,9 @@ def _run(
     *events: WorkEvent,
     **worker: Any,  # noqa: ANN401
 ) -> PeriodResult:
-    fields = {"employment_period": EmploymentPeriod(date(2026, 1, 1))} | worker
+    fields: dict[str, Any] = {
+        "employment_period": EmploymentPeriod(date(2026, 1, 1))
+    } | worker
     return commercio_run(
         *events, ccnl_id=_CCNL, level_code=level, contract_type=contract, **fields
     )

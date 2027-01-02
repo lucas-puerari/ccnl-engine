@@ -71,7 +71,7 @@ def test_wrong_instalment_months_are_refused(
 
 def test_enrolment_twelfths_need_instalment_months() -> None:
     """The regulation of the FIA reads instalments; a monthly fund has none."""
-    data = _fia().model_dump() | {"charged_in_months": frozenset()}
+    data: dict[str, object] = _fia().model_dump() | {"charged_in_months": frozenset()}
     with pytest.raises(ValueError, match="enrolment_twelfths needs"):
         ContractualFund.model_validate(data)
 
