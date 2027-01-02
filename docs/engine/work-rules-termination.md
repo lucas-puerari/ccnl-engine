@@ -136,11 +136,11 @@ Quei contributi non riducono l'imponibile ordinario. La loro quota segue il peso
 
 Senza liquidazione TFR tassata nello stesso cedolino il motore non trattiene imposta sull'indennità e segnala `notice_indemnity_tax_rate_unknown`.
 
-Una famiglia che assume un lavoratore domestico non è sostituto d'imposta, quindi non la trattiene: decisione `not_withholding_agent`, senza richiesta di aliquota.
+Un datore non sostituto d'imposta, come una famiglia per il lavoro domestico, non trattiene l'imposta: decisione `not_withholding_agent`, senza richiesta di aliquota.
 
 Solo nel licenziamento, il CCNL può riconoscere per certi titoli mesi di anzianità in più (Commercio allegato 6: massimo 36; `NoticeIndemnityEvent.conventional_seniority_months`).
 
-Il TFR pagato in ritardo matura interessi giorno per giorno (`WorkRules.late_tfr_interest`, Commercio art. 255: dopo 45 giorni, tasso ufficiale più due punti). Il tasso è `TerminationTFREvent.official_rate`, l'imposta quella del TFR. Senza tasso compare `tfr_late_interest_rate_unstated`, che non blocca.
+Il TFR pagato in ritardo matura interessi giorno per giorno (`WorkRules.late_tfr_interest`, Commercio art. 255: dopo 45 giorni, tasso ufficiale più due punti). Il tasso ufficiale è `TerminationTFREvent.official_rate`; l'aliquota è quella del TFR. Senza tasso compare `tfr_late_interest_rate_unstated`, che non blocca.
 
 Un CCNL con un elenco tassativo della base TFR lo dichiara in `WorkRules.tfr_base`: mensilità aggiuntive escluse per tipo, primi scatti di anzianità esclusi per valore, giornata della festività caduta di domenica. Per esempio, Servizi ambientali art. 71 lascia fuori la tredicesima e i primi 3,5 scatti, mentre la quattordicesima entra intera. Chi era in servizio a una certa data può conservare un elenco proprio (`HireCohort.tfr_base`). Senza data di assunzione compare `hire_cohort_unknown`.
 
