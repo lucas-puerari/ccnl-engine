@@ -6,7 +6,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 765 | 3004 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 7 956 610 | 0 | 766 | 3003 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 671 | 423 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1285 | 4856 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
@@ -36,7 +36,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 134 985 | 🤖 AI | 0 | 1 | 71 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 75 221 | 📝 Bozza | 0 | 38 | 19 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 75 221 | 📝 Bozza | 0 | 38 | 19 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`distribuzione-cooperativa-ancc`](../contracts/distribuzione-cooperativa-ancc.md) | 72 740 | 📝 Bozza | 0 | 60 | 28 | aggregatore | nessuno | nessuno |
+| [`distribuzione-cooperativa-ancc`](../contracts/distribuzione-cooperativa-ancc.md) | 72 740 | 📝 Bozza | 0 | 61 | 27 | aggregatore | nessuno | nessuno |
 | [`terziario-confesercenti`](../contracts/terziario-confesercenti.md) | 65 227 | 🤖 AI | 0 | 7 | 129 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
 | [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 63 999 | 📝 Bozza | 0 | 66 | 46 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`vigilanza-privata-assiv`](../contracts/vigilanza-privata-assiv.md) | 55 327 | 🤖 AI | 0 | 2 | 67 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |

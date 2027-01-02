@@ -369,9 +369,10 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_a_short_month_is_topped_up_to_the_net_pay",
         "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_an_indemnity_above_the_net_pay_gets_no_top_up"
       ],
-      "remediation": "At the levels of 2026 the INPS indemnity of a whole month is above the net pay: nothing is added. Recheck the linked tests against the clause when the text changes."
+      "remediation": "INPS pays by the calendar day: a month of 28 days is topped up, one of 31 is already above the net pay. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "maternity_holiday_top_up",
@@ -1079,7 +1080,12 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_180_days_in_365_across_the_new_year[day-180]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_180_days_in_365_across_the_new_year[day-181]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_180_days_in_365_across_the_new_year[day-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_the_illnesses_of_365_days_are_added[older-180]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_the_illnesses_of_365_days_are_added[older-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_the_illnesses_of_365_days_are_added[older-81]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_the_illnesses_of_365_days_are_added[sum-180]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_the_illnesses_of_365_days_are_added[sum-181]"
       ],
       "remediation": "DECLARED READING: 'anno solare' is the 365 days before each day (Cass. 5288/2023); art. 164 c. 7 says 'anno di calendario' for the calendar year. Recheck the linked tests against the clause when the text changes."
     },

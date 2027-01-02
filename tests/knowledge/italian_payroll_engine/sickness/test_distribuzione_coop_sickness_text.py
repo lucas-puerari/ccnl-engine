@@ -40,12 +40,14 @@ _START = date(2026, 1, 1)
 _MARCH = (date(2026, 3, 2), date(2026, 3, 15))
 
 
-def _day(number: int, episode: SicknessEpisode) -> tuple[Decimal, Decimal, bool]:
+def _day(
+    number: int, episode: SicknessEpisode, earlier: tuple[SicknessEpisode, ...] = ()
+) -> tuple[Decimal, Decimal, bool]:
     work = load_ccnl(CCNL).work_rules
     assert work is not None
     assert work.sickness_rules is not None
     pay = SickPayRules(load_sick_pay_rates(), True, work.sickness_rules)
-    day = pay.treatment(episode, SicknessHistory((episode,)))(
+    day = pay.treatment(episode, SicknessHistory((*earlier, episode)))(
         number, episode.started_on + timedelta(days=number - 1)
     )
     return day.carenza_rate, day.rate, day.beyond_comporto
@@ -141,6 +143,31 @@ def test_180_days_in_365_across_the_new_year(
     )
 
     assert _day(number, episode)[1:] == (Decimal(rate), beyond)
+
+
+@pytest.mark.parametrize(
+    ("later_from", "number", "beyond"),
+    [
+        (date(2026, 6, 1), 80, False),
+        (date(2026, 6, 1), 81, True),
+        (date(2027, 5, 1), 81, False),
+        (date(2027, 5, 1), 180, False),
+        (date(2027, 5, 1), 181, True),
+    ],
+    ids=["sum-180", "sum-181", "older-81", "older-180", "older-181"],
+)
+def test_the_illnesses_of_365_days_are_added(
+    later_from: date, number: int, *, beyond: bool
+) -> None:
+    """100 sick days from 1 January to 10 April 2026, then another illness.
+
+    From June 2026 they count: 80 more days reach 180.  From May 2027 they are
+    more than 365 days old: the new illness has its own 180 days.
+    """
+    earlier = SicknessEpisode("a", _START, _START + timedelta(days=99))
+    later = SicknessEpisode("b", later_from, later_from + timedelta(days=200))
+
+    assert _day(number, later, (earlier,))[2] is beyond
 
 
 def test_the_extra_month_of_an_oncological_worker_is_one_month_of_pay() -> None:

@@ -4377,7 +4377,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "6ba2d060def31309db5ec85baafb90dcccf7a81498b3e8368e7707ac18340a59",
+    "source_hash": "a551cf0bb52c2919a6b04545cfd762d46818ca78d1f9db51ad81591b7423d187",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5119,7 +5119,7 @@
           },
           "hours_paid_apart": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "uiltucs-ccnl-cooperazione-2011",
@@ -5133,16 +5133,7 @@
               "section": "Art. 132 c. 1 Lavoro festivo",
               "quote": "Le ore di lavoro, a qualsiasi titolo richieste, prestate nei giorni di cui all'art. 131, dovranno essere retribuite come lavoro straordinario festivo"
             },
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T00:00:00Z",
-              "effective_from": "2011-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-14-ai-overtime-rates"
-            }
+            "transformation": "Art. 132 c. 1 sends the hours worked on a holiday to the premium of the holiday overtime, 35%. Art. 202 c. 3 III (CNEL 92765, p. 106: 'i compensi per lavoro straordinario e supplementare, per lavoro festivo') keeps them out of the TFR: tfr excluded."
           },
           "tfr": "excluded"
         },

@@ -64,6 +64,18 @@ def test_an_indemnity_above_the_net_pay_gets_no_top_up() -> None:
     assert result.period_net > run(3).period_net
 
 
+def test_a_short_month_is_topped_up_to_the_net_pay() -> None:
+    """February: INPS 68.6008 x 28 x 80% = 1,536.66, below the net pay.
+
+    The indemnity bears no contributions (9.75667% on the worker): it stands for
+    1,536.66 / 0.9024333 = 1,702.80 of pay, and 1,764.02 - 1,702.80 = 61.22.
+    """
+    result = run(2, _MATERNITY)
+
+    assert amount(result, "_evt0_inps") == Decimal("1536.66")
+    assert amount(result, "_evt0_intg") == Decimal("61.22")
+
+
 def test_a_holiday_in_maternity_reaches_the_daily_pay() -> None:
     """2 June 2026: 67.85 less the 54.88 of INPS, 68.6008 x 80%: 12.97."""
     assert amount(run(6, _MATERNITY), "_evt0_intg") == Decimal("12.97")
