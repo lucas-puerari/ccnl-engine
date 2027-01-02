@@ -22,7 +22,7 @@ Cerca per nome o slug prima di scegliere il livello. Il catalogo mostra livelli 
 
 ### Confronta un cedolino di esempio { #compare-an-example-payslip }
 
-Dalla radice del repository esegui `python docs/examples/period/example.py`. I file [request.json](examples/compare-case/request.json) e [provider.json](examples/compare-case/provider.json) contengono il caso illustrativo. Gli importi derivano dall'output del motore con differenze etichettate: non sono una prova indipendente. L'aliquota INAIL di 12 per mille è illustrativa, non quella di un datore di lavoro reale. L'esempio mostra differenze, tolleranza, decisioni e totali esclusi dal confronto. Se mancano dati, controlla i blocchi prima di fidarti del confronto.
+Dalla radice del repository esegui `python docs/examples/period/example.py`. I file [request.json](examples/compare-case/request.json) e [provider.json](examples/compare-case/provider.json) contengono il caso illustrativo. Gli importi vengono dal motore, con differenze aggiunte e segnalate: non sono una prova indipendente. L'aliquota INAIL di 12 per mille è illustrativa, non quella di un datore di lavoro reale. L'esempio stampa differenze, tolleranza, decisioni e totali non confrontati. Se mancano dati, controlla i blocchi prima di fidarti del confronto.
 
 ### Controlla una busta paga { #check-a-payslip }
 
