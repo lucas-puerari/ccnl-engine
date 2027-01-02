@@ -8,7 +8,7 @@ Gli **straordinari** sono le ore oltre l'orario normale. Possono avere una **mag
 
 ## Se non lavori un giorno
 
-- **Ferie** (riposo pagato) e **permessi retribuiti** (assenze autorizzate e pagate) hanno regole diverse. Controlla quanto hai accumulato, usato e quanto resta. Un'assenza non pagata può ridurre lordo e contributi, cioè la paga prima delle trattenute e i versamenti per pensione e altre tutele.
+- **Ferie** (riposo pagato) e **permessi retribuiti** (assenze autorizzate e pagate) hanno regole diverse. Controlla quanto hai accumulato, usato e quanto resta. Un'assenza non pagata può ridurre il lordo (la paga prima delle trattenute) e i contributi (i versamenti per pensione e altre tutele).
 - **Malattia:** i primi tre giorni possono essere di **carenza**. Il contratto dice se li paga il datore. Dopo può pagare l'INPS (ente di previdenza), con un'aggiunta del datore. Contano date dell'intero episodio, paga precedente, altre malattie e categoria di lavoro.
 - **Maternità**, **congedo parentale** (assenza per accudire un figlio) e **infortunio sul lavoro** seguono altre regole. Per l'infortunio può intervenire l'INAIL (assicurazione contro gli infortuni).
 
