@@ -2476,7 +2476,8 @@
       "calculation": "hourly_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_6_2.py::TestLoadIgieneAmbientaleUtilitalia::test_igiene_ambientale_utilitalia_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_6_2.py::TestLoadIgieneAmbientaleUtilitalia::test_igiene_ambientale_utilitalia_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[first_75]"
       ],
       "remediation": "None: collected CCNL-specific assertion of Art. 28 divisor 169 (test collection only; not executed)."
     },
@@ -2887,7 +2888,8 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_public_holiday_night_pay"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_public_holiday_night_pay",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_night_work_within_the_normal_hours[festive_night]"
       ],
       "remediation": "Price four public holiday night hours separately at 175% of the hourly base, paying €89.00."
     },
@@ -2904,7 +2906,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_ordinary_night_premium"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_ordinary_night_premium",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_night_work_within_the_normal_hours[ordinary_night]"
       ],
       "remediation": "Price the ordinary night increment alone at 33%, not at the weekday night overtime rate."
     },
@@ -2921,7 +2924,8 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_ordinary_night_premium"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_ordinary_night_premium",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_night_work_within_the_normal_hours[ordinary_night]"
       ],
       "remediation": "Add €16.78 for four ordinary night hours whose basic pay is already in the monthly salary."
     },
@@ -3148,7 +3152,8 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night_holiday-89.00]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night_holiday-89.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_night_and_festive_overtime[festive_night]"
       ],
       "remediation": "Recheck the linked text and collected scenario if the agreement changes."
     },
@@ -3195,7 +3200,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[holiday-83.92]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[holiday-83.92]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_night_and_festive_overtime[festive_day]"
       ],
       "remediation": "Pay four daytime holiday overtime hours at 165% of the individual hourly base, €83.92."
     },
@@ -3212,7 +3218,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night_holiday-89.00]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night_holiday-89.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_night_and_festive_overtime[festive_night]"
       ],
       "remediation": "Use the holiday night overtime rate of 175% and pay €89.00 for four hours."
     },
@@ -3259,7 +3266,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before3-169.10]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before3-169.10]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[above_150]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[across_150]"
       ],
       "remediation": "Pay €169.10 for ten weekday daytime overtime hours once 150 have already been exceeded."
     },
@@ -3276,7 +3285,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before0-143.68]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before0-143.68]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[across_75]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[first_75]"
       ],
       "remediation": "Pay €143.68 for ten weekday daytime overtime hours within the first 75 of the year."
     },
@@ -3293,7 +3304,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before4-152.58]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before4-152.58]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[across_150]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[next_75]"
       ],
       "remediation": "Pay €152.58 for ten weekday daytime overtime hours immediately after the first 75."
     },
@@ -3310,7 +3323,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night-76.29]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night-76.29]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_night_and_festive_overtime[night]"
       ],
       "remediation": "Pay €76.29 for four weekday night overtime hours, using the separate 50% enhancement."
     },
@@ -3327,7 +3341,10 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before0-143.68]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before0-143.68]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[above_150]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[first_75]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_daytime_overtime_by_the_yearly_tiers[next_75]"
       ],
       "remediation": "Recheck the linked text and collected scenario if the agreement changes."
     },
@@ -5240,7 +5257,9 @@
       "calculation": "src/italian_payroll_engine: shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_shift.py::test_a_share_of_the_base_salary_for_each_turn[rotating_three_shifts-day-10-35.65]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_shift.py::test_a_share_of_the_base_salary_for_each_turn[rotating_three_shifts-day-10-35.65]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_ten_days_of_rotating_shifts[moved_four]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_ten_days_of_rotating_shifts[moved_three]"
       ],
       "remediation": "Recheck the linked text and collected scenario if the agreement changes."
     },
@@ -5257,7 +5276,9 @@
       "calculation": "src/italian_payroll_engine: shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_igiene_shift.py::test_a_share_of_the_base_salary_for_each_turn[rotating_four_shifts_sunday_rest-day-5-10.12]"
+        "tests/integration/italian_payroll_engine/working_time/test_igiene_shift.py::test_a_share_of_the_base_salary_for_each_turn[rotating_four_shifts_sunday_rest-day-5-10.12]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_ten_days_of_rotating_shifts[sunday_four]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_ten_days_of_rotating_shifts[sunday_three]"
       ],
       "remediation": "Recheck the linked text and collected scenario if the agreement changes."
     },
@@ -6335,10 +6356,14 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-30]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-60]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-90]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]"
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[old-120]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[old-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[old-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[old-90]"
       ],
       "remediation": "Price the retained employer regime at 30, 60, 90 and 120 days on former 4B global pay."
     },
@@ -6357,8 +6382,10 @@
       "scenarios": [
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[lower-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[upper-90]"
       ],
       "remediation": "Keep EDR in the global notice base but exclude the €50 integrativa under the Art. 27 clarification on page 92."
     },
@@ -6375,8 +6402,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[upper-180]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[upper-90]"
       ],
       "remediation": "Price 90 days through ten years and 180 days above ten years for workers in the ordinary upper band."
     },
@@ -6394,7 +6423,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[lower-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[lower-60]"
       ],
       "remediation": "Check both ordinary J–5 dismissal bands against the January global indemnity, not just the notice length."
     },
@@ -6412,7 +6443,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[lower-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[lower-60]"
       ],
       "remediation": "Check the lower group at both 30 and 60 days using the former 4B January minimum and seniority."
     },
@@ -6431,12 +6464,16 @@
       "scenarios": [
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-30]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-60]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-90]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[lower-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[lower-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[upper-180]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[upper-90]"
       ],
       "remediation": "Assert gross cash in lieu of notice in each ordinary and legacy dismissal band on the January payslip."
     },
@@ -6453,10 +6490,14 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-30]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-60]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-90]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]"
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[old-120]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[old-30]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[old-60]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[old-90]"
       ],
       "remediation": "For employers that retained the July 2016 regime, prove each of its four consecutive service brackets."
     },
@@ -6518,8 +6559,10 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ccnl_2016_regime]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ordinary_regime]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ccnl_2016_regime]"
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[pension-old]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[pension]"
       ],
       "remediation": "Pay eight calendar days of notice to a worker eligible for old-age retirement in either employer regime."
     },
@@ -6536,8 +6579,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ccnl_2016_regime]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ordinary_regime]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ccnl_2016_regime]"
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[pension-old]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[pension]"
       ],
       "remediation": "Verify the old-age retirement override pays €663.38 in January at C1 regardless of the employer regime."
     },
@@ -6554,8 +6599,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]",
         "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[upper-180]",
+        "tests/knowledge/italian_payroll_engine/termination/test_igiene_notice_text.py::test_the_indemnity_of_each_band[upper-90]"
       ],
       "remediation": "Price the former 6B dismissal at both ordinary upper-group durations, including the two extra-month shares."
     },
