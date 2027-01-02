@@ -10,6 +10,11 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.types import present
@@ -143,7 +148,7 @@ def test_an_unstated_tfr_base_reports_the_trip_date_and_how_to_supply_it(
 
     assert caught.value.as_of == event.event_date
     assert caught.value.feature == "travel_allowance"
-    assert caught.value.remediation is not None
+    assert caught.value.remediation == "Pass TravelAllowanceEvent.tfr_base."
 
 
 @pytest.mark.parametrize(
@@ -300,6 +305,15 @@ def test_notice_for_assuming_a_mission_exceeded_the_day(
     """Warn only on a paid contractual allowance that assumes a duration."""
     terms = None if contract is None else TravelTerms(_rules(contract), contract)
     notices = unstated_duration(_event(**facts), terms, Decimal(daily))
-    assert [(i.code, i.blocks) for i in notices] == (
-        [("travel_mission_duration_unstated", False)] if expected else []
+    notice = CalculationIssue(
+        code="travel_mission_duration_unstated",
+        capability="travel_allowance",
+        message=(
+            "The travel allowance assumes the mission exceeded the contractual "
+            "day. State TravelAllowanceEvent.mission_hours to check it."
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.CONDITION,
+        blocks=False,
     )
+    assert notices == ([notice] if expected else [])
