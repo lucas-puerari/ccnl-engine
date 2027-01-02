@@ -8212,7 +8212,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "8829ebe9bd04f98edbfdd4f1b23f86eef98634d503c4954d1e1eef980b74c434",
+    "source_hash": "de4e994fbb70c44491a028645544b6893c125e4edae838d012c6fcd3cef1d990",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10225,6 +10225,38 @@
           "comporto_days": 395
         }
       ],
+      "short_absences": {
+        "max_days": 9,
+        "from_event": 5,
+        "first_days": 3,
+        "rates": [
+          "0.50"
+        ],
+        "counted_year": "previous",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "legno-industria-2016",
+              "title": "CCNL Legno industria, signed 13 December 2016",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Arredo-Industria-2016.pdf",
+              "sha256": "7208f8f6d2dd59c2d32956a3a58f28e26e1ba6e51c341a313ba82ad78c63a8ff"
+            },
+            "page": "27",
+            "section": "Art. 76 B (operai), art. 95 (intermedi): trattamento economico, primi tre giorni",
+            "quote": "per i lavoratori che nel precedente anno solare siano stati assenti per un numero massimo di 3 volte per eventi dovuti a malattia e/o infortunio non sul lavoro, le aziende corrisponderanno il 100% della normale retribuzione per i primi tre giorni (carenza)"
+          },
+          "transformation": "Operai and intermedi (art. 95, PDF p. 46, word for word): the first three days 50%, 100% for an illness of more than 9 days or after at most three absences in the year before; four or more are the fifth count of from_event. DECLARED READINGS: the year before is the calendar year before the first day of the illness; an absence counts in the year it starts, a relapse goes on with its illness. A year not recorded pays 100%, with a notice.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2004-08-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -10302,6 +10334,39 @@
                 "comporto_days": 395
               }
             ],
+            "short_absences": {
+              "max_days": 9,
+              "from_event": 5,
+              "first_days": 3,
+              "rates": [
+                "0.50"
+              ],
+              "counted_year": "previous",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-ipotesi-2026-09-03",
+                    "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                    "kind": "associazione",
+                    "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                    "published_on": "2026-09-03",
+                    "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+                  },
+                  "page": "43",
+                  "section": "Art. 76 B (operai), art. 95 (intermedi): trattamento economico, primi tre giorni",
+                  "quote": "per i lavoratori che nel precedente anno solare siano stati assenti per un numero massimo di 3 volte per eventi dovuti a malattia e/o infortunio non sul lavoro, le aziende corrisponderanno il 100% della normale retribuzione per i primi tre giorni (carenza)"
+                },
+                "transformation": "Operai and intermedi (art. 95, PDF p. 46, word for word): the first three days 50%, 100% for an illness of more than 9 days or after at most three absences in the year before; four or more are the fifth count of from_event. DECLARED READINGS: the year before is the calendar year before the first day of the illness; an absence counts in the year it starts, a relapse goes on with its illness. A year not recorded pays 100%, with a notice.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T16:00:00Z",
+                  "effective_from": "2026-09-03",
+                  "verification_status": "unverified"
+                }
+              }
+            },
             "provenance": {
               "status": "derived",
               "location": {
@@ -10317,7 +10382,7 @@
                 "section": "Art. 76 C, operai (art. 95 for intermedi)",
                 "quote": "dal primo al terzo giorno: il 50% della normale retribuzione per i giorni di carenza coincidenti con quelli lavorativi [...] A decorrere dall'1 gennaio 1996 per le malattie di durata superiore a 9 giorni, le aziende corrisponderanno il 100% della normale retribuzione anche per i primi tre giorni (carenza) [...] dal quarto al centottantesimo giorno: una integrazione dell'indennità di malattia riconosciuta dall'istituto assicuratore fino al 100% della normale retribuzione [...] ove venisse a cessare il trattamento mutualistico erogato dall'ente assicuratore, l'azienda riconoscerà un'indennità pari al 50% della normale retribuzione per il periodo di malattia eccedente il centottantesimo giorno compiuto e fino al termine del periodo di conservazione del posto. [...] conservazione del posto, in periodo di 30 mesi consecutivi (pari a 910 giorni di calendario), per un massimo di 13 mesi [...] pari a 395 giorni di calendario. [...] alla scadenza del periodo di comporto come sopra individuato, verranno riconosciuti ulteriori 45 giorni di calendario di conservazione del posto per il cui trattamento economico si rimanda la disciplina già prevista alla precedente lettera B)"
               },
-              "transformation": "Operai and intermedi (art. 95 reproduces the operai treatment in 2026): 100% to day 180 of the illness, 50% from day 181 to the comporto (day_bands); comporto 395 days in 910 (comporto_windows). Carenza at 100%: the text pays 50% only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, a count the engine does not hold; the worker-favourable reading (general criterion of 2026-12-06) pays it in full. From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The pay is that of letter B): 50% after day 180. The illness is certified to the firm before the ordinary period ends. Missed medical check: CCNL of 2010 (https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf, sha256 591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf), art. 48, PDF pp. 95-96: 'incorre nella perdita del trattamento economico di malattia ed infortunio non sul lavoro per i primi 10 giorni e in misura pari alla metà per i giorni successivi'.",
+              "transformation": "Operai and intermedi (art. 95 reproduces the operai treatment in 2026): 100% to day 180 of the illness, 50% from day 181 to the comporto (day_bands); comporto 395 days in 910 (comporto_windows). Carenza at 100%: the text pays 50% only for an illness of at most 9 days of a worker absent more than 3 times in the previous calendar year, which short_absences counts. From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The pay is that of letter B): 50% after day 180. The illness is certified to the firm before the ordinary period ends. Missed medical check: CCNL of 2010 (https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf, sha256 591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf), art. 48, PDF pp. 95-96: 'incorre nella perdita del trattamento economico di malattia ed infortunio non sul lavoro per i primi 10 giorni e in misura pari alla metà per i giorni successivi'.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",

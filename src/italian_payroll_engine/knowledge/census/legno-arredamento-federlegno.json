@@ -3021,11 +3021,18 @@
         "section": "Art. 76"
       },
       "discriminant": "First 3 working days 50%, or 100% on duration/history exceptions; days 4–180 top-up to 100%.",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
-      "calculation": "sickness_carenza_conditional",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine work needed. 2026 art. 76 B (PDF p. 43; art. 95, p. 46, for intermedi): days 1 to 3 at 50%, at 100% when the illness lasts more than 9 days or the worker was absent for illness or injury at most three times 'nel precedente anno solare'. Missing: the number of those absences as an optional fact, and its rule. CarenzaByEvent counts the events of the current calendar year only (CumulativeSickness.ranks in sickness/cumulation/year/rules.py), and no other input holds the count. Until then every waiting day is paid at 100%: 130.73 euro too much in an illness of 5 days at AS1 for who had more than three absences. With the fact: carenza_integration_rate 0.5, full_from_first_day_over 9, full_from_first_day_until 3; unstated, 100% with a notice."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.short_absences",
+      "calculation": "src/italian_payroll_engine: short_absences",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_a_year_not_recorded_pays_the_whole_with_a_notice",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[before-the-renewal]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[five-days-after-four]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[five-days-after-three]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[nine-days-after-four]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[ten-days-after-four]"
+      ],
+      "remediation": "Art. 76 B (2026, PDF p. 43) and art. 95 (p. 46): 50% for an illness of at most nine days of a worker absent more than three times in the year before, else 100%. State the episodes of that year: not recorded, the days are paid in full, with a notice. DECLARED READING: the year before is the calendar year before the illness."
     },
     {
       "id": "sickness_disability_plus_45_days",
@@ -3275,11 +3282,18 @@
         "section": "Art. 95"
       },
       "discriminant": "intermedi_first_3_days_2026",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine work needed. 2026 art. 76 B (PDF p. 43; art. 95, p. 46, for intermedi): days 1 to 3 at 50%, at 100% when the illness lasts more than 9 days or the worker was absent for illness or injury at most three times 'nel precedente anno solare'. Missing: the number of those absences as an optional fact, and its rule. CarenzaByEvent counts the events of the current calendar year only (CumulativeSickness.ranks in sickness/cumulation/year/rules.py), and no other input holds the count. Until then every waiting day is paid at 100%: 130.73 euro too much in an illness of 5 days at AS1 for who had more than three absences. With the fact: carenza_integration_rate 0.5, full_from_first_day_over 9, full_from_first_day_until 3; unstated, 100% with a notice."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.short_absences",
+      "calculation": "src/italian_payroll_engine: short_absences",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_an_intermedio_has_the_days_of_the_operai",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[before-the-renewal]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[five-days-after-four]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[five-days-after-three]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[nine-days-after-four]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[ten-days-after-four]"
+      ],
+      "remediation": "Art. 76 B (2026, PDF p. 43) and art. 95 (p. 46): 50% for an illness of at most nine days of a worker absent more than three times in the year before, else 100%. State the episodes of that year: not recorded, the days are paid in full, with a notice. DECLARED READING: the year before is the calendar year before the illness. An intermedio states no category or operaio."
     },
     {
       "id": "sickness_operai_13_months_in_30",
@@ -3380,11 +3394,18 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_first_3_days",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine work needed. 2026 art. 76 B (PDF p. 43; art. 95, p. 46, for intermedi): days 1 to 3 at 50%, at 100% when the illness lasts more than 9 days or the worker was absent for illness or injury at most three times 'nel precedente anno solare'. Missing: the number of those absences as an optional fact, and its rule. CarenzaByEvent counts the events of the current calendar year only (CumulativeSickness.ranks in sickness/cumulation/year/rules.py), and no other input holds the count. Until then every waiting day is paid at 100%: 130.73 euro too much in an illness of 5 days at AS1 for who had more than three absences. With the fact: carenza_integration_rate 0.5, full_from_first_day_over 9, full_from_first_day_until 3; unstated, 100% with a notice."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.short_absences",
+      "calculation": "src/italian_payroll_engine: short_absences",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_a_year_not_recorded_pays_the_whole_with_a_notice",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[before-the-renewal]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[five-days-after-four]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[five-days-after-three]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[nine-days-after-four]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[ten-days-after-four]"
+      ],
+      "remediation": "Art. 76 B (2026, PDF p. 43) and art. 95 (p. 46): 50% for an illness of at most nine days of a worker absent more than three times in the year before, else 100%. State the episodes of that year: not recorded, the days are paid in full, with a notice. DECLARED READING: the year before is the calendar year before the illness."
     },
     {
       "id": "sickness_operai_first_3_days_2026",
@@ -3395,11 +3416,18 @@
         "section": "Art. 76"
       },
       "discriminant": "operai_first_3_days_2026",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine work needed. 2026 art. 76 B (PDF p. 43; art. 95, p. 46, for intermedi): days 1 to 3 at 50%, at 100% when the illness lasts more than 9 days or the worker was absent for illness or injury at most three times 'nel precedente anno solare'. Missing: the number of those absences as an optional fact, and its rule. CarenzaByEvent counts the events of the current calendar year only (CumulativeSickness.ranks in sickness/cumulation/year/rules.py), and no other input holds the count. Until then every waiting day is paid at 100%: 130.73 euro too much in an illness of 5 days at AS1 for who had more than three absences. With the fact: carenza_integration_rate 0.5, full_from_first_day_over 9, full_from_first_day_until 3; unstated, 100% with a notice."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.sickness_rules.short_absences",
+      "calculation": "src/italian_payroll_engine: short_absences",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_a_year_not_recorded_pays_the_whole_with_a_notice",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[before-the-renewal]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[five-days-after-four]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[five-days-after-three]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[nine-days-after-four]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_legno_waiting_days_text.py::test_the_first_three_days[ten-days-after-four]"
+      ],
+      "remediation": "Art. 76 B (2026, PDF p. 43) and art. 95 (p. 46): 50% for an illness of at most nine days of a worker absent more than three times in the year before, else 100%. State the episodes of that year: not recorded, the days are paid in full, with a notice. DECLARED READING: the year before is the calendar year before the illness."
     },
     {
       "id": "sickness_professionalising_apprentice",

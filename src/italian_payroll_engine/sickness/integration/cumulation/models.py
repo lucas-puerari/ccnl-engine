@@ -79,7 +79,7 @@ class SicknessCumulation(BaseModel):
             full-pay days of the band.
         bands: Seniority bands, in increasing seniority; the first starts
             at ``0`` months.
-        short_absences: Reduction of repeated short absences, if any.
+        short_absences: Reduction of repeated short absences of the year, if any.
         hospital_stay: Hospital stays paid in full within the reduced days,
             if the CCNL says so.
         serious_illness: Treatment of a particularly serious illness, if
@@ -338,6 +338,14 @@ class SicknessCumulation(BaseModel):
         )
         if read is not None and any(rules):
             msg = "no_hospital_clause goes with no rule on hospital stays"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _short_absences_of_the_year(self) -> Self:
+        short = self.short_absences
+        if short is not None and short.counted_year != "same":
+            msg = "a cumulation counts the short absences of the same year"
             raise ValueError(msg)
         return self
 

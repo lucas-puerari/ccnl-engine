@@ -6,10 +6,11 @@ illnesses.
 
 from datetime import date
 from decimal import Decimal
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.window.rules import day_after_months
 
 __all__ = [
@@ -31,6 +32,12 @@ class ShortAbsenceReduction(BaseModel):
         first_days: Days of each reduced absence paid at the reduced rate.
         rates: Rate of the ``from_event``-th short absence, then of each
             later one; the last rate applies to every absence after it.
+        counted_year: The calendar year of the absences before this one:
+            ``same`` counts the short ones of the year of the absence,
+            ``previous`` those of any length of the year before (Legno art.
+            76 B: "nel precedente anno solare [...] assenti per un numero
+            massimo di 3 volte", so ``from_event`` is 5).
+        provenance: Source of the clause, when not that of the sickness rules.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -39,6 +46,8 @@ class ShortAbsenceReduction(BaseModel):
     from_event: int = Field(ge=2)
     first_days: int = Field(ge=1)
     rates: tuple[Decimal, ...] = Field(min_length=1)
+    counted_year: Literal["same", "previous"] = "same"
+    provenance: RuleProvenance | None = None
 
     def rate_of(self, ordinal: int) -> Decimal:
         """Return the pay rate of the first days of the ``ordinal``-th absence.
