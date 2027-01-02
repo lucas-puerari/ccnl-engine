@@ -148,6 +148,316 @@
       "requirement_ids": [
         "sickness_eyewear_clerical"
       ]
+    },
+    {
+      "id": "seniority",
+      "variant": "eyewear_increments",
+      "clause": "Art. 67, Settore occhialeria",
+      "page": 89,
+      "quote": "5 aumenti periodici biennali",
+      "requirement_ids": [
+        "seniority_eyewear_increments"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "promotion_keeps_amount",
+      "clause": "Art. 67",
+      "page": 88,
+      "quote": "conserverà in cifra l'importo maturato",
+      "requirement_ids": [
+        "seniority_promotion_keeps_amount"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary_hours",
+      "clause": "Art. 43",
+      "page": 77,
+      "quote": "lavoro notturno 33%",
+      "requirement_ids": [
+        "night_work_ordinary_hours"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "ordinary_hours",
+      "clause": "Arts. 43, 47, 111, 115",
+      "page": 77,
+      "quote": "lavoro domenicale e festivo diurno 35%",
+      "requirement_ids": [
+        "holiday_work_ordinary_hours"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "days_by_sector",
+      "clause": "Art. 52",
+      "page": 83,
+      "quote": "un periodo di ferie pari a 4 settimane",
+      "requirement_ids": [
+        "annual_leave_days_by_sector"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays",
+      "clause": "Art. 49",
+      "page": 81,
+      "quote": "4 giorni di riposo compensativo retribuito",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "sixteen_hours",
+      "clause": "Arts. 49, 50",
+      "page": 81,
+      "quote": "permessi retribuiti pari a 16 ore annue",
+      "requirement_ids": [
+        "paid_leave_sixteen_hours"
+      ]
+    },
+    {
+      "id": "holiday_bonus",
+      "variant": "ceramica_fifty_hours",
+      "clause": "Art. 36",
+      "page": 74,
+      "quote": "nella misura di 50 ore",
+      "requirement_ids": [
+        "holiday_bonus_ceramica_fifty_hours"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "fractions_by_sector",
+      "clause": "Arts. 53, 107, 116",
+      "page": 84,
+      "quote": "le frazioni di mese superiori a 15 giorni",
+      "requirement_ids": [
+        "thirteenth_month_fractions_by_sector"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "net_top_up",
+      "clause": "Art. 65",
+      "page": 86,
+      "quote": "fino a garantire il 100% della retribuzione di fatto netta mensile",
+      "requirement_ids": [
+        "maternity_net_top_up"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "terms_by_sector",
+      "clause": "Art. 65, Settore Chimica and Settore Ceramica",
+      "page": 87,
+      "quote": "per i primi 5 mesi di assenza",
+      "requirement_ids": [
+        "maternity_terms_by_sector"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "ebna",
+      "clause": "Art. 23",
+      "page": 24,
+      "quote": "pari ad euro 11,65 mensili per dodici mensilità",
+      "requirement_ids": [
+        "bilateral_funds_ebna"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti",
+      "clause": "Art. 24",
+      "page": 25,
+      "quote": "Il contributo pari a € 10,42 mensili per 12 mensilità",
+      "requirement_ids": [
+        "health_fund_sanarti"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "six_per_cent",
+      "clause": "Arts. 86, 114",
+      "page": 114,
+      "quote": "indennità mensile pari al 6%",
+      "requirement_ids": [
+        "cash_handling_six_per_cent"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "pay_runs_on",
+      "clause": "Art. 64",
+      "page": 86,
+      "quote": "l'operaio e l'apprendista hanno diritto al pagamento di 80 ore di retribuzione di fatto",
+      "requirement_ids": [
+        "marriage_leave_pay_runs_on"
+      ]
+    },
+    {
+      "id": "violence_leave",
+      "variant": "month_at_sixty_per_cent",
+      "clause": "Art. 84 bis",
+      "page": 112,
+      "quote": "un'indennità pari al 60 % della retribuzione tabellare",
+      "requirement_ids": [
+        "violence_leave_month_at_sixty_per_cent"
+      ]
+    },
+    {
+      "id": "lump_sum",
+      "variant": "una_tantum_2024",
+      "clause": "Art. 32",
+      "page": 64,
+      "quote": "la prima di 55 euro con",
+      "requirement_ids": [
+        "lump_sum_una_tantum_2024"
+      ]
+    },
+    {
+      "id": "flexible_hours",
+      "variant": "flexibility_premium",
+      "clause": "Art. 41",
+      "page": 76,
+      "quote": "contrattuale verrà corrisposta la maggiorazione del 12 %",
+      "requirement_ids": [
+        "flexible_hours_flexibility_premium"
+      ]
+    },
+    {
+      "id": "time_bank",
+      "variant": "bonus_hours",
+      "clause": "Arts. 44, 45",
+      "page": 79,
+      "quote": "pari al 5% delle ore accumulate",
+      "requirement_ids": [
+        "time_bank_bonus_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_and_changes",
+      "clause": "Art. 71",
+      "page": 101,
+      "quote": "con la maggiorazione del 10%",
+      "requirement_ids": [
+        "part_time_supplementary_and_changes"
+      ]
+    },
+    {
+      "id": "home_work",
+      "variant": "allowance_and_tfr",
+      "clause": "Art. 112",
+      "page": 129,
+      "quote": "una maggiorazione del 22%",
+      "requirement_ids": [
+        "home_work_allowance_and_tfr"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "seven_per_cent",
+      "clause": "Art. 73",
+      "page": 102,
+      "quote": "un utile di cottimo non inferiore al 7%",
+      "requirement_ids": [
+        "piecework_seven_per_cent"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "three_days",
+      "clause": "Arts. 51, 55",
+      "page": 83,
+      "quote": "un permesso straordinario retribuito",
+      "requirement_ids": [
+        "bereavement_leave_three_days"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "three_hours",
+      "clause": "Art. 102",
+      "page": 120,
+      "quote": "misura massima di 3 ore di retribuzione",
+      "requirement_ids": [
+        "disciplinary_fine_three_hours"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "concia_level_3s",
+      "clause": "Verbale of 24 July 2024, art. 67",
+      "page": 71,
+      "quote": "è stato previsto il livello 3 Super",
+      "requirement_ids": [
+        "base_salary_concia_level_3s"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "team_increment",
+      "clause": "Art. 46",
+      "page": 80,
+      "quote": "all'1,05% della retribuzione di fatto",
+      "requirement_ids": [
+        "shift_work_team_increment"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "discontinuous_chimica",
+      "clause": "Art. 48",
+      "page": 81,
+      "quote": "sarà retribuito con la paga oraria ridotta al 65%",
+      "requirement_ids": [
+        "working_hours_discontinuous_chimica"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fonte",
+      "clause": "Art. 25",
+      "page": 25,
+      "quote": "La contribuzione al Fondo con riferimento alla retribuzione tabellare",
+      "requirement_ids": [
+        "pension_fund_fonte"
+      ]
+    },
+    {
+      "id": "higher_duties",
+      "variant": "level_of_the_duties",
+      "clause": "Art. 99",
+      "page": 119,
+      "quote": "adibito temporaneamente a mansioni di livello superiore",
+      "requirement_ids": [
+        "higher_duties_level_of_the_duties"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "textile_and_ceramica",
+      "clause": "Art. 85",
+      "page": 112,
+      "quote": "da determinarsi direttamente",
+      "requirement_ids": [
+        "travel_allowance_textile_and_ceramica"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "saturday_chimica_ceramica",
+      "clause": "Arts. 49, 111, 115",
+      "page": 128,
+      "quote": "In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto",
+      "requirement_ids": [
+        "sunday_holiday_saturday_chimica_ceramica"
+      ]
     }
   ],
   "perimeter_verified": false,

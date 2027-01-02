@@ -45,21 +45,35 @@ _PAID = date(2026, 7, 31)
     [
         ("commission", "commission_earning", "commission_earning"),
         ("family_allowance", "family_allowance_earning", "family_allowance_earning"),
+        (
+            "bilateral_income_support",
+            "bilateral_income_support_earning",
+            "bilateral_income_support_earning",
+        ),
         ("productivity_bonus", "bonus_earning", "productivity_bonus_earning"),
         ("bonus", "bonus_earning", "bonus_earning"),
     ],
 )
 def test_a_bonus_is_an_earning_of_its_own_kind(
-    kind: Literal["commission", "family_allowance", "productivity_bonus", "bonus"],
+    kind: Literal[
+        "commission",
+        "family_allowance",
+        "bilateral_income_support",
+        "productivity_bonus",
+        "bonus",
+    ],
     item_kind: str,
     ledger_kind: str,
 ) -> None:
-    """A commission and a family allowance keep their kind in item and ledger.
+    """A commission and the two sums of a third party keep their kind in both.
 
     A productivity bonus is a bonus earning in the item, and its ledger entry
     names the productivity kind; a plain bonus is a bonus earning in both.
     """
-    event = BonusEvent(date(2026, 7, 1), Decimal(100), kind)
+    due = True if kind == "bilateral_income_support" else None
+    event = BonusEvent(
+        date(2026, 7, 1), Decimal(100), kind, support_contributions_due=due
+    )
 
     item, pay_item_kind = _standard_event_item(
         event, Decimal(100), "bonus_1", _PERIOD, _PAID
@@ -67,6 +81,7 @@ def test_a_bonus_is_an_earning_of_its_own_kind(
 
     assert isinstance(item, BonusEarning)
     assert item.kind == item_kind
+    assert item.quantity == 1
     assert pay_item_kind == ledger_kind
 
 

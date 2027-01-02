@@ -69,6 +69,11 @@ class MaternityRules(BaseModel):
             mese", the 28 to 31 days after the first five).
         parental_sixth_month: Whether the following period also covers parental
             leave immediately after the compulsory maternity leave.
+        longest_absence_after_birth: Calendar months of absence after the birth,
+            the optional leave included, past which the top-up is not due
+            (Tessile-moda artigianato art. 65, ceramica: "sempre che l'assenza
+            complessiva per maternità successiva alla data del parto non superi i
+            7 mesi"); ``None`` without a limit.
         net_basis: Whether the measure is of the net pay (the INPS share,
             free of contributions, is grossed up by the worker's INPS rate).
         normal_pay_indemnity: Whether only the part of the INPS share for the
@@ -108,6 +113,7 @@ class MaternityRules(BaseModel):
     next_integration_days: int | None = Field(default=None, ge=1)
     next_integration_months: int | None = Field(default=None, ge=1)
     parental_sixth_month: bool = False
+    longest_absence_after_birth: int | None = Field(default=None, ge=1)
     net_basis: bool = False
     normal_pay_indemnity: bool = False
     extra_months_withheld: bool = False
@@ -196,5 +202,12 @@ class MaternityRules(BaseModel):
         others = (self.paternity_holiday, self.parental_holiday)
         if any(h is not None and h.categories for h in others):
             msg = "only the holiday of the compulsory leave goes by category"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_longest_absence(self) -> Self:
+        if self.longest_absence_after_birth and self.integration_rate is None:
+            msg = "the longest absence of a maternity top-up requires its rate"
             raise ValueError(msg)
         return self

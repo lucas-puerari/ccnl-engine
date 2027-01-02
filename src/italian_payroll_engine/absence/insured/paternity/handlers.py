@@ -4,7 +4,8 @@ The run deducts the days of leave of its month at the CCNL daily quota and
 pays back the INPS indemnity, 100% of the pay of the month before the leave
 (art. 29 D.Lgs. 151/2001), advanced by the employer like the maternity
 indemnity and posted as ``maternity_item``: outside the INPS and TFR bases.
-A CCNL holiday target can still exceed the INPS daily base.
+A CCNL holiday target can still exceed the INPS daily base, and a CCNL that
+owes the whole pay (``paternity_full_pay``) adds what INPS leaves out of it.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from italian_payroll_engine.absence.insured.handlers import (
 from italian_payroll_engine.absence.insured.issue.rules import no_quota
 from italian_payroll_engine.absence.insured.paternity.rules import (
     employer_split,
+    full_pay,
     paternity_pay,
 )
 from italian_payroll_engine.absence.insured.posting.services import post_lines
@@ -89,7 +91,10 @@ def _handle_paternity_leave(
     deduction = terms.pay.bounded(pay.deduction + own)
     if employer_days:
         own = max(Decimal(0), deduction - pay.deduction)
-    pay = replace(pay, deduction=deduction - own)
+    pay = full_pay(
+        replace(pay, deduction=deduction - own),
+        None if terms.rules is None else terms.rules.paternity_full_pay,
+    )
     effect = post_lines(
         (
             ("abs", -pay.deduction, _INTEGRATION, pay.units),

@@ -101,6 +101,9 @@ class EqualisationElement(BaseModel):
             aziende stagionali [...] inapplicabilità delle disposizioni
             inerenti il premio di risultato"), but in the sub-sectors out of
             the seasonal supplement kept in its place.
+        permanent_only: Whether a fixed-term worker is not owed it
+            (Telecomunicazioni art. 56 c. 1: "ai dipendenti assunti a tempo
+            indeterminato"); an apprentice is a permanent worker.
         provenance: The clause.
     """
 
@@ -133,6 +136,7 @@ class EqualisationElement(BaseModel):
     welfare_yearly: Decimal | None = Field(default=None, gt=0)
     termination_ratei: bool = False
     local_for_seasonal_business: bool = False
+    permanent_only: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
