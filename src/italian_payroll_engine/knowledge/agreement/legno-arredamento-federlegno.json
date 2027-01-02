@@ -6386,7 +6386,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "e478bc5ad1c0746c5b32a1b3f4490cc917df8339d5f310fdc6622b26735ae178",
+    "source_hash": "1dd89fad2efbbf67175390be5774ec8b4c0501d37c39ec3382eba9fc24252c51",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6402,11 +6402,11 @@
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "valid_until": "2026-01-01",
+                "valid_until": "2026-09-03",
                 "value": "0.28"
               },
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2026-09-03",
                 "valid_until": null,
                 "value": "0.30"
               }
@@ -6416,31 +6416,31 @@
             "weekday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "doc-8d8025b07d25",
-                "title": "CCNL Legno, sughero, mobile e arredamento industria (FederlegnoArredo, Feneal, Filca, Fillea)",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
-                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "29-30",
-              "section": "Art. 27, maggiorazioni (2020) e ipotesi 3/9/2026",
-              "quote": "1) lavoro straordinario diurno (feriale) 28 28 28 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all'art. 18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 60 70 70 [...] Istituto Operai % Intermedi % Impiegati % 1) lavoro straordinario diurno (feriale) 30 30 30 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all’art.18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 70 70 70"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 1) lavoro straordinario diurno (feriale) 30"
             },
-            "transformation": "feriale_diurno: 28% then 30% from 2026 (ipotesi)",
+            "transformation": "Weekday overtime 30% for every category. The renewal of 2026 (art. 63, p. 40: 'le nuove disposizioni nonché le modifiche apportate ai singoli istituti contrattuali [...] decorrono dalla data di sottoscrizione') changes the percentages from 3 September 2026; before, the table of the 2020 text, PDF pp. 29-30, in force from 1 January 2021: 28%. The percentage is on minimum and contingenza alone; the hour itself is the 174th of the whole monthly pay: 'Per determinare la quota oraria dello stipendio mensile di cui ai punti a), b) e c) si divide lo stipendio stesso per 174' (2010 text, art. 112, PDF p. 137, impiegati; art. 96, p. 127, intermedi; for operai 'un 174mo della retribuzione mensile', art. 65, p. 104, read for the overtime hour too: declared reading, the more favourable to the worker).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-04-ai-legno-arredamento-federlegno-overtime-scatti"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
-          }
+          },
+          "premium_base": "minimo_e_contingenza",
+          "hour_base": "gross_incl_allowances"
         },
         {
           "code": "OT_NOTTURNO",
@@ -6459,31 +6459,31 @@
             "night"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "doc-8d8025b07d25",
-                "title": "CCNL Legno, sughero, mobile e arredamento industria (FederlegnoArredo, Feneal, Filca, Fillea)",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
-                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "29-30",
-              "section": "Art. 27, maggiorazioni (2020) e ipotesi 3/9/2026",
-              "quote": "1) lavoro straordinario diurno (feriale) 28 28 28 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all'art. 18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 60 70 70 [...] Istituto Operai % Intermedi % Impiegati % 1) lavoro straordinario diurno (feriale) 30 30 30 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all’art.18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 70 70 70"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 6) lavoro straordinario notturno 50 50 50"
             },
-            "transformation": "Night overtime 50%.",
+            "transformation": "Night overtime 50% for every category, in the 2020 and in the 2026 table. The percentage is on minimum and contingenza alone; the hour itself is the 174th of the whole monthly pay: 'Per determinare la quota oraria dello stipendio mensile di cui ai punti a), b) e c) si divide lo stipendio stesso per 174' (2010 text, art. 112, PDF p. 137, impiegati; art. 96, p. 127, intermedi; for operai 'un 174mo della retribuzione mensile', art. 65, p. 104, read for the overtime hour too: declared reading, the more favourable to the worker).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-04-ai-legno-arredamento-federlegno-overtime-scatti"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
-          }
+          },
+          "premium_base": "minimo_e_contingenza",
+          "hour_base": "gross_incl_allowances"
         },
         {
           "code": "OT_FESTIVO_OPERAI",
@@ -6505,31 +6505,31 @@
             "operaio"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "doc-8d8025b07d25",
-                "title": "CCNL Legno, sughero, mobile e arredamento industria (FederlegnoArredo, Feneal, Filca, Fillea)",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
-                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "29-30",
-              "section": "Art. 27, maggiorazioni (2020) e ipotesi 3/9/2026",
-              "quote": "1) lavoro straordinario diurno (feriale) 28 28 28 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all'art. 18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 60 70 70 [...] Istituto Operai % Intermedi % Impiegati % 1) lavoro straordinario diurno (feriale) 30 30 30 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all’art.18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 70 70 70"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 5) lavoro straordinario festivo (oltre le 8 ore"
             },
-            "transformation": "festivo operai: 50% then 50% from 2026.",
+            "transformation": "Overtime on a holiday 50% for operai and intermedi, in the 2020 and in the 2026 table. The percentage is on minimum and contingenza alone; the hour itself is the 174th of the whole monthly pay: 'Per determinare la quota oraria dello stipendio mensile di cui ai punti a), b) e c) si divide lo stipendio stesso per 174' (2010 text, art. 112, PDF p. 137, impiegati; art. 96, p. 127, intermedi; for operai 'un 174mo della retribuzione mensile', art. 65, p. 104, read for the overtime hour too: declared reading, the more favourable to the worker).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-04-ai-legno-arredamento-federlegno-overtime-scatti"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
-          }
+          },
+          "premium_base": "minimo_e_contingenza",
+          "hour_base": "gross_incl_allowances"
         },
         {
           "code": "OT_FESTIVO_IMPIEGATI",
@@ -6552,31 +6552,31 @@
             "quadro"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "doc-8d8025b07d25",
-                "title": "CCNL Legno, sughero, mobile e arredamento industria (FederlegnoArredo, Feneal, Filca, Fillea)",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
-                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "29-30",
-              "section": "Art. 27, maggiorazioni (2020) e ipotesi 3/9/2026",
-              "quote": "1) lavoro straordinario diurno (feriale) 28 28 28 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all'art. 18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 60 70 70 [...] Istituto Operai % Intermedi % Impiegati % 1) lavoro straordinario diurno (feriale) 30 30 30 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all’art.18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 70 70 70"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 5) lavoro straordinario festivo (oltre le 8 ore"
             },
-            "transformation": "festivo impiegati: 60% then 60% from 2026.",
+            "transformation": "Overtime on a holiday 60% for impiegati, in the 2020 and in the 2026 table. The percentage is on minimum and contingenza alone; the hour itself is the 174th of the whole monthly pay: 'Per determinare la quota oraria dello stipendio mensile di cui ai punti a), b) e c) si divide lo stipendio stesso per 174' (2010 text, art. 112, PDF p. 137, impiegati; art. 96, p. 127, intermedi; for operai 'un 174mo della retribuzione mensile', art. 65, p. 104, read for the overtime hour too: declared reading, the more favourable to the worker).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-04-ai-legno-arredamento-federlegno-overtime-scatti"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
-          }
+          },
+          "premium_base": "minimo_e_contingenza",
+          "hour_base": "gross_incl_allowances"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO_OPERAI",
@@ -6586,11 +6586,11 @@
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "valid_until": "2026-01-01",
+                "valid_until": "2026-09-03",
                 "value": "0.60"
               },
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2026-09-03",
                 "valid_until": null,
                 "value": "0.70"
               }
@@ -6603,31 +6603,31 @@
             "operaio"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "doc-8d8025b07d25",
-                "title": "CCNL Legno, sughero, mobile e arredamento industria (FederlegnoArredo, Feneal, Filca, Fillea)",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
-                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "29-30",
-              "section": "Art. 27, maggiorazioni (2020) e ipotesi 3/9/2026",
-              "quote": "1) lavoro straordinario diurno (feriale) 28 28 28 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all'art. 18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 60 70 70 [...] Istituto Operai % Intermedi % Impiegati % 1) lavoro straordinario diurno (feriale) 30 30 30 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all’art.18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 70 70 70"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 7) lavoro straordinario festivo notturno 70 70 70"
             },
-            "transformation": "festivo_notturno operai: 60% then 70% from 2026.",
+            "transformation": "Night overtime on a holiday, operai: 70%. The renewal of 2026 (art. 63, p. 40: 'le nuove disposizioni nonché le modifiche apportate ai singoli istituti contrattuali [...] decorrono dalla data di sottoscrizione') changes the percentages from 3 September 2026; before, the table of the 2020 text, PDF pp. 29-30, in force from 1 January 2021: 60% for operai, 70% for the others. The percentage is on minimum and contingenza alone; the hour itself is the 174th of the whole monthly pay: 'Per determinare la quota oraria dello stipendio mensile di cui ai punti a), b) e c) si divide lo stipendio stesso per 174' (2010 text, art. 112, PDF p. 137, impiegati; art. 96, p. 127, intermedi; for operai 'un 174mo della retribuzione mensile', art. 65, p. 104, read for the overtime hour too: declared reading, the more favourable to the worker).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-04-ai-legno-arredamento-federlegno-overtime-scatti"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
-          }
+          },
+          "premium_base": "minimo_e_contingenza",
+          "hour_base": "gross_incl_allowances"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO_IMPIEGATI",
@@ -6650,31 +6650,31 @@
             "quadro"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "doc-8d8025b07d25",
-                "title": "CCNL Legno, sughero, mobile e arredamento industria (FederlegnoArredo, Feneal, Filca, Fillea)",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
-                "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50"
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "29-30",
-              "section": "Art. 27, maggiorazioni (2020) e ipotesi 3/9/2026",
-              "quote": "1) lavoro straordinario diurno (feriale) 28 28 28 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all'art. 18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 60 70 70 [...] Istituto Operai % Intermedi % Impiegati % 1) lavoro straordinario diurno (feriale) 30 30 30 5) lavoro straordinario festivo (oltre le 8 ore o il maggior orario di cui all’art.18, parte comune, del presente C.C.N.L.) 50 50 60 6) lavoro straordinario notturno 50 50 50 7) lavoro straordinario festivo notturno 70 70 70"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 7) lavoro straordinario festivo notturno 70 70 70"
             },
-            "transformation": "festivo_notturno impiegati: 70% then 70% from 2026.",
+            "transformation": "Night overtime on a holiday, impiegati: 70% in the 2020 and in the 2026 table. The percentage is on minimum and contingenza alone; the hour itself is the 174th of the whole monthly pay: 'Per determinare la quota oraria dello stipendio mensile di cui ai punti a), b) e c) si divide lo stipendio stesso per 174' (2010 text, art. 112, PDF p. 137, impiegati; art. 96, p. 127, intermedi; for operai 'un 174mo della retribuzione mensile', art. 65, p. 104, read for the overtime hour too: declared reading, the more favourable to the worker).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
-              "effective_from": "2022-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-04-ai-legno-arredamento-federlegno-overtime-scatti"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
-          }
+          },
+          "premium_base": "minimo_e_contingenza",
+          "hour_base": "gross_incl_allowances"
         }
       ],
       "hourly_base_provenance": {
@@ -6705,43 +6705,94 @@
       },
       "supplement_bands": [
         {
-          "code": "U_NIGHT_0",
-          "description": "Lavoro notturno ordinario fuori dai turni avvicendati",
+          "code": "U_NIGHT_OPERAI",
+          "description": "Notturno non in turni, operai",
           "work": "night",
           "rate": {
             "periods": [
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2021-01-01",
                 "valid_until": null,
                 "value": "0.35"
               }
             ]
           },
+          "base": "minimo_e_contingenza",
           "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "filcacisl-it-sindacato-wp-content-uploads-2026-09-contratto-legno-industria-pdf",
-                "title": "contratto legno industria",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
                 "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
                 "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "20",
-              "section": "Art. 27, commi sulle maggiorazioni",
-              "quote": "3) lavoro notturno (dalle ore 22 alle ore 6) non compreso in turni avvicendati, compreso il 35 35 35 ciclo continuo"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 3) lavoro notturno (dalle ore 22 alle ore 6) non"
             },
-            "transformation": "Lavoro notturno ordinario fuori dai turni avvicendati",
+            "transformation": "Night work outside shifts, operai: 35% in the 2020 and in the 2026 table.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-legno-arredamento-federlegno-time-supplements"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_IMPIEGATI",
+          "description": "Notturno non in turni, impiegati e quadri",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": "2026-09-03",
+                "value": "0.30"
+              },
+              {
+                "valid_from": "2026-09-03",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+              },
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 3) lavoro notturno (dalle ore 22 alle ore 6) non"
+            },
+            "transformation": "Night work outside shifts, impiegati and quadri: 35%. The renewal of 2026 (art. 63, p. 40: 'le nuove disposizioni nonché le modifiche apportate ai singoli istituti contrattuali [...] decorrono dalla data di sottoscrizione') changes the percentages from 3 September 2026; before, the table of the 2020 text, PDF pp. 29-30, in force from 1 January 2021: 30%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
           }
         },
@@ -6752,7 +6803,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2021-01-01",
                 "valid_until": null,
                 "value": "0.30"
               }
@@ -6760,70 +6811,123 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "filcacisl-it-sindacato-wp-content-uploads-2026-09-contratto-legno-industria-pdf",
-                "title": "contratto legno industria",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
                 "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
                 "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "20",
-              "section": "Art. 27, commi sulle maggiorazioni",
-              "quote": "4) lavoro notturno (dalle ore 22 alle ore 6) effettuato in turni avvicendati, compreso ciclo 30 30 30 continuo"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 4) lavoro notturno (dalle ore 22 alle ore 6)"
             },
-            "transformation": "Turno notturno avvicendato, anche a ciclo continuo",
+            "transformation": "Night work in shifts 30% for every category, in the 2020 and in the 2026 table. In the TFR base: see work_rules.supplement_tfr.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-legno-arredamento-federlegno-time-supplements"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_e_contingenza",
+          "tfr": "included"
         },
         {
-          "code": "U_HOLIDAY_2",
-          "description": "Festività",
+          "code": "U_HOLIDAY_OPERAI",
+          "description": "Festivo, operai",
           "work": "holiday",
           "rate": {
             "periods": [
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2021-01-01",
+                "valid_until": "2026-09-03",
+                "value": "0.40"
+              },
+              {
+                "valid_from": "2026-09-03",
                 "valid_until": null,
                 "value": "0.50"
               }
             ]
           },
-          "hours_paid_apart": false,
+          "base": "minimo_e_contingenza",
+          "base_of_premium": true,
+          "hours_paid_apart": true,
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "filcacisl-it-sindacato-wp-content-uploads-2026-09-contratto-legno-industria-pdf",
-                "title": "contratto legno industria",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
                 "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
                 "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "20",
-              "section": "Art. 27, commi sulle maggiorazioni",
-              "quote": "2) lavoro festivo anche a turni avvicendati compreso il ciclo continuo (compiuto nelle domeniche o nei giorni di riposo compensativo 50 50 50 delle stesse e nei giorni festivi)"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 2) lavoro festivo anche a turni avvicendati"
             },
-            "transformation": "Festività",
+            "transformation": "Work on a holiday: the hours and 50%. Art. 23 of the 2010 text, PDF p. 68: the hours 'saranno compensate in aggiunta alla normale retribuzione mensile con la retribuzione oraria, aumentata della maggiorazione per lavoro festivo'; letter a) counts the 'giorni di riposo compensativo' among the holidays. The renewal of 2026 (art. 63, p. 40: 'le nuove disposizioni nonché le modifiche apportate ai singoli istituti contrattuali [...] decorrono dalla data di sottoscrizione') changes the percentages from 3 September 2026; before, the table of the 2020 text, PDF pp. 29-30, in force from 1 January 2021: 40% for operai and intermedi, 50% for impiegati.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-legno-arredamento-federlegno-time-supplements"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_IMPIEGATI",
+          "description": "Festivo, impiegati e quadri",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "base": "minimo_e_contingenza",
+          "base_of_premium": true,
+          "hours_paid_apart": true,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+              },
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 2) lavoro festivo anche a turni avvicendati"
+            },
+            "transformation": "Work on a holiday: the hours and 50%, in the 2020 and in the 2026 table. Art. 23 of the 2010 text, PDF p. 68: the hours 'saranno compensate in aggiunta alla normale retribuzione mensile con la retribuzione oraria, aumentata della maggiorazione per lavoro festivo'; letter a) counts the 'giorni di riposo compensativo' among the holidays.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
           }
         },
@@ -6870,47 +6974,221 @@
           }
         },
         {
-          "code": "U_REST_DAY_4",
-          "description": "Giorno di riposo compensativo",
+          "code": "U_REST_DAY_OPERAI",
+          "description": "Giorno di riposo, operai",
           "work": "rest_day",
           "rate": {
             "periods": [
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2021-01-01",
+                "valid_until": "2026-09-03",
+                "value": "0.40"
+              },
+              {
+                "valid_from": "2026-09-03",
                 "valid_until": null,
                 "value": "0.50"
               }
             ]
           },
-          "hours_paid_apart": false,
+          "base": "minimo_e_contingenza",
+          "base_of_premium": true,
+          "hours_paid_apart": true,
+          "categories": [
+            "operaio"
+          ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "filcacisl-it-sindacato-wp-content-uploads-2026-09-contratto-legno-industria-pdf",
-                "title": "contratto legno industria",
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
                 "kind": "associazione",
                 "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
                 "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
               },
-              "page": "20",
-              "section": "Art. 27, commi sulle maggiorazioni",
-              "quote": "2) lavoro festivo anche a turni avvicendati compreso il ciclo continuo (compiuto nelle domeniche o nei giorni di riposo compensativo 50 50 50 delle stesse e nei giorni festivi)"
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 2) lavoro festivo anche a turni avvicendati"
             },
-            "transformation": "Giorno di riposo compensativo",
+            "transformation": "Work on the weekly rest day: the hours and 50%. Art. 23 of the 2010 text, PDF p. 68: the hours 'saranno compensate in aggiunta alla normale retribuzione mensile con la retribuzione oraria, aumentata della maggiorazione per lavoro festivo'; letter a) counts the 'giorni di riposo compensativo' among the holidays. The renewal of 2026 (art. 63, p. 40: 'le nuove disposizioni nonché le modifiche apportate ai singoli istituti contrattuali [...] decorrono dalla data di sottoscrizione') changes the percentages from 3 September 2026; before, the table of the 2020 text, PDF pp. 29-30, in force from 1 January 2021: 40% for operai and intermedi, 50% for impiegati.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-legno-arredamento-federlegno-time-supplements"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_IMPIEGATI",
+          "description": "Giorno di riposo, impiegati e quadri",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "base": "minimo_e_contingenza",
+          "base_of_premium": true,
+          "hours_paid_apart": true,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+              },
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 2) lavoro festivo anche a turni avvicendati"
+            },
+            "transformation": "Work on the weekly rest day: the hours and 50%, in the 2020 and in the 2026 table. Art. 23 of the 2010 text, PDF p. 68: the hours 'saranno compensate in aggiunta alla normale retribuzione mensile con la retribuzione oraria, aumentata della maggiorazione per lavoro festivo'; letter a) counts the 'giorni di riposo compensativo' among the holidays.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "U_REST_MOVED_OPERAI",
+          "description": "Riposo spostato senza preavviso, operai",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": "2026-09-03",
+                "value": "0.40"
+              },
+              {
+                "valid_from": "2026-09-03",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+              },
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 2) lavoro festivo anche a turni avvicendati"
+            },
+            "transformation": "Work on a rest day taken on another day of the week: 50%. Art. 24 of the 2010 text, PDF p. 69: a rest day moved without 24 hours of notice gives 'diritto alla maggiorazione della percentuale di lavoro festivo per le ore di lavoro prestate, fermo restando il diritto al godimento del riposo relativo alla stessa settimana': the percentage alone. The renewal of 2026 (art. 63, p. 40: 'le nuove disposizioni nonché le modifiche apportate ai singoli istituti contrattuali [...] decorrono dalla data di sottoscrizione') changes the percentages from 3 September 2026; before, the table of the 2020 text, PDF pp. 29-30, in force from 1 January 2021: 40% for operai and intermedi, 50% for impiegati.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "U_REST_MOVED_IMPIEGATI",
+          "description": "Riposo spostato senza preavviso, impiegati e quadri",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "base": "minimo_e_contingenza",
+          "hours_paid_apart": false,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legno-ipotesi-2026-09-03",
+                "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+                "published_on": "2026-09-03",
+                "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+              },
+              "page": "19-20",
+              "section": "Art. 27, tabella delle maggiorazioni",
+              "quote": "sono corrisposte le maggiorazioni percentuali, di seguito indicate, da calcolarsi sulla retribuzione base [...] 2) lavoro festivo anche a turni avvicendati"
+            },
+            "transformation": "Work on a rest day taken on another day of the week: 50%, in the 2020 and in the 2026 table. Art. 24 of the 2010 text, PDF p. 69: a rest day moved without 24 hours of notice gives 'diritto alla maggiorazione della percentuale di lavoro festivo per le ore di lavoro prestate, fermo restando il diritto al godimento del riposo relativo alla stessa settimana': the percentage alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2021-01-01",
+              "verification_status": "unverified"
             }
           }
         }
-      ]
+      ],
+      "hourly_base_excluded": [
+        "EGR"
+      ],
+      "individual_elements": {
+        "in_hourly_base": "hour_only",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-legno-industria-2010-signed",
+              "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+              "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+            },
+            "page": "127, 137",
+            "section": "Artt. 96 e 112",
+            "quote": "aumenti di merito - eventuali altre eccedenze sul minimo contrattuale) [...] si divide lo stipendio stesso per 174 (centosettantaquattro)"
+          },
+          "transformation": "Merit pay and the other amounts above the minimum are in the monthly pay divided by 174, not in the base of the percentages (minimum and contingenza).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2021-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
     },
     "piecework": {
       "minimum": {
@@ -7816,6 +8094,33 @@
         ]
       },
       "paid_gross": true
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-legno-industria-2010-signed",
+            "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+            "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+          },
+          "page": "97-98",
+          "section": "Art. 54 Trattamento di fine rapporto",
+          "quote": "La retribuzione annua da prendere in considerazione agli effetti del primo comma dell’articolo 2120 C.C. e della suddetta legge è composta tassativamente da: [...] maggiorazioni per turni avvicendati"
+        },
+        "transformation": "The list is closed and names neither overtime nor the night and holiday percentages outside shifts: out. It names the shift premiums: in (band U_NIGHT_SHIFT_1). DECLARED READING, the more favourable to the worker: art. 26 of the 2020 text, PDF p. 28, calls the same shift premium 'comprensiva della incidenza sugli istituti indiretti, differiti', which points the other way. The holiday hours worked in shifts are stated as holiday work, without the shift: their percentage stays out.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T16:00:00Z",
+          "effective_from": "2021-01-01",
+          "verification_status": "unverified"
+        }
+      }
     }
   }
 }

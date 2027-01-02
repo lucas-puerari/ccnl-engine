@@ -458,11 +458,13 @@
         "section": "Art. 112"
       },
       "discriminant": "impiegati_hourly_174",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for base_salary_impiegati_hourly_174; recheck source values."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[holiday-clerk]"
+      ],
+      "remediation": "The hour of overtime is the 174th of the whole monthly pay, merit pay and steps included."
     },
     {
       "id": "base_salary_intermedi_composition",
@@ -488,11 +490,15 @@
         "section": "Art. 96"
       },
       "discriminant": "intermedi_hourly_174",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for base_salary_intermedi_hourly_174; recheck source values."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_the_hour_holds_steps_and_merit_the_premium_does_not[merit]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_the_hour_holds_steps_and_merit_the_premium_does_not[steps]"
+      ],
+      "remediation": "The hour of overtime is the 174th of the whole monthly pay, merit pay and steps included. The engine has no intermedi: state operaio."
     },
     {
       "id": "base_salary_intermedi_probation_minimum",
@@ -552,11 +558,15 @@
         "section": "Art. 65"
       },
       "discriminant": "operai_hourly_174",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.hourly_divisor.periods",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for base_salary_operai_hourly_174; recheck source values."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_the_hour_holds_steps_and_merit_the_premium_does_not[merit]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_the_hour_holds_steps_and_merit_the_premium_does_not[steps]"
+      ],
+      "remediation": "The hour of overtime is the 174th of the whole monthly pay, merit pay and steps included. DECLARED READING for operai: art. 65 (PDF p. 104) writes the 174th for the hours not worked."
     },
     {
       "id": "base_salary_operai_monthly",
@@ -1308,10 +1318,14 @@
       },
       "discriminant": "Noncumulative night shift 30% and holiday shift 40%; break substitute where impossible.",
       "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check night and holiday shift 30/40 rates and their noncumulation in payroll tests."
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[operaio-2020-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[operaio-2020-rest_day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_only_the_shift_premiums_enter_the_tfr[in-shifts]"
+      ],
+      "remediation": "Holiday hours in shifts are stated as holiday work. One event for each hour: the percentages do not add up, the higher absorbs the lower (2026 p. 20)."
     },
     {
       "id": "night_work_22_to_06",
@@ -1338,10 +1352,13 @@
       },
       "discriminant": "nonshift_35pct_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for night_work_nonshift_35pct_2026; recheck source values."
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_night_hours_outside_shifts[clerk-2026]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_night_hours_outside_shifts[operaio-2026]"
+      ],
+      "remediation": "Art. 27 of the 2026 text, PDF p. 20, from 3 September 2026; the guardiani notturni have no night percentage (p. 20): do not state a night event for them."
     },
     {
       "id": "night_work_nonshift_categories",
@@ -1352,11 +1369,14 @@
         "section": "Art. 27"
       },
       "discriminant": "nonshift_categories",
-      "rule": "ccnl/legno-arredamento-federlegno:night_work",
-      "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement night_work/nonshift_categories per Art. 27 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_night_hours_outside_shifts[clerk-2020]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_night_hours_outside_shifts[operaio-2020]"
+      ],
+      "remediation": "In force until 2 September 2026 (2026 art. 63, p. 40); the percentages after it are in the rows of 2026. Intermedi had 30% where operai had 35%: not told apart, 5.11 euro in 8 hours at AC1 in favour of the worker."
     },
     {
       "id": "overtime_daytime_28pct",
@@ -1367,11 +1387,13 @@
         "section": "Art. 27"
       },
       "discriminant": "daytime_28pct",
-      "rule": "ccnl/legno-arredamento-federlegno:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/daytime_28pct per Art. 27 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[weekday]"
+      ],
+      "remediation": "In force until 2 September 2026 (2026 art. 63, p. 40); the percentages after it are in the rows of 2026."
     },
     {
       "id": "overtime_daytime_30pct_2026",
@@ -1383,10 +1405,12 @@
       },
       "discriminant": "daytime_30pct_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for overtime_daytime_30pct_2026; recheck source values."
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[weekday]"
+      ],
+      "remediation": "Art. 27 of the 2026 text, PDF p. 20, from 3 September 2026; the guardiani notturni have no night percentage (p. 20): do not state a night event for them."
     },
     {
       "id": "overtime_discontinuous",
@@ -1427,11 +1451,14 @@
         "section": "Art. 27"
       },
       "discriminant": "festive_categories",
-      "rule": "ccnl/legno-arredamento-federlegno:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/festive_categories per Art. 27 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[holiday-clerk]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[holiday]"
+      ],
+      "remediation": "50% for operai and intermedi, 60% for impiegati, unchanged in 2026 (p. 20). The engine has no intermedi: state operaio, whose percentages are the same."
     },
     {
       "id": "overtime_festive_night_70pct_2026",
@@ -1443,10 +1470,13 @@
       },
       "discriminant": "festive_night_70pct_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for overtime_festive_night_70pct_2026; recheck source values."
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[night-holiday-clerk]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[night-holiday]"
+      ],
+      "remediation": "Art. 27 of the 2026 text, PDF p. 20, from 3 September 2026; the guardiani notturni have no night percentage (p. 20): do not state a night event for them."
     },
     {
       "id": "overtime_festive_night_categories",
@@ -1457,11 +1487,14 @@
         "section": "Art. 27"
       },
       "discriminant": "festive_night_categories",
-      "rule": "ccnl/legno-arredamento-federlegno:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/festive_night_categories per Art. 27 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[night-holiday-clerk]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[night-holiday]"
+      ],
+      "remediation": "In force until 2 September 2026 (2026 art. 63, p. 40); the percentages after it are in the rows of 2026. Intermedi had 70% where operai had 60%: the engine has no intermedi, so for them the percentage of June 2026 is low by 10 points."
     },
     {
       "id": "overtime_holiday_night_matrix_2020",
@@ -1472,11 +1505,18 @@
         "section": "Art. 27"
       },
       "discriminant": "Pre-2026 overtime day 28%, night 50%, holiday 50/60%, holiday night 60/70%; categories differ.",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare all category-specific 2020 percentage rows and collect a test for each; OCR of crossed-out table is ambiguous."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[holiday-clerk]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[night-holiday-clerk]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[weekday]"
+      ],
+      "remediation": "In force until 2 September 2026 (2026 art. 63, p. 40); the percentages after it are in the rows of 2026. Intermedi had 70% for night overtime on a holiday (operai 60%): not told apart."
     },
     {
       "id": "overtime_night_50pct",
@@ -1488,10 +1528,12 @@
       },
       "discriminant": "night_50pct",
       "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for overtime_night_50pct; recheck source values."
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_one_overtime_hour[night]"
+      ],
+      "remediation": "Art. 27 of the 2026 text, PDF p. 20, from 3 September 2026; the guardiani notturni have no night percentage (p. 20): do not state a night event for them."
     },
     {
       "id": "overtime_premium_base",
@@ -1502,11 +1544,14 @@
         "section": "Art. 27"
       },
       "discriminant": "premium_base",
-      "rule": "ccnl/legno-arredamento-federlegno:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/premium_base per Art. 27 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_the_hour_holds_steps_and_merit_the_premium_does_not[merit]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_the_hour_holds_steps_and_merit_the_premium_does_not[steps]"
+      ],
+      "remediation": "For pieceworkers the base adds the minimum piecework gain (art. 69): see the row on piecework."
     },
     {
       "id": "overtime_qualifying_absences",
@@ -2367,11 +2412,14 @@
         "section": "Art. 26"
       },
       "discriminant": "holiday_40pct",
-      "rule": "ccnl/legno-arredamento-federlegno:shift_work",
-      "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement shift_work/holiday_40pct per Art. 26 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[operaio-2020-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[operaio-2020-rest_day]"
+      ],
+      "remediation": "In force until 2 September 2026 (2026 art. 63, p. 40); the percentages after it are in the rows of 2026. Holiday hours in shifts are stated as holiday work."
     },
     {
       "id": "shift_work_hourly_base",
@@ -2382,11 +2430,13 @@
         "section": "Art. 26"
       },
       "discriminant": "hourly_base",
-      "rule": "ccnl/legno-arredamento-federlegno:shift_work",
-      "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement shift_work/hourly_base per Art. 26 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_only_the_shift_premiums_enter_the_tfr[in-shifts]"
+      ],
+      "remediation": "Minimum and contingenza over 174 (2020 art. 26, nota a verbale, PDF p. 28)."
     },
     {
       "id": "shift_work_night_30pct",
@@ -2397,11 +2447,13 @@
         "section": "Art. 26"
       },
       "discriminant": "night_30pct",
-      "rule": "ccnl/legno-arredamento-federlegno:shift_work",
-      "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement shift_work/night_30pct per Art. 26 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_only_the_shift_premiums_enter_the_tfr[in-shifts]"
+      ],
+      "remediation": "The same 30% in the 2020 and in the 2026 table."
     },
     {
       "id": "short_work_stoppage_impiegati_full_pay",
@@ -2918,11 +2970,16 @@
         "section": "Art. 27"
       },
       "discriminant": "category_rates",
-      "rule": "ccnl/legno-arredamento-federlegno:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/category_rates per Art. 27 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[clerk-2020-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[clerk-2020-rest_day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[operaio-2020-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[operaio-2020-rest_day]"
+      ],
+      "remediation": "In force until 2 September 2026 (2026 art. 63, p. 40); the percentages after it are in the rows of 2026."
     },
     {
       "id": "sunday_holiday_festive_50pct_2026",
@@ -2934,10 +2991,17 @@
       },
       "discriminant": "festive_50pct_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
-      "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for sunday_holiday_festive_50pct_2026; recheck source values."
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[clerk-2026-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[clerk-2026-rest_day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[day-before-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[day-before-rest_day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[signing-day-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[signing-day-rest_day]"
+      ],
+      "remediation": "Art. 27 of the 2026 text, PDF p. 20, from 3 September 2026; the guardiani notturni have no night percentage (p. 20): do not state a night event for them."
     },
     {
       "id": "sunday_holiday_rest_shift_no_notice",
@@ -2948,11 +3012,16 @@
         "section": "Art. 24"
       },
       "discriminant": "rest_shift_no_notice",
-      "rule": "ccnl/legno-arredamento-federlegno:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/rest_shift_no_notice per Art. 24 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_a_rest_day_moved_without_notice[clerk-2020]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_a_rest_day_moved_without_notice[clerk-2026]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_a_rest_day_moved_without_notice[operaio-2020]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_a_rest_day_moved_without_notice[operaio-2026]"
+      ],
+      "remediation": "State the hours as HolidayWorkKind.HOLIDAY_COMPENSATORY_REST; the rest is still taken in the same week."
     },
     {
       "id": "sunday_holiday_sunday_coincidence_26th",
@@ -2982,11 +3051,22 @@
         "section": "Art. 23"
       },
       "discriminant": "worked_holiday",
-      "rule": "ccnl/legno-arredamento-federlegno:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/worked_holiday per Art. 23 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/italian_payroll_engine: time_supplements",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[clerk-2020-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[clerk-2020-rest_day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[clerk-2026-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[clerk-2026-rest_day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[day-before-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[day-before-rest_day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[operaio-2020-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[operaio-2020-rest_day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[signing-day-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_eight_hours_on_a_holiday_or_rest_day[signing-day-rest_day]"
+      ],
+      "remediation": "The hours and the percentage are paid. Open: the hour is taken on minimum and contingenza, art. 23 gives the 'retribuzione oraria' of the whole monthly pay (EDR, steps, merit): 0.47 euro short in 8 hours at AS1, 2.56 with five steps. The engine takes a wider hour for holiday work only with hourly_base_method gross_incl_allowances and a verified hourly_base_provenance: a second reader has to confirm 2010 art. 112 (PDF p. 137), art. 96 (p. 127) and art. 65 (p. 104) before the change."
     },
     {
       "id": "sunday_work_ordinary_hours_with_rest",
@@ -3159,11 +3239,15 @@
         "section": "Art. 54"
       },
       "discriminant": "included_elements",
-      "rule": "ccnl/legno-arredamento-federlegno:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_tfr/included_elements per Art. 54 and collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.supplement_tfr",
+      "calculation": "src/italian_payroll_engine: supplement_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_only_the_shift_premiums_enter_the_tfr[in-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_only_the_shift_premiums_enter_the_tfr[outside-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_legno_time_supplements_text.py::test_only_the_shift_premiums_enter_the_tfr[overtime]"
+      ],
+      "remediation": "DECLARED READING: shift premiums in the base, as art. 54 names them in a closed list; 2020 art. 26 (PDF p. 28) calls them 'comprensiva della incidenza sugli istituti indiretti, differiti'. The EDR, not in the list, stays in the base."
     },
     {
       "id": "termination_tfr_intermedi",
