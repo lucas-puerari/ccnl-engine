@@ -55,7 +55,9 @@ I file convivente e non convivente includono anche:
 | `PRESENZA_NOTTE` | Presenza fra 21 e 8 (art. 11) | E, mensile | 30 |
 | `CS_RIPOSI`, `DS_RIPOSI` | Sostituzione nei riposi degli assistenti a tempo pieno (art. 14 c. 9) | G, oraria | Ore lavorate |
 
-D ed E pagano un importo mensile indipendente dalle ore. Indica le ore convenzionali: otto o cinque al giorno su sei giorni (artt. 10 c. 3 e 11 c. 3). Oltre il limite ottieni `InvalidInputError`; sotto cambia solo la paga oraria. La maggiorazione notturna del 20% non si applica a questi lavoratori (art. 14 c. 6). Al non convivente di assistenza notturna spettano colazione, cena e posto per dormire, inclusi in tredicesima e TFR come per il convivente.
+D ed E pagano un importo mensile indipendente dalle ore. Indica le ore convenzionali: otto o cinque al giorno su sei giorni (artt. 10 c. 3 e 11 c. 3). Oltre il limite ottieni `InvalidInputError`; sotto cambia solo la paga oraria.
+
+La maggiorazione notturna del 20% non si applica a questi lavoratori (art. 14 c. 6). Al non convivente di assistenza notturna spettano colazione, cena e posto per dormire, inclusi in tredicesima e TFR come per il convivente.
 
 Per il lavoro aggiuntivo durante la presenza notturna non usare `OvertimeEvent`: il motore lo rifiuta per `PRESENZA_NOTTE` (art. 11 c. 2). Passa `PresenceWorkEvent` con ore giornaliere, ore fra 22 e 6 e livello delle mansioni. Si aggiunge alla Tabella E e al TFR (art. 41 c. 1: «sull'ammontare delle retribuzioni percepite nell'anno»).
 
@@ -65,7 +67,9 @@ Per il lavoro aggiuntivo durante la presenza notturna non usare `OvertimeEvent`:
 | Fra le 22 e le 6 | Maggiorazione 20% (art. 14 c. 6) = 17,88 € |
 | Domenica o festivo (`rest_day_or_holiday`) | Solo maggiorazione 60% (artt. 13 c. 4 e 16 c. 3) = 23,84 € |
 
-Il testo non specifica la maggiorazione per queste mansioni. Il motore applica il 20%, lettura favorevole al lavoratore; `presence_work_night_premium` indica entrambi gli importi. Aggiungi le ore a `contributable_hours`: le cinque ore giornaliere della presenza non le comprendono (art. 11 c. 3). Il riposo non pagato il giorno dopo una domenica lavorata non cambia gli importi e non è gestito.
+Il testo non specifica la maggiorazione per queste mansioni. Il motore applica il 20%, lettura favorevole al lavoratore; `presence_work_night_premium` indica entrambi gli importi.
+
+Aggiungi le ore a `contributable_hours`: le cinque ore giornaliere della presenza non le comprendono (art. 11 c. 3). Il riposo non pagato il giorno dopo una domenica lavorata non cambia gli importi e non è gestito.
 
 ## Festività del lavoratore a ore { #holidays-of-the-hourly-worker }
 
