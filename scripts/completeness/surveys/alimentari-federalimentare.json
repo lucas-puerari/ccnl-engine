@@ -199,12 +199,12 @@
     {
       "id": "annual_leave",
       "variant": "sugar_under_3_22_over_3_25",
-      "clause": "Sugar Art. 35",
+      "clause": "Sugar point 12 (replaces Art. 35)",
       "requirement_ids": [
         "annual_leave_sugar_under_3_22_over_3_25"
       ],
       "text": 0,
-      "page": 203,
+      "page": 202,
       "quote": "22 giorni per anzianità di servizio fino a 3 anni compiuti"
     },
     {
@@ -2245,13 +2245,13 @@
     {
       "id": "sickness",
       "variant": "salesman_over_6_years",
-      "clause": "Sales Art. 10",
+      "clause": "Sales protocol Art. 10",
       "requirement_ids": [
         "sickness_salesman_over_6_years"
       ],
       "text": 0,
-      "page": 171,
-      "quote": "b) Oltre i 6 anni"
+      "page": 170,
+      "quote": "a) Fino a 6 anni                   8                              5                 3"
     },
     {
       "id": "sickness",
@@ -2278,13 +2278,13 @@
     {
       "id": "sickness",
       "variant": "sugar_comporto_186_365",
-      "clause": "Sugar Arts. 47-48",
+      "clause": "Sugar point 13 B (replaces Arts. 47-48)",
       "requirement_ids": [
         "sickness_sugar_comporto_186_365"
       ],
       "text": 0,
-      "page": 206,
-      "quote": "anzianità fino a 5 anni compiuti: 186 giorni di calendario;"
+      "page": 205,
+      "quote": "a)   anzianità fino a 5 anni compiuti: 186 giorni di calendario;"
     },
     {
       "id": "sickness",
@@ -2300,13 +2300,13 @@
     {
       "id": "sickness",
       "variant": "sugar_impiegati_service_bands",
-      "clause": "Sugar Arts. 47-48",
+      "clause": "Sugar point 13 B, note 31",
       "requirement_ids": [
         "sickness_sugar_impiegati_service_bands"
       ],
       "text": 0,
-      "page": 209,
-      "quote": "6 mesi fino a 5 anni di anzianità;"
+      "page": 208,
+      "quote": "8 mesi da oltre 5 fino a 10 anni di anzianità"
     },
     {
       "id": "sickness",
@@ -2443,13 +2443,13 @@
     {
       "id": "sunday_holiday",
       "variant": "oil_holiday_sunday_day_pay",
-      "clause": "Oil Art. 34",
+      "clause": "Oil points 11 and 12 (Art. 34 integration)",
       "requirement_ids": [
         "sunday_holiday_oil_holiday_sunday_day_pay"
       ],
       "text": 0,
-      "page": 272,
-      "quote": "una giornata di retribuzione calcolata"
+      "page": 271,
+      "quote": "In sede aziendale potrà essere concordato di sostituire il trattamento anzidetto con il godimento di una giornata di riposo."
     },
     {
       "id": "sunday_holiday",
@@ -2461,6 +2461,17 @@
       "text": 0,
       "page": 247,
       "quote": "un riposo compensativo o un trattamento pari a l/50 o a 1/25"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "oil_sales_day_quota",
+      "clause": "Oil point 16 (replaces Art. 50)",
+      "requirement_ids": [
+        "sunday_holiday_oil_sales_day_quota"
+      ],
+      "text": 0,
+      "page": 275,
+      "quote": "Per gli operatori di vendita già denominati Viaggiatori o Piazzisti la retribuzione giornaliera è ragguagliata a 8/175 della retribuzione mensile."
     },
     {
       "id": "sunday_holiday",
