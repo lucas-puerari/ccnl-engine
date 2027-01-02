@@ -10,7 +10,7 @@
 | **Lavoratori** | 109.180 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 7 su 156 |
+| **Clausole con risposta** | 8 su 156 |
 
 [← Scheda del contratto](../poste-italiane-k700.md)
 
@@ -257,6 +257,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     VACANZA CONTRATTUALE 2024 (Allegato 10, p. 178): the first-semester arrears are paid in September 2024 to eligible permanent employees at one twelfth of the table amount for each qualifying month, at most six twelfths.
     
     Art. 41 II: 730 days of retention and full fixed pay over 48 months when a qualifying condition is documented (listed serious illness with current certification, L. 68/99 certified disability, or certified related life-saving therapy). Ordinary and special episodes both count toward the same window. Without eligibility, ordinary 609/502 applies. The Art. 22 XIII fixed-term contract-length limits remain outside this band.
+    
+    Quattordicesima (art. 68, p. 142): it accrues from January to December and is paid by 25 March of the next year. Its run is PayrollRun.fourteenth(year, 12); in a yearly plan the payment day must be stated in CompetenceYearPlan.payment_dates (25 March of the next year), since the engine pays an extra month without a stated day in the month its accrual ends. A worker who leaves in January or February is also owed the whole quattordicesima of the year before, as that run.
     
     EDR (elemento distintivo della retribuzione): art. 65 I puts it in the monthly base pay 'ove spettante', art. 63 keeps it 'in godimento' and not absorbed on a promotion, arts. 67-68 put it in the 13th and 14th and art. 78 in the TFR; no clause sets an amount or the cohort, which is that of the workers in service before the privatisation. The worker who holds it states it as IndividualElement(code='edr', monthly=<amount in godimento>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True); a worker without one has none. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input).
     

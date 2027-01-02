@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 7 su 156 |
+| **Clausole con risposta** | 8 su 156 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -105,7 +105,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Premio commerciale | Art. 70 | non ancora calcolata |
     | Premio di risultato | Art. 69 | non ancora calcolata |
-    | Quattordicesima | Art. 68 | calcolata, lettura da confermare |
+    | Quattordicesima | Art. 68 | calcolata |
     | Tredicesima | Art. 67 | calcolata, lettura da confermare |
 
 ??? note "Orario, straordinari e turni: 16 clausole, 3 calcolate"

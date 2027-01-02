@@ -122,6 +122,10 @@
       {
         "kind": "info",
         "text": "Art. 41 II: 730 days of retention and full fixed pay over 48 months when a qualifying condition is documented (listed serious illness with current certification, L. 68/99 certified disability, or certified related life-saving therapy). Ordinary and special episodes both count toward the same window. Without eligibility, ordinary 609/502 applies. The Art. 22 XIII fixed-term contract-length limits remain outside this band."
+      },
+      {
+        "kind": "info",
+        "text": "Quattordicesima (art. 68, p. 142): it accrues from January to December and is paid by 25 March of the next year. Its run is PayrollRun.fourteenth(year, 12); in a yearly plan the payment day must be stated in CompetenceYearPlan.payment_dates (25 March of the next year), since the engine pays an extra month without a stated day in the month its accrual ends. A worker who leaves in January or February is also owed the whole quattordicesima of the year before, as that run."
       }
     ]
   },
@@ -1056,6 +1060,25 @@
           "verified_by": "claude-opus-5-5",
           "review_id": "2026-12-06-ai-poste-italiane-k700-ipost-fund"
         }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 1,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "142",
+          "section": "Art. 68 II",
+          "quote": "durante il corso dell'anno in cui si matura"
+        },
+        "transformation": "The 14th paid in March is the monthly pay in force on 31 December of the year before, and the twelfths are those of that calendar year: January to December. A worker who leaves in January or February is also owed the whole 14th of the year before, as a run of its own."
       }
     }
   },
@@ -2722,7 +2745,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "aa1decb547d9339162687eca7f88ca7bbdb8e1635fb8e9709e6b8c0b383d7670",
+    "source_hash": "b117cbb0d5cb02e98196ab94b1f8fbb3e707887613268f72583b6b120e2dedfb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

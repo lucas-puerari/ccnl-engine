@@ -658,11 +658,16 @@
         "section": "Art. 68"
       },
       "discriminant": "march_and_proration",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule",
-      "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.additional_months;parameters.accrual_rule provides 14 monthly payments and >=15-day qualifying fractions, but not the Art. 68 March 25 payment date/basis: add this rule and collect an exact poste-italiane-k700 payout-and-proration test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.fourteenth_accrual",
+      "calculation": "src/italian_payroll_engine: extra_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_poste_fourteenth_text.py::test_an_exit_in_september_is_owed_nine_twelfths",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_poste_fourteenth_text.py::test_the_fourteenth_is_paid_in_march_of_the_next_year",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_poste_fourteenth_text.py::test_the_fourteenth_of_2026[hired-in-july]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_poste_fourteenth_text.py::test_the_fourteenth_of_2026[whole-year]"
+      ],
+      "remediation": "The caller states the payment day of March in a yearly plan, and runs the whole 14th of the year before for an exit in January or February."
     },
     {
       "id": "health_fund_company_base",
