@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
+from typing import Any
 from decimal import Decimal
 
 import pytest
@@ -36,13 +37,8 @@ from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
 pytestmark = pytest.mark.census("telecomunicazioni-asstel")
 
 
-def _accrued(month: int = 3, **options: int | None) -> dict[str, Decimal]:
-    shifts = options.get("weekly_shifts")
-    result = run_tlc(
-        month,
-        hired=date(options.get("hired_year") or 2025, 1, 1),
-        employment={"weekly_shifts": shifts},
-    )
+def _accrued(**employment: Any) -> dict[str, Decimal]:
+    result = run_tlc(employment=employment)
     return {
         b.bucket.value: round(b.accrued_twelfths / 12, 2) for b in result.leave_balances
     }
@@ -68,14 +64,33 @@ def test_a_month_accrues_a_twelfth_of_each_account() -> None:
     }
 
 
-def test_fifteen_shifts_a_week_accrue_eighty_hours() -> None:
-    """(72 + 8) / 12."""
-    assert _accrued(weekly_shifts=15)["rol"] == Decimal("6.67")
+@pytest.mark.parametrize(
+    ("qualifying", "hours"), [(None, "6.00"), (False, "6.00"), (True, "6.67")]
+)
+def test_fifteen_shifts_a_week_accrue_eighty_hours(
+    qualifying: bool | None, hours: str
+) -> None:
+    """Art. 26 c. 9 p. 75: 'comprendendo il turno notturno e/o quelli di sabato e domenica'.
+
+    72 / 12 = 6 hours without a qualifying roster; (72 + 8) / 12 = 6.67 with it.
+    Eight hours at 1988.73 / 173 are EUR 91.96 if paid out.
+    """
+    assert _accrued(weekly_shifts=15, qualifying_shifts=qualifying)["rol"] == Decimal(
+        hours
+    )
 
 
-def test_twenty_five_days_over_ten_years() -> None:
-    """25 / 12."""
-    assert _accrued(hired_year=2014)["ferie"] == Decimal("2.08")
+@pytest.mark.parametrize(
+    ("hired", "paid"), [(date(2016, 3, 1), "162.81"), (date(2016, 2, 1), "169.59")]
+)
+def test_twenty_five_days_over_ten_years(hired: date, paid: str) -> None:
+    """Art. 31 c. 1 p. 84: 'oltre dieci anni'.
+
+    Art. 41 p. 104 adds five EUR 25.56 steps: EUR 2116.53 monthly.
+    24 or 25 annual days / 12 x EUR 2116.53 / 26 gives EUR 162.81 or 169.59.
+    """
+    result = run_tlc(hired=hired, ended=date(2026, 3, 31))
+    assert cents(result, "leave_ferie") == {"leave_ferie": paid}
 
 
 def test_the_last_payslip_pays_what_is_left() -> None:

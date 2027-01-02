@@ -82,7 +82,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_twenty_five_days_over_ten_years"
       ],
-      "remediation": "Recheck art. 31 at the next renewal"
+      "remediation": "The inclusive tier starts at 121 completed months; 120 still earns 24 days."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -1883,7 +1883,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_telecomunicazioni_leave_text.py::test_fifteen_shifts_a_week_accrue_eighty_hours"
       ],
-      "remediation": "The caller states the shifts of the week"
+      "remediation": "State Employment.qualifying_shifts only for the qualifying rotation. A bare shift count does not qualify. Company reductions can absorb the eight hours."
     },
     {
       "id": "paid_union_leave_small_unit_assembly",

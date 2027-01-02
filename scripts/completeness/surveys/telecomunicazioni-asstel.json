@@ -68,10 +68,10 @@
     {
       "id": "annual_leave",
       "variant": "over_ten_years",
-      "clause": "Art. 31",
+      "clause": "Art. 31 c. 1",
       "text": 0,
       "page": 84,
-      "quote": "un’anzianità di servizio oltre dieci anni avranno diritto ad un giorno in più rispetto alla misura di",
+      "quote": "anzianità di servizio oltre dieci anni avranno diritto ad un giorno in più",
       "requirement_ids": [
         "annual_leave_over_ten_years"
       ]
@@ -1157,10 +1157,10 @@
     {
       "id": "paid_time_off",
       "variant": "rotating_15_turns_extra_8",
-      "clause": "Art. 26 comma 9",
+      "clause": "Art. 26 c. 9",
       "text": 0,
       "page": 75,
-      "quote": "inoltre riconosciuto, a decorrere dal 1° dicembre 2004, un ulteriore permesso annuo retribuito di",
+      "quote": "15 o più turni settimanali comprendendo il turno notturno e/o quelli di sabato e domenica",
       "requirement_ids": [
         "paid_time_off_rotating_15_turns_extra_8"
       ]
