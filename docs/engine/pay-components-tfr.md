@@ -36,11 +36,15 @@ tfr_accrual_item 149.08
 
 ## TFR { #tfr }
 
-Ogni cedolino matura la quota dell'art. 2120 c.c.: imponibile TFR diviso 13.5, meno lo 0.50% IVS aggiuntivo della L. 297/1982 art. 3 c. 16 nei settori che lo detraggono. L'apprendista non lo deve (circ. INPS 70/2007, nota 5).
+Ogni cedolino matura la quota dell'art. 2120 c.c.: imponibile TFR diviso 13,5. Nei settori che lo detraggono si toglie lo 0,50% IVS aggiuntivo della L. 297/1982 art. 3 c. 16, che l'apprendista non deve (circ. INPS 70/2007, nota 5).
 
 ## Fondo Tesoreria { #fondo-tesoreria }
 
-Imposta `tfr_treasury_fund` per indicare se il TFR non destinato a previdenza complementare va al Fondo Tesoreria INPS (L. 296/2006 art. 1 cc. 755-756). Non basta il numero di dipendenti del cedolino: conta la media annua del 2006 o dell'anno di inizio attività (DM 30 gennaio 2007 art. 1 c. 6). Dal 2026 conta anche la media dell'anno precedente per chi supera 50 addetti, con almeno 60 nel 2026 e 2027 (c. 756 in vigore dal 12 agosto 2026). Sono esclusi a ogni dimensione i contratti a termine sotto tre mesi, i lavoratori a domicilio e gli impiegati agricoli assicurati ENPAIA (DM art. 1 c. 8).
+Imposta `tfr_treasury_fund` per indicare se il TFR non destinato a previdenza complementare va al Fondo Tesoreria INPS (L. 296/2006 art. 1 cc. 755-756).
+
+Non basta il numero di dipendenti del cedolino: conta la media annua del 2006 o dell'anno di inizio attività (DM 30 gennaio 2007 art. 1 c. 6). Dal 2026 conta anche la media dell'anno precedente per chi supera 50 addetti, con almeno 60 nel 2026 e 2027 (c. 756 in vigore dal 12 agosto 2026).
+
+A ogni dimensione sono esclusi i contratti a termine sotto tre mesi, i lavoratori a domicilio e gli impiegati agricoli assicurati ENPAIA (DM art. 1 c. 8).
 
 | `tfr_treasury_fund` | Conto | Blocco |
 |---|---|---|
@@ -56,14 +60,24 @@ Se il TFR va al fondo pensione o al Fondo Tesoreria, due esoneri riducono i cont
 
 | Componente | Aliquota | Fonte |
 |---|---|---|
-| `tfr_guarantee_fund_exemption` | 0.20%, oppure 0.40% per dirigenti di industria o edilizia | D.Lgs. 252/2005 art. 10 c. 2; circ. INPS 70/2007 par. 6 |
-| `tfr_relief_exemption` | 0.28 punti | D.L. 203/2005 art. 8 e Tabella A; circ. INPS 4/2008 |
+| `tfr_guarantee_fund_exemption` | 0,20%, oppure 0,40% per dirigenti di industria o edilizia | D.Lgs. 252/2005 art. 10 c. 2; circ. INPS 70/2007 par. 6 |
+| `tfr_relief_exemption` | 0,28 punti | D.L. 203/2005 art. 8 e Tabella A; circ. INPS 4/2008 |
 
-Sono componenti negativi del dettaglio contributivo, senza portare i contributi sotto zero. Si applicano a industria, terziario, artigianato, credito ed edilizia. Lavoro domestico e pubbliche amministrazioni sono fuori dal Fondo di garanzia; agricoltura non riceve esoneri perché le aliquote per contratto non sono modellate. Con destinazione al Fondo Tesoreria sconosciuta (`None`) non si applicano esoneri. L'apprendista riceve solo lo sgravio di 0.28 punti: non è documentata una quota Fondo di garanzia da esonerare nella sua aliquota. Il limite compare come `tfr_compensation_apprentice_guarantee_fund`.
+Sono componenti negativi del dettaglio contributivo, e non portano i contributi sotto zero. Si applicano a industria, terziario, artigianato, credito ed edilizia.
+
+- Lavoro domestico e pubbliche amministrazioni sono fuori dal Fondo di garanzia.
+- L'agricoltura non riceve esoneri perché le aliquote per contratto non sono modellate.
+- Con destinazione al Fondo Tesoreria sconosciuta (`None`) non si applicano esoneri.
+- L'apprendista riceve solo lo sgravio di 0,28 punti: non è documentata una quota Fondo di garanzia da esonerare nella sua aliquota. Il limite compare come `tfr_compensation_apprentice_guarantee_fund`.
 
 ## Retribuzione variabile nei giorni di assenza { #variable-pay-of-the-days-away }
 
-Per malattia, infortunio, maternità e paternità obbligatoria la base conserva la retribuzione che sarebbe spettata lavorando (art. 2120 c. 3 c.c.; D.Lgs. 151/2001 art. 29). Alla paga fissa dei giorni aggiunge le quote delle provvigioni medie (`CommissionFacts.twelve_month_average`), maggiorazioni di turno medie (`PeriodFacts.shift_premium_average`), parte retributiva della diaria concordata (`PeriodFacts.agreed_diaria_average`) e [cottimo medio](work-rules-sickness.md#piecework-of-the-days-away). Usa le unità detratte e il divisore CCNL.
+Per malattia, infortunio, maternità e paternità obbligatoria la base conserva la retribuzione che sarebbe spettata lavorando (art. 2120 c. 3 c.c.; D.Lgs. 151/2001 art. 29). Alla paga fissa dei giorni aggiunge, con le unità detratte e il divisore CCNL, le quote di:
+
+- provvigioni medie (`CommissionFacts.twelve_month_average`);
+- maggiorazioni di turno medie (`PeriodFacts.shift_premium_average`);
+- parte retributiva della diaria concordata (`PeriodFacts.agreed_diaria_average`);
+- [cottimo medio](work-rules-sickness.md#piecework-of-the-days-away).
 
 | Assenza | Media nella base TFR | Motivo |
 |---|---|---|
@@ -75,6 +89,8 @@ Per malattia, infortunio, maternità e paternità obbligatoria la base conserva 
 | Congedo parentale, assenza non retribuita, aspettativa dopo il comporto (Commercio art. 196) | No | Non rientrano nell'art. 2110 c.c. o sono aspettativa non retribuita; esclusa anche la paga fissa. |
 | Permessi L. 104/1992, richiamo alle armi | No | Non sono cause dell'art. 2110 c.c.; i permessi conservano la paga fissa, il richiamo la «normale retribuzione» (Commercio art. 182). |
 
-Per chi è pagato a provvigione (`work_rules.commission_guarantee`), il minimo mensile considera pagata la media delle assenze, ma non per giornate in cui la paga non comprende provvigioni: carenza, oltre il comporto senza pagamento, o giornate pagate solo dall'assicuratore sulla paga fissa del cedolino (senza `inps_base`, `maternity_base_pay` o `paternity_base_pay`). Una giornata pagata al 75% o al 60% conta intera. Nel TFR entra invece la media di tutti i giorni di sospensione: tutti riducono il minimo; la quota per i giorni esclusi diventa `commission_guarantee_absence`, fuori dal TFR.
+Per chi è pagato a provvigione (`work_rules.commission_guarantee`), il minimo mensile considera pagata la media delle assenze. Non lo fa per le giornate in cui la paga non comprende provvigioni: carenza, oltre il comporto senza pagamento, o giornate pagate solo dall'assicuratore sulla paga fissa del cedolino (senza `inps_base`, `maternity_base_pay` o `paternity_base_pay`). Una giornata pagata al 75% o al 60% conta intera.
+
+Nel TFR entra invece la media di tutti i giorni di sospensione. Lì quindi tutti riducono l'integrazione al minimo. La quota di integrazione dovuta ai giorni esclusi diventa `commission_guarantee_absence`, fuori dal TFR.
 
 Per aggiornare il saldo di un anno precedente vedi [Rivalutazione del TFR](pay-components-tfr-revaluation.md). Alla fine del rapporto vedi [Liquidare il TFR](pay-components-tfr-settlement.md).
