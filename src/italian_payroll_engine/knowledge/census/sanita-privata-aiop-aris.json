@@ -1283,9 +1283,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_june_pays_last_years_unused_bank_at_current_base[5-expected0]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_june_pays_last_years_unused_bank_at_current_base[6-expected1]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_june_pays_last_years_unused_bank_at_current_base[6-expected1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_the_june_payment_of_the_bank_stays_out_of_the_tfr"
       ],
-      "remediation": "In June pay last year’s untaken bank hours at the current base, without a second premium."
+      "remediation": "In June pay last year’s untaken bank hours at the current base, without a second premium. They stay out of the TFR base, the supplementary hours of a part-time worker too: a declared limit, as the bank does not keep the kind of its hours."
     },
     {
       "id": "maternity_mandatory_80_percent",

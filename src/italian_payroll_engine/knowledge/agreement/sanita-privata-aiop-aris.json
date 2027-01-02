@@ -9379,7 +9379,7 @@
       },
       {
         "kind": "info",
-        "text": "PART-TIME SUPPLEMENTARY HOURS: the ore supplementari of a part-time worker take a 15% maggiorazione of the retribuzione oraria globale (Art. 22, CCNL 8 October 2020, p. 25), band OT_SUPPLEMENTARE for OvertimeKind.SUPPLEMENTARY. The hour of art. 58 is in the TFR base, the 15% is out (art. 73 p. 99, declared reading)."
+        "text": "PART-TIME SUPPLEMENTARY HOURS: the ore supplementari of a part-time worker take a 15% maggiorazione of the retribuzione oraria globale (Art. 22, CCNL 8 October 2020, p. 25), band OT_SUPPLEMENTARE for OvertimeKind.SUPPLEMENTARY. The hour of art. 58 is in the TFR base, the 15% is out (art. 73 p. 99, declared reading). Banked hours paid in June stay out of it, a declared limit."
       },
       {
         "kind": "simplification",
@@ -9507,7 +9507,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "662e4b1c6320238a1a589e6162f1a27acd4a8ef2034df7801fe3dea8942a60a4",
+    "source_hash": "3be4f2cc1c93f38b45ecb5d6f4472ab1027c7cbee798bd4e426648f02304779b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11962,7 +11962,7 @@
           "verification_status": "unverified",
           "effective_from": "2020-10-09"
         },
-        "transformation": "Art. 73 names, under art. 2120 c. 2 c.c., every item that enters the TFR: overtime (art. 59) and the night, holiday and Sunday allowances (art. 61 b) are not among them. Art. 50 p. 72 supports it: it lists arts. 59 to 65 and 72 as elements of pay, and art. 73 names fewer of them. In the base, a declared reading: the ordinary hour of art. 58 p. 88 paid for the supplementary hours of a part-time worker (art. 22 p. 25) and for the hours of a holiday left without rest (art. 31 p. 42), as its four elements (position pay, RIA, personal awards, higher duties) are all named by art. 73; only the surcharge of 15% stays out. An hour moved by an elastic clause and an hour put in the bank pay the surcharge alone, so nothing enters. Overtime is another item, work beyond the normal week under art. 59, and stays out whole. 'Premio di incentivazione' is the title of art. 65: a bonus of a second-level agreement is not it, and enters only when that agreement says so (BonusEvent.tfr_relevant)."
+        "transformation": "Art. 73 names, under art. 2120 c. 2 c.c., every item that enters the TFR: overtime (art. 59) and the night, holiday and Sunday allowances (art. 61 b) are not among them. Art. 50 p. 72 supports it: it lists arts. 59 to 65 and 72 as elements of pay, and art. 73 names fewer of them. In the base, a declared reading: the ordinary hour of art. 58 p. 88 paid for the supplementary hours of a part-time worker (art. 22 p. 25) and for the hours of a holiday left without rest (art. 31 p. 42), as its four elements (position pay, RIA, personal awards, higher duties) are all named by art. 73; only the surcharge of 15% stays out. An hour moved by an elastic clause and an hour put in the bank pay the surcharge alone, so nothing enters. The unused hours of the bank paid in June (art. 21) stay out as well, those a part-time worker banked as supplementary included: the bank does not keep the kind of its hours, a declared limit. Overtime is another item, work beyond the normal week under art. 59, and stays out whole. 'Premio di incentivazione' is the title of art. 65: a bonus of a second-level agreement is not it, and enters only when that agreement says so (BonusEvent.tfr_relevant)."
       }
     },
     "notice_variable_average": {

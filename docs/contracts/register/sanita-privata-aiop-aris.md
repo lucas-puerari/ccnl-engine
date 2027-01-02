@@ -319,7 +319,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility.
     
-    PART-TIME SUPPLEMENTARY HOURS: the ore supplementari of a part-time worker take a 15% maggiorazione of the retribuzione oraria globale (Art. 22, CCNL 8 October 2020, p. 25), band OT_SUPPLEMENTARE for OvertimeKind.SUPPLEMENTARY. The hour of art. 58 is in the TFR base, the 15% is out (art. 73 p. 99, declared reading).
+    PART-TIME SUPPLEMENTARY HOURS: the ore supplementari of a part-time worker take a 15% maggiorazione of the retribuzione oraria globale (Art. 22, CCNL 8 October 2020, p. 25), band OT_SUPPLEMENTARE for OvertimeKind.SUPPLEMENTARY. The hour of art. 58 is in the TFR base, the 15% is out (art. 73 p. 99, declared reading). Banked hours paid in June stay out of it, a declared limit.
     
     At withdrawal on training completion, 15 calendar days from the end of training; not the ordinary 30-day band.
     
