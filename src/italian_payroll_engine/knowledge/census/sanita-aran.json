@@ -439,14 +439,14 @@
       "variant": "reduced_hours_divisor_151",
       "source": {
         "document_id": "ccnl-sanita-2019-2021",
-        "section": "Art. 94-95"
+        "section": "Art. 47 c. 7"
       },
       "discriminant": "reduced_hours_divisor_151",
-      "rule": "ccnl/sanita-aran:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
       "calculation": "base_salary",
-      "state": "not_applicable",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "PDF p. 138: the 151 divisor depended on the 1999 reduction, replaced by Arts. 27 and 59 of the 2025 signature."
+      "remediation": "PDF p. 70: Art. 47 stays in force (the 2025 Arts. 31 and 67 still cite it), so staff on the reduced hours of Art. 27 of the 1999 CCNL divide their overtime by 151: a nurse's hour is 17.13, not 16.58. Needs a divisor of the overtime alone: WeekDivisor also moves the strike, which stays at 156."
     },
     {
       "id": "base_salary_reemployment_initial",
@@ -929,6 +929,21 @@
       "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately. Until 27 October 2025 every high and medium assignment absorbed it (2022 signature, Art. 32 c. 6, p. 52): the medium one is not dated here, and no public payslip before 2026 is computed."
     },
     {
+      "id": "overtime_hourly_base_without_personal_elements",
+      "institute": "overtime",
+      "variant": "hourly_base_without_personal_elements",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 59 c. 2 b"
+      },
+      "discriminant": "hourly_base_without_personal_elements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.individual_elements",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "PDF p. 87 and 2022 signature Art. 47 c. 7 (p. 70): the base of overtime and of the strike is closed to the tabellare and the dep element. Needs a list of codes on IndividualElementsRule: today every individual element enters, so a RIA of 100.00 adds 7.98 to 10 hours of a nurse (173.82, not 165.84)."
+    },
+    {
       "id": "overtime_night_holiday_30",
       "institute": "overtime",
       "variant": "night_holiday_30",
@@ -1243,6 +1258,21 @@
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[tfr-ente-paternity]"
       ],
       "remediation": "Recheck art. 44 c. 2 (PDF p. 64). The ente pays the pay of art. 59 c. 2 lett. c) with every contribution; the accessory pay tied to the presence is not in it."
+    },
+    {
+      "id": "parental_leave_radiological_risk_excluded",
+      "institute": "parental_leave",
+      "variant": "radiological_risk_excluded",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 44 cc. 2-4"
+      },
+      "discriminant": "radiological_risk_excluded",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.insured_absence.employer_paid",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "PDF p. 64: the radiological risk allowance (103.29 a month, 19.86 for five days) is not due in maternity, paternity, the thirty paid parental and child sickness days, nor in the leave of the 2022 signature Art. 53 c. 3 (p. 77). Needs a list of allowances not paid on EmployerPaidLeave; today the leave pays them."
     },
     {
       "id": "part_time_fixed_periodic_pay",

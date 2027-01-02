@@ -261,10 +261,10 @@
     {
       "id": "base_salary",
       "variant": "reduced_hours_divisor_151",
-      "clause": "Art. 94-95",
+      "clause": "Art. 47 c. 7",
       "text": 1,
-      "page": 138,
-      "quote": "all’art. 27 del CCNL del 7 aprile 1999 il valore del divisore è fissato in 151.",
+      "page": 70,
+      "quote": "Per il personale che fruisce della riduzione di orario di cui all’art. 27 del CCNL del 7/4/1999 (Riduzione dell’orario) il valore del divisore è fissato in 151.",
       "requirement_ids": [
         "base_salary_reduced_hours_divisor_151"
       ]
@@ -619,6 +619,17 @@
       "quote": "alla lavoratrice o al lavoratore spetta l’intera retribuzione di cui all’art. 59, comma 2, lett. c) (Retribuzione e sue definizioni)",
       "requirement_ids": [
         "parental_leave_maternity_paternity_full_pay"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "radiological_risk_excluded",
+      "clause": "Art. 44 cc. 2-4",
+      "text": 0,
+      "page": 64,
+      "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute",
+      "requirement_ids": [
+        "parental_leave_radiological_risk_excluded"
       ]
     },
     {
@@ -1895,6 +1906,17 @@
       "quote": "valore superiore a 5.000 euro annui",
       "requirement_ids": [
         "overtime_function_absorption_over_5000"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "hourly_base_without_personal_elements",
+      "clause": "Art. 59 c. 2 b",
+      "text": 0,
+      "page": 87,
+      "quote": "retribuzione base mensile: costituita dal valore della retribuzione mensile di cui alla lettera a) e dai differenziali economici di professionalità",
+      "requirement_ids": [
+        "overtime_hourly_base_without_personal_elements"
       ]
     },
     {
