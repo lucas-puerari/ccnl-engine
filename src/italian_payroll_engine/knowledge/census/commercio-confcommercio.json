@@ -72,7 +72,9 @@
         "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[gross-pay]",
         "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[minimum]",
         "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_worker_share_is_off_the_net_pay",
-        "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_unnamed_it_is_a_notice"
+        "tests/integration/italian_payroll_engine/fund/health/default/test_on_statement.py::test_unnamed_it_is_a_notice",
+        "tests/knowledge/italian_payroll_engine/fund/test_commercio_assistance_text.py::test_the_contribution_the_employer_names[named]",
+        "tests/knowledge/italian_payroll_engine/fund/test_commercio_assistance_text.py::test_the_contribution_the_employer_names[not-named]"
       ],
       "remediation": "Art. 259 leaves the measure to separate agreements, not found signed. The fund ascom_covelco is posted only when the employer names it in EmployerProfile.contractual_funds (maintainer decision of 22 December 2026), at the rate and on the base it states in EmployerProfile.fund_rates, with a notice when either is missing. Encode a rate when a signed agreement or an INPS document prints it."
     },
@@ -335,13 +337,17 @@
       "calculation": "board_lodging",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_free_board_and_lodging_is_half_the_pay_in_the_tfr_base",
-        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_board_the_worker_pays_comes_off_the_net_only",
-        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_pay_counts_seniority_allowances_and_individual_elements",
-        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_a_part_timer_values_the_lodging_on_the_part_time_pay",
         "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_a_local_value_stands_in_for_the_share",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_a_part_timer_values_the_lodging_on_the_part_time_pay",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_board_the_worker_pays_comes_off_the_net_only",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_free_board_and_lodging_is_half_the_pay_in_the_tfr_base",
         "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_free_board_is_in_the_notice_indemnity[board_and_lodging-891.875]",
-        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_free_board_is_in_the_notice_indemnity[lodging-356.75]"
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_free_board_is_in_the_notice_indemnity[lodging-356.75]",
+        "tests/integration/italian_payroll_engine/compensation/board/live_in/test_live_in.py::test_the_pay_counts_seniority_allowances_and_individual_elements",
+        "tests/knowledge/italian_payroll_engine/compensation/test_commercio_live_in_board_text.py::test_the_shares_of_art_233[board_and_lodging-891.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_commercio_live_in_board_text.py::test_the_shares_of_art_233[lodging-356.75]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_commercio_live_in_board_text.py::test_the_shares_of_art_233[one_meal-445.94]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_commercio_live_in_board_text.py::test_the_shares_of_art_233[two_meals-594.58]"
       ],
       "remediation": "Art. 233 (PDF p. 237) is a BoardTakenEvent with live_in: half, a third, a quarter or a fifth of the retribuzione di fatto of art. 212 of the run (work_rules.live_in_board divisors 2, 3, 4, 5), or the value of a provincial rule (live_in_value), else a notice. Paid by the worker (live_in_charged) it is withheld from the net pay; free, it enters the TFR base (art. 253, PDF p. 247, excludes in-kind benefits only when charged); no tax, INPS or extra-month base moves, and a lodging notes its art. 51 c. 4 lett. c TUIR fringe benefit as a FringeEvent. The article does not say what the value is for: the engine reads it as the amount withheld when the worker pays the board and as the TFR value in kind when free (art. 253). Recheck the shares at the next renewal. A free one is in the notice indemnity too (art. 2121 c. 3 c.c.)."
     },
@@ -543,9 +549,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[20-exam_preparation-20-1]",
-        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[30-exam_preparation-30-1]",
         "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[20-right_to_study-75-3]",
-        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[30-right_to_study-112.5-3]"
+        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[30-exam_preparation-30-1]",
+        "tests/integration/italian_payroll_engine/leave/study/test_study_permits.py::test_a_part_timer_has_the_hours_in_proportion[30-right_to_study-112.5-3]",
+        "tests/knowledge/italian_payroll_engine/leave/test_commercio_study_permits_text.py::test_the_hours_are_in_proportion[exam_preparation-20]",
+        "tests/knowledge/italian_payroll_engine/leave/test_commercio_study_permits_text.py::test_the_hours_are_in_proportion[right_to_study-75]"
       ],
       "remediation": "Art. 95: for a part-time worker the hours of the paid permits of arts. 169 and 174 follow art. 88, the reduced over the full weekly hours: at 20 of 40 hours, 20 a year for the exams and 75 in three years for the right to study, not rounded. The proportion sizes the allowance (work_rules.study_permits), not the pay: the hours taken within it, stated as a StudyPermitEvent, keep the month whole, and hours past it are refused."
     },
@@ -1631,6 +1639,7 @@
       "calculation": "special_supplement",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_commercio_quadri_text.py::test_the_function_allowance_of_a_quadro",
         "tests/unit/italian_payroll_engine/compensation/test_commercio_minimi.py::test_the_other_elements_of_quadro_and_level_seven"
       ],
       "remediation": "Recheck the linked test against art. 132 when the text changes"
