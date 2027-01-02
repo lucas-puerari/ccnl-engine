@@ -2738,7 +2738,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "859d8d1bdbf145015d89debcc359d5ca02dfb440b9feaf0198a183791bad78cf",
+      "source_hash": "85ad94c579ace59e2c35d3ff64f556ecffecce72d95600535f182524d1c68feb",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/aziende-termali-federterme.json.gz",

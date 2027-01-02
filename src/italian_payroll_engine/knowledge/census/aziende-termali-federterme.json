@@ -116,7 +116,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5_2.py::TestLoadAziendeTermaliFederterme::test_aziende_termali_federterme_edr_on_thirteen_months"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5_2.py::TestLoadAziendeTermaliFederterme::test_aziende_termali_federterme_edr_on_thirteen_months",
+        "tests/knowledge/italian_payroll_engine/compensation/test_termali_monthly_pay_text.py::test_the_extra_months_are_a_month_of_pay[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_termali_monthly_pay_text.py::test_the_extra_months_are_a_month_of_pay[thirteenth]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_termali_monthly_pay_text.py::test_the_nine_levels[june-2026-5]"
       ],
       "remediation": "None for the €10.32 x13 bundle value; add a payslip test if end-to-end payment evidence is needed."
     },
@@ -289,13 +292,15 @@
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-full-time]",
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-part-time]",
         "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[None-full-time]",
         "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[None-part-time]",
         "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[True-full-time]",
         "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[True-part-time]",
-        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-full-time]",
-        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_is_withheld_up_to_three_hours[False-part-time]",
-        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_lowers_the_net_alone"
+        "tests/integration/italian_payroll_engine/personal_withholding/fine/test_hours_cap.py::test_a_fine_lowers_the_net_alone",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_termali_fine_text.py::test_a_fine_takes_up_to_three_hours_from_the_net[above-three-hours]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_termali_fine_text.py::test_a_fine_takes_up_to_three_hours_from_the_net[within-three-hours]"
       ],
       "remediation": "Recheck art. 62 II b (PDF p. 61) at the next renewal: a net deduction of up to three hours of the hourly base"
     },
@@ -401,9 +406,11 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_the_end_withholds_the_months_left[end]",
+        "tests/integration/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_a_term_of_three_months_is_not_enrolled",
         "tests/integration/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_the_end_withholds_the_months_left[before-end]",
-        "tests/integration/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_a_term_of_three_months_is_not_enrolled"
+        "tests/integration/italian_payroll_engine/fund/health/fixed_term/test_terme_fixed_term_run.py::test_the_end_withholds_the_months_left[end]",
+        "tests/knowledge/italian_payroll_engine/fund/test_terme_funds.py::test_the_temporary_worker_bears_the_months_not_worked[no-request]",
+        "tests/knowledge/italian_payroll_engine/fund/test_terme_funds.py::test_the_temporary_worker_bears_the_months_not_worked[written-request]"
       ],
       "remediation": "Recheck art. 77 VI at the next renewal."
     },
@@ -437,7 +444,13 @@
       "calculation": "hourly_base",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5_2.py::TestLoadAziendeTermaliFederterme::test_aziende_termali_federterme_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5_2.py::TestLoadAziendeTermaliFederterme::test_aziende_termali_federterme_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_termali_overtime_text.py::test_the_impiegati_column[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_termali_overtime_text.py::test_the_operai_column[night]"
       ],
       "remediation": "None for the 173.33 bundle divisor; an end-to-end hourly-payslip test would strengthen the evidence."
     },
@@ -1054,6 +1067,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_termali_six_months_text.py::test_a_sickness_past_the_third_day_keeps_the_net_pay_whole",
+        "tests/knowledge/italian_payroll_engine/sickness/test_termali_six_months_text.py::test_the_last_day_of_the_six_months_is_paid_in_full[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_termali_six_months_text.py::test_the_last_day_of_the_six_months_is_paid_in_full[operaio]",
         "tests/unit/italian_payroll_engine/sickness/test_federterme.py::test_federterme_sickness_pay"
       ],
       "remediation": "Recheck the linked text and test when the agreement changes."
@@ -1071,6 +1087,8 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_termali_short_contract_text.py::test_an_exempt_event_is_paid_in_full[short]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_termali_short_contract_text.py::test_an_exempt_event_is_paid_in_full[unstated]",
         "tests/unit/italian_payroll_engine/sickness/test_federterme.py::test_a_point_iv_episode_is_paid_in_full_and_not_counted"
       ],
       "remediation": "Recheck the linked text and test when the agreement changes."
@@ -1112,6 +1130,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_termali_short_contract_text.py::test_the_fifth_event_pays_half_of_its_third_day_alone",
+        "tests/knowledge/italian_payroll_engine/sickness/test_termali_short_contract_text.py::test_the_first_days_of_each_event[permanent-impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_termali_short_contract_text.py::test_the_first_days_of_each_event[permanent-operaio]",
         "tests/unit/italian_payroll_engine/sickness/test_federterme.py::test_federterme_sickness_pay"
       ],
       "remediation": "Recheck the linked text and test when the agreement changes."
@@ -1242,7 +1263,9 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/hourly/test_contingenza_base.py::test_the_base_of_each_premium[sunday]"
+        "tests/integration/italian_payroll_engine/working_time/hourly/test_contingenza_base.py::test_the_base_of_each_premium[sunday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_termali_overtime_text.py::test_the_ordinary_sunday_leaves_the_superminimo_out[3-7.72]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_termali_overtime_text.py::test_the_ordinary_sunday_leaves_the_superminimo_out[5-6.71]"
       ],
       "remediation": "Recheck art. 24 X (PDF p. 40) at the next renewal: 10% of paga base and contingenza for each hour"
     },
