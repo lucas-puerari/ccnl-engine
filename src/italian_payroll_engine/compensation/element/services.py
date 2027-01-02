@@ -30,6 +30,9 @@ from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipPr
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.cadence.rules import months_before_change
+from italian_payroll_engine.seniority.maturation.fortnight.rules import (
+    half_month_seniority,
+)
 from italian_payroll_engine.seniority.repricing.rules import (
     earned_seniority,
     maxed_bonus,
@@ -217,6 +220,12 @@ def _resolve_chain(
         if eligible_for_seniority and chain.seniority > 0:
             bonus = maxed_bonus(ccnl.parameters.seniority_increments, seniority, as_of)
             chain = replace(chain, seniority=chain.seniority + bonus)
+    chain = replace(
+        chain,
+        seniority=half_month_seniority(
+            rules, level.code, service, worker, as_of, chain.seniority
+        ),
+    )
     chain = chain.for_hire_date(worker.hired_on).for_weekly_hours(worker.weekly_hours)
     chain = chain.for_fixed_term(
         isinstance(contract_type, FixedTerm), worker.roles, worker.hired_on, as_of

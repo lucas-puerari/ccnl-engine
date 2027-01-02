@@ -167,7 +167,12 @@ def service_clocks(
             rules, level_code, fact, worker_category, service_on, request
         )
         return months, clock, award
-    credited = credited_increment_months(months, rules, request) or 0
+    step_months = months
+    if timing == "half_month":
+        step_months = seniority_months_at(
+            fact, service_on, timing, ended_on=getattr(period, "ended_on", None)
+        )
+    credited = credited_increment_months(step_months, rules, request) or 0
     clock = max(0, credited + (fact.step_months_adjustment or 0))
     if rules.effective_from == "next_january":
         clock = next_january_months(fact, pay, clock)

@@ -50,7 +50,8 @@ class MaxedBonus(BaseModel):
 
 
 type StepTiming = (
-    Literal["next_month", "same_month"] | Annotated[int, Field(ge=1, le=27)]
+    Literal["next_month", "same_month", "half_month"]
+    | Annotated[int, Field(ge=1, le=27)]
 )
 
 
@@ -59,6 +60,7 @@ class StepStart(BaseModel):
 
     An integer requires strictly more than that many days left in the
     maturation month; otherwise the step pays from the next month.
+    ``half_month`` pays a step from the 16th if it matures by the 15th.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

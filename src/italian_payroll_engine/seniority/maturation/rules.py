@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from calendar import monthrange
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -38,6 +38,10 @@ def step_service_date(
     """
     if timing == "next_month":
         return pay.replace(day=1)
+    if timing == "half_month":
+        if ended_on is not None and ended_on < pay.replace(day=16):
+            return min(ended_on, pay.replace(day=1) - timedelta(days=1))
+        return pay.replace(day=15)
     last = monthrange(pay.year, pay.month)[1]
     if isinstance(timing, int):
         last = max(1, last - timing - 1)

@@ -110,6 +110,17 @@ def _clocks(
     return months, steps
 
 
+@pytest.mark.parametrize(("day", "steps"), [(1, 24), (15, 24), (16, 23)])
+def test_first_fortnight_changes_only_the_step_clock(day: int, steps: int) -> None:
+    """The fifteenth matures a step, without advancing ordinary service."""
+    hired = date(2024, 3, day)
+    rules = _abi(step_start=StepStart(default="half_month"))
+    assert _clocks(rules, _request(_fact(0, hired), hired=hired)) == (
+        24 if day == 1 else 23,
+        steps,
+    )
+
+
 @pytest.mark.parametrize(
     ("fact", "clocks"),
     [
