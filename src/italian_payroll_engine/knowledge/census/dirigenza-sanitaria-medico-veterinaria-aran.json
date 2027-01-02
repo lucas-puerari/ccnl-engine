@@ -326,11 +326,17 @@
         "section": "Art. 49 c. 4"
       },
       "discriminant": "two_hundred_to_five_hundred",
-      "rule": "No executable bundle field for Art. 49 c. 4 (disciplinary_fine_two_hundred_to_five_hundred); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.fine_caps[0]",
       "calculation": "src/italian_payroll_engine: disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: a disciplinary fine of an amount in euro set by the sanction, from 200 to 500 (art. 49 c. 4, PDF p. 81). Today DisciplinaryFineEvent withholds at most four hours of pay (EUR 170.95 in the worked case)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_is_withheld_within_the_range[dirigenza-sanitaria-medico-veterinaria-aran-maximum]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_is_withheld_within_the_range[dirigenza-sanitaria-medico-veterinaria-aran-middle]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_is_withheld_within_the_range[dirigenza-sanitaria-medico-veterinaria-aran-minimum]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_is_withheld_within_the_range[dirigenza-sanitaria-medico-veterinaria-aran-over]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_under_the_range_has_a_notice[dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "State the amount the sanction sets, from 200 to 500 euro (art. 49 c. 4, PDF p. 81); the excess over 500 is not withheld."
     },
     {
       "id": "disciplinary_suspension_criminal_alimentary",

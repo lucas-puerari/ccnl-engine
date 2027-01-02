@@ -296,11 +296,17 @@
         "section": "Art. 49(4)"
       },
       "discriminant": "two_hundred_to_five_hundred",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:disciplinary_fine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.fine_caps[0]",
       "calculation": "disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: a disciplinary fine of an amount in euro set by the sanction, from 200 to 500 (art. 49 c. 4, PDF p. 81). Today DisciplinaryFineEvent withholds at most four hours of pay (EUR 170.95 in the worked case)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_is_withheld_within_the_range[dirigenza-sanitaria-area-sanita-aran-maximum]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_is_withheld_within_the_range[dirigenza-sanitaria-area-sanita-aran-middle]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_is_withheld_within_the_range[dirigenza-sanitaria-area-sanita-aran-minimum]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_is_withheld_within_the_range[dirigenza-sanitaria-area-sanita-aran-over]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_fine_text.py::test_fine_under_the_range_has_a_notice[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "State the amount the sanction sets, from 200 to 500 euro (art. 49 c. 4, PDF p. 81); the excess over 500 is not withheld."
     },
     {
       "id": "exclusivity_allowance_complex_structure",
