@@ -41,3 +41,19 @@ def test_the_diaria_of_the_insulation_firms(abroad: bool, amount: str) -> None:
 
     assert paid(away, "_evt0") == Decimal(amount)
     assert away.period_net - home.period_net == Decimal(amount)
+
+
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
+def test_a_day_trip_past_twelve_hours_takes_the_table() -> None:
+    """Art. 37 (text of 2009): without a night away, 14.98 a day at level A."""
+    event = TravelAllowanceEvent(
+        date(2026, 9, 9),
+        1,
+        True,
+        "both",
+        hours_away=Decimal(14),
+        overnight=False,
+    )
+    month = run(9, event, ccnl="chimica-affini-pmi-unionchimica", level="A")
+
+    assert paid(month, "_evt0") == Decimal("14.98")
