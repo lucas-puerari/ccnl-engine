@@ -64,10 +64,11 @@ def _year(
     *,
     known: date | None = None,
     hired: date | None = None,
+    carried: bool = True,
     rules: SicknessRules = _RULES,
     offset: int = 0,
 ) -> YearTreatment:
-    worker = SicknessWorker(known_from=known, hired_on=hired)
+    worker = SicknessWorker(known_from=known, hired_on=hired, history_carried=carried)
     return YearTreatment(rules, episode, earlier, worker, lambda _: _ONE, offset)
 
 
@@ -177,6 +178,7 @@ def test_a_year_not_recorded_is_a_notice() -> None:
         pytest.param(None, None, (), 8, id="all-recorded"),
         pytest.param(date(2025, 1, 1), None, (), 8, id="from-january"),
         pytest.param(date(2026, 1, 1), date(2026, 1, 1), (), 8, id="hired-after"),
+        pytest.param(date(2026, 3, 1), date(2026, 2, 1), (), 8, id="hired-later"),
         pytest.param(date(2026, 1, 1), None, _FOUR, 8, id="already-four"),
         pytest.param(date(2026, 1, 1), None, (), 13, id="long-illness"),
     ],
@@ -192,6 +194,25 @@ def test_no_notice_when_the_rate_is_settled(
 
     year = _year(earlier, episode, known=known, hired=hired)
     assert previous_year_issues(year) == []
+
+
+@pytest.mark.parametrize(
+    ("hired", "carried", "asked"),
+    [
+        pytest.param(None, False, 1, id="hire-not-stated"),
+        pytest.param(date(2025, 12, 31), False, 1, id="hired-on-the-last-day"),
+        pytest.param(date(2026, 1, 1), False, 0, id="hired-after"),
+        pytest.param(date(2019, 1, 1), True, 0, id="state-of-before"),
+    ],
+)
+def test_a_run_without_the_payroll_of_before_asks(
+    hired: date | None, asked: int, *, carried: bool
+) -> None:
+    """Nobody said how often the worker was ill in 2025."""
+    year = _year((), hired=hired, carried=carried)
+
+    assert len(previous_year_issues(year)) == asked
+    assert year.carenza_rate == _ONE
 
 
 def test_a_hire_within_the_year_before_still_asks() -> None:

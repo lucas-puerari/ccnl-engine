@@ -111,3 +111,11 @@ def test_a_year_not_recorded_pays_the_whole_with_a_notice() -> None:
     assert abs(paid - Decimal("260.43")) <= _CENT
     assert blockers == _paid(*days, _opening(0))[2]
     assert "sickness_previous_year_unknown" in notices
+
+
+def test_a_caller_who_states_no_history_has_the_whole_and_the_notice() -> None:
+    """An opening state of zero for a worker hired in 2025: 260.43."""
+    paid, notices, _ = _paid(date(2026, 9, 7), date(2026, 9, 11), PeriodState.zero())
+
+    assert abs(paid - Decimal("260.43")) <= _CENT
+    assert "sickness_previous_year_unknown" in notices

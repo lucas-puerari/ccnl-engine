@@ -76,6 +76,23 @@ def previous_year_rate(treatment: YearTreatment, waiting_day: int) -> Decimal:
     return short.rate_of(1 + _absences(treatment))
 
 
+def _year_recorded(treatment: YearTreatment) -> bool:
+    """Return whether the absences of the year before are all recorded.
+
+    Returns:
+        ``True`` without employment in that year; else whether the record
+        starts with it or with the hire, or has no stated start and the run
+        opened with the payroll of before.
+    """
+    worker, year = treatment.worker, _counted_year(treatment)
+    hired = worker.hired_on or date.min
+    if hired > date(year, 12, 31):
+        return True
+    if worker.known_from is None:
+        return worker.history_carried
+    return worker.known_from <= max(hired, date(year, 1, 1))
+
+
 def previous_year_issues(treatment: YearTreatment) -> list[CalculationIssue]:
     """Return the notice of absences of the year before that are not known.
 
@@ -86,11 +103,8 @@ def previous_year_issues(treatment: YearTreatment) -> list[CalculationIssue]:
     """
     if treatment.rules.short_absences is None:
         return []
-    known, hired = treatment.worker.known_from, treatment.worker.hired_on or date.min
-    start = date(_counted_year(treatment), 1, 1)
     if (
-        known is None
-        or known <= max(hired, start)
+        _year_recorded(treatment)
         or _reduction(treatment) is None
         or previous_year_rate(treatment, 1) != _ONE
     ):
