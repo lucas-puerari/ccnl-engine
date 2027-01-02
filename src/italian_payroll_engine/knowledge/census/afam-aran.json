@@ -654,7 +654,8 @@
       "calculation": "individual_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_cia_of_an_assistente"
+        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_cia_of_an_assistente",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[ASSISTENTE-0-2026-CIA-126.98]"
       ],
       "remediation": "Use the assistant CIA row, not the operator rate or the subsequent increase."
     },
@@ -756,13 +757,16 @@
         "section": "Art. 170"
       },
       "discriminant": "hourly_vs_daily_deduction",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules (medical-visit hourly/daily treatment missing)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.medical_visit_hours_limit",
       "calculation": "medical_visit_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_afam_daily_and_hourly_visit"
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_technical_staff_have_the_visit_hours[academic_year_or_didactic_appointment-0]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_technical_staff_have_the_visit_hours[short_fixed_term_appointment-9.77]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_afam_daily_and_hourly_visit",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_part_time_scales_the_bank[afam-aran-ASSISTENTE]"
       ],
-      "remediation": "Art. 170 pp. 200-202: caller supplies scheduled and previously used hours. One full day loses EUR 62.08 - 57.85 = 4.23 CIA; hourly loses EUR 0."
+      "remediation": "Art. 170 pp. 200-202: caller supplies scheduled and previously used hours. One full day loses EUR 62.08 - 57.85 = 4.23 CIA; hourly loses EUR 0. The bank follows part-time hours (c. 7); six hourly hours are one sickness day (c. 4). Fixed-term technical staff have it through 2005 art. 13(1) (declared reading), at the pay rate of their sickness."
     },
     {
       "id": "notice_period_seniority_2_3_4_months",
@@ -1169,7 +1173,10 @@
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_rpd_band_of_the_seniority[100-231.28]"
+        "tests/integration/italian_payroll_engine/compensation/afam/test_allowances.py::test_rpd_band_of_the_seniority[100-231.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-0-2026-RPD_0-231.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-15-2026-RPD_15-283.91]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_national_position_and_professional_rates[DOCENTE_PRIMA_FASCIA-28-2026-RPD_28-351.92]"
       ],
       "remediation": "Pay the teachers RPD band for the actual service and payable month; do not treat it as thirteenth-month salary."
     },
@@ -1406,13 +1413,15 @@
         "section": "Art. 11(9)"
       },
       "discriminant": "serious_pathology_full_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.cumulation (serious pathology exclusions missing)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_service_cause_and_therapies_keep_the_whole_pay[therapy-academic_year_or_didactic_appointment]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_service_cause_and_therapies_keep_the_whole_pay[therapy-short_fixed_term_appointment]",
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_sickness_text.py::test_certified_therapy_keeps_full_pay"
       ],
-      "remediation": "Art. 11(9), p. 11: \"spetta l'intera retribuzione\"; caller-stated certified therapy days are paid in full outside both counts."
+      "remediation": "Art. 11(9), p. 11: \"spetta l'intera retribuzione\"; caller-stated certified therapy days are paid in full outside both counts. Fixed-term staff have it through art. 13(1) p. 12 (declared reading)."
     },
     {
       "id": "suspension_indemnity_criminal_pending",
@@ -1423,13 +1432,15 @@
         "section": "Art. 27(7)-(9)"
       },
       "discriminant": "criminal_pending",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules (criminal suspension indemnity missing)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.criminal_suspension",
       "calculation": "suspension_indemnity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[afam-aran-OPERATORE-impiegato-36-1523.83]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_scale_step_is_halved_and_only_ria_is_whole[afam-aran-DOCENTE_PRIMA_FASCIA-1844.69]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_scale_step_is_halved_and_only_ria_is_whole[afam-aran-OPERATORE-1018.11]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[afam-aran-OPERATORE-impiegato-36-1552.86]"
       ],
-      "remediation": "Art. 27(7)-(9) pp. 41-42: half table plus eligible seniority. Do not infer RIA or family allowance; use known facts and report omissions."
+      "remediation": "Art. 27(7)-(9) pp. 41-42: half table plus eligible seniority. Do not infer RIA or family allowance; use known facts and report omissions. The seniority band is inside the tabellare and halved with it; art. 152 p. 183 includes teachers."
     },
     {
       "id": "teacher_allowance_afam",
@@ -1574,9 +1585,11 @@
       "discriminant": "disciplinary_exit",
       "rule": "non sono dovuti al personale cessato dal servizio per motivi disciplinari.",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 67(5) p. 54: verify compatibility before cancelling accrued pay. Six months on EUR 2,400 put EUR 1,200 at stake; no exit option found."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_thirteenth_dismissal_text.py::test_afam_and_university_final_ratei[afam-aran-DOCENTE_PRIMA_FASCIA-653.49]"
+      ],
+      "remediation": "Art. 67(5) p. 54 excludes unpaid ratei on a stated disciplinary dismissal: EUR 653.49 to EUR 0 for three months of a teacher. When the ground is unstated the ratei stay, with a notice; resignation stays payable. Ratei already paid are not recovered."
     },
     {
       "id": "thirteenth_month_monthly_proration",

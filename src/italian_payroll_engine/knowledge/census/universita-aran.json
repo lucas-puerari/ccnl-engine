@@ -812,9 +812,13 @@
       "calculation": "medical_visit_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_fixed_term_bank_follows_the_agreed_term[None-bank3-notices3-universita-aran-COLLABORATORE]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_fixed_term_bank_follows_the_agreed_term[end1-bank1-notices1-universita-aran-COLLABORATORE]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_fixed_term_bank_follows_the_agreed_term[end2-bank2-notices2-universita-aran-COLLABORATORE]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_part_time_scales_the_bank[universita-aran-COLLABORATORE]",
         "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_university_daily_and_hourly_visit"
       ],
-      "remediation": "2024 art. 101 pp. 119-120: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 71.08 deducted, EUR 65.00 sick pay: EUR 6.08/day accessory allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
+      "remediation": "2024 art. 101 pp. 119-120: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 71.08 deducted, EUR 65.00 sick pay: EUR 6.08/day accessory allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer. The bank follows part-time hours (c. 7); six hourly hours are one sickness day (c. 4). Fixed terms: none under six agreed months, then 18 hours prorated on the days of the year; an undated term keeps 18 hours with a notice."
     },
     {
       "id": "night_work_local_rate",
@@ -1204,6 +1208,7 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_tecnologi_perseo_text.py::test_enrolled_worker_and_employer_pay_one_percent_each[universita-aran-COLLABORATORE-21.32]",
         "tests/unit/italian_payroll_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[universita-aran-day1]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
@@ -1960,11 +1965,12 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_dismissal_notice_by_years_of_service",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[1-2-universita-aran-COLLABORATORE]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-universita-aran-COLLABORATORE]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-universita-aran-COLLABORATORE]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[120-3-universita-aran-COLLABORATORE]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-universita-aran-COLLABORATORE]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[121-4-universita-aran-COLLABORATORE]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[60-2-universita-aran-COLLABORATORE]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_two_three_or_four_months_on_a_dismissal[61-3-universita-aran-COLLABORATORE]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -2102,6 +2108,23 @@
         "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_only_increases_accrued_before_exit_enter_tfr[2026-1949.99-194.06]"
       ],
       "remediation": "2024 arts. 18-19 pp. 29-30 set the prior tabular rate and restrict TFR increases to those accrued at cessation."
+    },
+    {
+      "id": "thirteenth_month_disciplinary_exit",
+      "institute": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "source": {
+        "document_id": "dlcps-263-1946-art7",
+        "section": "Art. 7, comma 3; CCNL 16/10/2008 art. 93(1)(g); L. 656/1964 art. 10"
+      },
+      "discriminant": "disciplinary_exit",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#parameters.thirteenth_disciplinary_exit",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_thirteenth_dismissal_text.py::test_afam_and_university_final_ratei[universita-aran-COLLABORATORE-487.50]"
+      ],
+      "remediation": "Art. 7(3), kept by CCNL 2008 art. 93(1)(g) p. 65: unpaid ratei are not due on a stated disciplinary dismissal, EUR 487.50 to EUR 0 for three months of a Collaboratore. When the ground is unstated the ratei stay, with a notice. L. 656/1964 art. 10 removed resignation from the exclusion; ratei already paid are not recovered."
     },
     {
       "id": "thirteenth_month_probation_termination",

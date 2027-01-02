@@ -866,7 +866,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "ccc632232895b8f9ae3c513cf9282236e839c913350e4d378a1b6a690aa4f2e4",
+    "source_hash": "956cd65397691c8f259f43d5225a5384637e23a7368ab4a1dc3a3d28449b9a21",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1200,7 +1200,8 @@
             "note": "Certified therapy days declared by the caller are outside the comporto and paid in full under Art. 35 c. 14 p. 29; first-ten-day accessory deduction does not apply to protected therapy days.",
             "transformation": "Days of certified therapies stated in SicknessEpisode.excluded_comporto_days are excluded from the three-year count and paid at 100%."
           }
-        }
+        },
+        "medical_visit_hours_per_day": "6"
       },
       "provenance": {
         "status": "derived",
@@ -1232,10 +1233,10 @@
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
           "page": "119-120",
-          "section": "Art. 101 cc. 1, 3(b), 4, 6",
+          "section": "Art. 101 cc. 1-2, 3(b), 4, 6-7",
           "quote": "fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore annuali"
         },
-        "transformation": "Hourly leave preserves sequence tabular pay; daily leave loses only actual accessory pay during first ten days. Six hourly visit hours count as one sickness day; caller supplies used hours."
+        "transformation": "Hourly leave preserves sequence tabular pay; daily leave loses only actual accessory pay during first ten days. Six hourly visit hours count as one sickness day; caller supplies used hours. The bank follows part-time hours (c. 7). DECLARED READING: an hourly visit that falls in a reduced sickness band is priced on monthly fixed pay / 156 (36 x 52 / 12); six hours are one day only for the comporto (c. 4). The sequence covers permanent technologists only, so no fixed-term bank applies."
       },
       "first_days_without_accessory_pay": 10,
       "service_cause_full_pay": true,
@@ -1255,7 +1256,8 @@
           "quote": "al lavoratore spetta l’intera retribuzione di cui all’art. 35, comma 8, lett. a), per tutti i periodi di conservazione del posto"
         },
         "transformation": "Sequence art. 2 PDF p. 4 grants the university legal protection, while its own tables set the entire fixed pay. The 2027 entry tabellare is EUR 3,076.87, and service-caused sickness retains all of it even after nine months. No university-area allowance is present; D.L. 112/2008 art. 71 first-ten-day accessory deduction has no accessory base here."
-      }
+      },
+      "medical_visit_hourly_divisor": "156"
     },
     "parental_hourly": {
       "day_hours": "6",
@@ -1794,8 +1796,9 @@
     "criminal_suspension": {
       "table_share": "0.5",
       "seniority_whole": false,
+      "table_includes_seniority": true,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-ir-2019-2021",
@@ -1808,17 +1811,7 @@
           "section": "Art. 27 c. 7",
           "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:00:51Z",
-          "verification_status": "verified",
-          "effective_from": "2024-01-19",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:00:51Z",
-          "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
-        },
-        "transformation": "Sequence art. 2 PDF p. 4 makes university disciplinary law applicable but reserves all pay to its own table. Apply 50% of the sequence tabellare only, EUR 1,439.08 from March 2026 in the entry band. No university-area allowance or RIA is defined for this profile; a family allowance, when legally due, is stated separately by the caller."
+        "transformation": "Sequence art. 2 (PDF p. 4) applies the legal treatment of the university staff and reserves pay to its own Table A, whose yearly values by position are the stipendio tabellare (art. 6, PDF p. 6). Half of the whole tabellare of the level, seniority step included; individual seniority pay (RIA) and the family allowance are kept whole and stated by the caller. "
       }
     },
     "union_dues": {

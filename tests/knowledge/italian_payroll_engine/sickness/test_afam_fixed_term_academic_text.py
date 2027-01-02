@@ -10,11 +10,13 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.events import MedicalVisitEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
@@ -28,6 +30,9 @@ from italian_payroll_engine.sickness.indemnity.models import (
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("afam-aran")
 
@@ -145,6 +150,87 @@ def test_ordinary_sickness_does_not_restore_professional_pay(
     assert sum(
         i.amount for i in result.pay_items if i.kind == "sickness_item"
     ) == Decimal(restored)
+
+
+_ROLES = ("academic_year_or_didactic_appointment", "short_fixed_term_appointment")
+_SICK_DAYS = tuple(date(2026, 3, d) for d in range(11, 23))
+
+
+@pytest.mark.parametrize("role", _ROLES)
+@pytest.mark.parametrize(
+    "episode",
+    [
+        pytest.param(
+            SicknessEpisode("s", _SICK_DAYS[0], _SICK_DAYS[-1], service_cause=True),
+            id="service-cause",
+        ),
+        pytest.param(
+            SicknessEpisode(
+                "s",
+                _SICK_DAYS[0],
+                _SICK_DAYS[-1],
+                serious_illness=True,
+                excluded_comporto_days=_SICK_DAYS,
+            ),
+            id="therapy",
+        ),
+    ],
+)
+def test_service_cause_and_therapies_keep_the_whole_pay(
+    role: str, episode: SicknessEpisode
+) -> None:
+    """2005 arts. 15(2-3) p. 15, 11(9) p. 11 and 13(1) p. 12.
+
+    "Spetta l'intera retribuzione", RPD included, also on the appointment
+    paid at half: (2,523.41 + 231.28) x 12/30 = EUR 1,101.88; the separate
+    waiting and integration segments give back exactly what the days deduct.
+    """
+    result = commercio_run(
+        episode,
+        ccnl_id="afam-aran",
+        level_code="DOCENTE_PRIMA_FASCIA",
+        contract_type=FixedTerm(term_ends_on=date(2026, 10, 31)),
+        employment_period=EmploymentPeriod(date(2025, 11, 1), date(2026, 10, 31)),
+        roles=frozenset({role}),
+    )
+    paid = sum(i.amount for i in result.pay_items if i.kind == "sickness_item")
+    assert paid == result.unpaid_absence_deduction
+    assert abs(paid - Decimal("1101.88")) <= Decimal("0.01")
+
+
+@pytest.mark.parametrize(("role", "deducted"), [(_ROLES[0], "0"), (_ROLES[1], "9.77")])
+def test_technical_staff_have_the_visit_hours(role: str, deducted: str) -> None:
+    """2024 art. 170(1-4) PDF pp. 200-201 through 2005 art. 13(1) p. 12.
+
+    Visits follow sick pay: whole in the first month of the academic
+    appointment, half on the short one. Operator 2026, D2 PDF p. 32:
+    18,285.99 / 12 = 1,523.83; / 156 x 2 hours x 50% = EUR 9.77.
+    Teachers are not in art. 170: no leave is priced for them.
+    """
+
+    def visit(level: str) -> PeriodResult:
+        """Ask two hours after sixteen used.
+
+        Returns:
+            The March payslip.
+        """
+        return commercio_run(
+            MedicalVisitEvent(date(2026, 3, 10), Decimal(2), Decimal(16)),
+            ccnl_id="afam-aran",
+            level_code=level,
+            contract_type=FixedTerm(term_ends_on=date(2026, 10, 31)),
+            employment_period=EmploymentPeriod(date(2025, 11, 1), date(2026, 10, 31)),
+            roles=frozenset({role}),
+        )
+
+    result = visit("OPERATORE")
+    assert result.unpaid_absence_deduction == Decimal(deducted)
+    assert not any(i.blocks for i in result.issues if i.capability == "sickness")
+    assert [
+        i.code
+        for i in visit("DOCENTE_PRIMA_FASCIA").issues
+        if i.code.startswith("medical_visit_")
+    ] == ["medical_visit_rule_unavailable"]
 
 
 def test_academic_year_restarts_paid_month() -> None:

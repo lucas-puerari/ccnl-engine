@@ -29,7 +29,7 @@ pytestmark = pytest.mark.census("istruzione-ricerca-aran")
             36,
             "1514.59",
         ),
-        ("afam-aran", "OPERATORE", WorkerCategory.IMPIEGATO, 36, "1523.83"),
+        ("afam-aran", "OPERATORE", WorkerCategory.IMPIEGATO, 36, "1552.86"),
         ("universita-aran", "OPERATORE", WorkerCategory.IMPIEGATO, 36, "1858.31"),
         ("enti-ricerca-aran", "VIII", WorkerCategory.IMPIEGATO, 36, "1880.26"),
     ],
@@ -37,10 +37,11 @@ pytestmark = pytest.mark.census("istruzione-ricerca-aran")
 def test_suspended_month(
     agreement: str, level: str, category: WorkerCategory, week: int, table: str
 ) -> None:
-    """2024 art. 27 c. 7 p. 40: half of tabellare plus full individual seniority.
+    """2024 art. 27 c. 7 p. 40: half of the tabellare, step included.
 
     The printed 2026 base for each level is halved once, not the monthly
-    accessories. The unknown RIA is reported, not invented.
+    accessories. The unknown RIA is reported, not invented. The AFAM
+    operator of six years is in the 3 to 8 band: 18,634.35 / 12 = 1,552.86.
     School common pay of 757.30 x .80 x .025 = 15.15; employer
     contribution 757.30 x .80 x .096 = 58.16.
     """
@@ -57,10 +58,8 @@ def test_suspended_month(
         weekly_hours=WeeklyHours(Decimal(week)),
         full_time_weekly_hours=WeeklyHours(Decimal(week)),
     )
-    seniority = Decimal("29.03") if agreement == "afam-aran" else Decimal(0)
-    assert (
-        gross_before_public_tfr(result, paid=True)
-        == (Decimal(table) / 2).quantize(Decimal("0.01")) + seniority
+    assert gross_before_public_tfr(result, paid=True) == (Decimal(table) / 2).quantize(
+        Decimal("0.01")
     )
     assert any(i.code == "criminal_suspension_ria_unstated" for i in result.issues)
     assert any(i.code == "criminal_suspension_family" for i in result.issues)
@@ -96,6 +95,61 @@ def test_ata_highest_tabellare_is_halved_before_adding_ria() -> None:
         full_time_weekly_hours=WeeklyHours(Decimal(36)),
     )
     assert gross_before_public_tfr(result, paid=True) == Decimal("1038.66")
+
+
+@pytest.mark.parametrize(
+    ("agreement", "level", "expected"),
+    [
+        pytest.param(
+            "enti-ricerca-aran",
+            "III",
+            "2476.16",
+            marks=pytest.mark.census("enti-ricerca-aran"),
+        ),
+        pytest.param(
+            "universita-tecnologi-aran",
+            "TECNOLOGO",
+            "2186.34",
+            marks=pytest.mark.census("universita-tecnologi-aran"),
+        ),
+        pytest.param(
+            "afam-aran", "OPERATORE", "1018.11", marks=pytest.mark.census("afam-aran")
+        ),
+        pytest.param(
+            "afam-aran",
+            "DOCENTE_PRIMA_FASCIA",
+            "1844.69",
+            marks=pytest.mark.census("afam-aran"),
+        ),
+    ],
+)
+def test_scale_step_is_halved_and_only_ria_is_whole(
+    agreement: str, level: str, expected: str
+) -> None:
+    """Art. 27 c. 7 PDF p. 42: the step is in the tabellare, RIA is apart.
+
+    Art. 22 c. 1 PDF p. 32 names research and university staff and AFAM
+    technical staff, art. 152 PDF p. 183 AFAM teachers. Hired 1 January 1996:
+    thirty years of service. 2025-27 tables, yearly, 1 January 2026:
+    C4 PDF p. 28, level III from 30: 57,987.83 / 12 / 2 = 2,416.16.
+    B2 PDF p. 22, technologist 24 to 30: 51,032.20 / 12 / 2 = 2,126.34.
+    D2 PDF pp. 32-33, 28 to 34: operator 22,994.65 / 12 / 2 = 958.11;
+    teacher 42,832.38 / 12 / 2 = 1,784.69. EUR 60 of RIA is added whole.
+    """
+    result = commercio_run(
+        AbsenceEvent(
+            date(2026, 3, 1),
+            Decimal(160),
+            end_date=date(2026, 3, 31),
+            reason="criminal_case_suspension",
+            ria_monthly=Decimal(60),
+        ),
+        ccnl_id=agreement,
+        level_code=level,
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(1996, 1, 1)),
+    )
+    assert gross_before_public_tfr(result, paid=True) == Decimal(expected)
 
 
 def test_partial_month_and_stated_individual_seniority() -> None:

@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 149 su 150 |
+| **Clausole con risposta** | 150 su 151 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -114,7 +114,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Incarico di posizione organizzativa | Art. 87 cc. 1-3 | calcolata |
     | Mansioni superiori | Art. 24 c. 5 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 10 clausole, 9 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 11 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio contrattuale (2 clausole) | Art. 81 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -124,6 +124,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Premio di risultato | Art. 88 c. 9 | non cambia la busta paga |
     | Premio di risultato | Art. 89 | calcolata |
     | Tredicesima | Art. 7, comma 3; CCNL 16/10/2008 art. 93(1)(g) | calcolata |
+    | Tredicesima | Art. 7, comma 3; CCNL 16/10/2008 art. 93(1)(g); L. 656/1964 art. 10 | calcolata |
     | Tredicesima | Art. 8 | calcolata |
     | Tredicesima | Art. 94 c. 9 | calcolata |
 

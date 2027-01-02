@@ -87,13 +87,16 @@ def _pay(
         ("DOCENTE_PRIMA_FASCIA", 0, 2027, "RPD_0", "239.88"),
         ("DOCENTE_PRIMA_FASCIA", 15, 2027, "RPD_15", "294.41"),
         ("DOCENTE_PRIMA_FASCIA", 28, 2027, "RPD_28", "364.92"),
+        ("ASSISTENTE", 0, 2026, "CIA", "126.98"),
+        ("ASSISTENTE", 0, 2027, "CIA", "135.28"),
     ],
 )
 def test_national_position_and_professional_rates(
     level: str, years: int, year: int, code: str, expected: str
 ) -> None:
-    """D3-D5: each 2027 RPD/RPR rate equals the 2026 rate plus its increment.
+    """D3-D6: each 2027 monthly rate equals the 2026 rate plus its increment.
 
+    Assistants' CIA, D6 PDF p. 66 and 2025-27 D6 PDF p. 34: 126.98 + 8.30 = 135.28.
     D5: 2026 EUR 5,162.03/12 = 430.17; 2027 EUR 5,368.53/12 = 447.38.
     """
     assert amounts(_pay(level, years, year), f"allowance_{code}") == [Decimal(expected)]

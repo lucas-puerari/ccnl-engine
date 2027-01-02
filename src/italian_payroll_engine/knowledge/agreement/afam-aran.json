@@ -4666,6 +4666,22 @@
         "verification_status": "unverified"
       },
       "transformation": "July 2026 Art. 17(3), physical p. 14, confirms the legacy effects of consolidation. Apply the gross offset only for employer-confirmed overseas workers not entitled to IIS, using their confirmed historical amount. Do not infer the amount from the current level or apply it to other overseas staff. Keep social contribution and severance bases intact. A partial-month adjustment is not inferred."
+    },
+    "thirteenth_disciplinary_exit": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-afam-2002-2005",
+          "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+          "kind": "amministrazione",
+          "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+          "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+        },
+        "page": "54",
+        "section": "Art. 67 c. 5",
+        "quote": "non sono dovuti al personale cessato dal servizio per motivi disciplinari."
+      },
+      "transformation": "Unpaid ratei are forfeited only on a stated disciplinary dismissal; resignation stays payable. Ratei already paid are not recovered."
     }
   },
   "levels": [
@@ -6459,7 +6475,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "09960d5feeed95bf7c54dafd263f7550bb8fe28a189a051039ca813088060eb8",
+    "source_hash": "5302c1307b3b0686cda6befcb3a49fda5ae0f0763235f049b91ac5d83456c52c",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6679,7 +6695,8 @@
             },
             "transformation": "The caller identifies the certified therapy days in excluded_comporto_days; those days are outside both sick pay and comporto counts and paid in full."
           }
-        }
+        },
+        "medical_visit_hours_per_day": "6"
       },
       "provenance": {
         "status": "derived",
@@ -6738,25 +6755,26 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "inps-circolare-152-2015",
-            "title": "INPS Circolare n. 152 del 18 agosto 2015",
-            "kind": "inps_circolare",
-            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
-            "published_on": "2015-08-18",
-            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+            "document_id": "ccnl-ir-2019-2021",
+            "title": "CCNL Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "published_on": "2024-01-18",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "199-200",
-          "section": "Art. 170 cc. 1, 3(b), 6",
+          "page": "200-201",
+          "section": "Art. 170 cc. 1-2, 3(b), 4, 6-7",
           "quote": "Al personale tecnico e amministrativo dell’AFAM sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore nell’anno accademico"
         },
-        "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run."
+        "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run. The bank follows part-time hours (c. 7) and six hourly hours count as one day (c. 4). DECLARED READING: an hourly visit that falls in a reduced sickness band is priced on monthly fixed pay / 156 (36 x 52 / 12); six hours are one day only for the comporto (c. 4)."
       },
       "medical_visit_level_codes": [
         "OPERATORE",
         "ASSISTENTE",
         "FUNZIONARIO",
         "ELEVATA_QUALIFICAZIONE"
-      ]
+      ],
+      "medical_visit_hourly_divisor": "156"
     },
     "sickness_rules_by_role": {
       "short_fixed_term_appointment": {
@@ -6772,7 +6790,28 @@
               "full_pay_days": 30,
               "comporto_days": 30
             }
-          ]
+          ],
+          "excluded_from_counts": {
+            "therapy_days": true,
+            "therapy_in_full": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-afam-2002-2005",
+                  "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                  "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+                },
+                "page": "11",
+                "section": "Art. 11 c. 9; Art. 13 c. 1",
+                "quote": "oltre ai giorni di ricovero ospedaliero o di day hospital anche quelli di assenza dovuti alle terapie certificate. Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione."
+              },
+              "transformation": "DECLARED READING: art. 13 c. 1 (p. 12) gives fixed-term staff the absence rules of permanent staff with the listed exceptions, and no exception names serious illness. Certified therapy days in excluded_comporto_days are paid in full and not counted."
+            }
+          },
+          "medical_visit_hours_per_day": "6"
         },
         "provenance": {
           "status": "derived",
@@ -6808,6 +6847,48 @@
             "CIA",
             "IND_AMMINISTRAZIONE"
           ]
+        },
+        "service_cause_full_pay": true,
+        "service_cause_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-afam-2002-2005",
+              "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+              "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+            },
+            "page": "15",
+            "section": "Art. 15 cc. 2-3",
+            "quote": "pertanto si applicano anche ai dipendenti con contratto a tempo determinato, nei limiti di durata della nomina"
+          },
+          "transformation": "Recognized service cause pays every sick day whole within the protected period of the appointment; the caller states the cause on the episode. A later appointment is not inferred."
+        },
+        "medical_visit_hours_limit": "18",
+        "medical_visit_hourly_divisor": "156",
+        "medical_visit_level_codes": [
+          "OPERATORE",
+          "ASSISTENTE",
+          "FUNZIONARIO",
+          "ELEVATA_QUALIFICAZIONE"
+        ],
+        "medical_visit_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "200-201",
+            "section": "Art. 170 cc. 1-2, 3(b), 4, 6-7",
+            "quote": "Al personale tecnico e amministrativo dell’AFAM sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore nell’anno accademico"
+          },
+          "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run. The bank follows part-time hours (c. 7) and six hourly hours count as one day (c. 4). DECLARED READING: an hourly visit that falls in a reduced sickness band is priced on monthly fixed pay / 156 (36 x 52 / 12); six hours are one day only for the comporto (c. 4). DECLARED READING: fixed-term technical and administrative staff have it through art. 13 c. 1 of the 2005 CCNL."
         }
       },
       "academic_year_or_didactic_appointment": {
@@ -6830,7 +6911,28 @@
               ],
               "pay_year_start_month": 11
             }
-          ]
+          ],
+          "excluded_from_counts": {
+            "therapy_days": true,
+            "therapy_in_full": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-afam-2002-2005",
+                  "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                  "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+                },
+                "page": "11",
+                "section": "Art. 11 c. 9; Art. 13 c. 1",
+                "quote": "oltre ai giorni di ricovero ospedaliero o di day hospital anche quelli di assenza dovuti alle terapie certificate. Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione."
+              },
+              "transformation": "DECLARED READING: art. 13 c. 1 (p. 12) gives fixed-term staff the absence rules of permanent staff with the listed exceptions, and no exception names serious illness. Certified therapy days in excluded_comporto_days are paid in full and not counted."
+            }
+          },
+          "medical_visit_hours_per_day": "6"
         },
         "provenance": {
           "status": "derived",
@@ -6866,6 +6968,48 @@
             "CIA",
             "IND_AMMINISTRAZIONE"
           ]
+        },
+        "service_cause_full_pay": true,
+        "service_cause_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-afam-2002-2005",
+              "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+              "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+            },
+            "page": "15",
+            "section": "Art. 15 cc. 2-3",
+            "quote": "pertanto si applicano anche ai dipendenti con contratto a tempo determinato, nei limiti di durata della nomina"
+          },
+          "transformation": "Recognized service cause pays every sick day whole within the protected period of the appointment; the caller states the cause on the episode. A later appointment is not inferred."
+        },
+        "medical_visit_hours_limit": "18",
+        "medical_visit_hourly_divisor": "156",
+        "medical_visit_level_codes": [
+          "OPERATORE",
+          "ASSISTENTE",
+          "FUNZIONARIO",
+          "ELEVATA_QUALIFICAZIONE"
+        ],
+        "medical_visit_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "200-201",
+            "section": "Art. 170 cc. 1-2, 3(b), 4, 6-7",
+            "quote": "Al personale tecnico e amministrativo dell’AFAM sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore nell’anno accademico"
+          },
+          "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run. The bank follows part-time hours (c. 7) and six hourly hours count as one day (c. 4). DECLARED READING: an hourly visit that falls in a reduced sickness band is priced on monthly fixed pay / 156 (36 x 52 / 12); six hours are one day only for the comporto (c. 4). DECLARED READING: fixed-term technical and administrative staff have it through art. 13 c. 1 of the 2005 CCNL."
         }
       }
     },
@@ -7451,9 +7595,10 @@
     ],
     "criminal_suspension": {
       "table_share": "0.5",
-      "seniority_whole": true,
+      "seniority_whole": false,
+      "table_includes_seniority": true,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-ir-2019-2021",
@@ -7463,20 +7608,11 @@
             "published_on": "2024-01-18",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "40",
+          "page": "42",
           "section": "Art. 27 c. 7",
           "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:00:51Z",
-          "verification_status": "verified",
-          "effective_from": "2024-01-19",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:00:51Z",
-          "review_id": "2026-12-24-ai-afam-aran-employer-paid-leaves"
-        }
+        "transformation": "Half of the whole tabellare of the level, seniority step included; individual seniority pay (RIA) and the family allowance are kept whole and stated by the caller. Art. 22 c. 1 (PDF p. 32) names the administrative and technical staff; art. 152 (PDF p. 183) extends art. 27 to teachers and researchers."
       }
     },
     "travel_allowance": {

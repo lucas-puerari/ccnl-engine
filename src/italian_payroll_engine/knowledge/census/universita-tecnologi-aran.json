@@ -973,9 +973,10 @@
       "calculation": "medical_visit_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_part_time_scales_the_bank[universita-tecnologi-aran-TECNOLOGO]"
       ],
-      "remediation": "2024 Art. 101(1-2), p. 119: 18-hour cap, hourly leave does not change sequence salary."
+      "remediation": "2024 Art. 101(1-2), p. 119: 18-hour cap, hourly leave does not change sequence salary. The bank follows part-time hours (c. 7). The sequence covers permanent technologists only."
     },
     {
       "id": "medical_visit_leave_hourly_day_conversion",
@@ -1753,9 +1754,10 @@
       "calculation": "suspension_pay",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_scale_step_is_halved_and_only_ria_is_whole[universita-tecnologi-aran-TECNOLOGO-2186.34]",
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_half_of_sequence_table_during_criminal_case"
       ],
-      "remediation": "2024 art. 27(7), PDF p. 42: half the sequence tabellare is EUR 1,439.08 of EUR 2,878.15 from March 2026; no area allowance or RIA is attached to this profile."
+      "remediation": "2024 art. 27(7), PDF p. 42: half the sequence tabellare is EUR 1,439.08 of EUR 2,878.15 from March 2026; no area allowance or RIA is attached to this profile. The position step is inside the tabellare: at thirty years half of EUR 4,252.68 is EUR 2,126.34."
     },
     {
       "id": "suspension_pay_custody",
@@ -2055,9 +2057,10 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_thirteenth_dismissal_text.py::test_no_signed_forfeiture_for_research_and_technologists[universita-tecnologi-aran-TECNOLOGO-805.45]",
         "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_exit_text.py::test_thirteenth_is_the_technologist_tabular_month"
       ],
-      "remediation": "Sequence table A PDF p. 9 orders a thirteenth on the technologist tabellare; 2026 B2 PDF p. 22 sets EUR 2,878.15 from March. University 2008 art. 20(9) PDF p. 17 preserves accrued thirteenth ratei on a probation exit; no university-area allowance enters."
+      "remediation": "Sequence table A PDF p. 9 orders a thirteenth on the technologist tabellare; 2026 B2 PDF p. 22 sets EUR 2,878.15 from March. University 2008 art. 20(9) PDF p. 17 preserves accrued thirteenth ratei on a probation exit; no university-area allowance enters. Ratei stay due on a disciplinary dismissal: the sequence refers to no rule that takes them away (declared reading)."
     },
     {
       "id": "union_dues_delegated",

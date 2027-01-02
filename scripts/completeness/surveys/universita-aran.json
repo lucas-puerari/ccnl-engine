@@ -1652,6 +1652,17 @@
     },
     {
       "id": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "text": 3,
+      "page": 65,
+      "clause": "Art. 93(1)(g), retaining D.Lgs.C.P.S. 263/1946 art. 7(3)",
+      "quote": "la normativa vigente sulla 13.ma mensilità",
+      "requirement_ids": [
+        "thirteenth_month_disciplinary_exit"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
       "variant": "reduced_pay",
       "text": 3,
       "page": 65,

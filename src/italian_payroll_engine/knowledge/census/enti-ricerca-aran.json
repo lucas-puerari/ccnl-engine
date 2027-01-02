@@ -977,9 +977,13 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_fixed_term_bank_follows_the_agreed_term[None-bank3-notices3-enti-ricerca-aran-VI]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_fixed_term_bank_follows_the_agreed_term[end1-bank1-notices1-enti-ricerca-aran-VI]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_fixed_term_bank_follows_the_agreed_term[end2-bank2-notices2-enti-ricerca-aran-VI]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_part_time_scales_the_bank[enti-ricerca-aran-VI]",
         "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_research_daily_and_hourly_visit"
       ],
-      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
+      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer. The bank follows part-time hours (c. 7); six hourly hours are one sickness day (c. 4). Fixed terms: none under six agreed months, then 18 hours prorated on the days of the year; an undated term keeps 18 hours with a notice."
     },
     {
       "id": "paid_leave_personal_18_hours",
@@ -1147,6 +1151,7 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_tecnologi_perseo_text.py::test_enrolled_worker_and_employer_pay_one_percent_each[enti-ricerca-aran-VI-21.70]",
         "tests/unit/italian_payroll_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[enti-ricerca-aran-day0]"
       ],
       "remediation": "1% employee and 1% employer on TFR base match Art. 22. Exact CCNL pytest node collected (not run)."
@@ -1247,9 +1252,10 @@
       "calculation": "precautionary_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_scale_step_is_halved_and_only_ria_is_whole[enti-ricerca-aran-III-2476.16]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[enti-ricerca-aran-VIII-impiegato-36-1880.26]"
       ],
-      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 940.13; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
+      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 940.13; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified. The seniority band is inside the tabellare: level III from thirty years, half of EUR 4,832.32."
     },
     {
       "id": "precautionary_suspension_paid",
