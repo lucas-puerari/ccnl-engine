@@ -10026,7 +10026,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "a2bac0c1349830873d2d922e559a5e938dd4f12d53efe32c33446e25e7dcc812",
+    "source_hash": "f69d5b609d5fc68fee1bf46f366f94c4086144f5dfa5efbc5ba9973021dd45d8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -29575,12 +29575,11 @@
     },
     "higher_duties_by_role": {
       "sugar_industry": {
-        "minimum_allowances": [
-          "CONTINGENZA",
-          "EDR"
-        ],
+        "minimum_allowances": [],
         "exclude_seniority": true,
         "left_out": [
+          "CONTINGENZA",
+          "EDR",
           "IAR",
           "MANCATA_CONTRATTAZIONE",
           "sugar_production_premium"
@@ -29624,16 +29623,16 @@
               "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
               "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
             },
-            "page": "192-193,217",
+            "page": "191-192, 216",
             "section": "Sugar points 8 and 17(2)",
-            "quote": "differenza dei valori del premio di produzione fisso mensile relativo ai diversi livelli"
+            "quote": "differenza tra il minimo tabellare del livello superiore, e la retribuzione mensile di fatto percepita, esclusi gli aumenti periodici di anzianità [...] differenza dei valori del premio di produzione fisso mensile relativo ai diversi livelli"
           },
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-31T10:40:28Z",
             "verification_status": "unverified"
           },
-          "transformation": "Price every day of higher duties including replacement. Use the general minimum components and exclude earned seniority and any separately declared sugar_production_premium from actual pay. Add the positive difference of the fixed level premiums where the annex prints both rates; the positive premium difference is not absorbed by excess actual pay, a worker-favourable reading. The own-level premium itself is not created by this rule. Declare the section for ordinary higher duties with fixed premium eligibility; separate team replacement pay, shift weeks with at least three higher-duty days, and seasonal campaign premium eligibility are not inferred. Protected replacement does not count towards passage; record the actual promotion if the absence becomes permanent. The IAR and the element of Art. 51 bis are no part of the actual pay compared: they bear on the 13th, the 14th and the TFR alone (Art. 51 lett. D, p. 118) and on no institute (Art. 51 bis, p. 119), and the higher minimum does not hold them."
+          "transformation": "Price every day of higher duties including replacement. Compare tabular minima and exclude contingenza, EDR, earned seniority and any separately declared sugar_production_premium from actual pay. Individual merit remains in actual pay. Add the positive difference of the fixed level premiums where the annex prints both rates; the positive premium difference is not absorbed by excess actual pay, a worker-favourable reading. The own-level premium itself is not created by this rule. Declare the section for ordinary higher duties with fixed premium eligibility; separate team replacement pay, shift weeks with at least three higher-duty days, and seasonal campaign premium eligibility are not inferred. Protected replacement does not count towards passage; record the actual promotion if the absence becomes permanent. The IAR and the element of Art. 51 bis are no part of the actual pay compared: they bear on the 13th, the 14th and the TFR alone (Art. 51 lett. D, p. 118) and on no institute (Art. 51 bis, p. 119), and the higher minimum does not hold them."
         }
       },
       "oil_industry": {

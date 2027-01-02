@@ -1520,7 +1520,7 @@
       "variant": "sugar_difference",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Sugar Art. 27"
+        "section": "Sugar point 8 (replaces Art. 27)"
       },
       "discriminant": "sugar_difference",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.higher_duties_by_role.sugar_industry",
@@ -1529,9 +1529,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sugar_role_outside_the_sugar_industry_is_refused[None]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sugar_text.py::test_the_sugar_role_outside_the_sugar_industry_is_refused[carni]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[sugar-from-day-one]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[sugar-from-day-one]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[sugar-level-3-to-3a]"
       ],
-      "remediation": "Recheck the linked tests against sugar point 7 (PDF pp. 192-193) when the text changes. The IAR and the element of Art. 51 bis are out of the pay compared, a declared reading. The caller states both the role sugar_industry and the sub-sector saccarifero: one without the other is refused."
+      "remediation": "Recheck the tabular difference and the fixed-premium gap against Sugar point 8 (PDF pp. 191-192) and point 17(2) (PDF p. 216) when the text changes. Separate team and shift-week cases retain their own rows."
     },
     {
       "id": "higher_duties_sugar_turnist_week",

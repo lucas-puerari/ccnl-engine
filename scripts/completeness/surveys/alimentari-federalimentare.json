@@ -991,13 +991,13 @@
     {
       "id": "higher_duties",
       "variant": "sugar_difference",
-      "clause": "Sugar Art. 27",
+      "clause": "Sugar point 8 (replaces Art. 27)",
       "requirement_ids": [
         "higher_duties_sugar_difference"
       ],
       "text": 0,
-      "page": 192,
-      "quote": "un importo pari alla differenza tra il minimo"
+      "page": 191,
+      "quote": "differenza tra il minimo tabellare del livello superiore, e la retribuzione mensile di fatto percepita, esclusi gli aumenti periodici di anzianità"
     },
     {
       "id": "higher_duties",
