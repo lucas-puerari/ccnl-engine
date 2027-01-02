@@ -64,6 +64,6 @@ def mission_share(
         together give it back to the cent.
     """
     if hours > day_hours:
-        counted = hours.quantize(Decimal(1), ROUND_HALF_UP)
+        counted = hours.to_integral_value(ROUND_HALF_UP)
         band = money(band * counted / day_hours)
     return band / event.days

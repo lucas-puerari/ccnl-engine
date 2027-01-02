@@ -12,6 +12,7 @@ from italian_payroll_engine.absence.insured.public.child.handlers import (
 )
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
 from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent
 from tests.unit.italian_payroll_engine.absence.insured.public.builders import (
@@ -75,6 +76,7 @@ def test_only_days_before_the_birthday_and_within_the_allowance_are_paid(
     assert decision.source == _RULE.provenance.location
     assert decision.rule == PAID_BY_CLAUSE
     assert decision.amount == 0
+    assert decision.status is CalculationStatus.FINAL
     assert not effect.issues
     if is_paid:
         assert not effect.items
@@ -127,6 +129,10 @@ def test_an_unknown_family_fact_blocks_the_provisional_deduction(
         "absence",
         fact,
         True,
+    )
+    assert (issue.status, issue.cause) == (
+        CalculationStatus.INCOMPLETE,
+        IssueCause.FACT,
     )
     assert f"(AbsenceEvent.{fact})" in issue.message
 
