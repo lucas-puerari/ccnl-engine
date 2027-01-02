@@ -223,7 +223,13 @@
       "calculation": "src/italian_payroll_engine: compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[B]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[C]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[D]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[E]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[F]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -240,7 +246,13 @@
       "calculation": "src/italian_payroll_engine: compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[B]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[C]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[D]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[E]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[F]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -257,7 +269,13 @@
       "calculation": "src/italian_payroll_engine: compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[B]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[C]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[D]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[E]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_a_twelfth_of_the_table[F]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -275,7 +293,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_hourly_fixed_pay_quota",
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states[suspension]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -307,7 +325,9 @@
       "calculation": "src/italian_payroll_engine: probation_exit",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_an_end_in_the_trial"
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_an_end_in_the_trial[first-half]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_an_end_in_the_trial[first-month]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_an_end_in_the_trial[second-half]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -324,7 +344,7 @@
       "calculation": "src/italian_payroll_engine: higher_duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_the_duties_of_a_higher_level"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_the_duties_of_a_higher_level[quadro]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -341,7 +361,7 @@
       "calculation": "src/italian_payroll_engine: higher_duties",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_the_duties_of_a_higher_level"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_the_duties_of_a_higher_level[level-b]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -375,7 +395,7 @@
       "calculation": "src/italian_payroll_engine: bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states[bonus]"
       ],
       "remediation": "Art. 69, p. 142: the amount is set by the yearly agreement; the caller states it."
     },
@@ -486,7 +506,7 @@
       "calculation": "src/italian_payroll_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states[suspension]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -518,7 +538,7 @@
       "calculation": "src/italian_payroll_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states[suspension]"
       ],
       "remediation": "Art. 57, p. 134: no pay while the restriction lasts; the caller states the absence without pay."
     },
@@ -762,7 +782,7 @@
       "calculation": "src/italian_payroll_engine: fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_the_health_fund_of_the_company"
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_the_health_fund_of_the_company[ordinary-month]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -779,7 +799,9 @@
       "calculation": "src/italian_payroll_engine: fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_who_is_in_the_health_fund"
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_who_is_in_the_health_fund[apprentice]",
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_who_is_in_the_health_fund[fixed-term]",
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_who_is_in_the_health_fund[trial]"
       ],
       "remediation": "Art. 79 B III, p. 149 and annex 21, p. 223: permanent staff and apprentices after the trial; recheck at the next renewal."
     },
@@ -813,7 +835,7 @@
       "calculation": "src/italian_payroll_engine: fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_the_health_fund_of_the_company"
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_the_health_fund_of_the_company[unpaid-month]"
       ],
       "remediation": "Annex 21, p. 243: 17.60 euro due in a month without pay too."
     },
@@ -830,8 +852,8 @@
       "calculation": "src/italian_payroll_engine: maternity_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_poste_insured.py::test_maternity_is_integrated_to_the_whole_pay",
-        "tests/knowledge/italian_payroll_engine/absence/test_poste_insured.py::test_maternity_includes_only_unit_productivity_variable_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_insured.py::test_maternity_includes_only_unit_productivity_variable_pay",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_insured.py::test_maternity_is_integrated_to_the_whole_pay"
       ],
       "remediation": "Recheck 100% fixed and eligible unit productivity variable on amendment."
     },
@@ -848,7 +870,8 @@
       "calculation": "src/italian_payroll_engine: meal_benefit",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_twenty_meal_tickets"
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_twenty_meal_tickets[8-126.00]",
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_twenty_meal_tickets[9-134.00]"
       ],
       "remediation": "Art. 85 c. II: the same amount as c. I; the caller counts the days."
     },
@@ -865,7 +888,8 @@
       "calculation": "src/italian_payroll_engine: meal_benefit",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_twenty_meal_tickets"
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_twenty_meal_tickets[8-126.00]",
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_twenty_meal_tickets[9-134.00]"
       ],
       "remediation": "The caller counts the days with a ticket (PeriodFacts.meal_benefit_days); 7.10 euro from September 2027."
     },
@@ -897,7 +921,8 @@
       "calculation": "src/italian_payroll_engine: meal_benefit",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_twenty_meal_tickets"
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_twenty_meal_tickets[8-126.00]",
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_twenty_meal_tickets[9-134.00]"
       ],
       "remediation": "Art. 75 c. II, p. 146: two tickets, so the caller counts the day twice."
     },
@@ -914,7 +939,13 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[A1-34.53]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[A2-34.32]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[B-35.23]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[C-33.94]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[D-33.96]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[E-33.94]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[F-33.80]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -931,7 +962,13 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[A1-34.53]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[A2-34.32]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[B-35.23]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[C-33.94]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[D-33.96]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[E-33.94]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_holiday_text.py::test_six_hours_of_the_night[F-33.80]"
       ],
       "remediation": "The caller states the hours between 21 and 7 (art. 31, p. 87)."
     },
@@ -963,7 +1000,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_hours_of_a_full_time_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_hours_of_a_full_time_worker[call]"
       ],
       "remediation": "The caller states one hour when the call is shorter (art. 33 IV b, p. 89)."
     },
@@ -980,7 +1017,8 @@
       "calculation": "src/italian_payroll_engine: standby",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_the_days_on_call"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_the_days_on_call[week]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_the_days_on_call[weekdays]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -997,7 +1035,8 @@
       "calculation": "src/italian_payroll_engine: standby",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_the_days_on_call"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_the_days_on_call[saturday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_the_days_on_call[week]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1045,8 +1084,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_poste_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck at the next renewal."
@@ -1064,7 +1103,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_hours_of_a_full_time_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_hours_of_a_full_time_worker[call]"
       ],
       "remediation": "The caller states one hour when the call is shorter (art. 31 V, p. 86)."
     },
@@ -1096,7 +1135,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_hours_of_a_full_time_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_hours_of_a_full_time_worker[long-week]"
       ],
       "remediation": "DECLARED READING: the clause names no base, so the hour is that of the overtime, with the 13th and 14th."
     },
@@ -1445,7 +1484,8 @@
       "calculation": "src/italian_payroll_engine: insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_month_at_eighty_per_cent"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_month_at_eighty_per_cent[fifteen-days-left]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_month_at_eighty_per_cent[first-month]"
       ],
       "remediation": "The caller states the days already paid at 80% (topped_up_days_before)."
     },
@@ -1477,7 +1517,7 @@
       "calculation": "src/italian_payroll_engine: insured_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_month_at_eighty_per_cent"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_month_at_eighty_per_cent[used]"
       ],
       "remediation": "The measure of the law; recheck when the law changes."
     },
@@ -1494,7 +1534,8 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[elastic-more]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[elastic-moved]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1526,7 +1567,10 @@
       "calculation": "src/italian_payroll_engine: compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[elastic-more]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[elastic-moved]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[special-elastic]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[supplementary]"
       ],
       "remediation": "The caller states the hours that give the percentage of the letter of hire."
     },
@@ -1543,7 +1587,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[special-elastic]"
       ],
       "remediation": "The caller states the special clause as a role."
     },
@@ -1560,7 +1604,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[supplementary]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1577,7 +1621,10 @@
       "calculation": "src/italian_payroll_engine: compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker"
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[elastic-more]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[elastic-moved]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[special-elastic]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_part_time_hours_text.py::test_ten_hours_of_a_part_time_worker[supplementary]"
       ],
       "remediation": "Annex 4, pp. 171-172: for a vertical part-time the caller states the percentage of 30 days as weekly hours."
     },
@@ -1594,7 +1641,8 @@
       "calculation": "src/italian_payroll_engine: fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_the_pension_fund_of_a_member"
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_the_pension_fund_of_a_member[august]",
+        "tests/knowledge/italian_payroll_engine/fund/test_poste_funds_text.py::test_the_pension_fund_of_a_member[september]"
       ],
       "remediation": "2.5% from September 2026; recheck at the next renewal."
     },
@@ -1733,7 +1781,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_sickness_of_an_apprentice"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_sickness_of_an_apprentice[august]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_sickness_of_an_apprentice[september]"
       ],
       "remediation": "The 365 and 730 days are those of an apprenticeship of 36 months (art. 24, p. 69); a shorter one has fewer."
     },
@@ -1765,7 +1814,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_sickness_of_a_fixed_term"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_sickness_of_a_fixed_term[august]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_sickness_of_a_fixed_term[september]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1782,7 +1832,11 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits[1-False-100-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits[502-False-100-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits[503-False-0-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits[609-False-0-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits[610-False-0-True]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1814,7 +1868,9 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits[503-True-100-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits[730-True-100-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_fixed_pay_and_retention_limits[731-True-0-True]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1938,7 +1994,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_the_indemnity_of_eight_years"
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_the_indemnity_of_eight_years[death]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -1955,8 +2011,14 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_the_indemnity_of_eight_years",
-        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service"
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_the_indemnity_of_eight_years[death]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_the_indemnity_of_eight_years[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[d-long]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[d-middle]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[d-short]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[r-long]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[r-middle]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[r-short]"
       ],
       "remediation": "A dismissal for just cause has no notice: the caller states just_cause."
     },
@@ -2019,7 +2081,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_the_indemnity_of_eight_years"
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_the_indemnity_of_eight_years[dismissal]"
       ],
       "remediation": "Art. 81 c. I, p. 150: the indemnity of an ordinary dismissal."
     },
@@ -2036,7 +2098,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_the_indemnity_of_eight_years"
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_end_text.py::test_the_indemnity_of_eight_years[dismissal]"
       ],
       "remediation": "Art. 41 c. IV, p. 113: the indemnity of an ordinary dismissal."
     },
@@ -2070,7 +2132,12 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service"
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[d-long]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[d-middle]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[d-short]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[r-long]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[r-middle]",
+        "tests/knowledge/italian_payroll_engine/termination/test_poste_notice_text.py::test_the_months_by_service[r-short]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -2109,7 +2176,9 @@
       "calculation": "src/italian_payroll_engine: extra_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_the_thirteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_the_thirteenth[hired-on-18-july]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_the_thirteenth[quadro]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_pay_tables_text.py::test_the_thirteenth[whole-year]"
       ],
       "remediation": "Recheck at the next renewal."
     },
@@ -2349,7 +2418,7 @@
       "calculation": "src/italian_payroll_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states[unpaid-leave]"
       ],
       "remediation": "Art. 45 c. II, p. 123: the caller checks the three years."
     },
@@ -2366,7 +2435,7 @@
       "calculation": "src/italian_payroll_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states[unpaid-leave]"
       ],
       "remediation": "Art. 35 A, p. 93: no pay and no seniority; the caller checks the two years."
     },
@@ -2383,7 +2452,7 @@
       "calculation": "src/italian_payroll_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states[unpaid-leave]"
       ],
       "remediation": "Art. 34 c. XV, p. 92: the caller states the days without pay."
     },
@@ -2400,7 +2469,7 @@
       "calculation": "src/italian_payroll_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states[unpaid-leave]"
       ],
       "remediation": "Art. 41 c. III, p. 113: no pay and no seniority; the caller checks the sixteen months."
     },
@@ -2417,7 +2486,7 @@
       "calculation": "src/italian_payroll_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states"
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_duties_and_deductions_text.py::test_what_the_caller_states[unpaid-leave]"
       ],
       "remediation": "Art. 42 cc. IV-V, p. 116: the caller checks the eleven months."
     },
