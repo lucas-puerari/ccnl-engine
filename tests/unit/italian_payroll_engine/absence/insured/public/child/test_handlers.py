@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -16,11 +17,16 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent
 from tests.unit.italian_payroll_engine.absence.insured.public.builders import (
     BORN,
+    NURSING,
     PAID_BY_CLAUSE,
     WEEK,
     clause,
+    excluding,
     run_handler,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.absence.insured.public.models import EmployerPaidLeave
 
 _RULE = clause(PublicLeave.CHILD_SICKNESS, max_days=30, child_age_years=3)
 # The five elements of the Sanità nurse's monthly pay, each divided by 26.
@@ -158,3 +164,58 @@ def test_a_stated_hourly_rate_selects_the_plain_absence() -> None:
     assert item.amount == 2 * 10
     assert effect.figurative_pay == 0
     assert not effect.issues
+
+
+def _rule_without(code: str) -> EmployerPaidLeave:
+    return clause(
+        PublicLeave.CHILD_SICKNESS,
+        max_days=30,
+        child_age_years=3,
+        not_paid=excluding(code),
+    )
+
+
+def test_a_paid_day_leaves_out_the_allowance_not_paid() -> None:
+    """Two days of 88.40, rounded by element, lose 87.79 / 26 x 2 = 6.75."""
+    rule = _rule_without(NURSING)
+    effect = run_handler(handle_public_absence, _leave(BORN, 28, two_days=True), rule)
+
+    assert [(i.item_id, str(i.amount)) for i in effect.items] == [
+        ("evt0_abs", "176.79"),
+        ("evt0_own", "170.04"),
+    ]
+    assert [getattr(i, "absence_days", None) for i in effect.items] == [2, 2]
+    assert effect.tfr_delta == effect.figurative_pay == 0
+    assert effect.cover is DayCover.EMPLOYER
+    (decision,) = effect.decisions
+    assert (decision.capability, decision.reason_code, decision.rule) == (
+        "absence",
+        "public_employer_pays",
+        PAID_BY_CLAUSE,
+    )
+    assert decision.source == rule.provenance.location
+    assert decision.inputs["first_day"] == WEEK[0].isoformat()
+    assert decision.inputs["last_day"] == WEEK[1].isoformat()
+    assert not effect.issues
+
+
+def test_a_worker_without_the_allowance_loses_nothing() -> None:
+    """The decision alone, as in an agreement that leaves nothing out."""
+    event = _leave(BORN, 28)
+
+    effect = run_handler(handle_public_absence, event, _rule_without("risk"))
+
+    assert not effect.items
+    assert effect == run_handler(handle_public_absence, event, _RULE)
+
+
+def test_an_allowance_not_paid_needs_the_daily_quota() -> None:
+    """Without a quota its part of the day is not known: the run says so."""
+    effect = run_handler(
+        handle_public_absence, _leave(BORN, 28), _rule_without(NURSING), pay=None
+    )
+
+    assert not effect.items
+    assert [issue.code for issue in effect.issues] == [
+        "insured_absence_without_daily_quota"
+    ]

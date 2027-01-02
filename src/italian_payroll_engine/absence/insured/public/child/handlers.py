@@ -4,9 +4,10 @@ The agreements pay whole some days a year until a birthday of the child
 (Comparto Sanità 2022-2024 art. 44 c. 4: "fino al terzo anno di vita del
 bambino [...] trenta giorni per ciascun anno, computati complessivamente per
 entrambi i genitori, di assenza retribuita").  A leave within them takes
-nothing off the month.  Past them the leave of art. 47 D.Lgs. 151/2001 has no
-pay, and the credit and life insurance contributions are still due on the
-lost pay (INPS circ. 81/2015 par. 1.1, tipi servizio 63 and 64).
+nothing off the month but the allowances the clause does not pay.  Past them
+the leave of art. 47 D.Lgs. 151/2001 has no pay, and the credit and life
+insurance contributions are still due on the lost pay (INPS circ.
+81/2015 par. 1.1, tipi servizio 63 and 64).
 """
 
 from __future__ import annotations
@@ -16,7 +17,11 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.issue.rules import no_quota
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
-from italian_payroll_engine.absence.insured.public.rules import PublicPay
+from italian_payroll_engine.absence.insured.public.rules import (
+    PublicPay,
+    excluded_part,
+    paid_share,
+)
 from italian_payroll_engine.absence.insured.public.services import (
     EMPLOYER_PAYS,
     clause_unread,
@@ -30,6 +35,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.sickness.window.rules import months_after
 from italian_payroll_engine.working_time.handlers import _handle_absence
 
@@ -114,6 +120,33 @@ def _unpaid(
     return effect
 
 
+def _without_allowances(
+    event: AbsenceEvent,
+    ctx: _EventHandlerCtx,
+    terms: InsuredTerms,
+    clause: EmployerPaidLeave,
+) -> EventEffect | None:
+    """Return the effect of paid days that leave some allowances out.
+
+    Returns:
+        The deduction and what the administration pays of it; ``None`` for a
+        worker without those allowances, who loses nothing.
+    """
+    if clause.not_paid is None:
+        return None
+    if terms.pay is None:
+        return no_quota(_FEATURE)
+    if not excluded_part(terms.pay, clause):
+        return None
+    span = (event.days[0], event.days[-1])
+    units, deduction = terms.pay.taken(*span)
+    paid = money(deduction * paid_share(terms.pay, clause))
+    pay = PublicPay(units, deduction, paid, Decimal(len(event.days)))
+    return post_public_leave(
+        _FEATURE, pay, span, clause.provenance.location, terms, ctx
+    )
+
+
 def handle_public_absence(
     event: AbsenceEvent,
     ctx: _EventHandlerCtx,
@@ -124,7 +157,8 @@ def handle_public_absence(
 
     Returns:
         The decision alone for days the administration pays whole, their
-        deduction otherwise; that of :func:`._handle_absence` for another
+        deduction and pay when an allowance is not paid, their deduction
+        otherwise; that of :func:`._handle_absence` for another
         absence and for a rate the caller states.
 
     Raises:
@@ -146,6 +180,9 @@ def handle_public_absence(
         raise InvalidInputError(msg, field="AbsenceEvent.end_date", feature=_FEATURE)
     if not paid:
         return _unpaid(event, ctx, terms, clause)
+    less = _without_allowances(event, ctx, terms, clause)
+    if less is not None:
+        return less
     return EventEffect(
         decisions=[
             CalculationDecision(

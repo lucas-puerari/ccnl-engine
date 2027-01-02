@@ -25,7 +25,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | H052 | 562.729 | luglio&nbsp;2024 | 119 su 119 | 📝&nbsp;Bozza |
 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | H052 | 562.729 | luglio&nbsp;2024 | 169 su 169 | 🤖&nbsp;AI |
 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | H052 | 562.729 | luglio&nbsp;2024 | 167 su 167 | 🤖&nbsp;AI |
-| [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | S205 | 537.450 | ottobre&nbsp;2025 | 161 su 174 | 📝&nbsp;Bozza |
+| [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | S205 | 537.450 | ottobre&nbsp;2025 | 171 su 180 | 📝&nbsp;Bozza |
 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra)](logistica-trasporto-confetra.md) | I100 | 531.762 | dicembre&nbsp;2024 | 119 su 119 | 🤖&nbsp;AI |
 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | I100 | 531.762 | dicembre&nbsp;2024 | 151 su 151 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | C030 | 513.858 | novembre&nbsp;2024 | 203 su 203 | 🤖&nbsp;AI |

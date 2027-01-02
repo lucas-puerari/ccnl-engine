@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["EmployerPaidLeave", "PublicLeave"]
+__all__ = ["AllowancesNotPaid", "EmployerPaidLeave", "PublicLeave"]
 
 
 class PublicLeave(StrEnum):
@@ -41,6 +41,20 @@ _CAPPED = frozenset({
 })
 
 
+class AllowancesNotPaid(BaseModel):
+    """The allowances of the monthly pay a leave does not keep.
+
+    Attributes:
+        codes: Their codes in the agreement.
+        provenance: The words that leave them out.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    codes: tuple[str, ...] = Field(min_length=1)
+    provenance: RuleProvenance
+
+
 class EmployerPaidLeave(BaseModel):
     """What the administration pays in a leave.
 
@@ -56,6 +70,9 @@ class EmployerPaidLeave(BaseModel):
             so throughout.
         child_age_years: Birthday of the child the sickness of a child stops
             being paid on; ``None`` for the other leaves.
+        not_paid: Allowances out of the pay of ``share``; ``None`` when the
+            leave keeps them all.  The days at the share of the law are of
+            the whole pay.
         provenance: The clause.
     """
 
@@ -65,6 +82,7 @@ class EmployerPaidLeave(BaseModel):
     share: Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
     max_days: int | None = Field(default=None, ge=1)
     child_age_years: int | None = Field(default=None, ge=1)
+    not_paid: AllowancesNotPaid | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

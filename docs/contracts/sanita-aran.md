@@ -8,7 +8,7 @@
 | **Codice CNEL** | S205 |
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 161 su 174 |
+| **Clausole con risposta** | 171 su 180 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -71,7 +71,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 29 clausole, 14 calcolate"
+??? note "Paga base: 30 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo aumenti contrattuali | Art. 2 | non cambia la busta paga |
@@ -83,20 +83,21 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Conservazione della retribuzione | Art. 18 c. 4 | non cambia la busta paga |
     | Conservazione della retribuzione | Art. 20 c. 1 | non cambia la busta paga |
     | Conservazione della retribuzione | Art. 22 c. 13 | calcolata |
-    | Conservazione della retribuzione | Art. 23 c. 1 | non ancora calcolata |
+    | Conservazione della retribuzione | Art. 23 c. 1 | calcolata |
     | Conservazione della retribuzione | Art. 23 cc. 2-3 | non cambia la busta paga |
     | Conservazione della retribuzione | Art. 25 c. 9 | calcolata |
     | Conservazione della retribuzione | Art. 43 c. 2 | non cambia la busta paga |
     | Minimo tabellare | Art. 100 c. 1 | non cambia la busta paga |
-    | Minimo tabellare | Art. 16 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | non ancora calcolata |
+    | Minimo tabellare | Art. 16 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Minimo tabellare | Art. 26 c. 2 | non cambia la busta paga |
+    | Minimo tabellare | Art. 27 c. 18 | non cambia la busta paga |
     | Minimo tabellare | Art. 59 c. 3 | calcolata |
     | Minimo tabellare | Art. 59 c. 4 | calcolata |
+    | Minimo tabellare | Art. 61 c. 1 | non ancora calcolata |
     | Minimo tabellare | Art. 61-62 | calcolata |
     | Minimo tabellare | Art. 68 c. 7 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
     | Minimo tabellare | Art. 69 c. 4 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | non ancora calcolata |
     | Minimo tabellare | Art. 93-94 | calcolata |
-    | Minimo tabellare | Art. 94-95 | non cambia la busta paga |
     | Minimo tabellare | Art. 99 | non cambia la busta paga |
     | Minimo tabellare | Tabella 2a | calcolata |
     | Minimo tabellare | Tabella 2b | calcolata |
@@ -110,7 +111,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Scatti di anzianità | Art. 4 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Scatti di anzianità | Tabella E | non cambia la busta paga |
 
-??? note "Tredicesima, quattordicesima e premi: 8 clausole, 4 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 9 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 17 c. 2 d [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
@@ -119,14 +120,16 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Premio di risultato | Art. 72 c. 4 | non cambia la busta paga |
     | Premio di risultato | Art. 82 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
     | Tredicesima | Art. 25 c. 8 | calcolata |
+    | Tredicesima | Art. 44 c. 2 | non ancora calcolata |
     | Tredicesima | Art. 60 c. 4 | calcolata |
     | Tredicesima | Art. 98 c. 2 | non ancora calcolata |
 
-??? note "Orario, straordinari e turni: 18 clausole, 14 calcolate"
+??? note "Orario, straordinari e turni: 20 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di turno | Art. 38 c. 2, PDF p. 57 | non cambia la busta paga |
     | Indennità di turno | Art. 67 c. 2 | calcolata |
+    | Indennità di turno | Art. 67 cc. 2-4 e 7 | calcolata |
     | Lavoro notturno | Art. 67 c. 3 | calcolata |
     | Orario di lavoro | Art. 27 c. 1 | calcolata |
     | Orario di lavoro | Art. 27 c. 13 | non cambia la busta paga |
@@ -141,6 +144,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Straordinario | Art. 47(8), PDF p. 70; art. 106(4)(5), PDF p. 150 | calcolata |
     | Straordinario | Art. 48 c. 3 | non ancora calcolata |
     | Straordinario | Art. 48 cc. 1-3 | calcolata |
+    | Straordinario | Art. 59 c. 2 b | calcolata |
     | Straordinario | Artt. 5 c. 12 b e 13 c. 3 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
 
 ??? note "Domeniche e festività: 2 clausole, 1 calcolata"
@@ -197,25 +201,27 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Permessi per visite mediche | Art. 51 c. 1 f, h | calcolata |
     | Permessi per visite mediche | Art. 54 c. 1 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 5 calcolate"
+??? note "Maternità, paternità e famiglia: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo parentale | Art. 44 c. 2 | calcolata |
     | Congedo parentale | Art. 44 c. 3 | calcolata |
     | Congedo parentale | Art. 44 c. 4 | calcolata |
+    | Congedo parentale | Art. 44 cc. 2-4 | calcolata |
     | Congedo parentale | Art. 45 cc. 2-3 | calcolata |
     | Permessi legge 104 | Art. 39 c. 1 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 41 clausole, 33 calcolate"
+??? note "Indennità, trasferte e rimborsi: 42 clausole, 36 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di bilinguismo (2 clausole) | Art. 112 cc. 1-2 | calcolata, lettura da confermare |
+    | Indennità di bilinguismo | Art. 19 c. 1 g [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | non cambia la busta paga |
     | Indennità di funzione | Art. 15 | calcolata |
     | Indennità di polizia giudiziaria | Art. 111 c. 1 | calcolata |
     | Indennità di posizione | Art. 22 c. 1 lett. a | calcolata |
     | Indennità di posizione | Art. 22 c. 15 | non cambia la busta paga |
     | Indennità di posizione | Art. 22 c. 3 | calcolata |
-    | Indennità di posizione | Art. 22 cc. 11-12 | non ancora calcolata |
+    | Indennità di posizione | Art. 22 cc. 11-12 | calcolata |
     | Indennità di posizione | Art. 23 c. 5 | calcolata |
     | Indennità di posizione | Art. 23 c. 8 | calcolata |
     | Indennità di posizione | Art. 23 cc. 3-7 | calcolata |
@@ -223,9 +229,9 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Indennità di posizione | Art. 26 c. 8 | non cambia la busta paga |
     | Indennità di posizione | Art. 26 cc. 5-6 | calcolata |
     | Indennità di posizione | Art. 5 cc. 11-13 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
-    | Indennità di posizione | Art. 5 cc. 7-9 e Art. 6 cc. 8-10 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | non ancora calcolata |
+    | Indennità di posizione | Art. 5 cc. 7-9 e Art. 6 cc. 8-10 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Indennità di posizione | Art. 6 cc. 11-13 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
-    | Indennità di posizione | Artt. 36 c. 2 e 99 cc. 6-8 | non ancora calcolata |
+    | Indennità di posizione | Artt. 36 c. 2 e 99 cc. 6-8 | calcolata |
     | Indennità di pronto soccorso | Art. 107 c. 4 | non cambia la busta paga |
     | Indennità di pronto soccorso | Art. 69 c. 2 | non cambia la busta paga |
     | Indennità di qualifica (3 clausole) | Tabella K | calcolata |
@@ -258,7 +264,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     |---|---|---|
     | Assemblea sindacale retribuita | Art. 11 c. 1 | non cambia la busta paga |
     | Distacco sindacale | Art. 11 c. 1 | non cambia la busta paga |
-    | Distacco sindacale | Art. 11 c. 3 | non ancora calcolata |
+    | Distacco sindacale | Art. 11 c. 3 | non cambia la busta paga |
     | Distacco sindacale | Art. 11 c. 4 | non cambia la busta paga |
     | Sospensione disciplinare | Art. 67 cc. 1-3 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
     | Sospensione disciplinare | Art. 68 cc. 8-9 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
