@@ -61,7 +61,7 @@ def test_reduced_pay_rule_can_preserve_parental_ratei(*, preserve: bool) -> None
         reason="criminal_case_suspension",
         suspends_accrual=False,
     )
-    assert reduced_shares(ccnl, (_leave(before=None), suspension)) == (
+    assert reduced_shares(ccnl, (_leave(before=None), suspension), "ASSISTENTE") == (
         ({} if preserve else _june("0.8")) | {july: Decimal("0.5")}
     )
 
