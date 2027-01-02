@@ -140,6 +140,7 @@ def test_rotating_night_shift() -> None:
         (HolidayWorkKind.REST_DAY, date(2026, 3, 15), None, "51.79"),
         (HolidayWorkKind.HOLIDAY, _EASTER_MONDAY, "midweek_holiday_shift", "103.57"),
         (HolidayWorkKind.HOLIDAY, date(2026, 1, 6), "midweek_holiday_shift", "103.57"),
+        (HolidayWorkKind.HOLIDAY, date(2026, 3, 8), "festive_day_shift", "31.07"),
     ],
     ids=[
         "ordinary",
@@ -148,12 +149,17 @@ def test_rotating_night_shift() -> None:
         "rest-day",
         "midweek-shift",
         "midweek-shift-predecessor",
+        "sunday-day-shift",
     ],
 )
 def test_holiday_and_rest_day_premiums(
     kind: HolidayWorkKind, day: date, service: str | None, amount: str
 ) -> None:
-    """Pay only the applicable percentage on 8 ordinary hours; no rateo."""
+    """Pay only the applicable percentage on 8 ordinary hours; no rateo.
+
+    Art. 25(5)(b), p. 36: a rostered Sunday day shift is "festivo", 30% and
+    not the 10% of letter (a): 12.94635 x 8 x 30% = 31.07.
+    """
     assert _pay(
         HolidayWorkEvent(day, hours=Decimal(8), kind=kind, service=service)
     ) == Decimal(amount)

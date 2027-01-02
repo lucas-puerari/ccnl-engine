@@ -145,6 +145,42 @@ def test_fixed_term_preserves_first_two_months_within_the_paid_period(
     assert not any(i.code == "sickness_fixed_term_proportion" for i in result.issues)
 
 
+@pytest.mark.parametrize(
+    ("worked", "first_day", "payment"),
+    [(360, 210, "1846.52"), (360, 301, "1025.85"), (180, 181, None)],
+    ids=["nine-tenths", "half", "past-the-days-worked"],
+)
+def test_fixed_term_is_paid_for_the_days_worked_up_to_eighteen_months(
+    worked: int, first_day: int, payment: str | None
+) -> None:
+    """Art. 52(1)(b2-b3), p. 71: the ceiling is Art. 36(1), eighteen months.
+
+    360 days worked in the year before pay 360 days: 360 x 9/18 = 180 in
+    full, 360 x 3/18 = 60 at 90% (181-240), 360 x 6/18 = 120 at 50%
+    (241-360). All March sick, days 210-240: 2,051.69 x .9 = 1,846.52;
+    days 301-331: 2,051.69 x .5 = 1,025.85. With 180 days worked D.L.
+    463/1983 art. 5 ends the pay on day 180.
+    """
+    march = date(2026, 3, 1)
+    result = commercio_run(
+        SicknessEpisode(
+            "term",
+            march - timedelta(days=first_day - 1),
+            date(2026, 3, 31),
+            prior_worked_days=worked,
+        ),
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        category=WorkerCategory.IMPIEGATO,
+        contract_type=FixedTerm(term_ends_on=date(2026, 12, 31)),
+        employment_period=EmploymentPeriod(date(2024, 3, 1), None),
+    )
+    assert _amounts(result, "absence_deduction") == [Decimal("2051.69")]
+    assert _amounts(result, "sickness_item") == (
+        [] if payment is None else [Decimal(payment)]
+    )
+
+
 def test_hourly_visit_keeps_the_compartment_allowance() -> None:
     """A two-hour visit spends the last two hours and cuts no monthly pay."""
     result = _run(MedicalVisitEvent(_MARCH, hours=Decimal(2), used_hours=Decimal(16)))

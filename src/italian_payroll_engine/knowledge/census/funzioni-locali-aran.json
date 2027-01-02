@@ -1877,14 +1877,15 @@
         "section": "Art. 25(1-2)"
       },
       "discriminant": "rotating",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands read by working_time/supplement/bands/rules.py; test the monthly rotation eligibility of Art. 25(2)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands, the 30% of the festive day shift with the service festive_day_shift, read by working_time/supplement/bands/rules.py; test the monthly rotation eligibility of Art. 25(2)",
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[sunday-day-shift]",
         "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_day_shift",
         "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_night_shift"
       ],
-      "remediation": "Use ShiftWorkEvent only for approved hours in the monthly rotation; an ordinary night or holiday is not a rotating shift."
+      "remediation": "Use ShiftWorkEvent only for approved hours in the monthly rotation; an ordinary night or holiday is not a rotating shift. A rostered day shift on a Sunday is a HolidayWorkEvent with service festive_day_shift, in place of the ShiftWorkEvent DAY."
     },
     {
       "id": "sickness_final_six_months",
@@ -1934,10 +1935,13 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_is_paid_for_the_days_worked_up_to_eighteen_months[half]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_is_paid_for_the_days_worked_up_to_eighteen_months[nine-tenths]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_is_paid_for_the_days_worked_up_to_eighteen_months[past-the-days-worked]",
         "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_preserves_first_two_months_within_the_paid_period[full-pay-floor]",
         "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_preserves_first_two_months_within_the_paid_period[term-expiry]"
       ],
-      "remediation": "Scale the fixed-term pay bands to payable days, preserve the first two calendar months at full rate and stop protection at the term."
+      "remediation": "State the days worked in the twelve months before the illness: they set the paid period, never above the eighteen months of Art. 36(1). Scale the pay bands to it, keep the first two calendar months at full rate and stop at the term."
     },
     {
       "id": "sickness_lifesaving",

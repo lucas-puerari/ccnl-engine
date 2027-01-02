@@ -1716,7 +1716,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "12960ce7f1382a4b2f5c1ac4c712b3b38df950225764dbbd310e6fda4011fd09",
+    "source_hash": "d01e290b971d69a03754cee56d55d31481acb1da09b81065efbcc042fe96d7c3",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2050,6 +2050,46 @@
               "effective_from": "2026-02-24"
             },
             "note": "The same rate applied from 17 November 2022 under 2019-2021 Art. 30 c. 5(d), PDF p. 42: 'turno festivo infrasettimanale: maggiorazione oraria del 100%'. Art. 25 c. 10 (PDF p. 37) replaces that article without changing the rate. State an actual public holiday shift via HolidayWorkEvent service midweek_holiday_shift. It earns one premium, not an ordinary holiday premium on top. If a midnight segment meets both c. 5(c) and c. 5(d), use 100% on the midweek holiday hours, EUR 51.78 more after rounding than 50% for eight Istruttore hours. Art. 7 c. 4(ac) may supply a local alternative."
+          }
+        },
+        {
+          "code": "FESTIVE_DAY_SHIFT",
+          "description": "Scheduled day shift (06:00-22:00) worked on a Sunday or another festive day that is not a midweek holiday",
+          "work": "holiday",
+          "service": "festive_day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-17",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2022-2024",
+                "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23",
+                "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+              },
+              "page": "36",
+              "section": "Art. 25 c. 5(b)",
+              "quote": "b) turno notturno o festivo: maggiorazione oraria del 30% della retribuzione di cui\nall’art. 74, comma 2, lett. c) del CCNL 16.11.2022;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-24"
+            },
+            "note": "The same rate applied from 17 November 2022 under 2019-2021 Art. 30 c. 5(b), PDF p. 42. Letter (d) pays the midweek holiday shift apart, at 100%, so the festive shift of letter (b) is that of a Sunday. State it with HolidayWorkEvent kind HOLIDAY and service festive_day_shift, in place of the ShiftWorkEvent DAY of the same hours, which pays the 10% of letter (a): eight hours of an Istruttore in March 2026 earn EUR 31.07, not 10.36."
           }
         },
         {
@@ -2783,7 +2823,7 @@
         "fixed_term_paid_period": {
           "reference_days": 540,
           "minimum_days": 30,
-          "maximum_days": 180,
+          "maximum_days": 540,
           "full_under_months": 2,
           "initial_full_pay_floor": true,
           "term_caps_protection": true,
@@ -2800,16 +2840,17 @@
               },
               "page": "71",
               "section": "Art. 52(1)(b)(1-4)",
-              "quote": "In ogni caso, nei primi due mesi di assenza è corrisposto il trattamento\n  economico in misura intera;"
+              "quote": "nel limite massimo retribuito di cui all’art. 36 (Assenze per\nmalattia), comma 1;"
             },
             "extraction": {
               "method": "ai",
-              "model": "gpt-6.2-sol",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:00:00Z",
               "verification_status": "unverified",
-              "extraction_timestamp": "2026-12-31T09:41:06+00:00",
               "effective_from": "2026-02-24"
             },
-            "transformation": "Scale ordinary 270/90/180 tiers to statutory payable days, not contract length; the first two calendar months are paid at 100% within the paid period, including for a longer certificate. A contractual 100 paid days would give 50 full days by ratio alone; for a January 11 start the floor keeps nine further days at 100%, worth up to EUR 71.01 more at the March daily quota before weekends. Job protection is no longer than the term or ordinary comporto. A later actual exit stops pay even if the certificate continues."
+            "transformation": "Pay lasts as many days as the worker was active in the twelve months before the illness, at least 30 (D.L. 463/1983 art. 5 cc. 1 and 3), and never beyond the ceiling the clause names: 'Art. 36 (Assenze per malattia), comma 1' (PDF p. 50) is 'un periodo di diciotto mesi', 540 days. The 180-day ceiling of INPS sick pay is in neither text: the clause names its own maximum. The days worked in twelve months are at most 366, so that count, not 540, ends the pay. Scale the ordinary 270/90/180 tiers to the payable days, not to the contract length: 360 days give 180 at 100%, 60 at 90% and 120 at 50%. The first two calendar months are paid at 100% within the paid period, including for a longer certificate. Job protection is no longer than the term or the ordinary comporto. A later actual exit stops pay even if the certificate continues.",
+            "note": "Same wording in 2019-2021 Art. 61(1)(b), which Art. 52 replaces."
           }
         }
       },
