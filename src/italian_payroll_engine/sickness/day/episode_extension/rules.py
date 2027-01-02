@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 from decimal import Decimal
 
 from italian_payroll_engine.sickness.comporto.models import ComportoWindow
@@ -53,6 +54,29 @@ def disability_limit(ordinary: int, disabled: bool | None, days: int | None) -> 
         The extended days if applicable, otherwise the ordinary limit.
     """
     return days if disabled and days is not None else ordinary
+
+
+def disability_days(
+    rules: SicknessRules, months: int, started_on: date, ordinary: int
+) -> int | None:
+    """Return the comporto of a certified disabled worker.
+
+    Args:
+        rules: The sickness rules of the worker.
+        months: Completed months of seniority on the first day of the illness.
+        started_on: First day of the illness.
+        ordinary: Comporto of the other workers.
+
+    Returns:
+        The one number of days of the CCNL, else ``ordinary`` with the days its
+        extension adds to each comporto (Tessile-moda artigianato art. 98: 90
+        more than the nine or the twelve months); ``None`` without either.  An
+        extension by episode, with ``protected_days``, adds none here.
+    """
+    rule = rules.disability_extension
+    if rule is None or rule.protected_days is not None:
+        return rules.disabled_comporto_days
+    return ordinary + rule.extra_days(months, started_on)
 
 
 def short_band_gross(

@@ -15,7 +15,10 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.intermittent.rules import intermittent_clause
+from italian_payroll_engine.compensation.intermittent.rules import (
+    intermittent_clause,
+    yearly_payments,
+)
 from italian_payroll_engine.compensation.service_percentage.policies import (
     service_percentage,
 )
@@ -25,6 +28,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
 from italian_payroll_engine.employment.full_time.rules import (
+    is_vertical,
     part_time_ratio,
 )
 from italian_payroll_engine.leave.accrual.rules import accrue_month
@@ -57,7 +61,10 @@ from italian_payroll_engine.leave.settlement.models import (
 )
 from italian_payroll_engine.leave.settlement.rounding.rules import rounded_ferie
 from italian_payroll_engine.leave.settlement.services import settle_leave
-from italian_payroll_engine.leave.settlement.valuation.services import _settlement_terms
+from italian_payroll_engine.leave.settlement.valuation.services import (
+    _settlement_terms,
+    bank_hour,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.leave.usage.services import _taken
 from italian_payroll_engine.pay_item.rounding.policies import money
@@ -104,7 +111,10 @@ def leave_terms(ctx: RunContext) -> LeaveTerms:
     spec = service_percentage(ccnl, request.roles, request.level_code)
     apart = frozenset() if spec is None else frozenset({LeaveBucket.GIORNATE_PERMESSO})
     paid = intermittent_clause(ccnl, request.roles) is not None
-    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, part, apart, paid)
+    vertical = is_vertical(request.work_pattern, request.full_time_week_days)
+    return LeaveTerms(
+        leave_rules(ctx), bands.ruleset, bands.version, part, apart, paid, vertical
+    )
 
 
 def run_leave(
@@ -261,6 +271,13 @@ def _deadline_payout(
             base,
             monthly_pay=money(base.monthly_pay + year_end_change(year)),
         )
+    if deadline.extra_months:
+        payments = yearly_payments(ctx.contract.ccnl, ctx.contract.tctx.competence)
+        base = replace(
+            base,
+            monthly_pay=money(base.monthly_pay * payments / 12),
+            outside_tfr=money(base.outside_tfr * payments / 12),
+        )
     settlement = settle_leave(lapsed, base)
     return replace(
         settlement, account=account.with_balances(*settlement.account.balances)
@@ -290,7 +307,11 @@ def _bank_payout(
     if ctx.run_kind is not RunKind.REGULAR:
         return None
     now = _settlement_terms(ctx, terms)
-    then = replace(now, monthly_pay=money(now.monthly_pay + change))
+    then = replace(
+        now,
+        monthly_pay=money(now.monthly_pay + change),
+        hour_bases=bank_hour(ctx, account, terms.rules),
+    )
     employer = ctx.request.employer
     return bank_payout(
         account,

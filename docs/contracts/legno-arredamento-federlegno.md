@@ -8,7 +8,7 @@
 | **Codice CNEL** | F051 |
 | **Ultimo rinnovo** | 3 settembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 38 su 268 |
+| **Clausole con risposta** | 244 su 269 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -95,279 +95,275 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 29 clausole, 8 calcolate"
+??? note "Paga base: 29 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aumento dei minimi retributivi | Trattamento economico | non ancora calcolata |
-    | Aumento dei minimi tabellari | Aumenti retributivi, PDF p. 46 | non ancora calcolata |
-    | Elemento di garanzia retributiva (2 clausole) | Art. 39.2 | non ancora calcolata |
-    | Elemento perequativo | Art. 39 | non ancora calcolata |
+    | Aumento dei minimi retributivi | Trattamento economico | non cambia la busta paga |
+    | Aumento dei minimi tabellari | Aumenti retributivi, PDF p. 46 | non cambia la busta paga |
+    | Elemento di garanzia retributiva | Art. 39.2 | calcolata |
+    | Elemento di garanzia retributiva | Art. 39.2 | non cambia la busta paga |
+    | Elemento perequativo | Art. 39 | non cambia la busta paga |
     | Interessi per ritardo della paga | Art. 37 | non ancora calcolata |
-    | Minimi tabellari 2017 | Aumenti retributivi, tabella, PDF p. 47 | non ancora calcolata |
-    | Minimo tabellare | Art. 112 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 112 | non ancora calcolata |
-    | Minimo tabellare | Art. 22 | non ancora calcolata |
-    | Minimo tabellare | Art. 35 | non ancora calcolata |
-    | Minimo tabellare | Art. 37 | non ancora calcolata |
-    | Minimo tabellare | Art. 65 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 65 | non ancora calcolata |
-    | Minimo tabellare | Art. 84 | non ancora calcolata |
-    | Minimo tabellare | Art. 96 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 96 | non ancora calcolata |
-    | Minimo tabellare | Minimi dal 01-01-2025 | calcolata, lettura da confermare |
-    | Minimo tabellare | Minimi dal 01-09-2026 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
+    | Minimi tabellari 2017 | Aumenti retributivi, tabella, PDF p. 47 | non cambia la busta paga |
+    | Minimo tabellare (2 clausole) | Art. 112 | calcolata |
+    | Minimo tabellare | Art. 22 | calcolata |
+    | Minimo tabellare | Art. 35 | calcolata |
+    | Minimo tabellare | Art. 37 | calcolata |
+    | Minimo tabellare (2 clausole) | Art. 65 | calcolata |
+    | Minimo tabellare | Art. 84 | non cambia la busta paga |
+    | Minimo tabellare (2 clausole) | Art. 96 | calcolata |
+    | Minimo tabellare | Minimi dal 01-01-2025 | calcolata |
+    | Minimo tabellare | Minimi dal 01-09-2026 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Minimo tabellare | Parte VIII, Art. 2 | non ancora calcolata |
-    | Minimo tabellare | Trattamento economico [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
-    | Minimo tabellare | Trattamento economico [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare (2 clausole) | Trattamento economico [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Retribuzione a cottimo | Art. 69 | calcolata |
     | Retribuzione a cottimo | Art. 69 | non ancora calcolata |
-    | Retribuzione a cottimo (2 clausole) | Parte VIII, Art. 3 | non ancora calcolata |
-    | Retribuzione in lavoro agile | Lavoro agile | non ancora calcolata |
-    | Retribuzione in telelavoro | Telelavoro | non ancora calcolata |
-    | Retribuzione nel periodo di prova | Art. 101 | non ancora calcolata |
+    | Retribuzione a cottimo | Parte VIII, Art. 3 | calcolata |
+    | Retribuzione a cottimo | Parte VIII, Art. 3 | non ancora calcolata |
+    | Retribuzione in lavoro agile | Lavoro agile | non cambia la busta paga |
+    | Retribuzione in telelavoro | Telelavoro | non cambia la busta paga |
+    | Retribuzione nel periodo di prova | Art. 101 | calcolata |
 
-??? note "Scatti e premi di anzianità: 7 clausole, 4 calcolate"
+??? note "Scatti e premi di anzianità: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità (2 clausole) | Art. 40 | calcolata, lettura da confermare |
-    | Scatti di anzianità (2 clausole) | Art. 40 | non ancora calcolata |
-    | Scatti di anzianità | Art. 40 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
-    | Scatti di anzianità | Art. 40 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Scatti di anzianità | Parte VII | calcolata, lettura da confermare |
+    | Scatti di anzianità (2 clausole) | Art. 40 | calcolata |
+    | Scatti di anzianità | Art. 40 | non ancora calcolata |
+    | Scatti di anzianità | Art. 40 | non cambia la busta paga |
+    | Scatti di anzianità (2 clausole) | Art. 40 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Scatti di anzianità | Parte VII | calcolata |
 
-??? note "Inquadramento e apprendistato: 33 clausole, 7 calcolate"
+??? note "Inquadramento e apprendistato: 33 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Anzianità pregressa degli apprendisti | Apprendistato, norma generale, PDF p. 31 | non ancora calcolata |
+    | Anzianità pregressa degli apprendisti | Apprendistato, norma generale, PDF p. 31 | calcolata |
     | Apprendistato | Apprendistato, norma generale | calcolata |
-    | Apprendistato | Art. 121 | non ancora calcolata |
-    | Apprendistato (2 clausole) | Art. 122 | non ancora calcolata |
-    | Apprendistato | Art. 129 | non ancora calcolata |
-    | Apprendistato (2 clausole) | Parte VII | non ancora calcolata |
-    | Apprendistato professionalizzante | Part VII | non ancora calcolata |
-    | Categoria di inquadramento (5 clausole) | Art. 15 | non ancora calcolata |
+    | Apprendistato | Art. 121 | non cambia la busta paga |
+    | Apprendistato (2 clausole) | Art. 122 | non cambia la busta paga |
+    | Apprendistato | Art. 129 | non cambia la busta paga |
+    | Apprendistato | Parte VII | calcolata |
+    | Apprendistato | Parte VII | non ancora calcolata |
+    | Apprendistato professionalizzante | Part VII | calcolata |
+    | Categoria di inquadramento (5 clausole) | Art. 15 | non cambia la busta paga |
     | Categoria di inquadramento | Art. 15 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Categoria di inquadramento | Art. 15, area esecutiva | non ancora calcolata |
-    | Categoria di inquadramento | Art. 15, area specialistica | non ancora calcolata |
-    | Categoria di inquadramento | Art. 15, tabella 1 | non ancora calcolata |
-    | Categoria di inquadramento | Art. 15, tabella 2 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 15, area esecutiva | non cambia la busta paga |
+    | Categoria di inquadramento | Art. 15, area specialistica | non cambia la busta paga |
+    | Categoria di inquadramento | Art. 15, tabella 1 | non cambia la busta paga |
+    | Categoria di inquadramento | Art. 15, tabella 2 | non cambia la busta paga |
     | Categoria di inquadramento | Art. 17 | calcolata |
-    | Categoria di inquadramento | Art. 30.3 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Categoria di inquadramento (2 clausole) | Parte VIII, Art. 2 | non ancora calcolata |
-    | Formazione retribuita | Art. 8.7 | non ancora calcolata |
-    | Formazione retribuita | Parte VII | non ancora calcolata |
-    | Formazione retribuita apprendisti | Part VII | non ancora calcolata |
+    | Categoria di inquadramento | Art. 30.3 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
+    | Categoria di inquadramento (2 clausole) | Parte VIII, Art. 2 | non cambia la busta paga |
+    | Formazione retribuita | Art. 8.7 | non cambia la busta paga |
+    | Formazione retribuita | Parte VII | non cambia la busta paga |
+    | Formazione retribuita apprendisti | Part VII | non cambia la busta paga |
     | Mansioni superiori | Art. 102 | calcolata |
     | Mansioni superiori (2 clausole) | Art. 68 | calcolata |
     | Mansioni superiori | Art. 86 | calcolata |
     | Progressione dell'apprendista professionalizzante | Part VII | calcolata |
     | Retribuzione apprendistato di alta formazione | Apprendistato di alta formazione e ricerca, PDF p. 45 | non ancora calcolata |
-    | Retribuzione apprendistato per qualifica | Apprendistato per la qualifica e il diploma professionale, PDF p. 40 | non ancora calcolata |
+    | Retribuzione apprendistato per qualifica | Apprendistato per la qualifica e il diploma professionale, PDF p. 40 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 6 clausole, 3 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio di risultato | Art. 39 | non ancora calcolata |
-    | Premio risultato escluso dal TFR | Art. 39 | non ancora calcolata |
-    | Tredicesima | Art. 123 | non ancora calcolata |
-    | Tredicesima (2 clausole) | Art. 36 | calcolata, lettura da confermare |
+    | Premio di risultato | Art. 39 | calcolata |
+    | Premio risultato escluso dal TFR | Art. 39 | calcolata |
+    | Tredicesima | Art. 123 | calcolata |
+    | Tredicesima (2 clausole) | Art. 36 | calcolata |
+    | Una tantum | Trattamento economico | non ancora calcolata |
     | Una tantum dicembre 2026 | Trattamento economico [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
 
-??? note "Orario, straordinari e turni: 35 clausole, 7 calcolate"
+??? note "Orario, straordinari e turni: 35 clausole, 23 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Banca ore | Art. 25 | non ancora calcolata |
-    | Lavoro a turni (3 clausole) | Art. 26 | non ancora calcolata |
-    | Lavoro notturno (2 clausole) | Art. 27 | non ancora calcolata |
-    | Lavoro notturno | Art. 27, tabella [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
-    | Liquidazione della banca ore | Art. 25 | non ancora calcolata |
-    | Maggiorazioni per flessibilità oraria (2 clausole) | Art. 19 | non ancora calcolata |
-    | Maggiorazioni turni notturni e festivi | Art. 26 | calcolata, lettura da confermare |
-    | Orario di lavoro | Art. 18 | non ancora calcolata |
-    | Orario di lavoro | Art. 22 | non ancora calcolata |
-    | Orario flessibile (2 clausole) | Art. 19 | non ancora calcolata |
+    | Banca ore | Art. 25 | calcolata |
+    | Lavoro a turni (3 clausole) | Art. 26 | calcolata |
+    | Lavoro notturno | Art. 27 | calcolata |
+    | Lavoro notturno | Art. 27 | non cambia la busta paga |
+    | Lavoro notturno | Art. 27, tabella [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Liquidazione della banca ore | Art. 25 | calcolata |
+    | Maggiorazioni per flessibilità oraria (2 clausole) | Art. 19 | calcolata |
+    | Maggiorazioni turni notturni e festivi | Art. 26 | calcolata |
+    | Orario di lavoro | Art. 18 | calcolata |
+    | Orario di lavoro | Art. 22 | calcolata |
+    | Orario flessibile (2 clausole) | Art. 19 | non cambia la busta paga |
     | Pausa pasto nei turni | Art. 26 | non ancora calcolata |
-    | Pausa retribuita (2 clausole) | Art. 26 | non ancora calcolata |
-    | Retribuzione per fermo breve | Art. 105 | non ancora calcolata |
-    | Retribuzione per fermo breve | Art. 67 | non ancora calcolata |
-    | Retribuzione per fermo breve | Art. 88 | non ancora calcolata |
-    | Soglia di flessibilità per straordinari | Art. 19 | non ancora calcolata |
-    | Straordinario | Art. 18 | non ancora calcolata |
-    | Straordinario | Art. 22 | non ancora calcolata |
-    | Straordinario | Art. 27 | calcolata, lettura da confermare |
-    | Straordinario (3 clausole) | Art. 27 | non ancora calcolata |
-    | Straordinario (2 clausole) | Art. 27 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Pausa retribuita | Art. 26 | non ancora calcolata |
+    | Pausa retribuita | Art. 26 | non cambia la busta paga |
+    | Retribuzione per fermo breve | Art. 105 | non cambia la busta paga |
+    | Retribuzione per fermo breve | Art. 67 | non cambia la busta paga |
+    | Retribuzione per fermo breve | Art. 88 | non cambia la busta paga |
+    | Soglia di flessibilità per straordinari | Art. 19 | calcolata |
+    | Straordinario | Art. 18 | non cambia la busta paga |
+    | Straordinario | Art. 22 | calcolata |
+    | Straordinario (4 clausole) | Art. 27 | calcolata |
+    | Straordinario | Art. 27 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Straordinario | Art. 27 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
     | Straordinario | Art. 27, PDF pp. 18-20 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
-    | Straordinario (2 clausole) | Art. 27, tabella [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
-    | Straordinario festivo notturno | Art. 27 | calcolata, lettura da confermare |
+    | Straordinario (2 clausole) | Art. 27, tabella [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Straordinario festivo notturno | Art. 27 | calcolata |
     | Straordinario per ore non recuperate | Art. 19 | non ancora calcolata |
 
-??? note "Domeniche e festività: 7 clausole, 3 calcolate"
+??? note "Domeniche e festività: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività | Art. 23 | calcolata |
-    | Domeniche e festività | Art. 23 | non ancora calcolata |
-    | Domeniche e festività | Art. 24 | non ancora calcolata |
-    | Domeniche e festività | Art. 27 | non ancora calcolata |
-    | Domeniche e festività | Art. 27, tabella [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
-    | Festività del 4 novembre | Art. 20 | non ancora calcolata |
+    | Domeniche e festività | Art. 23 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 24 | calcolata |
+    | Domeniche e festività | Art. 27 | calcolata |
+    | Domeniche e festività | Art. 27, tabella [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Festività del 4 novembre | Art. 20 | calcolata |
     | Lavoro domenicale | Art. 27, PDF p. 18 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 25 clausole, 2 calcolate"
+??? note "Ferie, permessi e congedi: 25 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedi familiari e formativi | Art. 33 | non ancora calcolata |
-    | Congedo per vittime di violenza (2 clausole) | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Congedi familiari e formativi | Art. 33 | non cambia la busta paga |
+    | Congedo per vittime di violenza (2 clausole) | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Ferie | Art. 124 | non ancora calcolata |
-    | Ferie (2 clausole) | Art. 32 | calcolata, lettura da confermare |
-    | Ferie | Art. 32 | non ancora calcolata |
-    | Ferie | Art. 49 | non ancora calcolata |
-    | Permessi RLS (2 clausole) | Art. 8.2.1 | non ancora calcolata |
-    | Permessi RLS | Art. 8.2.1 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Permessi ROL aggiuntivi | Art. 20 | non ancora calcolata |
-    | Permessi assemblea Fondo Arco | Art. 57 | non ancora calcolata |
-    | Permessi retribuiti | Art. 20 | non ancora calcolata |
-    | Permessi retribuiti (2 clausole) | Art. 21 | non ancora calcolata |
-    | Permessi retribuiti | Art. 28 | non ancora calcolata |
+    | Ferie (3 clausole) | Art. 32 | calcolata |
+    | Ferie | Art. 49 | non cambia la busta paga |
+    | Permessi RLS (2 clausole) | Art. 8.2.1 | non cambia la busta paga |
+    | Permessi RLS | Art. 8.2.1 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
+    | Permessi ROL aggiuntivi | Art. 20 | calcolata |
+    | Permessi assemblea Fondo Arco | Art. 57 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 20 | calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 21 | calcolata |
+    | Permessi retribuiti | Art. 28 | calcolata |
     | Permessi retribuiti | Parte VIII, Art. 4 | non ancora calcolata |
-    | Permessi retribuiti RLS | Art. 8.2.1 | non ancora calcolata |
-    | Permessi retribuiti per lutto | Art. 33 | non ancora calcolata |
-    | Permessi retribuiti per studio | Art. 45 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 3.6 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 4 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 57 | non ancora calcolata |
-    | Permessi sindacali retribuiti | Art. 57 bis [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Permessi retribuiti RLS | Art. 8.2.1 | non cambia la busta paga |
+    | Permessi retribuiti per lutto | Art. 33 | non cambia la busta paga |
+    | Permessi retribuiti per studio | Art. 45 | calcolata |
+    | Permessi sindacali retribuiti | Art. 3.6 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 4 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 57 | non cambia la busta paga |
+    | Permessi sindacali retribuiti | Art. 57 bis [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 40 clausole, 19 calcolate"
+??? note "Malattia e infortunio: 40 clausole, 35 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita per malattia | Art. 76 | non ancora calcolata |
-    | Carenza malattia | Art. 76 | calcolata, lettura da confermare |
-    | Comporto di malattia a termine | Art. 30 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 110 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 110 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 128 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 75 | calcolata, lettura da confermare |
-    | Infortunio sul lavoro | Art. 75 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 75 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
-    | Infortunio sul lavoro | Art. 75 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
-    | Infortunio sul lavoro | Art. 94 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 94 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Aspettativa non retribuita per malattia | Art. 76 | non cambia la busta paga |
+    | Carenza malattia | Art. 76 | calcolata |
+    | Comporto di malattia a termine | Art. 30 | calcolata |
+    | Infortunio sul lavoro | Art. 110 | calcolata |
+    | Infortunio sul lavoro | Art. 110 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Infortunio sul lavoro | Art. 128 | calcolata |
+    | Infortunio sul lavoro (2 clausole) | Art. 75 | calcolata |
+    | Infortunio sul lavoro (2 clausole) | Art. 75 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Infortunio sul lavoro | Art. 94 | calcolata |
+    | Infortunio sul lavoro | Art. 94 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Infortunio sul lavoro | Parte VIII, Art. 4 | non ancora calcolata |
     | Malattia (2 clausole) | Art. 111 | calcolata |
-    | Malattia (2 clausole) | Art. 111 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
-    | Malattia | Art. 111 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Malattia (2 clausole) | Art. 127 | non ancora calcolata |
-    | Malattia | Art. 30 | non ancora calcolata |
-    | Malattia | Art. 30.2.2 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Malattia | Art. 48 | non ancora calcolata |
-    | Malattia (3 clausole) | Art. 76 | calcolata |
-    | Malattia | Art. 76 | calcolata, lettura da confermare |
-    | Malattia (2 clausole) | Art. 76 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
-    | Malattia | Art. 76 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
-    | Malattia | Art. 76 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Malattia (3 clausole) | Art. 111 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Malattia | Art. 127 | calcolata |
+    | Malattia | Art. 127 | non cambia la busta paga |
+    | Malattia | Art. 30 | calcolata |
+    | Malattia | Art. 30.2.2 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Malattia | Art. 48 | calcolata |
+    | Malattia (4 clausole) | Art. 76 | calcolata |
+    | Malattia (4 clausole) | Art. 76 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Malattia | Art. 95 | calcolata |
-    | Malattia | Art. 95 | non ancora calcolata |
-    | Malattia | Art. 95 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
-    | Malattia | Art. 95 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
-    | Malattia | Art. 95 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Malattia | Parte VII | non ancora calcolata |
+    | Malattia | Art. 95 | non cambia la busta paga |
+    | Malattia (3 clausole) | Art. 95 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Malattia | Parte VII | calcolata |
     | Malattia | Parte VIII, Art. 4 | non ancora calcolata |
     | Malattia dopo il 180° giorno | Art. 76 | calcolata |
-    | Malattia nei contratti a termine | Art. 30 | non ancora calcolata |
+    | Malattia nei contratti a termine | Art. 30 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 15 clausole, 1 calcolata"
+??? note "Maternità, paternità e famiglia: 15 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 43 | calcolata |
-    | Congedo di paternità | Art. 33 | non ancora calcolata |
-    | Congedo di paternità | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Congedo matrimoniale | Art. 42 | non ancora calcolata |
-    | Congedo matrimoniale e unione civile | Art. 42 | non ancora calcolata |
-    | Congedo parentale | Art. 43 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Congedo di paternità | Art. 33 | non cambia la busta paga |
+    | Congedo di paternità | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Congedo matrimoniale | Art. 42 | calcolata |
+    | Congedo matrimoniale e unione civile | Art. 42 | calcolata |
+    | Congedo parentale | Art. 43 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Congedo parentale: ferie e tredicesima | Art. 43 | non ancora calcolata |
     | Integrazione del congedo parentale | Art. 43 | non ancora calcolata |
-    | Permessi retribuiti per genitori (2 clausole) | Art. 33 | non ancora calcolata |
-    | Permessi retribuiti per genitori | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Permessi retribuiti per lutto | Art. 33 | non ancora calcolata |
-    | Permessi retribuiti per lutto | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Permessi retribuiti per lutto (2 clausole) | Art. 33.A [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Permessi retribuiti per genitori (2 clausole) | Art. 33 | non cambia la busta paga |
+    | Permessi retribuiti per genitori | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
+    | Permessi retribuiti per lutto | Art. 33 | non cambia la busta paga |
+    | Permessi retribuiti per lutto | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
+    | Permessi retribuiti per lutto (2 clausole) | Art. 33.A [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
 
-??? note "Indennità, trasferte e rimborsi: 24 clausole, 1 calcolata"
+??? note "Indennità, trasferte e rimborsi: 24 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di cassa | Art. 113 | non ancora calcolata |
-    | Indennità di funzione | Art. 35 | non ancora calcolata |
-    | Indennità di trasferimento | Art. 106 | non ancora calcolata |
-    | Indennità di trasferimento (2 clausole) | Art. 71 | non ancora calcolata |
-    | Indennità di trasferimento (2 clausole) | Art. 91 | non ancora calcolata |
-    | Indennità di trasferta (2 clausole) | Art. 107 | non ancora calcolata |
-    | Indennità di trasferta | Art. 72 | non ancora calcolata |
-    | Indennità di trasferta | Art. 92 | non ancora calcolata |
-    | Indennità di trasferta | Art. YYY [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
+    | Indennità di cassa | Art. 113 | calcolata |
+    | Indennità di funzione | Art. 35 | calcolata |
+    | Indennità di trasferimento | Art. 106 | calcolata |
+    | Indennità di trasferimento | Art. 71 | calcolata |
+    | Indennità di trasferimento | Art. 71 | non cambia la busta paga |
+    | Indennità di trasferimento (2 clausole) | Art. 91 | calcolata |
+    | Indennità di trasferta (2 clausole) | Art. 107 | calcolata |
+    | Indennità di trasferta | Art. 72 | calcolata |
+    | Indennità di trasferta | Art. 92 | calcolata |
+    | Indennità di trasferta | Art. YYY [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Indennità per attrezzi propri | Art. 52 | non ancora calcolata |
-    | Indennità per lavori pericolosi | Art. 73 | non ancora calcolata |
-    | Indennità per lavori pericolosi (2 clausole) | Art. 73 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Indennità per lavori pericolosi | Art. 73 | calcolata |
+    | Indennità per lavori pericolosi (2 clausole) | Art. 73 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Indennità per lavori pericolosi | Art. 90 | non ancora calcolata |
-    | Indennità sostitutiva di mensa | Art. 44 | non ancora calcolata |
-    | Rimborso spese di telelavoro | Telelavoro | non ancora calcolata |
-    | Rimborso spese di viaggio | Art. 72 | non ancora calcolata |
-    | Rimborso spese di viaggio | Art. 92 | non ancora calcolata |
-    | Rimborso spese di viaggio | Art. YYY [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
-    | Vitto e alloggio | Art. 108 | non ancora calcolata |
+    | Indennità sostitutiva di mensa | Art. 44 | non cambia la busta paga |
+    | Rimborso spese di telelavoro | Telelavoro | non cambia la busta paga |
+    | Rimborso spese di viaggio | Art. 72 | non cambia la busta paga |
+    | Rimborso spese di viaggio | Art. 92 | non cambia la busta paga |
+    | Rimborso spese di viaggio | Art. YYY [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
+    | Vitto e alloggio | Art. 108 | non cambia la busta paga |
     | Vitto e alloggio | Parte VIII, Art. 4 | non ancora calcolata |
 
-??? note "Part-time e contratti a termine: 5 clausole, 0 calcolate"
+??? note "Part-time e contratti a termine: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro supplementare part-time | Art. 29 | non ancora calcolata |
-    | Maggiorazione per clausole elastiche | Art. 29 | non ancora calcolata |
-    | Part-time (3 clausole) | Art. 29 | non ancora calcolata |
+    | Lavoro supplementare part-time | Art. 29 | calcolata |
+    | Maggiorazione per clausole elastiche | Art. 29 | calcolata |
+    | Part-time (3 clausole) | Art. 29 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 12 clausole, 4 calcolate"
+??? note "Fondi, previdenza e welfare: 12 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Contributi al fondo Altea | Art. 57-bis | non ancora calcolata |
-    | Contributo aziendale Altea | Art. 57-bis | non ancora calcolata |
+    | Contributi al fondo Altea | Art. 57-bis | calcolata |
+    | Contributo aziendale Altea | Art. 57-bis | calcolata |
     | Contributo aziendale al fondo Arco | Art. 57 | calcolata |
     | Contributo aziendale al fondo Arco | Art. 57 | non cambia la busta paga |
     | Fondo pensione | Art. 43 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
     | Fondo pensione | Art. 57 | calcolata |
     | Fondo pensione (2 clausole) | Art. 57 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Fondo pensione | Art. 57 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
-    | Fondo sanitario (2 clausole) | Art. 57 bis | non ancora calcolata |
-    | Fondo sanitario | Art. 57 bis [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
+    | Fondo sanitario | Art. 57 bis | calcolata |
+    | Fondo sanitario | Art. 57 bis | non cambia la busta paga |
+    | Fondo sanitario | Art. 57 bis [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 13 clausole, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 13 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assemblea sindacale retribuita (2 clausole) | Art. 2.3 | non ancora calcolata |
-    | Ore aggiuntive di assemblea sindacale | Art. 7-bis | non ancora calcolata |
-    | Permessi sindacali retribuiti RSU | Art. 3.6 | non ancora calcolata |
-    | Trattenuta per danni | Art. 51 | non ancora calcolata |
-    | Trattenuta per danni | Art. 52 | non ancora calcolata |
-    | Trattenuta per sanzione disciplinare | Art. 115 | non ancora calcolata |
-    | Trattenuta per sanzione disciplinare | Art. 79 | non ancora calcolata |
-    | Trattenuta per sanzione disciplinare | Art. 98 | non ancora calcolata |
-    | Trattenuta sindacale dell’1% | Art. 5 | calcolata, lettura da confermare |
-    | Trattenuta sindacale mensile | Art. 5 | non ancora calcolata |
-    | Trattenute sindacali | Art. 5 | non ancora calcolata |
+    | Assemblea sindacale retribuita (2 clausole) | Art. 2.3 | non cambia la busta paga |
+    | Ore aggiuntive di assemblea sindacale | Art. 7-bis | non cambia la busta paga |
+    | Permessi sindacali retribuiti RSU | Art. 3.6 | non cambia la busta paga |
+    | Trattenuta per danni | Art. 51 | calcolata |
+    | Trattenuta per danni | Art. 52 | calcolata |
+    | Trattenuta per sanzione disciplinare | Art. 115 | calcolata |
+    | Trattenuta per sanzione disciplinare | Art. 79 | calcolata |
+    | Trattenuta per sanzione disciplinare | Art. 98 | calcolata |
+    | Trattenuta sindacale dell’1% | Art. 5 | calcolata |
+    | Trattenuta sindacale mensile | Art. 5 | calcolata |
+    | Trattenute sindacali | Art. 5 | calcolata |
     | Trattenute sindacali | Quota di servizio sindacale [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 14 clausole, 3 calcolate"
+??? note "Fine del rapporto e TFR: 14 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Art. 103 | non ancora calcolata |
+    | Preavviso | Art. 103 | calcolata |
     | Preavviso | Art. 116 | calcolata |
     | Preavviso | Art. 82 | calcolata |
-    | Preavviso | Art. 85 | non ancora calcolata |
+    | Preavviso | Art. 85 | calcolata |
     | Preavviso | Art. 99 | calcolata |
-    | Preavviso apprendisti al livello attuale | Apprendistato, norma generale, PDF p. 32 | non ancora calcolata |
-    | Premio di risultato e TFR | Art. 39 | non ancora calcolata |
-    | Trattamento di fine rapporto (2 clausole) | Art. 100 | non ancora calcolata |
-    | Trattamento di fine rapporto | Art. 117 | non ancora calcolata |
-    | Trattamento di fine rapporto (2 clausole) | Art. 54 | non ancora calcolata |
-    | Trattamento di fine rapporto (2 clausole) | Art. 83 | non ancora calcolata |
+    | Preavviso apprendisti al livello attuale | Apprendistato, norma generale, PDF p. 32 | calcolata |
+    | Premio di risultato e TFR | Art. 39 | calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 100 | non cambia la busta paga |
+    | Trattamento di fine rapporto | Art. 117 | non cambia la busta paga |
+    | Trattamento di fine rapporto (2 clausole) | Art. 54 | calcolata |
+    | Trattamento di fine rapporto (2 clausole) | Art. 83 | non cambia la busta paga |
 
 ??? note "Altro: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -378,7 +374,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli AE3, AE4"
+    ??? note "Per i livelli AE3, AE4: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 2 livelli sotto |
@@ -386,7 +382,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per i livelli AS1, AC1"
+    ??? note "Per i livelli AS1, AC1: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 3 livelli sotto |
@@ -394,7 +390,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per i livelli AS2, AC4"
+    ??? note "Per i livelli AS2, AC4: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 4 livelli sotto |
@@ -402,7 +398,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per i livelli AS3, AC3"
+    ??? note "Per i livelli AS3, AC3: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 4 livelli sotto |
@@ -410,7 +406,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello AC2"
+    ??? note "Per il livello AC2: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 3 livelli sotto |
@@ -418,13 +414,43 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello AS4"
+    ??? note "Per il livello AS4: professionalizzante"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 12 | 5 livelli sotto |
         | 12 | 24 | 3 livelli sotto |
         | 24 | 36 | a metà tra il livello di partenza e quello finale |
         | 36 | fine | come il livello finale |
+
+    ??? note "Per il livello AE2: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | un livello sotto |
+        | 10 | fine | come il livello finale |
+
+    ??? note "Per il livello AC5: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 4 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | 36 | a metà tra il livello di partenza e quello finale |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per i livelli AD1, AD2, AD3: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | 36 | a metà tra il livello di partenza e quello finale |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per i livelli AE1, AE2, AE3, AE4, AS1, AC1, AS2, AS3, AC2, AC3, AS4, AC4, AC5, AD1, AD2, AD3: qualifica e diploma"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 55% del livello finale |
+        | 12 | 24 | 60% del livello finale |
+        | 24 | 36 | 65% del livello finale |
+        | 36 | fine | 70% del livello finale |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 174.

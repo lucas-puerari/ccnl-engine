@@ -38,12 +38,14 @@ from italian_payroll_engine.variable_pay.reflection.services import (
 from italian_payroll_engine.variable_pay.shift_premium.rules import (
     shift_average_outside_tfr,
 )
+from italian_payroll_engine.working_time.hourly.services import hourly_terms
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.leave.handlers import LeaveTerms
     from italian_payroll_engine.leave.models import LeaveRules
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.working_time.hourly.policies import HourlyBase
 
 
 def _in_basis(chain: MonthlyPayChain, rules: LeaveRules | None) -> MonthlyPayChain:
@@ -145,6 +147,26 @@ def _vertical_ferie_pay(ctx: RunContext, rules: LeaveRules) -> Decimal | None:
     return _monthly_pay(ctx, full, rules) * share
 
 
+def bank_hour(
+    ctx: RunContext, account: LeaveAccount, rules: LeaveRules | None
+) -> dict[LeaveBucket, HourlyBase]:
+    """Return the overtime hour the unspent hours of the bank are paid at.
+
+    Returns:
+        ``{bucket: base}`` on the last day of the competence, for a bank of
+        ``overtime_hour`` with hours left; empty otherwise.
+    """
+    bank = None if rules is None else rules.banked_overtime
+    if bank is None or not bank.overtime_hour:
+        return {}
+    if not any(
+        b.bucket is bank.bucket and b.residual_twelfths > 0 for b in account.unsettled()
+    ):
+        return {}
+    day = ctx.contract.tctx.competence
+    return {bank.bucket: hourly_terms(ctx).base(day, None, "overtime", overtime=True)}
+
+
 def _settlement_terms(
     ctx: RunContext, terms: LeaveTerms, account: LeaveAccount | None = None
 ) -> SettlementTerms:
@@ -200,4 +222,5 @@ def _settlement_terms(
         + proportional.seniority
         + indemnity_allowances(proportional),
         full_time_hours_outside_tfr=outside_tfr(proportional),
+        hour_bases=bank_hour(ctx, kept, rules),
     )

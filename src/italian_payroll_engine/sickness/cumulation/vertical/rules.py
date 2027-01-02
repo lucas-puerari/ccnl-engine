@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from fractions import Fraction
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.employment.full_time.rules import is_vertical
@@ -21,6 +22,13 @@ __all__ = ["counts_agreed_days", "with_vertical_limits"]
 _SHORT_WEEK = 5
 _MONTHS = 12
 _YEAR_DAYS = 365
+#: The limits of a seniority band in calendar days.
+_LIMITS = (
+    "full_pay_days",
+    "comporto_days",
+    "serious_full_pay_days",
+    "serious_comporto_days",
+)
 
 
 def counts_agreed_days(cumulation: SicknessCumulation, worker: SicknessWorker) -> bool:
@@ -69,7 +77,7 @@ def _share(worker: SicknessWorker) -> Decimal:
     return share if months is None else share * len(months) / _MONTHS
 
 
-def _days(days: int, share: Decimal) -> int:
+def _days(days: int, share: Decimal | Fraction) -> int:
     """Return ``days`` in proportion, the whole days a count can reach.
 
     Returns:
@@ -77,6 +85,35 @@ def _days(days: int, share: Decimal) -> int:
         one day.
     """
     return max(int(days * share), 1)
+
+
+def _of_days_worked(
+    cumulation: SicknessCumulation, worker: SicknessWorker
+) -> SicknessCumulation:
+    """Return the cumulation in proportion to the days and months worked.
+
+    Returns:
+        The seniority bands with every limit in calendar days cut to the days
+        worked over those of the full-time week, whatever their hours.
+    """
+    pattern = present(worker.work_pattern)
+    share = Fraction(
+        _MONTHS if pattern.months is None else len(pattern.months), _MONTHS
+    )
+    if pattern.weekday_hours is not None:
+        worked = sum(1 for hours in pattern.weekday_hours if hours)
+        share *= min(Fraction(worked, worker.week_days or _SHORT_WEEK), Fraction(1))
+    bands = tuple(
+        band.model_copy(
+            update={
+                name: _days(limit, share)
+                for name in _LIMITS
+                if (limit := getattr(band, name)) is not None
+            }
+        )
+        for band in cumulation.bands
+    )
+    return cumulation.model_copy(update={"bands": bands})
 
 
 def proportional_limit(
@@ -109,6 +146,8 @@ def with_vertical_limits(
     rule = cumulation.vertical
     if rule is None or not is_vertical(worker.work_pattern, worker.week_days):
         return cumulation
+    if rule.days_worked:
+        return _of_days_worked(cumulation, worker)
     if rule.weeks is None:
         return _capped(cumulation, present(rule.year_share))
     share = _share(worker)

@@ -91,7 +91,7 @@ Il datore domestico non è sostituto d’imposta: il motore non gli chiede quest
 
 ## Regole di pagabilità { #payability-rules }
 
-Una regola `derived` cita la fonte senza un controllo registrato sul valore. Non blocca da sola. Nel bundle <!-- trust:rules-verified -->11082<!-- /trust:rules-verified --> regole pagabili sono `verified`. Leggi `remediation` come testo per persone; nel tuo codice usa `code`, `feature` e `detail`. Vedi [Tabella dei blocchi](result-blockers.md#payability-rules).
+Una regola `derived` cita la fonte senza un controllo registrato sul valore. Non blocca da sola. Nel bundle <!-- trust:rules-verified -->11070<!-- /trust:rules-verified --> regole pagabili sono `verified`. Leggi `remediation` come testo per persone; nel tuo codice usa `code`, `feature` e `detail`. Vedi [Tabella dei blocchi](result-blockers.md#payability-rules).
 
 ### Cosa offre il bundle { #what-the-bundle-gives }
 
@@ -111,7 +111,7 @@ Il risultato elenca i limiti che riguardano quel cedolino in `result.assurance.l
 
 `PayrollEngine.bundled(mode=...)` cambia i blocchi, non gli importi. In `simulation` (predefinita) puoi ottenere un risultato pagabile anche da una bozza. Lo stato di verifica è visibile, ma non blocca.
 
-In `operational`, un CCNL in bozza o senza identità blocca con `ruleset_not_verified`. Lo stesso vale per un insieme di regole che traccia un livello e non risulta verificato, o se la revisione è scaduta. Il motore mostra comunque importi e blocchi. I <!-- trust:readiness-ai -->43<!-- /trust:readiness-ai --> CCNL verificati con AI e i <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verificati da persone superano il requisito sul livello, non necessariamente gli altri blocchi.
+In `operational`, un CCNL in bozza o senza identità blocca con `ruleset_not_verified`. Lo stesso vale per un insieme di regole che traccia un livello e non risulta verificato, o se la revisione è scaduta. Il motore mostra comunque importi e blocchi. I <!-- trust:readiness-ai -->44<!-- /trust:readiness-ai --> CCNL verificati con AI e i <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verificati da persone superano il requisito sul livello, non necessariamente gli altri blocchi.
 
 ### Data di revisione durante l’esecuzione { #review-date-at-run-time }
 

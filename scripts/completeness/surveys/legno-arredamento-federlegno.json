@@ -2964,6 +2964,17 @@
       "requirement_ids": [
         "wage_increase_25_sep_and_jan_2020"
       ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "eur_600_in_2023",
+      "clause": "Trattamento economico",
+      "text": 2,
+      "page": 2,
+      "quote": "del valore di € 600,00 lordi, a copertura del periodo 01.01.2023",
+      "requirement_ids": [
+        "una_tantum_2023_600_eur"
+      ]
     }
   ],
   "exclusions": [

@@ -27,6 +27,7 @@ from italian_payroll_engine.inputs import (
     NoPensionFund,
     PeriodState,
     Permanent,
+    PriorYearTaxFacts,
     RunKind,
     SeniorityFact,
     SenioritySource,
@@ -53,6 +54,7 @@ def run_tlc(
     employer: dict[str, Any] | None = None,
     opening: PeriodState | None = None,
     year: int = 2026,
+    prior_year: PriorYearTaxFacts | None = None,
 ) -> PeriodResult:
     """Calculate a run of a full-time impiegato, a quadro at level D1.
 
@@ -89,6 +91,7 @@ def run_tlc(
             }),
             facts=PeriodFacts(events=events),
             opening_state=opening or PeriodState.zero(),
+            prior_year=prior_year or PriorYearTaxFacts(),
         )
     )
 
