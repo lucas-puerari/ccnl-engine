@@ -196,8 +196,7 @@ class CumulativeTreatment:
 
         Returns:
             The first day of the treatment chain for a comporto over the
-            chain, within the band's ``window_days``; else the start of the
-            band's own window, else of the ``window_years`` of the cumulation.
+            chain, else the band's fixed-year or rolling window.
         """
         if self.cumulation.comporto_over_chain:
             return lim.chain_window_first(self.chain[1], self.band, day)

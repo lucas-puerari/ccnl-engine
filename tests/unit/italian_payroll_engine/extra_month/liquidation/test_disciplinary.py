@@ -9,7 +9,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.extra_month.liquidation.disciplinary import exit_notice
+from italian_payroll_engine.extra_month.liquidation.rules import exit_notice
 from italian_payroll_engine.extra_month.liquidation.services import (
     run_settlements,
     settlement_issues,

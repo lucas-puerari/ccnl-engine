@@ -9,7 +9,7 @@ import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.allowance.notices import (
+from italian_payroll_engine.compensation.allowance.validators import (
     allowance_payment_notices,
 )
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain

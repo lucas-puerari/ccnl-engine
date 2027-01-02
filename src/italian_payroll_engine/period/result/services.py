@@ -18,7 +18,7 @@ from italian_payroll_engine.capability.registry.services import (
     capability_report,
     case_facts,
 )
-from italian_payroll_engine.compensation.allowance.notices import (
+from italian_payroll_engine.compensation.allowance.validators import (
     allowance_payment_notices,
 )
 from italian_payroll_engine.compensation.entry.absences.rules import entry_absences
@@ -65,7 +65,7 @@ from italian_payroll_engine.extra_month.decision.services import (
     run_accruals,
 )
 from italian_payroll_engine.extra_month.insurer.services import recorded_ratei
-from italian_payroll_engine.extra_month.liquidation.disciplinary import exit_notice
+from italian_payroll_engine.extra_month.liquidation.rules import exit_notice
 from italian_payroll_engine.extra_month.liquidation.services import settlement_issues
 from italian_payroll_engine.extra_month.progress.services import (
     run_extra_month_progress,

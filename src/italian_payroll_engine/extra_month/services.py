@@ -28,7 +28,7 @@ from italian_payroll_engine.extra_month.balance.rules import (
     window_matured,
     with_window_balance,
 )
-from italian_payroll_engine.extra_month.liquidation.disciplinary import (
+from italian_payroll_engine.extra_month.liquidation.rules import (
     disciplinary_exit,
 )
 from italian_payroll_engine.extra_month.probation.rules import excludes_ordinary

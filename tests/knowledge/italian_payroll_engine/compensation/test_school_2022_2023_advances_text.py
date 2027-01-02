@@ -24,7 +24,8 @@ def test_2022_2023_school_advances() -> None:
     grid = {a.code: a for a in row.fixed_allowances}
     ivc, supplement = grid["IVC_2022_2023_0"], grid["SUPPLEMENT_2023_0"]
     assert ivc.months_per_year == supplement.months_per_year == 13
-    assert ivc.tfr_relevant and not supplement.tfr_relevant
+    assert ivc.tfr_relevant
+    assert not supplement.tfr_relevant
     dates = (
         (date(2022, 4, 1), "4.03"),
         (date(2022, 6, 30), "4.03"),

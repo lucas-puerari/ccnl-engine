@@ -39,7 +39,7 @@ from italian_payroll_engine.extra_month.leave_share.rules import (
     leave_share,
     maternity_share,
 )
-from italian_payroll_engine.extra_month.liquidation.disciplinary import (
+from italian_payroll_engine.extra_month.liquidation.rules import (
     disciplinary_exit,
     disciplinary_on_or_after_exit,
     excluding_thirteenth,
