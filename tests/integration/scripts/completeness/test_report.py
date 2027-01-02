@@ -543,7 +543,11 @@ def _check_page(built: report.Report) -> None:
     rows = [line for line in page.splitlines() if line.startswith("| [")]
 
     assert f"**Completi: 43/{len(built.rows)} CCNL**" in page
-    assert "completi salvo residui dichiarati: 1." in page
+    assert "completi salvo residui dichiarati: 2." in page
+    assert {row.ccnl_id for row in built.complete_except_residuals} == {
+        "chimica-affini-pmi-unionchimica",
+        "sanita-privata-aiop-aris",
+    }
     assert [line.split("]", 1)[0][3:] for line in rows] == [
         row.ccnl_id for row in built.rows
     ]

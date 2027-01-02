@@ -51,7 +51,7 @@ from italian_payroll_engine.compensation.polling_duty.inputs import PollingDutyE
 from italian_payroll_engine.event.types import WORK_EVENT_TYPES, WorkEvent
 from italian_payroll_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
-from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.inputs import FerieDonation, LeaveTakenEvent
 from italian_payroll_engine.leave.study.inputs import StudyPermitEvent
 from italian_payroll_engine.leave.study.models import StudyPermitKind
 from italian_payroll_engine.leave.types import LeaveBucket
@@ -111,6 +111,7 @@ __all__ = [
     "DisabilityPermitEvent",
     "DisciplinaryFineEvent",
     "ExtraordinaryLeaveEvent",
+    "FerieDonation",
     "FlexibilityWeekEvent",
     "FringeEvent",
     "GenderViolenceLeaveEvent",
