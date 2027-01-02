@@ -173,12 +173,16 @@ def _works(ccnl: CCNL) -> dict[str, Decimal | None]:
 
 
 def test_a_run_of_no_subsector_is_of_the_main_sector() -> None:
-    """Tessile-moda artigianato has rules of its own: no chimica band, not unknown."""
+    """Tessile-moda artigianato has rules of its own: no chimica band, not unknown.
+
+    Art. 43 p. 77: night 33%, where chimica pays 30%; no day shift band.
+    """
     ccnl, unknown = with_subsector(_ART, None, None, level_code="4")
     works = _works(ccnl)
     assert not unknown
     assert works.get("night_holiday") == Decimal("0.50")
-    assert "night" not in works
+    assert works.get("night") == Decimal("0.33")
+    assert "day_shift" not in works
 
 
 @pytest.mark.parametrize(

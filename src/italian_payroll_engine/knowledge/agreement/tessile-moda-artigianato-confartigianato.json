@@ -10083,7 +10083,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "7300fcae7a38b38575fd9f66dc75cfff635251f35fdb2546ab80a3e4ae4c3b25",
+    "source_hash": "b94fd986dd2f9c181f274bb322451e1a4ce504dd5c8ffcad4ad4df83b52b7187",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10910,6 +10910,162 @@
           }
         },
         {
+          "code": "TESSILE_NIGHT",
+          "description": "Area Tessile/Moda: ordinary night hours, 22 to 6",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-12-14",
+                "valid_until": null,
+                "value": "0.33"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77",
+              "section": "Art. 43, Area Tessile/Moda",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno domenicale e festivo, sono le seguenti: lavoro notturno 33% lavoro domenicale e festivo diurno 35% lavoro notturno festivo 50% Le percentuali di cui sopra si applicano sulla retribuzione di fatto comprensiva, per gli addetti a lavoro a squadre, dell'1,05%. Le dette percentuali di maggiorazione non sono cumulabili né fra loro, né con quelle previste per il Lavoro Straordinario e la maggiore assorbe la minore. [...] E' considerato lavoro notturno quello prestato tra le 22 e le 6."
+            },
+            "transformation": "33% on the ordinary hours between 22 and 6, part of the monthly pay. The same rate as in the text of 2017 (art. 43). Chimica, vetro and ceramica have bands of their own. The share of the night supplement in the ferie and the gratifica natalizia, in twelfths, is not computed.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "TESSILE_HOLIDAY",
+          "description": "Area Tessile/Moda: ordinary hours on a public holiday, by day",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-12-14",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77, 128, 131",
+              "section": "Art. 43, Area Tessile/Moda; arts. 111 and 115",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno domenicale e festivo, sono le seguenti: lavoro notturno 33% lavoro domenicale e festivo diurno 35% lavoro notturno festivo 50% Le percentuali di cui sopra si applicano sulla retribuzione di fatto comprensiva, per gli addetti a lavoro a squadre, dell'1,05%. Le dette percentuali di maggiorazione non sono cumulabili né fra loro, né con quelle previste per il Lavoro Straordinario e la maggiore assorbe la minore. [p. 128] In caso di prestazione di lavoro saranno corrisposte inoltre tante quote orarie di retribuzione di fatto per ciascuna delle ore prestate, con la maggiorazione prevista dall'articolo 43 Area Tessile/Moda."
+            },
+            "transformation": "35%, and the hours worked on top of the monthly pay, which holds the holiday (arts. 111 and 115 b).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "TESSILE_HOLIDAY_COMPENSATORY_REST",
+          "description": "Area Tessile/Moda: Sunday or holiday with a compensatory rest day",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-12-14",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77, 81",
+              "section": "Art. 43, Area Tessile/Moda; art. 49 lett. B",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno domenicale e festivo, sono le seguenti: lavoro notturno 33% lavoro domenicale e festivo diurno 35% lavoro notturno festivo 50% Le percentuali di cui sopra si applicano sulla retribuzione di fatto comprensiva, per gli addetti a lavoro a squadre, dell'1,05%. Le dette percentuali di maggiorazione non sono cumulabili né fra loro, né con quelle previste per il Lavoro Straordinario e la maggiore assorbe la minore. [p. 81] Il lavoratore che nei casi consentiti dalla legge lavori la domenica, godrà oltre che delle percentuali di maggiorazione salariale previste dal presente contratto, anche del prescritto riposo compensativo in altro giorno della settimana da concordare."
+            },
+            "transformation": "35% alone: the rest on another day stands for the hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "TESSILE_SUNDAY",
+          "description": "Area Tessile/Moda: ordinary hours on a Sunday, the weekly rest on another day",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-12-14",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77, 81",
+              "section": "Art. 43, Area Tessile/Moda; art. 49 lett. B",
+              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno domenicale e festivo, sono le seguenti: lavoro notturno 33% lavoro domenicale e festivo diurno 35% lavoro notturno festivo 50% Le percentuali di cui sopra si applicano sulla retribuzione di fatto comprensiva, per gli addetti a lavoro a squadre, dell'1,05%. Le dette percentuali di maggiorazione non sono cumulabili né fra loro, né con quelle previste per il Lavoro Straordinario e la maggiore assorbe la minore. [p. 81] Il lavoratore che nei casi consentiti dalla legge lavori la domenica, godrà oltre che delle percentuali di maggiorazione salariale previste dal presente contratto, anche del prescritto riposo compensativo in altro giorno della settimana da concordare."
+            },
+            "transformation": "35% alone: the rest on another day stands for the hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
           "code": "U_NIGHT_0",
           "description": "Lavoro notturno ordinario, ore 22–6; non cumulabile con le altre maggiorazioni dell'articolo.",
           "work": "night",
@@ -10967,31 +11123,29 @@
               }
             ]
           },
-          "hours_paid_apart": false,
+          "hours_paid_apart": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ww-cna-it-wp-content-uploads-2021-01-ccnl-area-tessile-moda-chimica-ceramica-pdf",
-                "title": "CCNL Area Tessile Moda Chimica Ceramica",
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
                 "kind": "associazione",
-                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
-                "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
               },
-              "page": "69",
-              "section": "Art. 43, Settore Chimica, Gomma-Plastica, Vetro, n. 3",
-              "quote": "3) lavoro compiuto nei giorni festivi 40%"
+              "page": "78, 80",
+              "section": "Art. 43, Settore Chimica, Gomma-Plastica, Vetro; art. 47",
+              "quote": "Per il lavoro straordinario, festivo, notturno ed a turno sono corrisposte le seguenti maggiorazioni, in aggiunta alla normale retribuzione [...] 3) lavoro compiuto nei giorni festivi 40% [p. 80] Il godimento di riposi compensativi comporterà per ciascuna ora lavorata nelle festività la corresponsione della sola maggiorazione prevista dall'art. 43 per il Settore Chimica, Gomma-Plastica, Vetro e per il Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle."
             },
-            "transformation": "Lavoro compiuto nei giorni festivi.",
+            "transformation": "40%, and the hours worked on top of the monthly pay: the supplement alone is due only when a compensatory rest is taken (art. 47), and L. 260/1949 art. 5 pays the hours worked on a holiday. With the rest, the event is holiday_compensatory_rest.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2017-12-14",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-tessile-moda-artigianato-confartigianato-time-supplements"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
             }
           },
           "subsectors": [
@@ -11235,31 +11389,29 @@
               }
             ]
           },
-          "hours_paid_apart": false,
+          "hours_paid_apart": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ww-cna-it-wp-content-uploads-2021-01-ccnl-area-tessile-moda-chimica-ceramica-pdf",
-                "title": "CCNL Area Tessile Moda Chimica Ceramica",
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
                 "kind": "associazione",
-                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
-                "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
               },
-              "page": "70",
-              "section": "Art. 43, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle, n. 6",
-              "quote": "6) lavoro festivo 35%"
+              "page": "78, 80",
+              "section": "Art. 43, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle; art. 47",
+              "quote": "Per il lavoro straordinario, festivo, notturno ed a turno sono corrisposte le seguenti maggiorazioni, in aggiunta alla normale retribuzione [...] 6) lavoro festivo 35% [p. 80] Il godimento di riposi compensativi comporterà per ciascuna ora lavorata nelle festività la corresponsione della sola maggiorazione prevista dall'art. 43 per il Settore Chimica, Gomma-Plastica, Vetro e per il Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle."
             },
-            "transformation": "Lavoro festivo.",
+            "transformation": "35%, and the hours worked on top of the monthly pay: the supplement alone is due only when a compensatory rest is taken (art. 47), and L. 260/1949 art. 5 pays the hours worked on a holiday. With the rest, the event is holiday_compensatory_rest.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2017-12-14",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-tessile-moda-artigianato-confartigianato-time-supplements"
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
             }
           },
           "subsectors": [
@@ -11348,6 +11500,176 @@
               "verified_at": "2026-11-15T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-tessile-moda-artigianato-confartigianato-time-supplements"
+            }
+          },
+          "subsectors": [
+            "ceramica"
+          ]
+        },
+        {
+          "code": "CHIMICA_NIGHT_HOLIDAY",
+          "description": "Ordinary night hours on a holiday: the larger of the two supplements",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-12-14",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78",
+              "section": "Art. 43, Settore Chimica, Gomma-Plastica, Vetro",
+              "quote": "3) lavoro compiuto nei giorni festivi 40% [...] 6) lavoro notturno 30% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "The table has no row for the ordinary night hours of a holiday: the larger of 40% and 30%. The 70% of row 8 is of the overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "subsectors": [
+            "chimica",
+            "vetro"
+          ]
+        },
+        {
+          "code": "CHIMICA_SUNDAY",
+          "description": "Ordinary hours on a Sunday, with a compensatory rest day",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-12-14",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78",
+              "section": "Art. 43, Settore Chimica, Gomma-Plastica, Vetro",
+              "quote": "5) lavoro domenicale festivo con riposo compensativo 20%"
+            },
+            "transformation": "20% alone: the rest on another day stands for the hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "subsectors": [
+            "chimica",
+            "vetro"
+          ]
+        },
+        {
+          "code": "CERAMICA_NIGHT_HOLIDAY",
+          "description": "Ordinary night hours on a holiday: the larger of the two supplements",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-12-14",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78",
+              "section": "Art. 43, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+              "quote": "4) lavoro notturno non compreso in turni avvicendati 30% [...] 6) lavoro festivo 35% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "The table has no row for the ordinary night hours of a holiday: the larger of 35% and 30%. The 45% is of the overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          },
+          "subsectors": [
+            "ceramica"
+          ]
+        },
+        {
+          "code": "CERAMICA_HOLIDAY_COMPENSATORY_REST",
+          "description": "Holiday with a compensatory rest day",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2017-12-14",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78, 80",
+              "section": "Art. 43, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle; art. 47",
+              "quote": "6) lavoro festivo 35% [p. 80] Il godimento di riposi compensativi comporterà per ciascuna ora lavorata nelle festività la corresponsione della sola maggiorazione prevista dall'art. 43 per il Settore Chimica, Gomma-Plastica, Vetro e per il Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle."
+            },
+            "transformation": "35% alone, the rest standing for the hours (art. 47).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
             }
           },
           "subsectors": [

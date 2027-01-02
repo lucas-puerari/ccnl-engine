@@ -35,6 +35,52 @@
       "remediation": "The rule carries no reading status: another model still has to read Art. 68, point 7 - Retribuzione."
     },
     {
+      "id": "holiday_work_ordinary_hours",
+      "institute": "holiday_work",
+      "variant": "ordinary_hours",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Arts. 43, 47, 111, 115"
+      },
+      "discriminant": "ordinary_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_compensatory_rest_leaves_the_supplement_alone[None-holiday_compensatory_rest-25.10]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_compensatory_rest_leaves_the_supplement_alone[None-sunday-25.10]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_compensatory_rest_leaves_the_supplement_alone[ceramica-holiday_compensatory_rest-26.25]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_compensatory_rest_leaves_the_supplement_alone[chimica-holiday_compensatory_rest-15.26]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_a_compensatory_rest_leaves_the_supplement_alone[chimica-sunday-15.26]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_hours_on_a_holiday[None-25.10-35.86-71.72]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_hours_on_a_holiday[ceramica-26.25-26.25-74.99]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_hours_on_a_holiday[chimica-30.51-30.51-76.28]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_hours_on_a_holiday[occhialeria-25.44-36.35-72.70]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_hours_on_a_holiday[vetro-30.51-30.51-76.28]"
+      ],
+      "remediation": "The rule is derived: another model still has to read arts. 43, 47, 111 and 115, pp. 77-78, 80, 128, 131."
+    },
+    {
+      "id": "night_work_ordinary_hours",
+      "institute": "night_work",
+      "variant": "ordinary_hours",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 43"
+      },
+      "discriminant": "ordinary_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_ordinary_night_hours[None-23.67]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_ordinary_night_hours[ceramica-22.50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_ordinary_night_hours[chimica-22.88]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_supplements_text.py::test_eight_ordinary_night_hours[occhialeria-23.99]"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 43, pp. 77-78, on the night supplement."
+    },
+    {
       "id": "seniority_eyewear_increments",
       "institute": "seniority",
       "variant": "eyewear_increments",

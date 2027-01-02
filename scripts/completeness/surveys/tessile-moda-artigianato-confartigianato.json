@@ -168,6 +168,26 @@
       "requirement_ids": [
         "seniority_promotion_keeps_amount"
       ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary_hours",
+      "clause": "Art. 43",
+      "page": 77,
+      "quote": "lavoro notturno 33%",
+      "requirement_ids": [
+        "night_work_ordinary_hours"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "ordinary_hours",
+      "clause": "Arts. 43, 47, 111, 115",
+      "page": 77,
+      "quote": "lavoro domenicale e festivo diurno 35%",
+      "requirement_ids": [
+        "holiday_work_ordinary_hours"
+      ]
     }
   ],
   "perimeter_verified": false,
