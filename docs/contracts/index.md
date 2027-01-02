@@ -54,7 +54,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | K411 | 132.714 | novembre&nbsp;2025 | 22 su 174 | 📝&nbsp;Bozza |
 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | H515 | 129.883 | maggio&nbsp;2024 | 88 su 88 | 🤖&nbsp;AI |
 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | K540 | 123.298 | dicembre&nbsp;2025 | 50 su 526 | 📝&nbsp;Bozza |
-| [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | E015 | 116.360 | giugno&nbsp;2024 | 22 su 28 | 📝&nbsp;Bozza |
+| [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | E015 | 116.360 | giugno&nbsp;2024 | 36 su 54 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | F051 | 112.376 | settembre&nbsp;2026 | 38 su 268 | 📝&nbsp;Bozza |
 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | I022 | 111.699 | dicembre&nbsp;2024 | 20 su 168 | 📝&nbsp;Bozza |
 | [CCNL Poste Italiane S.p.A. (personale non dirigente)](poste-italiane-k700.md) | K700 | 109.180 | luglio&nbsp;2024 | 7 su 156 | 📝&nbsp;Bozza |

@@ -10,7 +10,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 671 | 423 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1285 | 4856 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
-| artigianato | 8 | 1 280 694 | 0 | 175 | 822 | 1 | `metalmeccanico-artigianato` |
+| artigianato | 8 | 1 280 694 | 0 | 216 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
 | agricoltura | 8 | 749 675 | 0 | 80 | 318 | 5 | `operai-agricoli-florovivaisti` |
 | credito | 3 | 384 920 | 0 | 54 | 529 | 0 | `bancari-abi` |
@@ -154,7 +154,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | [`edilizia-artigianato-cna`](../contracts/edilizia-artigianato-cna.md) | 178 173 | 🤖 AI | 0 | 17 | 117 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 143 396 | 📝 Bozza | 0 | 8 | 89 | aggregatore | nessuno | nessuno |
 | [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 129 883 | 🤖 AI | 0 | 2 | 50 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 116 360 | 📝 Bozza | 0 | 100 | 11 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
+| [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 116 360 | 📝 Bozza | 0 | 141 | 11 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 94 732 | 🤖 AI | 0 | 0 | 141 | parte firmataria o fonte ufficiale | maintainer | 2027-02-01 |
 | [`legno-lapidei-artigianato-confartigianato`](../contracts/legno-lapidei-artigianato-confartigianato.md) | 75 633 | 🤖 AI | 0 | 1 | 167 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 28 659 | 🤖 AI | 0 | 6 | 70 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |

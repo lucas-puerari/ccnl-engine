@@ -850,7 +850,54 @@
           ]
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "FONTE",
+        "description": "Fon.Te., fondo pensione complementare, per gli iscritti (art. 66)",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "131",
+            "section": "Art. 66",
+            "quote": "1% a carico dell’impresa"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -985,7 +1032,49 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "68.69"
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1137,7 +1226,49 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "72.05"
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1289,7 +1420,87 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "72.56"
+        },
+        {
+          "code": "INDENNITA_APPRENDISTI_STAGIONALI",
+          "description": "Indennità apprendistato cicli stagionali (art. 58)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "60.00"
+              }
+            ]
+          },
+          "role": "apprendista_stagionale",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "118",
+              "section": "Art. 58",
+              "quote": "un elemento economico pari a 60,00 euro lordi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1441,7 +1652,87 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "74.87"
+        },
+        {
+          "code": "INDENNITA_APPRENDISTI_STAGIONALI",
+          "description": "Indennità apprendistato cicli stagionali (art. 58)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "60.00"
+              }
+            ]
+          },
+          "role": "apprendista_stagionale",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "118",
+              "section": "Art. 58",
+              "quote": "un elemento economico pari a 60,00 euro lordi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1593,7 +1884,87 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "75.92"
+        },
+        {
+          "code": "INDENNITA_APPRENDISTI_STAGIONALI",
+          "description": "Indennità apprendistato cicli stagionali (art. 58)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "60.00"
+              }
+            ]
+          },
+          "role": "apprendista_stagionale",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "118",
+              "section": "Art. 58",
+              "quote": "un elemento economico pari a 60,00 euro lordi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1745,7 +2116,87 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "76.44"
+        },
+        {
+          "code": "INDENNITA_APPRENDISTI_STAGIONALI",
+          "description": "Indennità apprendistato cicli stagionali (art. 58)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "60.00"
+              }
+            ]
+          },
+          "role": "apprendista_stagionale",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "118",
+              "section": "Art. 58",
+              "quote": "un elemento economico pari a 60,00 euro lordi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1897,7 +2348,87 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "82.63"
+        },
+        {
+          "code": "INDENNITA_APPRENDISTI_STAGIONALI",
+          "description": "Indennità apprendistato cicli stagionali (art. 58)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "60.00"
+              }
+            ]
+          },
+          "role": "apprendista_stagionale",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "118",
+              "section": "Art. 58",
+              "quote": "un elemento economico pari a 60,00 euro lordi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2049,7 +2580,49 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "88.06"
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2201,7 +2774,87 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "92.19"
+        },
+        {
+          "code": "INDENNITA_APPRENDISTI_STAGIONALI",
+          "description": "Indennità apprendistato cicli stagionali (art. 58)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "60.00"
+              }
+            ]
+          },
+          "role": "apprendista_stagionale",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "118",
+              "section": "Art. 58",
+              "quote": "un elemento economico pari a 60,00 euro lordi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2353,7 +3006,49 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "percentage_leaves_out": "94.77"
+        }
+      ],
       "category": "quadro",
       "provenance": {
         "status": "derived",
@@ -2516,7 +3211,48 @@
           "verification_status": "unverified"
         }
       },
-      "fixed_allowances": []
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "5",
@@ -2660,7 +3396,86 @@
           "verification_status": "unverified"
         }
       },
-      "fixed_allowances": []
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_APPRENDISTI_STAGIONALI",
+          "description": "Indennità apprendistato cicli stagionali (art. 58)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "60.00"
+              }
+            ]
+          },
+          "role": "apprendista_stagionale",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "118",
+              "section": "Art. 58",
+              "quote": "un elemento economico pari a 60,00 euro lordi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "4",
@@ -2804,7 +3619,86 @@
           "verification_status": "unverified"
         }
       },
-      "fixed_allowances": []
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "INDENNITA_APPRENDISTI_STAGIONALI",
+          "description": "Indennità apprendistato cicli stagionali (art. 58)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "60.00"
+              }
+            ]
+          },
+          "role": "apprendista_stagionale",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "118",
+              "section": "Art. 58",
+              "quote": "un elemento economico pari a 60,00 euro lordi mensili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "3",
@@ -2948,7 +3842,48 @@
           "verification_status": "unverified"
         }
       },
-      "fixed_allowances": []
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "3A",
@@ -3092,7 +4027,48 @@
           "verification_status": "unverified"
         }
       },
-      "fixed_allowances": []
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "2",
@@ -3236,7 +4212,48 @@
           "verification_status": "unverified"
         }
       },
-      "fixed_allowances": []
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "1",
@@ -3412,6 +4429,46 @@
               "page": "130",
               "section": "Art. 65",
               "quote": "indennità di funzione di Euro 36,15"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
             },
             "extraction": {
               "method": "ai",
@@ -3599,6 +4656,46 @@
               "page": "130",
               "section": "Art. 65",
               "quote": "indennità di funzione di Euro 36,15"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 7% della retribuzione tabellare (art. 40)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.07",
+          "percentage_include_individual": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "95",
+              "section": "Art. 40",
+              "quote": "una particolare indennità mensile pari al 7% della retribuzione tabellare"
             },
             "extraction": {
               "method": "ai",
@@ -4041,7 +5138,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "683d094e2fae71bf64b493892ae2deb727921bc408f3fbc7ec4c9ad95af5c89c",
+    "source_hash": "1f95b02b9ab9d1077bba14d0b2df5a58fcbcd916933daf7f90ec8a1b30bc9b80",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4404,6 +5501,241 @@
           },
           "hour_paid": true,
           "role": "addetto_pane"
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part time: lavoro supplementare fino all'85% del tempo pieno (il 20% oltre quel limite non è calcolato)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "84",
+              "section": "Art. 37",
+              "quote": "fino al raggiungimento del 85% dell’orario a tempo pieno settimanale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part time: ore spostate, almeno cinque giorni di preavviso",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "86",
+              "section": "Art. 37",
+              "quote": "10% della retribuzione oraria"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE_BREVE",
+          "description": "Part time: ore spostate, meno di cinque giorni di preavviso",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione_breve_preavviso"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "86",
+              "section": "Art. 37",
+              "quote": "15% della retribuzione oraria"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part time: ore aggiunte, almeno cinque giorni di preavviso",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "86",
+              "section": "Art. 37",
+              "quote": "10% della retribuzione oraria"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO_BREVE",
+          "description": "Part time: ore aggiunte, meno di cinque giorni di preavviso",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento_breve_preavviso"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "86",
+              "section": "Art. 37",
+              "quote": "15% della retribuzione oraria"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Ore oltre l'orario contrattuale in flessibilita, compensate con riposi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-04-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "66",
+              "section": "Art. 25",
+              "quote": "la maggiorazione del 10% da calcolarsi sulla retribuzione tabellare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          },
+          "premium_base": "minimo_tabellare"
         }
       ],
       "hourly_base_provenance": {
@@ -4721,6 +6053,43 @@
               "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "U_NIGHT_HOLIDAY",
+          "description": "Festività di notte (21-4): 50% più 20%, entro il 55%",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-12-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "65",
+              "section": "Art. 24 bis",
+              "quote": "Le altre maggiorazioni, a qualsiasi titolo corrisposte, non sono cumulabili oltre il 55%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "individual_elements": {
@@ -4825,6 +6194,100 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T11:28:37Z",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "bereavement",
+          "shares": [
+            {
+              "valid_from": "2024-04-01",
+              "share": "1"
+            }
+          ],
+          "longest_days": 3,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "97",
+              "section": "Art. 45",
+              "quote": "verrà concesso un permesso straordinario retribuito di tre giorni lavorativi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "union_assembly",
+          "shares": [
+            {
+              "valid_from": "2024-04-01",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "35",
+              "section": "Art. 8",
+              "quote": "Vengono riconosciute a titolo di diritto d’assemblea 10 ore annue"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "nursery_settling_in",
+          "shares": [
+            {
+              "valid_from": "2024-04-01",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "panificazione-artigianato-src-5c0aa439",
+                "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+              },
+              "page": "97",
+              "section": "Art. 44",
+              "quote": "è concesso un permesso retribuito fino ad un massimo di 8 ore annue"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-06-06",
               "verification_status": "unverified"
             }
           }
@@ -5153,37 +6616,6 @@
           "quote": "Art. 47 bis – Disciplina dei congedi parentali su\nbase oraria\nIl recepimento del comma 1 ter dell’articolo 32 del D.Lgs. 26.3.2001 n.\n151, il congedo parentale potrà essere fruito da parte di ciascun geni-\ntore anche su base oraria in misura pari alla metà dell’orario medio gior-\nnaliero del periodo di paga mensile immediatamente precedente a\nquello nel corso del quale ha inizio il congedo parentale.\nIn detto caso la fruizione su base oraria potrà essere ammessa per pe-\nriodi pari a un minimo di 4 ore giornaliere, previa comunicazione da\nparte del lavoratore al datore di lavoro di 15 giorni e previo accordo\nfra le Parti in relazione alla fungibilità del lavoratore e all’organizza-\nzione aziendale ovvero dei turni di lavoro.In questi casi è esclusa la cu-\nmulabilità della fruizione oraria del congedo parentale con permessi o\nriposi previsti dal decreto legislativo 151 del 2001."
         },
         "transformation": "La metà dell’orario medio giornaliero regola la fruizione a ore e il minimo di 4 ore è una soglia di fruizione, non l’equiparazione di una giornata intera a un numero di ore: day_hours = null. Nessun riproporzionamento espresso per il part-time né decorrenza specifica nell’articolo."
-      }
-    },
-    "capability_basis": {
-      "travel_allowance": {
-        "kind": "none_in_ccnl",
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "22-04-2024-06-06-ccnl-area-alimentazione-artigianato-panificazione-2023-2026-pdf",
-              "title": "2024 06 06 CCNL AREA ALIMENTAZIONE ARTIGIANATO PANIFICAZIONE 2023 2026",
-              "kind": "associazione",
-              "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-              "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
-            },
-            "page": "57",
-            "section": "Art. 41, comma 1",
-            "quote": "Ai lavoratori temporaneamente incaricati a prestare servizio fuori dalla giurisdizione del comune ove ha sede l'impresa presso la quale sono in forza, sarà rimborsato l'importo delle spese di viaggio, di vitto e di alloggio, nei limiti della normalità liquidato in base a nota documentata, salvo accordi forfettari tra le parti interessate."
-          },
-          "transformation": "The CCNL pays no daily travel allowance: the trasferta is refunded at documented cost",
-          "extraction": {
-            "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-15T00:00:00Z",
-            "effective_from": "2026-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-15T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-15-ai-panificazione-artigianato-confartigianato-time-supplements"
-          }
-        }
       }
     },
     "notice": {
@@ -5557,6 +6989,86 @@
             "review_id": "2026-12-23-ai-panificazione-artigianato-confartigianato-injury-top-up"
           }
         }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "net_basis": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "100",
+            "section": "Art. 47",
+            "quote": "un’integrazione del trattamento corrisposto dall’istituto assicuratore fino a garantire il 100% della retribuzione di fatto netta mensile"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "102",
+            "section": "Art. 50",
+            "quote": "un periodo di congedo della durata di 15 giorni consecutivi di calendario"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_months": 2,
+        "employer_rate": "0.30",
+        "of_minimum": true,
+        "no_accrual": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "132",
+            "section": "Art. 68",
+            "quote": "30% della retribuzione tabellare"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        }
       }
     },
     "sickness_rules_by_category": {
@@ -5834,6 +7346,241 @@
                   "verification_status": "unverified"
                 }
               }
+            },
+            {
+              "code": "OT_SUPPLEMENTARE",
+              "description": "Part time: lavoro supplementare fino all'85% del tempo pieno (il 20% oltre quel limite non è calcolato)",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2024-04-01",
+                    "valid_until": null,
+                    "value": "0.10"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "supplementare"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "84",
+                  "section": "Art. 37",
+                  "quote": "fino al raggiungimento del 85% dell’orario a tempo pieno settimanale"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "OT_ELASTICA_COLLOCAZIONE",
+              "description": "Part time: ore spostate, almeno cinque giorni di preavviso",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2024-04-01",
+                    "valid_until": null,
+                    "value": "0.10"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "elastica_collocazione"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "86",
+                  "section": "Art. 37",
+                  "quote": "10% della retribuzione oraria"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "OT_ELASTICA_COLLOCAZIONE_BREVE",
+              "description": "Part time: ore spostate, meno di cinque giorni di preavviso",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2024-04-01",
+                    "valid_until": null,
+                    "value": "0.15"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "elastica_collocazione_breve_preavviso"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "86",
+                  "section": "Art. 37",
+                  "quote": "15% della retribuzione oraria"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "OT_ELASTICA_AUMENTO",
+              "description": "Part time: ore aggiunte, almeno cinque giorni di preavviso",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2024-04-01",
+                    "valid_until": null,
+                    "value": "0.10"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "elastica_aumento"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "86",
+                  "section": "Art. 37",
+                  "quote": "10% della retribuzione oraria"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "OT_ELASTICA_AUMENTO_BREVE",
+              "description": "Part time: ore aggiunte, meno di cinque giorni di preavviso",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2024-04-01",
+                    "valid_until": null,
+                    "value": "0.15"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "elastica_aumento_breve_preavviso"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "86",
+                  "section": "Art. 37",
+                  "quote": "15% della retribuzione oraria"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              }
+            },
+            {
+              "code": "OT_FLESSIBILITA",
+              "description": "Ore oltre l'orario contrattuale in flessibilita, compensate con riposi",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2024-04-01",
+                    "valid_until": null,
+                    "value": "0.10"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "plurisettimanale"
+              ],
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "66",
+                  "section": "Art. 25",
+                  "quote": "la maggiorazione del 10% da calcolarsi sulla retribuzione tabellare"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "effective_from": "2024-06-06",
+                  "verification_status": "unverified"
+                }
+              },
+              "premium_base": "minimo_tabellare"
             }
           ],
           "supplement_bands": [
@@ -6086,6 +7833,602 @@
               }
             }
           }
+        }
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2024-04-01",
+            "valid_until": null,
+            "value": "0.01"
+          }
+        ]
+      },
+      "payments": 12,
+      "level_bases": {
+        "B4": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1406.84"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1439.83"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1485.20"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1520.67"
+            }
+          ]
+        },
+        "A4": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1479.65"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1514.35"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1562.07"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1599.37"
+            }
+          ]
+        },
+        "B3": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1483.40"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1518.19"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1566.03"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1603.43"
+            }
+          ]
+        },
+        "B3S": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1533.41"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1569.37"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1618.82"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1657.48"
+            }
+          ]
+        },
+        "A3": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1561.73"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1598.36"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1648.72"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1688.09"
+            }
+          ]
+        },
+        "B2": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1575.60"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1612.55"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1663.36"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1703.08"
+            }
+          ]
+        },
+        "A2": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1705.54"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1745.54"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1800.54"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1843.54"
+            }
+          ]
+        },
+        "A1": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1821.08"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1863.79"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1922.52"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1968.43"
+            }
+          ]
+        },
+        "B1": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1917.86"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1962.84"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "2024.69"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "2073.04"
+            }
+          ]
+        },
+        "A1S": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1958.87"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "2004.81"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "2067.98"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "2117.37"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1436.20"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1468.59"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1513.12"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1554.41"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1535.06"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1569.68"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1617.28"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1661.41"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1609.38"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1645.67"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1695.57"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1741.84"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1677.81"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1715.64"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1767.66"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1815.90"
+            }
+          ]
+        },
+        "3A": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1773.85"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1813.85"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "1868.85"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "1919.85"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "1903.55"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "1946.47"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "2005.49"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "2060.22"
+            }
+          ]
+        },
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "2079.34"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "2126.23"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "2190.70"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "2250.48"
+            }
+          ]
+        },
+        "1S": {
+          "periods": [
+            {
+              "valid_from": "2024-04-01",
+              "valid_until": "2025-01-01",
+              "value": "2315.94"
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2025-11-01",
+              "value": "2368.16"
+            },
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": "2026-04-01",
+              "value": "2439.97"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "value": "2506.56"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "36",
+          "section": "Art. 10",
+          "quote": "il valore del contributo è fissato nell’1% della retribuzione tabellare nazionale"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "B4",
+          "A4",
+          "B3",
+          "B3S",
+          "A3",
+          "B2",
+          "A2",
+          "A1",
+          "B1",
+          "A1S",
+          "6",
+          "5",
+          "4",
+          "3",
+          "3A",
+          "2",
+          "1",
+          "1S"
+        ],
+        "hours": "3",
+        "of_minimum": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "104",
+            "section": "Art. 53",
+            "quote": "multa fino ad un massimo di tre ore di retribuzione"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ],
+    "higher_duties": {
+      "difference_between_minimums": true,
+      "passage_months": 3,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "82",
+          "section": "Art. 35",
+          "quote": "differenza fra il minimo contrattuale percepito e quello della predetta categoria superiore"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "intermittent_availability": {
+      "rate": "0.30",
+      "with_extra_months": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "123",
+          "section": "Art. 59 bis",
+          "quote": "è determinato nel 30% della retribuzione prevista dal presente contratto"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "travel_allowance": {
+      "outside_municipality_only": true,
+      "travel_hours_share": "1",
+      "travel_hours_daily_cap": "8",
+      "tfr_base": "none",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "panificazione-artigianato-src-5c0aa439",
+            "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          },
+          "page": "95",
+          "section": "Art. 41",
+          "quote": "Le ore di effettivo viaggio saranno compensate con la normale retribuzione fino ad un massimo di otto ore"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "effective_from": "2024-06-06",
+          "verification_status": "unverified"
         }
       }
     }

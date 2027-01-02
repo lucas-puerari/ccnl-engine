@@ -1,0 +1,154 @@
+"""Artisan bakeries and food crafts: elements on the retribuzione tabellare, duties.
+
+Signed text of 6 June 2024, Part I, PDF pages of the FLAI print.
+
+- Art. 40 (p. 95): "una particolare indennità mensile pari al 7% della retribuzione
+  tabellare".
+- Art. 58 (p. 118): seasonal apprentices, "60,00 euro lordi mensili".
+- Art. 35 (p. 82): "differenza fra il minimo contrattuale percepito e quello della
+  predetta categoria superiore".
+- Art. 10 (p. 36): "l'1% della retribuzione tabellare nazionale".
+- Art. 53 (p. 104): "multa fino ad un massimo di tre ore di retribuzione".
+- Art. 41 (p. 95): the hours of travel "con la normale retribuzione fino ad un
+  massimo di otto ore".
+- Art. 66 (p. 131): the pension fund, 1% and 1% "con riferimento alla retribuzione
+  tabellare"; art. 59 bis (p. 123): availability, 30% of the tabellare and of the
+  rateo of the thirteenth.
+
+May 2026: tabellare (art. 32) and indennità speciale (art. 33) of A2, 1,843.54 and
+82.63; B2, 1,703.08 and 76.44; B3, 1,603.43 and 72.56.  Food level 4: 1,741.84.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING, Any
+
+import pytest
+
+from italian_payroll_engine.events import (
+    DisciplinaryFineEvent,
+    IntermittentAvailabilityEvent,
+    TravelAllowanceEvent,
+)
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    HigherDuties,
+    PensionFundEnrolment,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
+
+pytestmark = pytest.mark.census("panificazione-artigianato-confartigianato")
+
+_FOOD = "alimentazione"
+
+
+def _may(
+    level: str,
+    *events: WorkEvent,
+    **worker: Any,  # noqa: ANN401
+) -> PeriodResult:
+    return run(
+        "regular",
+        5,
+        ccnl="panificazione-artigianato-confartigianato",
+        hired=date(2026, 1, 1),
+        events=events,
+        employment={"level_code": level, "category": WorkerCategory.OPERAIO} | worker,
+        employer={"subsector": _FOOD if level == "4" else None},
+    )
+
+
+@pytest.mark.parametrize(
+    ("level", "role", "worker", "allowance", "amount"),
+    [
+        pytest.param(
+            "B2", "maneggio_denaro", {}, "MANEGGIO", "119.22", id="cash-bakery"
+        ),
+        pytest.param("4", "maneggio_denaro", {}, "MANEGGIO", "121.93", id="cash-food"),
+        pytest.param(
+            "A3",
+            "apprendista_stagionale",
+            {"contract_type": Apprentice(2, programme_months=48)},
+            "INDENNITA_APPRENDISTI",
+            "60.00",
+            id="seasonal-apprentice",
+        ),
+    ],
+)
+def test_the_elements_of_a_role(
+    level: str, role: str, worker: dict[str, Any], allowance: str, amount: str
+) -> None:
+    """7% of 1,703.08 and of 1,741.84; 60.00 whole, not at the 70% of the pay."""
+    with_role = _may(level, roles=frozenset({role}), **worker)
+    without = _may(level, roles=frozenset(), **worker)
+
+    assert amounts(with_role, f"allowance_{allowance}") == [Decimal(amount)]
+    assert with_role.period_gross - without.period_gross == Decimal(amount)
+
+
+def test_higher_duties_pay_the_difference() -> None:
+    """B3 on B2 from 4 to 29 May, 23 of 26 days: 103.53 x 23 / 26 = 91.58."""
+    duties = (HigherDuties("B2", date(2026, 5, 4), date(2026, 5, 29)),)
+
+    assert amounts(_may("B3", higher_duties=duties), "allowance_HIGHER_DUTIES") == [
+        Decimal("91.58")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("level", "dues"),
+    [pytest.param("A2", "18.44", id="bakery"), pytest.param("4", "17.42", id="food")],
+)
+def test_the_union_dues(level: str, dues: str) -> None:
+    """1% of 1,843.54, the indennità speciale left out, and of 1,741.84."""
+    member = _may(level, union_dues_from=date(2026, 1, 1))
+
+    assert amounts(member, "union_dues") == [Decimal(dues)]
+
+
+def test_a_fine_stops_at_three_hours() -> None:
+    """A2: 1,926.17 / 173 x 3 = 33.40, also for a fine of 40.00."""
+    for fine in ("33.40", "40.00"):
+        event = DisciplinaryFineEvent(
+            date(2026, 5, 5), Decimal(fine), unjustified_absence=False
+        )
+        assert amounts(_may("A2", event), "disciplinary_fine") == [Decimal("33.40")]
+
+
+def test_travel_hours_stop_at_eight() -> None:
+    """B2, ten hours in a day: 8 x 1,779.52 / 173 = 82.29."""
+    travel = TravelAllowanceEvent(
+        event_date=date(2026, 5, 5),
+        days=1,
+        outside_municipality=True,
+        meals_lodging="none",
+        travel_hours=Decimal(10),
+    )
+
+    assert sum(amounts(_may("B2", travel), "2026-05-regular_evt0")) == Decimal("82.29")
+
+
+def test_the_supplementary_pension() -> None:
+    """Food level 4, with no indennità speciale: 1% of 1,741.84 for each side."""
+    enrolled = PensionFundEnrolment("FONTE", Decimal("0.01"), tfr_to_fund=True)
+    result = _may("4", pension_fund=enrolled)
+
+    assert amounts(result, "pension_fund_employee") == [Decimal("17.42")]
+    assert amounts(result, "pension_fund_employer") == [Decimal("17.42")]
+
+
+def test_the_availability_of_an_intermittent_worker() -> None:
+    """Food level 4, a month: 30% of 1,741.84 x 13 / 12 = 566.10."""
+    available = IntermittentAvailabilityEvent(date(2026, 5, 5), Decimal(1))
+
+    assert sum(amounts(_may("4", available), "2026-05-regular_evt0")) == Decimal(
+        "566.10"
+    )

@@ -38,6 +38,17 @@
     },
     {
       "id": "annual_leave",
+      "variant": "bakery_staff_of_1994",
+      "clause": "Art. 29",
+      "text": 1,
+      "page": 70,
+      "quote": "I lavoratori del settore della panificazione in forza al 31 dicembre 1994\nhanno diritto a 27 giorni di ferie",
+      "requirement_ids": [
+        "annual_leave_bakery_staff_of_1994"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "hours_173",
       "clause": "Art. 29",
       "text": 1,
@@ -92,6 +103,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "relief_bakers_37_percent",
+      "clause": "Art. 21 quinquies",
+      "text": 1,
+      "page": 61,
+      "quote": "pari, in valori globali, al 37% delle spettanze mede-\nsime",
+      "requirement_ids": [
+        "relief_bakers_37_percent"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "restaurants_part_two",
       "clause": "Parte II, art. 43",
       "text": 1,
@@ -110,6 +132,17 @@
       "quote": "1   230   2.442,01   35,04   2.477,05",
       "requirement_ids": [
         "base_salary_small_food_firms_part_two"
+      ]
+    },
+    {
+      "id": "bereavement_leave",
+      "variant": "three_days",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 97,
+      "quote": "un permesso straordinario retribuito\ndi tre giorni lavorativi",
+      "requirement_ids": [
+        "bereavement_leave_three_days"
       ]
     },
     {
@@ -135,6 +168,72 @@
       ]
     },
     {
+      "id": "cash_handling",
+      "variant": "seven_percent",
+      "clause": "Art. 40",
+      "text": 1,
+      "page": 95,
+      "quote": "una particolare indennità mensile pari al 7%\ndella retribuzione tabellare",
+      "requirement_ids": [
+        "cash_handling_seven_percent"
+      ]
+    },
+    {
+      "id": "damage_withholding",
+      "variant": "ten_percent",
+      "clause": "Art. 52",
+      "text": 1,
+      "page": 104,
+      "quote": "Tali trattenute non potranno superare il 10% della retribuzione\nmensile",
+      "requirement_ids": [
+        "damage_withholding_ten_percent"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "three_hours",
+      "clause": "Art. 53",
+      "text": 1,
+      "page": 104,
+      "quote": "multa fino ad un massimo di tre ore di retribuzione",
+      "requirement_ids": [
+        "disciplinary_fine_three_hours"
+      ]
+    },
+    {
+      "id": "entry_level_pay",
+      "variant": "reinsertion",
+      "clause": "Art. 59",
+      "text": 1,
+      "page": 121,
+      "quote": "inferiore di due livelli rispetto",
+      "requirement_ids": [
+        "fixed_term_reinsertion"
+      ]
+    },
+    {
+      "id": "family_leave",
+      "variant": "nursery",
+      "clause": "Art. 44",
+      "text": 1,
+      "page": 97,
+      "quote": "un permesso retribuito fino ad un massimo di 8 ore annue",
+      "requirement_ids": [
+        "family_leave_nursery"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "ten_percent",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 66,
+      "quote": "verrà corrisposta la maggio-\nrazione del 10% da calcolarsi sulla retribuzione tabellare",
+      "requirement_ids": [
+        "flexibility_ten_percent"
+      ]
+    },
+    {
       "id": "function_allowance",
       "variant": "food_quadri",
       "clause": "Art. 65",
@@ -143,6 +242,17 @@
       "quote": "riconosciuta una indennità di funzione di Euro 36,15 con assorbimento\ndel superminimo individuale fino a concorrenza del 50% di tale importo",
       "requirement_ids": [
         "function_allowance_food_quadri"
+      ]
+    },
+    {
+      "id": "gender_violence_leave",
+      "variant": "extra_months",
+      "clause": "Art. 68",
+      "text": 1,
+      "page": 132,
+      "quote": "ulteriori 3 mesi\ndi aspettativa",
+      "requirement_ids": [
+        "gender_violence_leave_extra_months"
       ]
     },
     {
@@ -168,6 +278,17 @@
       ]
     },
     {
+      "id": "higher_duties",
+      "variant": "difference",
+      "clause": "Art. 35",
+      "text": 1,
+      "page": 82,
+      "quote": "differenza fra il\nminimo contrattuale percepito e quello della predetta categoria su-\nperiore",
+      "requirement_ids": [
+        "higher_duties_difference"
+      ]
+    },
+    {
       "id": "hour_bank",
       "variant": "food_crafts",
       "clause": "Art. 24",
@@ -176,6 +297,50 @@
       "quote": "riconosciuta, in aggiunta alla relativa maggiorazione contrattuale previ-\nsta nel presente articolo una ulteriore quota oraria pari al 4%",
       "requirement_ids": [
         "hour_bank_food_crafts"
+      ]
+    },
+    {
+      "id": "intermittent_availability",
+      "variant": "thirty_percent",
+      "clause": "Art. 59 bis",
+      "text": 1,
+      "page": 123,
+      "quote": "determinato nel 30%\ndella retribuzione prevista dal presente contratto",
+      "requirement_ids": [
+        "intermittent_availability_thirty_percent"
+      ]
+    },
+    {
+      "id": "marriage_leave",
+      "variant": "paid",
+      "clause": "Art. 50",
+      "text": 1,
+      "page": 102,
+      "quote": "un periodo di congedo della durata di 15 giorni consecutivi di ca-\nlendario",
+      "requirement_ids": [
+        "marriage_leave_paid"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "topup",
+      "clause": "Art. 47",
+      "text": 1,
+      "page": 100,
+      "quote": "erogata un’integrazione del trattamento corrisposto dall’istituto assicura-\ntore fino a garantire il 100% della retribuzione di fatto netta mensile",
+      "requirement_ids": [
+        "maternity_topup"
+      ]
+    },
+    {
+      "id": "night_holiday",
+      "variant": "bakery",
+      "clause": "Art. 24 bis",
+      "text": 1,
+      "page": 65,
+      "quote": "Le altre maggiorazioni, a qualsiasi titolo corrisposte, non sono cumulabili\noltre il 55%",
+      "requirement_ids": [
+        "night_holiday_bakery"
       ]
     },
     {
@@ -209,6 +374,72 @@
       "quote": "avrà diritto a permessi retribuiti pari a 16 ore per anno solare",
       "requirement_ids": [
         "paid_leave_permits_16h"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_clauses",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 86,
+      "quote": "- 10% della retribuzione oraria, comprensiva dell’incidenza su tutti gli",
+      "requirement_ids": [
+        "part_time_elastic_clauses"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_past_85_percent",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 85,
+      "quote": "retribuito con una maggiorazione pari al 20%",
+      "requirement_ids": [
+        "part_time_supplementary_past_85_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_ten_percent",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 84,
+      "quote": "con la maggiorazione del 10%",
+      "requirement_ids": [
+        "part_time_supplementary_ten_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "three_percent_clauses",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 87,
+      "quote": "una maggiorazione del 3% della retri-\nbuzione oraria",
+      "requirement_ids": [
+        "part_time_three_percent_clauses"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fonte",
+      "clause": "Art. 66",
+      "text": 1,
+      "page": 131,
+      "quote": "- 1% a carico del lavoratore;",
+      "requirement_ids": [
+        "pension_fund_fonte"
+      ]
+    },
+    {
+      "id": "seasonal_allowance",
+      "variant": "apprentices",
+      "clause": "Art. 58",
+      "text": 1,
+      "page": 118,
+      "quote": "elemento economico pari a 60,00 euro lordi mensili, frazionabili su base\noraria",
+      "requirement_ids": [
+        "seasonal_allowance_apprentices"
       ]
     },
     {
@@ -284,6 +515,17 @@
       ]
     },
     {
+      "id": "study_leave",
+      "variant": "hours_150",
+      "clause": "Art. 60",
+      "text": 1,
+      "page": 125,
+      "quote": "150 ore",
+      "requirement_ids": [
+        "study_leave_hours_150"
+      ]
+    },
+    {
       "id": "termination_notice",
       "variant": "food_crafts",
       "clause": "Art. 56",
@@ -292,6 +534,50 @@
       "quote": "1° S   120 giorni",
       "requirement_ids": [
         "termination_notice_food_crafts"
+      ]
+    },
+    {
+      "id": "travel",
+      "variant": "hours_ordinary",
+      "clause": "Art. 41",
+      "text": 1,
+      "page": 95,
+      "quote": "Le ore di effettivo viaggio saranno compensate con la normale retribu-\nzione fino ad un massimo di otto ore",
+      "requirement_ids": [
+        "travel_hours_ordinary"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "renewal_2024",
+      "clause": "Art. 32",
+      "text": 1,
+      "page": 72,
+      "quote": "un importo forfettario “Una tantum” pari ad euro 160 lordi",
+      "requirement_ids": [
+        "una_tantum_2024"
+      ]
+    },
+    {
+      "id": "union_assembly",
+      "variant": "ten_hours",
+      "clause": "Art. 8",
+      "text": 1,
+      "page": 35,
+      "quote": "10 ore annue di\npermessi retribuiti per ogni lavoratore dipendente",
+      "requirement_ids": [
+        "union_assembly_ten_hours"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "one_percent",
+      "clause": "Art. 10",
+      "text": 1,
+      "page": 36,
+      "quote": "nell’1% della retribuzione tabellare nazionale",
+      "requirement_ids": [
+        "union_dues_one_percent"
       ]
     },
     {
