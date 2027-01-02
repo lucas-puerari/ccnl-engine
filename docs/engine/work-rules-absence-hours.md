@@ -4,9 +4,11 @@ Usa questa pagina per calcolare la trattenuta delle ore di assenza. Più assenze
 
 ## Un'ora, senza superare il giorno { #one-hour-and-no-more-than-the-day }
 
-Se passi ore in `AbsenceEvent` ma non `working_days`, il motore usa la quota oraria. Se vale il limite giornaliero, somma le assenze della stessa data e non trattiene più della paga di un giorno. Turismo, 4° livello, aprile 2026: 1.726,79 € al mese, divisore 1/172. Un'ora costa 10,04 €, tre 30,12 €. Otto ore costerebbero 80,32 €, ma la trattenuta si ferma a 1/26, cioè 66,42 €, anche con più eventi. Per il part time il limite è 1/26 della sua paga.
+Se passi ore in `AbsenceEvent` ma non `working_days`, il motore usa la quota oraria, cioè la paga di un'ora. Se vale il limite giornaliero, somma le assenze della stessa data e non trattiene più della paga di un giorno.
 
-Nessuna clausola fissa il limite: è la lettura del motore, favorevole al lavoratore. `work_rules.absence_rules` specifica `hours`:
+Turismo, 4° livello, aprile 2026: 1.726,79 € al mese, divisore 1/172. Un'ora costa 10,04 €, tre 30,12 €. Otto ore costerebbero 80,32 €, ma la trattenuta si ferma a 1/26, cioè 66,42 €, anche con più eventi. Per il part time il limite è 1/26 della sua paga.
+
+Nessuna clausola fissa il limite: è la lettura del motore, favorevole al lavoratore. `work_rules.absence_rules` specifica in `hours` come si trattiene:
 
 | `hours` | Trattenuta per ora | Dove |
 |---|---|---|
