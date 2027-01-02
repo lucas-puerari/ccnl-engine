@@ -438,15 +438,15 @@
       "institute": "base_salary",
       "variant": "reduced_hours_divisor_151",
       "source": {
-        "document_id": "ccnl-sanita-2019-2021",
-        "section": "Art. 47 c. 7"
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 27 c. 18"
       },
       "discriminant": "reduced_hours_divisor_151",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements",
+      "rule": "ccnl/sanita-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "PDF p. 70: Art. 47 stays in force (the 2025 Arts. 31 and 67 still cite it), so staff on the reduced hours of Art. 27 of the 1999 CCNL divide their overtime by 151: a nurse's hour is 17.13, not 16.58. Needs a divisor of the overtime alone: WeekDivisor also moves the strike, which stays at 156."
+      "remediation": "PDF p. 43: Art. 27 c. 18 repeals the hours reduction of Art. 27 of the 1999 CCNL, the only ground of the 151 divisor (2022 signature, Art. 47 c. 7, p. 70). It held until 27 October 2025; no public payslip before 2026 is computed."
     },
     {
       "id": "base_salary_reemployment_initial",

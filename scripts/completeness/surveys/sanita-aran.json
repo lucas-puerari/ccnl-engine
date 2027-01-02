@@ -261,10 +261,10 @@
     {
       "id": "base_salary",
       "variant": "reduced_hours_divisor_151",
-      "clause": "Art. 47 c. 7",
-      "text": 1,
-      "page": 70,
-      "quote": "Per il personale che fruisce della riduzione di orario di cui all’art. 27 del CCNL del 7/4/1999 (Riduzione dell’orario) il valore del divisore è fissato in 151.",
+      "clause": "Art. 27 c. 18",
+      "text": 0,
+      "page": 43,
+      "quote": "Il presente articolo disapplica e sostituisce l’art. 43 (Orario di lavoro) del CCNL del 2.11.2022 e disapplica altresì l’art. 27 (Riduzione dell’orario) del CCNL del 7.4.1999.",
       "requirement_ids": [
         "base_salary_reduced_hours_divisor_151"
       ]
