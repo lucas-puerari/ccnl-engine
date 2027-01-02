@@ -2878,7 +2878,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "a5ca47ec328d30a59bccec824406e600cf7ed1ff302f5a7583e457a64c76e1e7",
+      "source_hash": "0eaab83b19ba6478c2ea6ed4474ced733ca6e8feadfbe3ac2805bf9bdab5c6c9",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/ceramica-industria-confindustria.json.gz",
