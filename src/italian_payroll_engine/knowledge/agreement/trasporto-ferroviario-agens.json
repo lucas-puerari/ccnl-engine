@@ -72,19 +72,19 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated. ilccnl.it salary table shows contingenza=0.00 and terzo elemento=0.00 for all 16 levels. kitech.it confirms additive structure: Q1 base tabellare=2826.07 + IND_FUN=250.00 total, Q2 base=2483.02 + IND_FUN=130.00 total. Two aggregator sources (ilccnl.it, kitech.it) agree on the decomposition, establishing the function allowances are additive to the conglobated base. Primary CCNL text (AGENS/FILT-CGIL) was not directly retrieved; all parameters derive from aggregator tables."
+        "text": "SALARY MODEL: conglobated. Art. 68 point 3 of the signed text of 22 May 2025 (ORSA copy, PDF p. 117) prints the monthly minimums, with the former contingenza and the E.D.R. inside. The function allowance of the Quadri (art. 71) and the professional pay (art. 72) are apart."
       },
       {
         "kind": "info",
-        "text": "SIGNATORIES: AGENS (employer association, Conftrasporto affiliate) + FILT-CGIL/FIT-CISL/Uiltrasporti/FAST-Confsal/UGL Ferrovieri/ORSA Ferrovie (workers). CNEL code I320. The operating companies (FS Italiane, Trenitalia, RFI) are AGENS members; AGENS is the formal signatory."
+        "text": "SIGNATORIES: Agens with Filt-Cgil, Fit-Cisl, Uiltrasporti, Ugl Ferrovieri, Fast-Confsal and Orsa Ferrovie, CNEL code I320. The same text binds the operating companies that apply it."
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 160, verbatim from ilccnl.it salary table. Standard for 40h/week contractual regime (160 = 40 × 4)."
+        "text": "HOURLY DIVISOR: 160, and 26 for the day, art. 68 point 6 (PDF p. 118), for a week of 38 hours (art. 27, PDF p. 50)."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 14 — tredicesima + quattordicesima, confirmed from lavoro-economia.it and redigo.info (rinnovo May 2025)."
+        "text": "ADDITIONAL MONTHS: 14, art. 70 (PDF p. 119). The fourteenth is due on the pay of 30 June; the run takes the pay of its own month, July, so an increment that starts on 1 July enters one year early."
       },
       {
         "kind": "info",
@@ -92,7 +92,7 @@
       },
       {
         "kind": "info",
-        "text": "FUNCTION ALLOWANCES (IND_FUN): Q1 receives +250.00/month, Q2 receives +130.00/month. Modelled as fixed_allowances with code IND_FUN effective from first salary tranche (01/06/2025). Two aggregator sources (ilccnl.it, kitech.it) agree the allowances are additive to the base tabellare."
+        "text": "FUNCTION ALLOWANCES (IND_FUN): Q1 250.00 and Q2 130.00 a month, art. 71 (PDF p. 120), 14 times a year, out of the hourly and the daily base."
       },
       {
         "kind": "info",
@@ -942,7 +942,829 @@
           "quote": "C1 1.997,30 2.057,30 2.107,30"
         }
       }
-    ]
+    ],
+    "daily_presence_allowances": [
+      {
+        "code": "MANEGGIO_DENARO",
+        "description": "Indennità di maneggio denaro",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "2.20"
+            }
+          ]
+        },
+        "role": "cash_handling",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "132 (printed 131)",
+            "section": "Art. 80, punto 1",
+            "quote": "1. Ai lavoratori utilizzati in impianti di vendita diretta (viaggiatori e merci) o addetti agli Uffici Cassa Valori ed al maneggio di valuta estera, al personale di assistenza a terra utilizzato in attività di vendita diretta ed al personale impiegato in attività di scassettamento delle casse automatiche, con responsabilità diretta per eventuali ammanchi, compete una indennità giornaliera pari ad € 2,20."
+          },
+          "transformation": "State the role cash_handling and the days in PeriodFacts.qualifying_presence_days['MANEGGIO_DENARO'].",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "SOSTANZE_NOCIVE_INTEGRALE",
+        "description": "Sostanze nocive o tossiche con protezione integrale",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "11.00"
+            }
+          ]
+        },
+        "role": "toxic_full_protection",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "133 (printed 132)",
+            "section": "Art. 82, punto 1.1",
+            "quote": "1.1 Ai lavoratori addetti a lavorazioni che richiedono l’uso di un mezzo di protezione individuale integrale per la manipolazione o il contatto di sostanze nocive o tossiche, intendendosi per tale l’insieme delle protezioni delle vie respiratorie, degli arti superiori, del busto e degli arti inferiori, da utilizzarsi in aggiunta e/o parziale sostituzione dei normali indumenti di lavoro nelle lavorazioni di seguito indicate: operazioni di disinfezione e disinfestazione comportanti l’uso di sostanze nocive o tossiche; interventi con emissione di polveri, gas, fumi e vapori nocivi o tossici che implichino l’uso continuato, rispetto ai limiti individuati dagli organi sanitari competenti, dell’insieme di tutte le protezioni di cui sopra per periodi anche non continuativi superiori a 4 ore nella giornata lavorativa, è corrisposta una indennità giornaliera pari a € 11,00."
+          },
+          "transformation": "Not with the 1.40 for the same day (point 1.3). State the role toxic_full_protection and the days in PeriodFacts.qualifying_presence_days['SOSTANZE_NOCIVE_INTEGRALE'].",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "SOSTANZE_NOCIVE",
+        "description": "Sostanze nocive o tossiche con protezione normale",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "1.40"
+            }
+          ]
+        },
+        "role": "toxic_normal_protection",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "133 (printed 132)",
+            "section": "Art. 82, punto 1.2",
+            "quote": "1.2 Ai lavoratori non ricompresi tra quelli di cui al precedente punto 1.1, addetti con i normali indumenti di protezione a lavorazioni che richiedono manipolazione o contatto di sostanze nocive o tossiche, come definite a tali fini dagli organi sanitari competenti, e comportano, quindi, condizioni di reale disagio, è corrisposta una indennità giornaliera pari a € 1,40."
+          },
+          "transformation": "Not with the 11.00 for the same day (point 1.3). State the role toxic_normal_protection and the days in PeriodFacts.qualifying_presence_days['SOSTANZE_NOCIVE'].",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "GALLERIA",
+        "description": "Servizio in galleria oltre 300 metri per almeno due ore",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "1.70"
+            }
+          ]
+        },
+        "role": "tunnel_work",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "133 (printed 132)",
+            "section": "Art. 82, punto 2.1",
+            "quote": "2.1 Ai lavoratori che per almeno due ore nell’arco della prestazione giornaliera svolgano il servizio in gallerie di lunghezza superiore a 300 m. spetta una indennità giornaliera pari a € 1,70."
+          },
+          "transformation": "State the role tunnel_work and the days in PeriodFacts.qualifying_presence_days['GALLERIA'].",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "SOTTERRANEO",
+        "description": "Locali sotterranei per almeno metà dell'orario",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "1.00"
+            }
+          ]
+        },
+        "role": "underground_work",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "133 (printed 132)",
+            "section": "Art. 82, punto 2.2",
+            "quote": "2.2 Ai lavoratori che per almeno la metà della durata dell’orario di lavoro giornaliero prestino servizio in locali sotterranei, individuati dall’azienda e sulla base delle caratteristiche definite dagli organi tecnico-sanitari competenti, spetta una indennità giornaliera pari a € 1,00."
+          },
+          "transformation": "State the role underground_work and the days in PeriodFacts.qualifying_presence_days['SOTTERRANEO'].",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "PERNOTTAZIONE_MOBILE",
+        "description": "Pernottazione del personale mobile",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "2.80"
+            }
+          ]
+        },
+        "role": "mobile_overnight",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "124 (printed 123)",
+            "section": "Art. 75, punti 3 e 4",
+            "quote": "viene corrisposta un’indennità giornaliera di pernottazione pari a € 2,80. 4. L’indennità di cui al precedente punto 3 non compete quando il lavoratore ha titolo all’indennità di trasferta di cui al punto 1 del successivo art. 77."
+          },
+          "transformation": "Not on the days of the trasferta of art. 77 point 1. State the role mobile_overnight and the days in PeriodFacts.qualifying_presence_days['PERNOTTAZIONE_MOBILE'].",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "SESTO_GIORNO",
+        "description": "Sesto giorno lavorato nella settimana concordata su sei giorni",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "15.00"
+            }
+          ]
+        },
+        "role": "agreed_sixth_day",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "134 (printed 133)",
+            "section": "Art. 83, punto 2",
+            "quote": "2. Nei casi di ripartizione concordata dell’orario di lavoro settimanale su 6 giorni secondo quanto stabilito al 2° e 3° comma del punto 1.5 dell’art. 27 (Orario di lavoro) del presente CCNL, ai lavoratori verrà corrisposta, per ogni 6° giorno lavorato, una indennità pari a € 15,00. Tale indennità non è corrisposta in caso di assenza a qualsiasi titolo, ad eccezione dei periodi continuativi di malattia o infortunio di durata superiore a 15 giorni."
+          },
+          "transformation": "State the role agreed_sixth_day and the days in PeriodFacts.qualifying_presence_days['SESTO_GIORNO']. Out of the TFR base: art. 84 point 2 does not list it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "MULTIPERIODALE_FINO_3H",
+        "description": "Settimana multiperiodale fino a tre ore oltre l'orario",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "18.00"
+            }
+          ]
+        },
+        "role": "multi_period_up_to_three",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "134 (printed 133)",
+            "section": "Art. 83, punto 1",
+            "quote": "1. Nei periodi di flessibilità multiperiodale di cui al punto 1.2 dell’art. 27 (Orario di lavoro) del presente CCNL, ai lavoratori verrà corrisposta una indennità settimanale, correlata alla durata del periodo di flessibilità, per ciascuna delle settimane nelle quali, nei termini indicati al punto 1.2 sopracitato, si supera l’orario di lavoro settimanale definito contrattualmente, nelle misure di seguito indicate: a) con superamento dell’orario settimanale fino a 3 ore: € 18,00 b) con superamento dell’orario settimanale per oltre 3 ore: € 36,00. Le indennità di cui sopra vengono ridotte di 1/5 per ogni giornata di assenza dal servizio a qualsiasi titolo, ovvero di 1/6 qualora la ripartizione dell’orario di lavoro settimanale è su 6 giorni, non considerando, a tali fini, le assenze di durata inferiore all’intera giornata lavorativa."
+          },
+          "transformation": "An amount for each week: a quantity of 1 is a week, less 0.2 for each day away, or a sixth on a week of six days. State the role multi_period_up_to_three and the days in PeriodFacts.qualifying_presence_days['MULTIPERIODALE_FINO_3H']. Out of the TFR base: art. 84 point 2 does not list it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "MULTIPERIODALE_OLTRE_3H",
+        "description": "Settimana multiperiodale per più di tre ore oltre l'orario",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "36.00"
+            }
+          ]
+        },
+        "role": "multi_period_over_three",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "134 (printed 133)",
+            "section": "Art. 83, punto 1",
+            "quote": "1. Nei periodi di flessibilità multiperiodale di cui al punto 1.2 dell’art. 27 (Orario di lavoro) del presente CCNL, ai lavoratori verrà corrisposta una indennità settimanale, correlata alla durata del periodo di flessibilità, per ciascuna delle settimane nelle quali, nei termini indicati al punto 1.2 sopracitato, si supera l’orario di lavoro settimanale definito contrattualmente, nelle misure di seguito indicate: a) con superamento dell’orario settimanale fino a 3 ore: € 18,00 b) con superamento dell’orario settimanale per oltre 3 ore: € 36,00. Le indennità di cui sopra vengono ridotte di 1/5 per ogni giornata di assenza dal servizio a qualsiasi titolo, ovvero di 1/6 qualora la ripartizione dell’orario di lavoro settimanale è su 6 giorni, non considerando, a tali fini, le assenze di durata inferiore all’intera giornata lavorativa."
+          },
+          "transformation": "An amount for each week: a quantity of 1 is a week, less 0.2 for each day away, or a sixth on a week of six days. State the role multi_period_over_three and the days in PeriodFacts.qualifying_presence_days['MULTIPERIODALE_OLTRE_3H']. Out of the TFR base: art. 84 point 2 does not list it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "ORARIO_SPEZZATO_QAB",
+        "description": "Orario spezzato con intervallo oltre due ore, livelli Q, A e B",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "17.00"
+            }
+          ]
+        },
+        "role": "split_shift",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": true,
+        "eligible_levels": [
+          "B3",
+          "B2",
+          "B1",
+          "A",
+          "Q2",
+          "Q1"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "134 (printed 133)",
+            "section": "Art. 83, punto 3",
+            "quote": "3. Ai lavoratori che svolgano prestazioni lavorative di cui al punto 1.7 dell’art. 27 (Orario di lavoro) del presente CCNL con orario spezzato è corrisposta, per prestazioni con intervallo superiore a 2 ore e fino a 3 ore, una indennità giornaliera nelle misure di seguito indicate: a) per i lavoratori dei livelli professionali Q, A, B: € 17,00; b) per i lavoratori dei livelli professionali C, D, E, F: € 11,35."
+          },
+          "transformation": "State the role split_shift and the days in PeriodFacts.qualifying_presence_days['ORARIO_SPEZZATO_QAB'].",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "ORARIO_SPEZZATO_CDEF",
+        "description": "Orario spezzato con intervallo oltre due ore, livelli C, D, E e F",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "11.35"
+            }
+          ]
+        },
+        "role": "split_shift",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": true,
+        "eligible_levels": [
+          "F2",
+          "F1",
+          "E3",
+          "E2",
+          "E1",
+          "D3",
+          "D2",
+          "D1",
+          "C2",
+          "C1"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "134 (printed 133)",
+            "section": "Art. 83, punto 3",
+            "quote": "3. Ai lavoratori che svolgano prestazioni lavorative di cui al punto 1.7 dell’art. 27 (Orario di lavoro) del presente CCNL con orario spezzato è corrisposta, per prestazioni con intervallo superiore a 2 ore e fino a 3 ore, una indennità giornaliera nelle misure di seguito indicate: a) per i lavoratori dei livelli professionali Q, A, B: € 17,00; b) per i lavoratori dei livelli professionali C, D, E, F: € 11,35."
+          },
+          "transformation": "State the role split_shift and the days in PeriodFacts.qualifying_presence_days['ORARIO_SPEZZATO_CDEF'].",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "FLESSIBILITA_DIURNA",
+        "description": "Flessibilità concordata, servizio diurno",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "8.00"
+            }
+          ]
+        },
+        "role": "agreed_flexibility_day",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "134 (printed 133)",
+            "section": "Art. 83, punto 4.1",
+            "quote": "4.1 Per le flessibilità legate a prestazioni lavorative diurne, come definite a livello aziendale, ai lavoratori è corrisposta una indennità, per ciascun servizio, pari a € 8,00."
+          },
+          "transformation": "State the role agreed_flexibility_day and the days in PeriodFacts.qualifying_presence_days['FLESSIBILITA_DIURNA']. Out of the TFR base: art. 84 point 2 does not list it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "FLESSIBILITA_NOTTURNA",
+        "description": "Flessibilità concordata, servizio notturno",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "10.00"
+            }
+          ]
+        },
+        "role": "agreed_flexibility_night",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "134 (printed 133)",
+            "section": "Art. 83, punto 4.2",
+            "quote": "4.2 Per le flessibilità legate a prestazioni lavorative notturne, come definite a livello aziendale, ai lavoratori è corrisposta una indennità, per ciascun servizio, pari a € 10,00."
+          },
+          "transformation": "State the role agreed_flexibility_night and the days in PeriodFacts.qualifying_presence_days['FLESSIBILITA_NOTTURNA']. Out of the TFR base: art. 84 point 2 does not list it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "FLESSIBILITA_CUMULO",
+        "description": "Flessibilità concordate cumulate nello stesso servizio",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "16.00"
+            }
+          ]
+        },
+        "role": "agreed_flexibility_combined",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "134 (printed 133)",
+            "section": "Art. 83, punto 4.3",
+            "quote": "4.3 Nei casi di cumulo delle flessibilità relative ad un medesimo istituto (ad es.: lavoro giornaliero diurno o notturno, riposo giornaliero fuori residenza, riposo giornaliero in residenza, assenza dalla residenza, numero notti, …), ai lavoratori sarà corrisposta una indennità complessiva pari a € 16,00"
+          },
+          "transformation": "In place of the 8.00 and the 10.00 for the same service. State the role agreed_flexibility_combined and the days in PeriodFacts.qualifying_presence_days['FLESSIBILITA_CUMULO']. Out of the TFR base: art. 84 point 2 does not list it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "CHIAMATA_DA_REMOTO",
+        "description": "Prima chiamata del turno di reperibilità da remoto",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "6.00"
+            }
+          ]
+        },
+        "role": "remote_standby",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "131 (printed 130)",
+            "section": "Art. 79, punto 5.2",
+            "quote": "in caso di reperibilità da remoto, una indennità per la prima chiamata, a copertura anche delle eventuali successive chiamate nell’ambito dello stesso turno, nella misura di € 6,00."
+          },
+          "transformation": "Once for each turn. State the role remote_standby and the days in PeriodFacts.qualifying_presence_days['CHIAMATA_DA_REMOTO']. Out of the TFR base: art. 84 point 2 does not list it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "code": "CHIAMATA_DISPONIBILE",
+        "description": "Chiamata del lavoratore disponibile",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-08-01",
+              "valid_until": "2025-05-22",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-05-22",
+              "valid_until": null,
+              "value": "33.00"
+            }
+          ]
+        },
+        "role": "voluntary_call",
+        "uncommon_role": true,
+        "day_kind": "declared",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "132 (printed 131)",
+            "section": "Art. 79, punto 6",
+            "quote": "Al lavoratore disponibile compete una indennità di chiamata pari a € 33,00 esclusivamente in caso di effettivo spostamento dal proprio domicilio per rispondere alla chiamata dell’azienda ed effettuare l’intervento in sito."
+          },
+          "transformation": "Once for each call; the hours of the work are overtime. State the role voluntary_call and the days in PeriodFacts.qualifying_presence_days['CHIAMATA_DISPONIBILE']. Out of the TFR base: art. 84 point 2 does not list it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ],
+    "thirteenth_payment_day": {
+      "month": 12,
+      "day": 15,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contratto-mobilita-area-af-22-05-2025",
+            "title": "contratto mobilita area af 22.05.2025",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "116 (printed 115)",
+          "section": "Art. 68, punto 2",
+          "quote": "La 13a mensilità è corrisposta entro e non oltre il 15 dicembre"
+        },
+        "transformation": "The last day for the payment.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:05:08Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contratto-mobilita-area-af-22-05-2025",
+            "title": "contratto mobilita area af 22.05.2025",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "119 (printed 118)",
+          "section": "Art. 70, punti 2 e 3",
+          "quote": "La quattordicesima mensilità sarà determinata con riferimento alla retribuzione mensile di cui al precedente punto 1 in godimento al 30 giugno di ciascun anno."
+        },
+        "transformation": "Paid by 27 July on the twelfths of the twelve months before, July to June, and on the pay of June, the one of the 30th.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:05:08Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 7,
+      "day": 27,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contratto-mobilita-area-af-22-05-2025",
+            "title": "contratto mobilita area af 22.05.2025",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "116 (printed 115)",
+          "section": "Art. 68, punto 2",
+          "quote": "La 14a mensilità è corrisposta entro e non oltre il 27 luglio"
+        },
+        "transformation": "The last day for the payment.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:05:08Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -1264,7 +2086,36 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "F1",
+          "after_months": 48,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "38 (printed 37)",
+              "section": "Art. 26, passaggi di posizione retributiva",
+              "quote": "posizione retributiva 2 alla posizione retributiva 1, avviene a seguito del raggiungimento di quattro anni di anzianità nella posizione retributiva 2."
+            },
+            "transformation": "48 months in the position F2: the run gives a notice and the caller states the new level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "F1",
@@ -2302,7 +3153,37 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "E2",
+          "after_months": 24,
+          "condition": "the skills, licences or courses that the company asks for the figure",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "40 (printed 39)",
+              "section": "Art. 26, passaggi di posizione retributiva",
+              "quote": "posizione retributiva 3 alla posizione retributiva 2 avviene a seguito del raggiungimento di due anni di anzianità nella posizione retributiva 3,"
+            },
+            "transformation": "24 months in the position E3: the run gives a notice and the caller states the new level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "E2",
@@ -3019,7 +3900,37 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "E1",
+          "after_months": 36,
+          "condition": "the skills, licences or courses that the company asks for the figure",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "40 (printed 39)",
+              "section": "Art. 26, passaggi di posizione retributiva",
+              "quote": "posizione retributiva 2 alla posizione retributiva 1, purché il lavoratore sia in possesso delle competenze professionali e/o delle abilitazioni/patenti richieste a livello aziendale per lo svolgimento delle attività previste per ciascuna figura professionale, avviene a seguito del raggiungimento di tre anni di anzianità nella posizione retributiva 2."
+            },
+            "transformation": "36 months in the position E2: the run gives a notice and the caller states the new level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "E1",
@@ -5245,7 +6156,37 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "D2",
+          "after_months": 48,
+          "condition": "the skills, licences or courses that the company asks for the figure",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "42 (printed 41)",
+              "section": "Art. 26, passaggi di posizione retributiva",
+              "quote": "posizione retributiva 3 alla posizione retributiva 2 avviene a seguito del raggiungimento di quattro anni di anzianità nella posizione retributiva 3,"
+            },
+            "transformation": "48 months in the position D3: the run gives a notice and the caller states the new level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "D2",
@@ -6094,7 +7035,37 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "D1",
+          "after_months": 48,
+          "condition": "the skills, licences or courses that the company asks for the figure",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "42 (printed 41)",
+              "section": "Art. 26, passaggi di posizione retributiva",
+              "quote": "posizione retributiva 2 alla posizione retributiva 1, purché il lavoratore sia in possesso delle competenze professionali e/o delle abilitazioni/patenti richieste a livello aziendale per lo svolgimento delle attività previste per ciascuna figura professionale, avviene a seguito del raggiungimento di quattro anni di anzianità nella posizione retributiva 2."
+            },
+            "transformation": "48 months in the position D2: the run gives a notice and the caller states the new level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "D1",
@@ -8716,7 +9687,37 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "C1",
+          "after_months": 60,
+          "condition": "the skills, licences or courses that the company asks for the figure",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "44 (printed 43)",
+              "section": "Art. 26, passaggi di posizione retributiva",
+              "quote": "posizione retributiva 2 alla posizione retributiva 1, purché il lavoratore sia in possesso delle competenze professionali e/o delle abilitazioni/patenti richieste a livello aziendale per lo svolgimento delle attività previste per ciascuna figura professionale, avviene a seguito del raggiungimento di cinque anni di anzianità nella posizione retributiva 2."
+            },
+            "transformation": "60 months in the position C2: the run gives a notice and the caller states the new level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "C1",
@@ -11294,7 +12295,37 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "B2",
+          "after_months": 48,
+          "condition": "the skills, licences or courses that the company asks for the figure",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "46 (printed 45)",
+              "section": "Art. 26, passaggi di posizione retributiva",
+              "quote": "posizione retributiva 3 alla posizione retributiva 2 avviene a seguito del raggiungimento di quattro anni di anzianità nella posizione retributiva 3,"
+            },
+            "transformation": "48 months in the position B3: the run gives a notice and the caller states the new level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "B2",
@@ -12187,7 +13218,37 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "B1",
+          "after_months": 48,
+          "condition": "the skills, licences or courses that the company asks for the figure",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "46 (printed 45)",
+              "section": "Art. 26, passaggi di posizione retributiva",
+              "quote": "posizione retributiva 2 alla posizione retributiva 1, purché il lavoratore sia in possesso delle competenze professionali e/o delle abilitazioni/patenti richieste a livello aziendale per lo svolgimento delle attività previste per ciascuna figura professionale, avviene a seguito del raggiungimento di quattro anni di anzianità nella posizione retributiva 2."
+            },
+            "transformation": "48 months in the position B2: the run gives a notice and the caller states the new level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "B1",
@@ -15019,7 +16080,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "6c40a42d630779e8327302faf4c64ae6c0ba10b6ad00daddc5317aad1b08d721",
+    "source_hash": "7325a0c9b800f9cd7ed64ec70821c27cc0295d91836ef922b23c51a6687c6e43",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15246,6 +16307,206 @@
             }
           },
           "hour_paid": true
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del tempo parziale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-22",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "28 (printed 27)",
+              "section": "Art. 20, punti 7 e 8",
+              "quote": "7. Le ore supplementari saranno compensate con la maggiorazione del 10% della retribuzione oraria come definita nel presente CCNL. 8. La retribuzione prevista per le ore supplementari è comprensiva dell’incidenza su tutti gli istituti contrattuali e di legge ivi compreso il T.F.R."
+            },
+            "transformation": "The hour and 10%. The 10% holds the effect on every institute, the TFR included, so the hours stay out of the TFR base. Hours over 20% of the yearly part time are overtime (point 6): state them as overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Clausola elastica: variazione della collocazione",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-22",
+                "valid_until": null,
+                "value": "0.05"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "tfr": "excluded",
+          "base_excluded": [
+            "SALARIO_PROFESSIONALE",
+            "SALARIO_PROFESSIONALE_ADMINISTRATIVE_SPECIALIST",
+            "SALARIO_PROFESSIONALE_AUXILIARY_TEAM_LEADER",
+            "SALARIO_PROFESSIONALE_CATERING_OPERATOR",
+            "SALARIO_PROFESSIONALE_CHIEF_ENGINEER",
+            "SALARIO_PROFESSIONALE_CLEANING_OPERATOR",
+            "SALARIO_PROFESSIONALE_COMMERCIAL_OPERATOR",
+            "SALARIO_PROFESSIONALE_COMMERCIAL_SPECIALIST",
+            "SALARIO_PROFESSIONALE_COMMERCIAL_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_COMPANY_PROTECTION_CONTROLLER",
+            "SALARIO_PROFESSIONALE_COMPANY_PROTECTION_COORDINATOR",
+            "SALARIO_PROFESSIONALE_COMPANY_PROTECTION_SPECIALIST",
+            "SALARIO_PROFESSIONALE_COMPANY_PROTECTION_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_COMPLEX_UNIT_MANAGER",
+            "SALARIO_PROFESSIONALE_CRANE_OPERATOR",
+            "SALARIO_PROFESSIONALE_DECK_HAND",
+            "SALARIO_PROFESSIONALE_FERRIES_AUXILIARY",
+            "SALARIO_PROFESSIONALE_HEALTH_OPERATOR",
+            "SALARIO_PROFESSIONALE_HEALTH_PROFESSIONAL",
+            "SALARIO_PROFESSIONALE_HEALTH_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_HEALTH_TECHNICIAN_SPECIALIST",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_OPERATOR",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_OPERATOR_FERRIES",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_OPERATOR_WORKSHOPS",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_TECHNICIAN_FERRIES",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_TECHNICIAN_WORKSHOPS",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_SHUNTING_AUXILIARY",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_TECHNICAL_CHIEF",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_TECHNICAL_CHIEF_FERRIES",
+            "SALARIO_PROFESSIONALE_INFRASTRUCTURE_TECHNICAL_CHIEF_WORKSHOPS",
+            "SALARIO_PROFESSIONALE_LABOURER",
+            "SALARIO_PROFESSIONALE_LINE_MANAGER",
+            "SALARIO_PROFESSIONALE_LOGISTICS_ATTENDANT",
+            "SALARIO_PROFESSIONALE_LOGISTICS_OPERATOR",
+            "SALARIO_PROFESSIONALE_LOGISTICS_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_MECHANIC",
+            "SALARIO_PROFESSIONALE_MEDICAL_ASSISTANT",
+            "SALARIO_PROFESSIONALE_MULTI_SKILLED_SIDING_OPERATOR",
+            "SALARIO_PROFESSIONALE_MULTI_SKILLED_TRAIN_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_OFFICE_AUXILIARY",
+            "SALARIO_PROFESSIONALE_OFFICE_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_ON_BOARD_ATTENDANT",
+            "SALARIO_PROFESSIONALE_ON_BOARD_SERVICE_LEADER",
+            "SALARIO_PROFESSIONALE_PROFESSIONAL",
+            "SALARIO_PROFESSIONALE_QUALIFIED_LOGISTICS_OPERATOR",
+            "SALARIO_PROFESSIONALE_ROLLING_STOCK_OPERATOR",
+            "SALARIO_PROFESSIONALE_ROLLING_STOCK_SHUNTING_AUXILIARY",
+            "SALARIO_PROFESSIONALE_ROLLING_STOCK_TECHNICAL_CHIEF",
+            "SALARIO_PROFESSIONALE_ROLLING_STOCK_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_SEAMAN",
+            "SALARIO_PROFESSIONALE_SENIOR_PROFESSIONAL",
+            "SALARIO_PROFESSIONALE_SHIP_ATTENDANT",
+            "SALARIO_PROFESSIONALE_SHIP_BOY",
+            "SALARIO_PROFESSIONALE_SHIP_FIRST_OFFICER",
+            "SALARIO_PROFESSIONALE_SHIP_MASTER",
+            "SALARIO_PROFESSIONALE_SHIP_OFFICER",
+            "SALARIO_PROFESSIONALE_SHIP_PETTY_OFFICER",
+            "SALARIO_PROFESSIONALE_SHIP_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_SHUNTING_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_SITE_COORDINATOR",
+            "SALARIO_PROFESSIONALE_STATION_MASTER",
+            "SALARIO_PROFESSIONALE_SUPPORT_OPERATOR",
+            "SALARIO_PROFESSIONALE_TERMINAL_OPERATOR_B",
+            "SALARIO_PROFESSIONALE_TERMINAL_OPERATOR_C",
+            "SALARIO_PROFESSIONALE_TERMINAL_OPERATOR_THREE_B",
+            "SALARIO_PROFESSIONALE_TERMINAL_OPERATOR_THREE_C",
+            "SALARIO_PROFESSIONALE_TRACTION_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_TRAFFIC_AUXILIARY",
+            "SALARIO_PROFESSIONALE_TRAFFIC_OPERATOR",
+            "SALARIO_PROFESSIONALE_TRAFFIC_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_TRAIN_DRIVER",
+            "SALARIO_PROFESSIONALE_TRAIN_INSPECTION_TECHNICIAN",
+            "SALARIO_PROFESSIONALE_TRAIN_MANAGER",
+            "SALARIO_PROFESSIONALE_WORKSHOPS_AUXILIARY"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "29 (printed 28)",
+              "section": "Art. 20, punti 17 e 20",
+              "quote": "20. Le variazioni di cui al precedente punto 17 del presente articolo devono essere preannunciate con un preavviso di 7 giorni, ridotto a 2 giorni lavorativi in caso di oggettive esigenze di servizio, e sono compensate con una maggiorazione del 5% della quota oraria della retribuzione di cui al punto 1.1 dell’art. 68 (Retribuzione) del presente CCNL."
+            },
+            "transformation": "5% alone of the hourly quota of point 1.1 of art. 68: minimum and increments, without the professional pay and the function allowance.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Clausola elastica: variazione in aumento",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-22",
+                "valid_until": null,
+                "value": "0.05"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "29 (printed 28)",
+              "section": "Art. 20, punti 17 e 20",
+              "quote": "20. Le variazioni di cui al precedente punto 17 del presente articolo devono essere preannunciate con un preavviso di 7 giorni, ridotto a 2 giorni lavorativi in caso di oggettive esigenze di servizio, e sono compensate con una maggiorazione del 5% della quota oraria della retribuzione di cui al punto 1.1 dell’art. 68 (Retribuzione) del presente CCNL."
+            },
+            "transformation": "The hour and 5%. The 5% is of point 1.1 of art. 68 alone, minimum and increments, and the hour has the professional pay: one band has one base, so the 5% is taken on the professional pay too, some cents an hour for the worker.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -15561,6 +16822,165 @@
             "transformation": "EUR 1.30 for each day of presence in rotations over two daily periods, day or night shift alike: ShiftWorkEvent.service two_periods, shifts the days.",
             "note": "Scanned PDF: the quote is read from the OCR of the page."
           }
+        },
+        {
+          "code": "DOMENICA",
+          "description": "Servizio di domenica per più di due ore",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-08-01",
+                "valid_until": null,
+                "value": "23.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "per_shift": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "124 (printed 123)",
+              "section": "Art. 76, punto 1",
+              "quote": "1. Ai lavoratori che vengono chiamati a prestare servizio nelle giornate domenicali per più di due ore è corrisposta l’indennità che, a partire dal 1° agosto 2025, sarà pari a € 23,50."
+            },
+            "transformation": "One amount for each Sunday of service, whatever the hours beyond two. HolidayWorkEvent of kind SUNDAY with shifts 1.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-08-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "DOMENICA_FINO_2H",
+          "description": "Servizio di domenica fino a due ore",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-08-01",
+                "valid_until": null,
+                "value": "11.75"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "per_shift": true,
+          "service": "up_to_two_hours",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "124 (printed 123)",
+              "section": "Art. 76, punto 3",
+              "quote": "3. Per prestazioni fino a due ore le indennità di cui ai precedenti punti 1 e 2 vengono corrisposte nella misura del 50%."
+            },
+            "transformation": "50% of 23.50: state the service up_to_two_hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-08-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "PASQUA",
+          "description": "Servizio nella domenica di Pasqua per più di due ore",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-22",
+                "valid_until": null,
+                "value": "65.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "per_shift": true,
+          "service": "easter",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "124 (printed 123)",
+              "section": "Art. 76, punto 2",
+              "quote": "2. Ai lavoratori che vengono chiamati a prestare servizio nella domenica di Pasqua per più di due ore, in luogo dell’indennità di cui al precedente punto 1, è corrisposta una indennità pari a € 65,00."
+            },
+            "transformation": "In place of the 23.50 of an ordinary Sunday: state the service easter.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "PASQUA_FINO_2H",
+          "description": "Servizio nella domenica di Pasqua fino a due ore",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-22",
+                "valid_until": null,
+                "value": "32.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "per_shift": true,
+          "service": "easter_up_to_two_hours",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "124 (printed 123)",
+              "section": "Art. 76, punto 3",
+              "quote": "3. Per prestazioni fino a due ore le indennità di cui ai precedenti punti 1 e 2 vengono corrisposte nella misura del 50%."
+            },
+            "transformation": "50% of 65.00: state the service easter_up_to_two_hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "hourly_base_excluded": [
@@ -15648,6 +17068,325 @@
           "base_excluded": [
             "IND_FUN"
           ]
+        }
+      ],
+      "reasons": [
+        {
+          "reason": "bereavement",
+          "shares": [
+            {
+              "valid_from": "2025-05-22",
+              "share": "1"
+            }
+          ],
+          "longest_days": 3,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "99 (printed 98)",
+              "section": "Art. 42, punto 2 a",
+              "quote": "a) tre giorni per ogni caso di decesso del coniuge anche legalmente separato, della persona con cui si è uniti civilmente e/o di ogni parente entro il secondo grado anche non convivente"
+            },
+            "transformation": "Three days for each event; the caller counts them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "serious_family_illness",
+          "shares": [
+            {
+              "valid_from": "2025-05-22",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "99 (printed 98)",
+              "section": "Art. 42, punto 2 b",
+              "quote": "b) tre giorni all’anno in caso di documentata grave infermità"
+            },
+            "transformation": "Three days a year; the caller counts them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "study_exam",
+          "shares": [
+            {
+              "valid_from": "2025-05-22",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "97 (printed 96)",
+              "section": "Art. 39, punto 2",
+              "quote": "sono concessi su richiesta permessi giornalieri retribuiti, con la retribuzione spettante per i giorni di ferie, per la giornata di discussione della tesi di laurea e per le giornate in cui svolgono le prove di esame, incluse le singole prove in cui l’esame eventualmente si articola, comprese quelle di maturità. Gli stessi lavoratori studenti possono usufruire, su richiesta, di permessi retribuiti per i due giorni lavorativi precedenti ciascun esame, nel caso di esami universitari, ovvero precedenti la sessione di esami negli altri casi."
+            },
+            "transformation": "The days of the exams and the two working days before each of them, at the pay of the leave.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "union_officer",
+          "shares": [
+            {
+              "valid_from": "2025-05-22",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "14 (printed 13)",
+              "section": "Art. 8, punto 1",
+              "quote": "1. Ai lavoratori membri di organi direttivi delle confederazioni sindacali, delle federazioni nazionali di categoria, dei sindacati regionali/territoriali aderenti alle Organizzazioni stipulanti il presente CCNL saranno concessi permessi retribuiti fino ad un massimo di 10 giorni per ciascun anno"
+            },
+            "transformation": "Up to ten days a year; the caller counts them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "union_assembly",
+          "shares": [
+            {
+              "valid_from": "2025-05-22",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "16 (printed 15)",
+              "section": "Art. 11, punto 2",
+              "quote": "2. Le assemblee possono comunque aver luogo anche durante l’orario di lavoro e, in tal caso, potranno essere indette nei limiti di 10 ore annue"
+            },
+            "transformation": "Ten hours a year; the caller counts them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "safety_representative",
+          "shares": [
+            {
+              "valid_from": "2025-05-22",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "16 (printed 15)",
+              "section": "Art. 10",
+              "quote": "24 ore per le imprese che occupano fino a 5 lavoratori"
+            },
+            "transformation": "24, 48 or 72 hours a year by the size of the company; the caller counts them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "relocation_move",
+          "shares": [
+            {
+              "valid_from": "2025-05-22",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "128 (printed 127)",
+              "section": "Art. 78, punti 3, 4 e 5",
+              "quote": "3. Nel caso dei trasferimenti individuali disposti dall’azienda in una nuova unità produttiva nella medesima Regione della sede di lavoro originaria, al lavoratore saranno concessi i seguenti permessi retribuiti per effettuare il trasloco: - 2 giorni al lavoratore che non abbia congiunti conviventi a carico che si trasferiscano con lui; - 4 giorni al lavoratore che abbia congiunti conviventi a carico che si trasferiscano con lui. 4."
+            },
+            "transformation": "Two or four days in the same region, three or five in another one, at the ordinary pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "precautionary_suspension",
+          "shares": [
+            {
+              "valid_from": "2025-05-22",
+              "share": "1"
+            }
+          ],
+          "longest_days": 60,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "114 (printed 113)",
+              "section": "Art. 65, punto 1",
+              "quote": "Per un periodo massimo di 60 giorni al lavoratore verrà corrisposta la retribuzione di cui al punto 1.1 e alle lettere. c) e d) del punto 1.2 dell’art. 68 (Retribuzione) del presente CCNL."
+            },
+            "transformation": "The pay for at most 60 days; nothing later.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "disciplinary_suspension",
+          "shares": [],
+          "suspends_accrual": true,
+          "retains_seniority": true,
+          "longest_days": 10,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "110 (printed 109)",
+              "section": "Art. 57, punto 1 d",
+              "quote": "d) sospensione dal servizio e dalla retribuzione da 1 a 10 giorni, secondo quanto disciplinato dai successivi articoli, senza perdita di anzianità"
+            },
+            "transformation": "From one to ten days without pay, seniority kept.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "reason": "unpaid_health_leave",
+          "shares": [],
+          "suspends_accrual": true,
+          "approved_leave_months": 16,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "84 (printed 83)",
+              "section": "Art. 31, punto 9",
+              "quote": "b) di un periodo continuativo non retribuito di aspettativa per motivi di salute della durata massima di 12 mesi, commisurato a quanto indicato nell’attestato di malattia. In entrambi i casi la richiesta deve essere presentata dal lavoratore per iscritto. Qualora lo stato di malattia in corso sia di durata superiore a 2 mesi, il periodo di aspettativa di cui alla precedente lett. b) è elevato fino a 16 mesi. L’azienda concederà le ferie e l’aspettativa al termine del periodo di comporto, al fine di agevolare la guarigione e il rientro in servizio del lavoratore. Il suddetto periodo di aspettativa non retribuita non è considerato utile ad alcun effetto contrattuale."
+            },
+            "transformation": "Twelve months, sixteen when the illness in progress lasts more than two months; no pay and no accrual.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
         }
       ]
     },
@@ -15849,7 +17588,7 @@
       "cumulation": {
         "window_years": 3,
         "reset_after_days": null,
-        "reduced_integration_rate": "0",
+        "reduced_integration_rate": "0.50",
         "bands": [
           {
             "seniority_months_from": 0,
@@ -15861,6 +17600,15 @@
                 "day_until": null,
                 "integration_rate": "0.80"
               }
+            ],
+            "serious_comporto_days": 913,
+            "serious_full_pay_days": 548,
+            "serious_steps": [
+              {
+                "day_from": 549,
+                "day_until": null,
+                "integration_rate": "0.70"
+              }
             ]
           }
         ],
@@ -15868,6 +17616,30 @@
           "more_than_days": 20,
           "max_days": 1096,
           "pay_as_other_days": true
+        },
+        "continuous_extension_days": 91,
+        "extension_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "83 (printed 82)",
+            "section": "Art. 31, punto 6",
+            "quote": "Qualora l’ultimo evento morboso in atto al termine del periodo di comporto risulti di durata superiore a 40 giorni, il periodo di comporto sarà pari a 15 mesi e durante tale prolungamento il lavoratore ha diritto ad un’integrazione di quanto lo stesso percepisce da parte degli Enti previdenziali in forza di disposizioni legislative e/o di altre norme, fino al raggiungimento del 50% del trattamento economico complessivo netto, prendendo a riferimento la retribuzione di cui al punto 1.1 ed alle lettere c) e d) del punto 1.2 dell’art. 68 (Retribuzione) del presente CCNL."
+          },
+          "transformation": "From 12 to 15 months, 91 days, at 50% of the whole net. The run adds the three months for one continuous illness that reaches the twelve months; the sum of several illnesses with the last one over 40 days is not computed.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
         }
       },
       "provenance": {
@@ -15896,7 +17668,7 @@
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-comporto"
         },
-        "note": "Art. 31(6), signed May 2025, PDF p. 83: “dovute ai periodi di degenza ospedaliera continuativa di durata superiore a 20 giorni.” Exclude all days of each qualifying stay from retention; 1096 is only the largest possible size of the 36-month window, not a contractual cap. Keep the ordinary pay count and, on the more favourable reading of pay during job protection, continue the final 80% band while the hospital exclusion preserves protection. Still not modelled: 15 months at 50% in the final 3 months if the episode ongoing at the ordinary limit lasts more than 40 days; severe illness 30 months in 36 (100% for 18 months, then 70% for 12); organ donation and pregnancy/puerperium exclusions."
+        "note": "Art. 31(6), signed May 2025, PDF p. 83: “dovute ai periodi di degenza ospedaliera continuativa di durata superiore a 20 giorni.” Exclude all days of each qualifying stay from retention; 1096 is only the largest possible size of the 36-month window, not a contractual cap. Keep the ordinary pay count and, on the more favourable reading of pay during job protection, continue the final 80% band while the hospital exclusion preserves protection. Added on 2 January 2027 and not yet checked by a second reading: serious illnesses of point 8 (p. 83, 'il periodo di comporto di cui al precedente punto 6 sarà elevato a 30 mesi nell’arco temporale di 36 mesi consecutivi'), 913 days kept, the whole net for 18 months (548 days) and 70% of the pay for the next 12. Still not modelled: the extension to 15 months when several illnesses reach the limit and the last one lasts more than 40 days; the exclusion of organ donation and of pregnancy and childbirth (point 10)."
       }
     },
     "notice": {
@@ -16113,6 +17885,167 @@
         },
         "transformation": "Over 12 hours away, EUR 35.00 a day (1.1 d); over 4 and up to 12 hours, a flat refund of EUR 16.00 (1.2 c); abroad 30% more (1.5): 45.50 and 20.80; outside the TFR (art. 85). The residual fraction of a mission over 24 hours is paid in proportion to the daily allowance (1.1 d): that day's amount is the caller's daily_amount.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
+      },
+      "by_role": {
+        "infrastructure_line": {
+          "bands": [
+            {
+              "hours_from": "2",
+              "hours_until": "10",
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2025-05-22",
+                    "valid_until": null,
+                    "value": "4.00"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "10",
+              "hours_from_exclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2025-05-22",
+                    "valid_until": null,
+                    "value": "4.80"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "none",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "127 (printed 126)",
+              "section": "Art. 77, punto 3",
+              "quote": "3.1 Ai soli lavoratori addetti alla manutenzione delle infrastrutture ferroviarie che, per lo svolgimento della loro attività lavorativa, sono comandati a spostarsi per più di 3 Km dalla sede di lavoro, compete, per ciascuna giornata di spostamento e per spostamenti di durata non inferiore a due ore e non superiore a 10 ore, comprendenti i tempi per lo spostamento, una indennità di linea nelle seguenti misure individuali: Quadri € 5,00 Rimanente personale € 4,00. 3.2 Per spostamenti superiori alle 10 ore gli importi dell’indennità di linea di cui al precedente punto 3.1 sono maggiorati del 20%."
+            },
+            "transformation": "Staff other than the Quadri: 4.00 for a move of more than 3 km that lasts from two to ten hours, 20% more beyond ten. In the tax regime of the trasferta and out of every institute; not with the trasferta or the absence from the residence (point 4).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "infrastructure_line_quadri": {
+          "bands": [
+            {
+              "hours_from": "2",
+              "hours_until": "10",
+              "hours_until_inclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2025-05-22",
+                    "valid_until": null,
+                    "value": "5.00"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "10",
+              "hours_from_exclusive": true,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2025-05-22",
+                    "valid_until": null,
+                    "value": "6.00"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "none",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "127 (printed 126)",
+              "section": "Art. 77, punto 3",
+              "quote": "3.1 Ai soli lavoratori addetti alla manutenzione delle infrastrutture ferroviarie che, per lo svolgimento della loro attività lavorativa, sono comandati a spostarsi per più di 3 Km dalla sede di lavoro, compete, per ciascuna giornata di spostamento e per spostamenti di durata non inferiore a due ore e non superiore a 10 ore, comprendenti i tempi per lo spostamento, una indennità di linea nelle seguenti misure individuali: Quadri € 5,00 Rimanente personale € 4,00. 3.2 Per spostamenti superiori alle 10 ore gli importi dell’indennità di linea di cui al precedente punto 3.1 sono maggiorati del 20%."
+            },
+            "transformation": "Quadri: 5.00 for a move of more than 3 km that lasts from two to ten hours, 20% more beyond ten. In the tax regime of the trasferta and out of every institute; not with the trasferta or the absence from the residence (point 4).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "flat_rate_mission": {
+          "bands": [
+            {
+              "hours_from": "0",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2025-05-22",
+                    "valid_until": null,
+                    "value": "45.00"
+                  }
+                ]
+              },
+              "abroad": {
+                "periods": [
+                  {
+                    "valid_from": "2025-05-22",
+                    "valid_until": null,
+                    "value": "58.50"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "none",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "contratto-mobilita-area-af-22-05-2025",
+                "title": "contratto mobilita area af 22.05.2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "page": "125 (printed 124)",
+              "section": "Art. 77, punti 1.4 e 1.5",
+              "quote": "1.4 Per trasferte nella medesima località di durata superiore a 2 giorni, al lavoratore che ne faccia richiesta verrà corrisposto, in luogo dei rimborsi di cui alle lettere b) e c) e dell’indennità di cui alla lettera d) del precedente punto 1.1, il rimborso per spese forfetarie di un importo giornaliero pari ad € 45,00."
+            },
+            "transformation": "At the request of the worker, a mission of more than two days in one place: 45.00 a day in place of meals, hotel and the daily allowance; 30% more abroad (58.50, point 1.5).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T15:05:08Z",
+              "effective_from": "2025-05-22",
+              "verification_status": "unverified"
+            }
+          }
+        }
       }
     },
     "insured_absence": {
@@ -16144,6 +18077,392 @@
             "effective_from": "2025-05-22"
           },
           "transformation": "Full prior three-month average net pay from the first absence day through clinical recovery, with advance and offset. The stated monthly average must exclude overtime, business travel, transfer and individual mobility indemnities. Fall back to current ordinary pay with a notice."
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "net_basis": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "87 (printed 86)",
+            "section": "Art. 33, punto 3.1",
+            "quote": "3.1 Durante il periodo di congedo di maternità e di paternità alternativo l’azienda provvede ad integrare la prestazione erogata dagli Enti previdenziali fino al raggiungimento del 100% del trattamento economico complessivo netto, prendendo a riferimento la retribuzione di cui al punto 1.1 ed alle lettere c), d), n) del punto 1.2 dell’art. 68 (Retribuzione) del presente CCNL. La prestazione economica dovuta da parte degli Istituti previdenziali a norma di legge è anticipata direttamente dall’azienda contestualmente all’integrazione dalla stessa dovuta."
+          },
+          "transformation": "The whole net of minimum, increments, function allowance, professional pay and average shift allowance for the whole leave, the INPS share advanced. The caller states the pay before the leave, the average shift allowance included.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "99 (printed 98)",
+            "section": "Art. 42, punto 2 c",
+            "quote": "c) quindici giorni consecutivi di calendario in occasione del matrimonio avente validità civile o dell’unione civile di cui alla L. n. 76/2016 del lavoratore non in prova."
+          },
+          "transformation": "15 calendar days at the ordinary pay, for a civil union too, not in probation.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "standby_rules": {
+      "bands": [
+        {
+          "levels": [
+            "F2",
+            "F1",
+            "E3",
+            "E2",
+            "E1",
+            "D3",
+            "D2",
+            "D1",
+            "C2",
+            "C1",
+            "B3",
+            "B2",
+            "B1",
+            "A",
+            "Q2",
+            "Q1"
+          ],
+          "rates": {
+            "worked_day": {
+              "periods": [
+                {
+                  "valid_from": "2025-05-22",
+                  "valid_until": null,
+                  "value": "14.00"
+                }
+              ]
+            },
+            "rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2025-05-22",
+                  "valid_until": null,
+                  "value": "32.00"
+                }
+              ]
+            },
+            "holiday": {
+              "periods": [
+                {
+                  "valid_from": "2025-05-22",
+                  "valid_until": null,
+                  "value": "58.00"
+                }
+              ]
+            },
+            "week": {
+              "periods": [
+                {
+                  "valid_from": "2025-05-22",
+                  "valid_until": null,
+                  "value": "84.00"
+                }
+              ]
+            },
+            "week_holiday": {
+              "periods": [
+                {
+                  "valid_from": "2025-05-22",
+                  "valid_until": null,
+                  "value": "128.00"
+                }
+              ]
+            },
+            "week_holiday_rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2025-05-22",
+                  "valid_until": null,
+                  "value": "146.00"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hourly_divisor": null,
+      "call_fee": {
+        "periods": [
+          {
+            "valid_from": "2025-05-22",
+            "valid_until": null,
+            "value": "20.00"
+          }
+        ]
+      },
+      "in_tfr_base": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contratto-mobilita-area-af-22-05-2025",
+            "title": "contratto mobilita area af 22.05.2025",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "131 (printed 130)",
+          "section": "Art. 79, punto 5",
+          "quote": "5.1 Compenso per reperibilità Per ogni giornata in cui il lavoratore è inserito nel turno di reperibilità, al medesimo compete il seguente compenso: a) se si tratta di giornate lavorative € 14,00 b) se si tratta di giornate di riposo € 32,00. L’individuazione dei compensi per le giornate lavorative o di riposo è stabilita in base al turno programmato di reperibilità. Per i soli giorni del 1° gennaio, domenica di Pasqua, 15 agosto e 25 dicembre il compenso per reperibilità viene elevato a € 58,00."
+        },
+        "transformation": "An amount for each day of the roster: 14.00 on a working day, 32.00 on a rest day, 58.00 only on 1 January, Easter, 15 August and 25 December; every other public holiday follows the roster. 20.00 for each call with a real move from home (point 5.2); the hours of the work are overtime (point 5.3). The text has no weekly amount: the three weekly rates are the sums of six signed days (6 x 14.00; 5 x 14.00 + 58.00; 4 x 14.00 + 58.00 + 32.00). In the TFR base: art. 84 point 2 lists point 5.1.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:05:08Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "included",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contratto-mobilita-area-af-22-05-2025",
+            "title": "contratto mobilita area af 22.05.2025",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "135 (printed 134)",
+          "section": "Art. 84, punto 2",
+          "quote": "2. In attuazione di quanto previsto dal 2° comma dell’art. 2120 del codice civile, sono incluse nel calcolo della retribuzione di riferimento ai fini dell’accantonamento del TFR le seguenti voci retributive definite nel presente CCNL: - Minimo contrattuale, di cui al punto 3 dell’art. 68; - Assegni ad personam pensionabili di cui al punto 4 dell’art. 68; - E.D.R. di cui al punto 5 dell’art. 68; - Aumenti periodici di anzianità, di cui all’art. 69; - Tredicesima e quattordicesima mensilità, di cui all’art. 70; - Indennità di funzione Quadri, di cui all’art. 71; - Salario professionale di cui all’art. 72; - Indennità per lavoro notturno, di cui all’art. 75; - Indennità per lavoro domenicale o festivo, di cui all’art. 76; - Compenso per reperibilità, di cui al punto 5.1 dell’art. 79; - Indennità di maneggio denaro, di cui al punto 1 dell’art. 80; - Indennità di turno, di cui all’art. 81; - Indennità per lavorazioni in condizioni disagiate, di cui all’art. 82; - Indennità di cui al punto 3 dell’art. 83."
+        },
+        "transformation": "A closed list: the allowances for night, Sunday, holiday and shift work are in the TFR base, regular or not; the pay of overtime (art. 74) is not listed.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:05:08Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2025-05-22",
+            "valid_until": null,
+            "value": "0.0055"
+          }
+        ]
+      },
+      "payments": 14,
+      "seniority": true,
+      "reference": "month",
+      "allowances": [
+        "SALARIO_PROFESSIONALE",
+        "SALARIO_PROFESSIONALE_ADMINISTRATIVE_SPECIALIST",
+        "SALARIO_PROFESSIONALE_AUXILIARY_TEAM_LEADER",
+        "SALARIO_PROFESSIONALE_CATERING_OPERATOR",
+        "SALARIO_PROFESSIONALE_CHIEF_ENGINEER",
+        "SALARIO_PROFESSIONALE_CLEANING_OPERATOR",
+        "SALARIO_PROFESSIONALE_COMMERCIAL_OPERATOR",
+        "SALARIO_PROFESSIONALE_COMMERCIAL_SPECIALIST",
+        "SALARIO_PROFESSIONALE_COMMERCIAL_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_COMPANY_PROTECTION_CONTROLLER",
+        "SALARIO_PROFESSIONALE_COMPANY_PROTECTION_COORDINATOR",
+        "SALARIO_PROFESSIONALE_COMPANY_PROTECTION_SPECIALIST",
+        "SALARIO_PROFESSIONALE_COMPANY_PROTECTION_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_COMPLEX_UNIT_MANAGER",
+        "SALARIO_PROFESSIONALE_CRANE_OPERATOR",
+        "SALARIO_PROFESSIONALE_DECK_HAND",
+        "SALARIO_PROFESSIONALE_FERRIES_AUXILIARY",
+        "SALARIO_PROFESSIONALE_HEALTH_OPERATOR",
+        "SALARIO_PROFESSIONALE_HEALTH_PROFESSIONAL",
+        "SALARIO_PROFESSIONALE_HEALTH_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_HEALTH_TECHNICIAN_SPECIALIST",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_OPERATOR",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_OPERATOR_FERRIES",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_OPERATOR_WORKSHOPS",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_TECHNICIAN_FERRIES",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_MAINTENANCE_TECHNICIAN_WORKSHOPS",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_SHUNTING_AUXILIARY",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_TECHNICAL_CHIEF",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_TECHNICAL_CHIEF_FERRIES",
+        "SALARIO_PROFESSIONALE_INFRASTRUCTURE_TECHNICAL_CHIEF_WORKSHOPS",
+        "SALARIO_PROFESSIONALE_LABOURER",
+        "SALARIO_PROFESSIONALE_LINE_MANAGER",
+        "SALARIO_PROFESSIONALE_LOGISTICS_ATTENDANT",
+        "SALARIO_PROFESSIONALE_LOGISTICS_OPERATOR",
+        "SALARIO_PROFESSIONALE_LOGISTICS_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_MECHANIC",
+        "SALARIO_PROFESSIONALE_MEDICAL_ASSISTANT",
+        "SALARIO_PROFESSIONALE_MULTI_SKILLED_SIDING_OPERATOR",
+        "SALARIO_PROFESSIONALE_MULTI_SKILLED_TRAIN_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_OFFICE_AUXILIARY",
+        "SALARIO_PROFESSIONALE_OFFICE_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_ON_BOARD_ATTENDANT",
+        "SALARIO_PROFESSIONALE_ON_BOARD_SERVICE_LEADER",
+        "SALARIO_PROFESSIONALE_PROFESSIONAL",
+        "SALARIO_PROFESSIONALE_QUALIFIED_LOGISTICS_OPERATOR",
+        "SALARIO_PROFESSIONALE_ROLLING_STOCK_OPERATOR",
+        "SALARIO_PROFESSIONALE_ROLLING_STOCK_SHUNTING_AUXILIARY",
+        "SALARIO_PROFESSIONALE_ROLLING_STOCK_TECHNICAL_CHIEF",
+        "SALARIO_PROFESSIONALE_ROLLING_STOCK_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_SEAMAN",
+        "SALARIO_PROFESSIONALE_SENIOR_PROFESSIONAL",
+        "SALARIO_PROFESSIONALE_SHIP_ATTENDANT",
+        "SALARIO_PROFESSIONALE_SHIP_BOY",
+        "SALARIO_PROFESSIONALE_SHIP_FIRST_OFFICER",
+        "SALARIO_PROFESSIONALE_SHIP_MASTER",
+        "SALARIO_PROFESSIONALE_SHIP_OFFICER",
+        "SALARIO_PROFESSIONALE_SHIP_PETTY_OFFICER",
+        "SALARIO_PROFESSIONALE_SHIP_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_SHUNTING_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_SITE_COORDINATOR",
+        "SALARIO_PROFESSIONALE_STATION_MASTER",
+        "SALARIO_PROFESSIONALE_SUPPORT_OPERATOR",
+        "SALARIO_PROFESSIONALE_TERMINAL_OPERATOR_B",
+        "SALARIO_PROFESSIONALE_TERMINAL_OPERATOR_C",
+        "SALARIO_PROFESSIONALE_TERMINAL_OPERATOR_THREE_B",
+        "SALARIO_PROFESSIONALE_TERMINAL_OPERATOR_THREE_C",
+        "SALARIO_PROFESSIONALE_TRACTION_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_TRAFFIC_AUXILIARY",
+        "SALARIO_PROFESSIONALE_TRAFFIC_OPERATOR",
+        "SALARIO_PROFESSIONALE_TRAFFIC_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_TRAIN_DRIVER",
+        "SALARIO_PROFESSIONALE_TRAIN_INSPECTION_TECHNICIAN",
+        "SALARIO_PROFESSIONALE_TRAIN_MANAGER",
+        "SALARIO_PROFESSIONALE_WORKSHOPS_AUXILIARY"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contratto-mobilita-area-af-22-05-2025",
+            "title": "contratto mobilita area af 22.05.2025",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "13 (printed 12)",
+          "section": "Art. 6, punto 4",
+          "quote": "4. Il contributo sindacale è pari allo 0,55% da calcolare sulle seguenti voci retributive: - minimo contrattuale, di cui al punto 3 dell’art. 68, - aumenti periodici di anzianità, di cui all’art. 69, - salario professionale, di cui all’art. 72, e viene applicato anche sulla 13a e sulla 14a mensilità, di cui all’art. 70."
+        },
+        "transformation": "On minimum, increments and professional pay, in the thirteenth and the fourteenth too; the function allowance of the Quadri is not listed.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:05:08Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "F2",
+          "F1",
+          "E3",
+          "E2",
+          "E1",
+          "D3",
+          "D2",
+          "D1",
+          "C2",
+          "C1",
+          "B3",
+          "B2",
+          "B1",
+          "A",
+          "Q2",
+          "Q1"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "contratto-mobilita-area-af-22-05-2025",
+              "title": "contratto mobilita area af 22.05.2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "110 (printed 109)",
+            "section": "Art. 57, punto 1 c",
+            "quote": "c) multa mediante ritenuta sulla retribuzione non superiore a n. 4 ore della retribuzione giornaliera spettante, di cui al punto 1.1 e alla lettera. d) del punto 1.2 dell’art. 68 (Retribuzione) del presente CCNL"
+          },
+          "transformation": "At most four hours of minimum, increments and professional pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:05:08Z",
+            "effective_from": "2025-05-22",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ],
+    "higher_duties": {
+      "passage_months": 3,
+      "difference_between_minimums": true,
+      "minimum_allowances": [
+        "IND_FUN",
+        "SALARIO_PROFESSIONALE"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contratto-mobilita-area-af-22-05-2025",
+            "title": "contratto mobilita area af 22.05.2025",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "37 (printed 36)",
+          "section": "Art. 26, punto 1.3",
+          "quote": "Nel caso di assegnazione a mansioni di livello superiore i lavoratori hanno diritto al trattamento corrispondente alle mansioni svolte, e l’assegnazione stessa diviene definitiva, ove la medesima non abbia avuto luogo per ragioni sostitutive di altro lavoratore in servizio, dopo un periodo comunque non inferiore a tre mesi continuativi."
+        },
+        "transformation": "The difference between the two levels of the minimum, the lowest professional pay and the function allowance; the increments stay those of the worker. A figure of the duties with a higher professional pay is not known to the run. Permanent after three months, unless it replaces an absent worker.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T15:05:08Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
         }
       }
     }

@@ -84,3 +84,13 @@ def test_the_hour_of_a_quadro_leaves_the_function_allowance_out(
     Q1: (2,826.07 + 329.02) / 160 = 19.7193; x 1.18 = 23.27, x 8 x 35% = 55.21.
     """
     assert added("Q1", event.event_date.month, events=(event,)) == Decimal(paid)
+
+
+def test_a_rest_lost_after_a_call_on_a_holiday_is_overtime() -> None:
+    """Art. 29 point 2.3 (p. 77): "il compenso per lavoro straordinario feriale".
+
+    C2, a day of 7.6 hours at 2,138.62 / 160 x 1.18 = 119.87.
+    """
+    event = OvertimeEvent(date(2026, 11, 30), hours=Decimal("7.6"))
+
+    assert added("C2", 11, events=(event,)) == Decimal("119.87")

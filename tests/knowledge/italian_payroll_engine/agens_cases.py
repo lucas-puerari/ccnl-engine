@@ -77,7 +77,7 @@ def run(
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=getattr(PayrollRun, kind)(year, month),
-            payment_date=date(year, month, 27),
+            payment_date=date(year, 7 if kind == "fourteenth" else month, 27),
             employment=Employment(**{**employment, **(worker or {})}),
             employer=EmployerProfile(headcount=Headcount(50)),
             facts=PeriodFacts(events=events, **(facts or {})),

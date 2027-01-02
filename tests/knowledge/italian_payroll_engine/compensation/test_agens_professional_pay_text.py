@@ -148,7 +148,7 @@ def test_the_level_with_one_amount_asks_nothing() -> None:
     result = run("A", 3, roles=None)
 
     assert result.period_gross == Decimal("2556.89")
-    assert "uncommon_role_unstated" not in notices(result)
+    assert not [i for i in result.issues if "SALARIO_PROFESSIONALE" in i.message]
 
 
 def test_the_extra_months_hold_it() -> None:
