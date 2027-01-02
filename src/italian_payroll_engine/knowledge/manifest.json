@@ -1020,7 +1020,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/forze-polizia-ordinamento-civile",
       "ruleset_version": "2026.2",
-      "source_hash": "9a4603a22fca836888c0b4328c783d79da26a5268c5b25da2b5437fb7ccf1107",
+      "source_hash": "7109de0c32991feb6cb3bd6d4510381490ef5a6d84c625ab2d0a75786f9a6db0",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/forze-polizia-ordinamento-civile.json.gz"
@@ -3598,7 +3598,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d350f83950ecfde07a8dcd869029443972c8a20e9288c14e8334c4d1e2ce6d3b",
+      "source_hash": "b7fd45a72e677a1f0836a365b12d753b433348c4fb0198b165f51080f3b8c3bb",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/forze-polizia-ordinamento-civile.json.gz",

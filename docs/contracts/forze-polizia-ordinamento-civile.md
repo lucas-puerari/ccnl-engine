@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 13 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 19 su 67 |
+| **Clausole con risposta** | 23 su 67 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -77,13 +77,13 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 10 clausole, 4 calcolate"
+??? note "Paga base: 10 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assegno pensionabile | Art. 4 | non ancora calcolata |
+    | Assegno pensionabile | Art. 4 | calcolata |
     | Assegno pensionabile | Art. 4 | non cambia la busta paga |
-    | Assegno pensionabile | Art. 4(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
-    | Assegno pensionabile | Art. 4(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
+    | Assegno pensionabile | Art. 4(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
+    | Assegno pensionabile | Art. 4(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
     | Minimo tabellare | Art. 2(1) | non cambia la busta paga |
     | Minimo tabellare | Art. 2(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
     | Minimo tabellare | Art. 2(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
@@ -100,7 +100,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Tredicesima, quattordicesima e premi: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Tredicesima | Art. 3(1) | calcolata, lettura da confermare |
+    | Tredicesima | Art. 3(1) | calcolata |
 
 ??? note "Orario, straordinari e turni: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
