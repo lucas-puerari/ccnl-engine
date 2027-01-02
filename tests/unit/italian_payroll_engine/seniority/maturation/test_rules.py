@@ -78,6 +78,19 @@ def test_the_calendar_clock_of_a_leaver(ended: date, months: int) -> None:
     assert seniority_months_at(fact, date(2026, 3, 1), "same_month", ended) == months
 
 
+@pytest.mark.parametrize(
+    ("anniversary", "last_day", "months"),
+    [(10, 5, 23), (10, 9, 23), (10, 10, 24), (10, 11, 24), (15, 31, 24), (16, 31, 23)],
+)
+def test_remaining_days_require_both_a_completed_step_and_calendar_room(
+    anniversary: int, last_day: int, months: int
+) -> None:
+    """The last day worked is inclusive; more than 15 calendar days must remain."""
+    fact = _since(date(2024, 3, anniversary))
+    pay = date(2026, 3, 1)
+    assert seniority_months_at(fact, pay, 15, pay.replace(day=last_day)) == months
+
+
 def test_a_month_completed_on_the_second_is_not_of_the_year_before() -> None:
     """71 months on 31 December and on 1 January: all of them are eligible."""
     assert next_january_months(_since(date(2021, 1, 2)), date(2027, 1, 1), 71) == 71
