@@ -43,10 +43,15 @@ notice_indemnity_due 4868.89
 
 L'art. 2118 c.c. rinvia al CCNL per il tempo indeterminato. `work_rules.notice` contiene fasce per livello, causa (`dismissal`, `resignation`), massimo di anzianità in mesi, durata e indennità in mensilità.
 
-Il preavviso parte il giorno dopo la ricezione dell'atto, oppure come indica `starts`:
+Il campo `starts` dice da quando parte il preavviso:
 
 | `starts` | Da quando parte |
 |---|---|
+| `day_after` | dal giorno dopo la ricezione dell'atto |
+| `same_day` | dal giorno della ricezione |
+| `monday` | dal primo lunedì dopo la ricezione |
+| `next_working_week` | dal primo giorno lavorativo programmato della settimana successiva; i giorni di attesa non contano |
+| `fifteenth_or_month_end` | dal primo 15 o ultimo giorno del mese dopo la ricezione; i giorni prima non contano |
 | `first_or_sixteenth` | dal successivo 1 o 16 |
 | `first_or_fifteenth` | dal successivo 1 o 15 |
 | `first_or_sixteenth_with_gap` | dal giorno dopo la ricezione; i giorni fino al prossimo 1 o 16 si sommano alla fascia e all'indennità |
@@ -54,7 +59,7 @@ Il preavviso parte il giorno dopo la ricezione dell'atto, oppure come indica `st
 
 Secondo gli artt. 1187 e 2963 c.c. un mese finisce nel giorno corrispondente alla ricezione dell'atto (28 febbraio: 28 marzo; 31 gennaio: 28 febbraio), poi si sommano i giorni. `starts_from` attiva una nuova decorrenza; gli atti anteriori partono il giorno dopo.
 
-Misura l'anzianità alla data di ricezione dell'atto: cinque anni e dieci giorni superano «fino a 5 anni». `completed_months` ignora frazioni di mese.
+Il motore misura l'anzianità alla data di ricezione dell'atto: cinque anni e dieci giorni superano «fino a 5 anni». `completed_months` ignora frazioni di mese.
 
 `working_days` esclude domeniche, festivi nazionali e, sulla settimana corta, sabati. L'indennità usa 26 giorni mensili su sei giorni, 22 su cinque, senza dipendere dal giorno dell'atto.
 
@@ -121,7 +126,7 @@ Tassazione separata, art. 17 c. 1 lett. a TUIR: il motore sottrae i contributi I
 
 Questi contributi non riducono l'imponibile ordinario. La loro quota è proporzionale a quella dell'indennità nell'imponibile del mese, non viene ricalcolata: se l'indennità è tutta la paga, assorbe tutti i contributi e l'imponibile ordinario è zero.
 
-Senza liquidazione TFR tassata nello stesso cedolino non trattiene imposta sull'indennità e segnala `notice_indemnity_tax_rate_unknown`.
+Senza liquidazione TFR tassata nello stesso cedolino il motore non trattiene imposta sull'indennità e segnala `notice_indemnity_tax_rate_unknown`.
 
 Un datore non sostituto d'imposta, come una famiglia per lavoro domestico, non trattiene: decisione `not_withholding_agent`, senza richiesta di aliquota.
 
