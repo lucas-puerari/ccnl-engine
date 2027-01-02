@@ -32,7 +32,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | 368 373 | 🤖 AI | 0 | 24 | 173 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 317 554 | 🤖 AI | 0 | 35 | 60 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 195 873 | 🤖 AI | 0 | 11 | 110 | parte firmataria o fonte ufficiale | maintainer | 2027-04-01 |
-| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | 📝 Bozza | 0 | 88 | 45 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
+| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | 🤖 AI | 0 | 88 | 45 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 134 985 | 🤖 AI | 0 | 1 | 71 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 75 221 | 📝 Bozza | 0 | 38 | 19 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 75 221 | 📝 Bozza | 0 | 38 | 19 | parte firmataria o fonte ufficiale | nessuno | nessuno |

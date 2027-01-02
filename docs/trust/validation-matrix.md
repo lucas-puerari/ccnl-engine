@@ -10,7 +10,7 @@ Apri il registro per le prove e i limiti dei confronti. Per i requisiti del mode
 
 ## Confronti indipendenti { #independent-comparisons }
 
-Nei CCNL verificati coincidono 121 totali su 344: netto 5/43, costo del datore 1/43.
+Nei CCNL verificati coincidono 122 totali su 352: netto 5/44, costo del datore 1/44.
 
 ## Prove per CCNL { #evidence-per-ccnl }
 
@@ -52,7 +52,7 @@ Nei CCNL verificati coincidono 121 totali su 344: netto 5/43, costo del datore 1
 | [edilizia-artigianato-cna](../contracts/register/edilizia-artigianato-cna.md#confronti) | ai_verified | 1 | 8 | minimo, lordo, contributi dip., TFR | contributi dat., imposta, netto, costo dat. |
 | [gomma-plastica-federazione-gomma-plastica](../contracts/register/gomma-plastica-federazione-gomma-plastica.md#confronti) | ai_verified | 2 | 8 | contributi dip., contributi dat., TFR | minimo, lordo, imposta, netto, costo dat. |
 | [tessile-smi](../contracts/register/tessile-smi.md#confronti) | ai_verified | 2 | 8 | contributi dip., imposta, netto, TFR | minimo, lordo, contributi dat., costo dat. |
-| [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#confronti) | draft | 1 | 5 | TFR | contributi dip., contributi dat., imposta, netto |
+| [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#confronti) | ai_verified | 1 | 5 | TFR | contributi dip., contributi dat., imposta, netto |
 | [tessile-moda-artigianato-confartigianato](../contracts/register/tessile-moda-artigianato-confartigianato.md#confronti) | draft | 0 | 0 | 0 | 0 |
 | [uneba-uneba](../contracts/register/uneba-uneba.md#confronti) | ai_verified | 1 | 8 | minimo, lordo, TFR | contributi dip., contributi dat., imposta, netto, costo dat. |
 | [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#confronti) | draft | 0 | 0 | 0 | 0 |

@@ -9316,10 +9316,10 @@
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-09T11:25:22Z",
-            "verified_at": "2026-11-09T11:25:22Z",
-            "verified_by": "claude-opus-5-5",
+            "verified_at": "2027-01-02T16:51:00Z",
+            "verified_by": "gpt-6.2-sol",
             "verification_status": "verified",
-            "review_id": "2026-11-09-ai-personal-aiop"
+            "review_id": "2027-01-02-gpt-6-2-sol-sanita-privata-open-rules"
           }
         }
       },
@@ -9504,7 +9504,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "376ebb77f45c9bb2fcda2aff94e5d503670bc258bd8df3df17e46031ae16460e",
+    "source_hash": "44406db306c0c0c5657e30aec03cb02c7d44894d8c01de859ab08c7c94517e53",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9998,11 +9998,11 @@
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-09T18:47:35Z",
-              "verified_at": "2026-11-09T18:47:35Z",
-              "verified_by": "claude-opus-5-5",
+              "verified_at": "2027-01-02T16:51:00Z",
+              "verified_by": "gpt-6.2-sol",
               "verification_status": "verified",
               "effective_from": "2020-10-09",
-              "review_id": "2026-11-09-ai-sanita-effective-eligibility"
+              "review_id": "2027-01-02-gpt-6-2-sol-sanita-privata-open-rules"
             }
           }
         },
@@ -10041,11 +10041,11 @@
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-09T18:47:35Z",
-              "verified_at": "2026-11-09T18:47:35Z",
-              "verified_by": "claude-opus-5-5",
+              "verified_at": "2027-01-02T16:51:00Z",
+              "verified_by": "gpt-6.2-sol",
               "verification_status": "verified",
               "effective_from": "2020-10-09",
-              "review_id": "2026-11-09-ai-sanita-effective-eligibility"
+              "review_id": "2027-01-02-gpt-6-2-sol-sanita-privata-open-rules"
             }
           }
         },
@@ -10076,7 +10076,7 @@
                 "published_on": "2020-10-08",
                 "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
               },
-              "page": "41-42, 90-91",
+              "page": "2, 41-42, 90-91",
               "section": "Art. 4; Art. 31 (festività: corresponding rest within four months); Art. 61(b)",
               "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | avranno comunque diritto ad un corrispondente riposo da fruire, di norma e compatibilmente con le esigenze di servizio, entro quattro mesi dalla data della festività infrasettimanale non fruita | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
             },
@@ -10120,7 +10120,7 @@
                 "published_on": "2020-10-08",
                 "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
               },
-              "page": "41-42, 90-91",
+              "page": "2, 41-42, 90-91",
               "section": "Art. 4; Art. 31 (festività: corresponding rest within four months); Art. 61(b)",
               "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | avranno comunque diritto ad un corrispondente riposo da fruire, di norma e compatibilmente con le esigenze di servizio, entro quattro mesi dalla data della festività infrasettimanale non fruita | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
             },
@@ -10164,7 +10164,7 @@
                 "published_on": "2020-10-08",
                 "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
               },
-              "page": "41-42, 90-91",
+              "page": "2, 41-42, 90-91",
               "section": "Art. 4; Art. 31 (rest not enjoyable within four months); Art. 61(b)",
               "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | Qualora l'organizzazione del lavoro non consenta la fruizione del riposo entro l'indicato termine, sarà corrisposta la paga oraria di cui all'art. 58 per le ore effettivamente prestate in occasione delle predette festività, con pagamento dell'indennità per servizio festivo di cui all'art. 61 o della maggiorazione di cui all'art. 59, secondo le rispettive discipline contrattuali. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
             },
@@ -10208,7 +10208,7 @@
                 "published_on": "2020-10-08",
                 "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
               },
-              "page": "41-42, 90-91",
+              "page": "2, 41-42, 90-91",
               "section": "Art. 4; Art. 31 (rest not enjoyable within four months); Art. 61(b)",
               "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | Qualora l'organizzazione del lavoro non consenta la fruizione del riposo entro l'indicato termine, sarà corrisposta la paga oraria di cui all'art. 58 per le ore effettivamente prestate in occasione delle predette festività, con pagamento dell'indennità per servizio festivo di cui all'art. 61 o della maggiorazione di cui all'art. 59, secondo le rispettive discipline contrattuali. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
             },
@@ -10252,7 +10252,7 @@
                 "published_on": "2020-10-08",
                 "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
               },
-              "page": "41, 90-91",
+              "page": "2, 41, 90-91",
               "section": "Art. 4; Art. 30 (riposo settimanale); Art. 61(b)",
               "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | nel caso di mancata coincidenza del giorno di riposo con la domenica, questa verrà considerata come una normale giornata di lavoro e la relativa retribuzione non subirà alcuna maggiorazione, ad eccezione della corresponsione dell'indennità festiva. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
             },
@@ -10296,7 +10296,7 @@
                 "published_on": "2020-10-08",
                 "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
               },
-              "page": "41, 90-91",
+              "page": "2, 41, 90-91",
               "section": "Art. 4; Art. 30 (riposo settimanale); Art. 61(b)",
               "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | nel caso di mancata coincidenza del giorno di riposo con la domenica, questa verrà considerata come una normale giornata di lavoro e la relativa retribuzione non subirà alcuna maggiorazione, ad eccezione della corresponsione dell'indennità festiva. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
             },
@@ -11988,7 +11988,7 @@
     }
   },
   "verification": {
-    "readiness": "draft",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "generated_cases": 1,
     "owner": "maintainer",
@@ -12121,59 +12121,6 @@
           "The 28 minimi of the file are printed in the CCNL of 8 October 2020. Match.",
           "No renewal of the CCNL 2016-2018 was signed by 2026-10-17: the unions report a contract in ultrattività and a dispute open in January 2026 (FP CGIL, letter to the Ministry of Health and the Conferenza delle Regioni); the 2020 tables stay in force.",
           "Not promoted to reviewed: verification.confidence is unverified, the level records are derived from a CCNL text of 2020 with an aggregator as second source, and shift_on_call_allowances and part_time_supplementary_rate are open. The derived rule stays derived."
-        ]
-      },
-      {
-        "id": "2026-11-09-ai-personal-aiop",
-        "date": "2026-11-09",
-        "reviewer": "claude-opus-5-5",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Frozen RIA, pay base, thirteenth and TFR, Arts. 56, 58, 66, 73.",
-        "outcome": "confirmed",
-        "sources": [
-          {
-            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
-          }
-        ]
-      },
-      {
-        "id": "2026-11-09-ai-shift-standby",
-        "date": "2026-11-09",
-        "reviewer": "claude-opus-5-5",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Arts. 60-61 night hourly allowance and on-call turn pay in the cached signed contract.",
-        "outcome": "confirmed",
-        "sources": [
-          {
-            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
-          }
-        ],
-        "findings": [
-          "PDF p. 90 confirms EUR 2.74 per night hour and EUR 21.69 per 12-hour on-call turn; shorter turns of at least four hours pay pro rata plus 10%. Holiday and radiation allowances remain outside the derived calculation."
-        ]
-      },
-      {
-        "id": "2026-11-09-ai-sanita-effective-eligibility",
-        "date": "2026-11-09",
-        "reviewer": "claude-opus-5-5",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Art. 4 effective start, Art. 73 TFR elements and Arts. 60-61 eligibility limitations for new event rates.",
-        "outcome": "corrected",
-        "sources": [
-          {
-            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
-          }
-        ],
-        "findings": [
-          "The signing date is 8 October 2020; Art. 4 makes the night and on-call event rates effective 9 October 2020.",
-          "Art. 73 lists TFR elements but does not name pronta disponibilità; non-TFR treatment remains an unverified modelling choice.",
-          "Art. 61(c) daily rotating shift allowances remain unmodelled; Art. 60 enterprise adoption and covered profiles are asserted by callers submitting events."
         ]
       },
       {
@@ -12421,6 +12368,84 @@
         "findings": [
           "The file divided the month by 156 for every level: the levels of 38 hours (D4, DS4, E, E1, E2) divide by 164.58.",
           "The INAIL daily base of a run that states no week took 40 hours: 36, or 38 on those levels."
+        ]
+      },
+      {
+        "id": "2027-01-02-gpt-6-2-sol-sanita-privata-whole-text",
+        "date": "2027-01-02",
+        "reviewer": "gpt-6.2-sol",
+        "reviewer_kind": "ai",
+        "scope": "The whole agreement file, without its review records, against the text layer of the CCNL of 8 October 2020, in 79 rows by clause; the list of 61 statements was fixed before the text was opened. Checked holds only what was compared in full. The other rules were compared in part: their amounts agree with the text, but some conditions rest on the law, which was not given, or on a declared reading. The overtime regime of the nurses (parameters.nurse_overtime, parameters.nurse_overtime_levels) comes from the law alone and was not compared.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary",
+          "parameters.additional_months",
+          "parameters.accrual_rule",
+          "parameters.monthly_duty_hours",
+          "parameters.presence_part_time_proration",
+          "parameters.thirteenth_payment_day",
+          "work_rules.standby_rules",
+          "work_rules.parental_hourly",
+          "work_rules.paid_training",
+          "work_rules.board_prices",
+          "work_rules.time_supplements.week_divisors"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          }
+        ],
+        "findings": [
+          "Corrected: the apprenticeship of 24 months opened category D and the one of 36 months opened categories B and C; art. 23 n. 9 gives 24 months to B and C and 36 to D.",
+          "Disagreement kept as it is: the reader counts the 365th day of a work injury as unpaid, because the band at zero starts from day 365. The days of the band count from the day after the injury, so that band starts with the 366th day of absence.",
+          "Declared readings the text neither states nor excludes: the attendance award paid at the exit (art. 65), the home care allowance in the TFR base (arts. 61 and 73), the average of the variable pay in the notice (arts. 50 and 72)."
+        ]
+      },
+      {
+        "id": "2027-01-02-gpt-6-2-sol-sanita-privata-open-rules",
+        "date": "2027-01-02",
+        "reviewer": "gpt-6.2-sol",
+        "reviewer_kind": "ai",
+        "scope": "The rules the reading of the whole text of the same day had compared in part: allowances by day of presence, notice, work injury, working week and divisors, pay base, frozen seniority, thirteenth, night, holiday and Sunday bands, on-call turns and what enters the TFR. Read against the CCNL of 8 October 2020 (arts. 4, 18, 23, 30, 31, 43, 56, 58, 60, 61, 66, 72, 73), D.P.R. 1124/1965 arts. 68 and 73 and arts. 2118, 2120 and 2121 c.c. as published by Normattiva, with the meaning of each field given by the docstrings of the engine. 767 values listed before the texts were opened: every value of the rules was compared, save the gap the allowances by day of presence record before 9 October 2020; the records about the sources (document, address, hash, model, status and dates of the extraction) were not. It replaces three entries of 9 November 2026 (ai-personal-aiop, ai-shift-standby, ai-sanita-effective-eligibility), which did not say which values they had read, removed by decision of the maintainer of 2 January 2027.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.daily_presence_allowances",
+          "parameters.hourly_divisor",
+          "parameters.seniority_increments",
+          "parameters.additional_months",
+          "work_rules.notice",
+          "work_rules.notice_variable_average",
+          "work_rules.insured_absence.injury",
+          "work_rules.supplement_tfr",
+          "work_rules.standby_rules",
+          "work_rules.time_supplements.normal_week",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.hourly_base_allowances"
+        ],
+        "rechecks": [
+          "2026-11-10-ai-rotation-days",
+          "2026-12-11-ai-sanita-privata-notice",
+          "2026-12-23-ai-sanita-privata-aiop-aris-work-injury-pay",
+          "2026-12-24-ai-sanita-privata-aiop-aris-contract-week"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          }
+        ],
+        "findings": [
+          "Corrected: the holiday and Sunday bands quote art. 4 and did not name its page, 2.",
+          "Disagreement kept as it is: the reader measures the advance of a work injury (art. 43, 60% of the pay) on the retribuzione globale, the file on the INAIL base (the whole indemnity to the 90th day, 0.80 of it after). Who advances a part of the sum can change, what the worker receives does not: declared in the rule.",
+          "Disagreement kept as it is: the working week and the divisors start on 1 July 2020 in the file and on 9 October 2020 in art. 4; the terms of the agreement before were not read, and no amount was shown to change.",
+          "The individual elements of the hourly base are those the caller states: one that art. 58 does not name must not be entered there, as the rule says.",
+          "Declared readings: 47 values the text neither states nor excludes, each marked in the rule it belongs to."
         ]
       }
     ]

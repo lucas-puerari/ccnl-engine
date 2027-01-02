@@ -1,15 +1,12 @@
 # CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)
 
-!!! warning "Bozza"
-    Gli importi non hanno ancora superato un secondo controllo.
-
 | Lavoratori | 146.397 |
 |---|---|
 | **Codice CNEL** | T011 |
 | **Ultimo rinnovo** | 8 ottobre 2020 |
-| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 217 su 217 |
-| **Ultimo controllo** | 24 dicembre 2026 |
+| **Ultimo controllo** | 2 gennaio 2027 |
 
 ## Minimo per livello
 

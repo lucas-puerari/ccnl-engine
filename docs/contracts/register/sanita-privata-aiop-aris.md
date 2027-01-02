@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2020-10-08 |
 | **Lavoratori** | 146.397 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 📝 Bozza |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 217 su 217 |
 
 [← Scheda del contratto](../sanita-privata-aiop-aris.md)
@@ -44,14 +44,14 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 45 verified / 88 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2020-10-08 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2027-01-02 |
 | **Ultimo aumento noto** | 2020-07-01 |
 
 ## Storia dei controlli
@@ -79,6 +79,7 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2027-01-02 | gpt-6.2-sol (ai) | corrected |
 
 ??? note "Controllo 2026-10-14: claude-opus-5-5"
     **Ambito:** P1 audit: Tabella 1 of the CCNL of 8 October 2020 for the 28 positions, the number of monthly payments and the term.
@@ -204,6 +205,13 @@ Semplificazioni documentate: 5. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - The file divided the month by 156 for every level: the levels of 38 hours (D4, DS4, E, E1, E2) divide by 164.58.
     - The INAIL daily base of a run that states no week took 40 hours: 36, or 38 on those levels.
+
+??? note "Controllo 2027-01-02: gpt-6.2-sol"
+    **Ambito:** The whole agreement file, without its review records, against the text layer of the CCNL of 8 October 2020, in 79 rows by clause; the list of 61 statements was fixed before the text was opened. Checked holds only what was compared in full. The other rules were compared in part: their amounts agree with the text, but some conditions rest on the law, which was not given, or on a declared reading. The overtime regime of the nurses (parameters.nurse_overtime, parameters.nurse_overtime_levels) comes from the law alone and was not compared.
+
+    - Corrected: the apprenticeship of 24 months opened category D and the one of 36 months opened categories B and C; art. 23 n. 9 gives 24 months to B and C and 36 to D.
+    - Disagreement kept as it is: the reader counts the 365th day of a work injury as unpaid, because the band at zero starts from day 365. The days of the band count from the day after the injury, so that band starts with the 366th day of absence.
+    - Declared readings the text neither states nor excludes: the attendance award paid at the exit (art. 65), the home care allowance in the TFR base (arts. 61 and 73), the average of the variable pay in the notice (arts. 50 and 72).
 
 ## Minimi con descrizione
 
