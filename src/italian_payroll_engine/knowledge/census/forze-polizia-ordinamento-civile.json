@@ -1250,7 +1250,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_a_month_at_half_pay_costs_half_a_rateo",
-        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_an_illness_at_half_pay_cuts_its_days",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_an_illness_at_half_pay_cuts_its_days[300-None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_an_illness_at_half_pay_cuts_its_days[400-0.5]",
         "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_parental_leave_cuts_no_rateo",
         "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_the_suspended_month_cuts_the_rateo_by_itself"
       ],

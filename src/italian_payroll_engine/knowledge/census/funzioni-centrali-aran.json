@@ -2470,7 +2470,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[strike-of-two-hours]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_short_strike_takes_off_the_individual_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_short_strike_takes_off_the_individual_pay[differential]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_short_strike_takes_off_the_individual_pay[duty]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_short_strike_takes_off_the_individual_pay[personal-allowance]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_short_strike_takes_off_the_individual_pay[position]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_short_strike_takes_off_the_individual_pay[ria]"
       ],
       "remediation": "Recheck CCNL 12.2.2018 art. 81 c. 1 (PDF p. 93): the hour holds the elements of letter b) of c209278 art. 29(2), p. 46: the differentials, ria and assegno_personale. The caller states at least one hour."
     },

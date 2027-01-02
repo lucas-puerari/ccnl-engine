@@ -2218,7 +2218,11 @@
       "calculation": "",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[assegno_personale_continuativo-27.17]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[differenziale-27.17]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[posizione_eq-27.17]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[ria-27.17]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[tempo_potenziato_ridotto-25.89]",
         "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[a-day]",
         "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[two-hours]"
       ],
