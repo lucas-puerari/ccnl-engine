@@ -1054,7 +1054,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "eedc91022e74b12b00a299ae3a45015f44f7e6c4b8657cbec6f226dc32ba68ce",
+      "source_hash": "c2bbd61830b49373f0904740d4c9412d100742be2ec7dd75430328dd6e8203c9",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-centrali-aran.json.gz"

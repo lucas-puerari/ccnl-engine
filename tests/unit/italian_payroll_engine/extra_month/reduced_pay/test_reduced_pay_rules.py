@@ -6,12 +6,12 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.accrual_comparison.models import (
+    AccrualComparison,
+)
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
-from italian_payroll_engine.extra_month.models import (
-    AccrualComparison,
-    MonthAccrualRule,
-)
+from italian_payroll_engine.extra_month.models import MonthAccrualRule
 from italian_payroll_engine.extra_month.reduced_pay.rules import with_reduced_pay
 from italian_payroll_engine.extra_month.reduced_pay.services import reduced_shares
 from italian_payroll_engine.extra_month.schedule.models import (

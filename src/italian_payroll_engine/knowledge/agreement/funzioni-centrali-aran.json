@@ -13520,7 +13520,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "eedc91022e74b12b00a299ae3a45015f44f7e6c4b8657cbec6f226dc32ba68ce",
+    "source_hash": "c2bbd61830b49373f0904740d4c9412d100742be2ec7dd75430328dd6e8203c9",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -13814,7 +13814,7 @@
               "section": "Art. 21 c. 4",
               "quote": "4. Per il lavoro ordinario notturno o festivo prestato da dipendenti non in turno, è dovuta una maggiorazione della retribuzione oraria di cui all’art. 70, comma 2, lett. a) nella misura del 20%. Tale maggiorazione è elevata al 30% nel caso di lavoro ordinario festivo-notturno."
             },
-            "transformation": "Lavoro ordinario notturno fuori turno, ore 22–6; non cumulabile come seconda maggiorazione con quella del turno. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
+            "transformation": "Lavoro ordinario notturno fuori turno, ore 22–6; non cumulabile come seconda maggiorazione con quella del turno. The hour also takes the salary differentials the caller states as individual elements (codes of individual_elements): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13852,7 +13852,7 @@
               "section": "Art. 21 c. 4",
               "quote": "4. Per il lavoro ordinario notturno o festivo prestato da dipendenti non in turno, è dovuta una maggiorazione della retribuzione oraria di cui all’art. 70, comma 2, lett. a) nella misura del 20%. Tale maggiorazione è elevata al 30% nel caso di lavoro ordinario festivo-notturno."
             },
-            "transformation": "Lavoro ordinario festivo fuori turno; il festivo infrasettimanale non ordinario segue art. 21 c. 2. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
+            "transformation": "Lavoro ordinario festivo fuori turno; il festivo infrasettimanale non ordinario segue art. 21 c. 2. The hour also takes the salary differentials the caller states as individual elements (codes of individual_elements): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13890,7 +13890,7 @@
               "section": "Art. 21 c. 4",
               "quote": "Tale maggiorazione è elevata al 30% nel caso di lavoro ordinario festivo-notturno."
             },
-            "transformation": "Lavoro ordinario festivo-notturno fuori turno. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
+            "transformation": "Lavoro ordinario festivo-notturno fuori turno. The hour also takes the salary differentials the caller states as individual elements (codes of individual_elements): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13928,7 +13928,7 @@
               "section": "Art. 21 c. 1",
               "quote": "1. Il dipendente non in turno che, per particolari esigenze di servizio, non usufruisca del giorno di riposo settimanale, ha diritto al riposo compensativo delle ore lavorate, da fruire entro 15 giorni e comunque non oltre il bimestre successivo. Allo stesso deve essere, altresì, corrisposto, per ogni ora di lavoro effettivamente prestato, un compenso pari al 50% della retribuzione oraria di cui all’art. 70, comma 2, lett. a)."
             },
-            "transformation": "Dipendente non in turno privato del riposo settimanale: anche riposo compensativo. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
+            "transformation": "Dipendente non in turno privato del riposo settimanale: anche riposo compensativo. The hour also takes the salary differentials the caller states as individual elements (codes of individual_elements): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -13996,7 +13996,7 @@
               "section": "Art. 28 c. 5 lett. a)",
               "quote": "a) turno diurno, antimeridiano e pomeridiano (tra le 6:00 e le 22:00): maggiorazione oraria del 10% della retribuzione di cui all’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio 2025;"
             },
-            "transformation": "Turno diurno 6–22. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
+            "transformation": "Turno diurno 6–22. The hour also takes the salary differentials the caller states as individual elements (codes of individual_elements): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -14064,7 +14064,7 @@
               "section": "Art. 28 c. 5 lett. b)",
               "quote": "b) turno notturno o festivo: maggiorazione oraria del 30% della retribuzione di cui all’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio 2025;"
             },
-            "transformation": "Turno notturno (22–6) o festivo. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
+            "transformation": "Turno notturno (22–6) o festivo. The hour also takes the salary differentials the caller states as individual elements (codes of individual_elements): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -14132,7 +14132,7 @@
               "section": "Art. 28 c. 5 lett. c)",
               "quote": "c) turno festivo-notturno: maggiorazione oraria del 50% della retribuzione di cui all’art. 29 (Retribuzione e sue definizioni), comma 2, lett. a), del CCNL 27 gennaio 2025;"
             },
-            "transformation": "Turno festivo-notturno. The hour also takes the salary differentials the caller states as individual elements (individual_codes): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
+            "transformation": "Turno festivo-notturno. The hour also takes the salary differentials the caller states as individual elements (codes of individual_elements): lett. a) is made of the tabular pay and of the differentials (c209278 art. 29(2)(a), p. 46). Rate and hours are as first read.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
