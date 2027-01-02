@@ -108,4 +108,5 @@ Il test respinge:
 - valori diversi da quelli del fornitore;
 - totali aperti dichiarati coperti;
 - differenze oltre la tolleranza.
- Nell’esempio il fornitore non produce il premio INAIL per cedolino né il fondo sanitario. Quindi `employer_contributions` ed `employer_cost` restano aperti. `inputs.inail_rate = "9.5"` è illustrativo: serve la posizione reale. Un calcolo manuale o un’aliquota illustrativa non sono un’uscita indipendente del fornitore.
+
+Nell’esempio il fornitore non produce il premio INAIL per cedolino né il fondo sanitario. Quindi `employer_contributions` ed `employer_cost` restano aperti. `inputs.inail_rate = "9.5"` è illustrativo: serve la posizione reale. Un calcolo manuale o un’aliquota illustrativa non sono un’uscita indipendente del fornitore.
