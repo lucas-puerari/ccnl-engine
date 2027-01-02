@@ -228,7 +228,15 @@ def _run_totals(lost: str, arrears: str) -> _EventTotals:
     """
     zero = Decimal(0)
     return _EventTotals(
-        *[zero] * 7, tfr_lost=Decimal(lost), tfr_arrears=Decimal(arrears)
+        inps_base=zero,
+        tfr_base=zero,
+        irpef_base=zero,
+        fringe_value=zero,
+        fringe_inps=zero,
+        fringe_irpef=zero,
+        substitute_base=zero,
+        tfr_lost=Decimal(lost),
+        tfr_arrears=Decimal(arrears),
     )
 
 
@@ -253,7 +261,7 @@ def test_espero_follows_the_pay_of_the_last_month(
     )
 
     terms = with_run_pay(
-        ctx, _run_totals(lost, arrears), pension_terms(ctx, Decimal(0))
+        ctx, _run_totals(lost, arrears), pension_terms(ctx, Decimal(0)), ()
     )
 
     assert terms is not None
@@ -270,5 +278,28 @@ def test_other_funds_keep_the_minimum_whatever_the_events() -> None:
     terms = pension_terms(ctx, Decimal(0))
     totals = _run_totals("100", "0")
 
-    assert with_run_pay(ctx, totals, terms) is terms
-    assert with_run_pay(ctx, totals, None) is None
+    assert with_run_pay(ctx, totals, terms, ()) is terms
+    assert with_run_pay(ctx, totals, None, ()) is None
+
+
+def test_espero_takes_the_chain_of_each_settled_window() -> None:
+    """A window paid at its own chain: twice the March one gives 1,261.71.
+
+    2,754.69 of the month and three twelfths of 2 x 2,523.41 = 1,261.71.
+    """
+    ctx = run_context(
+        "afam-aran",
+        "DOCENTE_PRIMA_FASCIA",
+        employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 3, 31)),
+        pension_fund=PensionFundEnrolment("ESPERO", Decimal("0.01"), True),
+    )
+
+    terms = with_run_pay(
+        ctx,
+        _run_totals("0", "0"),
+        pension_terms(ctx, Decimal(0)),
+        (ctx.ratei_chain.scaled(Decimal(2)),),
+    )
+
+    assert terms is not None
+    assert money(terms.minimum_base) == Decimal("4016.40")

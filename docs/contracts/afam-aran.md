@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 100 su 112 |
+| **Clausole con risposta** | 111 su 112 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -69,7 +69,7 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 19 clausole, 9 calcolate"
+??? note "Paga base: 19 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati dopo la reintegrazione | Art. 28(4) (PDF p. 43) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -83,7 +83,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 176, Tabella E3.1 | non cambia la busta paga |
     | Minimo tabellare | Art. 26(1) (PDF p. 40) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Minimo tabellare | Art. 31, Tabella D2 | non cambia la busta paga |
-    | Minimo tabellare | Art. 45 (PDF p. 32) | non ancora calcolata |
+    | Minimo tabellare | Art. 45 (PDF p. 32) | calcolata |
     | Minimo tabellare | Art. 65, PDF p. 53 | calcolata |
     | Minimo tabellare (2 clausole) | Tabella A4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella B4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
@@ -103,14 +103,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Tredicesima (2 clausole) | Art. 67 | calcolata |
     | Tredicesima | Art. 67(5) (PDF p. 54) | calcolata |
 
-??? note "Orario, straordinari e turni: 3 clausole, 1 calcolata"
+??? note "Orario, straordinari e turni: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Orario di lavoro | Art. 12 c. 1 | non cambia la busta paga |
-    | Straordinario | Art. 14(3) (PDF p. 25) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Straordinario | Art. 14(3) (PDF p. 25) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Straordinario | Art. 37 | calcolata |
 
-??? note "Ferie, permessi e congedi: 31 clausole, 20 calcolate"
+??? note "Ferie, permessi e congedi: 31 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anno sabbatico retribuito | Art. 29 | non cambia la busta paga |
@@ -124,14 +124,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Aspettativa non retribuita | Art. 5 c. 1 | calcolata |
     | Assenze dal lavoro | Comparto Funzioni Centrali, Art. 29(4) (per analogia) | calcolata, lettura da confermare |
     | Congedo per vittime di violenza | Art. 17(1),(3)-(5),(9) | calcolata |
-    | Ferie | Art. 10(6) (PDF p. 7) | non ancora calcolata |
+    | Ferie | Art. 10(6) (PDF p. 7) | calcolata |
     | Ferie | Art. 160 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 162 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 163 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 164 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 6 (PDF p. 5) | calcolata |
     | Ferie | Art. 9 | calcolata |
-    | Ferie | Art. 9 cc. 1, 13 (pp. 8-9) | non ancora calcolata |
+    | Ferie | Art. 9 cc. 1, 13 (pp. 8-9) | calcolata |
     | Ferie | Art. 9(2)-(5) | non cambia la busta paga |
     | Ferie | Art. 9(5) | calcolata |
     | Ferie | Art. 9(6) | calcolata |
@@ -163,14 +163,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo per malattia del figlio | Art. 150(4) | calcolata |
     | Permessi legge 104 | Art. 169 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 26 clausole, 19 calcolate"
+??? note "Indennità, trasferte e rimborsi: 26 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità ATA | Art. 173 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Indennità di funzione | Art. 21 (PDF p. 20) | non ancora calcolata |
-    | Indennità di funzione | Art. 40 (PDF p. 29) | non ancora calcolata |
+    | Indennità di funzione | Art. 21 (PDF p. 20) | calcolata |
+    | Indennità di funzione | Art. 40 (PDF p. 29) | calcolata |
     | Indennità di funzione | Tabella D5, nota 1 e 2 | calcolata |
-    | Indennità di funzione (2 clausole) | p. 80 [↗](https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf) | calcolata, lettura da confermare |
+    | Indennità di funzione (2 clausole) | p. 80 [↗](https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf) | calcolata |
     | Indennità di posizione | Art. 159(6) | calcolata |
     | Indennità di posizione | Art. 18, Tabelle D3-D6 | calcolata |
     | Indennità di responsabilità | Art. 149 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -199,22 +199,21 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Fondi, previdenza e welfare: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Fondo pensione | Spese di adesione [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) | calcolata, lettura da confermare |
+    | Fondo pensione | Spese di adesione [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) | calcolata |
     | Fondo pensione | nel testo | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 5 clausole, 4 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 101(3) | calcolata |
     | Multa disciplinare | Art. 154 c. 3 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Multa disciplinare | Art. 25(3) (PDF p. 36) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Sospensione disciplinare | Art. 26(2) (PDF p. 40) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Sospensione disciplinare | Art. 26(2) (PDF p. 40) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Sospensione disciplinare (2 clausole) | Art. 26(2) (PDF p. 40) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
 ??? note "Fine del rapporto e TFR: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Cessazione del rapporto | Art. 10 cc. 4, 6 | calcolata, lettura da confermare |
+    | Cessazione del rapporto | Art. 10 cc. 4, 6 | calcolata |
     | Cessazione del rapporto | Art. 17 | non cambia la busta paga |
     | Preavviso | Art. 16 | calcolata |
     | Preavviso | Art. 44 (PDF p. 31) | calcolata |

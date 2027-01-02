@@ -55,13 +55,11 @@ from italian_payroll_engine.pension_fund.rules import (
     NOT_ENROLLED,
     resolve_terms,
 )
-from italian_payroll_engine.period.context.request.window_terms.services import (
-    window_chains,
-)
 from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.event.total.handlers import _EventTotals
     from italian_payroll_engine.pension_fund.rules import (
         PensionContribution,
@@ -149,7 +147,10 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
 
 
 def with_run_pay(
-    ctx: RunContext, totals: _EventTotals, terms: PensionFundTerms | None
+    ctx: RunContext,
+    totals: _EventTotals,
+    terms: PensionFundTerms | None,
+    windows: tuple[MonthlyPayChain, ...],
 ) -> PensionFundTerms | None:
     """Return ``terms`` with the contractual minimum the run really pays.
 
@@ -157,6 +158,13 @@ def with_run_pay(
     elements alone: the absences take their share off, arrears add to them,
     and the ratei settled with the last pay bring the named elements of the
     extra month.
+
+    Args:
+        ctx: Context of the run.
+        totals: Totals of the events of the run.
+        terms: Terms of the fund, ``None`` without an enrolment.
+        windows: The chain each settled extra month is paid at; empty when
+            all take the ratei chain of the run.
 
     Returns:
         ``terms`` unchanged for a fund that does not follow the events.
@@ -166,7 +174,7 @@ def with_run_pay(
     base = paid_named(
         terms.minimum_base, ctx.tfr_pay, totals.tfr_lost, totals.tfr_arrears
     )
-    chains = window_chains(ctx) or (ctx.ratei_chain,) * len(ctx.settlements)
+    chains = windows or (ctx.ratei_chain,) * len(ctx.settlements)
     for accrual, chain in zip(ctx.settlements, chains, strict=True):
         paid = _apply_extra_month_policy(chain, accrual.kind.value, accrual.fraction)
         base += paid.base + minimum_extra(paid, terms.fund)

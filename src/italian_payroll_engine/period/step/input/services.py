@@ -62,6 +62,9 @@ from italian_payroll_engine.pension_fund.decision.services import (
     with_run_pay,
 )
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.period.context.request.window_terms.services import (
+    window_chains,
+)
 from italian_payroll_engine.period.step.input.projection.services import (
     upcoming_adjustments,
 )
@@ -329,7 +332,10 @@ def amounts_input(
         installment_run=ctx.installment_run,
         withholding_agent=ctx.withholding_agent,
         pension=with_run_pay(
-            ctx, totals, pension_terms(ctx, totals.irpef_base + totals.paid_sick_gap)
+            ctx,
+            totals,
+            pension_terms(ctx, totals.irpef_base + totals.paid_sick_gap),
+            window_chains(ctx),
         ),
         contractual_fund=contractual_run(ctx),
         conguaglio=ctx.conguaglio,
