@@ -934,9 +934,10 @@
       "calculation": "coordination_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_fixed_coordination_in_march_and_thirteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_fixed_coordination_in_march_and_thirteenth",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_coordination_text.py::test_coordination_continues_while_the_ds_assignment_lasts[healthcare_coordinator-DS3-2345.38]"
       ],
-      "remediation": "Pay €129.11 in thirteen runs on assigned coordination; include only the protected legacy assignment in TFR."
+      "remediation": "Pay €129.11 in thirteen runs on assigned coordination; include only the protected legacy assignment in TFR. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues."
     },
     {
       "id": "coordination_allowance_variable_up_to_129_11",
@@ -952,9 +953,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_variable_coordination_is_the_approved_amount_not_the_ceiling",
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_variable_coordination_ceiling_cannot_be_exceeded"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_variable_coordination_ceiling_cannot_be_exceeded",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_coordination_text.py::test_coordination_continues_while_the_ds_assignment_lasts[healthcare_coordinator-DS3-2345.38]"
       ],
-      "remediation": "Pay the locally awarded variable amount while the assignment is in force; reject amounts above EUR 129.11 and exclude it from TFR and the thirteenth."
+      "remediation": "Pay the locally awarded variable amount while the assignment is in force; reject amounts above EUR 129.11 and exclude it from TFR and the thirteenth. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues."
     },
     {
       "id": "death_benefit_balance_of_month",

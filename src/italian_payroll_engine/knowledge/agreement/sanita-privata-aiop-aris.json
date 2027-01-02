@@ -1532,7 +1532,7 @@
             "verification_status": "unverified",
             "effective_from": "2020-10-09"
           },
-          "transformation": "The local agreement decides the optional amount; declare the awarded IndividualElement with code coordination_variable while a qualifying appointment is in force. Reject an amount over EUR 129.11. The ordinary cash award is subject to contributions and IRPEF. Only the fixed part is stated for thirteen months; the revocable variable award stays outside TFR under Art. 73 p. 99."
+          "transformation": "The local agreement decides the optional amount; declare the awarded IndividualElement with code coordination_variable while a qualifying appointment is in force. Reject an amount over EUR 129.11. The ordinary cash award is subject to contributions and IRPEF. Only the fixed part is stated for thirteen months; the revocable variable award stays outside TFR under Art. 73 p. 99. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues."
         }
       }
     },
@@ -5106,6 +5106,104 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION",
+          "description": "Assigned healthcare or social work coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "un'indennità di funzione in parte fissa nella misura mensile lorda di euro 129,11 per tredici mensilità;"
+            },
+            "transformation": "EUR 129.11 per month for 13 months. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "protected_healthcare_coordinator"
+          ],
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION_PROTECTED",
+          "description": "Non-revocable legacy healthcare coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "protected_healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "non è soggetta a revoca da parte del datore di lavoro."
+            },
+            "transformation": "EUR 129.11 per month for 13 months. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -5679,6 +5777,104 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION",
+          "description": "Assigned healthcare or social work coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "un'indennità di funzione in parte fissa nella misura mensile lorda di euro 129,11 per tredici mensilità;"
+            },
+            "transformation": "EUR 129.11 per month for 13 months. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "protected_healthcare_coordinator"
+          ],
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION_PROTECTED",
+          "description": "Non-revocable legacy healthcare coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "protected_healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "non è soggetta a revoca da parte del datore di lavoro."
+            },
+            "transformation": "EUR 129.11 per month for 13 months. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -6189,6 +6385,104 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION",
+          "description": "Assigned healthcare or social work coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "un'indennità di funzione in parte fissa nella misura mensile lorda di euro 129,11 per tredici mensilità;"
+            },
+            "transformation": "EUR 129.11 per month for 13 months. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "protected_healthcare_coordinator"
+          ],
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION_PROTECTED",
+          "description": "Non-revocable legacy healthcare coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "protected_healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "non è soggetta a revoca da parte del datore di lavoro."
+            },
+            "transformation": "EUR 129.11 per month for 13 months. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -6322,6 +6616,104 @@
               "verification_status": "verified",
               "effective_from": "2020-07-01",
               "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION",
+          "description": "Assigned healthcare or social work coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "un'indennità di funzione in parte fissa nella misura mensile lorda di euro 129,11 per tredici mensilità;"
+            },
+            "transformation": "EUR 129.11 per month for 13 months. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "protected_healthcare_coordinator"
+          ],
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION_PROTECTED",
+          "description": "Non-revocable legacy healthcare coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "protected_healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "non è soggetta a revoca da parte del datore di lavoro."
+            },
+            "transformation": "EUR 129.11 per month for 13 months. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -7809,7 +8201,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "a77e7ddb48b9bb6e169a8ee8577326633e9712063641bf9684df910f0ed4c2ee",
+    "source_hash": "e0fc7eee3499efe370763c756e7dbff1a9b159eefc00a527984de314fc201ff2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

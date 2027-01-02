@@ -615,6 +615,18 @@
       ]
     },
     {
+      "id": "coordination_allowance",
+      "variant": "assignment_at_ds_through_ds3",
+      "clause": "Art. 52, positions DS to DS3; Art. 62",
+      "text": 0,
+      "page": 85,
+      "quote": "funzioni di coordinamento ai sensi del successivo art. 62",
+      "requirement_ids": [
+        "coordination_allowance_fixed_129_11_thirteen",
+        "coordination_allowance_variable_up_to_129_11"
+      ]
+    },
+    {
       "id": "death_benefit",
       "variant": "balance_of_month",
       "clause": "Art. 75",
