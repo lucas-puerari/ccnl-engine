@@ -9090,11 +9090,27 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "94d2bdc63a267a40f44c46be3717e18106df5c01a224e350591ae1ce1994023c",
+    "source_hash": "14a011eb779a2977f69413e8ee275eaf359db27c20d9f9088efdddac55cc0a48",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
+    "death_month_balance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+          "title": "CCNL Sanità privata AIOP-ARIS, 8 ottobre 2020",
+          "kind": "associazione",
+          "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08-10-2020.pdf",
+          "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+        },
+        "page": "100",
+        "section": "Art. 75",
+        "quote": "Agli aventi diritto verrà erogata, in aggiunta alle indennità di cui sopra, una somma pari alla retribuzione che sarebbe stata corrisposta fino al termine del mese in cui si verifica il decesso."
+      },
+      "transformation": "On death, pay the persons entitled the remaining paid time in the month, after the death date, on the ordinary monthly cash wage. Use the share of the stated schedule, otherwise the ordinary 26ths. The sum arises solely on termination, separate from accrued wages, notice, TFR and the thirteenth. Apply TUIR arts. 7(3), 17(1)(a) and 19(2); exclude it from contributions under L. 153/1969 art. 12(4)(b)."
+    },
     "notice": {
       "bands": [
         {

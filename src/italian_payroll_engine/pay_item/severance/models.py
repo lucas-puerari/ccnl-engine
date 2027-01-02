@@ -7,12 +7,19 @@ from typing import Literal
 from italian_payroll_engine.pay_item.base.models import PayItemBase
 
 __all__ = [
+    "DeathMonthBalanceItem",
     "OwnershipChangeItem",
     "ResignationIndemnityItem",
     "TfrAccrualItem",
     "TfrAdvanceItem",
     "TfrSettlementItem",
 ]
+
+
+class DeathMonthBalanceItem(PayItemBase):
+    """Sum payable to survivors in addition to the worker's accrued wages."""
+
+    kind: Literal["death_month_balance_item"] = "death_month_balance_item"
 
 
 class ResignationIndemnityItem(PayItemBase):

@@ -10,7 +10,7 @@
 | **Lavoratori** | 146.397 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 188 su 192 |
+| **Clausole con risposta** | 189 su 192 |
 
 [← Scheda del contratto](../sanita-privata-aiop-aris.md)
 

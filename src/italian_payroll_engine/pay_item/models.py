@@ -10,6 +10,7 @@ from pydantic import Field
 from italian_payroll_engine.pay_item.base.models import PayItemBase
 from italian_payroll_engine.pay_item.presence.models import PresenceWorkEarning
 from italian_payroll_engine.pay_item.severance.models import (
+    DeathMonthBalanceItem,
     OwnershipChangeItem,
     ResignationIndemnityItem,
     TfrAccrualItem,
@@ -307,6 +308,7 @@ PayItem = Annotated[
     | EmployerContributionItem
     | NoticeIndemnityItem
     | FixedTermIndemnityItem
+    | DeathMonthBalanceItem
     | OwnershipChangeItem
     | ResignationIndemnityItem
     | TfrAccrualItem

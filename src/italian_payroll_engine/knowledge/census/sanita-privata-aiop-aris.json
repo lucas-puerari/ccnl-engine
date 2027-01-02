@@ -981,11 +981,13 @@
         "section": "Art. 75"
       },
       "discriminant": "balance_of_month",
-      "rule": "ccnl/sanita-privata-aiop-aris:death_benefit",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.death_month_balance",
       "calculation": "death_benefit",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Notice does not replace the Art. 75 balance-to-month-end benefit; need a separate survivor line after partial-month wages."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_death_text.py::test_death_balance_is_separate_from_wages_and_tfr"
+      ],
+      "remediation": "Pay the share of the monthly wage from the day after death through month-end to the persons entitled, separately from TFR and notice. Apply separate tax. L. 153/1969 art. 12(4)(b) excludes sums arising from termination other than notice indemnity."
     },
     {
       "id": "higher_duties_non_prevalent_hours",
