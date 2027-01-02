@@ -156,6 +156,10 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     AFAM DIRECTOR ALLOWANCE: the January–April 2024 EP1/EP2 fixed allowance is an annual EUR 2,794.57, assumed paid over twelve instalments as with successor position pay. This is a declared, non-blocking rate interpretation; any locally agreed variable quota is additional.
     
+    AFAM READINGS: CCNL 2005 art. 11(8)(a) excludes academic RPD/RPR in ordinary sickness; art. 15(1) uses the same base for injury. Serious therapies under art. 11(9) and recognized service cause under art. 15(2) have distinct full-pay wording. Under art. 34(1) the 36-hour technical/administrative week supports the declared divisor 156 = 36 × 52 / 12; this is not a signed academic divisor (annual duties of 324/350 hours are not weekly rates). CTPS and no public life-insurance charge are retained as modelling assumptions.
+    
+    PUBLIC END-OF-SERVICE: the model starts with tabellare by band (IIS conglobated) and thirteenth plus fixed elements marked TFR-relevant in the pay data, including CIA, RPD/RPR and fixed director/position pay. No AFAM-specific clause establishing which of those allowances qualify for TFS was found. The TFS reduction currently does not distinguish them from TFR pay; the Espero cash contribution list is separate and excludes CIA.
+    
     Workplace conduct, not a payroll rule. CCNL AFAM 2002-2005, Art. 18, PDF and printed p. 17: “Ciascuna istituzione dà applicazione, con proprio atto, al codice di condotta”. The institution adopts and communicates its conduct code. No payslip amount is set. The example annex was not found in local text. Evidence derived and unverified.
     
 

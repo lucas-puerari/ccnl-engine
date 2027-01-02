@@ -150,3 +150,25 @@ def test_injury() -> None:
     assert amounts(result, "2026-03-regular_evt0_crnz") == [Decimal("152.38")]
     assert amounts(result, "2026-03-regular_evt0_intg") == [Decimal("660.33")]
     assert not amounts(result, "inail")
+
+
+@pytest.mark.parametrize(
+    ("level", "deduction", "waiting", "restored"),
+    [
+        ("DOCENTE_PRIMA_FASCIA", "1469.17", "252.34", "1093.48"),
+        ("RICERCATORE", "1156.19", "202.01", "875.39"),
+    ],
+)
+def test_academic_injury_excludes_professional_allowance(
+    level: str, deduction: str, waiting: str, restored: str
+) -> None:
+    """2005 arts. 15(1), p. 15, and 11(8)(a), p. 11: keep base only.
+
+    On days after the injury, deduct 16/30 of €2,523.41 + €231.28
+    (teacher) or €2,020.14 + €147.72 (researcher); restore just the
+    base salary at 3/30 for waiting and 13/30 for the remaining days.
+    """
+    result = _pay(WorkInjuryEvent(date(2026, 3, 11), date(2026, 3, 27)), level=level)
+    assert amounts(result, "2026-03-regular_evt0_abs") == [Decimal(deduction)]
+    assert amounts(result, "2026-03-regular_evt0_crnz") == [Decimal(waiting)]
+    assert amounts(result, "2026-03-regular_evt0_intg") == [Decimal(restored)]

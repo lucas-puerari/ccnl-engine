@@ -248,7 +248,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Dec 2025 D2 pp. 63-64, Dal 1.1.2024: no supported 2024 month. July 2026 Art. 16(2), p. 14, sets the later annual totals in its D2."
+      "remediation": "Art. 31 and D2 PDF pp. 63–64: the contract data use the 2024 values and the footnote maps old areas into the new table through 30 April. Art. 32(2) takes only increases matured by termination. Full 2024 payroll is not available in the bundled fiscal tables."
     },
     {
       "id": "base_salary_afam_accompanists",
@@ -1527,7 +1527,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 31, p. 43: \"con decorrenza dall’1/1/2024\"; Tabella D2 2025-2027, p. 32: \"Dal 1.1.2025\" replaces it on 1 January 2025. No computed month uses the older table."
+      "remediation": "Art. 31 and D2 PDF pp. 63–64: the contract data use the 2024 values and the footnote maps old areas into the new table through 30 April. Art. 32(2) takes only increases matured by termination. Full 2024 payroll is not available in the bundled fiscal tables."
     },
     {
       "id": "termination_tfr_salary_increase_at_cessation",
@@ -1877,9 +1877,11 @@
       "calculation": "work_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_injury"
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_injury",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_academic_injury_excludes_professional_allowance[DOCENTE_PRIMA_FASCIA-1469.17-252.34-1093.48]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_academic_injury_excludes_professional_allowance[RICERCATORE-1156.19-202.01-875.39]"
       ],
-      "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery."
+      "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery. Art. 11(8)(a) excludes academic RPD/RPR; this matches the existing normal-pay injury calculation. The distinct service-cause and serious illness clauses restore whole pay."
     }
   ]
 }

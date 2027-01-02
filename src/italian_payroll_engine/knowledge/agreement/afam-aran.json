@@ -6442,6 +6442,14 @@
       {
         "kind": "info",
         "text": "AFAM DIRECTOR ALLOWANCE: the January–April 2024 EP1/EP2 fixed allowance is an annual EUR 2,794.57, assumed paid over twelve instalments as with successor position pay. This is a declared, non-blocking rate interpretation; any locally agreed variable quota is additional."
+      },
+      {
+        "kind": "info",
+        "text": "AFAM READINGS: CCNL 2005 art. 11(8)(a) excludes academic RPD/RPR in ordinary sickness; art. 15(1) uses the same base for injury. Serious therapies under art. 11(9) and recognized service cause under art. 15(2) have distinct full-pay wording. Under art. 34(1) the 36-hour technical/administrative week supports the declared divisor 156 = 36 × 52 / 12; this is not a signed academic divisor (annual duties of 324/350 hours are not weekly rates). CTPS and no public life-insurance charge are retained as modelling assumptions."
+      },
+      {
+        "kind": "info",
+        "text": "PUBLIC END-OF-SERVICE: the model starts with tabellare by band (IIS conglobated) and thirteenth plus fixed elements marked TFR-relevant in the pay data, including CIA, RPD/RPR and fixed director/position pay. No AFAM-specific clause establishing which of those allowances qualify for TFS was found. The TFS reduction currently does not distinguish them from TFR pay; the Espero cash contribution list is separate and excludes CIA."
       }
     ]
   },
@@ -6451,7 +6459,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "3ceec27a7b5c747f5a52db3026c2cfc672682421cd0766f1b8c9ce607063e73f",
+    "source_hash": "33b168cb4d9a32e33e093ea9ebc3f5c94b5d2c403c6eb63fb1328c5f63b5648f",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
