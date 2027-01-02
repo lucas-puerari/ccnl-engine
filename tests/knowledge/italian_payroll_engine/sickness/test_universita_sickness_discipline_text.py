@@ -4,7 +4,8 @@ CCNL 16 October 2008, pp. 16, 28-29, 32, 34-36; CCNL 18 January
 2024, pp. 32-35 and 110. The March 2026 Collaboratore receives tabular
 1,949.99 plus Ateneo allowance 182.26 = 2,132.25 per month. Article 83
 (p. 60) calls Ateneo an accessory allowance, outside the fundamental pay.
-Article 35 pays 270 days whole, 90 at 90%, 180 at 50% of fundamental pay.
+Article 35 pays 270 days whole, 90 at 90%, 180 at 50%; under art. 35(15)
+and CCNL 2000 art. 34(8)(a) the fixed Ateneo is included after day 10.
 Art. 43 gives three months' notice after eight years, including incapacity.
 """
 
@@ -76,6 +77,18 @@ def test_fine_and_disciplinary_suspension_are_caller_imposed() -> None:
     assert suspension.unpaid_absence_deduction == Decimal("355.38")
 
 
+@pytest.mark.parametrize(
+    ("stated", "withheld"), [("54.67", "54.67"), ("54.68", "54.67")]
+)
+def test_fine_stops_at_four_hours_of_pay(stated: str, withheld: str) -> None:
+    """2024 art. 24(1)(c), p. 32: €2,132.25 / 156 * 4 = €54.67."""
+    result = _run(DisciplinaryFineEvent(date(2026, 3, 10), Decimal(stated)))
+    assert _item(result, "disciplinary_fine_2026-03-regular") == Decimal(withheld)
+    assert any(i.code == "disciplinary_fine_above_cap" for i in result.issues) is (
+        stated != withheld
+    )
+
+
 def test_full_sick_pay_during_probation_and_reduced_bands() -> None:
     """Art. 20 c. 5 p. 17 and 2024 art. 94 c. 5 p. 110 pay sickness normally.
 
@@ -86,11 +99,11 @@ def test_full_sick_pay_during_probation_and_reduced_bands() -> None:
     1,949.99 / 30 * 5 = 325.00 is restored; the first ten days lose the
     accessory part under art. 71 of D.L. 112/2008.
     A sickness starting 5 June 2025 reaches day 270 on 1 March 2026:
-    March's share is 90% x 1,949.99 plus 10% x 1,949.99 / 30 = 1,761.49.
-    One day earlier starts the 90% band on 1 March: 1,754.99.
+    March's share is 90% x 2,132.25 plus 10% x 2,132.25 / 30 = 1,926.13.
+    One day earlier starts the 90% band on 1 March: 1,919.03.
     Starting 4 April 2025 crosses into 50% for the last day of March:
-    1,754.99 less 40% of 1,949.99 / 30 = 1,728.99.
-    By 7 October 2024 the whole month is at 50%: 974.99.
+    1,919.03 less 40% of 2,132.25 / 30 = 1,890.59.
+    By 7 October 2024 the whole month is at 50%: 1,066.13.
     """
     short = commercio_run(
         SicknessEpisode("probation", date(2026, 3, 2), date(2026, 3, 6)),
@@ -105,12 +118,12 @@ def test_full_sick_pay_during_probation_and_reduced_bands() -> None:
 
     boundary = _run(SicknessEpisode("long", date(2025, 6, 5), date(2026, 3, 31)))
     reduced = _run(SicknessEpisode("long", date(2025, 6, 4), date(2026, 3, 31)))
-    assert _item(boundary, "_evt0_intg") == Decimal("1761.49")
-    assert _item(reduced, "_evt0_intg") == Decimal("1754.99")
+    assert _item(boundary, "_evt0_intg") == Decimal("1926.13")
+    assert _item(reduced, "_evt0_intg") == Decimal("1919.03")
     half_boundary = _run(SicknessEpisode("long", date(2025, 4, 4), date(2026, 3, 31)))
     half_month = _run(SicknessEpisode("long", date(2024, 10, 7), date(2026, 3, 31)))
-    assert _item(half_boundary, "_evt0_intg") == Decimal("1728.99")
-    assert _item(half_month, "_evt0_intg") == Decimal("974.99")
+    assert _item(half_boundary, "_evt0_intg") == Decimal("1890.59")
+    assert _item(half_month, "_evt0_intg") == Decimal("1066.13")
 
 
 def test_grave_extended_absence_is_unpaid() -> None:

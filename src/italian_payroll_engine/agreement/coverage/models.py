@@ -233,6 +233,7 @@ class CCNLWorkRules(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     time_supplements: TimeSupplements | None = None
+    agile_claim_exclusions: RuleProvenance | None = None
     absence_rules: AbsenceRules | None = None
     criminal_suspension: CriminalSuspensionRule | None = None
     absence_rules_by_category: Mapping[WorkerCategory, AbsenceRules] = Field(

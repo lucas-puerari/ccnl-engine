@@ -24,6 +24,12 @@ _REPORTED = FactEnforcement.REPORTED
 
 #: Classification of each defaulted field of the enrolment.
 PENSION_FUND_DEFAULTS: Mapping[str, FieldDefault] = {
+    "PensionFundEnrolment.cash_suspended": absence_is_fact(
+        "collect regular cash shares unless the fund confirms a suspension"
+    ),
+    "PensionFundEnrolment.paid_absence_cash_shares": absence_is_fact(
+        "ordinary shares unless a qualifying paid absence carry is stated"
+    ),
     "PensionFundEnrolment.tfr_share": absence_is_fact(
         "the whole TFR maturando goes to the fund"
     ),

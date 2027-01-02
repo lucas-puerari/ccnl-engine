@@ -4,12 +4,45 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import cast
 
 import pytest
 
 from italian_payroll_engine.employment.inputs import Employment, Permanent
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
+from italian_payroll_engine.pension_fund.inputs import (
+    PaidAbsenceCashShares,
+    PensionFundEnrolment,
+)
+
+
+def test_cash_suspension_is_a_boolean_fact() -> None:
+    """An integer does not state a confirmed suspension."""
+    with pytest.raises(InvalidInputError, match="cash_suspended"):
+        PensionFundEnrolment(
+            "FUND", Decimal("0.01"), True, cash_suspended=cast("bool", 1)
+        )
+
+
+@pytest.mark.parametrize("side", ["employee", "employer"])
+def test_carried_cash_has_a_zero_floor_on_each_side(side: str) -> None:
+    """Zero is an explicit share; a cent below zero may not be carried."""
+    assert PaidAbsenceCashShares(Decimal(0), Decimal(0)).employee == 0
+    amounts = {"employee": Decimal(0), "employer": Decimal(0), side: Decimal("-0.01")}
+    with pytest.raises(InvalidInputError, match=rf"PaidAbsenceCashShares\.{side}"):
+        PaidAbsenceCashShares(**amounts)
+
+
+def test_carry_cannot_be_combined_with_suspension() -> None:
+    """The two employer-confirmed statuses are mutually exclusive."""
+    with pytest.raises(InvalidInputError, match="cannot suspend and carry"):
+        PensionFundEnrolment(
+            "FUND",
+            Decimal("0.01"),
+            True,
+            cash_suspended=True,
+            paid_absence_cash_shares=PaidAbsenceCashShares(Decimal(10), Decimal(20)),
+        )
 
 
 def test_valid_enrolment() -> None:

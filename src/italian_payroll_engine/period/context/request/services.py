@@ -192,7 +192,7 @@ def _with_absences(
     return replace(
         request,
         events=within_their_clause(
-            with_named_leaves(request.events, contract.ccnl),
+            with_named_leaves(request.events, contract.ccnl, request.level_code),
             contract.ccnl,
             category,
             request.held_roles,

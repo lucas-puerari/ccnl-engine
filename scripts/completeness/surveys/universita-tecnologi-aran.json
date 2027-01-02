@@ -50,7 +50,7 @@
       "clause": "Art. 95 c. 11",
       "text": 1,
       "page": 114,
-      "quote": "il dipendente ha diritto al rimborso delle\n   spese documentate per il viaggio di rientro in sede",
+      "quote": "nonché all’indennità di missione per la durata del medesimo viaggio",
       "requirement_ids": [
         "annual_leave_recall_expenses"
       ]
@@ -135,7 +135,7 @@
     {
       "id": "annual_leave",
       "variant": "new_hire_five_days",
-      "clause": "Art. 95 cc. 3-5",
+      "clause": "Art. 95 cc. 2–5",
       "text": 1,
       "page": 113,
       "quote": "a 28 e 26, comprensivi delle due giornate",
@@ -212,7 +212,7 @@
     {
       "id": "base_salary",
       "variant": "band_0_a_5_2026_02_25",
-      "clause": "Tabella A",
+      "clause": "Art. 1 c. 3; Tabella A",
       "text": 0,
       "page": 9,
       "quote": "33.000,00",

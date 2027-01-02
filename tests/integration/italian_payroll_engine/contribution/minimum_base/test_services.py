@@ -74,7 +74,7 @@ def _minimum(result: PeriodResult) -> tuple[object, object]:
 @pytest.mark.parametrize(
     ("pattern", "base", "reason"),
     [
-        (None, "178.61", "above_minimum"),
+        (None, "181.87", "above_minimum"),
         (
             WorkPattern(weekday_hours=tuple(map(Decimal, (7, 7, 0, 0, 7, 7, 8)))),
             "232.80",
@@ -85,7 +85,11 @@ def _minimum(result: PeriodResult) -> tuple[object, object]:
 def test_public_partial_month_reads_the_weekend_schedule(
     pattern: WorkPattern | None, base: str, reason: str
 ) -> None:
-    """Four scheduled days at EUR 58.20 instead of the old six-day bound."""
+    """Four scheduled days at EUR 58.20 instead of the old six-day bound.
+
+    Without the pattern, 1,688.33 x 3/30 = 168.83 of salary, plus CIA at
+    97.80 x 4/30 = 13.04 (2007 art. 82 c. 8, PDF p. 75), gives 181.87.
+    """
     result = _run(
         "istruzione-ricerca-aran",
         "ASSISTENTE",

@@ -230,6 +230,7 @@ class PeriodInput:
             annual_attendance=facts.annual_attendance,
             holidays_as_permit=facts.holidays_as_permit,
             weekly_rest_days=facts.weekly_rest_days,
+            agile_work_days=facts.agile_work_days,
             meal_benefit_days=facts.meal_benefit_days,
             meal_voucher_count=facts.meal_voucher_count,
             meal_voucher_cost=facts.meal_voucher_cost,
