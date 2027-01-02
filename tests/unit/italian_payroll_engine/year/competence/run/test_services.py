@@ -519,7 +519,7 @@ def _november(ccnl_id: str = "commercio-confcommercio") -> CCNL:
 
 
 @pytest.mark.parametrize(
-    ("hired", "level"), [(date(2020, 1, 1), "IV"), (date(2026, 12, 1), "III")]
+    ("hired", "level"), [(date(2020, 1, 1), "4"), (date(2026, 12, 1), "III")]
 )
 def test_the_thirteenth_takes_the_level_of_the_month_of_its_pay(
     hired: date, level: str

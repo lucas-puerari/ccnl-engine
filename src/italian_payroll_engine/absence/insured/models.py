@@ -231,6 +231,7 @@ class InsuredAbsenceRules(BaseModel):
 
     ``maternity``, ``injury`` and ``parental`` are the top-ups and the
     treatment the CCNL adds to INPS and INAIL; ``None`` when it adds nothing.
+    ``parental_father`` replaces ``parental`` for a leave the father takes.
     ``parental_none`` is the clause by which the CCNL states that it adds
     nothing to the INPS indemnity of the parental leave (Pubblici esercizi
     art. 199 c. 12: "Nessuna indennità è dovuta dal datore di lavoro per
@@ -265,6 +266,7 @@ class InsuredAbsenceRules(BaseModel):
     injury: InjuryRules | None = None
     legacy_section_injury: InjuryRules | None = None
     parental: ParentalTopUp | None = None
+    parental_father: ParentalTopUp | None = None
     parental_none: RuleProvenance | None = None
     parental_unpaid: RuleProvenance | None = None
     inps_pays_directly: RuleProvenance | None = None

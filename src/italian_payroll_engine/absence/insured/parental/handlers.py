@@ -28,6 +28,10 @@ from italian_payroll_engine.absence.insured.parental.holiday.rules import (
 from italian_payroll_engine.absence.insured.parental.income.rules import (
     further_days_check,
 )
+from italian_payroll_engine.absence.insured.parental.parent.rules import (
+    parent_issues,
+    top_up_of_parent,
+)
 from italian_payroll_engine.absence.insured.parental.rules import allocate, indemnity
 from italian_payroll_engine.absence.insured.parental.top_up.rules import (
     sixth_month_days,
@@ -176,7 +180,7 @@ def _handle_parental_leave(
         daily = run_daily_base(terms.pay, rates.daily_divisor)
     in_span = [day for day in days.rates if span[0] <= day <= span[1]]
     units, deduction = _deducted(terms.pay, span, in_span)
-    rules = None if terms.rules is None else terms.rules.parental
+    rules = top_up_of_parent(terms.rules, event.taken_by_father)
     maternity = None if terms.rules is None else terms.rules.maternity
     sixth = (
         maternity if maternity is not None and maternity.parental_sixth_month else None
@@ -249,6 +253,7 @@ def _handle_parental_leave(
         *([] if has_rule else [not_modelled(PARENTAL)]),
         *base.issues,
         *terms.payer(PARENTAL),
+        *parent_issues(terms.rules, event.taken_by_father, topped_up=bool(eligible)),
     ]
     effect.issues.extend(
         _fact_issues(missing_counter, missing_sixth_end, days.cohort_unknown)

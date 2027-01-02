@@ -137,6 +137,8 @@ class InjuryRules(BaseModel):
         excluded: Codes of the elements ``carenza_rate`` and the bands leave out,
             after the first ``excluded_after_days`` from the injury.
         integration_rate: Share of the pay the top-up reaches, ``None`` for none.
+        integration_follows_indemnity: Whether no top-up is due for an injury
+            INAIL refuses (:mod:`.refusal.rules`).
         average_pay: Whether that share is of INAIL's average daily pay.
         integration_bands: The top-up by day, in place of one
             ``integration_rate`` (DMO art. 172: 90% to the 20th day, then 100%).
@@ -224,6 +226,7 @@ class InjuryRules(BaseModel):
     excluded: tuple[str, ...] = ()
     excluded_after_days: int = Field(default=0, ge=0)
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
+    integration_follows_indemnity: bool = False
     average_pay: bool = False
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()

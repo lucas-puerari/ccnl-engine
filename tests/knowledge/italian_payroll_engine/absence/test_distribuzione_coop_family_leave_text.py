@@ -4,8 +4,10 @@ Art. 169 c. 9, p. 64: maternity reaches "il 100% della retribuzione mensile
 netta [...] salvo che l'indennità economica dell'INPS non raggiunga un importo
 superiore"; art. 173 c. 4, p. 68: the holidays inside it reach the whole daily
 pay; "Il primo anno con il tuo bambino", p. 67: one more month of the mother at
-"30% della mensilità lorda"; art. 172, p. 67: ten more days of the father at
-100%; p. 21: 90 more days of the women victims of violence at 100%.
+"30% della mensilità lorda"; "Permessi per paternità", p. 68: one more month of
+the father "con la stessa indennità prevista per legge"; art. 172, p. 67:
+ten more days of the father at 100%; p. 21: 90 more days of the women victims of
+violence at 100%.
 
 Level 4: 1,764.02 a month, 67.8469 a day.  The INPS base holds the twelfths of
 the 13th and the 14th: 1,764.02 x 14 / 12 / 30 = 68.6008 a day.
@@ -43,15 +45,21 @@ _TEN = tuple(
 )
 
 
-def _parental(shared_days: int) -> ParentalLeaveEvent:
+def _parental(
+    shared_days: int,
+    *,
+    ended_on: date = date(2026, 4, 30),
+    by_father: bool | None = False,
+) -> ParentalLeaveEvent:
     return ParentalLeaveEvent(
         started_on=date(2026, 4, 1),
-        ended_on=date(2026, 4, 30),
+        ended_on=ended_on,
         child_born_on=date(2025, 8, 1),
         taken=ParentalLeaveTaken(
             own_days=90, enhanced_days=90, shared_days=shared_days
         ),
         topped_up_days_before=0,
+        taken_by_father=by_father,
     )
 
 
@@ -119,6 +127,41 @@ def test_the_extra_month_of_the_mother(shared_days: int, item: str, pay: str) ->
     extra month; the caller checks that the leave was taken without a break.
     """
     assert amount(run(4, _parental(shared_days)), item) == Decimal(pay)
+
+
+@pytest.mark.parametrize(
+    ("by_father", "pay", "noticed"),
+    [(True, "617.41", False), (False, "529.21", False), (None, "529.21", True)],
+    ids=["father", "mother", "unstated"],
+)
+def test_the_extra_month_of_the_father_is_at_the_statutory_indemnity(
+    by_father: bool | None, pay: str, *, noticed: bool
+) -> None:
+    """P. 68: 30% of the INPS base, 68.6008 x 30 x 30% = 617.41.
+
+    An unstated parent is paid as the mother, with a notice that blocks nothing.
+    """
+    result = run(4, _parental(90, by_father=by_father))
+
+    assert amount(result, "_evt0_intg") == Decimal(pay)
+    notices = [i.blocks for i in result.issues if i.code == "parental_parent_unknown"]
+    assert notices == [False] * noticed
+
+
+@pytest.mark.parametrize(
+    ("by_father", "pay"),
+    [(True, "617.41"), (False, "529.21")],
+    ids=["father", "mother"],
+)
+def test_the_extra_month_follows_the_paid_one_in_the_same_leave(
+    by_father: bool, pay: str
+) -> None:
+    """April is the last month INPS pays: the 30 days of the clause start in May."""
+    leave = _parental(60, ended_on=date(2026, 5, 30), by_father=by_father)
+
+    assert amount(run(4, leave), "_evt0_inps") == Decimal("617.41")
+    assert not items(run(4, leave), "_intg")
+    assert amount(run(5, leave), "_evt0_intg") == Decimal(pay)
 
 
 @pytest.mark.parametrize("leave", ["father", "violence"])

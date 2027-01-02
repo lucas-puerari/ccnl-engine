@@ -62,6 +62,9 @@ class ParentalTopUp(BaseModel):
     (Materiali da costruzione PMI art. 52: 100% for six months from 1
     January 2027).  A leave of ``only_standard_rate`` is one of art. 32 c. 1
     a) and b): a single parent, of letter c), takes no step either.
+    ``only_unindemnified`` is a month after those INPS pays: a day with an
+    indemnity has no top-up and does not use ``max_days`` (Distribuzione
+    cooperativa: "un ulteriore mese di astensione facoltativa").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -69,6 +72,7 @@ class ParentalTopUp(BaseModel):
     rate: Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
     max_days: int | None = Field(default=None, ge=1)
     covers_unindemnified: bool = False
+    only_unindemnified: bool = False
     valid_from: date | None = None
     only_standard_rate: bool = False
     of_monthly_pay: bool = False
@@ -123,7 +127,9 @@ class ParentalTopUp(BaseModel):
             True from ``valid_from`` on an indemnified day, at the standard
             rate only where the terms of the day say so.
         """
-        if rate is None and not self.covers_unindemnified:
+        if rate is None and not (self.covers_unindemnified or self.only_unindemnified):
+            return False
+        if rate is not None and self.only_unindemnified:
             return False
         if self.valid_from is not None and day < self.valid_from:
             return False

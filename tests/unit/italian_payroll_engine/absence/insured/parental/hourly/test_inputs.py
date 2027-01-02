@@ -74,6 +74,7 @@ def test_wrong_days_are_rejected(
         ({"child_born_on": "2025-06-01"}, "child_born_on"),
         ({"parental_base_pay": Decimal(1)}, "parental_base_pay"),
         ({"local_hourly_agreement": 0}, "local_hourly_agreement"),
+        ({"taken_by_father": 0}, "taken_by_father"),
     ],
 )
 def test_wrong_fields_are_rejected(changes: dict[str, Any], field: str) -> None:

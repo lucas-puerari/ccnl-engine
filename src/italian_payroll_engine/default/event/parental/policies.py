@@ -76,6 +76,9 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
     "WorkInjuryEvent.serious_illness_kind": absence_is_fact(
         "No certified diagnosis extending the injury comporto was stated."
     ),
+    "WorkInjuryEvent.inail_recognized": absence_is_fact(
+        "No refusal by INAIL was stated: its indemnity is counted."
+    ),
     "WorkInjuryEvent.top_up_days_in_year": requires_fact(
         "workplace_injury",
         "event.top_up_days_in_year",
@@ -132,6 +135,20 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "ParentalLeaveEvent.prolonged": requires_fact(
         "parental_leave", "event.prolonged", FactEnforcement.REPORTED, _PROLONGED
+    ),
+    "ParentalLeaveEvent.taken_by_father": requires_fact(
+        "parental_leave",
+        "event.taken_by_father",
+        FactEnforcement.REPORTED,
+        "the general top-up of the CCNL; where the father has another one, a "
+        "parental_parent_unknown notice",
+    ),
+    "HourlyParentalLeaveEvent.taken_by_father": requires_fact(
+        "parental_leave",
+        "event.taken_by_father",
+        FactEnforcement.REPORTED,
+        "the general top-up of the CCNL; where the father has another one, a "
+        "parental_parent_unknown notice",
     ),
     "HourlyParentalLeaveEvent.individual_income": requires_fact(
         "parental_leave", "event.individual_income", FactEnforcement.REPORTED, _INCOME

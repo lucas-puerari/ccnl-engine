@@ -4419,7 +4419,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "8a27c190819ccf93b36a08c904cbc62b45b2c568710361891b9486203370c3fa",
+    "source_hash": "e96796b294fb0ee1e7fc6564131020604ffdba4bf339fdc39c2d52b942687921",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6071,6 +6071,7 @@
             "rate": "0"
           }
         ],
+        "integration_follows_indemnity": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -6086,17 +6087,17 @@
             "section": "Art. 166 and Dichiarazione a verbale after art. 167",
             "quote": "In ogni caso l'ammontare complessivo delle indennità a carico degli Istituti e delle imprese non potrà superare il 100% del normale trattamento economico complessivo netto che il lavoratore avrebbe percepito effettuando la normale prestazione lavorativa."
           },
-          "transformation": "Art. 166 c. 1 (p. 92: 'L’integrazione a carico dell’impresa cooperativa di cui al 3º, 4º e 5º comma dell’art. 164 è estesa anche ai lavoratori colpiti da infortunio, ivi compresi gli apprendisti, sempre nel limite massimo di 180 giorni'): the three waiting days at the normal pay, then the INAIL days topped up to the normal NET pay (net_basis), as the declaration after art. 167 says for every indemnity; none after day 180. Favourable reading: the first day of absence is counted after the day of the accident, paid whole.",
-          "note": "Not computed: an indemnity INAIL refuses or reduces, and 180 days summed over the injuries of a year. The loan of the INAIL indemnity after day 180 (art. 166 cc. 2-5) is not pay."
+          "transformation": "Art. 166 c. 1 (p. 92: 'L’integrazione a carico dell’impresa cooperativa di cui al 3º, 4º e 5º comma dell’art. 164 è estesa anche ai lavoratori colpiti da infortunio, ivi compresi gli apprendisti, sempre nel limite massimo di 180 giorni'): the three waiting days at the normal pay, then the INAIL days topped up to the normal NET pay (net_basis), as the declaration after art. 167 says for every indemnity; none after day 180. Favourable reading: the first day of absence is counted after the day of the accident, paid whole. Art. 164 c. 5, extended by art. 166 c. 1: no top-up for the days INAIL pays nothing, the waiting days stay (integration_follows_indemnity). C. 4: a reduced indemnity leaves the top-up as if it were whole. The 180 days are counted for each injury: the clause names no year, and this is the reading better for the worker.",
+          "note": "The loan of the INAIL indemnity after day 180 (art. 166 cc. 2-5) is not pay."
         },
         "net_basis": true
       },
       "parental": {
         "rate": "0.3",
         "max_days": 30,
-        "covers_unindemnified": true,
         "of_monthly_pay": true,
         "valid_from": "2024-03-29",
+        "only_unindemnified": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -6112,7 +6113,30 @@
             "section": "Il primo anno con il tuo bambino",
             "quote": "un ulteriore mese di astensione facoltativa per maternità, in aggiunta a quella già usufruita, retribuita dal datore di lavoro con una indennità pari al 30% della mensilità lorda."
           },
-          "transformation": "The clause read as written."
+          "transformation": "The clause read as written: the month comes after the leave INPS pays (only_unindemnified)."
+        }
+      },
+      "parental_father": {
+        "rate": "0.3",
+        "max_days": 30,
+        "only_unindemnified": true,
+        "valid_from": "2024-03-29",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "68",
+            "section": "Permessi per paternità",
+            "quote": "al padre lavoratore che, in alternativa alla madre, usufruisce del congedo parentale, di cui alla lett. b) dell'art. 32 del D.lgs. 151/2001, verrà riconosciuto un ulteriore mese di astensione facoltativa dal lavoro, retribuito dal datore di lavoro con la stessa indennità prevista per legge."
+          },
+          "transformation": "'La stessa indennità prevista per legge' is the 30% of art. 34 D.Lgs. 151/2001 on the base INPS pays on, twelfths of the extra months included, and not the 30% of the monthly pay of the mother."
         }
       },
       "maternity": {

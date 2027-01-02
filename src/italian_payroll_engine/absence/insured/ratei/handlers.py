@@ -148,9 +148,12 @@ def with_injury_ratei(
 
     A CCNL whose employer keeps those parts at once (``whole_indemnity_kept``)
     pays them only on the days INAIL is above the treatment, and records none;
-    INAIL pays them itself when the employer does not advance the indemnity.
+    INAIL pays them itself when the employer does not advance the indemnity.  An
+    injury INAIL refuses has none.
     """
     if rules is None or terms.pay is None or not pay.days:
+        return
+    if event.inail_recognized is False:
         return
     if not (rules.extra_months_withheld or rules.whole_indemnity_kept):
         return

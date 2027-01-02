@@ -1,0 +1,101 @@
+"""The pay and the notice of an injury INAIL refuses."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.refusal.rules import (
+    refusal_issues,
+    refused_pay,
+)
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+
+_DAY = date(2026, 3, 10)
+_PAY = InsuredPay(
+    units=Decimal(10),
+    deduction=Decimal(700),
+    indemnity=Decimal(400),
+    days=7,
+    integration=Decimal(90),
+    carenza=Decimal(210),
+    carenza_units=Decimal(3),
+    topped_up=frozenset({_DAY}),
+    advanced_part=Decimal(300),
+)
+
+
+def _event(*, recognized: bool | None) -> WorkInjuryEvent:
+    return WorkInjuryEvent(date(2026, 3, 6), _DAY, inail_recognized=recognized)
+
+
+def _rules(*, follows: bool) -> InjuryRules:
+    return InjuryRules(
+        carenza_rate=Decimal(1),
+        integration_rate=Decimal(1),
+        integration_follows_indemnity=follows,
+        provenance=RuleProvenance(status=ProvenanceStatus.ASSUMED),
+    )
+
+
+@pytest.mark.parametrize("recognized", [None, True])
+def test_an_injury_not_refused_keeps_its_pay(recognized: bool | None) -> None:
+    """Unstated is as recognised, and neither has a notice."""
+    event = _event(recognized=recognized)
+
+    assert refused_pay(_PAY, _rules(follows=True), event) is _PAY
+    assert refusal_issues(event) == ()
+
+
+@pytest.mark.parametrize("rules", [None, _rules(follows=False)])
+def test_the_employer_keeps_its_own_part(rules: InjuryRules | None) -> None:
+    """Only what INAIL pays goes, and the part of it the employer advances."""
+    assert refused_pay(_PAY, rules, _event(recognized=False)) == InsuredPay(
+        units=Decimal(10),
+        deduction=Decimal(700),
+        indemnity=Decimal(0),
+        days=7,
+        integration=Decimal(90),
+        carenza=Decimal(210),
+        carenza_units=Decimal(3),
+        topped_up=frozenset({_DAY}),
+    )
+
+
+def test_a_top_up_tied_to_the_indemnity_falls_with_it() -> None:
+    """The waiting days stay."""
+    pay = refused_pay(_PAY, _rules(follows=True), _event(recognized=False))
+
+    assert pay == InsuredPay(
+        units=Decimal(10),
+        deduction=Decimal(700),
+        indemnity=Decimal(0),
+        days=7,
+        carenza=Decimal(210),
+        carenza_units=Decimal(3),
+    )
+
+
+def test_the_refusal_is_noticed() -> None:
+    """INPS may take the absence as an illness, which is another event."""
+    (issue,) = refusal_issues(_event(recognized=False))
+
+    assert issue.code == "injury_refused_by_inail"
+    assert issue.capability == "workplace_injury"
+    assert issue.fact == "inail_recognized"
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.blocks is False
+    assert issue.message == (
+        "INAIL refuses the injury: no indemnity is counted. If INPS takes the "
+        "absence as an illness, state it as a SicknessEpisode in place of the "
+        "WorkInjuryEvent"
+    )
