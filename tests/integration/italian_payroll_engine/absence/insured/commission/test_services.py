@@ -111,7 +111,9 @@ def test_maternity_days_start_after_the_last_top_up_day(
     top_up = Mock(wraps=top_up_of_category)
     monkeypatch.setattr(services, "top_up_of_category", top_up)
     days = tuple(services._maternity_days(event, selected))
-    top_up.assert_called_once_with(selected.rules, terms.category, since, first)
+    top_up.assert_called_once_with(
+        selected.rules, terms.category, since, first, long_absence=None
+    )
     assert days == (
         (date(2026, 3, 16), last) if modelled else (first, date(2026, 3, 16), last)
     )

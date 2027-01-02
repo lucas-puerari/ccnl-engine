@@ -12,13 +12,21 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
-from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
+from italian_payroll_engine.compensation.equalisation.rules import (
+    equalisation_outcome,
+    owed_elements,
+)
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    Permanent,
+    WeeklyHours,
+)
 from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.run.types import PeriodId
@@ -27,6 +35,7 @@ from italian_payroll_engine.variable_pay.inputs import BonusEvent, WelfareEvent
 if TYPE_CHECKING:
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
+_PERMANENT = Permanent()
 _CONFAPI = load_ccnl("metalmeccanico-confapi")
 _ELEMENT = _CONFAPI.parameters.equalisation_element
 
@@ -40,6 +49,7 @@ def _request(
     individual: tuple[IndividualElement, ...] = (),
     company: tuple[SecondLevelElement, ...] = (),
     hours: tuple[int, int] | None = None,
+    contract: Permanent | FixedTerm = _PERMANENT,
 ) -> PeriodCalculationRequest:
     period = None if hired is None else EmploymentPeriod(hired, ended)
     weekly = full = None
@@ -52,6 +62,7 @@ def _request(
             period_id=PeriodId(year=2026, month=month),
             level_code="5",
             employment_period=period,
+            contract_type=contract,
             individual_elements=individual,
             weekly_hours=weekly,
             full_time_weekly_hours=full,
@@ -500,3 +511,24 @@ def test_the_fipe_guarantee_premium_of_november_2027(
     )
     outcome = equalisation_outcome(request, load_ccnl(slug), RunKind.REGULAR)
     assert [e.amount for e in outcome.events] == [Decimal(amount)]
+
+
+@pytest.mark.parametrize(
+    ("contract", "owed"), [(Permanent(), True), (FixedTerm(renewals=0), False)]
+)
+def test_the_month_leaves_a_fixed_term_worker_out_of_a_permanent_element(
+    contract: Permanent | FixedTerm, owed: bool
+) -> None:
+    """June, the month of the payment, for an element of the permanent staff."""
+    assert isinstance(_ELEMENT, EqualisationElement)
+    element = _ELEMENT.model_copy(update={"permanent_only": True})
+    request = _request(contract=contract)
+
+    parameters = _CONFAPI.parameters.model_copy(
+        update={"equalisation_element": element}
+    )
+    ccnl = _CONFAPI.model_copy(update={"parameters": parameters})
+
+    chosen = owed_elements(request, ccnl, RunKind.REGULAR)
+
+    assert chosen == ((element,) if owed else ())
