@@ -67,8 +67,11 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_no_clerk_apprentice_of_the_tanneries_goes_to_a_lower_level",
-        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_clerk_apprentices_of_the_tanneries_start_from_the_three_super"
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_no_clerk_apprentice_of_the_tanneries_goes_to_a_lower_level[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_no_clerk_apprentice_of_the_tanneries_goes_to_a_lower_level[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_clerk_apprentices_of_the_tanneries_start_from_the_three_super[chimica-3-1319.57]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_clerk_apprentices_of_the_tanneries_start_from_the_three_super[concia-3s-1359.22]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_clerk_apprentices_of_the_tanneries_start_from_the_three_super[concia-4-1398.04]"
       ],
       "remediation": "The administrative track, named by the caller, is refused below the level 3 super in the tanneries. Another model still has to read p. 92."
     },
@@ -348,7 +351,6 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_keeps_the_month[None-impiegato-15-None]",
-        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_keeps_the_month[None-operaio-15-417.59]",
         "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_keeps_the_month[ceramica-operaio-16-436.62]"
       ],
       "remediation": "The rule is derived: another model still has to read art. 64, p. 86."
@@ -514,6 +516,43 @@
         "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[vetro-hired6-5-23-32]"
       ],
       "remediation": "The rule is derived: another model still has to read art. 49, pp. 81-82; the accrual in twelfths of the textile days and their pay at the deadline with 13 twelfths, as the 16 hours, are our readings."
+    },
+    {
+      "id": "paid_leave_marriage_eighty_hours",
+      "institute": "paid_leave",
+      "variant": "marriage_eighty_hours",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 64"
+      },
+      "discriminant": "marriage_eighty_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_an_apprentice_clerk_has_eighty_hours",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_hours_beyond_eighty_fall_in_the_last_month[10-beyond1]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_hours_beyond_eighty_fall_in_the_last_month[9-beyond0]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_of_an_operaio_is_eighty_hours[first0-71.72]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_of_an_operaio_is_eighty_hours[first1-None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_the_marriage_leave_of_an_operaio_is_eighty_hours[first2-None]"
+      ],
+      "remediation": "The hours beyond 80 are not paid. Another model still has to read p. 86."
+    },
+    {
+      "id": "paid_leave_marriage_in_probation",
+      "institute": "paid_leave",
+      "variant": "marriage_in_probation",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 64"
+      },
+      "discriminant": "marriage_in_probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Open: the textile area leaves the probation out and the run pays the leave all the same, up to 775.52 at level 3 in March 2026 (13 / 26), 357.93 net of what INPS owes an operaio. The engine can stop it (after_probation); R.D.L. 1334/1937, which gave the leave to the clerks, was repealed by D.L. 112/2008."
     },
     {
       "id": "paid_leave_sixteen_hours",

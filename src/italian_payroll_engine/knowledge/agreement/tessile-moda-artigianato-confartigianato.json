@@ -12309,7 +12309,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "c658f79a7877750bfad74305807655c418f77153a13975ba275a74ad6e4c202d",
+    "source_hash": "da19ef57304f3cc08954d81aeea6dc74207a2b9b1ca456e421316646653cd1f4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21071,13 +21071,49 @@
             "section": "Art. 64 Congedo matrimoniale",
             "quote": "Area Tessile/Moda Al lavoratore non in prova sarà concesso, in occasione del suo matrimonio, un periodo di congedo della durata di 15 giorni consecutivi di calendario. Durante il periodo di congedo per gli stessi impiegati ed intermedi decorrerà la normale retribuzione di fatto mensile, l'operaio e l'apprendista hanno diritto al pagamento di 80 ore di retribuzione di fatto. Per gli operai, gli apprendisti e gli intermedi il trattamento economico di cui sopra è corrisposto dall'azienda in via anticipata ed è comprensivo dell'assegno Inps. [...] Area Chimica/Ceramica [...] un periodo di congedo di sedici giorni consecutivi di calendario con decorrenza della retribuzione. Il trattamento di cui sopra è corrisposto dall'impresa con deduzione di tutte le somme che il lavoratore ha diritto di riscuotere da parte dell'INPS."
           },
-          "transformation": "The pay runs on unchanged, 15 days in the Area Tessile/Moda and 16 in the Area Chimica/Ceramica, as the caller states them. The 80 hours of the operai are the two weeks of 40 hours inside the 15 days. The allowance INPS owes the operai is inside the pay: the employer advances and offsets it.",
+          "transformation": "The pay runs on unchanged for the impiegati and the intermedi of the Area Tessile/Moda, 15 days, and for everyone in the Area Chimica/Ceramica, 16, as the caller states them; an operaio or an apprentice of the first has 80 hours (month_hours). The allowance INPS owes the operai is inside the pay: the employer advances and offsets it. Not applied: 'non in prova', which the first area says and the second does not.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
             "extraction_timestamp": "2027-01-02T00:00:00Z",
             "effective_from": "2024-07-16",
             "verification_status": "unverified"
+          }
+        },
+        "month_hours": {
+          "hours": "80",
+          "categories": [
+            "operaio"
+          ],
+          "excluded_subsectors": [
+            "ceramica",
+            "chimica",
+            "concia",
+            "vetro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "86",
+              "section": "Art. 64, Area Tessile/Moda",
+              "quote": "Durante il periodo di congedo per gli stessi impiegati ed intermedi decorrerà la normale retribuzione di fatto mensile, l'operaio e l'apprendista hanno diritto al pagamento di 80 ore di retribuzione di fatto."
+            },
+            "transformation": "The working hours of the fifteen days beyond 80 are taken off the month: eight when the leave holds eleven working days, none when it holds ten. In proportion to a part time. DECLARED READING: a national holiday inside the leave is not one of its hours, being paid on its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T18:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
           }
         }
       },

@@ -508,6 +508,26 @@
       "requirement_ids": [
         "apprenticeship_concia_clerk_levels"
       ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_eighty_hours",
+      "clause": "Art. 64",
+      "page": 86,
+      "quote": "l'operaio e l'apprendista hanno diritto al pagamento di 80 ore di retribuzione di fatto",
+      "requirement_ids": [
+        "paid_leave_marriage_eighty_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_in_probation",
+      "clause": "Art. 64",
+      "page": 86,
+      "quote": "Al lavoratore non in prova sarà concesso, in occasione del suo matrimonio, un periodo di congedo",
+      "requirement_ids": [
+        "paid_leave_marriage_in_probation"
+      ]
     }
   ],
   "perimeter_verified": false,
