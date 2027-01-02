@@ -1497,10 +1497,12 @@
       "calculation": "src/italian_payroll_engine: insured_absence",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_a_single_parent_has_the_two_months",
         "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_month_at_eighty_per_cent[fifteen-days-left]",
-        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_month_at_eighty_per_cent[first-month]"
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_month_at_eighty_per_cent[first-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_sixth_year_of_the_child[top-up]"
       ],
-      "remediation": "The caller states the days already paid at 80% (topped_up_days_before)."
+      "remediation": "The caller states the days the company already paid for the child (topped_up_days_before)."
     },
     {
       "id": "parental_leave_company_thirty_percent_two_months",
@@ -1511,11 +1513,21 @@
         "section": "Art. 43 IX B.2"
       },
       "discriminant": "company_thirty_percent_two_months",
-      "rule": "ccnl/poste-italiane-k700:parental_leave",
-      "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The engine needs months of leave paid by the company alone, with no INPS indemnity: 30%, 587.23 euro a month at level C, for two months (art. 43 IX B.2, p. 119). Not posted today."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.insured_absence.parental",
+      "calculation": "src/italian_payroll_engine: absence/insured/parental/top_up/rules.py company_integration",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_a_day_by_the_hour_of_the_company",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_sixth_year_of_the_child[adopted]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_sixth_year_of_the_child[company]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_two_months_of_the_company[fifteen-days-left]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_two_months_of_the_company[first-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_two_months_of_the_company[income-unknown]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_two_months_of_the_company[low-income]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_two_months_of_the_company[used]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_protected_leave_text.py::test_the_two_months_of_the_company[within-the-first-two]"
+      ],
+      "remediation": "The caller states topped_up_days_before, the days at 80% and at 30% together, and the income of the year (individual_income): under 2.5 times the minimum pension INPS pays these months. For a leave begun in 2027 the run waits for the yearly amount of that pension."
     },
     {
       "id": "parental_leave_statutory_thirty_percent",

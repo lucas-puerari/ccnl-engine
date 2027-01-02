@@ -136,8 +136,8 @@ def test_a_bank_with_its_own_hour_needs_no_termination_basis() -> None:
     rules = _rules(OvertimeBank(bucket=_BANK)).model_copy(update={"termination": None})
     terms = replace(_terms(rules), hour_bases={_BANK: hour})
     left = {
-        _BANK: Decimal(120),
         LeaveBucket.FERIE: Decimal(24),
+        _BANK: Decimal(120),
         LeaveBucket.EX_FESTIVITA: Decimal(0),
     }
 

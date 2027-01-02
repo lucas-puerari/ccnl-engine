@@ -164,9 +164,7 @@ def bank_hour(
     ):
         return {}
     day = ctx.contract.tctx.competence
-    return {
-        bank.bucket: hourly_terms(ctx).base(day, None, "overtime", overtime=True)
-    }
+    return {bank.bucket: hourly_terms(ctx).base(day, None, "overtime", overtime=True)}
 
 
 def _settlement_terms(

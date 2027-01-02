@@ -362,7 +362,7 @@ def test_the_bank_is_valued_at_the_overtime_hour() -> None:
 @pytest.mark.parametrize(
     ("ccnl", "level", "balance"),
     [
-        ("poste-italiane-k700", "C", replace(_TEN_HOURS, used_twelfths=_D(120))),
+        ("poste-italiane-k700", "C", replace(_TEN_HOURS, taken_twelfths=_D(120))),
         ("poste-italiane-k700", "C", LeaveBalance(_FERIE, 2026, _D(120), _D(0))),
         ("autoscuole-unasca", "4", _TEN_HOURS),
         ("poste-italiane-k700", None, _TEN_HOURS),

@@ -3463,7 +3463,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "669814f01e53fbf08137ebb5ccb3492990493dd492646135cbc094706c23c737",
+    "source_hash": "839cddf829f2cd4546c5594a95188cc940f11329a026a29c07b6ceb6e7b69a99",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8387,6 +8387,12 @@
         "rate": "0.8",
         "max_days": 60,
         "only_standard_rate": true,
+        "single_parent": true,
+        "child_age_years": 6,
+        "company_months": {
+          "rate": "0.3",
+          "max_days": 60
+        },
         "provenance": {
           "status": "derived",
           "location": {
@@ -8398,10 +8404,10 @@
               "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
             },
             "page": "119",
-            "section": "Art. 43 c. IX B.1",
-            "quote": "un'indennità pari all'80% della retribuzione per due mesi di congedo fruiti entro il sesto anno di vita del bambino"
+            "section": "Art. 43 c. IX B",
+            "quote": "un’indennità pari al 30% della retribuzione per ulteriori due mesi di congedo fruiti entro il sesto anno di vita del bambino, qualora i periodi in questione non rientrino tra i mesi indennizzati per legge."
           },
-          "transformation": "The company brings to 80% two months that INPS pays 30%. The caller checks the age of the child."
+          "transformation": "B.1, same page: \"un’indennità pari all’80% della retribuzione per due mesi di congedo fruiti entro il sesto anno di vita del bambino\", to \"ciascun dipendente\", a single parent included. The company brings two months to 80%, on the base of INPS, with the share of the 13th and 14th: 1,141.83 euro a month at level C over the 685.10 of INPS. B.2: two months more at 30%, where INPS pays nothing, on a thirtieth of the monthly pay, 587.23 euro. DECLARED READINGS. The 13th and 14th mature whole in the leave (c. VIII), so the months of B.2 leave their share out; with it they would be 685.10. An unpaid month taken before the two at 80% is one of those two, 1,826.93 euro, and not of the \"ulteriori\" at 30%. \"Entro il sesto anno\" ends the day before the sixth birthday, as the 80% of the law, and for an adopted or fostered child six years from the entry (p. 120)."
         }
       },
       "gender_violence": {

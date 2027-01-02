@@ -18,6 +18,7 @@ in all 1,833.09.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -28,6 +29,8 @@ from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
+    HourlyParentalLeaveEvent,
+    LeaveHours,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     SicknessEpisode,
@@ -67,6 +70,118 @@ def test_the_month_at_eighty_per_cent(used: int, company: str | None) -> None:
     assert amount(result, "_evt0_inps") == Decimal("685.10")
     added = [i.amount for i in result.pay_items if i.item_id.endswith("_evt0_intg")]
     assert added == ([] if company is None else [Decimal(company)])
+
+
+def _beyond(
+    before: int, *, income: int | None = 30_000, born: date = date(2024, 5, 1)
+) -> ParentalLeaveEvent:
+    """Return September past the months of the law, all taken by the couple.
+
+    Returns:
+        The leave, with the days the company already paid.
+    """
+    return ParentalLeaveEvent(
+        _FIRST,
+        _LAST,
+        born,
+        ParentalLeaveTaken(own_days=90, enhanced_days=60, shared_days=90),
+        topped_up_days_before=before,
+        individual_income=None if income is None else Decimal(income),
+    )
+
+
+def _leave_pay(leave: ParentalLeaveEvent) -> tuple[Decimal, Decimal]:
+    """Return what INPS and the company pay in September.
+
+    Returns:
+        The two amounts, zero without an item.
+    """
+    result = run("regular", 9, ccnl=_AGREEMENT, events=(leave,), employment=_WORKER)
+    found = {i.item_id.rsplit("_", 1)[-1]: i.amount for i in result.pay_items}
+    return found.get("inps", Decimal(0)), found.get("intg", Decimal(0))
+
+
+@pytest.mark.parametrize(
+    ("leave", "inps", "company"),
+    [
+        (_beyond(60), "0", "587.23"),
+        (_beyond(105), "0", "293.61"),
+        (_beyond(120), "0", "0"),
+        (_beyond(60, income=15_000), "685.10", "0"),
+        (_beyond(60, income=None), "0", "0"),
+        (_beyond(0), "0", "1826.93"),
+    ],
+    ids=[
+        "first-month",
+        "fifteen-days-left",
+        "used",
+        "low-income",
+        "income-unknown",
+        "within-the-first-two",
+    ],
+)
+def test_the_two_months_of_the_company(
+    leave: ParentalLeaveEvent, inps: str, company: str
+) -> None:
+    """Art. 43 IX B.2, p. 119: 30% of 1,957.42 is 587.23, where INPS pays nothing.
+
+    Under 2.5 x 7,954.05 of income INPS pays 30% of 2,283.66, 685.10 (letter
+    A).  A month of the first two is at 80% (B.1): 1,826.93.
+    """
+    assert _leave_pay(leave) == (Decimal(inps), Decimal(company))
+
+
+_SIXTH_BIRTHDAY = date(2020, 9, 16)
+
+
+@pytest.mark.parametrize(
+    ("leave", "company"),
+    [
+        (_beyond(60, born=_SIXTH_BIRTHDAY), "293.61"),
+        (
+            replace(
+                _beyond(0, born=_SIXTH_BIRTHDAY),
+                taken=ParentalLeaveTaken(own_days=60, enhanced_days=60, shared_days=60),
+            ),
+            "570.91",
+        ),
+        (
+            replace(
+                _beyond(60, born=date(2015, 3, 1)), entered_family_on=date(2024, 5, 1)
+            ),
+            "587.23",
+        ),
+    ],
+    ids=["company", "top-up", "adopted"],
+)
+def test_the_sixth_year_of_the_child(leave: ParentalLeaveEvent, company: str) -> None:
+    """Art. 43 IX B, pp. 119-120: "entro il sesto anno di vita del bambino".
+
+    Six years old on 16 September 2026: fifteen days of the month.  An adopted
+    child counts "dall'ingresso del minore nel nucleo familiare".
+    """
+    assert _leave_pay(leave)[1] == Decimal(company)
+
+
+def test_a_single_parent_has_the_two_months() -> None:
+    """Art. 43 IX B: "a ciascun dipendente", 1,141.83 over the 685.10 of INPS."""
+    taken = ParentalLeaveTaken(own_days=60, enhanced_days=60, shared_days=0)
+    leave = replace(_beyond(0), taken=taken, single_parent=True)
+    assert _leave_pay(leave) == (Decimal("685.10"), Decimal("1141.83"))
+
+
+def test_a_day_by_the_hour_of_the_company() -> None:
+    """Art. 43 VI and IX B.2: two halves of a day, 1,957.42 / 30 x 30% = 19.57."""
+    leave = HourlyParentalLeaveEvent(
+        hours=tuple(LeaveHours(date(2026, 9, day), Decimal("3.6")) for day in (1, 2)),
+        child_born_on=date(2024, 5, 1),
+        taken=ParentalLeaveTaken(own_days=90, enhanced_days=60, shared_days=90),
+        average_daily_hours=Decimal("7.2"),
+        topped_up_days_before=Decimal(60),
+        individual_income=Decimal(30_000),
+    )
+    result = run("regular", 9, ccnl=_AGREEMENT, events=(leave,), employment=_WORKER)
+    assert amount(result, "_evt0_intg") == Decimal("19.57")
 
 
 def test_a_month_more_for_a_victim_of_violence() -> None:

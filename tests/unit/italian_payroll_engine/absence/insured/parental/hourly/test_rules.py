@@ -216,3 +216,62 @@ def test_a_step_raises_the_cap_of_its_days() -> None:
     )
     # 70 a day on the half day of the 3rd and on the quarter left of the cap.
     assert (amount, covered) == (Decimal("52.50"), Decimal("0.75"))
+
+
+@pytest.mark.parametrize(
+    ("before", "due"),
+    [
+        ("0.5", ("76.00", "2")),
+        ("1", ("48.00", "2")),
+        ("2.25", ("18.00", "0.75")),
+        ("3", ("0.00", "0")),
+    ],
+    ids=["within-the-first", "after-it", "half-left", "used"],
+)
+def test_the_company_months_by_the_hour(before: str, due: tuple[str, str]) -> None:
+    """One day at 80% of 100, then two at 30% of 2400 / 30, 24 a day.
+
+    With half a day used: half at 80 is 40, and a day and a half at 24 is 36.
+    1 June is the first birthday of the child.
+    """
+    rule = ParentalTopUp.model_validate({
+        "rate": "0.8",
+        "max_days": 1,
+        "child_age_years": 1,
+        "company_months": {"rate": "0.3", "max_days": 2},
+        "provenance": {"status": "missing"},
+    })
+    unpaid = Decimal(0)
+    days = HourlyDays({
+        date(2026, 2, 27): ((Fraction(0), unpaid),),
+        date(2026, 3, 2): ((Fraction(1), unpaid),),
+        date(2026, 3, 3): ((Fraction(1), unpaid),),
+        date(2026, 6, 1): ((Fraction(1), unpaid),),
+    })
+    leave = replace(_leave("4", "4"), topped_up_days_before=Decimal(before))
+    span = (date(2026, 3, 1), date(2026, 6, 30))
+    amount, covered = hourly_top_up(
+        leave, days, span, Decimal(100), rule, Decimal("0.3"), _PAY
+    )
+    assert (amount, covered) == (Decimal(due[0]), Decimal(due[1]))
+
+
+def test_an_earlier_month_by_the_hour_uses_the_company_months() -> None:
+    """A day of February of the two at 30% leaves one to March; INPS days none."""
+    rule = ParentalTopUp.model_validate({
+        "rate": "0.8",
+        "max_days": 1,
+        "company_months": {"rate": "0.3", "max_days": 2},
+        "provenance": {"status": "missing"},
+    })
+    unpaid = Decimal(0)
+    days = HourlyDays({
+        date(2026, 2, 27): ((Fraction(1), unpaid),),
+        date(2026, 3, 2): ((Fraction(1), Decimal("0.3")),),
+        date(2026, 3, 3): ((Fraction(1), unpaid),),
+        date(2026, 3, 4): ((Fraction(1), unpaid),),
+    })
+    leave = replace(_leave("4", "4"), topped_up_days_before=Decimal(1))
+    assert hourly_top_up(
+        leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
+    ) == (Decimal("24.00"), Decimal(1))

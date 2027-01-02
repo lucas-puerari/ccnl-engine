@@ -23,6 +23,7 @@ from italian_payroll_engine.absence.insured.parental.rules import (
     _Counters,
     cohort_unknown,
     leave_limit,
+    reference_day,
 )
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.pay_item.rounding.policies import money
@@ -209,18 +210,28 @@ def hourly_top_up(
     """
     if rule is None or (rule.requires_history and event.topped_up_days_before is None):
         return _ZERO, _ZERO
-    if rule.only_standard_rate and event.single_parent:
+    if not rule.takes(event):
         return _ZERO, _ZERO
     taken = Fraction(event.topped_up_days_before or 0)
     amount = Fraction(0)
     covered = Fraction(0)
+    counted_from, months = reference_day(event), rule.company_months
     for day, part, rate in _eligible(days, span[1], rule, standard_rate):
+        if not rule.young_enough(day, counted_from):
+            continue
         limit = rule.max_days_on(day)
         used = part if limit is None else min(part, max(Fraction(0), limit - taken))
         taken += used
         if day >= span[0]:
             amount += Fraction(rule.due(day, rate, daily, pay)) * used
             covered += used
+        if months is not None and limit is not None and not rate:
+            left = max(Fraction(0), limit + months.max_days - taken)
+            alone = min(part - used, left)
+            taken += alone
+            if day >= span[0]:
+                amount += Fraction(months.due(pay)) * alone
+                covered += alone
     return money(_decimal(amount)), _decimal(covered)
 
 
