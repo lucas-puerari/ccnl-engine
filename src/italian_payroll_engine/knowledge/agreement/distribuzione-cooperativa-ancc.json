@@ -867,6 +867,29 @@
         }
       ]
     },
+    "extra_month_pay": [
+      {
+        "kind": "thirteenth",
+        "month": 11,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "102",
+            "section": "Art. 190 c. 1",
+            "quote": "un importo pari ad una mensilità della retribuzione di fatto di cui all'art. 184 (esclusi gli assegni familiari) nella misura dovuta al lavoratore nel mese di novembre"
+          },
+          "transformation": "The clause read as written."
+        }
+      }
+    ],
     "seniority_increments": {
       "cadence_months": 36,
       "maximum_count": 10,
@@ -4396,7 +4419,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "552a55f30bd7a5e2ad20d403656fb8ba3851800ec89a1b27bb50f7957ea50c85",
+    "source_hash": "8a27c190819ccf93b36a08c904cbc62b45b2c568710361891b9486203370c3fa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

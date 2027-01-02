@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 from unittest.mock import patch
 
 import pytest
@@ -16,6 +17,7 @@ from italian_payroll_engine.calendar.models import WorkCalendar
 from italian_payroll_engine.calendar.payment.models import PaymentId
 from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.payment_day.models import ExtraMonthPay
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent, MonthlyRateiEvent
 from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
@@ -32,6 +34,10 @@ from italian_payroll_engine.inputs import (
     WorkPattern,
 )
 from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.run.models import PayrollRun
 from italian_payroll_engine.sickness.cumulation.worker.models import worker_facts
 from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
@@ -42,6 +48,9 @@ from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
     year,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _CALENDAR = WorkCalendar(year=2026)
 _THIRTEENTH = ExtraMonthSchedule(ExtraMonthKind.THIRTEENTH, "thirteenth", 12)
@@ -491,3 +500,49 @@ def test_an_employment_with_no_day_in_the_year_has_no_run_to_compute() -> None:
         services.select_runs(calendar, ended)
 
     assert raised.value.feature == "employment_facts"
+
+
+def _november(ccnl_id: str = "commercio-confcommercio") -> CCNL:
+    """Return the CCNL with a thirteenth that is the pay of November.
+
+    Returns:
+        A copy with the rule.
+    """
+    ccnl = load_ccnl(ccnl_id)
+    rule = ExtraMonthPay(
+        kind="thirteenth",
+        month=11,
+        provenance=RuleProvenance(status=ProvenanceStatus.ASSUMED),
+    )
+    parameters = ccnl.parameters.model_copy(update={"extra_month_pay": (rule,)})
+    return ccnl.model_copy(update={"parameters": parameters})
+
+
+@pytest.mark.parametrize(
+    ("hired", "level"), [(date(2020, 1, 1), "IV"), (date(2026, 12, 1), "III")]
+)
+def test_the_thirteenth_takes_the_level_of_the_month_of_its_pay(
+    hired: date, level: str
+) -> None:
+    """Level III from 15 December: not for who had a pay in November."""
+    change = EmploymentChange(date(2026, 12, 15), level_code="III")
+    plan = year(commercio_l4(EmploymentPeriod(hired)), changes=(change,))
+    year_plan = services.plan_year(plan, _EXTRA_CALENDAR, ccnl=_november())
+    run = PayrollRun.thirteenth(2026, 12)
+
+    request = services.run_request(
+        plan, year_plan, run, plan.payment_for(run), PeriodState.zero(), None
+    )
+
+    assert request.level_code == level
+
+
+def test_a_year_without_its_contract_ties_no_extra_month() -> None:
+    """No CCNL, no clause on the month of the pay."""
+    plan = year(commercio_l4())
+    assert services.plan_year(plan, _EXTRA_CALENDAR).extra_month_pay == ()
+    contract = _november()
+    assert (
+        services.plan_year(plan, _EXTRA_CALENDAR, ccnl=contract).extra_month_pay
+        == contract.parameters.extra_month_pay
+    )
