@@ -42,7 +42,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 30 verified / 39 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 4 verified / 74 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -182,15 +182,15 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 | Livello | Descrizione | Minimo al mese | Dal |
 |---|---|---:|:---:|
-| `D1` | D1 — Quadri, maximum managerial and professional responsibility | € 2,814.86 | 2028-12-01 |
-| `C4` | C4 — Grade 7, managerial functions of high organisational complexity | € 2,814.86 | 2028-12-01 |
-| `C3` | C3 — Grade 6, high and consolidated professional and managerial expertise | € 2,559.28 | 2028-12-01 |
-| `C2` | C2 — Grade 5S, specialist profiles with a high degree of specialisation | € 2,263.82 | 2028-12-01 |
-| `C1` | C1 — Grade 5, advanced professional and managerial capabilities with high-level knowledge | € 2,186.73 | 2028-12-01 |
-| `B2` | B2 — Grade 4, qualified specialist knowledge | € 2,020.45 | 2028-12-01 |
-| `B1` | B1 — Grade 3, theoretical and practical knowledge of medium complexity | € 1,862.81 | 2028-12-01 |
-| `A2` | A2 — Grade 2, basic professional knowledge | € 1,701.25 | 2028-12-01 |
-| `A1` | A1 — Grade 1, predominantly manual tasks requiring no professional knowledge | € 1,518.96 | 2028-12-01 |
+| `D1` | D1 — Quadri, maximum managerial and professional responsibility | € 2,759.87 | 2028-12-01 |
+| `C4` | C4 — Grade 7, managerial functions of high organisational complexity | € 2,759.87 | 2028-12-01 |
+| `C3` | C3 — Grade 6, high and consolidated professional and managerial expertise | € 2,510.34 | 2028-12-01 |
+| `C2` | C2 — Grade 5S, specialist profiles with a high degree of specialisation | € 2,221.96 | 2028-12-01 |
+| `C1` | C1 — Grade 5, advanced professional and managerial capabilities with high-level knowledge | € 2,146.73 | 2028-12-01 |
+| `B2` | B2 — Grade 4, qualified specialist knowledge | € 1,984.40 | 2028-12-01 |
+| `B1` | B1 — Grade 3, theoretical and practical knowledge of medium complexity | € 1,830.33 | 2028-12-01 |
+| `A2` | A2 — Grade 2, basic professional knowledge | € 1,672.60 | 2028-12-01 |
+| `A1` | A1 — Grade 1, predominantly manual tasks requiring no professional knowledge | € 1,494.68 | 2028-12-01 |
 
 ## Semplificazioni note
 
@@ -228,9 +228,9 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf | altro | 2020-11-12 | [↗](https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf) |
 
 ??? note "Note di copertura"
-    SALARY MODEL: conglobated (TEM = minimo tabellare + ex-contingenza + EDR + Elemento Retributivo di Settore), confirmed by footnote in rinnovo PDF (11/11/2025), tabelle retributive p.99-100. Back-calculation: C1(01/01/2026)=1988.73/173=11.50 EUR/h; A1=1399.68/173=8.09 EUR/h; C3=2317.44/173=13.39 EUR/h — all consistent with divisor 173. base_salary = TEM; fixed_allowances=[] for levels A1-C3.
+    SALARY MODEL: base_salary is the TEM printed in Allegato 1, tabella b (minimo, ex contingenza and EDR); the Elemento retributivo di settore of the same row is the allowance ERS_SETTORE on every monthly payment. The two together are the Retribuzione contrattuale: C1 in January 2026 1,948.73 + 40.00 = 1,988.73, over 173 = 11.4956 an hour. The premiums of art. 30 leave the ERS out: 1,948.73 / 173 = 11.2644.
     
-    FIXED ALLOWANCES: C4 (7° livello) carries Elemento Retributivo di Settore EUR 59.39/month separate from TEM (rinnovo PDF p.97). D1 (Quadri) carries Indennità di Funzione EUR 98.13/month inclusive of the 59.39 ERS (rinnovo PDF + CCNL 12/11/2020 sezione Quadri). Both use TEM parametro=228, identical base_salary. The validator checks base_salary only so the equal values are valid.
+    FIXED ALLOWANCES: besides the ERS of every level, C4 (7th level) has an 'elemento retributivo' of 59.39 a month and D1 (Quadri) an 'indennità di funzione' of 98.13 that includes it (p. 154). Both levels have parametro 228 and the same minimum.
     
     SALARY TRANCHES: four tranches from rinnovo 11/11/2025 — 01/01/2026, 01/12/2026, 01/07/2027, 01/12/2028. Pre-rinnovo salary tables (CCNL 12/11/2020) not modelled; engine scope starts from first 2026 tranche.
     

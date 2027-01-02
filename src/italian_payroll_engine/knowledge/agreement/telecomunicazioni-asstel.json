@@ -53,11 +53,11 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated (TEM = minimo tabellare + ex-contingenza + EDR + Elemento Retributivo di Settore), confirmed by footnote in rinnovo PDF (11/11/2025), tabelle retributive p.99-100. Back-calculation: C1(01/01/2026)=1988.73/173=11.50 EUR/h; A1=1399.68/173=8.09 EUR/h; C3=2317.44/173=13.39 EUR/h — all consistent with divisor 173. base_salary = TEM; fixed_allowances=[] for levels A1-C3."
+        "text": "SALARY MODEL: base_salary is the TEM printed in Allegato 1, tabella b (minimo, ex contingenza and EDR); the Elemento retributivo di settore of the same row is the allowance ERS_SETTORE on every monthly payment. The two together are the Retribuzione contrattuale: C1 in January 2026 1,948.73 + 40.00 = 1,988.73, over 173 = 11.4956 an hour. The premiums of art. 30 leave the ERS out: 1,948.73 / 173 = 11.2644."
       },
       {
         "kind": "info",
-        "text": "FIXED ALLOWANCES: C4 (7° livello) carries Elemento Retributivo di Settore EUR 59.39/month separate from TEM (rinnovo PDF p.97). D1 (Quadri) carries Indennità di Funzione EUR 98.13/month inclusive of the 59.39 ERS (rinnovo PDF + CCNL 12/11/2020 sezione Quadri). Both use TEM parametro=228, identical base_salary. The validator checks base_salary only so the equal values are valid."
+        "text": "FIXED ALLOWANCES: besides the ERS of every level, C4 (7th level) has an 'elemento retributivo' of 59.39 a month and D1 (Quadri) an 'indennità di funzione' of 98.13 that includes it (p. 154). Both levels have parametro 228 and the same minimum."
       },
       {
         "kind": "info",
@@ -841,129 +841,160 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2026-12-01",
-            "value": "1399.68",
+            "value": "1375.40",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "1° (A1) | 100 | 511,26 | 10,33 | 1.375,40 | 1.405,52 | 1.435,64 | 1.494,68 | 24,28 | 1.518,96"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "24,28 1.518,96"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 1° (A1) | 100 | 511,26 | 10,33 | 1.375,40 | 1.405,52 | 1.435,64 | 1.494,68 | 24,28 | 1.518,96",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-01-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2026-12-01",
             "valid_until": "2027-07-01",
-            "value": "1429.80",
+            "value": "1405.52",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "1° (A1) | 100 | 511,26 | 10,33 | 1.375,40 | 1.405,52 | 1.435,64 | 1.494,68 | 24,28 | 1.518,96"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "24,28 1.518,96"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 1° (A1) | 100 | 511,26 | 10,33 | 1.375,40 | 1.405,52 | 1.435,64 | 1.494,68 | 24,28 | 1.518,96",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-12-01",
-            "value": "1459.92",
+            "value": "1435.64",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "1° (A1) | 100 | 511,26 | 10,33 | 1.375,40 | 1.405,52 | 1.435,64 | 1.494,68 | 24,28 | 1.518,96"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "24,28 1.518,96"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 1° (A1) | 100 | 511,26 | 10,33 | 1.375,40 | 1.405,52 | 1.435,64 | 1.494,68 | 24,28 | 1.518,96",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2027-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "1518.96",
+            "value": "1494.68",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-tables-526cb133",
-                  "title": "telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, parte generale, tabella b (TEM + ERS; ultima colonna TEM + TEC)",
-                "quote": "1°     100                         1.375,40     1.405,52    1.435,64    1.494,68     24,28   1.518,96"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "24,28 1.518,96"
               },
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 1°     100                         1.375,40     1.405,52    1.435,64    1.494,68     24,28   1.518,96",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2028-12-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-ai-telecomunicazioni-asstel-tables"
+                "verification_status": "unverified"
               }
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ERS_SETTORE",
+          "description": "Elemento retributivo di settore (ERS), Allegato 1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "24.28"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "154",
+              "section": "Allegato 1, parte generale, tabella b",
+              "quote": "ERS"
+            },
+            "transformation": "Column ERS of the row: 24.28 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -992,129 +1023,160 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2026-12-01",
-            "value": "1560.50",
+            "value": "1531.85",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "2° (A2) | 118 | 514,03 | 10,33 | 1.531,85 | 1.567,39 | 1.602,93 | 1.672,59 | 28,65 | 1.701,25"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "28,65 1.701,25"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 2° (A2) | 118 | 514,03 | 10,33 | 1.531,85 | 1.567,39 | 1.602,93 | 1.672,59 | 28,65 | 1.701,25",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-01-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2026-12-01",
             "valid_until": "2027-07-01",
-            "value": "1596.04",
+            "value": "1567.39",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "2° (A2) | 118 | 514,03 | 10,33 | 1.531,85 | 1.567,39 | 1.602,93 | 1.672,59 | 28,65 | 1.701,25"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "28,65 1.701,25"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 2° (A2) | 118 | 514,03 | 10,33 | 1.531,85 | 1.567,39 | 1.602,93 | 1.672,59 | 28,65 | 1.701,25",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-12-01",
-            "value": "1631.58",
+            "value": "1602.93",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "2° (A2) | 118 | 514,03 | 10,33 | 1.531,85 | 1.567,39 | 1.602,93 | 1.672,59 | 28,65 | 1.701,25"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "28,65 1.701,25"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 2° (A2) | 118 | 514,03 | 10,33 | 1.531,85 | 1.567,39 | 1.602,93 | 1.672,59 | 28,65 | 1.701,25",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2027-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "1701.25",
+            "value": "1672.60",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-tables-526cb133",
-                  "title": "telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, parte generale, tabella b (TEM + ERS; ultima colonna TEM + TEC)",
-                "quote": "2°     118                         1.531,85     1.567,39    1.602,93    1.672,59     28,65   1.701,25"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "28,65 1.701,25"
               },
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 2°     118                         1.531,85     1.567,39    1.602,93    1.672,59     28,65   1.701,25",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2028-12-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-ai-telecomunicazioni-asstel-tables"
+                "verification_status": "unverified"
               }
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ERS_SETTORE",
+          "description": "Elemento retributivo di settore (ERS), Allegato 1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "28.65"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "154",
+              "section": "Allegato 1, parte generale, tabella b",
+              "quote": "ERS"
+            },
+            "transformation": "Column ERS of the row: 28.65 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1143,129 +1205,160 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2026-12-01",
-            "value": "1702.98",
+            "value": "1670.50",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "3° (B1) | 134 | 516,07 | 10,33 | 1.670,50 | 1.710,86 | 1.751,22 | 1.830,33 | 32,48 | 1.862,81"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "32,48 1.862,81"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 3° (B1) | 134 | 516,07 | 10,33 | 1.670,50 | 1.710,86 | 1.751,22 | 1.830,33 | 32,48 | 1.862,81",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-01-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2026-12-01",
             "valid_until": "2027-07-01",
-            "value": "1743.34",
+            "value": "1710.86",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "3° (B1) | 134 | 516,07 | 10,33 | 1.670,50 | 1.710,86 | 1.751,22 | 1.830,33 | 32,48 | 1.862,81"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "32,48 1.862,81"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 3° (B1) | 134 | 516,07 | 10,33 | 1.670,50 | 1.710,86 | 1.751,22 | 1.830,33 | 32,48 | 1.862,81",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-12-01",
-            "value": "1783.70",
+            "value": "1751.22",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "3° (B1) | 134 | 516,07 | 10,33 | 1.670,50 | 1.710,86 | 1.751,22 | 1.830,33 | 32,48 | 1.862,81"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "32,48 1.862,81"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 3° (B1) | 134 | 516,07 | 10,33 | 1.670,50 | 1.710,86 | 1.751,22 | 1.830,33 | 32,48 | 1.862,81",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2027-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "1862.81",
+            "value": "1830.33",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-tables-526cb133",
-                  "title": "telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, parte generale, tabella b (TEM + ERS; ultima colonna TEM + TEC)",
-                "quote": "3°     134                         1.670,50     1.710,86    1.751,22    1.830,33     32,48   1.862,81"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "32,48 1.862,81"
               },
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 3°     134                         1.670,50     1.710,86    1.751,22    1.830,33     32,48   1.862,81",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2028-12-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-ai-telecomunicazioni-asstel-tables"
+                "verification_status": "unverified"
               }
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ERS_SETTORE",
+          "description": "Elemento retributivo di settore (ERS), Allegato 1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "32.48"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "154",
+              "section": "Allegato 1, parte generale, tabella b",
+              "quote": "ERS"
+            },
+            "transformation": "Column ERS of the row: 32.48 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1294,129 +1387,160 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2026-12-01",
-            "value": "1841.94",
+            "value": "1805.89",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "4° (B2) | 149,65 | 517,83 | 10,33 | 1.805,89 | 1.850,97 | 1.896,05 | 1.984,40 | 36,05 | 2.020,45"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "36,05 2.020,45"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 4° (B2) | 149,65 | 517,83 | 10,33 | 1.805,89 | 1.850,97 | 1.896,05 | 1.984,40 | 36,05 | 2.020,45",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-01-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2026-12-01",
             "valid_until": "2027-07-01",
-            "value": "1887.02",
+            "value": "1850.97",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "4° (B2) | 149,65 | 517,83 | 10,33 | 1.805,89 | 1.850,97 | 1.896,05 | 1.984,40 | 36,05 | 2.020,45"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "36,05 2.020,45"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 4° (B2) | 149,65 | 517,83 | 10,33 | 1.805,89 | 1.850,97 | 1.896,05 | 1.984,40 | 36,05 | 2.020,45",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-12-01",
-            "value": "1932.10",
+            "value": "1896.05",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "4° (B2) | 149,65 | 517,83 | 10,33 | 1.805,89 | 1.850,97 | 1.896,05 | 1.984,40 | 36,05 | 2.020,45"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "36,05 2.020,45"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 4° (B2) | 149,65 | 517,83 | 10,33 | 1.805,89 | 1.850,97 | 1.896,05 | 1.984,40 | 36,05 | 2.020,45",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2027-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "2020.45",
+            "value": "1984.40",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-tables-526cb133",
-                  "title": "telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, parte generale, tabella b (TEM + ERS; ultima colonna TEM + TEC)",
-                "quote": "4°     149,65                      1.805,89     1.850,97    1.896,05    1.984,40     36,05   2.020,45"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "36,05 2.020,45"
               },
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 4°     149,65                      1.805,89     1.850,97    1.896,05    1.984,40     36,05   2.020,45",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2028-12-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-ai-telecomunicazioni-asstel-tables"
+                "verification_status": "unverified"
               }
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ERS_SETTORE",
+          "description": "Elemento retributivo di settore (ERS), Allegato 1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "36.05"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "154",
+              "section": "Allegato 1, parte generale, tabella b",
+              "quote": "ERS"
+            },
+            "transformation": "Column ERS of the row: 36.05 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1445,129 +1569,160 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2026-12-01",
-            "value": "1988.73",
+            "value": "1948.73",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "5° (C1) | 166 | 521,08 | 10,33 | 1.948,73 | 1.998,73 | 2.048,73 | 2.146,73 | 40 | 2.186,73"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "40 2.186,73"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 5° (C1) | 166 | 521,08 | 10,33 | 1.948,73 | 1.998,73 | 2.048,73 | 2.146,73 | 40 | 2.186,73",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-01-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2026-12-01",
             "valid_until": "2027-07-01",
-            "value": "2038.73",
+            "value": "1998.73",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "5° (C1) | 166 | 521,08 | 10,33 | 1.948,73 | 1.998,73 | 2.048,73 | 2.146,73 | 40 | 2.186,73"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "40 2.186,73"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 5° (C1) | 166 | 521,08 | 10,33 | 1.948,73 | 1.998,73 | 2.048,73 | 2.146,73 | 40 | 2.186,73",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-12-01",
-            "value": "2088.73",
+            "value": "2048.73",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "5° (C1) | 166 | 521,08 | 10,33 | 1.948,73 | 1.998,73 | 2.048,73 | 2.146,73 | 40 | 2.186,73"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "40 2.186,73"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 5° (C1) | 166 | 521,08 | 10,33 | 1.948,73 | 1.998,73 | 2.048,73 | 2.146,73 | 40 | 2.186,73",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2027-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "2186.73",
+            "value": "2146.73",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-tables-526cb133",
-                  "title": "telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, parte generale, tabella b (TEM + ERS; ultima colonna TEM + TEC)",
-                "quote": "5°     166                         1.948,73     1.998,73    2.048,73    2.146,73     40      2.186,73"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "40 2.186,73"
               },
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 5°     166                         1.948,73     1.998,73    2.048,73    2.146,73     40      2.186,73",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2028-12-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-ai-telecomunicazioni-asstel-tables"
+                "verification_status": "unverified"
               }
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ERS_SETTORE",
+          "description": "Elemento retributivo di settore (ERS), Allegato 1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "40"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "154",
+              "section": "Allegato 1, parte generale, tabella b",
+              "quote": "ERS"
+            },
+            "transformation": "Column ERS of the row: 40 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1596,129 +1751,160 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2026-12-01",
-            "value": "2056.60",
+            "value": "2014.74",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "5s° (C2) | 173,73 | 521,08 | 10,33 | 2.014,74 | 2.067,07 | 2.119,40 | 2221,96 | 41,86 | 2.263,82"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "41,86 2.263,82"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 5s° (C2) | 173,73 | 521,08 | 10,33 | 2.014,74 | 2.067,07 | 2.119,40 | 2221,96 | 41,86 | 2.263,82",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-01-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2026-12-01",
             "valid_until": "2027-07-01",
-            "value": "2108.93",
+            "value": "2067.07",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "5s° (C2) | 173,73 | 521,08 | 10,33 | 2.014,74 | 2.067,07 | 2.119,40 | 2221,96 | 41,86 | 2.263,82"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "41,86 2.263,82"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 5s° (C2) | 173,73 | 521,08 | 10,33 | 2.014,74 | 2.067,07 | 2.119,40 | 2221,96 | 41,86 | 2.263,82",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-12-01",
-            "value": "2161.26",
+            "value": "2119.40",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "5s° (C2) | 173,73 | 521,08 | 10,33 | 2.014,74 | 2.067,07 | 2.119,40 | 2221,96 | 41,86 | 2.263,82"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "41,86 2.263,82"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 5s° (C2) | 173,73 | 521,08 | 10,33 | 2.014,74 | 2.067,07 | 2.119,40 | 2221,96 | 41,86 | 2.263,82",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2027-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "2263.82",
+            "value": "2221.96",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-tables-526cb133",
-                  "title": "telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, parte generale, tabella b (TEM + ERS; ultima colonna TEM + TEC)",
-                "quote": "5s°    173,73                      2.014,74     2.067,07    2.119,40    2221,96      41,86   2.263,82"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "41,86 2.263,82"
               },
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 5s°    173,73                      2.014,74     2.067,07    2.119,40    2221,96      41,86   2.263,82",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2028-12-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-ai-telecomunicazioni-asstel-tables"
+                "verification_status": "unverified"
               }
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ERS_SETTORE",
+          "description": "Elemento retributivo di settore (ERS), Allegato 1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "41.86"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "154",
+              "section": "Allegato 1, parte generale, tabella b",
+              "quote": "ERS"
+            },
+            "transformation": "Column ERS of the row: 41.86 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1747,129 +1933,160 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2026-12-01",
-            "value": "2317.44",
+            "value": "2268.50",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "6° (C3) | 202,76 | 526,99 | 10,33 | 2.268,50 | 2.329,57 | 2.390,64 | 2.510,34 | 48,94 | 2.559,28"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "48,94 2.559,28"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 6° (C3) | 202,76 | 526,99 | 10,33 | 2.268,50 | 2.329,57 | 2.390,64 | 2.510,34 | 48,94 | 2.559,28",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-01-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2026-12-01",
             "valid_until": "2027-07-01",
-            "value": "2378.51",
+            "value": "2329.57",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "6° (C3) | 202,76 | 526,99 | 10,33 | 2.268,50 | 2.329,57 | 2.390,64 | 2.510,34 | 48,94 | 2.559,28"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "48,94 2.559,28"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 6° (C3) | 202,76 | 526,99 | 10,33 | 2.268,50 | 2.329,57 | 2.390,64 | 2.510,34 | 48,94 | 2.559,28",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-12-01",
-            "value": "2439.58",
+            "value": "2390.64",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "6° (C3) | 202,76 | 526,99 | 10,33 | 2.268,50 | 2.329,57 | 2.390,64 | 2.510,34 | 48,94 | 2.559,28"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "48,94 2.559,28"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 6° (C3) | 202,76 | 526,99 | 10,33 | 2.268,50 | 2.329,57 | 2.390,64 | 2.510,34 | 48,94 | 2.559,28",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2027-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "2559.28",
+            "value": "2510.34",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-tables-526cb133",
-                  "title": "telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, parte generale, tabella b (TEM + ERS; ultima colonna TEM + TEC)",
-                "quote": "6°     202,76                      2.268,50     2.329,57    2.390,64    2.510,34     48,94   2.559,28"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "48,94 2.559,28"
               },
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 6°     202,76                      2.268,50     2.329,57    2.390,64    2.510,34     48,94   2.559,28",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2028-12-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-ai-telecomunicazioni-asstel-tables"
+                "verification_status": "unverified"
               }
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "ERS_SETTORE",
+          "description": "Elemento retributivo di settore (ERS), Allegato 1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "48.94"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "154",
+              "section": "Allegato 1, parte generale, tabella b",
+              "quote": "ERS"
+            },
+            "transformation": "Column ERS of the row: 48.94 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1898,123 +2115,116 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2026-12-01",
-            "value": "2542.92",
+            "value": "2487.93",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "7° (C4) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "54,99 2.814,86"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 7° (C4) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-01-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2026-12-01",
             "valid_until": "2027-07-01",
-            "value": "2611.59",
+            "value": "2556.60",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "7° (C4) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "54,99 2.814,86"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 7° (C4) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-12-01",
-            "value": "2680.26",
+            "value": "2625.27",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "7° (C4) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "54,99 2.814,86"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: 7° (C4) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2027-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "2814.86",
+            "value": "2759.87",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-tables-526cb133",
-                  "title": "telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, parte generale, tabella b (TEM + ERS; ultima colonna TEM + TEC)",
-                "quote": "Q      228                         2.487,93     2.556,60    2.625,27    2.759,87     54,99   2.814,86"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "54,99 2.814,86"
               },
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: Q      228                         2.487,93     2.556,60    2.625,27    2.759,87     54,99   2.814,86",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2028-12-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-ai-telecomunicazioni-asstel-tables"
+                "verification_status": "unverified"
               }
             }
           }
@@ -2076,6 +2286,43 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "ERS_SETTORE",
+          "description": "Elemento retributivo di settore (ERS), Allegato 1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "54.99"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "154",
+              "section": "Allegato 1, parte generale, tabella b",
+              "quote": "ERS"
+            },
+            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2106,123 +2353,116 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2026-12-01",
-            "value": "2542.92",
+            "value": "2487.93",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "Q (D1) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "54,99 2.814,86"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: Q (D1) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-01-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2026-12-01",
             "valid_until": "2027-07-01",
-            "value": "2611.59",
+            "value": "2556.60",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "Q (D1) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "54,99 2.814,86"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: Q (D1) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2026-12-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2027-07-01",
             "valid_until": "2028-12-01",
-            "value": "2680.26",
+            "value": "2625.27",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-src-526cb133",
-                  "title": "telecomunicazioni-asstel: 2026-coordinato.pdf",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, tabella b",
-                "quote": "Q (D1) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "54,99 2.814,86"
               },
-              "transformation": "Printed minimum (including ex contingenza and EDR) of the period plus the Elemento retributivo di settore printed in the same row; the December 2028 value is the row's printed total.",
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: Q (D1) | 228 | 530,91 | 10,33 | 2.487,93 | 2.556,60 | 2.625,27 | 2.759,87 | 54,99 | 2.814,86",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2027-07-01",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-gpt-telecomunicazioni-asstel-double-read"
+                "verification_status": "unverified"
               }
             }
           },
           {
             "valid_from": "2028-12-01",
             "valid_until": null,
-            "value": "2814.86",
+            "value": "2759.87",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "telecomunicazioni-asstel-tables-526cb133",
-                  "title": "telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)",
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
-                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
                 },
                 "page": "154",
-                "section": "Allegato 1, parte generale, tabella b (TEM + ERS; ultima colonna TEM + TEC)",
-                "quote": "Q      228                         2.487,93     2.556,60    2.625,27    2.759,87     54,99   2.814,86"
+                "section": "Allegato 1, parte generale, tabella b",
+                "quote": "54,99 2.814,86"
               },
+              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: Q      228                         2.487,93     2.556,60    2.625,27    2.759,87     54,99   2.814,86",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T14:00:00Z",
                 "effective_from": "2028-12-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:00:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-11-07-ai-telecomunicazioni-asstel-tables"
+                "verification_status": "unverified"
               }
             }
           }
@@ -2284,6 +2524,43 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "ERS_SETTORE",
+          "description": "Elemento retributivo di settore (ERS), Allegato 1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "54.99"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "154",
+              "section": "Allegato 1, parte generale, tabella b",
+              "quote": "ERS"
+            },
+            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -2343,7 +2620,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "1a08d5aade04fab3c0779baac7a2b31f51dcb83b11c7dd37f46b146b2ba9c75d",
+    "source_hash": "a562a854395ddaa16e48623ce7cd921bc00366a469fb0401805c5483811aa825",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2368,7 +2645,7 @@
             "weekday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2381,16 +2658,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario diurno prime due ore 25% 25%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2400,7 +2674,8 @@
             "B2",
             "C1",
             "C2"
-          ]
+          ],
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_DIURNO_EXTRA",
@@ -2419,7 +2694,7 @@
             "weekday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2432,16 +2707,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario diurno ore successive nella stessa giornata 30% 30%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2452,7 +2724,8 @@
             "C1",
             "C2"
           ],
-          "hour_threshold_per_day": 2
+          "hour_threshold_per_day": 2,
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_FESTIVO",
@@ -2471,7 +2744,7 @@
             "holiday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2484,16 +2757,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario festivo 55% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81).",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2503,7 +2773,8 @@
             "B2",
             "C1",
             "C2"
-          ]
+          ],
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_FESTIVO_RIPOSO",
@@ -2535,16 +2806,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2554,7 +2822,8 @@
             "B2",
             "C1",
             "C2"
-          ]
+          ],
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_NOTTURNO",
@@ -2573,7 +2842,7 @@
             "night"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2586,16 +2855,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62): 50% for the first two hours and for the later ones.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62): 50% for the first two hours and for the later ones. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2606,7 +2872,8 @@
             "C1",
             "C2"
           ],
-          "shift_workers": false
+          "shift_workers": false,
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_NOTTURNO_TURNI",
@@ -2625,7 +2892,7 @@
             "night"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2638,16 +2905,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2658,7 +2922,8 @@
             "C1",
             "C2"
           ],
-          "shift_workers": true
+          "shift_workers": true,
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_NOTTURNO_TURNI_EXTRA",
@@ -2677,7 +2942,7 @@
             "night"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2690,16 +2955,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno ore successive 45% 50%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2711,7 +2973,8 @@
             "C2"
           ],
           "shift_workers": true,
-          "hour_threshold_per_day": 2
+          "hour_threshold_per_day": 2,
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -2730,7 +2993,7 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2743,16 +3006,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo 65% 75%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81).",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2763,7 +3023,8 @@
             "C1",
             "C2"
           ],
-          "shift_workers": false
+          "shift_workers": false,
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO_TURNI",
@@ -2782,7 +3043,7 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2795,16 +3056,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo 65% 75%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2815,7 +3073,8 @@
             "C1",
             "C2"
           ],
-          "shift_workers": true
+          "shift_workers": true,
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO_RIPOSO",
@@ -2847,16 +3106,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2867,7 +3123,8 @@
             "C1",
             "C2"
           ],
-          "shift_workers": false
+          "shift_workers": false,
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_NOTTURNO_FESTIVO_RIPOSO_TURNI",
@@ -2899,16 +3156,13 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:37:19Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:37:19Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2919,7 +3173,8 @@
             "C1",
             "C2"
           ],
-          "shift_workers": true
+          "shift_workers": true,
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_PLURI",
@@ -2939,7 +3194,7 @@
             "plurisettimanale_sabato"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -2952,16 +3207,13 @@
               "section": "Art. 26 c. 3",
               "quote": "In tali casi, le prestazioni eccedenti il normale orario di lavoro giornaliero e settimanale non daranno luogo a compensi per lavoro supplementare/straordinario sino a concorrenza degli orari da compensare."
             },
-            "transformation": "The hours above the normal week are in the monthly pay and take nothing up to 45 a week.",
+            "transformation": "The hours above the normal week are in the monthly pay and take nothing up to 45 a week. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:49:46Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:49:46Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -2971,7 +3223,8 @@
             "B2",
             "C1",
             "C2"
-          ]
+          ],
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_PLURI_OLTRE_45",
@@ -2991,7 +3244,7 @@
             "plurisettimanale_sabato"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2025-11-11",
@@ -3004,16 +3257,13 @@
               "section": "Art. 26 c. 3",
               "quote": "Per le prestazioni eventualmente eccedenti le 45 ore settimanali sarà riconosciuta una maggiorazione della retribuzione nella misura onnicomprensiva del 15% da computare sugli elementi utili al calcolo delle maggiorazioni per lavoro straordinario."
             },
-            "transformation": "The 15% alone, on the hours of the week past 45 (OvertimeEvent.weekly_hours_before): the pay of the hour is in the month. The levels C3, C4 and D1 take nothing past the normal hours, by the note of p. 74.",
+            "transformation": "The 15% alone, on the hours of the week past 45 (OvertimeEvent.weekly_hours_before): the pay of the hour is in the month. The levels C3, C4 and D1 take nothing past the normal hours, by the note of p. 74. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T12:49:46Z",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T12:49:46Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-23-ai-overtime-table"
+              "verification_status": "unverified"
             }
           },
           "levels": [
@@ -3024,7 +3274,8 @@
             "C1",
             "C2"
           ],
-          "hour_threshold_per_week": 45
+          "hour_threshold_per_week": 45,
+          "premium_base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "OT_FUNZIONI_DIRETTIVE",
@@ -3080,7 +3331,8 @@
             "C4",
             "D1"
           ],
-          "hour_paid": false
+          "hour_paid": false,
+          "premium_base": "minimo_anzianita_e_contingenza"
         }
       ],
       "hourly_base_provenance": {
@@ -3125,7 +3377,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3138,18 +3390,16 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro notturno 15% 32%"
             },
-            "transformation": "Lavoro notturno ordinario dei lavoratori a turni avvicendati (22–7)",
+            "transformation": "Lavoro notturno ordinario dei lavoratori a turni avvicendati (22–7) The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "U_NIGHT_1",
@@ -3166,7 +3416,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3179,18 +3429,16 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro notturno 15% 32%"
             },
-            "transformation": "Lavoro notturno ordinario del restante personale (22–7)",
+            "transformation": "Lavoro notturno ordinario del restante personale (22–7) The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "U_HOLIDAY_2",
@@ -3207,7 +3455,7 @@
           },
           "hours_paid_apart": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3220,18 +3468,17 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro festivo 50% 50%"
             },
-            "transformation": "Lavoro festivo senza riposo compensativo",
+            "transformation": "Lavoro festivo senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza",
+          "base_of_premium": true
         },
         {
           "code": "U_REST_DAY_3",
@@ -3246,9 +3493,9 @@
               }
             ]
           },
-          "hours_paid_apart": false,
+          "hours_paid_apart": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3261,18 +3508,17 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro festivo 50% 50%"
             },
-            "transformation": "Lavoro nel giorno di riposo settimanale senza riposo compensativo",
+            "transformation": "Lavoro nel giorno di riposo settimanale senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 1, p. 78: the weekly rest day is a 'giorno festivo'. DECLARED READING: with no rest after, the hours are beyond the 40 of the month and the hour is paid with the premium. Art. 28 c. 3 names only the other holidays, and hours claimed as overtime take the 55% of art. 30 c. 11 (OvertimeEvent).",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza",
+          "base_of_premium": true
         },
         {
           "code": "U_HOLIDAY_COMPENSATORY_REST_4",
@@ -3289,7 +3535,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3302,18 +3548,16 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro festivo con riposo 15% 15% compensativo"
             },
-            "transformation": "Lavoro festivo con riposo compensativo",
+            "transformation": "Lavoro festivo con riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "U_SUNDAY_5",
@@ -3330,7 +3574,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3343,18 +3587,16 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro festivo con riposo 15% 15% compensativo"
             },
-            "transformation": "Domenica lavorativa con riposo compensativo in altro giorno",
+            "transformation": "Domenica lavorativa con riposo compensativo in altro giorno The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "U_NIGHT_HOLIDAY_SHIFT_6",
@@ -3369,9 +3611,9 @@
               }
             ]
           },
-          "hours_paid_apart": false,
+          "hours_paid_apart": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3384,18 +3626,17 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro notturno e festivo 55% 60%"
             },
-            "transformation": "Lavoro notturno e festivo dei turnisti",
+            "transformation": "Lavoro notturno e festivo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 3, p. 78: the hours worked on a holiday are paid on top of the month, 'con la retribuzione oraria aumentata della maggiorazione', by night too.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza",
+          "base_of_premium": true
         },
         {
           "code": "U_NIGHT_HOLIDAY_7",
@@ -3410,9 +3651,9 @@
               }
             ]
           },
-          "hours_paid_apart": false,
+          "hours_paid_apart": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3425,18 +3666,17 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro notturno e festivo 55% 60%"
             },
-            "transformation": "Lavoro notturno e festivo del restante personale",
+            "transformation": "Lavoro notturno e festivo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 3, p. 78: the hours worked on a holiday are paid on top of the month, 'con la retribuzione oraria aumentata della maggiorazione', by night too.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza",
+          "base_of_premium": true
         },
         {
           "code": "U_NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST_8",
@@ -3453,7 +3693,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3466,18 +3706,16 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro notturno festivo con 50% 55% riposo compensativo"
             },
-            "transformation": "Lavoro notturno festivo con riposo compensativo dei turnisti",
+            "transformation": "Lavoro notturno festivo con riposo compensativo dei turnisti The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza"
         },
         {
           "code": "U_NIGHT_HOLIDAY_COMPENSATORY_REST_9",
@@ -3494,7 +3732,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "el-it-wp-content-uploads-2023-04-ccnl-tlc-testo-definitivo-finale-26042021-1-pdf",
@@ -3507,18 +3745,16 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro notturno festivo con 50% 55% riposo compensativo"
             },
-            "transformation": "Lavoro notturno festivo con riposo compensativo del restante personale",
+            "transformation": "Lavoro notturno festivo con riposo compensativo del restante personale The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2020-11-12",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-telecomunicazioni-asstel-time-supplements"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "base": "minimo_anzianita_e_contingenza"
         }
       ],
       "overtime_bank_share": "0.50",

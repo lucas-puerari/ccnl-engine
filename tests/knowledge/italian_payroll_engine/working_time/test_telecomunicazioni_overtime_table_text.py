@@ -8,16 +8,19 @@ con riposo compensativo" 35% and 35%, "notturno prime due ore" 40% and 50%,
 "notturno ore successive" 45% and 50%, "notturno festivo" 65% and 75%,
 "notturno festivo con riposo compensativo" 50% and 55%.
 
-Level C2, March 2026, 2,056.60 a month over 173: 11.8879 an hour, 47.5514 for
-four.  By day two hours at 1.25 and two at 1.30: 60.63.  At night on shifts two
-at 1.40 and two at 1.45: 67.76.
+Level C2, March 2026 (p. 154): TEM 2,014.74 and ERS 41.86, 2,056.60 a month.
+The hour is the whole pay over 173 (art. 40 c. 2), 11.8879, 47.5514 for four.
+The premium leaves out the ERS, "Elemento Retributivo di Settore", which p. 153
+keeps apart from minimi, ex contingenza and EDR: 2,014.74 over 173, 11.6459.
+By day 25% of two hours and 30% of two are 12.8105 on it: 60.36.  At night on
+shifts 40% and 45%, 19.7980: 67.35.
 
 Time bank (p. 83): "la maggiorazione onnicomprensiva pari al 50% di quella
-prevista per il lavoro straordinario": by day half of 13.0766 (two hours at 25%
-and two at 30%), 6.54, on a holiday half of 26.1533, 13.08.
+prevista per il lavoro straordinario": by day half of 12.8105 (two hours at 25%
+and two at 30%), 6.41, on a holiday half of 25.6210, 12.81.
 
 Multi-week schedule (art. 26 c. 3, p. 73): "Per le prestazioni eventualmente
-eccedenti le 45 ore settimanali [...] del 15%": two hours are 3.57, four 7.13.
+eccedenti le 45 ore settimanali [...] del 15%": two hours are 3.49, four 6.99.
 """
 
 from __future__ import annotations
@@ -83,21 +86,21 @@ def _hours(
 @pytest.mark.parametrize(
     ("events", "paid"),
     [
-        ((_hours(_K.WEEKDAY, hours=2),), ["29.72"]),
-        ((_hours(_K.WEEKDAY),), ["60.63"]),
+        ((_hours(_K.WEEKDAY, hours=2),), ["29.60"]),
+        ((_hours(_K.WEEKDAY),), ["60.36"]),
         (
             (_hours(_K.WEEKDAY, hours=2), _hours(_K.WEEKDAY, hours=2)),
-            ["29.72", "30.91"],
+            ["29.60", "30.76"],
         ),
-        ((_hours(_K.HOLIDAY),), ["73.70"]),
-        ((_hours(_K.REST_DAY),), ["73.70"]),
-        ((_hours(_K.SUNDAY),), ["64.19"]),
-        ((_hours(_K.NIGHT),), ["71.33"]),
-        ((_hours(_K.NIGHT, shifts=True),), ["67.76"]),
-        ((_hours(_K.NIGHT_HOLIDAY),), ["83.22"]),
-        ((_hours(_K.NIGHT_HOLIDAY, shifts=True),), ["78.46"]),
-        ((_hours(_K.NIGHT_SUNDAY),), ["73.70"]),
-        ((_hours(_K.NIGHT_SUNDAY, shifts=True),), ["71.33"]),
+        ((_hours(_K.HOLIDAY),), ["73.17"]),
+        ((_hours(_K.REST_DAY),), ["73.17"]),
+        ((_hours(_K.SUNDAY),), ["63.86"]),
+        ((_hours(_K.NIGHT),), ["70.84"]),
+        ((_hours(_K.NIGHT, shifts=True),), ["67.35"]),
+        ((_hours(_K.NIGHT_HOLIDAY),), ["82.49"]),
+        ((_hours(_K.NIGHT_HOLIDAY, shifts=True),), ["77.83"]),
+        ((_hours(_K.NIGHT_SUNDAY),), ["73.17"]),
+        ((_hours(_K.NIGHT_SUNDAY, shifts=True),), ["70.84"]),
     ],
     ids=[
         "day-first-two",
@@ -125,14 +128,14 @@ def test_supplementary_hours_take_the_same_table() -> None:
     """C. 2: past a company week of 38 hours, two up to 40 and two beyond."""
     event = OvertimeEvent(_THURSDAY, Decimal(4), weekly_hours_before=Decimal(38))
 
-    assert _paid(event) == [Decimal("60.63")]
+    assert _paid(event) == [Decimal("60.36")]
 
 
 @pytest.mark.parametrize(
     ("kind", "level", "paid"),
     [
-        (_K.WEEKDAY, "C2", "6.54"),
-        (_K.HOLIDAY, "C2", "13.08"),
+        (_K.WEEKDAY, "C2", "6.41"),
+        (_K.HOLIDAY, "C2", "12.81"),
         (_K.WEEKDAY, "C3", "0.00"),
     ],
     ids=["day", "holiday", "level-without-overtime"],
@@ -150,9 +153,9 @@ def test_banked_hours_take_half_of_the_premium(
     ("kind", "level", "before", "paid"),
     [
         (_K.MULTIWEEK, "C2", 40, "0.00"),
-        (_K.MULTIWEEK, "C2", 45, "7.13"),
-        (_K.MULTIWEEK, "C2", 43, "3.57"),
-        (_K.MULTIWEEK_SATURDAY, "C2", 45, "7.13"),
+        (_K.MULTIWEEK, "C2", 45, "6.99"),
+        (_K.MULTIWEEK, "C2", 43, "3.49"),
+        (_K.MULTIWEEK_SATURDAY, "C2", 45, "6.99"),
         (_K.MULTIWEEK, "C3", 45, "0.00"),
     ],
     ids=["up-to-45", "past-45", "across-45", "saturday-past-45", "level-c3"],

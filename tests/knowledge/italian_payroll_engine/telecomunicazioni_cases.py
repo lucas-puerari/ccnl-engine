@@ -1,0 +1,59 @@
+"""Full payroll runs for the Telecomunicazioni (Asstel) text cases.
+
+Level C1 from January to November 2026 (Allegato 1, tabella b, PDF p. 154):
+1,948.73 of minimo, ex contingenza and EDR and 40.00 of sector element,
+1,988.73 a month: 11.4956 an hour over 173 and 76.49 a day over 26 (art. 40).
+The premiums of art. 30 are on 1,948.73 over 173, 11.2644 an hour.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine import PeriodResult
+
+__all__ = ["CCNL", "amount", "cents", "events_pay", "run_tlc"]
+
+CCNL = "telecomunicazioni-asstel"
+
+
+def run_tlc(
+    month: int = 3, *, kind: str = "regular", level: str = "C1", **options: Any
+) -> PeriodResult:
+    """Calculate a 2026 run of a full-time impiegato, a quadro at level D1.
+
+    Returns:
+        The payroll result for the specified month and events.
+    """
+    category = (
+        WorkerCategory.QUADRO if level.endswith("D1") else WorkerCategory.IMPIEGATO
+    )
+    employment = {
+        "level_code": level,
+        "category": category,
+        **options.pop("employment", {}),
+    }
+    return run(kind, month, ccnl=CCNL, employment=employment, **options)
+
+
+def events_pay(result: PeriodResult) -> list[str]:
+    """Return the amounts of the pay items of the events, in order.
+
+    Returns:
+        One amount for each item posted by an event.
+    """
+    return [str(i.amount) for i in result.pay_items if "_evt" in i.item_id]
+
+
+def cents(result: PeriodResult, *items: str) -> dict[str, str]:
+    """Return the amounts of the pay items named, ``"-"`` for one not there.
+
+    Returns:
+        The amounts by item id.
+    """
+    found = {i.item_id: str(i.amount) for i in result.pay_items}
+    return {name: found.get(name, "-") for name in items}
