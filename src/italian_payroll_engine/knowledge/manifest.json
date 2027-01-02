@@ -1071,7 +1071,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "93c3a9dab9c44740ee409e425c515aa79e5a9d13fd011e24ea76cea730fcea4f",
+      "source_hash": "f4ec42e54a63871419e5e1b2ec78076d4fa452e0ced178d22e21632ade9183bb",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-locali-aran.json.gz"

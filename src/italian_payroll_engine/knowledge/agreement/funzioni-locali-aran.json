@@ -471,9 +471,10 @@
               "effective_from": "2023-04-01"
             },
             "transformation": "Column 1 (32.40) until the conglobamento, column 4 (22.68) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima. Accessory for D.L. 112/2008 art. 71(1): CCNL 16 November 2022 art. 74(2)(d), printed p. 94; CCNL 23 February 2026 art. 60(1), printed p. 82.",
-            "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
+            "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source. Out of the end-of-service base, TFS and TFR: CCNL of 22 January 2004 Art. 33(3), p. 19 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55): 'Essa non è utile ai fini della determinazione della base di calcolo dell'indennità di fine servizio'. The closed TFR list of Art. 49(1) of the CCNL of 14 September 2000 does not name it, and Art. 39(9) of the CCNL of 23 February 2026, PDF p. 56, adds it to the notice indemnity apart from the items of that list. Art. 60(1), PDF p. 83, counts only the share moved into the tabellare. It stays in the notice indemnity and in the contribution base."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -737,9 +738,10 @@
               "effective_from": "2023-04-01"
             },
             "transformation": "Column 1 (39.31) until the conglobamento, column 4 (27.52) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima. Accessory for D.L. 112/2008 art. 71(1): CCNL 16 November 2022 art. 74(2)(d), printed p. 94; CCNL 23 February 2026 art. 60(1), printed p. 82.",
-            "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
+            "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source. Out of the end-of-service base, TFS and TFR: CCNL of 22 January 2004 Art. 33(3), p. 19 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55): 'Essa non è utile ai fini della determinazione della base di calcolo dell'indennità di fine servizio'. The closed TFR list of Art. 49(1) of the CCNL of 14 September 2000 does not name it, and Art. 39(9) of the CCNL of 23 February 2026, PDF p. 56, adds it to the notice indemnity apart from the items of that list. Art. 60(1), PDF p. 83, counts only the share moved into the tabellare. It stays in the notice indemnity and in the contribution base."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "tfr_relevant": false
         },
         {
           "code": "INDENNITA_VIGILANZA",
@@ -1087,9 +1089,10 @@
               "effective_from": "2023-04-01"
             },
             "transformation": "Column 1 (45.80) until the conglobamento, column 4 (32.06) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima. Accessory for D.L. 112/2008 art. 71(1): CCNL 16 November 2022 art. 74(2)(d), printed p. 94; CCNL 23 February 2026 art. 60(1), printed p. 82.",
-            "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
+            "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source. Out of the end-of-service base, TFS and TFR: CCNL of 22 January 2004 Art. 33(3), p. 19 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55): 'Essa non è utile ai fini della determinazione della base di calcolo dell'indennità di fine servizio'. The closed TFR list of Art. 49(1) of the CCNL of 14 September 2000 does not name it, and Art. 39(9) of the CCNL of 23 February 2026, PDF p. 56, adds it to the notice indemnity apart from the items of that list. Art. 60(1), PDF p. 83, counts only the share moved into the tabellare. It stays in the notice indemnity and in the contribution base."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "tfr_relevant": false
         },
         {
           "code": "INDENNITA_VIGILANZA",
@@ -1567,9 +1570,10 @@
               "effective_from": "2023-04-01"
             },
             "transformation": "Column 1 (51.90) until the conglobamento, column 4 (36.33) from 1 January 2026 (art. 60 c. 1: from the first January after the ipotesi of 3 November 2025, columns 2 and 3 enter the tabellare and the indennità is redetermined as column 4); paid for 12 months, not in the tredicesima. Accessory for D.L. 112/2008 art. 71(1): CCNL 16 November 2022 art. 74(2)(d), printed p. 94; CCNL 23 February 2026 art. 60(1), printed p. 82.",
-            "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source."
+            "note": "Column 1 is the amount in force before the conglobamento; the file starts on 1 April 2023, when the areas of Tabella C took effect. Art. 60 c. 1 charges column 4 to the Fondo risorse decentrate: it is still paid to every worker of the area, the fund being only its budget source. Out of the end-of-service base, TFS and TFR: CCNL of 22 January 2004 Art. 33(3), p. 19 (https://www.consiglioregionale.calabria.it/concorsi/concorsoCR/CCNL%20-%20Accordo%2022.1.2004.pdf, sha256 747a7f1764a342a9733c3bf747ec36412d7d28f9bd616e5aa412598689d93d55): 'Essa non è utile ai fini della determinazione della base di calcolo dell'indennità di fine servizio'. The closed TFR list of Art. 49(1) of the CCNL of 14 September 2000 does not name it, and Art. 39(9) of the CCNL of 23 February 2026, PDF p. 56, adds it to the notice indemnity apart from the items of that list. Art. 60(1), PDF p. 83, counts only the share moved into the tabellare. It stays in the notice indemnity and in the contribution base."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "tfr_relevant": false
         },
         {
           "code": "INDENNITA_VIGILANZA",
@@ -2228,7 +2232,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "93c3a9dab9c44740ee409e425c515aa79e5a9d13fd011e24ea76cea730fcea4f",
+    "source_hash": "f4ec42e54a63871419e5e1b2ec78076d4fa452e0ced178d22e21632ade9183bb",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

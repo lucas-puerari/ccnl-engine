@@ -129,17 +129,19 @@ def test_police_allowance_enters_the_supplementary_hour_without_a_rateo() -> Non
 @pytest.mark.parametrize(
     ("roles", "base"),
     [
-        (_POLICE, "1728.74"),
-        (_TEACHER, "1708.40"),
-        (_NURSERY, "1708.40"),
-        (_KINDERGARTEN, "1708.40"),
+        (_POLICE, "1703.10"),
+        (_TEACHER, "1682.75"),
+        (_NURSERY, "1682.75"),
+        (_KINDERGARTEN, "1682.75"),
     ],
     ids=["police-l65", "teacher", "nursery-school-month", "kindergarten-school-month"],
 )
 def test_role_allowances_of_the_end_of_service_base(
     roles: frozenset[str], base: str
 ) -> None:
-    """2000 Art. 49(1)(h-i), pp. 58-59: 80% of 2,160.93 or of 2,135.50.
+    """2000 Art. 49(1)(h-i), pp. 58-59: 80% of 2,128.87 or of 2,103.44.
+
+    The base is the tabellare plus 109.24 or 83.81.
 
     The two allowances of the school months are out by their own clauses.
     """
