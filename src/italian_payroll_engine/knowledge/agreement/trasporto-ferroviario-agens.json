@@ -16080,7 +16080,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "7325a0c9b800f9cd7ed64ec70821c27cc0295d91836ef922b23c51a6687c6e43",
+    "source_hash": "c468141d2135523f1d8b7d7e14c63a3766cadfe2d7b3505b27ea63fb0cb0353d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17643,7 +17643,7 @@
         }
       },
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-mobilita-area-af-2025-05-22",
@@ -17663,12 +17663,9 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-31T12:00:00Z",
           "effective_from": "2025-05-22",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-31T12:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-10-31-ai-sickness-comporto"
+          "verification_status": "unverified"
         },
-        "note": "Art. 31(6), signed May 2025, PDF p. 83: “dovute ai periodi di degenza ospedaliera continuativa di durata superiore a 20 giorni.” Exclude all days of each qualifying stay from retention; 1096 is only the largest possible size of the 36-month window, not a contractual cap. Keep the ordinary pay count and, on the more favourable reading of pay during job protection, continue the final 80% band while the hospital exclusion preserves protection. Added on 2 January 2027 and not yet checked by a second reading: serious illnesses of point 8 (p. 83, 'il periodo di comporto di cui al precedente punto 6 sarà elevato a 30 mesi nell’arco temporale di 36 mesi consecutivi'), 913 days kept, the whole net for 18 months (548 days) and 70% of the pay for the next 12. Still not modelled: the extension to 15 months when several illnesses reach the limit and the last one lasts more than 40 days; the exclusion of organ donation and of pregnancy and childbirth (point 10)."
+        "note": "Art. 31(6), signed May 2025, PDF p. 83: “dovute ai periodi di degenza ospedaliera continuativa di durata superiore a 20 giorni.” Exclude all days of each qualifying stay from retention; 1096 is only the largest possible size of the 36-month window, not a contractual cap. Keep the ordinary pay count and, on the more favourable reading of pay during job protection, continue the final 80% band while the hospital exclusion preserves protection. Points 6 and 7 were read again on 2026-10-31. Added on 2 January 2027 and not yet checked by a second reading, so the rule is derived again: serious illnesses of point 8 (p. 83, 'il periodo di comporto di cui al precedente punto 6 sarà elevato a 30 mesi nell’arco temporale di 36 mesi consecutivi'), 913 days kept, the whole net for 18 months (548 days) and 70% of the pay for the next 12. Still not modelled: the extension to 15 months when several illnesses reach the limit and the last one lasts more than 40 days; the exclusion of organ donation and of pregnancy and childbirth (point 10)."
       }
     },
     "notice": {
