@@ -4638,7 +4638,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f8dbf461f747fac9fc16bd6d2854c5b71493740b1a70b095b90d646af9fef808",
+      "source_hash": "c314b000572e733657a107fc74a800218a78e81bd3b3b70e2957b09fe2e50ab0",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/sanita-aran.json.gz",

@@ -474,9 +474,16 @@
       "discriminant": "research_classification_transition",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Map legacy researcher bands to their assigned function and preserve the collaborator’s pre-2024 acquired band separately."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_research_collaborator_keeps_the_old_band[d3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_research_collaborator_keeps_the_old_band[d6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds6-half-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds]"
+      ],
+      "remediation": "PDF pp. 26-27: state research_middle for an old Ds6, research_junior for a Ds3 (a part-timer too, in proportion) and no role for a Ds; for the collaborator state the bands kept as the dep element. DECLARED READING: their value is the whole difference of Tabella B (p. 30), 205.93 for D3 and 425.24 for D6."
     },
     {
       "id": "base_salary_research_profiles",
@@ -526,7 +533,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_regional_bilingual_allowance.py::test_regional_allowance[health]"
       ],
-      "remediation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month."
+      "remediation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 (350, 300, 240 and 200 a month) were read twice in Annex K, PDF p. 25, an image. For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month. Missing: the regional text of 1 December 2008, for the number of payments."
     },
     {
       "id": "bilingual_allowance_special_region_fallback",
@@ -543,7 +550,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_regional_bilingual_allowance.py::test_regional_allowance[health]"
       ],
-      "remediation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month."
+      "remediation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 (350, 300, 240 and 200 a month) were read twice in Annex K, PDF p. 25, an image. For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month. Missing: the regional text of 1 December 2008, for the number of payments."
     },
     {
       "id": "biological_rest_radiation_exposed",
@@ -1587,9 +1594,13 @@
       "discriminant": "legacy_assignment_transition",
       "rule": "ccnl/sanita-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Revalue the surviving old assignment by EUR 930, align the fixed part to the new range and keep any positive difference as variable pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_assignment_older_than_2023[2500]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_assignment_older_than_2023[3500]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_assignment_older_than_2023[9000]"
+      ],
+      "remediation": "PDF pp. 55 and 141-142: add 930 a year to the old assignment, state the medium or high role and the excess over its fixed part as assignment_variable, over 13. Below 4,000 the medium has no variable part. The personal elements stay in the overtime base until overtime_hourly_base_without_personal_elements is closed."
     },
     {
       "id": "position_allowance_legacy_coordination",
@@ -1675,9 +1686,12 @@
       "discriminant": "reorganization_fixed",
       "rule": "ccnl/sanita-aran:position_allowance",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve the previous fixed function minimum on qualifying reorganization through the original expiry if reverted to basic."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_revoked_assignment_keeps_its_fixed_part[high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_revoked_assignment_keeps_its_fixed_part[medium]"
+      ],
+      "remediation": "PDF pp. 32-33: after a reorganisation keep stating the role of the revoked assignment, until its natural end if the new one is basic. DECLARED READING: the overtime of the new basic assignment is due, so state its rate (1.15, 1.30 or 1.50). No guarantee for operatori and assistenti (c. 11)."
     },
     {
       "id": "position_allowance_research_assignment_guarantee",
@@ -1690,9 +1704,12 @@
       "discriminant": "research_assignment_guarantee",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
       "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Carry forward the protected previous fixed amount when an eligible reassignment lowers the function minimum."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_back_to_junior_keeps_the_middle",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_revoked_assignment_keeps_its_fixed_part[support]"
+      ],
+      "remediation": "PDF pp. 12-13 and 17: with a lower assignment keep stating the role of the former one, whose fixed part is guaranteed; state the overtime rate of a collaborator back to the basic one. After a negative evaluation the collaborator has the basic one alone (Art. 5 cc. 8-9), the researcher keeps the fixed part (Art. 6 cc. 9-10)."
     },
     {
       "id": "position_allowance_research_collaborator",
@@ -2087,9 +2104,11 @@
       "discriminant": "new_appointment",
       "rule": "ccnl/sanita-aran:salary_preservation",
       "calculation": "salary_preservation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep tabular pay and DEP on the specified new appointment; allocate the excess as a DEP and absorbable personal balance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_pay_kept_on_a_new_appointment"
+      ],
+      "remediation": "PDF pp. 34-35: state the differenziale of the new area as dep and the rest as a personal element, not absorbable: only the next differenziale takes it, so lower it then, never at a renewal. The personal elements stay in the overtime base until overtime_hourly_base_without_personal_elements is closed."
     },
     {
       "id": "salary_preservation_probation_reintegration",
@@ -2881,9 +2900,9 @@
       "discriminant": "legacy_basis_2018",
       "rule": "ccnl/sanita-aran:union_detachment",
       "calculation": "union_detachment",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "For secondments already active before 2019, apply the locally agreed guarantee rate to eligible 2018 averages."
+      "remediation": "PDF p. 22: «la percentuale di cui al comma 1, lett. b) è applicata al valore medio nell’anno 2018»: the share is set locally (c. 2), so the ente states the amount, as in the other secondments."
     },
     {
       "id": "union_detachment_part_time",
