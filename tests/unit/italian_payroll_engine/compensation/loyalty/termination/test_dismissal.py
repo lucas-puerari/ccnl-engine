@@ -1,8 +1,4 @@
-"""Art. 65 CNA closing runs: EUR 2,763.57 x 5/12 = EUR 1,151.49.
-
-The 15 April anniversary through 14 October contains five completed months;
-the sixth month is incomplete. Before this change the termination award was zero.
-"""
+"""Loyalty closing runs count whole months or years through the last day."""
 
 from __future__ import annotations
 
@@ -36,6 +32,11 @@ pytestmark = pytest.mark.census("edilizia-artigianato-cna")
 
 
 def _dated_divisor(effective: date) -> TimeSeries:
+    """Set the divisor before and after the given day.
+
+    Returns:
+        The 100-hour divisor until ``effective``, then 200 hours.
+    """
     return TimeSeries(
         periods=(
             ValidityPeriod(
@@ -49,7 +50,8 @@ def _dated_divisor(effective: date) -> TimeSeries:
 @pytest.mark.parametrize(
     ("end", "expected"),
     [
-        (date(2026, 1, 14), 0),
+        (date(2026, 1, 13), 0),
+        (date(2026, 1, 14), 20),
         (date(2026, 1, 15), 10),
         (date(2025, 12, 15), 0),
     ],
@@ -57,7 +59,10 @@ def _dated_divisor(effective: date) -> TimeSeries:
 def test_first_completed_twelfth_prices_the_hour_at_exit(
     end: date, expected: int
 ) -> None:
-    """Dec 15 through Jan 15 is one month; 12 h x (2000/200) / 12 = 10."""
+    """Dec 15 through Jan 14 is one month; 12 h x (2000/100) / 12 = 20.
+
+    On Jan 15 the divisor changes to 200, so the same twelfth is EUR 10.
+    """
     hire = date(2004 if end.month == 12 else 2005, 12, 15)
     ctx = cast("SimpleNamespace", _context(end.month, hire, year=end.year))
     clause = ctx.contract.ccnl.parameters.loyalty_premium

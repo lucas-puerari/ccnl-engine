@@ -200,9 +200,10 @@
       "scenarios": [
         "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[1-1955.32-increases0]",
         "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]",
-        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]"
+        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_july_2025_minimi_include_both_afac_tranches"
       ],
-      "remediation": "Recheck Accordo economico of 21 December 2023 and Art. 29 (EBNA 2026, p. 149) when the text changes. The table of April 2024 is the start of the printed increases of 2024."
+      "remediation": "The April 2024 column cannot run without 2024 tax tables. The renewal of 19 November 2024 (PDF pp. 20, 24 and 27) rolls both AFAC tranches into tabellare from December 2024; the July 2025 column still includes them and runs in January 2026. Recheck the amounts if the tables change."
     },
     {
       "id": "base_salary_hourly_divisor_173",
@@ -253,6 +254,27 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-2bis]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-2bis]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-2bis]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-6]",
         "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]"
       ],
       "remediation": "Verificare importi e condizioni, implementare se assente, raccogliere un test specifico."
@@ -270,6 +292,27 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-2bis]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-01-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-2bis]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-03-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-2bis]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_minimo_of_each_tranche[2026-11-6]",
         "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[1-1955.32-increases0]",
         "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]",
         "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]"
@@ -1020,6 +1063,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_overtime_of_art_22[night-55]",
         "tests/unit/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
@@ -1094,6 +1138,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_overtime_of_art_22[ordinary-25]",
         "tests/unit/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
@@ -1131,6 +1176,7 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_overtime_of_art_22[saturday-25-50]",
         "tests/unit/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_artisan_saturday_overtime_doubles_after_three_hours"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
@@ -1888,6 +1934,13 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_fixed_scatto_of_each_level[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_fixed_scatto_of_each_level[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_fixed_scatto_of_each_level[2bis]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_fixed_scatto_of_each_level[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_fixed_scatto_of_each_level[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_fixed_scatto_of_each_level[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_fixed_scatto_of_each_level[6-paid-as-5]",
         "tests/unit/italian_payroll_engine/seniority/test_p1_scatti_texts.py::test_artisan_scatti_amounts"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
@@ -2156,6 +2209,7 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_overtime_of_art_22[holiday-45]",
         "tests/unit/italian_payroll_engine/working_time/test_p1_overtime_texts.py::test_bands_of_the_text[metalmeccanico-artigianato-None-expected3]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
@@ -3485,6 +3539,10 @@
       "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_apprentice_of_the_first_and_third_level[first-year-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_apprentice_of_the_first_and_third_level[first-year-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_apprentice_of_the_first_and_third_level[first-year-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_apprentice_of_the_first_and_third_level[first-year-4]",
         "tests/unit/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_first_level[metalmeccanico-artigianato-3-None-47-3-0.70]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
@@ -3545,6 +3603,9 @@
       "calculation": "src/italian_payroll_engine: worker_category",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_apprentice_of_the_first_and_third_level[third-first-half]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_apprentice_of_the_first_and_third_level[third-second-half]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_apprentice_of_the_first_and_third_level[third-within-a-year]",
         "tests/unit/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[metalmeccanico-artigianato-3-11-24-0-0.70]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."

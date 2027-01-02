@@ -956,7 +956,8 @@
       "calculation": "src/italian_payroll_engine: cassa_edile_accrual",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/hourly/test_accrual_without_work.py::test_the_worker_keeps_what_the_accrual_does_not_bear"
+        "tests/integration/italian_payroll_engine/compensation/hourly/test_accrual_without_work.py::test_the_worker_keeps_what_the_accrual_does_not_bear",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_impiegati_absence_text.py::test_a_month_without_work_bears_its_own_withholdings"
       ],
       "remediation": "Recheck Allegato B point 4 (PDF p. 158) when the text changes."
     },
@@ -1742,7 +1743,8 @@
       "calculation": "src/italian_payroll_engine: loyalty_premium",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/loyalty/test_rules.py::test_cna_agreement_anniversary_is_posted_only_for_clerical_worker"
+        "tests/integration/italian_payroll_engine/compensation/loyalty/test_rules.py::test_cna_agreement_anniversary_is_posted_only_for_clerical_worker",
+        "tests/knowledge/italian_payroll_engine/termination/test_edilizia_cna_impiegati_end_text.py::test_the_premium_is_a_month_at_the_anniversary"
       ],
       "remediation": "No remediation for the tested twenty-year anniversary."
     },
@@ -1759,10 +1761,11 @@
       "calculation": "loyalty_premium",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_dismissal.py::test_dismissal_pays_five_whole_twelfths_not_six",
-        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_dismissal.py::test_resignation_and_disciplinary_dismissal_pay_zero"
+        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_dismissal.py::test_dismissal_pays_six_whole_twelfths_on_october_14",
+        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_dismissal.py::test_resignation_and_disciplinary_dismissal_pay_zero",
+        "tests/knowledge/italian_payroll_engine/termination/test_edilizia_cna_impiegati_end_text.py::test_the_dismissal_premium_counts_the_last_day_of_service"
       ],
-      "remediation": "Recheck Art. 65 (PDF p. 93) when the text changes. Not due after a dismissal for disciplinary reasons."
+      "remediation": "Count the last day of service in completed months. Recheck Art. 65 (PDF p. 93) when the text changes. Not due after a dismissal for disciplinary reasons."
     },
     {
       "id": "marriage_leave_impiegati",
@@ -2219,9 +2222,14 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_impiegati_absence_text.py::test_one_illness_of_an_impiegato[senior-month-11]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_impiegati_absence_text.py::test_one_illness_of_an_impiegato[senior-month-1]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_impiegati_absence_text.py::test_one_illness_of_an_impiegato[senior-month-8]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_impiegati_absence_text.py::test_one_illness_of_an_impiegato[six-years-month-8]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_impiegati_absence_text.py::test_one_illness_of_an_impiegato[two-years]",
         "tests/unit/italian_payroll_engine/compensation/hourly/test_cna.py::test_impiegato_sickness_bands_of_art_66[above_six]",
-        "tests/unit/italian_payroll_engine/compensation/hourly/test_cna.py::test_impiegato_sickness_bands_of_art_66[two_years]",
-        "tests/unit/italian_payroll_engine/compensation/hourly/test_cna.py::test_impiegato_sickness_bands_of_art_66[six_years]"
+        "tests/unit/italian_payroll_engine/compensation/hourly/test_cna.py::test_impiegato_sickness_bands_of_art_66[six_years]",
+        "tests/unit/italian_payroll_engine/compensation/hourly/test_cna.py::test_impiegato_sickness_bands_of_art_66[two_years]"
       ],
       "remediation": "Senior employee full/75%/50% bands tested."
     },
@@ -2238,6 +2246,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_impiegati_absence_text.py::test_several_illnesses_add_three_months[first-added-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_impiegati_absence_text.py::test_several_illnesses_add_three_months[third-added-month]",
         "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_artigianato.py::test_one_illness[23-183-False-1]",
         "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_artigianato.py::test_one_illness[23-184-True-1]",
         "tests/unit/italian_payroll_engine/sickness/cumulation/test_edilizia_artigianato.py::test_one_illness[24-183-False-1]",
@@ -2612,9 +2622,10 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[6-None-dismissal-30-expected2]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_levels_text.py::test_the_notice_of_each_category[impiegato]",
+        "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[1-impiegato-dismissal-130-expected6]",
         "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[5-impiegato-dismissal-80-expected5]",
-        "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[1-impiegato-dismissal-130-expected6]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[6-None-dismissal-30-expected2]"
       ],
       "remediation": "Category-6 dismissal 2 months tested; other categories separately tested."
     },
@@ -2682,6 +2693,9 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_levels_text.py::test_the_notice_of_each_category[operaio]",
+        "tests/knowledge/italian_payroll_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_an_operaio_in_the_probation_has_no_notice[death]",
+        "tests/knowledge/italian_payroll_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_an_operaio_in_the_probation_has_no_notice[dismissal]",
         "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[3-operaio-dismissal-30-expected0]",
         "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[3-operaio-resignation-40-expected1]"
       ],
@@ -2738,9 +2752,11 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_impiegati_start_at_the_half_month",
+        "tests/knowledge/italian_payroll_engine/termination/test_edilizia_cna_impiegati_end_text.py::test_a_resignation_owes_half_the_notice[level-3-half-month]",
+        "tests/knowledge/italian_payroll_engine/termination/test_edilizia_cna_impiegati_end_text.py::test_a_resignation_owes_half_the_notice[level-5-one-month]",
+        "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[2-impiegato-resignation-80-expected7]",
         "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[4-impiegato-resignation-30-expected4]",
-        "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_band_by_level_category_and_cause[2-impiegato-resignation-80-expected7]"
+        "tests/unit/italian_payroll_engine/termination/notice/test_edilizia_cna.py::test_the_impiegati_start_at_the_half_month"
       ],
       "remediation": "Half-month start tested; resignation band separately tested."
     },
@@ -3624,7 +3640,14 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/absence/insured/injury/hourly/test_injury_hourly.py::test_a_month_of_injury_pays_the_coefficients[cna]"
+        "tests/integration/italian_payroll_engine/absence/insured/injury/hourly/test_injury_hourly.py::test_a_month_of_injury_pays_the_coefficients[cna]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_occupational_disease_is_paid_nine_months[after_100_days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_occupational_disease_is_paid_nine_months[first]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_occupational_disease_is_paid_nine_months[injury]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_occupational_disease_is_paid_nine_months[used_up]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_injury[after_an_absence]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_injury[half_time]",
+        "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_injury[whole]"
       ],
       "remediation": "0.2538 / 0.0574 injury coefficients exercised."
     },

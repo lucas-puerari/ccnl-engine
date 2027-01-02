@@ -34,7 +34,8 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]"
+        "tests/integration/italian_payroll_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_ferie_of_the_month_of_the_hiring[16-accrued0]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -131,7 +132,9 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/sickness/test_cooperative_sociali_probation.py::test_the_titled_educatore_track_pays_ninety_percent_from_month_13"
+        "tests/integration/italian_payroll_engine/sickness/test_cooperative_sociali_probation.py::test_the_titled_educatore_track_pays_ninety_percent_from_month_13",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[C2-None-9-1431.95]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_cooperative_sociali_level_change_text.py::test_an_apprentice_is_paid_a_share_and_no_scatto[D2-professionalizzante_educatore_titolato_24m-12-1555.05]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -763,7 +766,10 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_cooperative_sociali_night.py::test_nights_are_paid_by_their_length"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_cooperative_sociali_night.py::test_nights_are_paid_by_their_length",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_night_the_shift_and_the_standby[custody]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_night_the_shift_and_the_standby[long-nights]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_night_the_shift_and_the_standby[short-nights]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -780,7 +786,9 @@
       "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_night_the_shift_and_the_standby[on-call-12-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_night_the_shift_and_the_standby[on-call-5-hours]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -814,7 +822,8 @@
       "calculation": "src/italian_payroll_engine: on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_cooperative_sociali.py::test_turns_and_nights_pay_the_ccnl_amounts",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_night_the_shift_and_the_standby[nights-in-the-structure]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -904,7 +913,9 @@
       "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]"
+        "tests/integration/italian_payroll_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles0-rol0]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_permits_of_a_month[day-worker]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_permits_of_a_month[night-worker]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -996,7 +1007,9 @@
       "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles1-rol1]"
+        "tests/integration/italian_payroll_engine/leave/test_cooperative_sociali_leave.py::test_only_the_night_worker_accrues_the_26_hours[roles1-rol1]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_permits_of_a_month[day-worker]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_sociali_leaves_text.py::test_the_permits_of_a_month[night-worker]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -1293,7 +1306,8 @@
       "calculation": "src/italian_payroll_engine: shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_cooperative_sociali_night.py::test_custody_and_shift_hours_take_ten_percent_of_the_hourly_pay"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_cooperative_sociali_night.py::test_custody_and_shift_hours_take_ten_percent_of_the_hourly_pay",
+        "tests/knowledge/italian_payroll_engine/working_time/test_cooperative_sociali_hours_text.py::test_the_night_the_shift_and_the_standby[rotating-shift]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -1328,7 +1342,9 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/sickness/test_cooperative_sociali_probation.py::test_the_prova_has_the_inps_share_alone[period0-expected0]"
+        "tests/integration/italian_payroll_engine/sickness/test_cooperative_sociali_probation.py::test_the_prova_has_the_inps_share_alone[period0-expected0]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cooperative_sociali_apprentice_text.py::test_the_apprentice_has_the_firm_share_after_the_probation[in-probation]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_cooperative_sociali_apprentice_text.py::test_the_apprentice_has_the_firm_share_after_the_probation[past-probation]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
     },
@@ -1345,8 +1361,9 @@
       "calculation": "social_contributions",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/contribution/exemption/social/test_social.py::test_a_detainee_takes_95_percent_less_the_l_845_rate",
         "tests/integration/italian_payroll_engine/contribution/exemption/social/test_social.py::test_both_shares_fall_to_zero",
-        "tests/integration/italian_payroll_engine/contribution/exemption/social/test_social.py::test_a_detainee_takes_95_percent_less_the_l_845_rate"
+        "tests/knowledge/italian_payroll_engine/contribution/test_cooperative_sociali_social_relief_text.py::test_the_disadvantaged_owe_nothing_and_the_detained_five_percent"
       ],
       "remediation": "Recheck L. 381/1991 art. 4 cc. 3 and 3-bis (PDF p. 248) and the decree of the 95%."
     },
@@ -1554,6 +1571,11 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_of_each_level[A1-15-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_of_each_level[C2-30-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_of_each_level[D2-45-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_of_each_level[E2-120-days]",
+        "tests/knowledge/italian_payroll_engine/termination/test_cooperative_sociali_end_text.py::test_the_notice_of_each_level[F1-90-days]",
         "tests/unit/italian_payroll_engine/termination/test_notice.py::test_the_tables_alike_for_either_cause[dismissal-cooperative-sociali-F1Q-37-0-120-None]"
       ],
       "remediation": "Recheck the linked test and bundle values when the text changes"
