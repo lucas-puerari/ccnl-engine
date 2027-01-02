@@ -182,6 +182,24 @@ def _retained_table(
     return money(table * rule.table_share) + seniority
 
 
+def lost_outside_tfr(event: AbsenceEvent, terms: HourlyTerms) -> Decimal:
+    """Return the suspended allowances that were never in the TFR base.
+
+    The indemnity replaces them, whole or for the share of an element it counts.
+
+    Returns:
+        Their amount for the suspended part of the month.
+    """
+    chain = present(terms.month_chain or terms.pay_chain)
+    rule = present(applicable_rule(terms.ccnl, terms.level_code))
+    outside = replace(
+        chain, allowances=tuple(x for x in chain.allowances if not x[0].tfr_relevant)
+    )
+    kept = _table_elements(rule, outside, terms.level_code) * rule.table_share
+    portion, _ = named_suspension_quota(event, terms)
+    return money((outside.allowances_total - kept) * portion)
+
+
 def price(
     event: AbsenceEvent, terms: HourlyTerms
 ) -> tuple[AbsenceEvent, tuple[CalculationDecision, ...], tuple[CalculationIssue, ...]]:

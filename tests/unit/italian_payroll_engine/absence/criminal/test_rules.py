@@ -10,12 +10,14 @@ import pytest
 
 from italian_payroll_engine.absence.criminal.models import SuspensionElements
 from italian_payroll_engine.absence.criminal.rules import (
+    lost_outside_tfr,
     named,
     named_suspension_quota,
     price,
     suspension_share,
 )
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.tfr.rules import tfr_beside_deduction
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
@@ -400,3 +402,48 @@ def test_the_elements_of_the_clause_take_the_share_of_the_table(
     event = replace(_EVENT, event_date=_MARCH[0], end_date=_MARCH[1])
 
     assert price(event, terms)[1][0].amount == -Decimal(deduction)
+
+
+@pytest.mark.parametrize(
+    ("counted", "last", "lost"),
+    [(False, 31, "90.00"), (True, 31, "60.00"), (True, 12, "6.00")],
+    ids=["replaced-whole", "half-kept", "three-days"],
+)
+def test_the_tfr_base_keeps_out_what_it_never_had(
+    lost: str, last: int, *, counted: bool
+) -> None:
+    """Of 60 and 30 out of the base and 40 in it, 90 are lost a month.
+
+    The clause that counts the 60 pays half of them: 60 lost, three thirtieths
+    of it for three days. The 40 never enter this amount.
+    """
+    model = next(a for level in _SCHOOL.levels for a in level.fixed_allowances)
+    held = tuple(
+        (
+            model.model_copy(update={"code": code, "tfr_relevant": in_tfr}),
+            Decimal(value),
+        )
+        for code, in_tfr, value in (
+            ("pensionable", False, 60),
+            ("risk", False, 30),
+            ("fixed", True, 40),
+        )
+    )
+    work = present(_SCHOOL.work_rules)
+    rule = present(work.criminal_suspension)
+    elements = SuspensionElements(codes=("pensionable",), provenance=rule.provenance)
+    clause = rule.model_copy(update={"table_elements": elements if counted else None})
+    ccnl = _SCHOOL.model_copy(
+        update={"work_rules": work.model_copy(update={"criminal_suspension": clause})}
+    )
+    terms = replace(
+        _SCHOOL_TERMS,
+        ccnl=ccnl,
+        chain=(chain := MonthlyPayChain(Decimal(1000), Decimal(0), held)),
+        pay_chain=chain,
+    )
+    first = _MARCH[0] if last == 31 else date(2026, 3, 10)
+    event = replace(_EVENT, event_date=first, end_date=date(2026, 3, last))
+    assert lost_outside_tfr(event, terms) == Decimal(lost)
+    beside = tfr_beside_deduction(event, price(event, terms)[0], terms)
+    assert beside == -Decimal(lost)

@@ -10,10 +10,12 @@ from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 
 class SuspensionElements(BaseModel):
-    """Individual elements the percentage counts as table pay.
+    """Elements and allowances the percentage counts as table pay.
 
-    ``codes`` are those the caller states, for a salary made of the tabellare
-    and of its differentials. An empty ``level_codes`` applies to every level.
+    ``codes`` are individual elements the caller states, for a salary made of
+    the tabellare and of its differentials, or fixed allowances of the level
+    the clause adds to the salary (police pensionable allowance). An empty
+    ``level_codes`` applies to every level.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
