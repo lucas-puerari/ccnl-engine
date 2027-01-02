@@ -148,7 +148,9 @@ def test_research_night_holiday_and_shift_allowances(
 
 def test_research_allowances_start_with_the_2025_signature() -> None:
     """Research section Art. 19 c. 1 g, PDF p. 29: Capo III, hence Art. 106, is out."""
-    supplements = load_ccnl("sanita-aran").work_rules.time_supplements
+    rules = load_ccnl("sanita-aran").work_rules
+    assert rules is not None
+    supplements = rules.time_supplements
     assert supplements is not None
     bands = [b for b in supplements.supplement_bands if _RESEARCHER in b.levels]
     signed = date(2025, 10, 28)

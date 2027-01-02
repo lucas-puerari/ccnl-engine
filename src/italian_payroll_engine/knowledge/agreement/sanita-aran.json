@@ -7824,7 +7824,7 @@
       },
       {
         "kind": "info",
-        "text": "Seniority via DEP (Differenziali Economici di Professionalità) per Art. 60 Fondo incarichi: selective procedure, not automatic — maximum_count=0."
+        "text": "Seniority via DEP (Differenziali Economici di Professionalità) per Art. 19 CCNL 2.11.2022, paid by the Fondo incarichi of its Art. 102: selective procedure, not automatic — maximum_count=0."
       },
       {
         "kind": "info",
@@ -7864,7 +7864,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "196bea4001c1d471c7a6e656eaf6274dde5cb0436e6f94394d38efd427ca46fa",
+    "source_hash": "dcf2bce439c4cc1c5daaf777ce2697861823fc25d7c2537fd14772428c450504",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

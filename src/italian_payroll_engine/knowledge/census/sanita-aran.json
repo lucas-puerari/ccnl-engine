@@ -504,6 +504,21 @@
       "remediation": "Price both research profiles from Table 2b, independently of the ordinary compartment classification."
     },
     {
+      "id": "base_salary_vacancy_advance_2022_2023",
+      "institute": "base_salary",
+      "variant": "vacancy_advance_2022_2023",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 61 c. 1"
+      },
+      "discriminant": "vacancy_advance_2022_2023",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "PDF p. 89: not in the 2023 pay. The State accounting tables give 0.50% over 13 payments: 7.93 support, 8.38 operators, 8.93 assistants, 9.71 professionals, 13.46 elevata qualificazione for staff hired from 2023; the reclassified keep the amount of the old position. It changes no payslip today: public pay is computed from 2026."
+    },
+    {
       "id": "bilingual_allowance_research_staff",
       "institute": "bilingual_allowance",
       "variant": "research_staff",

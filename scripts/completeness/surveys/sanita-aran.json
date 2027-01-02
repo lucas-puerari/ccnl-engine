@@ -1634,6 +1634,17 @@
       ]
     },
     {
+      "id": "base_salary",
+      "variant": "vacancy_advance_2022_2023",
+      "clause": "Art. 61 c. 1",
+      "text": 0,
+      "page": 89,
+      "quote": "per l’anno 2023: di importi mensili lordi per tredici mensilità corrispondenti all’anticipazione di cui all’art. 47-bis, comma 2 del d. lgs. n. 165/2001",
+      "requirement_ids": [
+        "base_salary_vacancy_advance_2022_2023"
+      ]
+    },
+    {
       "id": "military_recall",
       "variant": "public_difference",
       "clause": "Art. 49 c. 2",

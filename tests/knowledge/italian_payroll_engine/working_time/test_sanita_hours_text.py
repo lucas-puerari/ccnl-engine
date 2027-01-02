@@ -425,9 +425,12 @@ def test_the_hours_pay_between_the_two_signatures() -> None:
       21.60, from the day after the signature (Art. 2 c. 2, p. 10).
     """
     rules = load_ccnl("sanita-aran").work_rules
+    assert rules is not None
     supplements, standby = rules.time_supplements, rules.standby_rules
     assert supplements is not None
     assert standby is not None
+    turn = standby.turn_rate
+    assert turn is not None
     absorbed = [b for b in supplements.overtime_bands if b.role == "incarico_elevato"]
     units = {
         b.code: b.rate
@@ -439,8 +442,8 @@ def test_the_hours_pay_between_the_two_signatures() -> None:
         assert {b.rate.value_at(day) for b in absorbed} == {Decimal(0)}
         assert units["U_UNIT_5"].value_at(day) == Decimal("5.00")
         assert units["U_UNIT_6"].value_at(day) == Decimal("1.50")
-        assert standby.turn_rate.value_at(day) == Decimal("21.60")
-    assert standby.turn_rate.periods[0].valid_from == date(2022, 11, 3)
+        assert turn.value_at(day) == Decimal("21.60")
+    assert turn.periods[0].valid_from == date(2022, 11, 3)
 
 
 def test_the_additional_services_start_the_day_after_the_signature() -> None:
@@ -448,7 +451,9 @@ def test_the_additional_services_start_the_day_after_the_signature() -> None:
 
     "Gli effetti decorrono dal giorno successivo alla data di stipulazione".
     """
-    separate = load_ccnl("sanita-aran").work_rules.separate_work
+    rules = load_ccnl("sanita-aran").work_rules
+    assert rules is not None
+    separate = rules.separate_work
     assert separate is not None
     (period,) = separate.rates[0].rate.periods
     assert (period.valid_from, period.value) == (date(2025, 10, 28), Decimal(50))

@@ -8,7 +8,7 @@
 | **Codice CNEL** | S205 |
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 168 su 178 |
+| **Clausole con risposta** | 168 su 179 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -71,7 +71,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 29 clausole, 16 calcolate"
+??? note "Paga base: 30 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo aumenti contrattuali | Art. 2 | non cambia la busta paga |
@@ -93,6 +93,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Minimo tabellare | Art. 47 c. 7 | non ancora calcolata |
     | Minimo tabellare | Art. 59 c. 3 | calcolata |
     | Minimo tabellare | Art. 59 c. 4 | calcolata |
+    | Minimo tabellare | Art. 61 c. 1 | non ancora calcolata |
     | Minimo tabellare | Art. 61-62 | calcolata |
     | Minimo tabellare | Art. 68 c. 7 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
     | Minimo tabellare | Art. 69 c. 4 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | non ancora calcolata |
