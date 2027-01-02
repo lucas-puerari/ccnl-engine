@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from italian_payroll_engine.compensation.individual.rules import _offset_allowance
+from italian_payroll_engine.compensation.individual.allowance.rules import _offset_allowance
 from italian_payroll_engine.compensation.models import Allowance
 
 pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")

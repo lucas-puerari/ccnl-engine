@@ -32,6 +32,15 @@ from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 __all__ = ["AnnualLimits"]
 
 
+class VerticalOvertimeLimit(BaseModel):
+    """Annual overtime hours restricted to the vertical part-time workdays."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    hours: Decimal = Field(gt=0)
+    provenance: RuleProvenance
+
+
 class AnnualLimits(BaseModel):
     """The yearly limits of the overtime and of the elastic hours.
 
@@ -60,6 +69,7 @@ class AnnualLimits(BaseModel):
     supplementary_hours: Decimal | None = Field(default=None, gt=0)
     elastic_patterned_only: bool = False
     supplementary_share: Decimal | None = Field(default=None, gt=0, le=1)
+    vertical_overtime: VerticalOvertimeLimit | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.compensation.attendance.services import attendance_award
 from italian_payroll_engine.compensation.holiday_bonus.services import holiday_bonus
 from italian_payroll_engine.compensation.hourly.services import (
     percentage_decisions,
@@ -179,6 +180,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         loyalty_award(ctx),
         holiday_bonus(ctx),
         season_end_bonus(ctx),
+        attendance_award(ctx),
         end_sum(ctx),
         overrun_surcharge(ctx),
         ratei,

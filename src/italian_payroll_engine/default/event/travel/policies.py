@@ -98,6 +98,9 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "lodging are agreed in kind (Autorimesse art. 22): there, unstated, "
         "the event without daily_amount is rejected"
     ),
+    "TravelAllowanceEvent.breakfast": absence_is_fact(
+        "no separate breakfast was claimed for the mission days"
+    ),
     "TravelAllowanceEvent.overnight": absence_is_fact(
         "read by a CCNL whose diaria depends on the overnight stay: unstated, "
         "the event of such a CCNL without daily_amount is rejected"
@@ -107,6 +110,9 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "TravelAllowanceEvent.special_mission": absence_is_fact(
         "ordinary trip unless the caller confirms a special mission instead"
+    ),
+    "TravelAllowanceEvent.fuel_mileage": absence_is_fact(
+        "no authorised journey priced from a fuel rate and tolls"
     ),
     "TravelAllowanceEvent.mileage_reimbursement": absence_is_fact(
         "no mileage refund without an employer-confirmed total expense on the "

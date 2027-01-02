@@ -101,7 +101,8 @@ class ParentalLeaveEvent:
         topped_up_days_before: Days of the CCNL top-up already paid for the
             child by EARLIER leave events; the earlier months of this event
             are counted by the run from ``started_on`` and must not be
-            included.  ``None`` when not stated: no top-up is paid.
+            included. ``None`` leaves a capped top-up unpaid; a rule with
+            no separate contractual cap needs no such counter.
         individual_income: Individual income of the parent in the year the
             leave starts, for the months beyond the indemnified ones: art.
             34 c. 3 D.Lgs. 151/2001 pays them 30% below 2.5 times the

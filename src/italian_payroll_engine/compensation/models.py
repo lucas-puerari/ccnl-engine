@@ -17,18 +17,22 @@ from italian_payroll_engine.compensation.accrual_rule.models import (
     ExtraMonthAccrualRule,
 )
 from italian_payroll_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
+from italian_payroll_engine.compensation.attendance.models import AttendanceAward
 from italian_payroll_engine.compensation.cohort.models import ClassTable, CohortSalary
 from italian_payroll_engine.compensation.entry.models import (
     LevelPassage,
     RoleTransition,
     TransitionHireBand,
 )
+from italian_payroll_engine.compensation.entry.profiles import ProfileGrade
 from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
 from italian_payroll_engine.compensation.fixed_term.models import FixedTermPay
 from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
 from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
 from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
 from italian_payroll_engine.compensation.hourly.models import HourlyPay
+from italian_payroll_engine.compensation.individual.award import IndividualAward
+from italian_payroll_engine.compensation.individual.promotion import PromotionAbsorption
 from italian_payroll_engine.compensation.individual.step.models import (
     RelativeAbsorption,
 )
@@ -209,6 +213,10 @@ class CCNLParameters(BaseModel):
     loyalty_premium: LoyaltyPremium | None = None
     holiday_bonus: HolidayBonus | None = None
     season_end_bonus: SeasonEndBonus | None = None
+    attendance_award: AttendanceAward | None = None
+    entry_profiles: dict[str, tuple[ProfileGrade, ...]] = Field(default_factory=dict)
+    individual_awards: dict[str, IndividualAward] = Field(default_factory=dict)
+    promotion_absorption: PromotionAbsorption | None = None
     daily_presence_allowances: tuple[DailyPresenceAllowance, ...] = ()
     meal_benefit_daily: TimeSeries | None = None
     meal_employee_contribution: MealContribution | None = None

@@ -13,7 +13,8 @@ from decimal import ROUND_HALF_UP, Decimal
 import pytest
 
 from italian_payroll_engine import PayrollRun, PeriodResult
-from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.inputs import EmploymentPeriod, IndividualElement
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
@@ -198,7 +199,10 @@ def test_annual_allowance_paid_in_twelve_months(
     assert (Decimal(annual) / 12).quantize(
         Decimal("0.01"), rounding=ROUND_HALF_UP
     ) == expected
-    assert _run(level, role, started).period_gross == Decimal(base) + expected
+    march = _run(level, role, started)
+    assert march.period_gross == Decimal(base) + expected
+    (tfr,) = (d for d in march.decisions if d.capability == "tfr")
+    assert tfr.inputs["base"] == Decimal(base) + expected  # Art. 73 p. 99.
     assert _run(level, role, started, extra=True).period_gross == Decimal(base)
 
 
@@ -218,3 +222,49 @@ def test_fixed_coordination_in_march_and_thirteenth() -> None:
     assert tfr_quota(plain) == Decimal("134.96")  # 1,953.87 / 13.5 - 9.77.
     assert tfr_quota(ordinary) == Decimal("134.31")  # 1,953.87 / 13.5 - 10.42.
     assert tfr_quota(protected) == Decimal("143.87")  # 2,082.98 / 13.5 - 10.42.
+
+
+def test_variable_coordination_is_the_approved_amount_not_the_ceiling() -> None:
+    """Art. 62 p. 92: D 1,953.87 + fixed 129.11 + awarded 100 = 2,182.98.
+
+    This is cash remuneration in INPS and ordinary tax, but the revocable
+    variable amount is not TFR pay or part of the thirteenth.
+    """
+    roles = frozenset({"healthcare_coordinator"})
+    awarded = (IndividualElement("coordination_variable", Decimal(100)),)
+    plain = commercio_run(ccnl_id=_CCNL, level_code="D", roles=roles)
+    paid = commercio_run(
+        ccnl_id=_CCNL, level_code="D", roles=roles, individual_elements=awarded
+    )
+    extra = commercio_run(
+        ccnl_id=_CCNL,
+        level_code="D",
+        roles=roles,
+        individual_elements=awarded,
+        month=12,
+        run=PayrollRun.thirteenth(2026, 12),
+    )
+    assert plain.period_gross == extra.period_gross == Decimal("2082.98")
+    assert paid.period_gross == Decimal("2182.98")
+    (tfr,) = (d for d in paid.decisions if d.capability == "tfr")
+    (inps,) = (d for d in paid.decisions if d.capability == "inps_employee")
+    (tax,) = (d for d in paid.decisions if d.capability == "irpef")
+    (plain_tax,) = (d for d in plain.decisions if d.capability == "irpef")
+    assert tfr.inputs["base"] == Decimal("1953.87")
+    assert inps.inputs["base"] == Decimal(2183)
+    assert tax.amount is not None
+    assert plain_tax.amount is not None
+    assert tax.amount > plain_tax.amount
+
+
+def test_variable_coordination_ceiling_cannot_be_exceeded() -> None:
+    """Art. 62 p. 92: a local award of 129.12 is above the national maximum."""
+    with pytest.raises(InvalidInputError, match=r"monthly ceiling of 129\.11"):
+        commercio_run(
+            ccnl_id=_CCNL,
+            level_code="D",
+            roles=frozenset({"healthcare_coordinator"}),
+            individual_elements=(
+                IndividualElement("coordination_variable", Decimal("129.12")),
+            ),
+        )

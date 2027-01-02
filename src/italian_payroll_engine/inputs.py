@@ -29,6 +29,7 @@ from italian_payroll_engine.calendar.inputs import (
 )
 from italian_payroll_engine.calendar.models import WorkCalendar
 from italian_payroll_engine.calendar.payment.models import PaymentId
+from italian_payroll_engine.compensation.attendance.models import AnnualAttendance
 from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.compensation.second_level.inputs import (
@@ -163,6 +164,7 @@ from italian_payroll_engine.working_time.supplement.models import SupplementWork
 
 __all__ = [
     "AgriculturalZone",
+    "AnnualAttendance",
     "Apprentice",
     "ApprenticeshipProgramme",
     "Art15Expense",

@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING, NoReturn
 
 from italian_payroll_engine.absence.insured.violence.inputs import FEATURE
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
@@ -28,6 +29,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
+    from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
     from italian_payroll_engine.absence.insured.rules import MonthPay
     from italian_payroll_engine.absence.insured.violence.inputs import (
         GenderViolenceLeaveEvent,
@@ -41,6 +43,7 @@ __all__ = [
     "accrued_profit",
     "agreed_pay",
     "clause_pay",
+    "maternity_floor",
     "split_leave",
     "unaccrued_leave",
 ]
@@ -166,6 +169,24 @@ def split_leave(
             _refuse(event, day, statutory, "0" if rules is None else rules.added)
         shares.append(DayShare(day, size == _HALF, inps, employer))
     return tuple(shares)
+
+
+def maternity_floor(
+    rules: InsuredAbsenceRules | None,
+    day: date,
+    current_pay: Decimal,
+    indemnity: Decimal,
+) -> Decimal:
+    """Apply the contractual maternity floor without reducing the INPS benefit.
+
+    Returns:
+        The employer's positive gross difference, or zero when it is not due.
+    """
+    if rules is None or rules.violence_maternity_floor is None:
+        return _ZERO
+    maternity = rules.maternity
+    rate = None if maternity is None else maternity.rate_on(day)
+    return money(max(_ZERO, (rate or _ZERO) * current_pay - indemnity))
 
 
 def clause_pay(pay: MonthPay, rules: GenderViolenceRules) -> MonthPay:

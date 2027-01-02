@@ -49,7 +49,10 @@ from italian_payroll_engine.validators import require_decimal, require_instances
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from italian_payroll_engine.calendar.payment.models import PaymentId
+    from italian_payroll_engine.compensation.attendance.models import AnnualAttendance
     from italian_payroll_engine.compensation.change.rules import MonthSegment
     from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
     from italian_payroll_engine.compensation.individual.inputs import IndividualElement
@@ -123,6 +126,9 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         allowance_eligible_days: Count under the daily allowance's eligibility rule.
         cash_duty_days: Certified (desk hours, scheduled day hours) pairs;
             ``None`` means unknown and empty means no cash-desk assignment.
+        qualifying_presence_days: Certified day quantities by allowance code;
+            an omitted code is unknown.
+        annual_attendance: Certified days for an annual attendance award.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
         commission: Averages of commissions; as ``agreed_diaria_*``, ``home_work``,
@@ -229,6 +235,8 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     site_presence_days: int | None = None
     allowance_eligible_days: int | None = None
     cash_duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None
+    qualifying_presence_days: Mapping[str, Decimal] | None = None
+    annual_attendance: AnnualAttendance | None = None
     holidays_as_permit: tuple[str, ...] = ()
     weekly_rest_days: frozenset[date] | None = None
     meal_benefit_days: int | None = None

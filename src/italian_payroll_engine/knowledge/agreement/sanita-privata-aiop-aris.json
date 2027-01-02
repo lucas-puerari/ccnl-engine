@@ -204,6 +204,230 @@
             "review_id": "2026-11-10-ai-rotation-days"
           }
         }
+      },
+      {
+        "code": "INTENSIVE_OR_PROCEDURE_DAY",
+        "description": "Count one day per eligible day across intensive, sub-intensive, operating, nephrology or dialysis services, not per ward visited.",
+        "role": "intensive_or_procedure_eligible",
+        "day_kind": "declared",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2020-10-09",
+              "gap_kind": "unknown"
+            },
+            {
+              "valid_from": "2020-10-09",
+              "valid_until": null,
+              "value": "4.13"
+            }
+          ]
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-privata-2020",
+              "title": "CCNL private healthcare, non-medical staff, 8 October 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "91",
+            "section": "Art. 61(c)",
+            "quote": "compete una indennità giornaliera di euro 4,13 per ogni giornata di effettivo servizio"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:48:18Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Count one day per eligible day across intensive, sub-intensive, operating, nephrology or dialysis services, not per ward visited. The employer declares qualifying days by allowance code, separately from general attendance. Keep in the TFR base, as for the other Art. 61(c) daily rates; including one day over the narrower Art. 73 reading adds EUR 0.31 to the gross quota."
+        }
+      },
+      {
+        "code": "INFECTIOUS_CLINICAL_DAY",
+        "description": "Use only actual infectious-service days for clinical staff; the support tariff does not also apply.",
+        "role": "infectious_clinical_eligible",
+        "day_kind": "declared",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2020-10-09",
+              "gap_kind": "unknown"
+            },
+            {
+              "valid_from": "2020-10-09",
+              "valid_until": null,
+              "value": "5.16"
+            }
+          ]
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-privata-2020",
+              "title": "CCNL private healthcare, non-medical staff, 8 October 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "91",
+            "section": "Art. 61(c)",
+            "quote": "5,16 euro per il solo personale sanitario;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:48:18Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Use only actual infectious-service days for clinical staff; the support tariff does not also apply. The employer declares qualifying days by allowance code, separately from general attendance. Keep in the TFR base, as for the other Art. 61(c) daily rates; including one day over the narrower Art. 73 reading adds EUR 0.38 to the gross quota."
+        },
+        "exclusive_group": "infectious_service"
+      },
+      {
+        "code": "INFECTIOUS_SUPPORT_DAY",
+        "description": "Count actual infectious-service days for specialized auxiliaries, OTA and OSS; exclude days in other services.",
+        "role": "infectious_support_eligible",
+        "day_kind": "declared",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2020-10-09",
+              "gap_kind": "unknown"
+            },
+            {
+              "valid_from": "2020-10-09",
+              "valid_until": null,
+              "value": "1.03"
+            }
+          ]
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-privata-2020",
+              "title": "CCNL private healthcare, non-medical staff, 8 October 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "91",
+            "section": "Art. 61(c)",
+            "quote": "1,03 euro per il personale ausiliario specializzato, OTA ed OSS."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:48:18Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Count actual infectious-service days for specialized auxiliaries, OTA and OSS; exclude days in other services. The employer declares qualifying days by allowance code, separately from general attendance. Keep in the TFR base, as for the other Art. 61(c) daily rates; including one day over the narrower Art. 73 reading adds EUR 0.08 to the gross quota."
+        },
+        "exclusive_group": "infectious_service"
+      },
+      {
+        "code": "HOME_CARE_LOWER_DAY",
+        "description": "Use the initial category A or initial B bracket, including later economic positions in that lineage; declare only actual home service.",
+        "role": "home_care_lower_band",
+        "day_kind": "declared",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2020-10-09",
+              "gap_kind": "unknown"
+            },
+            {
+              "valid_from": "2020-10-09",
+              "valid_until": null,
+              "value": "2.58"
+            }
+          ]
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-privata-2020",
+              "title": "CCNL private healthcare, non-medical staff, 8 October 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "92",
+            "section": "Art. 61(c)",
+            "quote": "euro 2,58 lordi;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:48:18Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Use the initial category A or initial B bracket, including later economic positions in that lineage; declare only actual home service. The employer declares qualifying days by allowance code, separately from general attendance. Treat the home visit allowance as TFR pay because the clause expressly adds it to remuneration."
+        },
+        "exclusive_group": "home_care_service"
+      },
+      {
+        "code": "HOME_CARE_UPPER_DAY",
+        "description": "Use initial B2 or categories C, D or DS for actual qualifying home service; declare fractions for occasional visits and keep other allowances.",
+        "role": "home_care_upper_band",
+        "day_kind": "declared",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2020-10-09",
+              "gap_kind": "unknown"
+            },
+            {
+              "valid_from": "2020-10-09",
+              "valid_until": null,
+              "value": "5.16"
+            }
+          ]
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-privata-2020",
+              "title": "CCNL private healthcare, non-medical staff, 8 October 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "92",
+            "section": "Art. 61(c)",
+            "quote": "euro 5,16 lordi."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:48:18Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Use initial B2 or categories C, D or DS for actual qualifying home service; declare fractions for occasional visits and keep other allowances. The employer declares qualifying days by allowance code, separately from general attendance. Treat the home visit allowance as TFR pay because the clause expressly adds it to remuneration."
+        },
+        "exclusive_group": "home_care_service"
       }
     ],
     "hourly_divisor": {
@@ -323,6 +547,1023 @@
         "model": "gpt-6.2-sol",
         "extraction_timestamp": "2026-12-31T00:00:00Z",
         "verification_status": "unverified"
+      }
+    },
+    "attendance_award": {
+      "pay_month": 7,
+      "effective_from": "2020-10-09",
+      "target_days": 258,
+      "maximum_days": 267,
+      "target_amount": "450.00",
+      "daily_adjustment": "15.00",
+      "tfr_relevant": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-case-di-cura-private-2020-10-08",
+            "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "published_on": "2020-10-08",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "95",
+          "section": "Art. 65",
+          "quote": "A tutto il personale compete un premio di euro 450,00 annue lorde, da erogarsi in unica soluzione congiuntamente alla retribuzione del mese di luglio di ogni anno."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T09:53:41Z",
+          "verification_status": "unverified",
+          "effective_from": "2020-10-09"
+        },
+        "transformation": "Use the previous July through June and the six-day workweek. Certify separate actual presence and protected equivalents, without counting one day twice. Art. 65 p. 96 protects paid extraordinary leave including disability permits, paid union leave, mandatory maternity, documented hospital or day-hospital, and recognised INAIL injury. Treat unused ferie and holidays as taken when certifying worked days, so working them does not create extra presence. Floor the award at zero: no repayment for fewer than 228 eligible days (at 227, EUR 15 more than an unfloored reading). Cap at 267 days. Use ordinary IRPEF and INPS, and include the award in TFR under Art. 73 p. 99. A separately awarded local performance bonus under Art. 7 p. 8 uses BonusEvent with its own tax classification and stated contractual TFR treatment; it is not this attendance award."
+      }
+    },
+    "entry_profiles": {
+      "general_auxiliary": [
+        {
+          "level": "A",
+          "category": "operaio",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "73",
+              "section": "Art. 52",
+              "quote": "Addetto alle pulizie, Operaio qualificato,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial A includes cleaning, qualified manual, pool, support clerk (commesso) and auxiliary profiles stated on this page. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "legacy_specialised_auxiliary": [
+        {
+          "level": "A3",
+          "category": "operaio",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "74",
+              "section": "Art. 52",
+              "quote": "del 22 dicembre 1999 in una delle seguenti"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Declare the documented legacy cohort already in a listed role on 22 December 1999 and renamed specialised auxiliary under the earlier contract. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "order_clerk_or_computer_centre_operator": [
+        {
+          "level": "B",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "75",
+              "section": "Art. 52",
+              "quote": "Posizione B:Impiegato d'ordine, Centralinista,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Order clerks and electronic centre operators are the two initial B exceptions classed as impiegati in Art. 46. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "b_support_trade": [
+        {
+          "level": "B",
+          "category": "operaio",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "75",
+              "section": "Art. 52",
+              "quote": "Operatore di centri elettronici, Autista,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for the initial B trade and support roles, including drivers, cooks, OTA and switchboard staff; do not use for the two legal-category exceptions. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "oss_initial": [
+        {
+          "level": "B2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "Operatore socio sanitario, Autista addetto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial OSS is B2, before the separate Art. 48 three-year advance. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "b3_qualified_profile": [
+        {
+          "level": "B3",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "nuoto, Assistente per l'infanzia, Capocuoco,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Initial B3 for the listed legacy educators or teachers, swim instructors, childcare assistants, head cooks and ambulance drivers. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "c_concept_or_technical_profile": [
+        {
+          "level": "C",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "77",
+              "section": "Art. 52",
+              "quote": "Posizione C:Impiegato amministrativo di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for the C concept administration, programmer and other qualifying C non-care profiles listed in Art. 52. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "c_legacy_care_profile": [
+        {
+          "level": "C",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "77",
+              "section": "Art. 52",
+              "quote": "infermiere generico (ad esaurimento),"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for listed C nursing, paediatric care and legacy therapy staff eligible for the specific Art. 63 allowance. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "pay_roles": [
+            "specific_c_care"
+          ]
+        }
+      ],
+      "d_nursing_profile": [
+        {
+          "level": "D",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "79",
+              "section": "Art. 52",
+              "quote": "infermiere pediatrico,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for the D nurses and other Art. 63 care profiles whose separate allowance is due. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "pay_roles": [
+            "specific_d_care"
+          ]
+        }
+      ],
+      "d_health_technical_or_rehabilitation": [
+        {
+          "level": "D",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "79",
+              "section": "Art. 52",
+              "quote": "tecnico-sanitario (tecnico sanitario di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for the D technical, rehabilitation or other qualifying health and listed professional profiles not covered by the Art. 63 nurse allowance. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "l19_accredited_educator": [
+        {
+          "level": "D",
+          "category": "impiegato",
+          "from_day": "2020-11-01",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "80",
+              "section": "Art. 52",
+              "quote": "è necessario il possesso di laurea L19 e"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-11-01"
+            },
+            "transformation": "Use only when the L19 socio-pedagogical educator profile is required by applicable health rules and counts for regional authorisation and accreditation. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "administrative_coordinator": [
+        {
+          "level": "D2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "83",
+              "section": "Art. 52",
+              "quote": "Coordinatore amministrativo (già Coadiutore"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for the mandatory grade of the qualifying administrative coordinator independent of the office head bed band. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "pay_roles": [
+            "specific_qualified_office"
+          ]
+        }
+      ],
+      "ordinary_administrative_office_head": [
+        {
+          "level": "D2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "82",
+              "section": "Art. 52",
+              "quote": "fino a 250 p.l."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "maximum_beds": 250
+        },
+        {
+          "level": "D4",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "83",
+              "section": "Art. 52",
+              "quote": "con oltre 250 posti letto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "minimum_beds": 251,
+          "pay_roles": [
+            "specific_qualified_office"
+          ]
+        }
+      ],
+      "classified_administrative_office_head": [
+        {
+          "level": "D2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "82",
+              "section": "Art. 52",
+              "quote": "e IRCCS fino a 120 p.l."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "maximum_beds": 120
+        },
+        {
+          "level": "D4",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "84",
+              "section": "Art. 52",
+              "quote": "Classificato, IRCCS e Presidi da 121 a 150"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "minimum_beds": 121,
+          "maximum_beds": 150,
+          "pay_roles": [
+            "specific_qualified_office"
+          ]
+        },
+        {
+          "level": "E1",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "Ospedale Classificato, IRCCS e Presidi con"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement. Art. 52 specifies E1 above 150 beds; do not lower to E from the Art. 64 allowance list, which would cost EUR 526.11 in monthly table pay."
+          },
+          "minimum_beds": 151,
+          "maximum_beds": 200,
+          "pay_roles": [
+            "qualifying_administrative_lead"
+          ]
+        },
+        {
+          "level": "E1",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "Ospedale Classificato, IRCCS e Presidi con"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement. Art. 52 specifies E1 above 150 beds; do not lower to E from the Art. 64 allowance list, which would cost EUR 526.11 in monthly table pay."
+          },
+          "minimum_beds": 201,
+          "pay_roles": [
+            "qualifying_senior_office"
+          ]
+        }
+      ],
+      "ordinary_administrative_director": [
+        {
+          "level": "E",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "Struttura sanitaria fino a 150 posti letto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "maximum_beds": 150,
+          "pay_roles": [
+            "qualifying_administrative_lead"
+          ]
+        },
+        {
+          "level": "E1",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "Struttura sanitaria da 151 a 250 posti letto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "minimum_beds": 151,
+          "maximum_beds": 250,
+          "pay_roles": [
+            "qualifying_administrative_lead"
+          ]
+        },
+        {
+          "level": "E2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "con oltre 250 posti letto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "minimum_beds": 251,
+          "maximum_beds": 500,
+          "pay_roles": [
+            "midsize_administrative_director"
+          ]
+        },
+        {
+          "level": "E2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "con oltre 250 posti letto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Select the documented establishment type and applicable bed band, never the number of employees. Pay the relevant Art. 63 or 64 allowance where that band carries one. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "minimum_beds": 501,
+          "pay_roles": [
+            "large_or_classified_administrative_director"
+          ]
+        }
+      ],
+      "specialist_nursing_or_technical_director": [
+        {
+          "level": "DS4",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "Dirigente di area infermieristica"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for DS4 area directors of nursing, technical services or rehabilitation; declare the residential rehabilitation variant for the specific allowance. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          }
+        }
+      ],
+      "residential_rehabilitation_area_director": [
+        {
+          "level": "DS4",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "responsabile di area riabilitativa in struttura"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for the DS4 area director in the inpatient rehabilitation structure. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "pay_roles": [
+            "specific_qualified_office"
+          ]
+        }
+      ],
+      "classified_administrative_director": [
+        {
+          "level": "E2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "86",
+              "section": "Art. 52",
+              "quote": "amministrativo di Ospedale Classificato,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for the administrative director of a classified hospital, IRCCS, presidio or fully clinicalised facility, regardless of bed count. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "pay_roles": [
+            "large_or_classified_administrative_director"
+          ]
+        }
+      ],
+      "scientific_director": [
+        {
+          "level": "E2",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "87",
+              "section": "Art. 52",
+              "quote": "clinicizzate, Direttore: biologo, chimico,"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use for the listed scientific professionals appointed as director. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "pay_roles": [
+            "scientific_director"
+          ]
+        }
+      ],
+      "rehab_day_outpatient_director": [
+        {
+          "level": "E",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "134",
+              "section": "Allegato 6",
+              "quote": "Direttore di CdR con degenze diurne e trattamenti ambulatoriali: posizione E"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Day stays and outpatient work select E, plus the separate Annex 6 professional award. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "pay_roles": [
+            "day_service_rehab_director"
+          ]
+        }
+      ],
+      "rehab_full_service_director": [
+        {
+          "level": "E1",
+          "category": "impiegato",
+          "from_day": "2020-10-09",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "134",
+              "section": "Allegato 6",
+              "quote": "Direttore di CdR con degenze a tempo pieno, diurna e ambulatoriale: posizione E1"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Full-time inpatient, day and outpatient work select E1 with its professional award. Art. 46 p. 70 takes the legal category from the initial qualification, not a later salary advancement."
+          },
+          "pay_roles": [
+            "full_service_rehab_director"
+          ]
+        }
+      ]
+    },
+    "individual_awards": {
+      "coordination_variable": {
+        "from_day": "2020-10-09",
+        "monthly_ceiling": "129.11",
+        "eligible_roles": [
+          "healthcare_coordinator",
+          "protected_healthcare_coordinator"
+        ],
+        "extra_months": false,
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "92",
+            "section": "Art. 62",
+            "quote": "sino ad un massimo di ulteriori euro 129,11 mensili, revocabile secondo gli stessi criteri"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:51:45Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "The local agreement decides the optional amount; declare the awarded IndividualElement with code coordination_variable while a qualifying appointment is in force. Reject an amount over EUR 129.11. The ordinary cash award is subject to contributions and IRPEF. Only the fixed part is stated for thirteen months; the revocable variable award stays outside TFR under Art. 73 p. 99."
+        }
+      }
+    },
+    "promotion_absorption": {
+      "codes": [
+        "superminimo",
+        "higher_duties_monthly"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-case-di-cura-private-2020-10-08",
+            "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "published_on": "2020-10-08",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "72",
+          "section": "Art. 49",
+          "quote": "saranno assorbiti, fino a concorrenza, eventuali superminimi o indennità per mansioni superiori in godimento."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T10:55:32Z",
+          "verification_status": "unverified",
+          "effective_from": "2020-10-09"
+        },
+        "transformation": "Use a single limit equal to the grade pay increase at the promotion date, not one limit per element. Date the amounts in force before the move; declare the last discretionary grade change using SeniorityPromotion. Automatic role passages carry their own date. Record amounts after earlier moves as already reduced. Frozen RIA is not a superminimum. When the order is unspecified absorb payments without deferred pay first, favouring the worker; an unanchored element is treated as current and not reduced (up to EUR 69.07 more a month on the example D-to-D1 move)."
       }
     }
   },
@@ -840,7 +2081,40 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_office_order_or_cook",
+          "to": "B1",
+          "from_day": "2020-10-09",
+          "after_months": 60,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "75",
+              "section": "Art. 52",
+              "quote": "Cuoco a far data dal mese successivo al compimento di 5 anni di anzianità nella stessa qualifica e nello stesso Ente o Gruppo"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "B office order staff or cooks qualify after five years in the same qualification and entity or group. Do not infer past cook arrears before signature. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "A4",
@@ -1149,7 +2423,40 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_oss",
+          "to": "B3",
+          "from_day": "2020-04-01",
+          "after_months": 36,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "71",
+              "section": "Art. 48(B)(1)",
+              "quote": "i lavoratori con qualifica di Operatore socio-sanitario vengono inquadrati nella posizione economica B3 a far data dal mese successivo al compimento di una anzianità di tre anni"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only OSS service in the same institution or group, excluding training service under Art. 23 (p. 31). No payment before 1 April 2020. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "B3",
@@ -1252,7 +2559,102 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_legacy_educator_or_teacher",
+          "to": "B4",
+          "from_day": "2020-10-09",
+          "after_months": 60,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "Posizione B4:Educatore (senza titolo specifico, ad esaurimento), a far data dal mese successivo al compimento di cinque anni di anzianità in tale qualifica"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Same legacy educator or teacher profile, five years in the entity or group (teacher wording on p. 77); higher local rights remain separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_legacy_educator_or_teacher_with_diploma",
+          "to": "B4",
+          "from_day": "2020-10-09",
+          "after_months": 60,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "76",
+              "section": "Art. 52",
+              "quote": "Posizione B4:Educatore (senza titolo specifico, ad esaurimento), a far data dal mese successivo al compimento di cinque anni di anzianità in tale qualifica"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Same legacy educator or teacher profile, five years in the entity or group (teacher wording on p. 77); higher local rights remain separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_legacy_educator_or_teacher_with_diploma",
+          "to": "C",
+          "from_day": "2020-10-09",
+          "after_months": 180,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "78",
+              "section": "Art. 52",
+              "quote": "Gruppo, purché in possesso del diploma di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "The role declares the high-school diploma. Count the whole continuing legacy qualification, not just time at B4; retain any more favourable existing assignment. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "B4",
@@ -1355,7 +2757,40 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_legacy_educator_or_teacher_with_diploma",
+          "to": "C",
+          "from_day": "2020-10-09",
+          "after_months": 180,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "78",
+              "section": "Art. 52",
+              "quote": "Gruppo, purché in possesso del diploma di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "The role declares the high-school diploma. Count the whole continuing legacy qualification, not just time at B4; retain any more favourable existing assignment. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "C",
@@ -1505,7 +2940,40 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_concept_administration",
+          "to": "C1",
+          "from_day": "2020-10-09",
+          "after_months": 60,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "78",
+              "section": "Art. 52",
+              "quote": "compimento di cinque anni di anzianità nel"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Do not extend this administrative concept-profile step to other C profiles. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "C1",
@@ -2034,6 +3502,51 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "LEGACY_HEALTH_PROFESSION",
+          "description": "Table 2 personal allowance for the historical health and technical cohort",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "unknown"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "51.60"
+              }
+            ]
+          },
+          "role": "legacy_health_profession",
+          "months_per_year": 12,
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "105",
+              "section": "Tabella 2",
+              "quote": "C1            D              619,23"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:40:23Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). Historical rates before this text are not inferred."
+          }
         }
       ],
       "provenance": {
@@ -2053,7 +3566,226 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_health_professional",
+          "to": "D1",
+          "from_day": "2020-04-01",
+          "after_months": 180,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "71",
+              "section": "Art. 48(B)(2)",
+              "quote": "D1 - 15 anni nella stessa qualifica e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the Art. 52 qualifying nursing, technical, rehabilitation or social work profiles (pp. 81-83). For point 2 credit through 19 January 2005 in full up to 15 years and at half beyond that, then at 100% from 20 January 2005. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_social_pedagogical_educator",
+          "to": "D1",
+          "from_day": "2020-04-01",
+          "after_months": 180,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "71",
+              "section": "Art. 48(B)(2)",
+              "quote": "D1 - 15 anni nella stessa qualifica e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the qualifying L19 accreditation profile; Art. 52 pp. 81-83 excludes all service before 1 January 2018. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_health_professional",
+          "to": "D2",
+          "from_day": "2020-04-01",
+          "after_months": 240,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D2 - 20 anni nella stessa qualifica e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the Art. 52 qualifying nursing, technical, rehabilitation or social work profiles (pp. 81-83). For point 2 credit through 19 January 2005 in full up to 15 years and at half beyond that, then at 100% from 20 January 2005. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_social_pedagogical_educator",
+          "to": "D2",
+          "from_day": "2020-04-01",
+          "after_months": 240,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D2 - 20 anni nella stessa qualifica e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the qualifying L19 accreditation profile; Art. 52 pp. 81-83 excludes all service before 1 January 2018. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_health_professional",
+          "to": "D3",
+          "from_day": "2020-04-01",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D3 - 25 anni nella stessa qualifica e nello stesso Ente o Gruppo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the Art. 52 qualifying nursing, technical, rehabilitation or social work profiles (pp. 81-83). For point 2 credit through 19 January 2005 in full up to 15 years and at half beyond that, then at 100% from 20 January 2005. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_social_pedagogical_educator",
+          "to": "D3",
+          "from_day": "2020-04-01",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D3 - 25 anni nella stessa qualifica e nello stesso Ente o Gruppo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the qualifying L19 accreditation profile; Art. 52 pp. 81-83 excludes all service before 1 January 2018. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS",
+          "from_day": "2020-10-09",
+          "after_months": 24,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "84",
+              "section": "Art. 52",
+              "quote": "posizione DS dopo un periodo di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Certify continuous assignment in the qualifying coordination function; a fixed coordination allowance alone is not proof of the required 24 months. Use the first following month under the general Art. 52 clause; a documented intra-month higher-grade award is separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "C3",
@@ -2433,6 +4165,51 @@
           },
           "service_months_threshold": 96,
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "LEGACY_HEALTH_PROFESSION",
+          "description": "Table 2 personal allowance for the historical health and technical cohort",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "unknown"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "29.18"
+              }
+            ]
+          },
+          "role": "legacy_health_profession",
+          "months_per_year": 12,
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "105",
+              "section": "Tabella 2",
+              "quote": "C2            D1             350,16"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:40:23Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). Historical rates before this text are not inferred."
+          }
         }
       ],
       "provenance": {
@@ -2452,7 +4229,164 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_health_professional",
+          "to": "D2",
+          "from_day": "2020-04-01",
+          "after_months": 240,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D2 - 20 anni nella stessa qualifica e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the Art. 52 qualifying nursing, technical, rehabilitation or social work profiles (pp. 81-83). For point 2 credit through 19 January 2005 in full up to 15 years and at half beyond that, then at 100% from 20 January 2005. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_social_pedagogical_educator",
+          "to": "D2",
+          "from_day": "2020-04-01",
+          "after_months": 240,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D2 - 20 anni nella stessa qualifica e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the qualifying L19 accreditation profile; Art. 52 pp. 81-83 excludes all service before 1 January 2018. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_health_professional",
+          "to": "D3",
+          "from_day": "2020-04-01",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D3 - 25 anni nella stessa qualifica e nello stesso Ente o Gruppo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the Art. 52 qualifying nursing, technical, rehabilitation or social work profiles (pp. 81-83). For point 2 credit through 19 January 2005 in full up to 15 years and at half beyond that, then at 100% from 20 January 2005. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_social_pedagogical_educator",
+          "to": "D3",
+          "from_day": "2020-04-01",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D3 - 25 anni nella stessa qualifica e nello stesso Ente o Gruppo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the qualifying L19 accreditation profile; Art. 52 pp. 81-83 excludes all service before 1 January 2018. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS1",
+          "from_day": "2020-10-09",
+          "after_months": 24,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "84",
+              "section": "Art. 52",
+              "quote": "dopo un periodo di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Certify continuous assignment in the qualifying coordination function; a fixed coordination allowance alone is not proof of the required 24 months. Use the first following month under the general Art. 52 clause; a documented intra-month higher-grade award is separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "C4",
@@ -2879,6 +4813,51 @@
           },
           "service_months_threshold": 96,
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "LEGACY_HEALTH_PROFESSION",
+          "description": "Table 2 personal allowance for the historical health and technical cohort",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "unknown"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "29.18"
+              }
+            ]
+          },
+          "role": "legacy_health_profession",
+          "months_per_year": 12,
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "105",
+              "section": "Tabella 2",
+              "quote": "C3            D2             350,16"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:40:23Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). Historical rates before this text are not inferred."
+          }
         }
       ],
       "provenance": {
@@ -2898,7 +4877,102 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_health_professional",
+          "to": "D3",
+          "from_day": "2020-04-01",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D3 - 25 anni nella stessa qualifica e nello stesso Ente o Gruppo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the Art. 52 qualifying nursing, technical, rehabilitation or social work profiles (pp. 81-83). For point 2 credit through 19 January 2005 in full up to 15 years and at half beyond that, then at 100% from 20 January 2005. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_social_pedagogical_educator",
+          "to": "D3",
+          "from_day": "2020-04-01",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "72",
+              "section": "Art. 48(B)(2)",
+              "quote": "D3 - 25 anni nella stessa qualifica e nello stesso Ente o Gruppo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-04-01"
+            },
+            "transformation": "Use only the qualifying L19 accreditation profile; Art. 52 pp. 81-83 excludes all service before 1 January 2018. The experimental threshold is five years less than the Art. 52 threshold; this joint text governs until replaced. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS2",
+          "from_day": "2020-10-09",
+          "after_months": 24,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "dopo un periodo di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Certify continuous assignment in the qualifying coordination function; a fixed coordination allowance alone is not proof of the required 24 months. Use the first following month under the general Art. 52 clause; a documented intra-month higher-grade award is separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "DS",
@@ -3048,7 +5122,102 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_specialist_coordinator",
+          "to": "DS1",
+          "from_day": "2020-10-09",
+          "after_months": 240,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "84",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari a 20 anni nella stessa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use elapsed documented service in the listed head nurse, head midwife or course-director qualification, or qualifying Art. 62 coordination, within the same entity or group. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_specialist_coordinator",
+          "to": "DS2",
+          "from_day": "2020-10-09",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari a 25 anni nella stessa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use elapsed documented service in the listed head nurse, head midwife or course-director qualification, or qualifying Art. 62 coordination, within the same entity or group. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_specialist_coordinator",
+          "to": "DS3",
+          "from_day": "2020-10-09",
+          "after_months": 360,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari a 30 anni nella stessa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use elapsed documented service in the listed head nurse, head midwife or course-director qualification, or qualifying Art. 62 coordination, within the same entity or group. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "D3",
@@ -3278,6 +5447,51 @@
           },
           "service_months_threshold": 96,
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "LEGACY_HEALTH_PROFESSION",
+          "description": "Table 2 personal allowance for the historical health and technical cohort",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "unknown"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "3.31"
+              }
+            ]
+          },
+          "role": "legacy_health_profession",
+          "months_per_year": 12,
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "105",
+              "section": "Tabella 2",
+              "quote": "C4            D3              39,77"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:40:23Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Declare the legacy_health_profession role only for a documented Table 2 award in the 2000-2001 health or technical cohort. Use the current destination grade per Art. 51 (p. 73). The C-to-D row with no amount grants nothing on entry. Pay the annual amount over 12 ordinary months (Art. 66 excludes this from the thirteenth); Art. 73 includes it in TFR. Where Table 2 has no later destination row, retain a documented carry-over as an IndividualElement rather than assuming forfeiture (D3 carry-over: EUR 3.31/month more than zero). Historical rates before this text are not inferred."
+          }
         }
       ],
       "provenance": {
@@ -3297,7 +5511,40 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS3",
+          "from_day": "2020-10-09",
+          "after_months": 24,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "dopo un periodo di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Certify continuous assignment in the qualifying coordination function; a fixed coordination allowance alone is not proof of the required 24 months. Use the first following month under the general Art. 52 clause; a documented intra-month higher-grade award is separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "DS1",
@@ -3447,7 +5694,71 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_specialist_coordinator",
+          "to": "DS2",
+          "from_day": "2020-10-09",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari a 25 anni nella stessa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use elapsed documented service in the listed head nurse, head midwife or course-director qualification, or qualifying Art. 62 coordination, within the same entity or group. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_specialist_coordinator",
+          "to": "DS3",
+          "from_day": "2020-10-09",
+          "after_months": 360,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari a 30 anni nella stessa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use elapsed documented service in the listed head nurse, head midwife or course-director qualification, or qualifying Art. 62 coordination, within the same entity or group. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "D4",
@@ -3893,7 +6204,40 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "career_specialist_coordinator",
+          "to": "DS3",
+          "from_day": "2020-10-09",
+          "after_months": 360,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari a 30 anni nella stessa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use elapsed documented service in the listed head nurse, head midwife or course-director qualification, or qualifying Art. 62 coordination, within the same entity or group. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        }
+      ]
     },
     {
       "code": "DS3",
@@ -4272,6 +6616,100 @@
           },
           "service_months_threshold": 60,
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "PROFESSIONAL_REHAB_DAY_DIRECTOR",
+          "description": "Professional allowance for a day and outpatient rehabilitation centre director",
+          "role": "day_service_rehab_director",
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "unknown"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "166.99"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "134",
+              "section": "Allegato 6",
+              "quote": "di euro 2.003,85, appena assunti"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Pay the documented cohort rate over twelve months under Art. 64 and include it in TFR under Art. 73. The five-year threshold is by credited service."
+          },
+          "service_months_until": 60
+        },
+        {
+          "code": "PROFESSIONAL_REHAB_DAY_DIRECTOR_SENIOR",
+          "description": "Professional allowance for a day and outpatient rehabilitation centre director",
+          "role": "day_service_rehab_director",
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "apprenticeship_pct_relevant": false,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "unknown"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "239.29"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "134",
+              "section": "Allegato 6",
+              "quote": "di euro 2.871,50, dopo 5 anni di anzianità"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:26:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Pay the documented cohort rate over twelve months under Art. 64 and include it in TFR under Art. 73. The five-year threshold is by credited service."
+          },
+          "service_months_threshold": 60
         }
       ],
       "provenance": {
@@ -5363,7 +7801,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "821cee611a18a287e978bf51ff3cb6f2c461afc5e188461a96b3c7df8b0cd848",
+    "source_hash": "26eadb724f120dfd01823b3c743fc56b092ac6a7745edca59a2b0cecac15b94c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6270,6 +8708,32 @@
             "verification_status": "unverified",
             "effective_from": "2020-10-09"
           }
+        },
+        "vertical_overtime": {
+          "hours": "50",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+                "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "24",
+              "section": "Art. 22",
+              "quote": "lavoro straordinario nelle sole giornate di effettiva attività lavorativa entro il limite massimo individuale annuo di 50 ore, retribuite con le maggiorazioni di cui all'art. 59."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:48:17Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use a stated vertical weekly pattern and declared annual overtime history. Only scheduled workdays and at most fifty overtime hours are permitted. Report a compliance notice but retain all pay actually worked, including irregular or over-limit work. The horizontal and ordinary overtime treatments are unchanged."
+          }
         }
       }
     },
@@ -6343,7 +8807,516 @@
           "verified_at": "2026-10-15T09:23:49Z",
           "review_id": "2026-10-15-ai-leave-sickness"
         }
-      }
+      },
+      "reasons": [
+        {
+          "reason": "apprentice_training",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "30",
+              "section": "Art. 23",
+              "quote": "di accordare all'apprendista, senza operare trattenuta alcuna sulla retribuzione, i permessi occorrenti per l'acquisizione della formazione"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Record approved in-shift internal or external training without any deduction; do not post a second cash earning. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          }
+        },
+        {
+          "reason": "bereavement",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "45",
+              "section": "Art. 34(1)",
+              "quote": "in caso di decesso del coniuge, o convivente risultante dallo stato di famiglia, dei genitori, dei figli, dei fratelli e dei parenti e affini entro il secondo grado"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "The approved spell starts on death unless the employee worked that date; then start the next day. Preserve pay for up to five calendar days. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          },
+          "longest_days": 5
+        },
+        {
+          "reason": "marriage_leave",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "44",
+              "section": "Art. 34(1)",
+              "quote": "per matrimonio, giorni 15 di calendario da usufruirsi entro 45 giorni dal matrimonio;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Approve the fifteen calendar days within 45 days of marriage; the private health employer retains normal pay without an industrial INPS allowance. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          },
+          "longest_days": 15
+        },
+        {
+          "reason": "fitness_exam",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "17",
+              "section": "Art. 13",
+              "quote": "Si conviene che al lavoratore verranno concessi permessi retribuiti per le suddette visite, solo allorquando l'articolazione dei turni di lavoro osservati dal lavoratore non consentano a questi di ottemperare al menzionato obbligo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Keep suitability-exam time paid when the shift prevents attendance outside working hours. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          }
+        },
+        {
+          "reason": "cup_medical_visit",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "49",
+              "section": "Art. 34(8)",
+              "quote": "sono concessi n. 2 permessi retribuiti all'anno, di durata non superiore a 12 ore complessive (riproporzionate in caso di part-time)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Enter approved CUP hours after checking the two-visit annual limit and twelve-hour cap prorated for part time. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          }
+        },
+        {
+          "reason": "personal_family_leave",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "45",
+              "section": "Art. 34(1)",
+              "quote": "per particolari motivi personali o familiari, la Struttura può concedere un periodo di permesso retribuito non superiore a diciotto ore annuali"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use paid hours approved by the employer within the eighteen-hour annual personal or family limit. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          }
+        },
+        {
+          "reason": "radiology_leave",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90",
+              "section": "Art. 61",
+              "quote": "Al personale sopra individuato compete altresì un periodo di permesso retribuito di giorni 15 continuativi di calendario."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Use a separate paid continuous leave, for at most fifteen calendar days, for the eligible radiology profile. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          },
+          "longest_days": 15,
+          "roles": [
+            "radiation_risk"
+          ]
+        },
+        {
+          "reason": "residence_permit",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "45",
+              "section": "Art. 34(1)",
+              "quote": "sono concessi permessi retribuiti per il tempo necessario, considerato il tempo di andata e ritorno nel limite massimo di un giorno lavorativo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Preserve pay for attendance and travel time approved for a renewal appointment, no more than one working day. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          },
+          "longest_days": 1
+        },
+        {
+          "reason": "safety_representative_leave",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "61",
+              "section": "Art. 45",
+              "quote": "Agli R.L.S. spettano, per l'espletamento del ruolo e per lo svolgimento delle attribuzioni previste dall'art. 50 del D.Lgs. n. 81/2008, permessi retribuiti pari a:"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Pay site-approved representative time; the annual pool is 40, 120 or 240 hours by site size, with a 20-hour floor at larger sites. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          },
+          "roles": [
+            "safety_representative"
+          ]
+        },
+        {
+          "reason": "study_exam",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "44",
+              "section": "Art. 34(1)",
+              "quote": "per sostenere esami attinenti ai corsi di studio in scuole di istruzione primaria, secondaria e di qualificazione professionale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Approve only time necessary for exams at the recognised institutions specified in Art. 34; do not use the training fund. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          }
+        },
+        {
+          "reason": "union_assembly",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "100",
+              "section": "Art. 78",
+              "quote": "durante l'orario di lavoro nei limiti di 15 ore annue, di cui dieci ore annue indette dalle R.S.U. e cinque ore annue indette singolarmente o congiuntamente dalle OO.SS. firmatarie del presente c.c.n.l., per le quali verrà corrisposta la normale retribuzione."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Maintain normal pay for approved assembly time from the separate ten-hour RSU and five-hour signatory allotments. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          }
+        },
+        {
+          "reason": "union_leader_leave",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "101",
+              "section": "Art. 79",
+              "quote": "Inoltre hanno diritto a permessi retribuiti fino ad un massimo, per dirigente, di 12 ore al mese non cumulabili"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Keep approved union-office hours paid within twelve hours each month; unused hours do not carry to a later month. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          },
+          "roles": [
+            "union_leader"
+          ]
+        },
+        {
+          "reason": "safety_representative_training",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "65",
+              "section": "Art. 45",
+              "quote": "La formazione dei R.L.S., i cui oneri sono a carico del datore di lavoro, si svolgerà mediante permessi retribuiti aggiuntivi rispetto a quelli di cui al precedente par. 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Record safety-representative training separately from the paid representative-duty allotment; preserve pay for approved hours. The AbsenceEvent of this reason represents approved time, not an eligibility application. Do not deduct wages or spend annual leave."
+          },
+          "roles": [
+            "safety_representative"
+          ]
+        },
+        {
+          "reason": "precautionary_suspension",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "0.5"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "58",
+              "section": "Art. 42",
+              "quote": "Al dipendente sospeso cautelativamente è concesso un assegno alimentare nella misura non superiore alla metà dello stipendio, oltre gli assegni per carichi di famiglia."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:13:22Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "For a documented precautionary rather than disciplinary suspension, default to the worker-favourable approved ceiling of half pay, measured on the ordinary absence quota. On five A1 quota days half pay preserves EUR 144.85 rather than zero. A specifically approved lower award is stated through the cash-equivalent absence deduction. Family allowances, when owed, are reported separately as a family_allowance award."
+          }
+        },
+        {
+          "reason": "hospital_relapse_unpaid_leave",
+          "suspends_accrual": true,
+          "longest_days": 90,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "58",
+              "section": "Art. 43",
+              "quote": "un periodo di aspettativa non retribuito, che può protrarsi per un massimo di 90 giorni (dal 600° giorno al 690° giorno), purché permanga la situazione di ricovero ospedaliero."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:59:53Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Only the requested leave approved when the same admission continues at day 600 is recorded here, after the 600th protected day. End on discharge or day 690, whichever comes first. Certify the approved continuous dates as an AbsenceEvent with no pay due, not as overlapping sickness. The absence reason enforces a 90-calendar-day maximum per approved spell."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "34",
@@ -6408,6 +9381,122 @@
             "effective_from": "2020-10-09"
           }
         }
+      },
+      "vertical_week_prorated": true,
+      "vertical_week_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-case-di-cura-private-2020-10-08",
+            "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "published_on": "2020-10-08",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "24",
+          "section": "Art. 22",
+          "quote": "I lavoratori a tempo parziale verticale hanno diritto ad un numero di giorni proporzionato alle giornate di lavoro prestate nell'anno."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T09:35:39Z",
+          "verification_status": "unverified",
+          "effective_from": "2020-10-09"
+        },
+        "transformation": "Prorate the annual leave days by scheduled workdays relative to full time; do not reduce days for horizontal part time. A weekly ratio represents a regular schedule; for irregular seasonal patterns declare the actual schedule."
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "42",
+            "section": "Art. 32",
+            "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:36:32Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Credit a twelfth for each full service month or more than fifteen days. For a schedule other than six days the entitlement still uses six-hour reference days."
+        }
+      },
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": false,
+        "ferie_in_tfr": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "17",
+            "section": "Art. 14",
+            "quote": "nonché ai ratei di ferie e della tredicesima mensilità ed il trattamento di fine rapporto di lavoro maturato."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:13:22Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "On cessation pay accrued untaken ferie (express also during probation, Art. 14) at the Art. 58 daily rate, monthly normal pay divided by 26 (p. 88). Art. 32 p. 42 counts leave in six-hour units; pay the daily quota rather than six divided hourly units when this is better for the worker (D4 EUR 85.00 vs EUR 80.57 per day). No separate TFR accrual on the cashout itself under the Art. 73 list (p. 99)."
+        }
+      },
+      "flexibility": {
+        "normal_weekly_hours": "36",
+        "bands": [
+          {
+            "up_to_hours": "44",
+            "minutes": "0"
+          }
+        ],
+        "by_programme": true,
+        "payout_months_after": 0,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "20",
+            "section": "Art. 18(4)",
+            "quote": "le ore di lavoro settimanalmente programmate oltre le 36/38 ore non danno luogo alle maggiorazioni previste per il lavoro supplementare e straordinario."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:14:32Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Use a certified FlexibilityWeekEvent for the planned hours, not an OvertimeEvent. Programme weeks run between 28 and 44 hours, with upper weeks for no more than four months of the year and an annual budget consistent with the grade 36/38-hour week. The employer certifies that schedule; only actually unplanned excess remains overtime. A planned week earns no separate permit or cash premium under this clause."
+        }
       }
     },
     "sickness_rules": {
@@ -6450,6 +9539,33 @@
               "verification_status": "unverified"
             },
             "transformation": "Certified hospital or day-hospital, life-saving treatment and side-effect absence dates are supplied as excluded_comporto_days. Pay those dates in full within or beyond job-protection limits. Exclude them from job protection, not the ordinary 365-day pay count. The prolonged hospital relapse and unpaid leave extension remain separate."
+          }
+        },
+        "hospital_relapse": {
+          "extra_days": 60,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "58",
+              "section": "Art. 43",
+              "quote": "questo va prolungato di 60 giorni, da 540 giorni a 600 giorni;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:59:53Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Require the same illness relapse, a documented qualifying prolonged stay (serious_illness true) and the admission covering the 540th counted day. Extend job protection alone to 600 days, not the separate 365-day pay entitlement. The contract does not define a minimum stay duration, so certify that it qualifies rather than impose an invented threshold."
           }
         }
       },
@@ -6552,6 +9668,43 @@
               "value": "32.84"
             }
           ]
+        },
+        "breakfast": {
+          "periods": [
+            {
+              "valid_from": "2020-07-01",
+              "valid_until": "2020-10-09",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2020-10-09",
+              "valid_until": null,
+              "value": "2.19",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "sanita-privata-aiop-aris-travel-source",
+                    "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                    "kind": "associazione",
+                    "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                    "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+                  },
+                  "page": "133",
+                  "section": "Allegato 6, Art. 68 (Missioni e trasferte)",
+                  "quote": "euro 2,19 per prima colazione;"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T10:19:54Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2020-10-09"
+                },
+                "transformation": "Add one distinct breakfast quota each eligible day. Do not spend one of the two lunch or dinner quotas. Apply the same contractual mission eligibility, tax cap and no TFR treatment as the meal/overnight quotas."
+              }
+            }
+          ]
         }
       },
       "tfr_base": "none",
@@ -6579,6 +9732,107 @@
           "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-sanita-privata-aiop-aris-travel"
+        }
+      },
+      "documented_refunds": {
+        "recalled_from_leave": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "43",
+            "section": "Art. 32",
+            "quote": "il dipendente ha diritto al rimborso, delle spese documentate per il viaggio di rientro in sede e per quello di eventuale ritorno al luogo di svolgimento delle ferie"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:59:39Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Repay the approved documented recall trip, any return to the leave destination and documented prepaid costs of unused leave. Preserve ordinary wages separately. State the exempt portion of the approved cost separately; only the balance enters INPS and ordinary IRPEF, and the expense repayment stays out of TFR."
+        },
+        "telework_communication": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "39",
+            "section": "Art. 28",
+            "quote": "Il costo dei collegamenti telefonici sarà a carico del datore di lavoro, previa presentazione di bollette con i dettagli dei consumi, salvo che non venga attivata a suo carico una linea dedicata."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:59:39Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Repay the approved work-related part of a detailed phone bill; no worker reimbursement when the employer pays the dedicated line directly. State the exempt portion of the approved cost separately; only the balance enters INPS and ordinary IRPEF, and the expense repayment stays out of TFR."
+        },
+        "required_training_expenses": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "45",
+            "section": "Art. 34(1)",
+            "quote": "Saranno rimborsate le eventuali spese di viaggio, vitto e alloggio che si renda necessario sostenere;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:59:39Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Repay approved documented transport, food and lodging for employer-required training instead of treating receipts as a flat Annex 6 mission allowance. State the exempt portion of the approved cost separately; only the balance enters INPS and ordinary IRPEF, and the expense repayment stays out of TFR."
+        }
+      },
+      "fuel_mileage": {
+        "from_day": "2020-10-09",
+        "litre_share": "0.2",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "sanita-privata-aiop-aris-travel-source",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "133",
+            "section": "Allegato 6, Art. 68 (Missioni e trasferte)",
+            "quote": "un importo pari a 1/5 del costo di 1 litro di benzina super per ogni chilometro, oltre il pedaggio autostradale."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:19:54Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "For an eligible Annex 6 mission with advance approval of private vehicle use, multiply the reimbursable total distance by one fifth of the fuel price and add documented road tolls. State the certified exemption limit separately; only the nonexempt part enters income tax and contributions, and none enters TFR."
         }
       }
     },
@@ -6673,6 +9927,88 @@
             "review_id": "2026-12-23-ai-sanita-privata-aiop-aris-work-injury-pay"
           }
         }
+      },
+      "maternity": {
+        "integration_rate": "0.8",
+        "integration_whole_leave": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "46",
+            "section": "Art. 34(3)",
+            "quote": "compete l'80% dell'intera retribuzione."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:34:58Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Guarantee eighty percent of the current whole remuneration during compulsory maternity (including the equivalent Art. 28 substitution where eligible). Advance the statutory INPS amount and pay only the positive difference. The statutory-only reading would pay EUR 17.46 less for one A1 day with a EUR 1,000 prior monthly insured base."
+        }
+      },
+      "parental": {
+        "rate": "0.3",
+        "covers_unindemnified": true,
+        "of_monthly_pay": true,
+        "valid_from": "2020-10-09",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-case-di-cura-private-2020-10-08",
+              "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "published_on": "2020-10-08",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "46",
+            "section": "Art. 34(3)",
+            "quote": "compete il 30% dell'intera retribuzione;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:34:58Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          },
+          "transformation": "Guarantee thirty percent of a thirtieth of current whole monthly pay per approved calendar-equivalent Art. 32 leave day, including unindemnified days within the entitlement. No separate contractual cap or extra topped-up history is required. Enhanced INPS entitlement is never reduced. The prolonged disability leave is governed separately on p. 47."
+        }
+      },
+      "violence_maternity_floor": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-case-di-cura-private-2020-10-08",
+            "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "published_on": "2020-10-08",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "48",
+          "section": "Art. 34(6)",
+          "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo di maternità."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T10:34:58Z",
+          "verification_status": "unverified",
+          "effective_from": "2020-10-09"
+        },
+        "transformation": "Retain the statutory INPS benefit (90 working days), not a cut to the 80 percent contractual maternity target. The cross-reference guarantees at least that target on the current ordinary pay; the employer adds only a positive difference. Preserve seniority, ferie and thirteenth accruals as the next sentence states. Any agreed further thirty days on p. 49 are an unpaid family leave, not part of this benefit."
       }
     },
     "paid_training": {
@@ -6699,6 +10035,74 @@
           "verification_status": "unverified",
           "effective_from": "2020-10-09"
         }
+      }
+    },
+    "board_prices": {
+      "meal": {
+        "periods": [
+          {
+            "valid_from": "2020-10-09",
+            "valid_until": null,
+            "value": "1.55",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                  "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                  "kind": "associazione",
+                  "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                  "published_on": "2020-10-08",
+                  "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+                },
+                "page": "97",
+                "section": "Art. 68",
+                "quote": "il dipendente contribuisce con una somma pari a euro 1,55 per ogni pasto."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T09:59:39Z",
+                "verification_status": "unverified",
+                "effective_from": "2020-10-09"
+              },
+              "transformation": "Charge the worker for meals actually taken. This is a deduction from net, not a salary sacrifice or a voucher allowance."
+            }
+          }
+        ]
+      },
+      "lodging_month": {
+        "periods": [
+          {
+            "valid_from": "2020-10-09",
+            "valid_until": null,
+            "value": "46.48",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                  "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                  "kind": "associazione",
+                  "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                  "published_on": "2020-10-08",
+                  "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+                },
+                "page": "97",
+                "section": "Art. 68",
+                "quote": "il dipendente è tenuto ad un contributo di euro 46,48 mensili;"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T09:59:39Z",
+                "verification_status": "unverified",
+                "effective_from": "2020-10-09"
+              },
+              "transformation": "Charge each month of employer lodging from net. The clause gives no partial-month quota; where the employer has agreed a lower partial charge use the stated price, for example EUR 23.24 rather than EUR 46.48 for a half month."
+            }
+          }
+        ]
       }
     }
   },

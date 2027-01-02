@@ -45,6 +45,7 @@ from italian_payroll_engine.working_time.travel.rules import (
     band_hours,
     band_series,
     fixed_amount,
+    fuel_refund_parts,
     share_amount,
     short_mission,
 )
@@ -425,6 +426,20 @@ def _handle_travel_allowance(
         Handler result with the travel allowance item, its ledger entry, the
         base deltas and the ``travel_allowance`` decision.
     """
+    if event.fuel_mileage is not None:
+        gross, exempt, source = fuel_refund_parts(event, ctx.ccnl_travel)
+        decision = _expense_decision(
+            event, ctx, ("fuel_mileage", gross), gross - exempt, "fuel_mileage_refund"
+        )
+        return _refund(
+            event,
+            ctx,
+            gross,
+            exempt,
+            replace(
+                decision, rule="work_rules.travel_allowance.fuel_mileage", source=source
+            ),
+        )
     if event.documented_refund is not None:
         return _documented_refund(event, ctx, event.documented_refund)
     if event.mileage_reimbursement is not None:

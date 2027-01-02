@@ -56,7 +56,11 @@ _OVERTIME_KINDS = frozenset({
 
 
 def limit_notices(
-    event: OvertimeEvent, limits: AnnualLimits | None, *, patterned: bool = False
+    event: OvertimeEvent,
+    limits: AnnualLimits | None,
+    *,
+    patterned: bool = False,
+    vertical_workdays: frozenset[int] | None = None,
 ) -> tuple[CalculationIssue, ...]:
     """Return the notices of a yearly limit ``event`` passes.
 
@@ -64,6 +68,7 @@ def limit_notices(
         event: The overtime event.
         limits: The yearly limits of the CCNL, if it has any.
         patterned: Whether the worker has a vertical or mixed part time.
+        vertical_workdays: Scheduled weekdays of a stated vertical part time.
 
     Returns:
         A notice of the elastic or supplementary hours past the yearly hours
@@ -80,7 +85,40 @@ def limit_notices(
     if event.kind in {OvertimeKind.SUPPLEMENTARY, OvertimeKind.SUPPLEMENTARY_NIGHT}:
         hours, share = limits.supplementary_hours, limits.supplementary_share
         return _yearly(event, limits, hours, share)
+    if vertical_workdays is not None and limits.vertical_overtime is not None:
+        return _vertical_notices(event, limits, vertical_workdays)
     return _overtime(event, limits)
+
+
+def _vertical_notices(
+    event: OvertimeEvent, limits: AnnualLimits, days: frozenset[int]
+) -> tuple[CalculationIssue, ...]:
+    """Check the narrower calendar cap and scheduled days, without cutting pay.
+
+    Returns:
+        Any exceeded-hours or out-of-pattern notice on overtime proper.
+    """
+    rule = limits.vertical_overtime
+    if rule is None or event.kind not in _OVERTIME_KINDS:
+        return ()
+    vertical = limits.model_copy(
+        update={
+            "overtime_hours": rule.hours,
+            "consent_hours": None,
+            "provenance": rule.provenance,
+        }
+    )
+    notices = _overtime(event, vertical)
+    if event.event_date.weekday() in days:
+        return notices
+    return (
+        *notices,
+        *_notice(
+            "vertical_overtime_outside_schedule",
+            "vertical part-time overtime outside a scheduled workday; paid as worked",
+            vertical,
+        ),
+    )
 
 
 def _overtime(

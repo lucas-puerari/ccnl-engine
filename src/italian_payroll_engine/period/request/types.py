@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.attendance.models import AnnualAttendance
 from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
 from italian_payroll_engine.contribution.exemption.inputs import (
     ContributionExemption as Exemption,
@@ -65,6 +66,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("earlier_ordinary_hours", request.earlier_ordinary_hours, tuple, True),
         ("paid_into_fund_before", request.paid_into_fund_before, bool, True),
         ("paid_holiday_days", request.paid_holiday_days, PaidHolidayDays, True),
+        ("annual_attendance", request.annual_attendance, AnnualAttendance, True),
         ("hourly_pay_elements", request.hourly_pay_elements, Decimal, True),
         ("holidays_as_permit", request.holidays_as_permit, tuple, False),
         ("weekly_rest_days", request.weekly_rest_days, frozenset, True),

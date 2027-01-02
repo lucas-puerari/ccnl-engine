@@ -13,6 +13,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from datetime import date
 
     from italian_payroll_engine.compensation.models import CCNLParameters
@@ -45,6 +46,7 @@ def add_daily_presence(
     week_days: int | None = None,
     duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None,
     level: str | None = None,
+    qualifying_days: Mapping[str, Decimal] | None = None,
 ) -> MonthlyPayChain:
     """Add actual daily earnings to an already-prorated regular pay chain.
 
@@ -74,7 +76,14 @@ def add_daily_presence(
                 raise InvalidInputError(msg, feature="presence_allowances")
             groups.add(group)
         days = {"work": work_days, "site": site_days, "eligible": eligible_days}
-        paid = _paid_fraction(rule, as_of, days[rule.day_kind], ferie_days, duty_days)
+        paid = _paid_fraction(
+            rule,
+            as_of,
+            days.get(rule.day_kind),
+            ferie_days,
+            duty_days,
+            qualifying_days,
+        )
         if paid is None:
             continue
         allowance = Allowance(
@@ -115,6 +124,7 @@ def _paid_fraction(
     days: int | None,
     ferie_days: Decimal,
     duty_days: tuple[tuple[Decimal, Decimal], ...] | None,
+    qualifying_days: Mapping[str, Decimal] | None = None,
 ) -> Decimal | None:
     """Choose ordinary attendance or the employer-certified desk-day shares.
 
@@ -123,6 +133,8 @@ def _paid_fraction(
     """
     if rule.duty_floor is not None:
         return _duty_share(rule, duty_days)
+    if rule.day_kind == "declared":
+        return (qualifying_days or {}).get(rule.code)
     return _paid_days(rule, day, days, ferie_days)
 
 

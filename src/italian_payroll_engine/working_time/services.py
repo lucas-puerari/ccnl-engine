@@ -142,7 +142,12 @@ def _overtime(
     issues = overtime_issues(event, rate) + missing
     notices = exception_notices(event, rate, bands)
     notices += role_exclusion_notices(event, rate, bands)
-    notices += limit_notices(event, bands.annual_limits, patterned=bands.patterned)
+    notices += limit_notices(
+        event,
+        bands.annual_limits,
+        patterned=bands.patterned,
+        vertical_workdays=bands.vertical_workdays,
+    )
     notices += rest_day_notices(event, rate, bands)
     own = None if rate.band is None else rate.band.tfr
     return WorkResolution(

@@ -34,6 +34,9 @@ def test_notice_at_withdrawal_from_completed_apprenticeship() -> None:
     assert due.inputs["notice_last_day"] == "2026-04-15"
     assert due.inputs["unworked_days"] == "15"
     assert due.amount == Decimal("715.38")
+    (tfr,) = (d for d in result.decisions if d.capability == "tfr")
+    # Art. 73: March 1,320.71, three thirteenth accruals 330.18, notice 715.38.
+    assert tfr.inputs["base"] == Decimal("2366.27")
 
 
 @pytest.mark.parametrize(

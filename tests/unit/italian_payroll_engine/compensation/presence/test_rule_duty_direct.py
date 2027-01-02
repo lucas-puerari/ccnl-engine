@@ -16,6 +16,7 @@ from italian_payroll_engine.agreement.validity.rules import (
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.allowance.duration.rules import DutyIncrease
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.presence.inputs import validate_qualifying_days
 from italian_payroll_engine.compensation.presence.rules import (
     _duty_share,
     _eligible,
@@ -103,6 +104,38 @@ def test_rate_must_apply_on_the_day() -> None:
     rule = _rule(rate=rate)
     assert _eligible(rule, frozenset(), date(2024, 12, 31), "4") is False
     assert _eligible(rule, frozenset(), date(2025, 1, 1), "4") is True
+
+
+def test_declared_fractions_do_not_fall_back_to_ordinary_attendance() -> None:
+    """Unknown and zero declared days differ; fractional quantities are preserved."""
+    rule = _rule(day_kind="declared")
+    assert _paid_fraction(rule, _DAY, 3, 2, Decimal(1), None) is None
+    assert (
+        _paid_fraction(rule, _DAY, 3, 2, Decimal(1), None, {"other": Decimal(1)})
+        is None
+    )
+    for days in (Decimal(0), Decimal("1.5")):
+        assert (
+            _paid_fraction(rule, _DAY, 3, 2, Decimal(1), None, {rule.code: days})
+            == days
+        )
+
+
+@pytest.mark.parametrize("value", [("code",), {"code": Decimal("31.01")}, {"code": -1}])
+def test_qualifying_days_reject_invalid_facts(value: object) -> None:
+    """An invalid mapping or day quantity is not taken as zero attendance."""
+    with pytest.raises(InvalidInputError, match="qualifying_presence_days"):
+        validate_qualifying_days(value, owner="PeriodFacts")
+
+
+def test_qualifying_days_accept_unknown_and_certified_fractions() -> None:
+    """There is no unknown-to-zero conversion and both endpoints are valid."""
+    for value in (
+        None,
+        {},
+        {"one": Decimal(0), "two": Decimal(31), "three": Decimal("0.5")},
+    ):
+        validate_qualifying_days(value, owner="PeriodFacts")
 
 
 def test_fraction_selects_duty_and_ordinary_days() -> None:

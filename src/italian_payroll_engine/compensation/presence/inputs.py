@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from decimal import Decimal
 
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.validators import reject, require_decimal, require_str
 
 _LONGEST_MONTH = 31
 
@@ -48,6 +50,29 @@ def validate_duty_days(
             msg,
             field=f"{owner}.cash_duty_days",
             feature="presence_allowances",
+        )
+
+
+def validate_qualifying_days(days: object, *, owner: str) -> None:
+    """Check the employer-certified monthly share for each allowance code."""
+    if days is None:
+        return
+    path, feature = f"{owner}.qualifying_presence_days", "presence_allowances"
+    if not isinstance(days, Mapping):
+        reject(
+            path,
+            "a mapping of allowance codes to qualifying days",
+            days,
+            feature=feature,
+        )
+    for code, count in days.items():
+        require_str(code, path, feature=feature)
+        require_decimal(
+            count,
+            f"{path}.{code}",
+            feature=feature,
+            minimum=Decimal(0),
+            maximum=Decimal(_LONGEST_MONTH),
         )
 
 

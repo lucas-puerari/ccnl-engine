@@ -17,6 +17,7 @@ from italian_payroll_engine.apprenticeship.completion.rules import (
 from italian_payroll_engine.calendar.services import advance_schedules
 from italian_payroll_engine.catalog.services import resolve_ccnl
 from italian_payroll_engine.compensation.duties.rules import split_month
+from italian_payroll_engine.compensation.entry.profiles import with_entry_profile
 from italian_payroll_engine.compensation.entry.term.rules import on_term_level
 from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
 from italian_payroll_engine.compensation.hourly.services import upcoming_percentages
@@ -180,7 +181,8 @@ def build_context(
     Returns:
         The run context.
     """
-    request = on_term_level(request, resolve_ccnl(repo, request.ccnl_id))
+    ccnl = resolve_ccnl(repo, request.ccnl_id)
+    request = on_term_level(with_entry_profile(request, ccnl), ccnl)
     request, defaulted_subsector = with_level_material(request, repo)
     contract = with_premiums(load_contract(request, repo), request, repo)
     request, public_regime_notice = with_public_regime(request, contract.ccnl.meta)
@@ -234,8 +236,9 @@ def build_context(
         worker_category,
         repo,
     )
-    basis = proration.hourly
-    regular_chain = chain if basis is None else basis.recurring(chain)
+    regular_chain = (
+        chain if proration.hourly is None else proration.hourly.recurring(chain)
+    )
     upcoming_gross = upcoming_recurring_gross(
         regular_chain,
         withholding.upcoming,
@@ -250,7 +253,7 @@ def build_context(
         ),
     )
     accrual = run_accrual(request, contract.ccnl, competence)
-    if basis is not None:
+    if proration.hourly is not None:
         upcoming_gross += upcoming_percentages(
             contract.ccnl,
             chain,
@@ -292,6 +295,7 @@ def build_context(
             week_days=request.full_time_week_days,
             duty_days=request.cash_duty_days,
             level=contract.level.code,
+            qualifying_days=request.qualifying_presence_days,
         )
     return with_outcomes(
         _remember_completion(
