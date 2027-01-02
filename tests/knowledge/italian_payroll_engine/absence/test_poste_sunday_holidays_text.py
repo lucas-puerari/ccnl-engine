@@ -40,6 +40,7 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
     Weekday,
+    WeeklyHours,
     WorkerCategory,
 )
 
@@ -53,6 +54,7 @@ def _gross(
     month: int,
     swapped: tuple[str, ...] = (),
     rest: Weekday = Weekday.SUNDAY,
+    week: int = 36,
 ) -> Decimal:
     return (
         PayrollEngine
@@ -72,6 +74,8 @@ def _gross(
                     pension_fund=NoPensionFund(),
                     tfr_treasury_fund=False,
                     weekly_rest_day=rest,
+                    weekly_hours=WeeklyHours(Decimal(week)),
+                    full_time_weekly_hours=WeeklyHours(Decimal(36)),
                     category=WorkerCategory.IMPIEGATO,
                 ),
                 employer=EmployerProfile(headcount=Headcount(20)),
@@ -113,3 +117,8 @@ def test_a_holiday_of_the_law_is_not_swapped() -> None:
     """25 April 2027 stays paid by L. 260/1949 art. 5."""
     with pytest.raises(InvalidInputError, match="04-25"):
         _gross(2027, 4, ("04-25",))
+
+
+def test_the_holiday_of_a_part_time_worker() -> None:
+    """Dichiarazione a verbale, p. 102: 978.71 and a 26th of it, 37.64."""
+    assert _gross(2027, 8, week=18) == Decimal("1016.35")

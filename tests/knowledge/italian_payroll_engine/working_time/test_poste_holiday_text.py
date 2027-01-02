@@ -22,7 +22,11 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.events import HolidayWorkEvent, HolidayWorkKind
+from italian_payroll_engine.events import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    NightShiftEvent,
+)
 from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 pytestmark = pytest.mark.census("poste-italiane-k700")
@@ -76,3 +80,31 @@ def test_the_premium_of_the_day(
     assert amount(result, "_evt0") == Decimal(premium)
     named = any(i.code == "supplement_hours_not_posted" for i in result.issues)
     assert named is (kind is _K.HOLIDAY)
+
+
+@pytest.mark.parametrize(
+    ("level", "premium"),
+    [
+        ("F", "33.80"),
+        ("E", "33.94"),
+        ("D", "33.96"),
+        ("C", "33.94"),
+        ("B", "35.23"),
+        ("A2", "34.32"),
+        ("A1", "34.53"),
+    ],
+)
+def test_six_hours_of_the_night(level: str, premium: str) -> None:
+    """Art. 74, Lavoro notturno: 1/6 of the day an hour, the rate of annex 11.
+
+    Art. 31, p. 87: the hours between 21 and 7.  E: 1,732.80 / 156 x 6 x 50.92%.
+    """
+    event = NightShiftEvent(date(2026, 12, 15), hours=Decimal(6))
+    result = run(
+        "regular",
+        12,
+        ccnl="poste-italiane-k700",
+        events=(event,),
+        employment={"level_code": level},
+    )
+    assert amount(result, "_evt0") == Decimal(premium)

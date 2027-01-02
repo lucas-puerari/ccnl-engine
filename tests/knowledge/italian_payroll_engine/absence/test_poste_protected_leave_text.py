@@ -1,0 +1,155 @@
+"""Poste arts. 22, 24, 35, 42 and 43: sickness limits and protected leave.
+
+Art. 43 IX B.1, p. 119: "un'indennità pari all'80% della retribuzione per due
+mesi di congedo fruiti entro il sesto anno".  Level C, September 2026, on
+1,957.42 x 14 / 12 = 2,283.66: 685.10 from INPS (30%) and 1,141.83 from the
+company; 570.91 with 45 of the 60 days used.  Art. 35 F II, p. 95: two months
+more for the victims of violence "pari al 50%": 978.71.  Art. 42 II, p. 115:
+150 hours of study in two years.
+
+Art. 24, p. 70: an apprentice is paid for a third of the apprenticeship, 365
+days of 36 months: ill from 1 September 2025, August 2026 is paid, September
+is not.  Art. 22 XIII, p. 58: a fixed term for a fifth of the contract: of 306
+days, 61: ill from 1 July 2026, paid until 30 August, 25 of the 26 days of
+August, 1,833.09.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
+    DisabilityPermitEvent,
+    ExtraordinaryLeaveEvent,
+    GenderViolenceLeaveEvent,
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+    SicknessEpisode,
+    StudyPermitEvent,
+)
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    FixedTerm,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
+
+pytestmark = pytest.mark.census("poste-italiane-k700")
+
+_AGREEMENT = "poste-italiane-k700"
+_WORKER = {"level_code": "C", "category": WorkerCategory.IMPIEGATO}
+_FIRST = date(2026, 9, 1)
+_LAST = date(2026, 9, 30)
+
+
+@pytest.mark.parametrize(
+    ("used", "company"),
+    [(0, "1141.83"), (45, "570.91"), (60, None)],
+    ids=["first-month", "fifteen-days-left", "used"],
+)
+def test_the_month_at_eighty_per_cent(used: int, company: str | None) -> None:
+    """Art. 43 IX B.1: the company adds 50% to the 30% of INPS."""
+    leave = ParentalLeaveEvent(
+        _FIRST,
+        _LAST,
+        date(2024, 5, 1),
+        ParentalLeaveTaken(own_days=60, enhanced_days=60, shared_days=60),
+        topped_up_days_before=used,
+    )
+    result = run("regular", 9, ccnl=_AGREEMENT, events=(leave,), employment=_WORKER)
+    assert amount(result, "_evt0_inps") == Decimal("685.10")
+    added = [i.amount for i in result.pay_items if i.item_id.endswith("_evt0_intg")]
+    assert added == ([] if company is None else [Decimal(company)])
+
+
+def test_a_month_more_for_a_victim_of_violence() -> None:
+    """Art. 35 F II: after the 90 days of the law, half of the month."""
+    month = (_FIRST + timedelta(days=i) for i in range(30))
+    leave = GenderViolenceLeaveEvent(
+        days=tuple(d for d in month if d.weekday() < 5), days_taken_before=Decimal(90)
+    )
+    result = run("regular", 9, ccnl=_AGREEMENT, events=(leave,), employment=_WORKER)
+    assert result.paid_gross == Decimal("978.71")
+
+
+def test_the_hours_of_study() -> None:
+    """Art. 42 II: seven hours paid with the month, refused past 150."""
+
+    def _paid(before: int) -> Decimal:
+        hours = StudyPermitEvent(
+            event_date=_FIRST,
+            kind="right_to_study",
+            hours=Decimal(7),
+            hours_taken_before=Decimal(before),
+        )
+        return run(
+            "regular", 9, ccnl=_AGREEMENT, events=(hours,), employment=_WORKER
+        ).paid_gross
+
+    assert _paid(143) == Decimal("1957.42")
+    with pytest.raises(InvalidInputError, match="6 left of the 150"):
+        _paid(144)
+
+
+@pytest.mark.parametrize(
+    ("month", "paid"), [(8, "1556.40"), (9, "0.00")], ids=["august", "september"]
+)
+def test_the_sickness_of_an_apprentice(month: int, paid: str) -> None:
+    """Art. 24, Trattamento normativo c. II: 365 days of pay in 36 months."""
+    result = run(
+        "regular",
+        month,
+        hired=date(2024, 11, 1),
+        ccnl=_AGREEMENT,
+        events=(SicknessEpisode("s", date(2025, 9, 1), _LAST),),
+        employment={
+            "level_code": "E",
+            "category": WorkerCategory.IMPIEGATO,
+            "contract_type": Apprentice(months_elapsed=22),
+        },
+    )
+    assert result.paid_gross == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("month", "paid"), [(8, "1833.09"), (9, "0.00")], ids=["august", "september"]
+)
+def test_the_sickness_of_a_fixed_term(month: int, paid: str) -> None:
+    """Art. 22 XIII: 61 of the 306 days of the contract."""
+    result = run(
+        "regular",
+        month,
+        hired=date(2026, 3, 1),
+        ccnl=_AGREEMENT,
+        events=(SicknessEpisode("s", date(2026, 7, 1), _LAST),),
+        employment={
+            **_WORKER,
+            "contract_type": FixedTerm(
+                planned_months=10, term_ends_on=date(2026, 12, 31)
+            ),
+        },
+    )
+    assert result.paid_gross == Decimal(paid)
+
+
+def test_a_day_for_a_worker_with_a_disability() -> None:
+    """Art. 44, p. 122: the permits of L. 104/1992 art. 33, a 26th paid by INPS."""
+    permit = DisabilityPermitEvent(days=(date(2026, 9, 9),))
+    result = run("regular", 9, ccnl=_AGREEMENT, events=(permit,), employment=_WORKER)
+    assert amount(result, "_evt0_abs") == Decimal("75.29")
+    assert amount(result, "_evt0_inps") == Decimal("75.29")
+
+
+def test_the_leave_for_a_disabled_relative() -> None:
+    """Art. 35 B, p. 93: "un'indennità corrispondente all'ultima retribuzione".
+
+    With the twelfths, 2,283.66 x 12 / 365 x 30 days = 2,252.37 (D.Lgs.
+    151/2001 art. 42 c. 5-ter).
+    """
+    leave = ExtraordinaryLeaveEvent(_FIRST, _LAST)
+    result = run("regular", 9, ccnl=_AGREEMENT, events=(leave,), employment=_WORKER)
+    assert result.paid_gross == Decimal("2252.37")

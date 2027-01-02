@@ -1463,6 +1463,306 @@
         },
         "transformation": "Whole hours; half an hour or more counts as one. Listed in art. 78."
       }
+    },
+    "health_funds": [
+      {
+        "code": "poste_vita",
+        "description": "Fondo di Assistenza Sanitaria Integrativa, piano Base",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "17.60"
+              }
+            ]
+          }
+        },
+        "permanent_only": true,
+        "apprentices_permanent": true,
+        "excludes_probation": true,
+        "solidarity_rate": "0.1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "149",
+            "section": "Art. 79 B VI",
+            "quote": "a carico dell'Azienda ed è pari ad euro mensili 17,60 pro capite"
+          },
+          "transformation": "For the permanent staff and the apprentices after the probation (c. III), due in the months of absence too (annex 21, p. 243). The 10% solidarity contribution is that of the law."
+        }
+      },
+      {
+        "code": "poste_vita_plus",
+        "description": "Piano Plus del lavoratore",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "10.25"
+              }
+            ]
+          }
+        },
+        "opt_in_from": "2024-07-23",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "210",
+            "section": "Annex 21",
+            "quote": "pari a € 10,25 mensili"
+          },
+          "transformation": "Withheld from the worker who chooses it."
+        }
+      },
+      {
+        "code": "poste_vita_famiglia_base",
+        "description": "Estensione al nucleo familiare, pacchetto Base",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "26.40"
+              }
+            ]
+          }
+        },
+        "opt_in_from": "2024-07-23",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "210",
+            "section": "Annex 21",
+            "quote": "a) € 26,40 mensili se opta per il pacchetto “Base”"
+          },
+          "transformation": "Withheld from the worker who chooses it, besides the plan chosen for himself."
+        }
+      },
+      {
+        "code": "poste_vita_famiglia_plus",
+        "description": "Estensione al nucleo familiare, pacchetto Plus",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "41.77"
+              }
+            ]
+          }
+        },
+        "opt_in_from": "2024-07-23",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "210",
+            "section": "Annex 21",
+            "quote": "b) € 41,77 mensili se opta per il pacchetto “Plus”"
+          },
+          "transformation": "Withheld from the worker who chooses it, besides the plan chosen for himself."
+        }
+      }
+    ],
+    "employer_funds": [
+      {
+        "code": "FONDOPOSTE",
+        "description": "Fondoposte",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-23",
+              "valid_until": "2026-09-01",
+              "value": "0.023"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "0.025"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-23",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "185",
+            "section": "Allegato 14",
+            "quote": "nella misura del 2,5% della retribuzione assunta a base della determinazione del TFR."
+          },
+          "transformation": "2.3% until August 2026 and 2.5% from September 2026, for the members of the fund; the worker pays at least the 1% of the information note of Fondoposte of 27 March 2026."
+        }
+      }
+    ],
+    "meal_benefit_daily": {
+      "periods": [
+        {
+          "valid_from": "2024-07-23",
+          "valid_until": "2025-09-01",
+          "value": "5.84",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "152",
+              "section": "Art. 85 c. I",
+              "quote": "settembre 2026 fino a 6,70 euro"
+            },
+            "transformation": "The ticket of a day of more than seven hours with a break between 12 and 15, and of the h 24 centres (c. II). The caller states only those days: the ticket of the other staff (c. III: 4.34, 4.80, 5.20 and 5.60) is not encoded."
+          }
+        },
+        {
+          "valid_from": "2025-09-01",
+          "valid_until": "2026-09-01",
+          "value": "6.30",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "152",
+              "section": "Art. 85 c. I",
+              "quote": "settembre 2026 fino a 6,70 euro"
+            },
+            "transformation": "The ticket of a day of more than seven hours with a break between 12 and 15, and of the h 24 centres (c. II). The caller states only those days: the ticket of the other staff (c. III: 4.34, 4.80, 5.20 and 5.60) is not encoded."
+          }
+        },
+        {
+          "valid_from": "2026-09-01",
+          "valid_until": "2027-09-01",
+          "value": "6.70",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "152",
+              "section": "Art. 85 c. I",
+              "quote": "settembre 2026 fino a 6,70 euro"
+            },
+            "transformation": "The ticket of a day of more than seven hours with a break between 12 and 15, and of the h 24 centres (c. II). The caller states only those days: the ticket of the other staff (c. III: 4.34, 4.80, 5.20 and 5.60) is not encoded."
+          }
+        },
+        {
+          "valid_from": "2027-09-01",
+          "valid_until": null,
+          "value": "7.10",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "152",
+              "section": "Art. 85 c. I",
+              "quote": "settembre 2026 fino a 6,70 euro"
+            },
+            "transformation": "The ticket of a day of more than seven hours with a break between 12 and 15, and of the h 24 centres (c. II). The caller states only those days: the ticket of the other staff (c. III: 4.34, 4.80, 5.20 and 5.60) is not encoded."
+          }
+        }
+      ]
     }
   },
   "apprenticeship": [
@@ -3159,7 +3459,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "ac5094831f22527f61ad01e618851e7646bde68003e62cbd05ca032d96f44529",
+    "source_hash": "663ac794ec57ad4652005d47db1e07bed365c8cca77093ea74ef83c7d205575a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3346,6 +3646,179 @@
             }
           },
           "premium_on_actual_pay": true
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "67",
+              "section": "Art. 23 XI",
+              "quote": "Il lavoro supplementare è retribuito con una maggiorazione della retribuzione oraria globale di fatto"
+            },
+            "transformation": "15% of the retribuzione oraria globale di fatto, the effect on the indirect and deferred pay included."
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Clausola elastica, ore spostate",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "64",
+              "section": "Art. 23 IX",
+              "quote": "istituti retributivi indiretti e differiti, pari al 15%"
+            },
+            "transformation": "15%, all effects included, on hours already in the monthly pay."
+          },
+          "hour_paid": false
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Clausola elastica, ore in più",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "64",
+              "section": "Art. 23 IX",
+              "quote": "istituti retributivi indiretti e differiti, pari al 15%"
+            },
+            "transformation": "The hour and 15%, all effects included."
+          }
+        },
+        {
+          "code": "OT_ELASTICA_SPECIALE",
+          "description": "Clausola elastica speciale, ore in più",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.08"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "66",
+              "section": "Art. 23 X",
+              "quote": "maggiorazione pari all'8% della retribuzione globale di fatto"
+            },
+            "transformation": "The hour and 8%, all effects included."
+          },
+          "role": "clausola_elastica_speciale"
+        },
+        {
+          "code": "OT_PLURISETTIMANALE",
+          "description": "Orario plurisettimanale, ore oltre le 36",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "84",
+              "section": "Art. 30 III 3",
+              "quote": "Per le ore prestate oltre l'orario contrattuale è corrisposta una maggiorazione del 10%"
+            },
+            "transformation": "10% in the long weeks, the hour being rested in the short ones. DECLARED READING: the article names no base, so the hour is that of the overtime, with the ratei of the 13th and 14th."
+          },
+          "hour_paid": false
         }
       ],
       "hourly_base_provenance": {
@@ -5806,6 +6279,25 @@
             "review_id": "2026-12-24-ai-poste-italiane-k700-contract-week"
           }
         }
+      },
+      "hourly_variants": {
+        "part_time_monthly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "67",
+            "section": "Art. 23 c. XI",
+            "quote": "comprensiva dell'incidenza sugli istituti retributivi indiretti e differiti, pari al 15%"
+          },
+          "transformation": "The premium of a part-time worker already holds the effect on the 13th and 14th, so the hour does not."
+        }
       }
     },
     "absence_rules": {
@@ -6028,7 +6520,27 @@
             "serious_comporto_days": 730,
             "serious_full_pay_days": 730
           }
-        ]
+        ],
+        "fixed_term_comporto_share": {
+          "divisor": 5,
+          "minimum_days": 1,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "58",
+              "section": "Art. 22 c. XIII",
+              "quote": "nella misura pari ad 1/5 della durata del contratto"
+            },
+            "transformation": "A fifth of the days of the contract. The two fifths of a serious illness are not encoded."
+          }
+        }
       },
       "provenance": {
         "status": "derived",
@@ -6169,7 +6681,7 @@
       "starts": "first_or_sixteenth",
       "tfr_base": false,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-poste-italiane-2024",
@@ -6182,17 +6694,9 @@
           "section": "Art. 83 - Preavviso",
           "quote": "I termini di detto preavviso sono stabiliti come segue:\n anni di servizio   mesi di preavviso\n fino a 5    2\n oltre 5 e fino a 10   3\n oltre 10   4\nII. In caso di dimissioni i termini di preavviso sono ridotti alla metà.\nIII. I termini di preavviso decorrono dall’1 o dal 16 di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands halve the dismissal ones (c. II): one month, one month and 15 days (half of three months, the notice running from the 1st or the 16th, c. III), two months; they tell a resignation notice worked in full from one the worker owes. A start day the text does not set is read as the day after the notice. C. IV pays 'l'importo della retribuzione per il periodo di mancato preavviso' and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and the 14th are such pay. Art. 78 (pp. 147-148) lists the items useful for the TFR, without the indemnity: tfr_base false read from that list.",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T12:51:22Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T12:51:22Z",
-          "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice"
-        }
-      }
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands halve the dismissal ones (c. II): one month, one month and 15 days (half of three months, the notice running from the 1st or the 16th, c. III), two months; they tell a resignation notice worked in full from one the worker owes. A start day the text does not set is read as the day after the notice. C. IV pays 'l'importo della retribuzione per il periodo di mancato preavviso' and does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and the 14th are such pay. Art. 78 (pp. 147-148) lists the items useful for the TFR, without the indemnity: tfr_base false read from that list. Art. 24, Preavviso c. I (p. 71): 15 days of notice at the end of the training of an apprentice."
+      },
+      "apprentice_end_days": 15
     },
     "parental_hourly": {
       "provenance": {
@@ -7281,6 +7785,47 @@
             "review_id": "2026-12-11-ai-poste-maternity-injury"
           }
         }
+      },
+      "parental": {
+        "rate": "0.8",
+        "max_days": 60,
+        "only_standard_rate": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "119",
+            "section": "Art. 43 c. IX B.1",
+            "quote": "un'indennità pari all'80% della retribuzione per due mesi di congedo fruiti entro il sesto anno di vita del bambino"
+          },
+          "transformation": "The company brings to 80% two months that INPS pays 30%. The caller checks the age of the child."
+        }
+      },
+      "gender_violence": {
+        "employer_months": 2,
+        "employer_rate": "0.5",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "95",
+            "section": "Art. 35 F c. II",
+            "quote": "pari al 50% della retribuzione globale di fatto in godimento al mese precedente"
+          },
+          "transformation": "Two months more than the three of the law, at half pay."
+        }
       }
     },
     "supplement_tfr": {
@@ -7327,6 +7872,301 @@
           "transformation": "30 days on a six-day week, 25 on five, whatever the service. The 14 hours and 24 minutes of personal leave of the same workers (12 hours on six days) are not encoded: they lapse on 31 March and are never paid."
         }
       }
-    ]
+    ],
+    "standby_rules": {
+      "in_tfr_base": false,
+      "call_fee": {
+        "periods": [
+          {
+            "valid_from": "2024-07-23",
+            "valid_until": null,
+            "value": "0"
+          }
+        ]
+      },
+      "bands": [
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "rates": {
+            "worked_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-07-23",
+                  "valid_until": null,
+                  "value": "15.49"
+                }
+              ]
+            },
+            "rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-07-23",
+                  "valid_until": null,
+                  "value": "20.66"
+                }
+              ]
+            },
+            "holiday": {
+              "periods": [
+                {
+                  "valid_from": "2024-07-23",
+                  "valid_until": null,
+                  "value": "20.66"
+                }
+              ]
+            },
+            "week": {
+              "periods": [
+                {
+                  "valid_from": "2024-07-23",
+                  "valid_until": null,
+                  "value": "98.11"
+                }
+              ]
+            },
+            "week_holiday": {
+              "periods": [
+                {
+                  "valid_from": "2024-07-23",
+                  "valid_until": null,
+                  "value": "103.28"
+                }
+              ]
+            },
+            "week_holiday_rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-07-23",
+                  "valid_until": null,
+                  "value": "123.94"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "89",
+          "section": "Art. 33 c. IV a",
+          "quote": "un compenso di 20,66 euro per la reperibilità prestata per le giornate di sabato, domenica"
+        },
+        "transformation": "15.49 on the other days. The week is the sum of its days: 5 x 15.49 + 20.66 for six days, 20.66 more for each further day at the higher price. The article sets no fee for a call: the work is overtime. Not listed in art. 78, so out of the TFR."
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2024-07-23",
+            "valid_until": "2024-09-01",
+            "value": "0.008"
+          },
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": "2025-09-01",
+            "value": "0.009"
+          },
+          {
+            "valid_from": "2025-09-01",
+            "valid_until": null,
+            "value": "0.01"
+          }
+        ]
+      },
+      "allowances": [
+        "CONTINGENZA"
+      ],
+      "payments": 13,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "35",
+          "section": "Art. 11 V",
+          "quote": "tabellare più indennità di contingenza calcolata su 13 mensilità"
+        },
+        "transformation": "0.80% until August 2024, 0.90% from September 2024 and 1% from September 2025, on thirteen payments: the least a union may ask."
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 2,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "115",
+            "section": "Art. 42 II",
+            "quote": "nella misura massima di 150 ore biennali"
+          },
+          "transformation": "Value as printed."
+        }
+      }
+    },
+    "probation_exit": {
+      "longest_months": 6,
+      "longest_days_by_level": {
+        "F": 45,
+        "E": 92,
+        "D": 92,
+        "C": 92,
+        "B": 92
+      },
+      "dismissal_only": true,
+      "first_months": 1,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "45",
+          "section": "Art. 19 VIII",
+          "quote": "viene corrisposta al dipendente la retribuzione fino alla metà o"
+        },
+        "transformation": "A dismissal in the trial pays the whole half of the month; level F has a trial of 45 days, E to B three months (92 days), A six. In the first month the days served are paid."
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "F",
+          "E",
+          "D",
+          "C",
+          "B",
+          "A2",
+          "A1"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "130",
+            "section": "Art. 54 II",
+            "quote": "multa non superiore a quattro ore di retribuzione"
+          },
+          "transformation": "At most four hours of pay."
+        }
+      }
+    ],
+    "higher_duties": {
+      "minimum_allowances": [
+        "CONTINGENZA",
+        "IND_FUNZIONE_A2",
+        "IND_FUNZIONE_A1"
+      ],
+      "passage_terms": {
+        "default": {
+          "months": 3,
+          "within_months": 3
+        },
+        "A2": {
+          "months": 6,
+          "within_months": 6
+        },
+        "A1": {
+          "months": 6,
+          "within_months": 6
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "53",
+          "section": "Art. 20",
+          "quote": "lavoratore il trattamento economico corrispondente alla mansione superiore svolta"
+        },
+        "transformation": "The pay of the higher level, contingenza and indennità di funzione included; the level is acquired after three months, six for the quadri (art. 21 c. X, p. 55)."
+      }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "cumulation": {
+        "window_years": 3,
+        "qualifying_kinds": [
+          "certified_listed_grave_pathology",
+          "certified_l68_99_disability",
+          "certified_related_life_saving_therapy"
+        ],
+        "reset_after_days": null,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 365,
+            "comporto_days": 365,
+            "serious_comporto_days": 730,
+            "serious_full_pay_days": 730
+          }
+        ]
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "70",
+          "section": "Art. 24, Trattamento normativo c. II",
+          "quote": "ad 1/3 della durata originaria del contratto di apprendistato"
+        },
+        "transformation": "A third of the 36 months of the agreement is 365 days, two thirds are 730 for the illnesses of art. 41 c. II. A shorter apprenticeship has fewer days: not encoded."
+      }
+    }
   }
 }

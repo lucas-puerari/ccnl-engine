@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 43 su 157 |
+| **Clausole con risposta** | 133 su 157 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -74,10 +74,10 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 22 clausole, 17 calcolate"
+??? note "Paga base: 22 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Compenso per formazione | Art. 59 | non ancora calcolata |
+    | Compenso per formazione | Art. 59 | non cambia la busta paga |
     | Elementi retributivi fissi | Allegato 12 | calcolata |
     | Elementi retributivi fissi (4 clausole) | Art. 21 VIII | calcolata |
     | Elementi retributivi fissi | Art. 71 | calcolata |
@@ -87,117 +87,117 @@ La data di scadenza non è nei dati di questa pagina.
     | Elementi retributivi fissi | Art. 76 | calcolata |
     | Elementi retributivi fissi | Art. 76 II | calcolata |
     | Elementi retributivi fissi | Art. 77 | calcolata |
-    | Minimo tabellare (2 clausole) | Allegato 9 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 19 VIII | non ancora calcolata |
-    | Minimo tabellare | Art. 20 | non ancora calcolata |
-    | Minimo tabellare | Art. 21 X | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Allegato 9 | calcolata |
+    | Minimo tabellare | Art. 19 VIII | calcolata |
+    | Minimo tabellare | Art. 20 | calcolata |
+    | Minimo tabellare | Art. 21 X | calcolata |
     | Minimo tabellare | Art. 29 II | calcolata |
     | Minimo tabellare | Art. 30 III 6 | non ancora calcolata |
-    | Minimo tabellare | Art. 63 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 65 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 63 | calcolata |
+    | Minimo tabellare | Art. 65 | calcolata |
 
-??? note "Inquadramento e apprendistato: 8 clausole, 3 calcolate"
+??? note "Inquadramento e apprendistato: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | Allegato 1 | calcolata |
-    | Categoria di inquadramento (2 clausole) | Allegato 1 | non ancora calcolata |
+    | Categoria di inquadramento (2 clausole) | Allegato 1 | non cambia la busta paga |
     | Categoria di inquadramento | Art. 20 | calcolata |
-    | Categoria di inquadramento (2 clausole) | Art. 20 | non ancora calcolata |
-    | Categoria di inquadramento | Art. 24 Inquadramento I | calcolata, lettura da confermare |
-    | Periodo di prova | Art. 19 V | non ancora calcolata |
+    | Categoria di inquadramento (2 clausole) | Art. 20 | non cambia la busta paga |
+    | Categoria di inquadramento | Art. 24 Inquadramento I | calcolata |
+    | Periodo di prova | Art. 19 V | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 4 clausole, 2 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio commerciale | Art. 70 | non ancora calcolata |
-    | Premio di risultato | Art. 69 | non ancora calcolata |
+    | Premio di risultato | Art. 69 | calcolata |
     | Quattordicesima | Art. 68 | calcolata |
-    | Tredicesima | Art. 67 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 67 | calcolata |
 
-??? note "Orario, straordinari e turni: 16 clausole, 4 calcolate"
+??? note "Orario, straordinari e turni: 16 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro notturno | Allegato 11 | calcolata, lettura da confermare |
-    | Lavoro notturno | Art. 31 Lavoro notturno | calcolata, lettura da confermare |
-    | Reperibilità | Allegato 3 | non ancora calcolata |
-    | Reperibilità (2 clausole) | Art. 33 IV a | non ancora calcolata |
-    | Reperibilità | Art. 33 IV b | non ancora calcolata |
-    | Riposo compensativo | Art. 31 Festivo III | non ancora calcolata |
+    | Lavoro notturno | Allegato 11 | calcolata |
+    | Lavoro notturno | Art. 31 Lavoro notturno | calcolata |
+    | Reperibilità | Allegato 3 | non cambia la busta paga |
+    | Reperibilità (2 clausole) | Art. 33 IV a | calcolata |
+    | Reperibilità | Art. 33 IV b | calcolata |
+    | Riposo compensativo | Art. 31 Festivo III | non cambia la busta paga |
     | Riposo compensativo | Art. 37 IV | calcolata |
-    | Riposo compensativo | Art. 8 | non ancora calcolata |
+    | Riposo compensativo | Art. 8 | non cambia la busta paga |
     | Straordinario | Allegato 16 | non ancora calcolata |
-    | Straordinario | Art. 30 II d | non ancora calcolata |
-    | Straordinario | Art. 30 III 3 | non ancora calcolata |
-    | Straordinario | Art. 31 Straordinario I | non ancora calcolata |
-    | Straordinario | Art. 31 Straordinario V | non ancora calcolata |
+    | Straordinario | Art. 30 II d | non cambia la busta paga |
+    | Straordinario | Art. 30 III 3 | calcolata |
+    | Straordinario | Art. 31 Straordinario I | non cambia la busta paga |
+    | Straordinario | Art. 31 Straordinario V | calcolata |
     | Straordinario | Art. 32 II | non ancora calcolata |
     | Straordinario | Art. 74 II | calcolata |
 
-??? note "Domeniche e festività: 5 clausole, 3 calcolate"
+??? note "Domeniche e festività: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività | Allegato 11 | calcolata |
-    | Domeniche e festività | Art. 37 Dichiarazione a verbale | non ancora calcolata |
-    | Domeniche e festività | Art. 37 I | non ancora calcolata |
+    | Domeniche e festività | Art. 37 Dichiarazione a verbale | calcolata |
+    | Domeniche e festività | Art. 37 I | non cambia la busta paga |
     | Domeniche e festività | Art. 37 V | calcolata |
     | Domeniche e festività | Art. 74; Allegato 11 | calcolata |
 
-??? note "Ferie, permessi e congedi: 35 clausole, 7 calcolate"
+??? note "Ferie, permessi e congedi: 35 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita | Art. 34 XV | non ancora calcolata |
-    | Aspettativa non retribuita | Art. 35 A | non ancora calcolata |
-    | Aspettativa non retribuita | Art. 41 III | non ancora calcolata |
-    | Aspettativa non retribuita | Art. 42 IV-V | non ancora calcolata |
-    | Aspettativa non retribuita | Art. 45 II | non ancora calcolata |
-    | Ferie | Allegato 2 §1 | non ancora calcolata |
-    | Ferie | Allegato 2 §2 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 34 XV | calcolata |
+    | Aspettativa non retribuita | Art. 35 A | calcolata |
+    | Aspettativa non retribuita | Art. 41 III | calcolata |
+    | Aspettativa non retribuita | Art. 42 IV-V | calcolata |
+    | Aspettativa non retribuita | Art. 45 II | calcolata |
+    | Ferie | Allegato 2 §1 | non cambia la busta paga |
+    | Ferie | Allegato 2 §2 | non cambia la busta paga |
     | Ferie | Allegato 2 §6.1 | non ancora calcolata |
-    | Ferie | Allegato 2 §6.2 | non ancora calcolata |
-    | Ferie | Allegato 2 §7 | non ancora calcolata |
+    | Ferie | Allegato 2 §6.2 | non cambia la busta paga |
+    | Ferie | Allegato 2 §7 | non cambia la busta paga |
     | Ferie | Art. 23 XIII | non ancora calcolata |
     | Ferie (4 clausole) | Art. 36 | calcolata |
-    | Ferie | Art. 36 | non ancora calcolata |
-    | Ferie | Art. 43 V-VIII | non ancora calcolata |
-    | Permessi retribuiti | Art. 34 I | non ancora calcolata |
-    | Permessi retribuiti | Art. 34 II | non ancora calcolata |
-    | Permessi retribuiti | Art. 34 III | non ancora calcolata |
-    | Permessi retribuiti | Art. 34 V | non ancora calcolata |
-    | Permessi retribuiti | Art. 34 VI | non ancora calcolata |
-    | Permessi retribuiti | Art. 34 VII-IX | non ancora calcolata |
-    | Permessi retribuiti | Art. 34 XIII | non ancora calcolata |
-    | Permessi retribuiti | Art. 34 XIV | non ancora calcolata |
-    | Permessi retribuiti | Art. 35 B | non ancora calcolata |
+    | Ferie | Art. 36 | non cambia la busta paga |
+    | Ferie | Art. 43 V-VIII | non cambia la busta paga |
+    | Permessi retribuiti | Art. 34 I | non cambia la busta paga |
+    | Permessi retribuiti | Art. 34 II | non cambia la busta paga |
+    | Permessi retribuiti | Art. 34 III | non cambia la busta paga |
+    | Permessi retribuiti | Art. 34 V | non cambia la busta paga |
+    | Permessi retribuiti | Art. 34 VI | non cambia la busta paga |
+    | Permessi retribuiti | Art. 34 VII-IX | non cambia la busta paga |
+    | Permessi retribuiti | Art. 34 XIII | non cambia la busta paga |
+    | Permessi retribuiti | Art. 34 XIV | non cambia la busta paga |
+    | Permessi retribuiti | Art. 35 B | calcolata |
     | Permessi retribuiti | Art. 35 C V | non ancora calcolata |
-    | Permessi retribuiti | Art. 35 F II | non ancora calcolata |
+    | Permessi retribuiti | Art. 35 F II | calcolata |
     | Permessi retribuiti | Art. 36 III | non ancora calcolata |
     | Permessi retribuiti | Art. 37 IX | calcolata |
     | Permessi retribuiti | Art. 37 VI | calcolata |
     | Permessi retribuiti | Art. 37 VII-VIII | calcolata |
-    | Permessi retribuiti | Art. 38 A XIII | non ancora calcolata |
-    | Permessi retribuiti | Art. 42 II-III | non ancora calcolata |
-    | Permessi retribuiti | Art. 44 | non ancora calcolata |
+    | Permessi retribuiti | Art. 38 A XIII | non cambia la busta paga |
+    | Permessi retribuiti | Art. 42 II-III | calcolata |
+    | Permessi retribuiti | Art. 44 | calcolata |
 
-??? note "Malattia e infortunio: 11 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 11 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 22 XIV | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 22 XIV | non cambia la busta paga |
     | Infortunio sul lavoro | Art. 24 Trattamento normativo II | non ancora calcolata |
     | Infortunio sul lavoro (2 clausole) | Art. 50 V | calcolata |
     | Infortunio sul lavoro | Art. 50 VI | non ancora calcolata |
-    | Malattia | Art. 22 XIII | non ancora calcolata |
+    | Malattia | Art. 22 XIII | calcolata |
     | Malattia | Art. 23 XIII | non ancora calcolata |
-    | Malattia | Art. 24 Trattamento normativo II | non ancora calcolata |
-    | Malattia | Art. 41 I | calcolata, lettura da confermare |
-    | Malattia | Art. 41 II | calcolata, lettura da confermare |
+    | Malattia | Art. 24 Trattamento normativo II | calcolata |
+    | Malattia | Art. 41 I | calcolata |
+    | Malattia | Art. 41 II | calcolata |
     | Malattia | Art. 41 Nota a verbale | non ancora calcolata |
 
-??? note "Maternità, paternità e famiglia: 4 clausole, 1 calcolata"
+??? note "Maternità, paternità e famiglia: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 43 IX | calcolata |
-    | Congedo parentale | Art. 43 IX A | non ancora calcolata |
-    | Congedo parentale | Art. 43 IX B.1 | non ancora calcolata |
+    | Congedo parentale | Art. 43 IX A | calcolata |
+    | Congedo parentale | Art. 43 IX B.1 | calcolata |
     | Congedo parentale | Art. 43 IX B.2 | non ancora calcolata |
 
 ??? note "Indennità, trasferte e rimborsi: 19 clausole, 9 calcolate"
@@ -213,53 +213,53 @@ La data di scadenza non è nei dati di questa pagina.
     | Rimborso spese di viaggio (3 clausole) | Art. 40 C | calcolata |
     | Rimborso spese di viaggio | Art. 75 IV | calcolata |
 
-??? note "Part-time e contratti a termine: 6 clausole, 0 calcolate"
+??? note "Part-time e contratti a termine: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Part-time | Allegato 4 | non ancora calcolata |
-    | Part-time | Art. 23 IX | non ancora calcolata |
-    | Part-time | Art. 23 V | non ancora calcolata |
-    | Part-time | Art. 23 X | non ancora calcolata |
-    | Part-time | Art. 23 XI | non ancora calcolata |
-    | Part-time | Art. 23 XIII | non ancora calcolata |
+    | Part-time | Allegato 4 | calcolata |
+    | Part-time | Art. 23 IX | calcolata |
+    | Part-time | Art. 23 V | non cambia la busta paga |
+    | Part-time | Art. 23 X | calcolata |
+    | Part-time | Art. 23 XI | calcolata |
+    | Part-time | Art. 23 XIII | calcolata |
 
-??? note "Fondi, previdenza e welfare: 10 clausole, 0 calcolate"
+??? note "Fondi, previdenza e welfare: 10 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Auto aziendale a uso promiscuo | Allegato 5 | non ancora calcolata |
-    | Buoni pasto | Art. 75 II | non ancora calcolata |
-    | Buoni pasto | Art. 85 I | non ancora calcolata |
-    | Buoni pasto | Art. 85 II | non ancora calcolata |
+    | Auto aziendale a uso promiscuo | Allegato 5 | non cambia la busta paga |
+    | Buoni pasto | Art. 75 II | calcolata |
+    | Buoni pasto | Art. 85 I | calcolata |
+    | Buoni pasto | Art. 85 II | calcolata |
     | Buoni pasto | Art. 85 III | non ancora calcolata |
-    | Fondo pensione | Allegato 14 | non ancora calcolata |
-    | Fondo sanitario | Allegato 21 | non ancora calcolata |
-    | Fondo sanitario | Allegato 21 Assenze | non ancora calcolata |
-    | Fondo sanitario | Allegato 21 Assistiti | non ancora calcolata |
-    | Fondo sanitario | Art. 79 VI | non ancora calcolata |
+    | Fondo pensione | Allegato 14 | calcolata |
+    | Fondo sanitario | Allegato 21 | calcolata |
+    | Fondo sanitario | Allegato 21 Assenze | calcolata |
+    | Fondo sanitario | Allegato 21 Assistiti | calcolata |
+    | Fondo sanitario | Art. 79 VI | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 7 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assemblea sindacale retribuita | Allegato 20 §3 | non ancora calcolata |
-    | Assemblea sindacale retribuita | Art. 8 | non ancora calcolata |
-    | Sospensione disciplinare | Art. 56 I | non ancora calcolata |
-    | Sospensione disciplinare | Art. 57 | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 54 II | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 54 III | non ancora calcolata |
-    | Trattenute sindacali | Art. 11 | non ancora calcolata |
+    | Assemblea sindacale retribuita | Allegato 20 §3 | non cambia la busta paga |
+    | Assemblea sindacale retribuita | Art. 8 | non cambia la busta paga |
+    | Sospensione disciplinare | Art. 56 I | non cambia la busta paga |
+    | Sospensione disciplinare | Art. 57 | calcolata |
+    | Trattenuta disciplinare | Art. 54 II | calcolata |
+    | Trattenuta disciplinare | Art. 54 III | calcolata |
+    | Trattenute sindacali | Art. 11 | calcolata |
 
-??? note "Fine del rapporto e TFR: 10 clausole, 5 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Art. 19 VII | non ancora calcolata |
-    | Preavviso | Art. 24 Preavviso I | non ancora calcolata |
-    | Preavviso | Art. 41 IV | non ancora calcolata |
-    | Preavviso | Art. 54 V-VI | non ancora calcolata |
-    | Preavviso | Art. 81 I | calcolata, lettura da confermare |
+    | Preavviso | Art. 19 VII | calcolata |
+    | Preavviso | Art. 24 Preavviso I | calcolata |
+    | Preavviso | Art. 41 IV | calcolata |
+    | Preavviso | Art. 54 V-VI | calcolata |
+    | Preavviso | Art. 81 I | calcolata |
     | Preavviso | Art. 83 | calcolata |
     | Preavviso | Art. 83 II | calcolata |
-    | Preavviso | Art. 83 III | calcolata, lettura da confermare |
-    | Preavviso | Art. 83 VII | non ancora calcolata |
+    | Preavviso | Art. 83 III | calcolata |
+    | Preavviso | Art. 83 VII | calcolata |
     | Trattamento di fine rapporto | Art. 78 | calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
