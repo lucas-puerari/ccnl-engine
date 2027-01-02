@@ -73,6 +73,8 @@ def test_duty_share_missing_and_zero_hours() -> None:
         ({"role": "desk"}, frozenset(), "4", False),
         ({"role": "desk"}, frozenset({"desk"}), "4", True),
         ({"excluded_role": "desk"}, frozenset({"desk"}), "4", False),
+        ({"excluded_role": ("desk", "teller")}, frozenset({"teller"}), "4", False),
+        ({"excluded_role": ("desk", "teller")}, frozenset({"cash"}), "4", True),
         ({"eligible_levels": frozenset({"4"})}, frozenset(), None, False),
         ({"eligible_levels": frozenset({"4"})}, frozenset(), "4", True),
     ],

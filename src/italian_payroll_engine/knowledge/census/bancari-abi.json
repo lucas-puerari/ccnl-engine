@@ -2556,9 +2556,11 @@
       "calculation": "risk_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[3A1-a-busy-126.62]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[3A1-a-busy-126.62]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_monthly_cash_role_takes_precedence_over_the_duty_role[cash_duty_a_busy]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_monthly_cash_role_takes_precedence_over_the_duty_role[cash_duty_a_other]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 also pays non-manual unified-area profile h (2015 art. 92 cc. 3 and 6): EUR 36.38 busy and EUR 27.23 other; no long-shift uplift."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 also pays non-manual unified-area profile h (2015 art. 92 cc. 3 and 6): EUR 36.38 busy and EUR 27.23 other; no long-shift uplift. Certify one eligible cash profile; if a monthly cash role and a daily cash duty role are both stated, the engine suppresses the daily allowance and pays the monthly one only."
     },
     {
       "id": "risk_allowance_cash_handling_long_shift",
@@ -2595,9 +2597,11 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[QD3-b-busy-0]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[QD2-g-other-36.38]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-other-27.23]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-busy-36.38]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-busy-36.38]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_monthly_cash_role_takes_precedence_over_the_duty_role[cash_duty_a_busy]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_monthly_cash_role_takes_precedence_over_the_duty_role[cash_duty_a_other]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 also pays non-manual unified-area profile h (2015 art. 92 cc. 3 and 6): EUR 36.38 busy and EUR 27.23 other; no long-shift uplift."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 also pays non-manual unified-area profile h (2015 art. 92 cc. 3 and 6): EUR 36.38 busy and EUR 27.23 other; no long-shift uplift. Certify one eligible cash profile; if a monthly cash role and a daily cash duty role are both stated, the engine suppresses the daily allowance and pays the monthly one only."
     },
     {
       "id": "risk_allowance_long_teller_shift",
@@ -2636,9 +2640,11 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[0-0.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_each_desk_day_has_its_own_floor",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_four_desk_hours_cover_the_part_timers_whole_four_hour_day"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_four_desk_hours_cover_the_part_timers_whole_four_hour_day",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_monthly_cash_role_takes_precedence_over_the_duty_role[cash_duty_a_busy]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py::test_monthly_cash_role_takes_precedence_over_the_duty_role[cash_duty_a_other]"
       ],
-      "remediation": "Signed art. 38 c. 13 p. 97 and annex 5 pp. 300-301 do not specify the reference day. Use the more favourable own scheduled day; four hours out of four pay EUR 4.22 in profile a busy, versus EUR 2.28 if divided by a 7.4-hour full-time day. Keep the 2/5 floor and the separate duty role. A unified-area cash duty role must certify qualifying non-manual duties under annex 5."
+      "remediation": "Signed art. 38 c. 13 p. 97 and annex 5 pp. 300-301 do not specify the reference day. Use the more favourable own scheduled day; four hours out of four pay EUR 4.22 in profile a busy, versus EUR 2.28 if divided by a 7.4-hour full-time day. Keep the 2/5 floor and the separate duty role. A unified-area cash duty role must certify qualifying non-manual duties under annex 5. Certify one eligible cash profile; if a monthly cash role and a daily cash duty role are both stated, the engine suppresses the daily allowance and pays the monthly one only."
     },
     {
       "id": "role_allowance_company_key_role",

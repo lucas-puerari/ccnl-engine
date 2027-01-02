@@ -18,7 +18,8 @@ class DailyPresenceAllowance(BaseModel):
     """A daily cash rate selected by worker facts, not by monthly proration.
 
     ``role`` requires a stated worker role; ``excluded_role`` disqualifies a
-    worker holding it. Both are generic role codes supplied by the agreement.
+    worker holding it, or holding any role in the exclusion list. The role
+    codes are supplied by the agreement.
     ``day_kind`` selects days at work, at the work site, or days the caller
     counts under a contractual rule that may include absences.
     ``exclusive_group`` prevents simultaneously paying incompatible brackets.
@@ -46,7 +47,7 @@ class DailyPresenceAllowance(BaseModel):
     description: str
     rate: TimeSeries
     role: str | None = None
-    excluded_role: str | None = None
+    excluded_role: str | tuple[str, ...] | None = None
     day_kind: Literal["work", "site", "eligible"] = "work"
     exclusive_group: str | None = None
     tfr_relevant: bool = True
@@ -115,6 +116,9 @@ class DailyPresenceAllowance(BaseModel):
         Returns:
             True when the required role is held and the exclusion absent.
         """
-        return (self.role is None or self.role in roles) and (
-            self.excluded_role is None or self.excluded_role not in roles
-        )
+        if self.role is not None and self.role not in roles:
+            return False
+        excluded = self.excluded_role
+        if isinstance(excluded, tuple):
+            return roles.isdisjoint(excluded)
+        return excluded is None or excluded not in roles
