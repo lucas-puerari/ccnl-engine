@@ -8511,7 +8511,7 @@
                     },
                     "page": "52",
                     "section": "Art. 14 c. 1, Tabella A5",
-                    "quote": "Incrementi dal 1.1.2024: 4,90"
+                    "quote": "Collaboratori 4,90 9,40 88,80"
                   },
                   "transformation": "Apply the 2024 increment to the prior contractual amount (79.40 monthly) only while the matching area applies."
                 }
@@ -9826,7 +9826,7 @@
                     },
                     "page": "52",
                     "section": "Art. 14 c. 1, Tabella A5",
-                    "quote": "Incrementi dal 1.1.2024: 4,90"
+                    "quote": "Operatori 4,90 9,40 88,80"
                   },
                   "transformation": "Apply the 2024 increment to the prior contractual amount (79.40 monthly) only while the matching area applies."
                 }
@@ -11102,7 +11102,7 @@
                     },
                     "page": "52",
                     "section": "Art. 14 c. 1, Tabella A5",
-                    "quote": "Incrementi dal 1.1.2024: 5,40"
+                    "quote": "Assistenti 5,40 10,30 97,80"
                   },
                   "transformation": "Apply the 2024 increment to the prior contractual amount (87.50 monthly) only while the matching area applies."
                 }
@@ -18396,7 +18396,7 @@
                     },
                     "page": "52",
                     "section": "Art. 14 c. 1, Tabella A5",
-                    "quote": "Incrementi dal 1.1.2024: 6,00"
+                    "quote": "Funzionari 6,00 11,50 109,50"
                   },
                   "transformation": "Apply the 2024 increment to the prior contractual amount (98.00 monthly) only while the matching area applies."
                 }
@@ -18467,7 +18467,7 @@
                     },
                     "page": "52",
                     "section": "Art. 14 c. 1, Tabella A4",
-                    "quote": "Incrementi dal 1.1.2024: 110,50"
+                    "quote": "DSGA 110,50 267,70 3.031,90"
                   },
                   "transformation": "Add 110.50 to 2764.20 annually and divide by twelve without intermediate rounding."
                 }
@@ -19256,7 +19256,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "e33912949f7fb646cc03e2182441b7451dd7f5c3b32aa1d8c2974f161622ea32",
+    "source_hash": "f5ae61140d7a674e46f76193955e73de2c03b6d3349abc6d6788c1eebaffd817",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

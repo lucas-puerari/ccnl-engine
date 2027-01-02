@@ -1,7 +1,7 @@
 """Medical-visit leave under four 2024 sections of the signed agreement.
 
-School art. 69 pp. 85-86; university art. 101 pp. 119-120; research
-art. 130 pp. 154-155; AFAM art. 170 PDF pp. 200-201. An hourly visit keeps
+School art. 69 p. 87; university art. 101 pp. 119-120; research
+art. 130 p. 156; AFAM art. 170 PDF pp. 200-201. An hourly visit keeps
 fixed and accessory pay; a whole day loses the first-ten-day accessory
 share. The 18-hour cap depends on previous employer leave-bank hours.
 """
@@ -60,7 +60,7 @@ def _check(ccnl: str, level: str, deducted: str, returned: str) -> None:
 
 @pytest.mark.census("istruzione-ricerca-aran")
 def test_school_daily_and_hourly_ata_visit() -> None:
-    """2024 art. 69(1,3,6), p. 85: 97.80/30 = EUR 3.26 lost per day."""
+    """2024 art. 69(1,3,6), p. 87: 97.80/30 = EUR 3.26 lost per day."""
     _check("istruzione-ricerca-aran", "ASSISTENTE", "59.54", "56.28")
 
 
@@ -72,7 +72,7 @@ def test_afam_daily_and_hourly_visit() -> None:
 
 @pytest.mark.census("enti-ricerca-aran")
 def test_research_daily_and_hourly_visit() -> None:
-    """2024 art. 130(1,3,6), pp. 154-155: 124.26/30 = EUR 4.14."""
+    """2024 art. 130(1,3,6), p. 156: 124.26/30 = EUR 4.14."""
     _check("enti-ricerca-aran", "III", "108.17", "104.03")
 
 
