@@ -1,4 +1,10 @@
-"""Cooperative distribution, CCNL 2011 arts. 164, 166, 187 and 207."""
+"""Cooperative distribution, CCNL 2011 arts. 164, 166, 167, 187 and 207.
+
+Art. 166 c. 1 (CNEL 92765, p. 92) extends the sickness top-up to the injuries;
+the declaration after art. 167 (p. 93) stops every indemnity at the normal net
+pay. The INAIL indemnity bears no contributions: with 9.75667% of them on the
+worker, one euro of it stands for 1.10811 of pay.
+"""
 
 from __future__ import annotations
 
@@ -27,22 +33,22 @@ def _injury_on(first: date, last: date) -> CalculationDecision:
 
 
 def test_first_and_last_waiting_days_and_first_inail_day() -> None:
-    """1764.02/26 x 3 = 203.55; day 4 is 67.85 less direct INAIL 47.40."""
+    """1764.02/26 x 3 = 203.55; day 4 is 67.85 less INAIL 47.40 x 1.10811 = 52.52."""
     first = date(2026, 3, 9)
     assert _injury_on(first, date(2026, 3, 10)).amount == Decimal("67.85")
     assert _injury_on(first, date(2026, 3, 12)).amount == Decimal("203.55")
     fourth = _injury_on(first, date(2026, 3, 13))
     assert fourth.inputs["indemnity"] == Decimal("47.40")
     assert fourth.inputs["indemnity_advanced"] == "no"
-    assert fourth.inputs["integration"] == Decimal("20.45")
+    assert fourth.inputs["integration"] == Decimal("15.33")
 
 
 def test_days_180_and_181() -> None:
-    """Day 180: 67.85 less 59.25 INAIL; day 181 has no contractual top-up."""
+    """Day 180: 67.85 less 59.25 x 1.10811 = 65.66; day 181 has no top-up."""
     first = date(2026, 1, 2)
-    assert _injury_on(first, date(2026, 7, 1)).amount == Decimal("8.60")
+    assert _injury_on(first, date(2026, 7, 1)).amount == Decimal("2.19")
     after = _injury_on(first, date(2026, 7, 2))
-    assert after.amount == Decimal("8.60")
+    assert after.amount == Decimal("2.19")
     assert after.inputs["indemnity"] == Decimal("118.49")
 
 

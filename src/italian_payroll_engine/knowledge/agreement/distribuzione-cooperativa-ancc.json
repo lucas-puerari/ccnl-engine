@@ -3686,7 +3686,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "c83f8140674a1118925eb6f06a2c612e9b8c4cf3ba2b69ffb1d7580de990671f",
+    "source_hash": "1cabb97ffa4803eed5f965afe247e1b06cc02af36b4794bf5e15b08220c36a5e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4665,32 +4665,48 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
-      "comporto_calendar_year": true,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "uiltucs-ccnl-cooperazione-2011",
-            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo 2011 (UILTuCS)",
-            "kind": "associazione",
-            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
-            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+            "document_id": "cnel-h016-92765",
+            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+            "published_on": "2011-12-22",
+            "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
           },
-          "page": "182-184",
-          "section": "Artt. 162 c. 1 and 164 cc. 3-5 (malattia)",
-          "quote": "il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione. [...] una integrazione di quanto il lavoratore percepisce dall'INPS [...] fino al raggiungimento del normale trattamento economico complessivo [...] Ferma restando la corresponsione della normale retribuzione per i primi tre giorni di malattia (periodo di carenza), l'integrazione a carico della cooperativa non è dovuta per i giorni in cui l'INPS non corrisponda, per qualsiasi motivo, l'indennità di malattia da esso dovuta."
+          "page": "91-93",
+          "section": "Art. 164 cc. 3-5 and Dichiarazione a verbale after art. 167; art. 162 c. 1 as renewed in 2024",
+          "quote": "l’integrazione a carico della cooperativa non è dovuta per i giorni in cui l’lNPS non corrisponda, per qualsiasi motivo, l’indennità di malattia da esso dovuta [...] In ogni caso l'ammontare complessivo delle indennità a carico degli Istituti e delle imprese non potrà superare il 100% del normale trattamento economico complessivo netto"
         },
-        "transformation": "The three days of carenza at the normal pay (carenza 1, it was 0.50), the INPS days topped up to the whole pay (full 1), 180 days in the calendar year (max_duration_days with comporto_calendar_year), the days past them unpaid leave. Art. 162 c. 1 is confirmed by the renewal of 29 March 2024 (CNEL 183889, p. 61), which leaves art. 164 unchanged.",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T00:00:00Z",
-          "verification_status": "unverified",
-          "effective_from": "2024-03-29"
-        },
-        "note": "Derived: the 2011 text is the union's compilation, not the signed deposit. Not modelled: no top-up on a day INPS does not pay or pays reduced (art. 164 cc. 4-5); the extra month of an oncological worker past the comporto (art. 162 c. 3, 2024)."
-      }
+        "transformation": "The three days of carenza at the normal pay, the INPS days topped up to the normal NET pay (net_basis: the two indemnities together never pass 100% of it), no top-up on a day INPS refuses and a reduced one when INPS pays a reduced indemnity (integration_follows_indemnity). 180 days 'per anno solare' (art. 162 c. 1, confirmed on p. 61 of the 2024 renewal), then unpaid leave. DECLARED READING: 'anno solare' is not defined, so it is the 365 days before each day of absence (Cass. 5288/2023); art. 164 c. 7 says 'anno di calendario' when it means the calendar year. Art. 162 c. 3 (renewal of 2024, p. 61, CNEL 183889: 'in caso di superamento del periodo di comporto verrà riconosciuta una ulteriore mensilità aggiuntiva a carico della Cooperativa'): days 181 to 210 of an oncological worker with at least 50% of invalidity at the whole pay, read as one more paid month."
+      },
+      "net_basis": true,
+      "integration_follows_indemnity": true,
+      "serious_day_bands": [
+        {
+          "day_from": 181,
+          "day_until": 211,
+          "integration_rate": "1"
+        }
+      ],
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 12,
+          "window_days": 365,
+          "comporto_days": 180,
+          "serious_comporto_days": 210
+        }
+      ],
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 180,
+          "serious_comporto_days": 210
+        }
+      ]
     },
     "sunday_holidays": {
       "holidays": [
@@ -5009,18 +5025,21 @@
           "status": "derived",
           "location": {
             "source_document": {
-              "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
-              "title": "CCNL distribuzione cooperativa 2011 (UILTuCS copy)",
-              "kind": "associazione",
-              "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
-              "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
             },
-            "section": "Artt. 164 and 166",
-            "page": "183-185",
-            "quote": "sempre nel limite massimo di 180 giorni e con le stesse modalità di erogazione."
+            "page": "92-93",
+            "section": "Art. 166 and Dichiarazione a verbale after art. 167",
+            "quote": "In ogni caso l'ammontare complessivo delle indennità a carico degli Istituti e delle imprese non potrà superare il 100% del normale trattamento economico complessivo netto che il lavoratore avrebbe percepito effettuando la normale prestazione lavorativa."
           },
-          "note": "Arts. 164(3)-(5) and 166(1): normal gross pay, including full three waiting days and apprentices; calendar-year common retention and reduced or refused statutory awards need separate handling. Favourable reading counts the first absence day after the fully paid accident day. The interest-free loan is not a payroll advance."
-        }
+          "transformation": "Art. 166 c. 1 (p. 92: 'L’integrazione a carico dell’impresa cooperativa di cui al 3º, 4º e 5º comma dell’art. 164 è estesa anche ai lavoratori colpiti da infortunio, ivi compresi gli apprendisti, sempre nel limite massimo di 180 giorni'): the three waiting days at the normal pay, then the INAIL days topped up to the normal NET pay (net_basis), as the declaration after art. 167 says for every indemnity; none after day 180. Favourable reading: the first day of absence is counted after the day of the accident, paid whole.",
+          "note": "Not computed: an indemnity INAIL refuses or reduces, and 180 days summed over the injuries of a year. The loan of the INAIL indemnity after day 180 (art. 166 cc. 2-5) is not pay."
+        },
+        "net_basis": true
       }
     }
   }
