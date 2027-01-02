@@ -7,6 +7,9 @@ not tell which is the worker's; not stated, the hour is the one of the CCNL
 divisor, too low for a shorter week.  Only the weeks whose ``usual_levels``
 name the level raise the notice: a week of a few workers (Commercio art. 215,
 the custodians on 42 or 45 hours) says nothing on every other run.
+
+A CCNL with a ``default_week`` gives every worker one: the notice then says
+which hours the run took.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ from italian_payroll_engine.event.facade import (
     OvertimeEvent,
     ShiftWorkEvent,
 )
+from italian_payroll_engine.run.types import RunKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.types import WorkEvent
@@ -28,6 +32,7 @@ if TYPE_CHECKING:
 __all__ = ["unstated_week_issue"]
 
 _SUPPLEMENTS = (HolidayWorkEvent, NightShiftEvent, ShiftWorkEvent)
+_MONTHLY = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 
 
 def _takes_hour(event: WorkEvent) -> bool:
@@ -41,14 +46,49 @@ def _takes_hour(event: WorkEvent) -> bool:
     return isinstance(event, _SUPPLEMENTS) and event.supplement_amount is None
 
 
+def _default_week_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of a month on the full-time week of the CCNL.
+
+    Returns:
+        A provisional notice that does not block the payment, naming the hours
+        and, when not stated, the hire day they depend on; ``None`` for an extra
+        month, which reads no hours.
+    """
+    request = ctx.request
+    week = request.full_time_weekly_hours
+    if week is None or ctx.payment.run_id.kind not in _MONTHLY:
+        return None
+    hire = (
+        ""
+        if request.employment_period is not None
+        else ", read without the day of the hire (Employment.employment_period)"
+    )
+    return CalculationIssue(
+        code="full_time_week_default",
+        capability="working_hours",
+        message=(
+            f"the employment states no weekly hours: the run takes {week.value} "
+            f"hours, the week of the CCNL for the hire and the firm{hire}; "
+            "the hourly divisor and the permits follow it; state "
+            "Employment.full_time_weekly_hours"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact="full_time_weekly_hours",
+        blocks=False,
+    )
+
+
 def unstated_week_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the notice of an hour priced on a week the caller did not state.
 
     Returns:
         A provisional notice that does not block the payment, naming
         ``full_time_weekly_hours`` and the weeks; ``None`` with a stated
-        week, without an hour to price, or for a level that no week names.
+        week, without an hour to price, or for a level that no week names; the
+        notice of the week of the CCNL when the run took it.
     """
+    if ctx.defaulted_week:
+        return _default_week_issue(ctx)
     request, ccnl = ctx.request, ctx.contract.ccnl
     if request.full_time_weekly_hours is not None:
         return None

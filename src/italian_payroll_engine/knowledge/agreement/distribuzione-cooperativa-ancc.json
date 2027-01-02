@@ -174,6 +174,25 @@
         "kind": "info",
         "text": "TERMINATION NOTICE (art. 200 of the 2011 text, unchanged by the renewals of 2019 and 2024): calendar days, the same for resignation; Quadri and I 60, 90, 120; II and III 30, 45, 60; IV and V 20, 30, 45; VI 15, 20, 20; up to 5, up to 10, over 10 years; from the next 1st or 16th; indemnity out of the TFR base (art. 202).",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "simplification",
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 9 A c. 5, renewal of 2024, CNEL 183889 p. 3): the CCNL expires on 31 March 2027. Without an agreement, 'dopo un periodo di 6 mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d indennità di vacanza contrattuale) per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.",
+        "limitation": {
+          "variant": "vacancy_allowance_2027",
+          "applies_when": {
+            "trigger": "run",
+            "effective_from": "2027-10-01"
+          },
+          "remediation": "Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 9 from 1 October 2027 at 30% of the 2027 forecast.",
+          "status": "awaiting_publication",
+          "awaited": {
+            "publication": "The ISTAT forecast of the IPCA net of imported energy for 2027 (June 2027) and the renewal of the CCNL Distribuzione Cooperativa, or its absence on 30 September 2027",
+            "expected_by": "2027-09-30"
+          }
+        }
       }
     ]
   },
@@ -4377,7 +4396,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "a551cf0bb52c2919a6b04545cfd762d46818ca78d1f9db51ad81591b7423d187",
+    "source_hash": "552a55f30bd7a5e2ad20d403656fb8ba3851800ec89a1b27bb50f7957ea50c85",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5036,6 +5055,31 @@
           }
         }
       ],
+      "default_week": {
+        "hours": "38",
+        "hired_after": "2011-12-22",
+        "later_hire_hours": "40",
+        "subsector_hours": {
+          "piccola_impresa_minore": "40"
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "75",
+            "section": "Art. 113 cc. 1, 5",
+            "quote": "l'orario settimanale di lavoro per i lavoratori assunti successivamente alla data di sottoscrizione del presente accordo di rinnovo è fissato in 40 ore settimanali, con il relativo divisore di cui all'art. 187 (divisore 168)"
+          },
+          "transformation": "Art. 113 c. 1 sets 38 hours; the renewal was signed on 22 December 2011. The small firms of Titolo XV work 40 hours whatever the hire (renewal of 2024, art. 147, p. 59)."
+        }
+      },
       "hourly_base_provenance": {
         "status": "verified",
         "location": {
@@ -5133,9 +5177,11 @@
               "section": "Art. 132 c. 1 Lavoro festivo",
               "quote": "Le ore di lavoro, a qualsiasi titolo richieste, prestate nei giorni di cui all'art. 131, dovranno essere retribuite come lavoro straordinario festivo"
             },
-            "transformation": "Art. 132 c. 1 sends the hours worked on a holiday to the premium of the holiday overtime, 35%. Art. 202 c. 3 III (CNEL 92765, p. 106: 'i compensi per lavoro straordinario e supplementare, per lavoro festivo') keeps them out of the TFR: tfr excluded."
+            "transformation": "Art. 132 c. 1 sends the hours worked on a holiday to the premium of the holiday overtime, 35%. Art. 202 c. 3 III (CNEL 92765, p. 106: 'i compensi per lavoro straordinario e supplementare, per lavoro festivo') keeps them out of the TFR: tfr excluded. Art. 126 c. 1, to which art. 132 sends, pays the hour on the retribuzione di fatto of art. 184, individual elements included, and the 35% on the retribuzione normale of art. 183: base_of_premium."
           },
-          "tfr": "excluded"
+          "tfr": "excluded",
+          "base": "gross_incl_allowances",
+          "base_of_premium": true
         },
         {
           "code": "ANCC_RIPOSO",

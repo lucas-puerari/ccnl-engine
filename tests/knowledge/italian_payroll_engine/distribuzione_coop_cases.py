@@ -2,13 +2,15 @@
 
 Level 4 in March 2026: paga base 1,236.43, contingenza 524.49, terzo elemento
 3.10: 1,764.02 a month, 10.6910 an hour (1/165), 10.5001 at 40 hours (1/168),
-67.8469 a day (1/26).
+67.8469 a day (1/26).  The worker states 38 hours; ``full_time_weekly_hours``
+``None`` leaves the week to the agreement.
 """
 
 from __future__ import annotations
 
 import re
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 from italian_payroll_engine import (
@@ -27,14 +29,13 @@ from italian_payroll_engine.inputs import (
     PeriodState,
     Permanent,
     PriorYearTaxFacts,
+    WeeklyHours,
     WorkerCategory,
 )
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from italian_payroll_engine.events import WorkEvent
 
 CCNL = "distribuzione-cooperativa-ancc"
@@ -70,6 +71,7 @@ def run(
         "category": WorkerCategory.QUADRO if level == "Q" else WorkerCategory.IMPIEGATO,
         "contract_type": Permanent(),
         "employment_period": EmploymentPeriod(hired),
+        "full_time_weekly_hours": WeeklyHours(Decimal(38)),
         "seniority": new_hire(year),
         "roles": frozenset(),
         "pension_fund": NoPensionFund(),

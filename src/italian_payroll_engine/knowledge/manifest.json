@@ -711,7 +711,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/distribuzione-cooperativa-ancc",
       "ruleset_version": "2026.2",
-      "source_hash": "a551cf0bb52c2919a6b04545cfd762d46818ca78d1f9db51ad81591b7423d187",
+      "source_hash": "552a55f30bd7a5e2ad20d403656fb8ba3851800ec89a1b27bb50f7957ea50c85",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/distribuzione-cooperativa-ancc.json.gz"
