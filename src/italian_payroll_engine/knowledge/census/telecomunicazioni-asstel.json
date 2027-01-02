@@ -1698,9 +1698,12 @@
       "discriminant": "marriage_clerk_in_probation",
       "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.marriage_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open, to be decided: the clause leaves the probation out and the run pays an impiegato or a quadro all the same, 994.37 at level C1 for the 15 days. The law once relied on, R.D.L. 1334/1937, is repealed (D.L. 112/2008). Adding the two categories to after_probation stops the pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_clerk_or_quadro_in_probation_has_no_contract_pay[impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_clerk_or_quadro_in_probation_has_no_contract_pay[quadro]"
+      ],
+      "remediation": "Art. 32 c. 5 excludes impiegati and quadri in stated probation: no contractual pay for the 15 days (994.37 at level C1). The repealed R.D.L. 1334/1937 and L. 2387/1937 do not override the clause."
     },
     {
       "id": "paid_leave_marriage_fifteen_days",

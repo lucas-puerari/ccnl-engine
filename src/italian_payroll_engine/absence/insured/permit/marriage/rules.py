@@ -2,9 +2,9 @@
 
 Two clauses take a part of the month away from who is on leave:
 
-- the leave of the worker "non in prova" (Telecomunicazioni art. 32 c. 5): in the
-  probation the CCNL owes nothing for its days, and what INPS owes an operaio who
-  has worked a week (msg. 2951/2023) stays;
+- the leave of the worker "non in prova" (Telecomunicazioni art. 32 c. 5 and
+  Area Tessile/Moda art. 64): the CCNL owes nothing for its days, and what INPS
+  owes an operaio who has worked a week (msg. 2951/2023) stays;
 - a number of hours in place of the month (Tessile-moda artigianato art. 64: "hanno
   diritto al pagamento di 80 ore di retribuzione di fatto"): fifteen days in a row
   that hold eleven working days are eight hours more, and those are not paid.
@@ -42,6 +42,21 @@ _ZERO = Decimal(0)
 _SHORT_WEEK = 5
 
 
+def _requires_completed_probation(
+    rules: MarriageLeaveRules, terms: InsuredTerms
+) -> bool:
+    """Check whether the worker must finish probation to receive contract pay.
+
+    Returns:
+        Whether the worker's category or sub-sector is covered by the condition.
+    """
+    sector = None if terms.employer is None else terms.employer.subsector
+    return (
+        terms.category in rules.after_probation
+        or sector in rules.after_probation_subsectors
+    )
+
+
 def in_probation(rules: MarriageLeaveRules, terms: InsuredTerms, first: date) -> bool:
     """Return whether the CCNL owes nothing for a leave that starts on ``first``.
 
@@ -50,7 +65,9 @@ def in_probation(rules: MarriageLeaveRules, terms: InsuredTerms, first: date) ->
     """
     until = None if terms.period is None else terms.period.probation_until
     return (
-        terms.category in rules.after_probation and until is not None and first <= until
+        _requires_completed_probation(rules, terms)
+        and until is not None
+        and first <= until
     )
 
 
@@ -64,7 +81,7 @@ def probation_notice(
         leave within the longest probation of the law; the pay runs on meanwhile.
     """
     period = terms.period
-    if terms.category not in rules.after_probation or (
+    if not _requires_completed_probation(rules, terms) or (
         period is not None
         and (
             period.probation_until is not None

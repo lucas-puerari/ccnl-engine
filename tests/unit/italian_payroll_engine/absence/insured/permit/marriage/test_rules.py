@@ -69,7 +69,8 @@ def _leave(first: date, days: int = 15) -> tuple[date, ...]:
     return tuple(first + timedelta(n) for n in range(days))
 
 
-_AFTER = _rules(after_probation=(_OPERAIO,))
+_AFTER = _rules(after_probation=(_OPERAIO,), after_probation_subsectors=())
+_NO_PROBATION = _rules(after_probation_subsectors=())
 
 
 @pytest.mark.parametrize(
@@ -80,7 +81,7 @@ _AFTER = _rules(after_probation=(_OPERAIO,))
         (_AFTER, _OPERAIO, None, False),
         (_AFTER, _CLERK, _MONDAY, False),
         (_AFTER, None, _MONDAY, False),
-        (_rules(), _OPERAIO, _MONDAY, False),
+        (_NO_PROBATION, _OPERAIO, _MONDAY, False),
     ],
 )
 def test_the_probation_reaches_its_last_day(
@@ -109,7 +110,7 @@ def test_without_the_employment_no_probation_is_known() -> None:
         (_AFTER, date(2025, 9, 3), None, True),
         (_AFTER, date(2025, 9, 2), None, False),
         (_AFTER, _HIRED, date(2026, 2, 1), False),
-        (_rules(), _HIRED, None, False),
+        (_NO_PROBATION, _HIRED, None, False),
     ],
     ids=["within-six-months", "six-months", "stated", "no-such-clause"],
 )
@@ -135,6 +136,31 @@ def test_a_probation_not_stated_is_a_notice(
         if asked
         else []
     )
+
+
+@pytest.mark.parametrize(
+    ("sector", "covered"),
+    [
+        (None, True),
+        ("tessile_abbigliamento", True),
+        ("occhialeria", True),
+        ("pulitintolavanderie", True),
+        ("ceramica", False),
+        ("chimica", False),
+        ("concia", False),
+        ("vetro", False),
+    ],
+)
+def test_the_subsector_controls_probation_even_without_a_category(
+    sector: str | None, *, covered: bool
+) -> None:
+    """Art. 64 covers every worker of Area Tessile/Moda, not Area Chimica/Ceramica."""
+    terms = _terms(category=None, sector=sector, period=EmploymentPeriod(_HIRED))
+    known = replace(terms, period=EmploymentPeriod(_HIRED, probation_until=_MONDAY))
+    rules = _rules()
+
+    assert in_probation(rules, known, _MONDAY) is covered
+    assert bool(probation_notice(rules, terms, _MONDAY)) is covered
 
 
 @pytest.mark.parametrize(
@@ -235,6 +261,6 @@ def test_a_national_holiday_is_not_an_hour_of_the_leave(
 def test_a_clause_without_hours_or_probation_takes_nothing() -> None:
     """The month runs on."""
     terms = _terms()
-    rules = _rules(month_hours=None)
+    rules = _NO_PROBATION.model_copy(update={"month_hours": None})
     found = pay_not_owed(rules, terms, present(terms.pay), _leave(_MONDAY), _MARCH)
     assert found == (D(0), D(0))

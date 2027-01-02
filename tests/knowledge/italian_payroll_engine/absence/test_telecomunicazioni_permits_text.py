@@ -158,8 +158,19 @@ def test_an_operaio_in_probation_keeps_what_inps_owes(
     assert _marriage(first, until, WorkerCategory.OPERAIO) == found
 
 
+@pytest.mark.parametrize("category", [WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO])
+def test_a_clerk_or_quadro_in_probation_has_no_contract_pay(
+    category: WorkerCategory,
+) -> None:
+    """Art. 32 c. 5 (p. 88), 'non in prova': 1,988.73 x 13 / 26 = 994.37 lost."""
+    first = date(2026, 3, 2)
+
+    assert _marriage(first, first, category) == {"unpaid": "994.37"}
+    assert _marriage(first, first - timedelta(1), category) == {}
+
+
 def test_a_probation_not_stated_is_asked() -> None:
-    """Hired on 1 January 2026, on leave from 2 March."""
+    """Art. 32 c. 5 (p. 88): hired on 1 January 2026, on leave from 2 March."""
     days = tuple(date(2026, 3, 2) + timedelta(n) for n in range(15))
     result = run_tlc(
         events=(DisabilityPermitEvent(days=days, kind=InsuredPermitKind.MARRIAGE),),
@@ -170,6 +181,7 @@ def test_a_probation_not_stated_is_asked() -> None:
         i for i in result.issues if i.code == "marriage_leave_probation_unknown"
     ]
     assert not issue.blocks
+    assert events_pay(result) == ["535.43", "535.43"]
 
 
 def test_three_days_of_law_104() -> None:

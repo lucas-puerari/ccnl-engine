@@ -23,7 +23,7 @@ from italian_payroll_engine.events import (
     GenderViolenceLeaveEvent,
     InsuredPermitKind,
 )
-from italian_payroll_engine.inputs import Apprentice, WorkerCategory
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, WorkerCategory
 from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
@@ -77,11 +77,49 @@ def test_the_marriage_leave_keeps_the_month(
         tuple(date(2026, 9, 7 + n) for n in range(days)),
         kind=InsuredPermitKind.MARRIAGE,
     )
-    paid = _pay(subsector, 9, category, leave)
+    until = date(2026, 9, 7 if subsector == "ceramica" else 6)
+    period = EmploymentPeriod(date(2026, 8, 1), probation_until=until)
+    paid = _pay(subsector, 9, category, leave, employment_period=period)
     found = _items(paid)
     assert found == ({"abs": inps, "inps": inps} if inps else {})
     ordinary = _pay(subsector, 9, category).period_gross
     assert paid.period_gross - Decimal(inps or 0) == ordinary
+
+
+@pytest.mark.parametrize(
+    ("category", "until", "items"),
+    [
+        (WorkerCategory.IMPIEGATO, date(2026, 3, 7), {"unpaid": "775.52"}),
+        (
+            WorkerCategory.OPERAIO,
+            date(2026, 3, 7),
+            {"unpaid": "775.52", "inps": "417.59"},
+        ),
+        (WorkerCategory.IMPIEGATO, None, {}),
+    ],
+    ids=["clerk", "operaio", "unstated"],
+)
+def test_only_the_textile_area_requires_completed_probation(
+    category: WorkerCategory, until: date | None, items: dict[str, str]
+) -> None:
+    """Art. 64 (p. 86), 'non in prova': 13/26 of 1,551.03 is 775.52.
+
+    From 7 March: ten working days (80 hours), thirteen payable days. INPS
+    still owes the operaio 7/26 of 1,551.03 = 417.59, so the loss is 357.93.
+    """
+    first = date(2026, 3, 7)
+    leave = DisabilityPermitEvent(
+        tuple(first + timedelta(n) for n in range(15)), kind=InsuredPermitKind.MARRIAGE
+    )
+    period = EmploymentPeriod(date(2026, 1, 1), probation_until=until)
+    result = _pay(None, 3, category, leave, employment_period=period)
+
+    assert _items(result) == items
+    assert [
+        issue.blocks
+        for issue in result.issues
+        if issue.code == "marriage_leave_probation_unknown"
+    ] == ([False] if until is None else [])
 
 
 @pytest.mark.parametrize(

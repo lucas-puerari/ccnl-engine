@@ -132,6 +132,9 @@ class MarriageLeaveRules(BaseModel):
             (Tessile-moda artigianato art. 64, 80); ``None`` when the month runs on.
         after_probation: Categories whose leave the CCNL pays only after the
             probation (Telecomunicazioni art. 32 c. 5): in it, what INPS owes alone.
+        after_probation_subsectors: Sub-sectors where the condition applies to
+            all covered workers (Tessile/Moda art. 64); ``None`` selects the
+            default sub-sector when none is stated.
         provenance: The clause.
     """
 
@@ -142,6 +145,7 @@ class MarriageLeaveRules(BaseModel):
     hours_in_month: bool = False
     month_hours: MarriageLeaveHours | None = None
     after_probation: tuple[WorkerCategory, ...] = ()
+    after_probation_subsectors: tuple[str | None, ...] = ()
     provenance: RuleProvenance
 
     @model_validator(mode="after")

@@ -550,9 +550,13 @@
       "discriminant": "marriage_in_probation",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.marriage_leave",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open: the textile area leaves the probation out and the run pays the leave all the same, up to 775.52 at level 3 in March 2026 (13 / 26), 357.93 net of what INPS owes an operaio. The engine can stop it (after_probation); R.D.L. 1334/1937, which gave the leave to the clerks, was repealed by D.L. 112/2008."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_only_the_textile_area_requires_completed_probation[clerk]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_only_the_textile_area_requires_completed_probation[operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_leaves_text.py::test_only_the_textile_area_requires_completed_probation[unstated]"
+      ],
+      "remediation": "Art. 64 excludes workers in stated probation only in Area Tessile/Moda. At level 3 in March 2026 the full 13 payable days cost 775.52; an eligible operaio keeps 417.59 from INPS. Area Chimica/Ceramica has no probation condition."
     },
     {
       "id": "paid_leave_sixteen_hours",
