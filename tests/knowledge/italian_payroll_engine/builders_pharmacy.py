@@ -72,7 +72,7 @@ def both(urban: str, rural: str) -> pytest.MarkDecorator:
             pytest.param(URBAN, Decimal(urban), marks=BOTH[0]),
             pytest.param(RURAL, Decimal(rural), marks=BOTH[1]),
         ],
-        ids=["urban", "rural"],
+        ids=[URBAN, RURAL],
     )
 
 

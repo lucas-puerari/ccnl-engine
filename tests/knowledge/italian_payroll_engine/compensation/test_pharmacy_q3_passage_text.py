@@ -36,7 +36,14 @@ _RURAL = pytest.mark.census(RURAL)
         pytest.param(URBAN, date(2012, 1, 1), 1, "2277.07", marks=_URBAN),
         pytest.param(RURAL, date(2012, 1, 1), 1, "2219.90", marks=_RURAL),
     ],
-    ids=["before", "after", "rural-before", "rural-after", "12-years", "rural-12"],
+    ids=[
+        f"{URBAN}-before",
+        f"{URBAN}-after",
+        f"{RURAL}-before",
+        f"{RURAL}-after",
+        f"{URBAN}-12-years",
+        f"{RURAL}-12-years",
+    ],
 )
 def test_the_pharmacist_passes_after_24_months(
     ccnl: str, hired: date, month: int, gross: str
@@ -51,7 +58,7 @@ def test_the_pharmacist_passes_after_24_months(
     assert result.period_gross == Decimal(gross)
 
 
-@pytest.mark.census(URBAN)
+@pytest.mark.census("farmacie-private-h121")
 def test_an_apprentice_pharmacist_stays_at_level_one() -> None:
     """Month 31: 1,969.97 and one increment of 25.30, without the indennità."""
     worker = replace(

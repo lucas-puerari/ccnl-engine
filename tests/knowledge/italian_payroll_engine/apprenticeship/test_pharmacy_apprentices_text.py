@@ -33,7 +33,11 @@ from tests.knowledge.italian_payroll_engine.builders_pharmacy import (
         pytest.param(RURAL, "4", date(2025, 3, 1), 13, "1385.41", marks=BOTH[1]),
         pytest.param(RURAL, "1", date(2025, 9, 1), 7, "1912.80", marks=BOTH[1]),
     ],
-    ids=["first", "second", "one", "rural-first", "rural-second", "rural-one"],
+    ids=[
+        f"{ccnl}-{case}"
+        for ccnl in (URBAN, RURAL)
+        for case in ("first-year", "second-year", "pharmacist")
+    ],
 )
 def test_the_apprentice_has_the_total_of_a_lower_level(
     ccnl: str, level: str, hired: date, month: int, gross: str

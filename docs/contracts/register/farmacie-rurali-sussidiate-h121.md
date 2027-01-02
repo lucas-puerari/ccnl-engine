@@ -10,7 +10,7 @@
 | **Lavoratori** | 75.221 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 12 su 70 |
+| **Clausole con risposta** | 90 su 102 |
 
 [← Scheda del contratto](../farmacie-rurali-sussidiate-h121.md)
 
@@ -42,7 +42,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 19 verified / 38 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 16 verified / 45 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -234,7 +234,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf | altro | 2021-09-07 | [↗](https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf) |
 
 ??? note "Note di copertura"
-    Salary model: split. base_salary = retribuzione base nazionale conglobata (Tabella A, Art. 58). fixed_allowances = contingenza (per-level, frozen since 1977 per settore commercio) + EDR 10.33 (all levels, accordo 31/07/1992) + ISQ (Q levels, Tabella C).
+    Salary model: split. base_salary = retribuzione base nazionale conglobata (Tabella A, Art. 58). fixed_allowances = contingenza (per-level, the contingenza after 31 January 1977 of art. 54 b), one amount a level) + EDR 10.33 (all levels, accordo 31/07/1992) + ISQ (Q levels, Tabella C).
     
     Divisore convenzionale 173 confirmed from Art. 57 of primary CCNL text.
     
@@ -244,17 +244,17 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Contract expired 31/08/2024 (Art. 102). No successor signed as of 2026-09-09 (INPS-CNEL spreadsheet updated 25/07/2026 shows Periodo finale=null for H121). Tables valid open-ended under ultrattività.
     
-    SIMPLIFICATION resolved: The CCNL rinnovo 07/09/2021 (Tabella A confirmed from UILTUCS primary PDF) established ONE salary tranche from 01/11/2021 — not three separate tranches. Increases vs. Dec 2012 base: Q1=+89.97, Q2=+150.00 (incl. 70 Area Q2), Q3=+80.00, L1=+80.00, L2=+70.98, L3=+67.39, L4=+62.65, L5=+57.72, L6=+53.90. These are fully modelled in this file. The '3 tranches / +113 EUR' figure cited in some secondary sources refers to the separate CCNL farmacie speciali/municipalizzate (Assofarm H122), not this contract.
+    SIMPLIFICATION resolved: The CCNL rinnovo 07/09/2021 (Tabella B confirmed from UILTUCS primary PDF) established ONE salary tranche from 01/11/2021 — not three separate tranches. Increases vs. Dec 2012 base in Tabella B: Q1=+86.37, Q2=+144.00, Q3=+76.80, L1=+76.80, L2=+68.14, L3=+64.70, L4=+60.15, L5=+55.41, L6=+51.74. These are fully modelled in this file. The '3 tranches / +113 EUR' figure cited in some secondary sources refers to the separate CCNL farmacie speciali/municipalizzate (Assofarm H122), not this contract.
     
     Apprenticeship from Accordo 14 giugno 2012 (Allegato II). Farmacista collaboratore (dest 1o) stays at level 1o for all 36 months. Commesso/Magazziniere/Contabile (dest 4o): months 0-12 at level 6o, months 13-36 at level 5o.
     
     Headcount: 77,146 workers in 16,324 companies (INPS-CNEL archive, H121).
     
-    TABLE: the paga base of the Farmacie rurali sussidiate (Tabella B, PDF p. 67); every other rule is that of farmacie-private-h121 (Tabella A, the urban and non-subsidised rural pharmacies).
+    TABLE: the paga base of the Farmacie rurali sussidiate (Tabella B, p. 58 of the UILTuCS text, p. 67 of the MNLF copy). Every other rule is that of farmacie-private-h121 (Tabella A), but the fee of each night call of art. 20, which the national tariff sets at 10.00 for them and 7.50 for the others (D.M. Salute 22 September 2017, art. 9, G.U. 250 of 25 October 2017, p. 7). Q2 is 67.20 above Q3 in the signed table, while the draft of 7 September 2021 (CNEL 189487) says '70 mensili rispetto a quello previsto per l'Area Q3': the signed table is kept.
     
     SIMPLIFICATION: Tabella D groups Q2, Q3, and 1o into a single scatto amount of 25.30 EUR. Q1 uses 25.82 EUR.
     
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
+    APPRENTICE SENIORITY: art. 53 of the CCNL 7 September 2021 (PDF p. 23) gives the 15 biennial increments to 'il lavoratore qualificato'. DECLARED READING (maintainer decision of 2026-12-05): the apprentices accrue the increments of their level like the qualified workers, the apprentice being an employee without a term (D.Lgs. 81/2015 art. 41 c. 1); 25.30 a month for an apprentice pharmacist after 24 months.
     
 
 ## Prove { #prove }

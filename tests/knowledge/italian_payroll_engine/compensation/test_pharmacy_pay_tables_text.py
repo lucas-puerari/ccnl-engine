@@ -64,8 +64,8 @@ _STEPS = {
 @pytest.mark.parametrize(
     ("ccnl", "level", "gross"),
     [
-        pytest.param(ccnl, level, totals[n], marks=BOTH[n], id=f"{name}-{level}")
-        for n, (ccnl, name) in enumerate(((URBAN, "urban"), (RURAL, "rural")))
+        pytest.param(ccnl, level, totals[n], marks=BOTH[n], id=f"{ccnl}-{level}")
+        for n, ccnl in enumerate((URBAN, RURAL))
         for level, totals in _TOTALS.items()
     ],
 )
@@ -157,10 +157,12 @@ def test_a_pharmacy_has_no_operai(ccnl: str, level: str) -> None:
         pharmacy_run(worker, 3)
 
 
-@pytest.mark.census(URBAN)
-def test_fifty_covid_vaccinations_are_paid_two_euro_each() -> None:
+@both("1642.75", "1602.06")
+def test_fifty_covid_vaccinations_are_paid_two_euro_each(
+    ccnl: str, amount: Decimal
+) -> None:
     """Allegato III (p. 45): "non inferiore a 2,00 euro lordi"; 50 x 2.00."""
     bonus = BonusEvent(date(2026, 3, 10), 50 * Decimal(2))
-    result = pharmacy_run(pharmacist(URBAN), 3, bonus)
+    result = pharmacy_run(pharmacist(ccnl), 3, bonus)
 
-    assert result.period_gross == Decimal("1642.75")
+    assert result.period_gross == amount

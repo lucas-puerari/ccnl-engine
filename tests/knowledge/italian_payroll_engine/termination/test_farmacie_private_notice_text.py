@@ -84,6 +84,28 @@ def test_the_days_and_the_month_of_a_resignation(
     assert paid == (days, Decimal(withheld))
 
 
+@pytest.mark.census("farmacie-rurali-sussidiate-h121")
+@pytest.mark.parametrize(
+    ("level", "days", "withheld"),
+    [
+        ("Q1", "90", "6835.83"),
+        ("Q2", "90", "6240.00"),
+        ("Q3", "90", "6038.40"),
+        ("1", "90", "5738.40"),
+        ("2", "60", "3398.48"),
+        ("3", "45", "2421.45"),
+        ("4", "45", "2253.09"),
+        ("5", "15", "692.71"),
+        ("6", "15", "647.47"),
+    ],
+)
+def test_the_rural_days_of_a_resignation(level: str, days: str, withheld: str) -> None:
+    """The TOTALE of Tabella B (p. 58) by the days: 1: 1,912.80 x 90 / 30."""
+    paid = _notice(_RURAL, level, TerminationCause.RESIGNATION)
+
+    assert paid == (days, Decimal(withheld))
+
+
 @pytest.mark.parametrize(
     ("ccnl", "amount"),
     [

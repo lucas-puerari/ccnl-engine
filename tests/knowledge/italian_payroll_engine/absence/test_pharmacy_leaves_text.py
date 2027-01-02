@@ -99,7 +99,7 @@ def test_forty_hours_a_year_to_prepare_the_exams(ccnl: str) -> None:
         pytest.param(URBAN, "120.26", "12.03", marks=BOTH[0]),
         pytest.param(RURAL, "117.13", "11.71", marks=BOTH[1]),
     ],
-    ids=["urban", "rural"],
+    ids=[URBAN, RURAL],
 )
 def test_two_days_of_unjustified_absence(ccnl: str, days: str, fine: str) -> None:
     """Art. 33 a: two days of 1/26 and a fine of 10% at most, whatever is asked.
