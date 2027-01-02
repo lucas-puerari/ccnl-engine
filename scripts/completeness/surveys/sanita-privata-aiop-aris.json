@@ -1266,6 +1266,28 @@
     },
     {
       "id": "seniority",
+      "variant": "a1_two_years",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 73,
+      "quote": "Ente o Gruppo e con la stessa",
+      "requirement_ids": [
+        "seniority_a1_two_years"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "a2_three_years",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 73,
+      "quote": "una anzianità di tre anni di servizio nello",
+      "requirement_ids": [
+        "seniority_a2_three_years"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "b4_educator_five_years",
       "clause": "Art. 52",
       "text": 0,

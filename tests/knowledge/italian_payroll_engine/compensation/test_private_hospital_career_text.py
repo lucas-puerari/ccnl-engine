@@ -18,6 +18,8 @@ pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
 @pytest.mark.parametrize(
     ("grade", "profile", "months", "old", "new"),
     [
+        ("A", "category_a_same_qualification", 24, "1467.45", "1506.44"),
+        ("A1", "category_a_same_qualification", 36, "1506.44", "1544.35"),
         ("B", "office_order_or_cook", 60, "1579.86", "1624.54"),
         ("B3", "legacy_educator_or_teacher", 60, "1697.76", "1733.54"),
         ("B4", "legacy_educator_or_teacher_with_diploma", 180, "1733.54", "1803.61"),
@@ -32,6 +34,8 @@ pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
         ("D", "assigned_clinical_coordinator", 24, "1953.87", "2101.08"),
     ],
     ids=[
+        "A1-two-years",
+        "A2-three-years",
         "office-cook",
         "educator-five",
         "educator-fifteen",

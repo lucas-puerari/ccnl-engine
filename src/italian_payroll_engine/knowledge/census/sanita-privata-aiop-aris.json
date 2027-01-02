@@ -1873,6 +1873,40 @@
       "remediation": "1239.50/year divided by 12 rounds to 103.29/month."
     },
     {
+      "id": "seniority_a1_two_years",
+      "institute": "seniority",
+      "variant": "a1_two_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "a1_two_years",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[A1-two-years]"
+      ],
+      "remediation": "Use certified service in the same qualification and entity or group; from the month after 24 completed months."
+    },
+    {
+      "id": "seniority_a2_three_years",
+      "institute": "seniority",
+      "variant": "a2_three_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "a2_three_years",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[A2-three-years]"
+      ],
+      "remediation": "Use certified service in the same qualification and entity or group, counted from hiring, not from A1: the qualification does not change on passage to A1. Apply from the month after 36 completed months."
+    },
+    {
       "id": "seniority_apprentice_exclusion",
       "institute": "seniority",
       "variant": "apprentice_exclusion",
