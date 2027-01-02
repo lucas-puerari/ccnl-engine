@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -24,8 +25,9 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.absence.insured.paternity.models import PaternityRules
     from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["employer_split", "paternity_pay"]
+__all__ = ["employer_split", "full_pay", "paternity_pay"]
 
 
 def paternity_pay(
@@ -70,6 +72,23 @@ def paternity_pay(
             Decimal(0),
         )
     return InsuredPay(units, deduction, indemnity, len(days), integration)
+
+
+def full_pay(pay: InsuredPay, clause: RuleProvenance | None) -> InsuredPay:
+    """Bring the days INPS pays to the whole pay, for a CCNL that owes it.
+
+    Args:
+        pay: The amounts of the days INPS pays, the deduction within the month.
+        clause: The clause that owes the whole pay, ``None`` without one.
+
+    Returns:
+        ``pay`` with the difference between the pay taken off and the INPS
+        indemnity as the integration, when it is above the one already owed.
+    """
+    if clause is None:
+        return pay
+    missing = pay.deduction - pay.indemnity
+    return replace(pay, integration=max(pay.integration, missing))
 
 
 def employer_split(
