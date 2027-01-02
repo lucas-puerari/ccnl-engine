@@ -2741,7 +2741,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "50273b2ed20437fdc62ef36c85060f83c2b5cc0b8739aaf7b21cdd27326c0d42",
+    "source_hash": "35fe46380a07671719c359d6744b132e13460de92a7b76aae9a86ef0220d40c9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5420,39 +5420,175 @@
       }
     },
     "leave_rules": {
-      "default_annual_days": "23",
+      "default_annual_days": "23.33",
       "entitlement_tiers": [
         {
           "service_months_min": 0,
-          "annual_days": "23"
+          "annual_days": "23.33"
         },
         {
           "service_months_min": 60,
-          "annual_days": "24"
+          "annual_days": "24.33"
         },
         {
           "service_months_min": 120,
-          "annual_days": "25"
+          "annual_days": "25.33"
         }
       ],
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-poste-italiane-2024",
-            "title": "CCNL Poste Italiane (non dirigente) 23/07/2024",
-            "kind": "tabella_retributiva",
-            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf"
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
           },
-          "section": "Art. 36 ferie — 23 giorni (5-day week); +1gg a 5 anni, +1gg a 10 anni"
+          "page": "96",
+          "section": "Art. 36 cc. I-II",
+          "quote": "giorni di ferie sono divisi per 1,2"
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-07-01"
+        "transformation": "28 days over 1.2 are 23.33 on a five-day week; the article gives no rounding. DECLARED READING: the day more at 5 and at 10 years (c. II) is added to the divided number, the reading better for the worker."
+      },
+      "week_days_annual_days": [
+        {
+          "days": 5,
+          "annual_days": "23.33",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "23.33"
+            },
+            {
+              "service_months_min": 60,
+              "annual_days": "24.33"
+            },
+            {
+              "service_months_min": 120,
+              "annual_days": "25.33"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "96",
+              "section": "Art. 36 cc. I-II",
+              "quote": "giorni di ferie sono divisi per 1,2"
+            },
+            "transformation": "28 days over 1.2 are 23.33 on a five-day week; the article gives no rounding. DECLARED READING: the day more at 5 and at 10 years (c. II) is added to the divided number, the reading better for the worker."
+          }
+        },
+        {
+          "days": 6,
+          "annual_days": "28",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "28"
+            },
+            {
+              "service_months_min": 60,
+              "annual_days": "29"
+            },
+            {
+              "service_months_min": 120,
+              "annual_days": "30"
+            }
+          ],
+          "permit_hours": [
+            {
+              "bucket": "ex_festivita",
+              "hours": "24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                    "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                    "kind": "associazione",
+                    "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                    "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                  },
+                  "page": "101",
+                  "section": "Art. 37 c. IX",
+                  "quote": "vengono riconosciute 4 giornate di permesso retribuito"
+                },
+                "transformation": "4 days of 6 hours, the 36 hours of the week over six days."
+              }
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "96",
+              "section": "Art. 36 cc. I-II",
+              "quote": "di 28 giorni lavorativi in caso di prestazione resa su sei giorni lavorativi"
+            },
+            "transformation": "28 days, 29 from 5 years of service and 30 from 10."
+          }
         }
-      }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "97",
+            "section": "Art. 36 c. V",
+            "quote": "per ogni mese di servizio o frazione di esso superiore a 15 giorni"
+          },
+          "transformation": "The text speaks of the year of hire; the same rule is applied to the year of the exit, on which it is silent."
+        }
+      },
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "28.80"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "101",
+              "section": "Art. 37 c. IX",
+              "quote": "vengono riconosciute 4 giornate di permesso retribuito"
+            },
+            "transformation": "4 days of 7.2 hours, the 36 hours of the week over five days. DECLARED READING: in the year of hire and of exit they accrue by twelfths, like the ferie. Days not taken in the year take the place of the first days of ferie, which stay due."
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -6748,6 +6884,31 @@
         },
         "transformation": "Night, holiday and Sunday premiums are in the TFR when the work is planned in the shifts (the event states regular); the list does not name overtime."
       }
-    }
+    },
+    "hire_cohorts": [
+      {
+        "hired_until": "2003-07-11",
+        "annual_leave_days": "25",
+        "annual_leave_days_by_week": {
+          "6": "30"
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "96",
+            "section": "Art. 36 c. III",
+            "quote": "giorni sono divisi per 1,2 e corrispondono a 25 giorni di ferie"
+          },
+          "transformation": "30 days on a six-day week, 25 on five, whatever the service. The 14 hours and 24 minutes of personal leave of the same workers (12 hours on six days) are not encoded: they lapse on 31 March and are never paid."
+        }
+      }
+    ]
   }
 }

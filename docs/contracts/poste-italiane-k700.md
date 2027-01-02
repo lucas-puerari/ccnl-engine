@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 27 su 156 |
+| **Clausole con risposta** | 32 su 156 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -43,11 +43,14 @@ Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
 | Anzianità | Giorni all'anno |
 |---|---:|
-| All'inizio | 23 |
-| Dopo 5 anni | 24 |
-| Dopo 10 anni | 25 |
+| All'inizio | 23,33 |
+| Dopo 5 anni | 24,33 |
+| Dopo 10 anni | 25,33 |
 
-In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+- Con la settimana di 5 giorni: all'inizio 23,33 giorni, dopo 5 anni 24,33 giorni, dopo 10 anni 25,33 giorni.
+- Con la settimana di 6 giorni: all'inizio 28 giorni, dopo 5 anni 29 giorni, dopo 10 anni 30 giorni.
+
+In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
@@ -136,7 +139,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art. 37 V | calcolata |
     | Domeniche e festività | Art. 74; Allegato 11 | calcolata |
 
-??? note "Ferie, permessi e congedi: 35 clausole, 3 calcolate"
+??? note "Ferie, permessi e congedi: 35 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 34 XV | non ancora calcolata |
@@ -150,8 +153,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | Allegato 2 §6.2 | non ancora calcolata |
     | Ferie | Allegato 2 §7 | non ancora calcolata |
     | Ferie | Art. 23 XIII | non ancora calcolata |
-    | Ferie | Art. 36 | calcolata, lettura da confermare |
-    | Ferie (4 clausole) | Art. 36 | non ancora calcolata |
+    | Ferie (4 clausole) | Art. 36 | calcolata |
+    | Ferie | Art. 36 | non ancora calcolata |
     | Ferie | Art. 43 V-VIII | non ancora calcolata |
     | Permessi retribuiti | Art. 34 I | non ancora calcolata |
     | Permessi retribuiti | Art. 34 II | non ancora calcolata |
@@ -165,7 +168,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 35 C V | non ancora calcolata |
     | Permessi retribuiti | Art. 35 F II | non ancora calcolata |
     | Permessi retribuiti | Art. 36 III | non ancora calcolata |
-    | Permessi retribuiti | Art. 37 IX | non ancora calcolata |
+    | Permessi retribuiti | Art. 37 IX | calcolata |
     | Permessi retribuiti | Art. 37 VI | calcolata |
     | Permessi retribuiti | Art. 37 VII-VIII | calcolata |
     | Permessi retribuiti | Art. 38 A XIII | non ancora calcolata |

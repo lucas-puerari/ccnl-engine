@@ -101,11 +101,13 @@
         "section": "Art. 36"
       },
       "discriminant": "entry_exit_proration",
-      "rule": "ccnl/poste-italiane-k700:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue monthly leave for >15 days of service and pay accrued leave at exit; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "src/italian_payroll_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_a_hire_on_the_twentieth_starts_from_april"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "annual_leave_interrupted_by_illness",
@@ -162,10 +164,14 @@
       },
       "discriminant": "post_2003_five_ten_years",
       "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.entitlement_tiers",
-      "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.entitlement_tiers holds relevant values; collect an exact poste-italiane-k700 test for annual_leave_post_2003_five_ten_years asserting the source value and eligibility, and implement any missing condition."
+      "calculation": "src/italian_payroll_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_year[five-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_year[new]",
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_year[ten-years]"
+      ],
+      "remediation": "Recheck the day of seniority, added after the division by 1.2, at the next renewal."
     },
     {
       "id": "annual_leave_post_2003_six_day",
@@ -176,11 +182,15 @@
         "section": "Art. 36"
       },
       "discriminant": "post_2003_six_day",
-      "rule": "ccnl/poste-italiane-k700:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 28 days on six-day weeks, prorate on five/fewer; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.week_days_annual_days",
+      "calculation": "src/italian_payroll_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_year[six-days-five-years]",
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_year[six-days-new]",
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_year[six-days-ten-years]"
+      ],
+      "remediation": "Weeks of fewer than five days are in proportion: the caller states the working days of the week."
     },
     {
       "id": "annual_leave_pre_2003",
@@ -191,11 +201,14 @@
         "section": "Art. 36"
       },
       "discriminant": "pre_2003",
-      "rule": "ccnl/poste-italiane-k700:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue pre-11 July 2003 cohort 30 six-day/25 five-day annual leave; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.hire_cohorts",
+      "calculation": "src/italian_payroll_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_year[hired-2000]",
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_year[six-days-hired-2000]"
+      ],
+      "remediation": "The personal leave of the same workers has its own row, paid_leave_pre_2003_pir."
     },
     {
       "id": "base_salary_annual_contingency_2026_2027",
@@ -1026,11 +1039,14 @@
         "section": "Art. 37 IX"
       },
       "discriminant": "abolished_holidays_four_days",
-      "rule": "ccnl/poste-italiane-k700:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant four days annually for abolished holidays, account for substitution with annual leave if unused; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_abolished_holidays[five-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_abolished_holidays[six-days]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_bereavement",
