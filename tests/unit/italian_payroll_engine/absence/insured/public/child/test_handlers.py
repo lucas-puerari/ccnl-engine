@@ -15,7 +15,7 @@ from italian_payroll_engine.absence.insured.public.child.handlers import (
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
 from italian_payroll_engine.absence.insured.public.rules import PublicPayer
 from italian_payroll_engine.absence.payer.models import DayCover
-from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent
 from tests.unit.italian_payroll_engine.absence.insured.public.builders import (
@@ -138,8 +138,11 @@ def test_an_unknown_family_fact_blocks_the_provisional_deduction(
         fact,
         True,
     )
+    assert (issue.status, issue.cause) == (
+        CalculationStatus.INCOMPLETE,
+        IssueCause.FACT,
+    )
     assert f"(AbsenceEvent.{fact})" in issue.message
-    assert issue.status is CalculationStatus.INCOMPLETE
 
 
 def test_a_missing_fact_keeps_the_notice_on_the_day() -> None:

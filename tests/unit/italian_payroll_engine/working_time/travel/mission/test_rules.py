@@ -52,6 +52,19 @@ def test_the_rate_of_the_largest_town_floor_reached(
     assert mission_daily(event, _TOWNS, Decimal(30)) == Decimal(amount)
 
 
+@pytest.mark.parametrize(("population", "amount"), [(None, "30"), (1, "40")])
+def test_an_unstated_population_reaches_no_floor(
+    population: int | None, amount: str
+) -> None:
+    """Even the lowest floor, one inhabitant, needs the town to be stated."""
+    rule = MissionDiaria(
+        larger_town_rates=(TownRate(population_from=1, amount=Decimal(40)),)
+    )
+    event = _event(destination_population=population)
+
+    assert mission_daily(event, rule, Decimal(30)) == Decimal(amount)
+
+
 def test_half_of_the_day_parts_stated_is_a_missing_fact() -> None:
     """Meals without the overnight stay cannot be turned into thirds."""
     with pytest.raises(MissingRuleError, match="both meals and overnight") as raised:

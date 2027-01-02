@@ -28,7 +28,7 @@ _TERMS = TravelTerms(
 
 @pytest.mark.parametrize(
     ("adults", "children", "amount"),
-    [(0, 0, "775"), (1, 0, "1500"), (0, 1, "1500"), (1, 3, "1500")],
+    [(0, 0, "775"), (1, 0, "1500"), (0, 1, "1500"), (1, 1, "1500")],
 )
 def test_the_family_sets_the_amount_paid_once(
     adults: int, children: int, amount: str
