@@ -21,7 +21,7 @@ from italian_payroll_engine.sickness.cumulation.doubling.rules import (
     doubled_window_days,
 )
 from italian_payroll_engine.sickness.cumulation.events.rules import continuous_events
-from italian_payroll_engine.sickness.cumulation.extended.hospital import (
+from italian_payroll_engine.sickness.cumulation.extended.relapse.rules import (
     relapse_protection,
 )
 from italian_payroll_engine.sickness.cumulation.pay_count.rules import (

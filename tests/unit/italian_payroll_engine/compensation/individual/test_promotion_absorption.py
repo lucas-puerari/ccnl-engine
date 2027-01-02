@@ -6,7 +6,7 @@ from datetime import date
 from decimal import Decimal
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.individual.promotion import (
+from italian_payroll_engine.compensation.individual.promotion.rules import (
     _promotion,
     absorb_promotion,
 )

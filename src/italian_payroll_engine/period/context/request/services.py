@@ -17,7 +17,7 @@ from italian_payroll_engine.apprenticeship.completion.rules import (
 from italian_payroll_engine.calendar.services import advance_schedules
 from italian_payroll_engine.catalog.services import resolve_ccnl
 from italian_payroll_engine.compensation.duties.rules import split_month
-from italian_payroll_engine.compensation.entry.profiles import with_entry_profile
+from italian_payroll_engine.compensation.entry.profile.rules import with_entry_profile
 from italian_payroll_engine.compensation.entry.term.rules import on_term_level
 from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
 from italian_payroll_engine.compensation.hourly.services import upcoming_percentages

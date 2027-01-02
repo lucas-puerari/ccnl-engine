@@ -24,15 +24,15 @@ from italian_payroll_engine.compensation.entry.models import (
     RoleTransition,
     TransitionHireBand,
 )
-from italian_payroll_engine.compensation.entry.profiles import ProfileGrade
+from italian_payroll_engine.compensation.entry.profile.rules import ProfileGrade
 from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
 from italian_payroll_engine.compensation.fixed_term.models import FixedTermPay
 from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
 from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
 from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
 from italian_payroll_engine.compensation.hourly.models import HourlyPay
-from italian_payroll_engine.compensation.individual.award import IndividualAward
-from italian_payroll_engine.compensation.individual.promotion import PromotionAbsorption
+from italian_payroll_engine.compensation.individual.award.models import IndividualAward
+from italian_payroll_engine.compensation.individual.promotion.rules import PromotionAbsorption
 from italian_payroll_engine.compensation.individual.step.models import (
     RelativeAbsorption,
 )

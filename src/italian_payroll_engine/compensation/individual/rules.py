@@ -28,7 +28,7 @@ from italian_payroll_engine.compensation.individual.allowance.rules import (
     with_allowances,
 )
 from italian_payroll_engine.compensation.individual.inputs import FEATURE
-from italian_payroll_engine.compensation.individual.promotion import absorb_promotion
+from italian_payroll_engine.compensation.individual.promotion.rules import absorb_promotion
 from italian_payroll_engine.compensation.individual.step.rules import (
     paid_step_increase,
     relative_reduction,

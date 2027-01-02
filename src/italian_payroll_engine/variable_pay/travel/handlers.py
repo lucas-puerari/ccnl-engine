@@ -431,15 +431,10 @@ def _handle_travel_allowance(
         decision = _expense_decision(
             event, ctx, ("fuel_mileage", gross), gross - exempt, "fuel_mileage_refund"
         )
-        return _refund(
-            event,
-            ctx,
-            gross,
-            exempt,
-            replace(
-                decision, rule="work_rules.travel_allowance.fuel_mileage", source=source
-            ),
+        decision = replace(
+            decision, rule="work_rules.travel_allowance.fuel_mileage", source=source
         )
+        return _refund(event, ctx, gross, exempt, decision)
     if event.documented_refund is not None:
         return _documented_refund(event, ctx, event.documented_refund)
     if event.mileage_reimbursement is not None:

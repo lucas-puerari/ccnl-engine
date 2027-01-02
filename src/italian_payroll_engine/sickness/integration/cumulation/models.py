@@ -25,7 +25,7 @@ from italian_payroll_engine.sickness.cumulation.doubling.models import (
     ShortAbsenceDoubling,
 )
 from italian_payroll_engine.sickness.cumulation.exclusions.rules import CountExclusions
-from italian_payroll_engine.sickness.cumulation.extended.hospital import (
+from italian_payroll_engine.sickness.cumulation.extended.relapse.rules import (
     HospitalRelapseProtection,
 )
 from italian_payroll_engine.sickness.cumulation.pay_count.rules import PayCountRules

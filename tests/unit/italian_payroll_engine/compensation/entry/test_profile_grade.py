@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.entry.profiles import (
+from italian_payroll_engine.compensation.entry.profile.rules import (
     ProfileGrade,
     with_entry_profile,
 )

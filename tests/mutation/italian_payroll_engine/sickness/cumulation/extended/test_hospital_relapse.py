@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.absence.paid.models import AbsenceReason
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.sickness.cumulation.extended.hospital import (
+from italian_payroll_engine.sickness.cumulation.extended.relapse.rules import (
     relapse_protection,
 )
 from italian_payroll_engine.sickness.cumulation.rules import (
