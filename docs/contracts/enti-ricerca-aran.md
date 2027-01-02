@@ -118,7 +118,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Tredicesima | Art. 129, comma 1 | calcolata |
     | Tredicesima | Art. 17, comma 4 | calcolata |
 
-??? note "Orario, straordinari e turni: 16 clausole, 10 calcolate"
+??? note "Orario, straordinari e turni: 16 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Maggiorazione per lavoro notturno | Art. 25 | non cambia la busta paga |
@@ -130,7 +130,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Orario di lavoro | Art. 58, comma 1 | non cambia la busta paga |
     | Orario di lavoro (2 clausole) | Art. 58, comma 5 | non cambia la busta paga |
     | Riposo settimanale | Art. 7, comma 3 | non cambia la busta paga |
-    | Straordinario | Art. 14 | non cambia la busta paga |
+    | Straordinario | Art. 14 | calcolata |
     | Straordinario | Art. 19, comma 14 | calcolata |
     | Straordinario | Art. 19, comma 15 | calcolata |
     | Straordinario | Art. 34, comma 3(o) | calcolata |
@@ -192,7 +192,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo parentale | Art. 9, comma 5 | calcolata |
     | Congedo parentale | Art. 9, comma 9 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 24 clausole, 17 calcolate"
+??? note "Indennità, trasferte e rimborsi: 24 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di funzione | Art. 9 cc. 2-4 [↗](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO) | calcolata, lettura da confermare |
@@ -215,7 +215,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Rimborso spese di viaggio | Art. 47, comma 4 | calcolata |
     | Rimborso spese di viaggio | Art. 47, comma 5 | calcolata |
     | Rimborso spese di viaggio | Art. 51, comma 9 | non cambia la busta paga |
-    | Rimborso spese di viaggio | Art. 6, comma 11 | non cambia la busta paga |
+    | Rimborso spese di viaggio | Art. 6, comma 11 | calcolata |
     | Rimborso spese di viaggio | Art. 61, comma 5 | non cambia la busta paga |
     | Trattamento economico nel trasferimento (2 clausole) | Art. 6 | calcolata |
 

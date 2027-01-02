@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 136 su 138 |
+| **Clausole con risposta** | 137 su 138 |
 
 [← Scheda del contratto](../universita-tecnologi-aran.md)
 

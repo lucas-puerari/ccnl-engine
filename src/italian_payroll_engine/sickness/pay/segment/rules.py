@@ -277,6 +277,7 @@ def _without_accessory(
     )
     rate = segment.ccnl_rate
     share = segment.worker_rate if rate is None else rate
+    share /= rules.pay_share or Decimal(1)
     cut = min(money(monthly * unit * share / quota.divisor), paid[1] + paid[2])
     from_waiting = min(cut, paid[2])
     return paid[0], paid[1] - (cut - from_waiting), paid[2] - from_waiting

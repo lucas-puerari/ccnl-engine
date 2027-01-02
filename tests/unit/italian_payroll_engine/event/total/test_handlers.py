@@ -408,3 +408,25 @@ def test_totals_report_distinct_limitations_from_all_events() -> None:
         "test_agreement/part_time_variant",
         "test_agreement/midpoint",
     })
+
+
+def test_what_absences_take_is_apart_from_what_arrears_add() -> None:
+    """TFR pay: -30 and -12 lost, +7 earned; arrears of 90 and a recovery of 20.
+
+    The lost pay is 42 and the arrears are 70; the base holds the sum, 35.
+    """
+    acc = _acc()
+    arrears = ArrearsEvent(date(2026, 7, 6), Decimal(90))
+    for event, delta in (
+        (_OVERTIME, -30),
+        (_OVERTIME, 7),
+        (arrears, 90),
+        (_OVERTIME, -12),
+        (arrears, -20),
+    ):
+        acc.add(event, EventEffect(tfr_delta=Decimal(delta)))
+
+    totals = acc.totals()
+
+    assert (totals.tfr_lost, totals.tfr_arrears) == (Decimal(42), Decimal(70))
+    assert totals.tfr_base == Decimal(35)
