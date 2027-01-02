@@ -120,7 +120,11 @@ def week_mismatch(
 
 
 def components(
-    chain: MonthlyPayChain, method: HourlyBaseMethod, excluded: tuple[str, ...]
+    chain: MonthlyPayChain,
+    method: HourlyBaseMethod,
+    excluded: tuple[str, ...],
+    *,
+    allowances: tuple[str, ...] | None = None,
 ) -> tuple[tuple[str, Decimal], ...]:
     """Return the monthly pay elements ``method`` names, from ``chain``.
 
@@ -128,7 +132,7 @@ def components(
         The base salary, then the seniority unless ``excluded`` names it
         (Edilizia artigianato art. 57: the items of art. 48 but the scatti),
         then each cash allowance not ``excluded``, as far as the method
-        reaches.
+        reaches. An explicit list of ``allowances`` narrows the gross method.
     """
     found: list[tuple[str, Decimal]] = [("base_salary", chain.base)]
     if method is HourlyBaseMethod.MINIMO_TABELLARE:
@@ -156,6 +160,7 @@ def components(
             if (not a.in_kind or a.in_global_pay)
             and not a.individual
             and a.code not in excluded
+            and (allowances is None or a.code in allowances)
         )
     return tuple(found)
 

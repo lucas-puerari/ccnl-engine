@@ -22,6 +22,7 @@ from italian_payroll_engine.sickness.day.rules import (
     classify_days,
 )
 from italian_payroll_engine.sickness.day.unit.rules import segment_units
+from italian_payroll_engine.sickness.event.rules import illnesses_in_year
 from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
@@ -82,6 +83,199 @@ def test_days_of_a_later_month_continue_the_episode_index() -> None:
     ]
     assert [s.first_index for s in segments] == [10, 21]
     assert segments[1].employer_rate == Decimal("0.3334")
+
+
+@pytest.mark.parametrize(
+    ("relapse", "serious", "excluded", "ordinary", "cover", "denied", "rate"),
+    [
+        (None, False, False, False, True, None, _ZERO),
+        ("b", False, False, False, True, None, _ONE),
+        (None, True, False, False, True, None, _ONE),
+        (None, False, True, False, True, None, _ONE),
+        (None, False, False, True, True, None, _ONE),
+        (None, False, False, False, False, None, _ONE),
+        (None, False, False, False, True, False, _ONE),
+    ],
+)
+def test_only_two_illnesses_receive_integration_after_the_annual_cap(
+    relapse: str | None,
+    serious: bool,
+    excluded: bool,
+    ordinary: bool,
+    cover: bool,
+    denied: bool | None,
+    rate: Decimal,
+) -> None:
+    """The known 176 earlier days leave four days, including 30 June."""
+    june = date(2026, 6, 30)
+    july = date(2026, 7, 1)
+    episode = SicknessEpisode(
+        "c",
+        date(2026, 6, 27),
+        july,
+        relapse_of=relapse,
+        serious_illness=serious,
+        inps_recognized=denied,
+        excluded_comporto_days=(july,) if excluded else None,
+    )
+    earlier = (
+        _episode("work-injury:record", date(2026, 1, 1), date(2026, 1, 1)),
+        _episode("a", date(2026, 1, 1), date(2026, 3, 30)),
+        _episode("b", date(2026, 4, 1), date(2026, 6, 26)),
+    )
+    clause = (
+        _FULL if ordinary else _FULL.model_copy(update={"post_inps_max_episodes": 2})
+    )
+    last, after = (
+        classify_days(
+            episode, (june, july), SicknessHistory(earlier), _rules(clause, cover=cover)
+        )
+        if cover and denied is not False
+        else (
+            None,
+            classify_days(
+                episode,
+                (july, july),
+                SicknessHistory(earlier),
+                _rules(clause, cover=cover),
+            )[0],
+        )
+    )
+    if last is not None:
+        assert last.first == last.last == june
+        assert last.inps_rate == (_TWO_THIRDS if relapse else _HALF)
+        assert last.worker_rate == _ONE
+    assert after.first == after.last == july
+    assert after.inps_rate == _ZERO
+    assert after.employer_rate == rate
+
+
+def test_aggregate_days_seed_the_year_once_without_creating_illnesses() -> None:
+    """177 total earlier days puts the fourth illness day past the INPS cap."""
+    first = date(2026, 6, 28)
+    july = date(2026, 7, 1)
+    episode = SicknessEpisode("s", first, july, prior_inps_days_in_year=177)
+    clause = _FULL.model_copy(update={"post_inps_max_episodes": 2})
+    previous = SicknessHistory((_episode("a", date(2026, 1, 1), date(2026, 1, 1)),))
+    (past,) = classify_days(episode, (july, july), previous, _rules(clause))
+    assert (past.first_index, past.inps_rate, past.worker_rate) == (4, _ZERO, _ONE)
+    (on_cap,) = classify_days(
+        replace(episode, prior_inps_days_in_year=176),
+        (july, july),
+        previous,
+        _rules(clause),
+    )
+    assert (on_cap.inps_rate, on_cap.employer_rate) == (_HALF, _HALF)
+    (unconfigured,) = classify_days(episode, (july, july), previous, _rules())
+    assert unconfigured.inps_rate == _HALF
+    denied = replace(episode, prior_inps_days_in_year=180, inps_recognized=False)
+    (past_and_denied,) = classify_days(denied, (july, july), previous, _rules(clause))
+    assert (past_and_denied.inps_rate, past_and_denied.worker_rate) == (_ZERO, _ZERO)
+
+
+@pytest.mark.parametrize(
+    ("certified", "favourable", "relapse", "rate"),
+    [
+        (2, True, None, _ONE),
+        (1, True, None, _ZERO),
+        (0, True, None, _ZERO),
+        (2, False, None, _ZERO),
+        (1, True, "therapy", _ONE),
+        (2, True, "therapy", _ONE),
+    ],
+)
+def test_only_illnesses_with_ordinary_days_use_the_episode_slots(
+    certified: int,
+    favourable: bool,
+    relapse: str | None,
+    rate: Decimal,
+) -> None:
+    """One ordinary day is enough to count, but an entire therapy spell isn't."""
+    first, last = date(2026, 2, 1), date(2026, 2, 2)
+    day = date(2026, 3, 10)
+    earlier = SicknessHistory((
+        _episode("ordinary", date(2026, 1, 1), date(2026, 1, 3)),
+        SicknessEpisode(
+            "therapy", first, last, excluded_comporto_days=(first, last)[:certified]
+        ),
+    ))
+    episode = SicknessEpisode(
+        "next", day, day, relapse_of=relapse, prior_inps_days_in_year=180
+    )
+    clause = _FULL.model_copy(
+        update={
+            "post_inps_max_episodes": 2,
+            "post_inps_therapy_only_exempt": favourable,
+        }
+    )
+    (segment,) = classify_days(episode, (day, day), earlier, _rules(clause))
+    assert (segment.inps_rate, segment.employer_rate) == (_ZERO, rate)
+
+
+def test_episode_count_uses_only_dates_through_the_day_in_this_year() -> None:
+    """Neither December certification nor tomorrow's can excuse January 2."""
+    dec, jan, ordinary, future = (
+        date(2025, 12, 31),
+        *(date(2026, 1, n) for n in (1, 2, 3)),
+    )
+    spell = SicknessEpisode(
+        "spell", dec, future, excluded_comporto_days=(dec, jan, future)
+    )
+    assert illnesses_in_year(spell, (), jan, therapy_only_exempt=True) == 0
+    assert illnesses_in_year(spell, (), ordinary, therapy_only_exempt=True) == 1
+    assert illnesses_in_year(spell, (), future, therapy_only_exempt=True) == 1
+
+
+@pytest.mark.parametrize(
+    ("dates", "certified_only", "serious", "expected"),
+    [
+        (None, True, True, (_ONE, _ZERO, _ZERO)),
+        ((), True, True, (_ONE, _ZERO, _ZERO)),
+        ((date(2026, 3, 11),), True, True, (_ONE, _ONE, _ZERO)),
+        ((date(2026, 3, 11),), True, None, (_ONE, _ONE, _ZERO)),
+        (None, False, True, (_ONE, _ONE, _ONE)),
+        (None, False, False, (_ONE, _ZERO, _ZERO)),
+    ],
+)
+def test_only_certified_therapy_days_override_the_post_inps_limit_when_required(
+    dates: tuple[date, ...] | None,
+    certified_only: bool,
+    serious: bool | None,
+    expected: tuple[Decimal, Decimal, Decimal],
+) -> None:
+    """The third illness earns day 180, and only its certified days after it."""
+    first, last = date(2026, 3, 10), date(2026, 3, 12)
+    earlier = SicknessHistory((
+        _episode("a", date(2026, 1, 1), date(2026, 1, 4)),
+        _episode("b", date(2026, 2, 1), date(2026, 2, 4)),
+    ))
+    episode = SicknessEpisode(
+        "third",
+        first,
+        last,
+        prior_inps_days_in_year=179,
+        serious_illness=serious,
+        excluded_comporto_days=dates,
+        hospital_stays=((first, last),),
+    )
+    clause = _FULL.model_copy(
+        update={
+            "post_inps_max_episodes": 2,
+            "post_inps_certified_days_only": certified_only,
+        }
+    )
+    segments = classify_days(episode, (first, last), earlier, _rules(clause))
+    assert (
+        tuple(
+            next(
+                segment.employer_rate
+                for segment in segments
+                if segment.first <= day <= segment.last
+            )
+            for day in (first, date(2026, 3, 11), last)
+        )
+        == expected
+    )
 
 
 def test_first_days_are_the_waiting_period() -> None:

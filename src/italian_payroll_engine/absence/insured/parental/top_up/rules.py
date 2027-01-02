@@ -49,7 +49,7 @@ class ParentalRateStep(BaseModel):
 
 
 class ParentalTopUp(BaseModel):
-    """Employer supplement capped by days previously supplemented.
+    """Employer supplement, capped by previous days when the agreement says so.
 
     ``only_standard_rate`` excludes enhanced statutory months. Three months
     are represented as 90 days under the INPS thirty-day convention.
@@ -67,7 +67,8 @@ class ParentalTopUp(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     rate: Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
-    max_days: int = Field(ge=1)
+    max_days: int | None = Field(default=None, ge=1)
+    covers_unindemnified: bool = False
     valid_from: date | None = None
     only_standard_rate: bool = False
     of_monthly_pay: bool = False
@@ -97,7 +98,14 @@ class ParentalTopUp(BaseModel):
         step = self._step_on(day)
         return self.rate if step is None else step.rate
 
-    def max_days_on(self, day: date) -> int:
+    @property
+    def requires_history(self) -> bool:
+        """Whether a contractual cap requires already supplemented days."""
+        return self.max_days is not None or any(
+            s.max_days is not None for s in self.later_rates
+        )
+
+    def max_days_on(self, day: date) -> int | None:
         """Return the days of the child the top-up covers, as of ``day``.
 
         Returns:
@@ -115,7 +123,9 @@ class ParentalTopUp(BaseModel):
             True from ``valid_from`` on an indemnified day, at the standard
             rate only where the terms of the day say so.
         """
-        if rate is None or (self.valid_from is not None and day < self.valid_from):
+        if rate is None and not self.covers_unindemnified:
+            return False
+        if self.valid_from is not None and day < self.valid_from:
             return False
         step = self._step_on(day)
         only = self.only_standard_rate

@@ -155,7 +155,9 @@ def test_certified_extra_days_are_not_given_on_an_unstated_diagnosis(
         "CumulativeTreatment",
         SimpleNamespace(
             cumulation=SimpleNamespace(
-                continuous_extension_days=0, certified_extension_days=5
+                continuous_extension_days=0,
+                certified_extension_days=5,
+                hospital_relapse=None,
             ),
             worker=SicknessWorker(),
             episode=episode,

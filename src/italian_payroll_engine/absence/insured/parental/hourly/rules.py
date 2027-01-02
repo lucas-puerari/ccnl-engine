@@ -207,15 +207,16 @@ def hourly_top_up(
         The employer supplement and the days of leave it covers in this
         run.  Earlier days of this event consume the cap before the run's.
     """
-    if rule is None or event.topped_up_days_before is None:
+    if rule is None or (rule.requires_history and event.topped_up_days_before is None):
         return _ZERO, _ZERO
     if rule.only_standard_rate and event.single_parent:
         return _ZERO, _ZERO
-    taken = Fraction(event.topped_up_days_before)
+    taken = Fraction(event.topped_up_days_before or 0)
     amount = Fraction(0)
     covered = Fraction(0)
     for day, part, rate in _eligible(days, span[1], rule, standard_rate):
-        used = min(part, max(Fraction(0), rule.max_days_on(day) - taken))
+        limit = rule.max_days_on(day)
+        used = part if limit is None else min(part, max(Fraction(0), limit - taken))
         taken += used
         if day >= span[0]:
             amount += Fraction(rule.due(day, rate, daily, pay)) * used
@@ -233,11 +234,11 @@ def _eligible(
         at the standard rate when the rule takes that one only.
     """
     return [
-        (day, part, rate)
+        (day, part, rate or _ZERO)
         for day, parts in days.pieces.items()
         if day <= last
         for part, rate in parts
-        if rate is not None and rule.covers(day, rate, standard_rate)
+        if rule.covers(day, rate, standard_rate)
     ]
 
 

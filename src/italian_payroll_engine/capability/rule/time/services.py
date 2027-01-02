@@ -27,6 +27,7 @@ from italian_payroll_engine.working_time.supplement.policies import (
     resolve_supplement,
     supplement_rule,
 )
+from italian_payroll_engine.working_time.supplement.rest.rules import holiday_rest_rule
 
 if TYPE_CHECKING:
     from italian_payroll_engine.capability.rule.services import Rule
@@ -90,6 +91,10 @@ def _supplement_rules(ctx: RunContext, event_type: type) -> tuple[Rule, ...]:
             and isinstance(event, event_type)
             and event.supplement_amount is None
         ):
+            if isinstance(event, HolidayWorkEvent) and event.unrested_hours is not None:
+                own = holiday_rest_rule(hourly)
+                rules.update(((own[0], own), _hourly_base_rule(ctx)))
+                continue
             terms = premium_terms(event, CCNLOvertimeBands(), hourly)
             if terms is None:
                 continue

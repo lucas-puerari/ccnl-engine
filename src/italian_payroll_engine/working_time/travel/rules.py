@@ -12,7 +12,9 @@ from italian_payroll_engine.working_time.travel.share import rules as share_rule
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.validity.rules import TimeSeries
+    from italian_payroll_engine.provenance.source.models import SourceLocation
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.travel.band.models import (
         TravelAllowanceBand,
     )
@@ -24,6 +26,7 @@ __all__ = [
     "band_hours",
     "band_series",
     "fixed_amount",
+    "fuel_refund_parts",
     "overnight_amount",
     "quota_amount",
     "share_amount",
@@ -33,6 +36,29 @@ __all__ = [
 _FEATURE = "travel_allowance"
 _ZERO = Decimal(0)
 _DAY_HOURS = Decimal(24)
+
+
+def fuel_refund_parts(
+    event: TravelAllowanceEvent, terms: TravelTerms | None
+) -> tuple[Decimal, Decimal, SourceLocation | None]:
+    """Apply the contractual fuel formula and the documented exemption cap.
+
+    Returns:
+        The gross refund, exempt part and source of the formula.
+
+    Raises:
+        MissingRuleError: When the trip has no current contractual fuel formula.
+    """
+    day = event.event_date
+    rules = None if terms is None else terms.resolved(day)
+    rule = None if rules is None else rules.fuel_mileage
+    if rule is None or day < rule.from_day:
+        msg = "the CCNL has no fuel mileage formula for this journey"
+        raise MissingRuleError(msg, as_of=day, feature=_FEATURE)
+    assert event.fuel_mileage is not None
+    assert event.distance_km is not None
+    gross, exempt = rule.refund(event.distance_km, event.fuel_mileage)
+    return gross, exempt, rule.provenance.location
 
 
 def quota_amount(
@@ -64,12 +90,30 @@ def quota_amount(
     meal, overnight = _quota_series(event, quotas)
     day = event.event_date
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
+        breakfast = _breakfast_quota(event, quotas)
         whole = None if event.abroad else quotas.whole
         if whole is not None and event.meals == 2 and event.overnight:
-            return quotas.raised(whole.value_at(day), event)
+            return breakfast + quotas.raised(whole.value_at(day), event)
         night = overnight.value_at(day) if event.overnight else _ZERO
         per_meal = quotas.raised(meal.value_at(day), event)
-        return per_meal * event.meals + quotas.raised(night, event)
+        return breakfast + per_meal * event.meals + quotas.raised(night, event)
+
+
+def _breakfast_quota(event: TravelAllowanceEvent, quotas: TravelQuotas) -> Decimal:
+    """Price a separate breakfast quota, when the event records one.
+
+    Returns:
+        The daily breakfast quota or zero if none was taken.
+
+    Raises:
+        MissingRuleError: When the trip has no contractual breakfast rate.
+    """
+    if not event.breakfast:
+        return _ZERO
+    if quotas.breakfast is None or event.abroad:
+        msg = "the CCNL sets no breakfast quota for this trip"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    return quotas.raised(quotas.breakfast.value_at(event.event_date), event)
 
 
 def _quota_series(

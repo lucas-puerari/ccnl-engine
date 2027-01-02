@@ -15,7 +15,11 @@ from italian_payroll_engine.event.handlers import (
     FringeThreshold,
     _EventHandlerCtx,
 )
-from italian_payroll_engine.events import DocumentedRefund, TravelAllowanceEvent
+from italian_payroll_engine.events import (
+    DocumentedRefund,
+    FuelMileage,
+    TravelAllowanceEvent,
+)
 from italian_payroll_engine.pay_item.facade import CompetencePeriod, TravelAllowanceItem
 from italian_payroll_engine.pay_item.loaders import load_policy_resolver
 from italian_payroll_engine.pay_item.policies import PolicyContext
@@ -155,3 +159,33 @@ def test_daily_amount_without_a_rule(
     assert raised.value.detail == message
     assert raised.value.as_of == _DAY
     assert raised.value.feature == "travel_allowance"
+
+
+@pytest.mark.parametrize(("ceiling", "taxable"), [("42.00", "0.00"), ("41.99", "0.01")])
+def test_fuel_refund_decision_uses_its_own_rule_and_exemption(
+    ceiling: str, taxable: str
+) -> None:
+    """A 100 km trip returns 36 fuel plus 6 tolls; only the exemption is capped."""
+    agreement = "sanita-privata-aiop-aris"
+    work = load_ccnl(agreement).work_rules
+    assert work is not None
+    assert work.travel_allowance is not None
+    rule = work.travel_allowance.fuel_mileage
+    assert rule is not None
+    event = TravelAllowanceEvent(
+        _DAY,
+        1,
+        True,
+        "none",
+        distance_km=Decimal(100),
+        fuel_mileage=FuelMileage(
+            fuel_price=Decimal("1.8"), tolls=Decimal(6), exempt_limit=Decimal(ceiling)
+        ),
+    )
+    effect = _handle_travel_allowance(event, _context(agreement))
+    (decision,) = effect.decisions
+    assert decision.rule == "work_rules.travel_allowance.fuel_mileage"
+    assert decision.reason_code == "fuel_mileage_refund"
+    assert decision.source == rule.provenance.location
+    assert decision.amount == Decimal(taxable)
+    assert effect.items[0].amount == effect.intents[0].amount == Decimal("42.00")

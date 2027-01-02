@@ -67,12 +67,17 @@ def _series(rates: StandbyRates, kind: StandbyKind) -> TimeSeries:
 
 
 def _turn_pay(
-    event: StandbyEvent, rules: StandbyRules, ruleset: str
+    event: StandbyEvent,
+    rules: StandbyRules,
+    ruleset: str,
+    *,
+    hours_share: Decimal = Decimal(1),
 ) -> tuple[Decimal, Decimal]:
     """Return the complete-turn hourly rate and the prorated turn payment.
 
     Returns:
-        The hourly rate and the rounded turn payment.
+        The hourly rate and the turn payment after any worked-day hours
+        proration, rounded to cents.
 
     Raises:
         MissingRuleError: When the event does not describe a permitted turn.
@@ -109,9 +114,8 @@ def _turn_pay(
     since = rules.short_turn_premium_from
     short = event.quantity < duration and (since is None or event.event_date >= since)
     multiplier = 1 + rules.short_turn_premium if short else 1
-    return rate, money(
-        max(rate * event.quantity * multiplier, rules.minimum_turn_pay or _ZERO)
-    )
+    turn = max(rate * event.quantity * multiplier, rules.minimum_turn_pay or _ZERO)
+    return rate, money(turn * hours_share)
 
 
 def _flat_pay(
@@ -249,7 +253,9 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
         rate, standby = share_pay(event, rules.hour_shares, ctx.hourly)
         fee = _ZERO
     elif band is None:
-        rate, standby = _turn_pay(event, rules, terms.ruleset)
+        rate, standby = _turn_pay(
+            event, rules, terms.ruleset, hours_share=ctx.hourly.turn_hours_share
+        )
         fee = _ZERO
     else:
         rate, standby, fee = _band_pay(event, rules, band, terms.ruleset)

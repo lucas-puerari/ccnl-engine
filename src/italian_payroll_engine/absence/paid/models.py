@@ -71,8 +71,8 @@ class AbsenceReason(BaseModel):
         categories: The worker categories the shares are for; empty for all.
         roles: The worker roles the shares are for; empty for all.
         valid_until: Exclusive end date of a superseded absence clause.
-        longest_days: Calendar days of one absence the shares cover, when the
-            clause pays the first ones alone.
+        longest_days: Calendar days of one absence covered by the share or
+            unpaid protection, when the clause caps the permitted span.
         approved_leave_months: Maximum calendar months of an approved unpaid
             leave. Stating its reason confirms eligibility and approval.
         hourly_base: Whether the days divide the pay of the hourly base,
@@ -119,14 +119,25 @@ class AbsenceReason(BaseModel):
         if self.tfr_accrues and not (self.suspends_accrual or self.accrues_unpaid):
             msg = "tfr_accrues needs an unpaid accrual reason"
             raise ValueError(msg)
-        if not self.shares and (self.categories or self.roles or self.longest_days):
-            msg = "categories, roles and longest_days are for a reason with shares"
+        if not self.shares and (self.categories or self.roles):
+            msg = "categories and roles are for a reason with shares"
             raise ValueError(msg)
+        self._check_maximum_span()
         days = [s.valid_from for s in self.shares]
         if any(b <= a for a, b in itertools.pairwise(days)):
             msg = f"paid absence shares must increase in date; got {days}"
             raise ValueError(msg)
         return self
+
+    def _check_maximum_span(self) -> None:
+        """Check that a maximum span is allowed for this reason.
+
+        Raises:
+            ValueError: When the reason neither pays nor suspends accrual.
+        """
+        if self.longest_days is not None and not (self.shares or self.suspends_accrual):
+            msg = "a maximum span requires paid leave or suspended accrual"
+            raise ValueError(msg)
 
 
 def paid_share(

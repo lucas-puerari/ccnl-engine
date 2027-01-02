@@ -68,7 +68,8 @@ def shift_pay(
 
     Returns:
         ``rate * turns``, or ``rate * base salary / shift_divisor * turns``
-        for a band with a divisor, rounded to cents; and the turns.  The
+        for a band with a divisor, adjusted by the worked-day hours share and
+        rounded to cents; and the turns. The
         event is rejected when it states no turns, or the base salary of the
         worker is not known.
 
@@ -94,10 +95,11 @@ def shift_pay(
             remediation="State eligible hours per turn",
         )
     divisor = band.shift_divisor
+    share = terms.turn_hours_share
     if divisor is None:
-        return money(rate * turns), turns
+        return money(rate * turns * share), turns
     chain = terms.chain
     if chain is None:
         reason = f"the base salary of the worker on {day} is not known"
         reject_underived(field, feature, day, reason)
-    return money(rate * chain.base / divisor * turns), turns
+    return money(rate * chain.base / divisor * turns * share), turns

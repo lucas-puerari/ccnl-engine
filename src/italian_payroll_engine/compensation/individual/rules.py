@@ -20,24 +20,28 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date, timedelta
-from decimal import ROUND_DOWN, Decimal
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.individual.allowance.rules import (
+    outside_tfr,
+    with_allowances,
+)
 from italian_payroll_engine.compensation.individual.inputs import FEATURE
+from italian_payroll_engine.compensation.individual.promotion.rules import (
+    absorb_promotion,
+)
 from italian_payroll_engine.compensation.individual.step.rules import (
     paid_step_increase,
     relative_reduction,
     shared_absorption,
     step_increase,
 )
-from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -49,7 +53,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
-    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+    from italian_payroll_engine.provenance.source.models import SourceLocation
     from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 __all__ = [
@@ -59,8 +63,6 @@ __all__ = [
 ]
 
 _ZERO = Decimal(0)
-_CENT = Decimal("0.01")
-_MONTHS = 12
 
 
 def monthly_on(
@@ -126,26 +128,96 @@ def with_individual_elements(
         reports the unknown level); else a copy whose levels pay each
         element, at its amount on ``day``, as a fixed allowance.
     """
+    return price_individual_elements(
+        ccnl, level_code, elements, day, seniority, request=request, category=category
+    )[0]
+
+
+def price_individual_elements(
+    ccnl: CCNL,
+    level_code: str,
+    elements: tuple[IndividualElement, ...],
+    day: date,
+    seniority: SeniorityFact | None = None,
+    *,
+    request: PeriodCalculationRequest | None = None,
+    category: WorkerCategory | None = None,
+) -> tuple[CCNL, tuple[CalculationDecision, ...] | None]:
+    """Settle awards and promotion on the same balances used for pay.
+
+    Returns:
+        The adjusted CCNL and, for the award or promotion policies, its decisions
+        before any subsequent level transition. Other CCNLs retain their decisions.
+    """
     worker = next((lv for lv in ccnl.levels if lv.code == level_code), None)
     if worker is None or (
         not elements
         and not any(a.absorbed_by_individual_excess for a in worker.fixed_allowances)
     ):
-        return ccnl
+        return ccnl, None
+    elements = _effective_elements(ccnl, elements, day, request)
+    priced = _ordinary_amounts(
+        ccnl, worker, elements, day, seniority, request, category
+    )
+    amounts = {code: amount for code, (amount, _) in priced.items()}
+    settled = absorb_promotion(ccnl, worker, elements, amounts, day, seniority)
+    decisions = _settlement_decisions(ccnl, elements, priced, settled, day)
+    whole = ccnl.parameters.individual_elements_whole_at_part_time
+    levels = tuple(
+        with_allowances(level, elements, dict(settled), day, whole)
+        for level in ccnl.levels
+    )
+    return ccnl.model_copy(update={"levels": levels}), decisions
+
+
+def _effective_elements(
+    ccnl: CCNL,
+    elements: tuple[IndividualElement, ...],
+    day: date,
+    request: PeriodCalculationRequest | None,
+) -> tuple[IndividualElement, ...]:
+    """Apply award rules before pricing and classify the resulting elements.
+
+    Returns:
+        The elements in force, with their TFR flags for this agreement.
+    """
+    awards = ccnl.parameters.individual_awards
+    if awards:
+        roles = frozenset() if request is None else request.held_roles
+        elements = tuple(
+            awards[e.code].apply(e, roles, day) if e.code in awards else e
+            for e in elements
+        )
     classified = {
         code for group in ccnl.meta.public_end_of_service_items for code in group.codes
     }
-    outside = _outside_tfr(ccnl)
-    elements = tuple(
+    outside = outside_tfr(ccnl)
+    return tuple(
         replace(
             e, tfr_relevant=e.code in classified or (e.tfr_relevant and not outside)
         )
         for e in elements
     )
+
+
+def _ordinary_amounts(
+    ccnl: CCNL,
+    worker: Level,
+    elements: tuple[IndividualElement, ...],
+    day: date,
+    seniority: SeniorityFact | None,
+    request: PeriodCalculationRequest | None,
+    category: WorkerCategory | None,
+) -> dict[str, tuple[Decimal, RelativeAbsorption | None]]:
+    """Price ordinary absorption against the worker's single grade.
+
+    Returns:
+        Each ordinary amount with its applicable relative clause, if any.
+    """
     shared = shared_absorption(
         ccnl, worker.code, elements, day, seniority, request, category
     )
-    amounts = {
+    return {
         e.code: _amount_on(
             ccnl,
             e,
@@ -155,14 +227,48 @@ def with_individual_elements(
             request=request,
             category=category,
             shared=shared.get(e.code),
-        )[0]
+        )
         for e in elements
     }
-    whole = ccnl.parameters.individual_elements_whole_at_part_time
-    levels = tuple(
-        _with(level, elements, dict(amounts), day, whole) for level in ccnl.levels
+
+
+def _settlement_decisions(
+    ccnl: CCNL,
+    elements: tuple[IndividualElement, ...],
+    ordinary: dict[str, tuple[Decimal, RelativeAbsorption | None]],
+    settled: dict[str, Decimal],
+    day: date,
+) -> tuple[CalculationDecision, ...] | None:
+    """Explain the balances used for pay when a settlement policy is configured.
+
+    Returns:
+        Decisions for the effective elements, or None for the ordinary decision path.
+    """
+    awards = ccnl.parameters.individual_awards
+    policy = ccnl.parameters.promotion_absorption
+    if not awards and policy is None:
+        return None
+    return tuple(
+        _decision(ccnl, day, e, settled[e.code], _source(ccnl, e, ordinary[e.code][1]))
+        for e in elements
     )
-    return ccnl.model_copy(update={"levels": levels})
+
+
+def _source(
+    ccnl: CCNL, element: IndividualElement, relative: RelativeAbsorption | None
+) -> SourceLocation | None:
+    """Find the citation for a settled balance.
+
+    Returns:
+        Its promotion, relative absorption or award citation, in that order.
+    """
+    policy = ccnl.parameters.promotion_absorption
+    if policy is not None and element.code in policy.codes:
+        return policy.provenance.location
+    if relative is not None:
+        return relative.provenance.location
+    award = ccnl.parameters.individual_awards.get(element.code)
+    return None if award is None else award.provenance.location
 
 
 def _amount_on(
@@ -238,172 +344,6 @@ def _relative_clause(
     return None
 
 
-def _outside_tfr(ccnl: CCNL) -> bool:
-    """Return whether the TFR base of ``ccnl`` has no individual element.
-
-    Returns:
-        ``True`` when its rule says so (``SupplementTfrRule.individual``).
-    """
-    work = ccnl.work_rules
-    rule = None if work is None else work.supplement_tfr
-    return rule is not None and rule.individual is SupplementTfr.EXCLUDED
-
-
-def _with(
-    level: Level,
-    elements: tuple[IndividualElement, ...],
-    amounts: dict[str, Decimal],
-    day: date,
-    whole_at_part_time: dict[str, RuleProvenance],
-) -> Level:
-    """Apply individual pay and its classification to one level.
-
-    Returns:
-        The level with its adjusted and individual allowances.
-    """
-    allowances = tuple(
-        line
-        for a in level.fixed_allowances
-        for line in (
-            _absorbed(a, elements, amounts, day)
-            if a.absorbed_by_individual_excess
-            else (a,)
-        )
-    )
-    added = tuple(
-        _individual_line(
-            e.code,
-            amounts[e.code],
-            e.extra_months,
-            e.tfr_relevant,
-            whole_at_part_time.get(e.code),
-        )
-        for e in elements
-    )
-    return level.model_copy(update={"fixed_allowances": (*allowances, *added)})
-
-
-def _individual_line(
-    code: str,
-    monthly: Decimal,
-    extra_months: bool,
-    tfr_relevant: bool,
-    whole_at_part_time: RuleProvenance | None = None,
-) -> Allowance:
-    """Build the allowance, retaining the source of any proration exception.
-
-    Returns:
-        The individual allowance at the stated monthly amount.
-    """
-    return Allowance(
-        code=code,
-        description=f"individual element {code}",
-        monthly=TimeSeries(
-            periods=(
-                ValidityPeriod(valid_from=date.min, valid_until=None, value=monthly),
-            )
-        ),
-        months_per_year=None if extra_months else _MONTHS,
-        tfr_relevant=tfr_relevant,
-        apprenticeship_pct_relevant=False,
-        individual=True,
-        part_time_proportionable=whole_at_part_time is None,
-        provenance=whole_at_part_time,
-    )
-
-
-def _absorbed(
-    allowance: Allowance,
-    elements: tuple[IndividualElement, ...],
-    amounts: dict[str, Decimal],
-    day: date,
-) -> tuple[Allowance, ...]:
-    """Return ``allowance`` net of the individual pay that absorbs it.
-
-    An element paid only twelve times absorbs the allowance in the months
-    it is paid, not in an extra month it is not paid in (Turismo art. 145,
-    maintainer decision of 2026-12-07, worker-favourable reading).  The
-    allowance is reduced by every absorbing element, as the hourly base
-    reads it; the part the twelve-month elements absorb comes back as an
-    individual line paid in every month, which those elements give up in
-    ``amounts``: an ordinary month pays the same total, an extra month the
-    allowance net of the elements paid in it.
-
-    Returns:
-        The reduced allowance, and the line of the part the twelve-month
-        elements absorb when there is one.
-    """
-    chosen = _absorbing(allowance, elements)
-    every = sum((amounts[e.code] for e in chosen), _ZERO)
-    reduced = _offset_allowance(allowance, every, day)
-    period = allowance.monthly.period_at(day)
-    paid_in_extra = allowance.months_per_year is None or (
-        allowance.months_per_year > _MONTHS
-    )
-    if period is None or period.value is None or not paid_in_extra:
-        return (reduced,)
-    extra = sum((amounts[e.code] for e in chosen if e.extra_months), _ZERO)
-    gap = max(_ZERO, period.value - extra) - max(_ZERO, period.value - every)
-    if not gap:
-        return (reduced,)
-    left = gap
-    for element in (e for e in chosen if not e.extra_months):
-        cut = min(left, amounts[element.code])
-        amounts[element.code] -= cut
-        left -= cut
-    code = f"{allowance.code}_EXTRA_MONTHS"
-    return (reduced, _individual_line(code, gap, True, allowance.tfr_relevant))
-
-
-def _absorbing(
-    allowance: Allowance, elements: tuple[IndividualElement, ...]
-) -> tuple[IndividualElement, ...]:
-    """Return the individual elements that absorb ``allowance``.
-
-    Returns:
-        The elements of ``absorbing_codes`` when the allowance names them,
-        the absorbable elements when it takes only those, every element
-        otherwise.
-    """
-    if allowance.absorbing_codes:
-        codes = allowance.absorbing_codes
-        return tuple(e for e in elements if e.code in codes)
-    if allowance.absorbed_by_absorbable_only:
-        return tuple(e for e in elements if e.absorbable)
-    return elements
-
-
-def _offset_allowance(allowance: Allowance, excess: Decimal, day: date) -> Allowance:
-    """Keep individual pay whole and pay only the unabsorbed allowance.
-
-    The absorption stops at ``absorbed_share`` of the allowance, rounded
-    down to the cent so it never passes the share.  Only the tranche in
-    force on ``day`` is lowered: the other tranches of the series stay, so
-    a tranche that ends before a later one (an allowance of zero until 1
-    August, then 51.65) keeps the series valid, its last tranche open.
-
-    Returns:
-        A copy with the remaining amount for this month, or the original
-        allowance outside its validity period or with nothing absorbed.
-    """
-    period = allowance.monthly.period_at(day)
-    if period is None or period.value is None:
-        return allowance
-    if allowance.absorbed_share is not None:
-        cap = period.value * allowance.absorbed_share
-        excess = min(excess, cap.quantize(_CENT, rounding=ROUND_DOWN))
-    if excess <= _ZERO:
-        return allowance
-    lowered = period.model_copy(update={"value": max(_ZERO, period.value - excess)})
-    monthly = TimeSeries(
-        periods=tuple(
-            lowered if p.valid_from == period.valid_from else p
-            for p in allowance.monthly.periods
-        )
-    )
-    return allowance.model_copy(update={"monthly": monthly})
-
-
 def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:
     """Return one decision per individual element of the run.
 
@@ -413,53 +353,64 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
         amount on the run, else ``individual_element_paid``; the amounts
         are full-time monthly.
     """
+    contract = ctx.contract
+    if contract.individual_decisions is not None:
+        return contract.individual_decisions
     elements = ctx.request.individual_elements
     if not elements:
         return ()
-    contract = ctx.contract
     day = contract.tctx.pay
     ccnl = contract.ccnl
-    ruleset = ccnl.ruleset
-    shared = shared_absorption(
+    priced = _ordinary_amounts(
         ccnl,
-        contract.level.code,
+        contract.level,
         elements,
         day,
         ctx.request.seniority,
         ctx.request,
         ctx.worker_category,
     )
-    decisions = []
-    for element in elements:
-        paid, relative = _amount_on(
+    return tuple(
+        _decision(
             ccnl,
-            element,
-            contract.level,
             day,
-            ctx.request.seniority,
-            request=ctx.request,
-            category=ctx.worker_category,
-            shared=shared.get(element.code),
+            e,
+            paid,
+            None if relative is None else relative.provenance.location,
         )
-        absorbed = paid < element.monthly
-        inputs: dict[str, Decimal | str] = {
-            "element": element.code,
-            "stated": element.monthly,
-        }
-        if element.as_of is not None:
-            inputs["as_of"] = element.as_of.isoformat()
-        decisions.append(
-            CalculationDecision(
-                capability=FEATURE,
-                status=CalculationStatus.FINAL,
-                reason_code="individual_element_absorbed"
-                if absorbed
-                else "individual_element_paid",
-                rule=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
-                rule_version=str(day.year) if ruleset is None else ruleset.version,
-                inputs=inputs,
-                source=None if relative is None else relative.provenance.location,
-                amount=paid,
-            )
-        )
-    return tuple(decisions)
+        for e in elements
+        for paid, relative in (priced[e.code],)
+    )
+
+
+def _decision(
+    ccnl: CCNL,
+    day: date,
+    element: IndividualElement,
+    paid: Decimal,
+    source: SourceLocation | None,
+) -> CalculationDecision:
+    """Explain a full-time monthly amount and its citation.
+
+    Returns:
+        The final paid or absorbed decision.
+    """
+    ruleset = ccnl.ruleset
+    inputs: dict[str, Decimal | str] = {
+        "element": element.code,
+        "stated": element.monthly,
+    }
+    if element.as_of is not None:
+        inputs["as_of"] = element.as_of.isoformat()
+    return CalculationDecision(
+        capability=FEATURE,
+        status=CalculationStatus.FINAL,
+        reason_code="individual_element_absorbed"
+        if paid < element.monthly
+        else "individual_element_paid",
+        rule=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
+        rule_version=str(day.year) if ruleset is None else ruleset.version,
+        inputs=inputs,
+        source=source,
+        amount=paid,
+    )

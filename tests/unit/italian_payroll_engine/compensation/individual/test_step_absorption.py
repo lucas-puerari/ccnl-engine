@@ -18,11 +18,13 @@ from italian_payroll_engine.agreement.validity.rules import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.individual import rules
+from italian_payroll_engine.compensation.individual.allowance.rules import (
+    _absorbed,
+    _offset_allowance,
+)
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.compensation.individual.rules import (
-    _absorbed,
     _amount_on,
-    _offset_allowance,
     individual_element_decisions,
     monthly_on,
     with_individual_elements,
@@ -81,7 +83,10 @@ def test_individual_element_decisions_pass_the_step_inputs(
             request=SimpleNamespace(individual_elements=_ELEMENTS, seniority=_FACT),
             worker_category=None,
             contract=SimpleNamespace(
-                ccnl=ccnl, level=level, tctx=SimpleNamespace(pay=_DAY)
+                ccnl=ccnl,
+                level=level,
+                tctx=SimpleNamespace(pay=_DAY),
+                individual_decisions=None,
             ),
         ),
     )
@@ -626,6 +631,7 @@ def test_the_decision_of_a_guarantee_reads_the_request_and_category(
                 ccnl=ccnl,
                 level=ccnl.level_by_code("QD3"),
                 tctx=SimpleNamespace(pay=_MAR),
+                individual_decisions=None,
             ),
         ),
     )

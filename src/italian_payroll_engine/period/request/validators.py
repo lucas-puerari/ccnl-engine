@@ -18,6 +18,7 @@ from italian_payroll_engine.absence.insured.weather.validators import (
 from italian_payroll_engine.compensation.presence.inputs import (
     validate_duty_days,
     validate_presence_days,
+    validate_qualifying_days,
 )
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.balance.validators import imported_window_errors
@@ -139,6 +140,9 @@ def check_day_counts(request: PeriodCalculationRequest) -> None:
         eligible_days=request.allowance_eligible_days,
     )
     validate_duty_days(request.cash_duty_days, owner="PeriodCalculationRequest")
+    validate_qualifying_days(
+        request.qualifying_presence_days, owner="PeriodCalculationRequest"
+    )
     validate_meal_days(
         request.meal_benefit_days, request.period_id.year, request.period_id.month
     )

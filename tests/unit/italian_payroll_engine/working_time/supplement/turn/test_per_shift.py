@@ -148,6 +148,19 @@ def test_half_a_turn_is_paid_below_the_hours_of_a_half_day(
     )
 
 
+def test_prorated_turn_can_use_a_salary_divisor() -> None:
+    """Half of 5% of 2600 / 26 pays 2.50 without changing the turn count."""
+    band = _turn_band(shift_divisor=26)
+    event = NightShiftEvent(_DAY, shifts=1)
+    chain = MonthlyPayChain(base=Decimal(2600), seniority=Decimal(0), allowances=())
+    terms = HourlyTerms(chain=chain, turn_hours_share=Decimal("0.5"))
+
+    assert shift_pay(event, band, Decimal("0.05"), terms, _WHERE) == (
+        Decimal("2.50"),
+        Decimal(1),
+    )
+
+
 def test_an_event_of_turns_alone_is_valid_and_needs_something() -> None:
     """Turns alone stand for the hours; nothing at all is rejected."""
     assert NightShiftEvent(_DAY, shifts=2).hours is None

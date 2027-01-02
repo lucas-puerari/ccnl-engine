@@ -21,6 +21,9 @@ from italian_payroll_engine.sickness.cumulation.doubling.rules import (
     doubled_window_days,
 )
 from italian_payroll_engine.sickness.cumulation.events.rules import continuous_events
+from italian_payroll_engine.sickness.cumulation.extended.relapse.rules import (
+    relapse_protection,
+)
 from italian_payroll_engine.sickness.cumulation.pay_count.rules import (
     doubled_short_days,
     excluded_pay_days,
@@ -128,17 +131,17 @@ def full_pay_days(treatment: CumulativeTreatment) -> int:
 
 
 def continuous_extension(treatment: CumulativeTreatment, day: date, limit: int) -> int:
-    """Find extra paid protection for continuous illness and certification.
+    """Find extra protection for continuous illness or a certified relapse.
 
     Returns:
-        The additional paid protection days for this episode and date.
+        The additional job-protection days for this episode and date.
     """
     rule = treatment.cumulation
+    extra = relapse_protection(treatment, day, limit)
     if treatment.worker.fixed_term:
-        return 0
-    extra = 0
+        return extra
     if rule.continuous_extension_days and _long_event(treatment, day, limit):
-        extra = rule.continuous_extension_days
+        extra += rule.continuous_extension_days
     if (
         rule.certified_extension_days
         and treatment.episode.serious_illness_kind

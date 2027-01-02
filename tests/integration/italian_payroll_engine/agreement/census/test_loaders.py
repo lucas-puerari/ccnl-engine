@@ -9,6 +9,7 @@ import pytest
 
 from italian_payroll_engine.agreement.census import loaders
 from italian_payroll_engine.errors import DataIntegrityError
+from scripts.completeness.survey import load_survey, survey_gaps
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -67,6 +68,21 @@ def test_abi_quadro_relocation_census_counts_household_help() -> None:
         if r.id == "relocation_allowance_quadri_settlement_diaria"
     )
     assert "household help" in row.remediation
+
+
+def test_hospital_survey_and_census_have_matching_institutes_and_variants() -> None:
+    """All documentary lines and census rows match in both directions."""
+    slug = "sanita-privata-aiop-aris"
+    census = loaders.load_census(slug)
+    survey = load_survey(slug)
+    assert census is not None
+    assert survey is not None
+    assert all(row.remediation.strip() for row in census.requirements)
+    assert [
+        gap
+        for gap in survey_gaps(survey, census)
+        if "no scenario" not in gap and gap != "survey perimeter not verified"
+    ] == []
 
 
 @pytest.mark.parametrize(

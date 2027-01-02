@@ -16,6 +16,7 @@ from italian_payroll_engine.validators import (
     require_decimal,
     require_int,
 )
+from italian_payroll_engine.working_time.travel.quota.models import FuelMileage
 
 if TYPE_CHECKING:
     from datetime import date
@@ -42,6 +43,7 @@ _TRAVEL_FLAGS = (
     "not_travelled",
     "harsh_site",
     "special_mission",
+    "breakfast",
 )
 _MEALS_LODGING = ("none", "one", "both")
 _TFR_BASES = ("none", "whole", "above_exempt")
@@ -79,6 +81,42 @@ def _check_mileage(event: TravelAllowanceEvent) -> None:
         raise InvalidInputError(
             msg, field=f"{name}.daily_amount", feature="travel_allowance"
         )
+
+
+def _check_fuel_mileage(event: TravelAllowanceEvent) -> None:
+    """Check that an authorised fuel refund has its own travel event.
+
+    Raises:
+        InvalidInputError: When the input is invalid, grouped or double counted.
+    """
+    if event.fuel_mileage is None:
+        return
+    if (
+        not isinstance(event.fuel_mileage, FuelMileage)
+        or event.days != 1
+        or any((
+            event.daily_amount is not None,
+            event.documented_refund is not None,
+            event.mileage_reimbursement is not None,
+            event.relocation,
+            event.not_travelled,
+            event.special_mission,
+            event.eligible_meal_expenses is not None,
+            event.breakfast,
+            event.meals,
+            event.overnight,
+        ))
+    ):
+        msg = "state an approved fuel mileage refund alone for one journey"
+        raise InvalidInputError(
+            msg, field="TravelAllowanceEvent.fuel_mileage", feature="travel_allowance"
+        )
+    require_decimal(
+        event.distance_km,
+        "TravelAllowanceEvent.distance_km",
+        positive=True,
+        feature="travel_allowance",
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -211,6 +249,8 @@ class TravelAllowanceEvent:
         overnight: Whether the day, or the mission, has an overnight stay
             away: the overnight quota with ``meals``, or the fact a CCNL
             diaria depends on.
+        breakfast: Whether each day includes an eligible breakfast, separate
+            from the lunch and dinner count.
         agreed_at_hiring: Whether the hiring letter provides for the duty to
             travel, read by a CCNL that pays a share of the daily minimum
             (Lavoro domestico art. 33 c. 2: no diaria "nel caso in cui il
@@ -233,6 +273,9 @@ class TravelAllowanceEvent:
             22); ``None`` when not stated, which such a CCNL rejects.
         rest_day_part: Whether the mission starts before 18.00 or ends after
             13.00 on a non-working day (Energia art. 42: one more quota).
+        fuel_mileage: Certification of an authorised journey paid by a fuel
+            price formula. For this event ``distance_km`` is the reimbursable
+            total travelled and no meals, lodging or other payment is stated.
         documented_refund: The approved actual expense on a separate event;
             ``None`` for a daily allowance or a mileage payment.
         documented_expenses: Documented board and lodging of each day, of
@@ -324,6 +367,8 @@ class TravelAllowanceEvent:
     documented_refund: DocumentedRefund | None = None
     eligible_meal_expenses: Decimal | None = None
     special_mission: bool = False
+    breakfast: bool = False
+    fuel_mileage: FuelMileage | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -341,6 +386,7 @@ class TravelAllowanceEvent:
             optional=True,
         )
         _check_mileage(self)
+        _check_fuel_mileage(self)
         _check_documented_refund(self)
         require_decimal(
             self.trip_pay,

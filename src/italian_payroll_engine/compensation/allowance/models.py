@@ -35,8 +35,10 @@ class Allowance(BaseModel):
     ``role`` restricts the allowance to workers holding that role (``None`` means every
     worker at the level); ``eligible_categories`` optionally restricts it to the
     stated worker categories (empty means any category); ``also_roles`` requires
-    holding every one of the additional roles too,
-    ``excluded_roles`` to those holding none of them (Area Sanità art. 14: the posizione
+    holding every one of the additional roles too. A non-empty ``alternative_roles``
+    is a second way to qualify: every one of that set is required instead.
+    ``excluded_roles`` applies to both routes and limits the allowance to those
+    holding none of the excluded roles (Area Sanità art. 14: the posizione
     of an incarico, 65% when the rapporto is not exclusive). ``months_per_year``
     overrides the contract-wide ``additional_months`` for this allowance only, and
     ``role_months_per_year`` for a worker holding one of its roles (the IAR of the
@@ -179,6 +181,7 @@ class Allowance(BaseModel):
     month_hours_cap: int | None = Field(None, ge=1)
     role: str | None = None
     also_roles: tuple[str, ...] = ()
+    alternative_roles: tuple[str, ...] = ()
     excluded_roles: tuple[str, ...] = ()
     uncommon_role: bool = False
     percentage_rate: Decimal | None = Field(default=None, ge=0, le=2)
@@ -304,11 +307,13 @@ class Allowance(BaseModel):
         """Return whether a worker holding ``roles`` takes the allowance.
 
         Returns:
-            ``True`` when the worker holds ``role`` and every ``also_roles``
-            and none of ``excluded_roles``.
+            ``True`` when the worker meets the main or alternative set of
+            roles and holds none of ``excluded_roles``.
         """
         wanted = {*([self.role] if self.role else []), *self.also_roles}
-        return wanted <= roles and not roles.intersection(self.excluded_roles)
+        alternative = set(self.alternative_roles)
+        qualified = wanted <= roles or (bool(alternative) and alternative <= roles)
+        return qualified and not roles.intersection(self.excluded_roles)
 
     @property
     def apprenticeship_pct_declared(self) -> bool:

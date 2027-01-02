@@ -63,6 +63,19 @@ class InpsDays:
     exhausted: set[int] = field(default_factory=set)
     restarts: dict[int, JobState] = field(default_factory=dict)
 
+    def seed_prior(
+        self, episode: SicknessEpisode, first: date, rules: SickPayRules
+    ) -> None:
+        """Use a certified aggregate once, before the episode's first day."""
+        prior = episode.prior_inps_days_in_year
+        if (
+            rules.ccnl.post_inps_max_episodes is None
+            or prior is None
+            or first != episode.started_on
+        ):
+            return
+        self.used[first.year] = max(prior, self.used.get(first.year, 0))
+
     def take(self, day: date, limit: int) -> bool:
         """Count sick ``day`` when the year has room left.
 

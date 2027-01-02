@@ -17,6 +17,7 @@ from italian_payroll_engine.leave.flexibility.handlers import (
     _handle_flexibility_week,
 )
 from italian_payroll_engine.leave.flexibility.inputs import FlexibilityWeekEvent
+from italian_payroll_engine.leave.flexibility.rules import with_grade_week
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.models import LeaveRules
 from italian_payroll_engine.working_time.subsector.rules import with_subsector
@@ -233,6 +234,107 @@ def test_the_notice_names_what_changes_the_permit(
         f"the programmes of flexibility it can be of; another owes {most}: state "
         f"{asked}"
     )
+
+
+@pytest.mark.parametrize(
+    ("grade", "normal"),
+    [
+        ("D3", 36),
+        ("DS3", 36),
+        ("D4", 38),
+        ("DS4", 38),
+        ("E", 38),
+        ("E1", 38),
+        ("E2", 38),
+    ],
+)
+@pytest.mark.parametrize("hours", [36, 37, 38, 39, 44])
+def test_hospital_grade_week_controls_overtime_exemption(
+    grade: str, normal: int, hours: int
+) -> None:
+    """Use the contractual grade week, credit zero permits and zero pay."""
+    work = load_ccnl("sanita-privata-aiop-aris").work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    day = date(2026, 3, 9)
+    terms = LeaveTerms(
+        with_grade_week(work.leave_rules, work, grade, day), "ccnl/h", "1"
+    )
+    event = FlexibilityWeekEvent(day, Decimal(hours), programme_high_months=4)
+    effect = _handle_flexibility_week(event, _ctx(terms))
+    (decision,) = effect.decisions
+    assert decision.inputs == {
+        "hours_worked": Decimal(hours),
+        "permit_hours": Decimal(0),
+        "normal_weekly_hours": Decimal(normal),
+        "planned_excess_hours": Decimal(max(0, hours - normal)),
+    }
+    assert decision.amount == Decimal(0)
+    assert not effect.issues
+
+
+@pytest.mark.parametrize(
+    ("hours", "weeks", "months", "bad_field", "notices"),
+    [
+        ("27.99", None, None, "hours_worked", []),
+        ("28", None, None, None, []),
+        ("44", 17, None, None, []),
+        ("44", 18, None, "programme_weeks", []),
+        ("44.01", None, 4, "hours_worked", []),
+        ("44", None, 5, "programme_high_months", []),
+        ("44", None, 4, None, []),
+        ("44", None, None, None, ["flexibility_high_duration_unstated"]),
+    ],
+)
+def test_hospital_schedule_respects_hours_and_duration_limits(
+    hours: str,
+    weeks: int | None,
+    months: int | None,
+    bad_field: str | None,
+    notices: list[str],
+) -> None:
+    """Only a certified upper period within four months supports the exemption."""
+    work = load_ccnl("sanita-privata-aiop-aris").work_rules
+    assert work is not None
+    terms = LeaveTerms(work.leave_rules, "ccnl/h", "1")
+    day = date(2026, 3, 9)
+    event = FlexibilityWeekEvent(
+        day, Decimal(hours), programme_weeks=weeks, programme_high_months=months
+    )
+    if bad_field is not None:
+        with pytest.raises(InvalidInputError) as raised:
+            _handle_flexibility_week(event, _ctx(terms))
+        assert raised.value.field == f"FlexibilityWeekEvent.{bad_field}"
+    else:
+        effect = _handle_flexibility_week(event, _ctx(terms))
+        assert [x.code for x in effect.issues] == notices
+        assert effect.decisions[0].inputs["normal_weekly_hours"] == Decimal(36)
+
+
+def test_grade_week_is_not_inferred_without_a_contractual_schedule() -> None:
+    """Keep the normal week unchanged unless the rule and its week are known."""
+    work = load_ccnl("sanita-privata-aiop-aris").work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    assert work.time_supplements is not None
+    rules = work.leave_rules
+    day = date(2026, 3, 9)
+    assert (
+        with_grade_week(
+            rules, work.model_copy(update={"time_supplements": None}), "D4", day
+        )
+        is rules
+    )
+    no_week = work.time_supplements.model_copy(update={"normal_week": None})
+    assert (
+        with_grade_week(
+            rules, work.model_copy(update={"time_supplements": no_week}), "D4", day
+        )
+        is rules
+    )
+    earlier = with_grade_week(rules, work, "D", date(1900, 1, 1))
+    assert earlier.flexibility is not None
+    assert earlier.flexibility.normal_weekly_hours == Decimal(36)
 
 
 def test_a_programme_of_no_weeks_is_refused() -> None:

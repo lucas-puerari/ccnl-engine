@@ -10,12 +10,15 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine.apprenticeship.models import ApprenticeshipPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 
 def _track(slug: str, name: str) -> list[tuple[int, Decimal]]:
@@ -40,6 +43,60 @@ def test_sanita_privata_tracks(name: str, expected: list[tuple[int, str]]) -> No
     track = _track("sanita-privata-aiop-aris", name)
 
     assert track == [(m, Decimal(p)) for m, p in expected]
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+@pytest.mark.parametrize(
+    ("grade", "track", "threshold", "first", "second"),
+    [
+        ("A2", 18, 9, "1312.70", "1389.92"),
+        ("B2", 24, 12, "1418.96", "1502.42"),
+        ("B3", 24, 12, "1443.10", "1527.98"),
+        ("C1", 24, 12, "1578.57", "1671.43"),
+        ("D2", 36, 18, "1772.05", "1876.29"),
+        ("D4", 36, 18, "1878.48", "1988.98"),
+    ],
+    ids=["A2", "B2", "B3", "C1", "D2", "D4"],
+)
+def test_initial_qualifications_can_be_apprentice_destinations(
+    grade: str, track: int, threshold: int, first: str, second: str
+) -> None:
+    """Art. 23 uses 85/90% of the target qualification's Table 1 grade."""
+    for months, expected in ((threshold - 1, first), (threshold, second)):
+        result = commercio_run(
+            ccnl_id="sanita-privata-aiop-aris",
+            level_code=grade,
+            contract_type=Apprentice(
+                months, track=f"Apprendistato professionalizzante {track} mesi"
+            ),
+        )
+        assert result.period_gross == Decimal(expected)
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+@pytest.mark.parametrize(
+    ("grade", "reduced", "full"),
+    [("A", "1320.71", "1467.45"), ("A2", "1389.92", "1544.35")],
+)
+@pytest.mark.parametrize("extended", [False, True], ids=["ordinary", "extended"])
+def test_category_a_training_ends_at_twelve_months(
+    grade: str, reduced: str, full: str, extended: bool
+) -> None:
+    """Art. 23: 90% of Table 1 up to the training end, then the whole minimum."""
+    end = date(2026, 3, 31) if extended else None
+    for elapsed, month, expected in (
+        (11, 2, reduced),
+        (12, 3, reduced if extended else full),
+        (13, 4, full),
+    ):
+        result = commercio_run(
+            ccnl_id="sanita-privata-aiop-aris",
+            level_code=grade,
+            month=month,
+            employment_period=EmploymentPeriod(date(2025, 3, 1)),
+            contract_type=Apprentice(elapsed, training_ends_on=end),
+        )
+        assert result.period_gross == Decimal(expected)
 
 
 @pytest.mark.census("logistica-trasporto-confetra")

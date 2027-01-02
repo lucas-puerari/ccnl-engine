@@ -116,6 +116,9 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "the work-streak supplement requires certified days before the episode; "
         "sickness_continuous_work_unknown reports the missing fact",
     ),
+    "SicknessEpisode.prior_inps_days_in_year": absence_is_fact(
+        "no supplemental aggregate days; count only the dated sickness history"
+    ),
     "SicknessEpisode.prior_worked_days": requires_fact(
         "sickness",
         "event.prior_worked_days",

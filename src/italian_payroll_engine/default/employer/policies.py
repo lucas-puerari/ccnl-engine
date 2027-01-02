@@ -170,6 +170,13 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "InailCoverage.NOT_APPLICABLE states that no premium is owed; "
         "InailCoverage.STATE_MANAGED also identifies the State injury payer",
     ),
+    "EmployerProfile.licensed_beds": requires_fact(
+        "base_salary",
+        "employer.licensed_beds",
+        _REPORTED,
+        "no bed count assumed; a declared profile whose grade depends on it "
+        "requires its establishment's certified number of beds",
+    ),
     "EmployerProfile.options": requires_fact(
         "sunday_holiday",
         "employer.options",

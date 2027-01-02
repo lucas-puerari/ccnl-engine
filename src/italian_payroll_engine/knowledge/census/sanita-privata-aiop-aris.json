@@ -34,9 +34,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_daily_or_hourly_quota[full-day]",
         "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_daily_or_hourly_quota[two-hours]",
-        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_38_hour_divisor"
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_38_hour_divisor",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_closed_basis_includes_awards_and_leaves_monthly_allowances_whole"
       ],
-      "remediation": "Price a whole unpaid day by 26 and shorter absences by the distinct 36- and 38-hour quotas."
+      "remediation": "Use the Art. 58 closed list for both quotas. Apply the same unpaid-time fractions to the Art. 61(a) radiation allowance under its own actual-service clause. Declared reading: the other Arts. 61–64 monthly allowances are not deducted; daily ones require actual work."
     },
     {
       "id": "annual_leave_donated_days",
@@ -77,11 +78,13 @@
         "section": "Art. 32"
       },
       "discriminant": "interrupted_expense_reimbursement",
-      "rule": "ccnl/sanita-privata-aiop-aris:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.documented_refunds.recalled_from_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No recall reimbursement test; separate documented return travel and prepaid unused costs from the ordinary holiday pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_costs_text.py::test_receipts_are_repaid_and_only_the_taxable_share_enters_inps_and_irpef[leave-recall]"
+      ],
+      "remediation": "Repay the approved travel and prepaid unused costs after a service recall; state the exempt portion separately."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -92,11 +95,14 @@
         "section": "Art. 22"
       },
       "discriminant": "part_time_vertical",
-      "rule": "ccnl/sanita-privata-aiop-aris:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.vertical_week_prorated",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The annual-day table is present, but not a tested vertical-day ratio; establish accrual before enabling the existing weekly-pattern switch."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_annual_leave_follows_days_and_not_hours[vertical]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_annual_leave_follows_days_and_not_hours[horizontal]"
+      ],
+      "remediation": "Prorate ferie by scheduled days, not weekly hours; a horizontal part-timer retains the full annual day count."
     },
     {
       "id": "annual_leave_suppressed_holidays_four_days",
@@ -133,6 +139,42 @@
       "remediation": "Bundle 34 includes 30+4; test checks combined days, not stand-alone 30-day breakdown."
     },
     {
+      "id": "apprenticeship_category_a_declared_extension",
+      "institute": "apprenticeship",
+      "variant": "category_a_declared_extension",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 23(13)"
+      },
+      "discriminant": "category_a_declared_extension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship[*].periods",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[extended-A-1320.71-1467.45]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[extended-A2-1389.92-1544.35]"
+      ],
+      "remediation": "Keep the 90% step until the actual training end stated by the employer."
+    },
+    {
+      "id": "apprenticeship_category_a_duration",
+      "institute": "apprenticeship",
+      "variant": "category_a_duration",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 23(9)"
+      },
+      "discriminant": "category_a_duration",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship[*].periods",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[ordinary-A-1320.71-1467.45]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[ordinary-A2-1389.92-1544.35]"
+      ],
+      "remediation": "Pay the full category A minimum after 12 months of ordinary training."
+    },
+    {
       "id": "apprenticeship_first_stage_85_percent",
       "institute": "apprenticeship",
       "variant": "first_stage_85_percent",
@@ -147,9 +189,37 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D4]"
       ],
-      "remediation": "85% for initial 9, 12, 18 months respectively."
+      "remediation": "85% for initial 9, 12, 18 months respectively. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2)."
+    },
+    {
+      "id": "apprenticeship_initial_qualifications",
+      "institute": "apprenticeship",
+      "variant": "initial_qualifications",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Arts. 23 and 52"
+      },
+      "discriminant": "initial_qualifications",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#apprenticeship[*].periods",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D4]"
+      ],
+      "remediation": "Use the training percentage of the initial grade for each eligible destination; the caller certifies exclusions."
     },
     {
       "id": "apprenticeship_paid_training",
@@ -160,11 +230,13 @@
         "section": "Art. 23"
       },
       "discriminant": "paid_training",
-      "rule": "ccnl/sanita-privata-aiop-aris:apprenticeship",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[0]",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prove no deduction for in-shift training on the apprentice's reduced salary; do not use the out-of-shift training cash event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_an_apprentice_is_paid_for_approved_training_inside_the_shift"
+      ],
+      "remediation": "Record approved in-shift internal or external training without any deduction; do not post a second cash earning."
     },
     {
       "id": "apprenticeship_second_stage_90_percent",
@@ -181,9 +253,19 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 18 mesi-expected0]",
         "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 24 mesi-expected1]",
-        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]"
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_sanita_privata_tracks[Apprendistato professionalizzante 36 mesi-expected2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[B3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_initial_qualifications_can_be_apprentice_destinations[D4]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[ordinary-A-1320.71-1467.45]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[ordinary-A2-1389.92-1544.35]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[extended-A-1320.71-1467.45]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_p1_tracks.py::test_category_a_training_ends_at_twelve_months[extended-A2-1389.92-1544.35]"
       ],
-      "remediation": "90% after initial period, matches text."
+      "remediation": "90% after initial period, matches text. Art. 52 initial qualifications may also use A2, B2, B3, C1, D2 and D4, subject to the profession exclusions in Art. 23(2). For A and A2, apply 90% only until the 12-month training end or the later end declared by the employer."
     },
     {
       "id": "base_salary_components",
@@ -196,9 +278,11 @@
       "discriminant": "components",
       "rule": "ccnl/sanita-privata-aiop-aris:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "An integrated example has not reconciled grade pay, frozen RIA, personal sums, extras, thirteenth and deferred TFR separately."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_fundamental_pay_separates_earned_and_deferred_components"
+      ],
+      "remediation": "Keep monthly grade pay, frozen RIA, personal award and coordination distinct from the thirteenth and deferred TFR."
     },
     {
       "id": "base_salary_daily_hourly_divisors",
@@ -214,9 +298,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_36_hours",
-        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_38_hours"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_38_hours",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_closed_basis_includes_awards_and_leaves_monthly_allowances_whole"
       ],
-      "remediation": "Recheck at the next renewal."
+      "remediation": "Divide position pay, RIA, personal awards and higher duties by 26, then by 6 or 6.33 for the hour."
     },
     {
       "id": "base_salary_eadr_conglobated",
@@ -720,11 +805,13 @@
         "section": "Art. 17"
       },
       "discriminant": "lower_duties_incapacity",
-      "rule": "ccnl/sanita-privata-aiop-aris:base_salary",
+      "rule": "Employment.individual_elements",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a tested old-grade pay guarantee after a documented incapacity reassignment, without paying twice for the new grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_incapacity_reassignment_retains_previous_pay"
+      ],
+      "remediation": "State the non-absorbable difference needed to retain the old treatment as an individual element. Do not add a second grade salary."
     },
     {
       "id": "base_salary_promotion_superminimum_absorption",
@@ -735,11 +822,14 @@
         "section": "Art. 49"
       },
       "discriminant": "promotion_superminimum_absorption",
-      "rule": "ccnl/sanita-privata-aiop-aris:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.promotion_absorption",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No promotion test demonstrates that the pay rise absorbs a superminimum and higher-duty supplement only up to the rise."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_grade_increase_absorbs_only_one_shared_amount[documented-move]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_grade_increase_absorbs_only_one_shared_amount[career-passage]"
+      ],
+      "remediation": "Share the promotion increase cap across prior dated superminimi and higher-duty pay, preserving frozen RIA and already-current amounts."
     },
     {
       "id": "base_salary_research_collaborator_comparator",
@@ -809,11 +899,14 @@
         "section": "Art. 68"
       },
       "discriminant": "meal_1_55",
-      "rule": "ccnl/sanita-privata-aiop-aris:board_lodging",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.board_prices.meal",
       "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Existing voucher-share model is not a flat meal deduction; add a headcount of meals consumed and charge €1.55 each from net."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_costs_text.py::test_only_net_pay_bears_the_worker_share[meals]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_costs_text.py::test_only_net_pay_bears_the_worker_share[both]"
+      ],
+      "remediation": "Withhold EUR 1.55 for each provided meal actually taken; neither tax bases nor TFR fall with the net charge."
     },
     {
       "id": "board_lodging_monthly_lodging_46_48",
@@ -824,11 +917,14 @@
         "section": "Art. 68"
       },
       "discriminant": "monthly_lodging_46_48",
-      "rule": "ccnl/sanita-privata-aiop-aris:board_lodging",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.board_prices.lodging_month",
       "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The domestic lodging benefit pays instead of withholding; need a declared occupancy charge of €46.48 in the net-pay service."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_costs_text.py::test_only_net_pay_bears_the_worker_share[lodging]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_costs_text.py::test_only_net_pay_bears_the_worker_share[both]"
+      ],
+      "remediation": "Withhold the EUR 46.48 monthly lodging charge from net; a lower agreed partial-month charge can be declared."
     },
     {
       "id": "board_lodging_research_collaborator_canteen",
@@ -854,11 +950,16 @@
         "section": "Art. 65"
       },
       "discriminant": "annual_presence_450",
-      "rule": "ccnl/sanita-privata-aiop-aris:bonus_pdr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.attendance_award",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No national July award tied to the previous July-June attendance; do not substitute a company target bonus for the €450 starting award."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[target]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_attendance_is_requested_in_july_but_not_in_june",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[vertical]"
+      ],
+      "remediation": "Pay the national award in July using the preceding July-June cycle; request certified counts only for the due pay run. Declared Arts. 22 and 65 reading: keep day thresholds at full-time counts for horizontal part time, scaling EUR 450 and EUR 15 by hours. For vertical full days scale both day thresholds and the target award by contracted days; keep the full EUR 15 per day. Round thresholds separately to the nearest whole day, halves up (258/267 at 50% become 129/134). For a mixed pattern also apply the average hours fraction per attended day."
     },
     {
       "id": "bonus_pdr_company",
@@ -869,11 +970,32 @@
         "section": "Art. 7"
       },
       "discriminant": "company",
-      "rule": "ccnl/sanita-privata-aiop-aris:bonus_pdr",
+      "rule": "ccnl/sanita-privata-aiop-aris:bonus",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No local award formula in the national clause; establish which declared company agreement or amount is the payroll input."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_a_declared_local_award_uses_its_own_tax_and_tfr_terms[included]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_a_declared_local_award_uses_its_own_tax_and_tfr_terms[excluded]"
+      ],
+      "remediation": "Use the locally awarded amount with its declared TFR treatment and qualifying tax regime, separate from the national attendance award."
+    },
+    {
+      "id": "bonus_pdr_part_time_presence_award",
+      "institute": "bonus_pdr",
+      "variant": "part_time_presence_award",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 22"
+      },
+      "discriminant": "part_time_presence_award",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.attendance_award",
+      "calculation": "bonus_pdr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[vertical]"
+      ],
+      "remediation": "Keep ordinary day bands for short horizontal days. Use contracted day proportions with independently half-up rounded thresholds for full vertical days."
     },
     {
       "id": "bonus_pdr_presence_adjustment_15_day",
@@ -884,11 +1006,18 @@
         "section": "Art. 65"
       },
       "discriminant": "presence_adjustment_15_day",
-      "rule": "ccnl/sanita-privata-aiop-aris:bonus_pdr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.attendance_award",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs a bounded award adjustment using the €15 rate around 258 eligible days, including the upper boundary at 267."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[one-missed]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[upper]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[above-upper]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[floor]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[vertical]"
+      ],
+      "remediation": "Decrease or increase by EUR 15 around 258 days; floor at zero and cap eligible attendance at 267. Declared Arts. 22 and 65 reading: keep day thresholds at full-time counts for horizontal part time, scaling EUR 450 and EUR 15 by hours. For vertical full days scale both day thresholds and the target award by contracted days; keep the full EUR 15 per day. Round thresholds separately to the nearest whole day, halves up (258/267 at 50% become 129/134). For a mixed pattern also apply the average hours fraction per attended day."
     },
     {
       "id": "bonus_pdr_protected_absences",
@@ -899,11 +1028,30 @@
         "section": "Art. 65"
       },
       "discriminant": "protected_absences",
-      "rule": "ccnl/sanita-privata-aiop-aris:bonus_pdr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.attendance_award",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need the six-day reference and protected day counters for the award, without treating qualifying leave as lost attendance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[one-protected]"
+      ],
+      "remediation": "Add certified protected days to attendance on the six-day reference without counting a day twice; treat unused holidays and ferie as taken."
+    },
+    {
+      "id": "coordination_allowance_assignment_at_ds_through_ds3",
+      "institute": "coordination_allowance",
+      "variant": "assignment_at_ds_through_ds3",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52, positions DS to DS3; Art. 62"
+      },
+      "discriminant": "assignment_at_ds_through_ds3",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
+      "calculation": "coordination_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_coordination_text.py::test_coordination_continues_while_the_ds_assignment_lasts[healthcare_coordinator-DS3-2345.38]"
+      ],
+      "remediation": "Keep the Art. 62 pay in DS through DS3 while a qualifying coordination assignment continues."
     },
     {
       "id": "coordination_allowance_fixed_129_11_thirteen",
@@ -918,9 +1066,10 @@
       "calculation": "coordination_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_fixed_coordination_in_march_and_thirteenth"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_fixed_coordination_in_march_and_thirteenth",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_coordination_text.py::test_coordination_continues_while_the_ds_assignment_lasts[healthcare_coordinator-DS3-2345.38]"
       ],
-      "remediation": "Pay €129.11 in thirteen runs on assigned coordination; include only the protected legacy assignment in TFR."
+      "remediation": "Pay €129.11 in thirteen runs on assigned coordination; include only the protected legacy assignment in TFR. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues."
     },
     {
       "id": "coordination_allowance_variable_up_to_129_11",
@@ -931,11 +1080,15 @@
         "section": "Art. 62"
       },
       "discriminant": "variable_up_to_129_11",
-      "rule": "ccnl/sanita-privata-aiop-aris:coordination_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.individual_awards.coordination_variable",
       "calculation": "coordination_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Fixed coordination is now paid; the separate agreed variable amount still needs an appointment fact and contract-specific ceiling check."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_variable_coordination_is_the_approved_amount_not_the_ceiling",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_variable_coordination_ceiling_cannot_be_exceeded",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_coordination_text.py::test_coordination_continues_while_the_ds_assignment_lasts[healthcare_coordinator-DS3-2345.38]"
+      ],
+      "remediation": "Pay the locally awarded variable amount while the assignment is in force; reject amounts above EUR 129.11 and exclude it from TFR and the thirteenth. Declared worker-favourable reading: Art. 52 (pp. 84–85) still assigns Art. 62 functions at DS and DS1–DS3; pay this allowance there as long as the coordination assignment continues."
     },
     {
       "id": "death_benefit_balance_of_month",
@@ -946,11 +1099,32 @@
         "section": "Art. 75"
       },
       "discriminant": "balance_of_month",
-      "rule": "ccnl/sanita-privata-aiop-aris:death_benefit",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.death_month_balance",
       "calculation": "death_benefit",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Notice does not replace the Art. 75 balance-to-month-end benefit; need a separate survivor line after partial-month wages."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_death_text.py::test_death_balance_is_separate_from_wages_and_tfr",
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_death_text.py::test_balance_preserves_same_month_hire_and_unpaid_absence"
+      ],
+      "remediation": "Pay the ordinary wage due without a death less the ordinary wage accrued through death, using the same payroll proration and retaining hiring and unpaid absence reductions. Pay the difference to the persons entitled, separately from TFR and notice. Apply separate tax. L. 153/1969 art. 12(4)(b) excludes sums arising from termination other than notice indemnity."
+    },
+    {
+      "id": "disciplinary_deduction_disciplinary_suspension_ten_days",
+      "institute": "disciplinary_deduction",
+      "variant": "disciplinary_suspension_ten_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 42"
+      },
+      "discriminant": "disciplinary_suspension_ten_days",
+      "rule": "work_rules.absence_rules.reasons; DisciplinaryFineEvent",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_disciplinary_suspension_at_ten_days_is_unpaid",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_disciplinary_suspension_cannot_cover_eleven_days"
+      ],
+      "remediation": "A disciplinary suspension spans at most ten calendar days and deducts its stated working days."
     },
     {
       "id": "disciplinary_deduction_fine_suspension",
@@ -961,11 +1135,15 @@
         "section": "Art. 42"
       },
       "discriminant": "fine_suspension",
-      "rule": "ccnl/sanita-privata-aiop-aris:disciplinary_deduction",
+      "rule": "work_rules.absence_rules.reasons; DisciplinaryFineEvent",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The fine and suspension inputs exist separately; verify the four-hour and ten-day bounds without treating a net fine as lost earnings."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_four_hour_fine_is_a_net_withholding",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_disciplinary_suspension_at_ten_days_is_unpaid",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_disciplinary_suspension_cannot_cover_eleven_days"
+      ],
+      "remediation": "Cap a net fine at four hourly quotas. The separate unpaid suspension may span at most ten calendar days; use the stated working days for the deduction."
     },
     {
       "id": "fixed_term_post_expiry_premium",
@@ -976,11 +1154,15 @@
         "section": "Art. 24(E)"
       },
       "discriminant": "post_expiry_premium",
-      "rule": "ccnl/sanita-privata-aiop-aris:fixed_term",
+      "rule": "compensation.overrun: D.Lgs. 81/2015 art. 22",
       "calculation": "fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No verified paid continuation band after the original term; separate the first window and the higher subsequent premium."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_fixed_term_continuation_prices_days_nine_ten_and_eleven[22-117.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_fixed_term_continuation_prices_days_nine_ten_and_eleven[21-130.26]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_fixed_term_continuation_prices_days_nine_ten_and_eleven[20-156.31]"
+      ],
+      "remediation": "Declare the original term and actual continuation. The existing statutory calculation pays 20% through day ten, 40% thereafter, through conversion."
     },
     {
       "id": "higher_duties_non_prevalent_hours",
@@ -1025,11 +1207,13 @@
         "section": "Art. 61(c)"
       },
       "discriminant": "a_b_initial_2_58",
-      "rule": "ccnl/sanita-privata-aiop-aris:home_care_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[6]",
       "calculation": "home_care_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need declared home visits by day and the initial-classification bracket; generic monthly attendance can overpay days without visits."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[home-lower]"
+      ],
+      "remediation": "Use the initial category A or initial B bracket, including later economic positions in that lineage; declare only actual home service. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "home_care_allowance_b2_to_ds_5_16",
@@ -1040,11 +1224,16 @@
         "section": "Art. 61(c)"
       },
       "discriminant": "b2_to_ds_5_16",
-      "rule": "ccnl/sanita-privata-aiop-aris:home_care_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[7]",
       "calculation": "home_care_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a qualifying home-service day or fraction count for the upper bracket, preserving cumulation with other allowances."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[home-upper]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_home_service_can_cumulate_and_zero_is_known",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[vertical]"
+      ],
+      "remediation": "Use initial B2 or categories C, D or DS for actual qualifying home service; declare fractions for occasional visits and keep other allowances. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "hour_bank_deposit_premium",
@@ -1091,11 +1280,13 @@
         "section": "Art. 34(3)"
       },
       "discriminant": "mandatory_80_percent",
-      "rule": "ccnl/sanita-privata-aiop-aris:maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Establish whether the entire contractual wage requires a floor above INPS before adding or ruling out a maternity supplement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_compulsory_maternity_has_an_eighty_percent_current_pay_floor"
+      ],
+      "remediation": "Pay a positive top-up to 80% of current whole remuneration during compulsory maternity, without reducing the insurer benefit."
     },
     {
       "id": "night_work_ordinary_2_74_hour",
@@ -1110,9 +1301,10 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_ordinary_night_hours_use_the_same_fixed_rate"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_ordinary_night_hours_use_the_same_fixed_rate",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-over-with-rest]"
       ],
-      "remediation": "2.74 EUR/hour 22:00-06:00 matches article 61 and test."
+      "remediation": "Pay EUR 2.74 per actual night hour (22:00–06:00) with no second part-time reduction."
     },
     {
       "id": "on_call_short_shift_10_percent",
@@ -1127,9 +1319,11 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[vertical]"
       ],
-      "remediation": "6 hours = 21.69/12*6*1.10 = 11.93."
+      "remediation": "For a 6-hour turn, EUR 21.69 / 12 × 6 × 1.10 = EUR 11.9295 before rounding. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day the result is EUR 5.96, rounded only at the end."
     },
     {
       "id": "on_call_twelve_hours_21_69",
@@ -1144,9 +1338,11 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_sanita_turns.py::test_month_of_on_call_turns_and_night_shifts",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[vertical]"
       ],
-      "remediation": "21.69 per 12-hour standby matches test."
+      "remediation": "EUR 21.69 per 12-hour standby turn. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 10.85."
     },
     {
       "id": "overtime_holiday_night_50_percent",
@@ -1161,9 +1357,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO_FESTIVO-0.50]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO_FESTIVO-0.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "50% equals text."
+      "remediation": "50% equals text. Art. 4 puts this clause into effect on 9 October 2020."
     },
     {
       "id": "overtime_night_or_holiday_30_percent",
@@ -1179,9 +1376,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_NOTTURNO-0.30]",
-        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_FESTIVO-0.30]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_FESTIVO-0.30]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "30% both variants equal text."
+      "remediation": "30% both variants equal text. Art. 4 puts this clause into effect on 9 October 2020."
     },
     {
       "id": "overtime_ordinary_20_percent",
@@ -1196,9 +1394,27 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_DIURNO-0.20]"
+        "tests/unit/italian_payroll_engine/working_time/test_p1_overtime.py::test_sanita_privata_overtime_bands[OT_DIURNO-0.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "20% equals art. 59."
+      "remediation": "20% equals art. 59. Art. 4 puts this clause into effect on 9 October 2020."
+    },
+    {
+      "id": "overtime_ordinary_effective_date",
+      "institute": "overtime",
+      "variant": "ordinary_effective_date",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 4"
+      },
+      "discriminant": "ordinary_effective_date",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_FESTIVO]",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
+      ],
+      "remediation": "Apply the ordinary overtime, supplementary work and union dues rates from the day after signature."
     },
     {
       "id": "overtime_part_time_vertical",
@@ -1209,11 +1425,15 @@
         "section": "Art. 22"
       },
       "discriminant": "part_time_vertical",
-      "rule": "ccnl/sanita-privata-aiop-aris:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.annual_limits.vertical_overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Ordinary rates exist, but no vertical-only 50-hour cap or proof that overtime was on a scheduled workday."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_vertical_overtime_checks_the_workday_and_fifty_hour_limit[day-50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_vertical_overtime_checks_the_workday_and_fifty_hour_limit[day-51]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_vertical_overtime_checks_the_workday_and_fifty_hour_limit[unscheduled]"
+      ],
+      "remediation": "Check the vertical schedule and the 50-hour annual overtime limit. Report irregular hours but pay every worked hour under Art. 59."
     },
     {
       "id": "overtime_planned_multieweek_exemption",
@@ -1224,11 +1444,21 @@
         "section": "Art. 18"
       },
       "discriminant": "planned_multieweek_exemption",
-      "rule": "ccnl/sanita-privata-aiop-aris:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.flexibility",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a declared authorised averaging schedule so a longer planned week is not mistaken for cash overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_programmed_multiweek_hours_are_not_paid_as_overtime",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[D3]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[D4]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[DS3]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[DS4]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[E]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[E1]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_four_month_schedule_uses_the_grade_week[E2]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_five_high_months_cannot_be_a_payroll_exempt_schedule"
+      ],
+      "remediation": "Keep wages unchanged for authorised 28-44 hour schedule weeks; pay the ordinary premium only on actual extra time outside the programme. Art. 18(1), (4): the ordinary grade week is 38 hours at D4, DS4 and E/E1/E2, 36 elsewhere. The flexible week spans 28–44 hours. Certify the high periods total at most four months in the year (or at most 17 whole high weeks when certifying whole weeks). An unstated duration is flagged. Scheduled excess is not overtime or supplementary work; a high week grants no additional permit or pay."
     },
     {
       "id": "overtime_telework_requested",
@@ -1256,11 +1486,13 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "bereavement_five_days",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[1]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Test the five-calendar-day permission and when working the date of death shifts the start; preserve monthly pay and leave balances."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[bereavement]"
+      ],
+      "remediation": "The approved spell starts on death unless the employee worked that date; then start the next day. Preserve pay for up to five calendar days."
     },
     {
       "id": "paid_leave_disability_accruals",
@@ -1288,11 +1520,13 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "marriage_15_days",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[2]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need the 15 calendar days within 45 days of marriage tied to the applicable payer and employer wage protection."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[marriage]"
+      ],
+      "remediation": "Approve the fifteen calendar days within 45 days of marriage; the private health employer retains normal pay without an industrial INPS allowance."
     },
     {
       "id": "paid_leave_medical_exam",
@@ -1303,11 +1537,13 @@
         "section": "Art. 13"
       },
       "discriminant": "medical_exam",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[3]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Medical suitability checks during work need a paid permission when shifts prevent off-duty attendance; no dedicated month case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[fitness]"
+      ],
+      "remediation": "Keep suitability-exam time paid when the shift prevents attendance outside working hours."
     },
     {
       "id": "paid_leave_medical_visits_12_hours",
@@ -1318,11 +1554,13 @@
         "section": "Art. 34(8)"
       },
       "discriminant": "medical_visits_12_hours",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[4]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need the CUP qualification, two occasions and part-time ceiling before proving the paid medical-visit permission."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_cup_visit_is_paid_at_half_time"
+      ],
+      "remediation": "Enter approved CUP hours after checking the two-visit annual limit and twelve-hour cap prorated for part time."
     },
     {
       "id": "paid_leave_personal_family_18_hours",
@@ -1333,11 +1571,13 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "personal_family_18_hours",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[5]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "A discretionary personal permission needs an approved hour count and an 18-hour annual guard, not an unpaid absence."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[personal]"
+      ],
+      "remediation": "Use paid hours approved by the employer within the eighteen-hour annual personal or family limit."
     },
     {
       "id": "paid_leave_radiology_15_days",
@@ -1348,11 +1588,14 @@
         "section": "Art. 61"
       },
       "discriminant": "radiology_15_days",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[6]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Radiation premium is separate; verify 15 consecutive paid calendar days without spending ordinary ferie."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[radiology]",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_radiology_permission_is_limited_to_fifteen_calendar_days"
+      ],
+      "remediation": "Use a separate paid continuous leave, for at most fifteen calendar days, for the eligible radiology profile."
     },
     {
       "id": "paid_leave_residence_permit_one_day",
@@ -1363,11 +1606,13 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "residence_permit_one_day",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[7]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a worker-specific authorised renewal appointment with travel time, limited to one working day rather than paid as mileage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[residence]"
+      ],
+      "remediation": "Preserve pay for attendance and travel time approved for a renewal appointment, no more than one working day."
     },
     {
       "id": "paid_leave_safety_representative_hours",
@@ -1378,11 +1623,13 @@
         "section": "Art. 45"
       },
       "discriminant": "safety_representative_hours",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[8]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Validate the paid representative hours by site size; they are not the separate training hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[safety-duties]"
+      ],
+      "remediation": "Pay site-approved representative time; the annual pool is 40, 120 or 240 hours by site size, with a 20-hour floor at larger sites."
     },
     {
       "id": "paid_leave_serious_family_illness_three_days",
@@ -1393,11 +1640,13 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "serious_family_illness_three_days",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "work_rules.absence_rules.reasons",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check whether the referral leaves any contractual difference from the statutory three days; remove the row only if exclusively statutory."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_three_approved_serious_family_illness_days_keep_full_pay"
+      ],
+      "remediation": "Keep pay whole for the approved three working days per year under Law 53/2000 and D.M. 278/2000. The caller certifies eligibility and remaining annual days; calendar span is not the working-day limit."
     },
     {
       "id": "paid_leave_study_exams",
@@ -1408,11 +1657,13 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "study_exams",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[9]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a stated qualifying exam day and unchanged gross; do not consume the shared course-training pool for exam-day permission."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[exams]"
+      ],
+      "remediation": "Approve only time necessary for exams at the recognised institutions specified in Art. 34; do not use the training fund."
     },
     {
       "id": "paid_leave_training_fund_12_hours",
@@ -1438,11 +1689,13 @@
         "section": "Art. 78"
       },
       "discriminant": "union_assembly_15_hours",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[10]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay normal wages for approved assembly time; distinguish the ten-hour and five-hour convenor shares before testing the ceiling."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[assembly]"
+      ],
+      "remediation": "Maintain normal pay for approved assembly time from the separate ten-hour RSU and five-hour signatory allotments."
     },
     {
       "id": "paid_leave_union_leaders_12_hours_month",
@@ -1453,11 +1706,13 @@
         "section": "Art. 79"
       },
       "discriminant": "union_leaders_12_hours_month",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[11]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No scenario enforces a monthly, non-bankable permission per eligible union office holder."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[union-office]"
+      ],
+      "remediation": "Keep approved union-office hours paid within twelve hours each month; unused hours do not carry to a later month."
     },
     {
       "id": "paid_leave_violence_protection_90_days",
@@ -1468,11 +1723,14 @@
         "section": "Art. 34(6)"
       },
       "discriminant": "violence_protection_90_days",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.insured_absence.violence_maternity_floor",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Resolve the maternity cross-reference against the INPS benefit and preserve seniority, ferie and extra-month accruals."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_violence_leave_uses_maternity_floor_not_a_cut_and_keeps_accruals[with-top-up]",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_violence_leave_uses_maternity_floor_not_a_cut_and_keeps_accruals[inps-higher]"
+      ],
+      "remediation": "Advance INPS on the statutory days, use the maternity rate as a floor rather than a cut, and retain ordinary leave and thirteenth accruals."
     },
     {
       "id": "paid_training_mandatory_hours",
@@ -1500,11 +1758,13 @@
         "section": "Art. 45"
       },
       "discriminant": "rls_additional_hours",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_training",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[12]",
       "calculation": "paid_training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No case separates representative training time from the separate paid representative-duty allotment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[safety-training]"
+      ],
+      "remediation": "Record safety-representative training separately from the paid representative-duty allotment; preserve pay for approved hours."
     },
     {
       "id": "parental_leave_hourly_use",
@@ -1532,11 +1792,15 @@
         "section": "Art. 34(3)"
       },
       "discriminant": "optional_30_percent",
-      "rule": "ccnl/sanita-privata-aiop-aris:parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.insured_absence.parental",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The hourly case proves mode of use only; the daily case still needs the contractual wage base versus current INPS rate reconciled."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_parental_leave_preserves_the_greater_of_contract_and_insurer[standard]",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_parental_leave_preserves_the_greater_of_contract_and_insurer[enhanced]",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_parental_leave_preserves_the_greater_of_contract_and_insurer[approved-unindemnified]"
+      ],
+      "remediation": "Keep the higher of 30% of current pay and the applicable INPS benefit for approved Art. 32 leave; the clause has no separate cap."
     },
     {
       "id": "part_time_elastic_variation",
@@ -1599,11 +1863,18 @@
         "section": "Tabella 2"
       },
       "discriminant": "legacy_c_to_d_transitions",
-      "rule": "ccnl/sanita-privata-aiop-aris:personal_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "personal_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prove the historic Table 2 carried amount by old and new positions; a simple present-level allowance would overpay new hires."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_a_holder_reaching_an_unlisted_grade_gets_a_limit_notice[D4-2209.98]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_a_holder_reaching_an_unlisted_grade_gets_a_limit_notice[DS-2101.08]"
+      ],
+      "remediation": "Load all four stated annual awards; a bare C-to-D entry has no printed amount. D4 and DS have no published amount: show the scoped limitation for a worker with the documented cohort role."
     },
     {
       "id": "personal_allowance_legacy_health_professions",
@@ -1614,11 +1885,34 @@
         "section": "Art. 51"
       },
       "discriminant": "legacy_health_professions",
-      "rule": "ccnl/sanita-privata-aiop-aris:personal_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "personal_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need documented service in the legacy cohort and recalculation by the destination grade on a later move."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_table_two_is_repriced_by_destination_grade[D3]"
+      ],
+      "remediation": "Require the documented 2000-2001 cohort award and use its current D through D3 rate; record any later protected carry-over separately."
+    },
+    {
+      "id": "personal_allowance_legacy_personal_award_unlisted_grade",
+      "institute": "personal_allowance",
+      "variant": "legacy_personal_award_unlisted_grade",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 51 and Tabella 2"
+      },
+      "discriminant": "legacy_personal_award_unlisted_grade",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
+      "calculation": "personal_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_a_holder_reaching_an_unlisted_grade_gets_a_limit_notice[D4-2209.98]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_a_holder_reaching_an_unlisted_grade_gets_a_limit_notice[DS-2101.08]"
+      ],
+      "remediation": "Emit a limitation for a legacy award holder at an unlisted grade instead of inventing an amount."
     },
     {
       "id": "probation_pay_accrued_entitlements",
@@ -1629,11 +1923,13 @@
         "section": "Art. 14"
       },
       "discriminant": "accrued_entitlements",
-      "rule": "ccnl/sanita-privata-aiop-aris:probation_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.termination",
       "calculation": "probation_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Ordinary monthly salary and notice exist; a probation-end case must also pay accrued ferie, thirteenth and TFR."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_probation_text.py::test_a_probation_end_pays_wages_and_accruals_without_notice"
+      ],
+      "remediation": "Settle wages, matured leave and thirteenth quotas in the probation exit run; accrue TFR without adding notice."
     },
     {
       "id": "professional_allowance_e1_coadjutor_5438_29",
@@ -1750,9 +2046,10 @@
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_scientific_assistant_allowance_in_an_ordinary_facility[hired0-2745.06]"
       ],
-      "remediation": "Use the €334.84 monthly scientific assistant rate before five years of credited service."
+      "remediation": "Use the €334.84 monthly scientific assistant rate before five years of credited service. Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility."
     },
     {
       "id": "professional_allowance_e_assistant_senior_4901_17",
@@ -1767,9 +2064,10 @@
       "calculation": "professional_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant-five-years]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant-five-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_scientific_assistant_allowance_in_an_ordinary_facility[hired1-2818.65]"
       ],
-      "remediation": "Replace the assistant starting rate with €408.43 from five credited years."
+      "remediation": "Replace the assistant starting rate with €408.43 from five credited years. Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility."
     },
     {
       "id": "professional_allowance_e_e1_administrative_2003_85",
@@ -1835,9 +2133,45 @@
       "calculation": "risk_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_radiation_risk_is_a_monthly_twelfth_of_the_year"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_radiation_risk_is_a_monthly_twelfth_of_the_year",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_radiation_full_month_unpaid_but_paid_leave_preserves_it"
       ],
-      "remediation": "1239.50/year divided by 12 rounds to 103.29/month."
+      "remediation": "EUR 1,239.50/year divided by 12 rounds to EUR 103.29/month. Apply the ordinary unpaid-absence units to the allowance, deducting it entirely for a wholly unpaid month and leaving it whole for paid leave. Do not change the remaining Arts. 61–64 allowance rules or the Art. 58 hourly basis."
+    },
+    {
+      "id": "seniority_a1_two_years",
+      "institute": "seniority",
+      "variant": "a1_two_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "a1_two_years",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[A1-two-years]"
+      ],
+      "remediation": "Use certified service in the same qualification and entity or group; from the month after 24 completed months."
+    },
+    {
+      "id": "seniority_a2_three_years",
+      "institute": "seniority",
+      "variant": "a2_three_years",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "a2_three_years",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[A2-three-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[A-direct-A2]"
+      ],
+      "remediation": "Use certified service in the same qualification and entity or group, counted from hiring, not from A1: the qualification does not change on passage to A1. Apply from the month after 36 completed months. Apply A2 directly from stated A once the three-year threshold is met."
     },
     {
       "id": "seniority_apprentice_exclusion",
@@ -1848,11 +2182,13 @@
         "section": "Art. 23(14)"
       },
       "discriminant": "apprentice_exclusion",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No post-training scenario removes training service from the contractual seniority counter without changing statutory balances."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_only_certified_oss_service_counts_after_training"
+      ],
+      "remediation": "Use career months excluding training when selecting the new professional grade; do not remove statutory service."
     },
     {
       "id": "seniority_b1_impiegato_cuoco_five_years",
@@ -1863,11 +2199,13 @@
         "section": "Art. 52"
       },
       "discriminant": "b1_impiegato_cuoco_five_years",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need exact role and tenure basis for the B-to-B1 move of office order staff or cooks and a threshold-month payroll."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[office-cook]"
+      ],
+      "remediation": "Move qualifying office order staff or cooks to B1 after five years in the same qualification and entity or group."
     },
     {
       "id": "seniority_b4_educator_five_years",
@@ -1878,11 +2216,14 @@
         "section": "Art. 52"
       },
       "discriminant": "b4_educator_five_years",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No tested B4 advance for a qualifying educator after five years in the stated position."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[educator-five]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_qualifying_service_already_earned_waits_until_november[teacher-to-b4]"
+      ],
+      "remediation": "Move eligible legacy educators and teachers to B4 on the first month after five years in the qualifying role. The teacher passage starts no earlier than 1 November 2020; educator B4 has no November deferral."
     },
     {
       "id": "seniority_c1_administrative_five_years",
@@ -1893,11 +2234,13 @@
         "section": "Art. 52"
       },
       "discriminant": "c1_administrative_five_years",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a C1 advancement trigger for the eligible administrative profile, without advancing every C employee."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[administration]"
+      ],
+      "remediation": "Apply the five-year C1 passage only to the concept administrative role, not every worker at C."
     },
     {
       "id": "seniority_c_educator_15_years",
@@ -1908,11 +2251,15 @@
         "section": "Art. 52"
       },
       "discriminant": "c_educator_15_years",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify which educator history counts toward C after 15 years and test both sides of the qualifying date."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[educator-fifteen]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_qualifying_service_already_earned_waits_until_november[teacher-to-c]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_qualifying_service_already_earned_waits_until_november[educator-to-c]"
+      ],
+      "remediation": "Use fifteen years in the legacy educator or teacher profile and a documented secondary diploma, independent of when B4 began. Both educator and teacher C passages start no earlier than 1 November 2020."
     },
     {
       "id": "seniority_d1_educator_post_2018",
@@ -1923,11 +2270,13 @@
         "section": "Art. 52"
       },
       "discriminant": "d1_educator_post_2018",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No eligible-service calculation cuts off pre-2018 service for this educator route to D1."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_only_post_2018_service_counts_for_the_l19_educator"
+      ],
+      "remediation": "Certify eligible L19 educator service only from January 2018; pre-2018 service cannot advance the D1 threshold."
     },
     {
       "id": "seniority_d1_legacy_pre_2005_weight",
@@ -1938,11 +2287,13 @@
         "section": "Art. 52"
       },
       "discriminant": "d1_legacy_pre_2005_weight",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need the old AIOP/ARIS cohorts and weighted prior service before computing the D1 threshold."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_legacy_technical_service_is_declared_after_weighting"
+      ],
+      "remediation": "Certify technical cohort service through January 19 2005 at full weight up to fifteen years and half beyond, then full after that date."
     },
     {
       "id": "seniority_d1_reduced_15_years",
@@ -1953,11 +2304,13 @@
         "section": "Art. 48"
       },
       "discriminant": "d1_reduced_15_years",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No tested D1 threshold at 15 years of matching qualification in the same entity or group."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[health-D1]"
+      ],
+      "remediation": "Use fifteen recognised qualifying years for D1 under Art. 48, starting with the following month."
     },
     {
       "id": "seniority_d2_d3_reduced_thresholds",
@@ -1968,11 +2321,14 @@
         "section": "Art. 48"
       },
       "discriminant": "d2_d3_reduced_thresholds",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need separate D2/D3 threshold scenarios at 20 and 25 credited years, not universal seniority increases."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[health-D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[health-D3]"
+      ],
+      "remediation": "Apply the experimental twenty and twenty-five credited year thresholds for D2 and D3 separately."
     },
     {
       "id": "seniority_d2_professional_progression",
@@ -1983,11 +2339,13 @@
         "section": "Art. 52"
       },
       "discriminant": "d2_professional_progression",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Match the Art. 52 D2 eligible professional routes to the Art. 48 thresholds before pricing the level change."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[health-D2]"
+      ],
+      "remediation": "Carry eligible professional service from D into D2; the promotion does not restart the qualification clock."
     },
     {
       "id": "seniority_d3_professional_progression",
@@ -1998,11 +2356,13 @@
         "section": "Art. 52"
       },
       "discriminant": "d3_professional_progression",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Match the D3 professional routes separately from its experimental threshold and seniority cohorts."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[health-D3]"
+      ],
+      "remediation": "Check the designated health profiles at twenty-five qualified years for D3, not twenty-five years of general employment."
     },
     {
       "id": "seniority_ds1_20_years",
@@ -2013,11 +2373,33 @@
         "section": "Art. 52"
       },
       "discriminant": "ds1_20_years",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No role-filtered DS-to-DS1 payment at 20 years of service in the specified grade lineage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS1]"
+      ],
+      "remediation": "Apply DS1 after twenty years in a qualifying head, director or coordination function in the same entity or group. For Art. 62 coordinators apply DS1 from the month after 20 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
+    },
+    {
+      "id": "seniority_ds1_coordinator_letter_b",
+      "institute": "seniority",
+      "variant": "ds1_coordinator_letter_b",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds1_coordinator_letter_b",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS1]"
+      ],
+      "remediation": "For Art. 62 coordinators apply DS1 from the month after 20 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
     },
     {
       "id": "seniority_ds2_25_years",
@@ -2028,11 +2410,35 @@
         "section": "Art. 52"
       },
       "discriminant": "ds2_25_years",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No collected DS2 threshold month at 25 qualifying years; show the prior DS1 pay beside it."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[D1-to-DS2]"
+      ],
+      "remediation": "Use twenty-five qualifying years of specialist lineage or coordination at the DS2 passage. For Art. 62 coordinators apply DS2 from the month after 25 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
+    },
+    {
+      "id": "seniority_ds2_coordinator_letter_b",
+      "institute": "seniority",
+      "variant": "ds2_coordinator_letter_b",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds2_coordinator_letter_b",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[D1-to-DS2]"
+      ],
+      "remediation": "For Art. 62 coordinators apply DS2 from the month after 25 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
     },
     {
       "id": "seniority_ds3_30_years",
@@ -2043,11 +2449,35 @@
         "section": "Art. 52"
       },
       "discriminant": "ds3_30_years",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No DS3 test at 30 qualifying years; compare the DS2 amount immediately before the move."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[D1-to-DS3]"
+      ],
+      "remediation": "Use thirty qualifying years of the listed function for DS3, preserving the DS2 rate in the qualifying month. For Art. 62 coordinators apply DS3 from the month after 30 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
+    },
+    {
+      "id": "seniority_ds3_coordinator_letter_b",
+      "institute": "seniority",
+      "variant": "ds3_coordinator_letter_b",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds3_coordinator_letter_b",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[D1-to-DS3]"
+      ],
+      "remediation": "For Art. 62 coordinators apply DS3 from the month after 30 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
     },
     {
       "id": "seniority_frozen_1993_ria",
@@ -2067,6 +2497,43 @@
       "remediation": "Carry the worker-record balance from 31 December 1993 as a non-absorbable RIA element, without inferring an increment."
     },
     {
+      "id": "seniority_teacher_and_educator_start_month",
+      "institute": "seniority",
+      "variant": "teacher_and_educator_start_month",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "teacher_and_educator_start_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_qualifying_service_already_earned_waits_until_november[teacher-to-b4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_qualifying_service_already_earned_waits_until_november[teacher-to-c]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_qualifying_service_already_earned_waits_until_november[educator-to-c]"
+      ],
+      "remediation": "For the stated teachers and educators use the first month after signature for recognised service already earned."
+    },
+    {
+      "id": "shift_allowance_part_time_daily_allowances",
+      "institute": "shift_allowance",
+      "variant": "part_time_daily_allowances",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 22"
+      },
+      "discriminant": "part_time_daily_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[6]",
+      "calculation": "home_care_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[vertical]"
+      ],
+      "remediation": "Use the average fraction of hours per attended day for the qualifying daily payments, without a second reduction for fewer days."
+    },
+    {
       "id": "shift_allowance_three_shift_4_50",
       "institute": "shift_allowance",
       "variant": "three_shift_4_50",
@@ -2082,7 +2549,7 @@
         "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles0-expected0]",
         "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]"
       ],
-      "remediation": "4.50 x 20 days=90 for both eligible role groups."
+      "remediation": "4.50 x 20 days=90 for both eligible role groups. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "shift_allowance_two_shift_2_06",
@@ -2097,9 +2564,11 @@
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[vertical]"
       ],
-      "remediation": "2.06 x 20 days=41.20."
+      "remediation": "2.06 x 20 days=41.20. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "sickness_certified_therapy_days",
@@ -2107,16 +2576,17 @@
       "variant": "certified_therapy_days",
       "source": {
         "document_id": "ccnl-case-di-cura-private-2020-10-08",
-        "section": "Art. 41"
+        "section": "Art. 43"
       },
       "discriminant": "certified severe illness stay, treatment or side-effect dates",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
       "calculation": "sickness_rules",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_protected_sickness_pay_text.py::test_sanita_certified_stay"
+        "tests/knowledge/italian_payroll_engine/absence/test_protected_sickness_pay_text.py::test_sanita_certified_stay",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_therapy_text.py::test_a_certified_therapy_day_pays_the_daily_quota_past_day_365"
       ],
-      "remediation": "Certified hospital or day-hospital, life-saving treatment and side-effect absence dates are supplied as excluded_comporto_days. Pay those dates in full within or beyond job-protection limits. Exclude them from job protection, not the ordinary 365-day pay count. The prolonged hospital relapse and unpaid leave extension remain separate."
+      "remediation": "Use certified dates as exclusions from the job-protection count; the separate 365-day ordinary pay clock still runs."
     },
     {
       "id": "sickness_comporto_540_600",
@@ -2127,11 +2597,14 @@
         "section": "Art. 43"
       },
       "discriminant": "comporto_540_600",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules.cumulation.hospital_relapse",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Ordinary 540 is tested; need same-illness prolonged hospital recurrence for 600 and the optional unpaid protection to 690."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_protected_sickness_pay_text.py::test_a_prolonged_relapse_crossing_day_540_keeps_the_job_to_600",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_therapy_text.py::test_approved_unpaid_leave_after_hospital_protection_deducts_ordinary_pay"
+      ],
+      "remediation": "Keep the job to day 600 after a qualifying prolonged relapse at day 540. Declare approved continuing inpatient unpaid leave to day 690 separately."
     },
     {
       "id": "sickness_first_365_days_full_pay",
@@ -2159,11 +2632,33 @@
         "section": "Art. 43"
       },
       "discriminant": "lifesaving_full_pay",
-      "rule": "ccnl/sanita-privata-aiop-aris:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need therapy and qualifying after-effect dates outside comporto, paid at the full Art. 58 wage even beyond the ordinary limit."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_therapy_text.py::test_a_certified_therapy_day_pays_the_daily_quota_past_day_365",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_certified_therapy_takes_the_58_quota_but_ordinary_sickness_does_not",
+        "tests/knowledge/italian_payroll_engine/sickness/test_private_hospital_annual_cap_text.py::test_serious_illness_needs_dates_for_the_post_cap_exemption"
+      ],
+      "remediation": "Pay the full Art. 58 daily target only on certified related hospital, day hospital, therapy and incapacitating after-effect dates even after ordinary full pay or post-INPS integration is exhausted. A bare serious-illness flag does not waive the annual limit; give a non-blocking notice requesting SicknessEpisode.excluded_comporto_days. Ordinary sickness and statutory INPS keep their separate bases."
+    },
+    {
+      "id": "sickness_post_inps_episodes",
+      "institute": "sickness",
+      "variant": "post_inps_episodes",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 43"
+      },
+      "discriminant": "post_inps_episodes",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_private_hospital_annual_cap_text.py::test_two_or_three_illnesses_at_the_inps_limit",
+        "tests/knowledge/italian_payroll_engine/sickness/test_private_hospital_annual_cap_text.py::test_therapy_only_spell_leaves_one_of_two_illnesses_available"
+      ],
+      "remediation": "After 180 INPS days in the calendar year, integrate ordinary sickness only where at most two distinct illnesses including the current one are recorded. Count certified relapses together; accept aggregate-only days with a notice. The text is silent on therapy-only episodes; under the declared worker-favourable reading an illness uses a slot only where it has ordinary sickness days in the year through the assessed day."
     },
     {
       "id": "specific_allowance_administrative_87_79",
@@ -2246,9 +2741,13 @@
       "calculation": "specific_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-ds-lead]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-ds-lead]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_specific_allowance_text.py::test_nursing_coordinator_keeps_only_the_printed_ds_allowance[DS]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_specific_allowance_text.py::test_nursing_coordinator_keeps_only_the_printed_ds_allowance[DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_specific_allowance_text.py::test_nursing_coordinator_keeps_only_the_printed_ds_allowance[DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_specific_allowance_text.py::test_nursing_coordinator_keeps_only_the_printed_ds_allowance[DS3]"
       ],
-      "remediation": "Add €35.72 per regular month for nursing and midwifery leadership at DS, DS1 or DS2."
+      "remediation": "Add €35.72 per regular month for nursing and midwifery leadership at DS, DS1 or DS2. The existing D nursing and Art. 62 coordination roles together carry the allowance to DS, DS1 and DS2, once only; DS3 is not named."
     },
     {
       "id": "sunday_holiday_holiday_half_shift_8_91",
@@ -2263,9 +2762,11 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-half_shift_or_less-25-8.91-final]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-half_shift_or_less-25-8.91-final]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-half-with-rest]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[vertical-half-without-rest]"
       ],
-      "remediation": "8.91 EUR for half shift or less and at least 2 hours."
+      "remediation": "EUR 8.91 for at least 2 hours and at most half the scheduled turn. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 4.46."
     },
     {
       "id": "sunday_holiday_holiday_over_half_shift_17_82",
@@ -2280,9 +2781,11 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-over_half_shift-25-17.82-final]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[holiday_compensatory_rest-over_half_shift-25-17.82-final]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-over-without-rest]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[vertical-over-with-rest]"
       ],
-      "remediation": "17.82 EUR for >half shift as in art. 61(b); test for holiday with compensatory rest."
+      "remediation": "EUR 17.82 for more than half the scheduled turn. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 8.91."
     },
     {
       "id": "sunday_holiday_holiday_rest_or_pay",
@@ -2293,11 +2796,13 @@
         "section": "Art. 31"
       },
       "discriminant": "holiday_rest_or_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_OVER_HALF_SHIFT,HOLIDAY_HALF_SHIFT_OR_LESS]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.holiday_rest_settlement",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Holiday premium exists, but delayed rest or hourly payment after four months needs a due-date and no-duplicate-payment case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_holiday_rest_text.py::test_expired_rest_only_pays_the_hours_not_the_premium"
+      ],
+      "remediation": "In the month the four months expire, state the holiday hours left without rest. Pay those hours at Art. 58 pay without a second Art. 61 indemnity or Art. 59 premium."
     },
     {
       "id": "sunday_holiday_sunday_shift",
@@ -2313,9 +2818,26 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-over_half_shift-20-17.82-final]",
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-half_shift_or_less-20-8.91-final]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_one_holiday_turn_pays_its_indemnity[sunday-half_shift_or_less-20-8.91-final]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-over-sunday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_holiday_turn_uses_the_worked_day_hours_share[horizontal-half-sunday]"
       ],
-      "remediation": "No overtime surcharge on ordinary Sunday except the holiday turn allowance; tests prove two bands, but do not prove monthly salary treatment for changed rest day."
+      "remediation": "Ordinary Sunday work with weekly rest on another day pays the holiday turn allowance without an overtime surcharge. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 8.91 or EUR 4.46."
+    },
+    {
+      "id": "sunday_holiday_weekly_rest_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "weekly_rest_coincidence",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 31, last paragraph"
+      },
+      "discriminant": "weekly_rest_coincidence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A listed holiday on the scheduled weekly rest gives a further day of rest arranged with the employer, not another payroll credit. Keep the statutory Sunday payment where due."
     },
     {
       "id": "supplementary_work_part_time",
@@ -2330,9 +2852,10 @@
       "calculation": "supplementary_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[supplementary]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[supplementary]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "Pay declared supplemental hours at 115% of the Art. 58 hourly pay, with the 120-hour annual notice."
+      "remediation": "Pay declared supplemental hours at 115% of the Art. 58 hourly pay, with the 120-hour annual notice. Art. 4 puts this clause into effect on 9 October 2020."
     },
     {
       "id": "suspension_pay_cautionary_half_salary",
@@ -2343,11 +2866,13 @@
         "section": "Art. 42"
       },
       "discriminant": "cautionary_half_salary",
-      "rule": "ccnl/sanita-privata-aiop-aris:suspension_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[13]",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a cautionary suspension classification distinct from discipline, with stated award and a half-salary ceiling."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_precautionary_suspension_retains_half_pay_and_family_award"
+      ],
+      "remediation": "Price precautionary suspension at the worker-favourable half-pay ceiling by default; a lower approved award and family aid are caller facts."
     },
     {
       "id": "telework_expenses_phone_costs",
@@ -2358,11 +2883,13 @@
         "section": "Art. 28"
       },
       "discriminant": "phone_costs",
-      "rule": "ccnl/sanita-privata-aiop-aris:telework_expenses",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.documented_refunds.telework_communication",
       "calculation": "telework_expenses",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need the bill reimbursement path rather than paid hours; a dedicated employer line creates no worker repayment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_costs_text.py::test_receipts_are_repaid_and_only_the_taxable_share_enters_inps_and_irpef[phone]"
+      ],
+      "remediation": "Repay the approved detailed phone bill; an employer-paid dedicated line generates no worker expense claim."
     },
     {
       "id": "termination_compensation_research_precedence_breach_30_days",
@@ -2459,9 +2986,15 @@
       "discriminant": "included_pay_components",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.in_tfr_base;levels[*].fixed_allowances",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Specific, professional, protected coordination and notice are priced, but the complete Art. 73 base including annual incentive is not tested."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[target]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_fundamental_pay_separates_earned_and_deferred_components",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-d-care]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[coadjutor]",
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_notice_text.py::test_notice_at_withdrawal_from_completed_apprenticeship"
+      ],
+      "remediation": "Include contractual incentive, eligible allowances, personal pay, thirteenth and notice in TFR. Pre-July 2020 EADR requires historical payroll data."
     },
     {
       "id": "termination_tfr_pre_1982_impiegati",
@@ -2474,9 +3007,12 @@
       "discriminant": "pre_1982_impiegati",
       "rule": "ccnl/sanita-privata-aiop-aris:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No pre-June-1982 historical service and pay base can be combined with modern TFR without a separate legacy component."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_historical_tfr_text.py::test_a_certified_pre_1982_balance_is_not_reaccrued_at_current_pay[gross-only]",
+        "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_historical_tfr_text.py::test_a_certified_pre_1982_balance_is_not_reaccrued_at_current_pay[stated-tax]"
+      ],
+      "remediation": "Import the employer-certified pre-June 1982 balance once: one historical month per year, prorated in twelfths. Declare the tax rate for the old tranche."
     },
     {
       "id": "termination_tfr_sickness_injury_accrual",
@@ -2489,9 +3025,12 @@
       "discriminant": "sickness_injury_accrual",
       "rule": "ccnl/sanita-privata-aiop-aris:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need full contract pay as the TFR reference during both sickness and injury, independently of pay actually received."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_therapy_text.py::test_job_protected_absence_credits_ordinary_pay_for_tfr[sickness]",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_therapy_text.py::test_job_protected_absence_credits_ordinary_pay_for_tfr[injury]"
+      ],
+      "remediation": "Retain ordinary pay in the TFR base during job-protected sickness and injury; do not use the cash insurer benefit as that base."
     },
     {
       "id": "thirteenth_month_accrual_twelfths",
@@ -2537,11 +3076,13 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "employer_training",
-      "rule": "ccnl/sanita-privata-aiop-aris:travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.documented_refunds.required_training_expenses",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No receipt reimbursement case for required training travel, meals and lodging distinct from the rehabilitation flat rates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_costs_text.py::test_receipts_are_repaid_and_only_the_taxable_share_enters_inps_and_irpef[training]"
+      ],
+      "remediation": "Repay approved documented transport, food and lodging for required training separately from flat mission quotas."
     },
     {
       "id": "travel_allowance_rehab_center_breakfast_2_19",
@@ -2552,11 +3093,14 @@
         "section": "Allegato 6"
       },
       "discriminant": "rehab_center_breakfast_2_19",
-      "rule": "ccnl/sanita-privata-aiop-aris:travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.quotas.breakfast",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Travel quotas have meals and nights, but no separate breakfast quantity at €2.19 for an eligible mission."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_travel_text.py::test_rehab_breakfast_is_separate_from_lunch_and_dinner[breakfast-only]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_travel_text.py::test_rehab_breakfast_is_separate_from_lunch_and_dinner[with-board]"
+      ],
+      "remediation": "Add EUR 2.19 for an eligible breakfast without spending a lunch or dinner quota, subject to the applicable mission tax treatment."
     },
     {
       "id": "travel_allowance_rehab_center_car",
@@ -2567,11 +3111,13 @@
         "section": "Allegato 6"
       },
       "discriminant": "rehab_center_car",
-      "rule": "ccnl/sanita-privata-aiop-aris:travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.fuel_mileage",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "A declared money refund exists; no computation from authorised distance, one-fifth fuel price and tolls is wired to the agreement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_travel_text.py::test_approved_private_car_reimburses_a_fifth_of_fuel_and_tolls"
+      ],
+      "remediation": "Price the authorised reimbursable distance at one fifth of the fuel price plus road tolls; keep the documented exemption cap separate."
     },
     {
       "id": "travel_allowance_rehab_center_meals_lodging",
@@ -2593,6 +3139,21 @@
       "remediation": "Pay €16.42 per meal and €32.84 per night on a declared eligible rehabilitation-centre mission."
     },
     {
+      "id": "una_tantum_2020_reparatory",
+      "institute": "una_tantum",
+      "variant": "reparatory_2020",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 54"
+      },
+      "discriminant": "july_october_2020",
+      "rule": "ccnl/sanita-privata-aiop-aris:una_tantum",
+      "calculation": "una_tantum",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Outside the supported payroll years: EUR 550 with July 2020 and EUR 450 with October 2020, for staff hired before 1 January 2020 and still in service on 8 October 2020. Art. 54 excludes both tranches from other institutes, TFR and the contribution base."
+    },
+    {
       "id": "union_dues_one_percent_twelve_months",
       "institute": "union_dues",
       "variant": "one_percent_twelve_months",
@@ -2605,9 +3166,10 @@
       "calculation": "union_dues",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[sanita-privata-aiop-aris]"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[sanita-privata-aiop-aris]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_effective_dates_text.py::test_ordinary_effects_begin_the_day_after_signing"
       ],
-      "remediation": "Art. 80 p. 102: confirm 1% of base and contingenza for twelve months, from the month after the member signs the delegation."
+      "remediation": "Art. 80 p. 102: confirm 1% of base and contingenza for twelve months, from the month after the member signs the delegation. Art. 4 puts this clause into effect on 9 October 2020."
     },
     {
       "id": "unpaid_leave_unrecovered_hours_deduction",
@@ -2635,11 +3197,13 @@
         "section": "Art. 61(c)"
       },
       "discriminant": "infectious_health_5_16",
-      "rule": "ccnl/sanita-privata-aiop-aris:ward_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[4]",
       "calculation": "ward_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need infectious ward days by qualified medical worker, with no rate on days worked elsewhere."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[infectious-clinical]"
+      ],
+      "remediation": "Use only actual infectious-service days for clinical staff; the support tariff does not also apply. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "ward_allowance_infectious_support_1_03",
@@ -2650,11 +3214,13 @@
         "section": "Art. 61(c)"
       },
       "discriminant": "infectious_support_1_03",
-      "rule": "ccnl/sanita-privata-aiop-aris:ward_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[5]",
       "calculation": "ward_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need separate support-profile infectious days, so OSS and auxiliary workers get the correct €1.03 rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[infectious-support]"
+      ],
+      "remediation": "Count actual infectious-service days for specialized auxiliaries, OTA and OSS; exclude days in other services. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "ward_allowance_intensive_operating_dialysis_4_13",
@@ -2665,11 +3231,15 @@
         "section": "Art. 61(c)"
       },
       "discriminant": "intensive_operating_dialysis_4_13",
-      "rule": "ccnl/sanita-privata-aiop-aris:ward_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.daily_presence_allowances[3]",
       "calculation": "ward_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need daily qualified attendance in intensive, operating or dialysis units without counting the same day twice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[dialysis]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[vertical]"
+      ],
+      "remediation": "Count one day per eligible day across intensive, sub-intensive, operating, nephrology or dialysis services, not per ward visited. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "worker_category_a3_legacy_profiles",
@@ -2680,11 +3250,47 @@
         "section": "Art. 52"
       },
       "discriminant": "a3_legacy_profiles",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The A3 salary exists; a dated legacy profile-to-grade assignment still lacks a verified rule and month case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[A3]"
+      ],
+      "remediation": "Select A3 only for a documented legacy auxiliary profile or an already recorded A3 career grade."
+    },
+    {
+      "id": "worker_category_administrative_associate",
+      "institute": "worker_category",
+      "variant": "administrative_associate",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "administrative_associate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[administrative_associate-1953.87]"
+      ],
+      "remediation": "An administrative associate enters D."
+    },
+    {
+      "id": "worker_category_assistant_cook",
+      "institute": "worker_category",
+      "variant": "assistant_cook",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "assistant_cook",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[assistant_cook-1544.35]"
+      ],
+      "remediation": "An assistant cook or equivalent specialised auxiliary enters grade A2."
     },
     {
       "id": "worker_category_category_a_profiles",
@@ -2695,11 +3301,35 @@
         "section": "Art. 52"
       },
       "discriminant": "category_a_profiles",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prices exist for A, but the worker's auxiliary, cleaning or other listed profile is not mapped to A by payroll data."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[assistant_cook-1544.35]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[specialised_auxiliary-1544.35]"
+      ],
+      "remediation": "Price a certified initial cleaning, manual or auxiliary profile at A, without assuming later seniority. Initial assistant cook or specialised auxiliary, distinct from the pre-1999 A3 cohort."
+    },
+    {
+      "id": "worker_category_category_b2_other_profiles",
+      "institute": "worker_category",
+      "variant": "category_b2_other_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "category_b2_other_profiles",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[occasional_ambulance_driver-1669.36]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[activity_organiser-1669.36]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[aquatic_activity_technician-1669.36]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[plant_worker-1669.36]"
+      ],
+      "remediation": "Initial occasional ambulance driver, activity organiser, aquatic activity technician or plant worker."
     },
     {
       "id": "worker_category_category_b3_profiles",
@@ -2710,11 +3340,13 @@
         "section": "Art. 52"
       },
       "discriminant": "category_b3_profiles",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No payroll mapping for the B3 educator profile independent of the OSS service progression."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[B3]"
+      ],
+      "remediation": "Select B3 from the specified initial job profile, separate from the OSS B2 progression."
     },
     {
       "id": "worker_category_category_b_profiles",
@@ -2725,11 +3357,13 @@
         "section": "Art. 52"
       },
       "discriminant": "category_b_profiles",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a verified B initial assignment keyed to the listed office, switchboard and comparable profiles."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[B]"
+      ],
+      "remediation": "Select initial B for the certified support, trade or order-office profiles before career advancement."
     },
     {
       "id": "worker_category_category_c_profiles",
@@ -2740,11 +3374,15 @@
         "section": "Art. 52"
       },
       "discriminant": "category_c_profiles",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No general C profile-to-level selection test distinct from the single C-grade prices."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[C]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[qualified_technical_assistant-1857.14]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[service_head-1857.14]"
+      ],
+      "remediation": "Start the certified concept administrative or technical profile at C; treat the separate C care allowance by its own qualification. Initial holder of the specific technical title or service head; not the experienced concept clerk progression."
     },
     {
       "id": "worker_category_category_d_educator_l19",
@@ -2755,11 +3393,13 @@
         "section": "Art. 52"
       },
       "discriminant": "category_d_educator_l19",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need an L-19 credential and educator-role grade selection without conflating a health educator qualification."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[L19]"
+      ],
+      "remediation": "Select D for the documented L19 educator when the post counts for health authorisation and regional accreditation."
     },
     {
       "id": "worker_category_category_d_profiles",
@@ -2770,11 +3410,33 @@
         "section": "Art. 52"
       },
       "discriminant": "category_d_profiles",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "D salary is covered, but the qualifying clinical and technical job profiles do not select D automatically."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[D]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[chaplain-1953.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[administrative_associate-1953.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[technical_professional_associate-1953.87]"
+      ],
+      "remediation": "Use the verified D clinical, technical or rehabilitation profile to select base pay; the specialised cash duties are separate. The chaplain is a distinct D entry profile. Administrative associate is a D entry profile. Technical-professional associate is a D entry profile."
+    },
+    {
+      "id": "worker_category_chaplain",
+      "institute": "worker_category",
+      "variant": "chaplain",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "chaplain",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[chaplain-1953.87]"
+      ],
+      "remediation": "A chaplain enters D."
     },
     {
       "id": "worker_category_d2_coordinator_admin",
@@ -2785,11 +3447,14 @@
         "section": "Art. 52"
       },
       "discriminant": "d2_coordinator_admin",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No job and facility facts choose D2 for qualifying office or service heads; the Art. 63 allowance alone does not classify them."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[classified-120]"
+      ],
+      "remediation": "Price assigned administrative coordination at D2, and use the correct facility and bed band for a head of office or service."
     },
     {
       "id": "worker_category_d4_bed_count",
@@ -2800,11 +3465,35 @@
         "section": "Art. 52"
       },
       "discriminant": "d4_bed_count",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need establishment type and bed thresholds to choose the D4 office grade rather than just declare D4."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[office-250]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[office-251]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[classified-120]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[classified-121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[classified-150]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[classified-151]"
+      ],
+      "remediation": "Choose D4 above 250 in ordinary facilities or 121-150 in classified ones, with actual licensed beds, not headcount."
+    },
+    {
+      "id": "worker_category_d4_electronic_systems_analyst",
+      "institute": "worker_category",
+      "variant": "d4_electronic_systems_analyst",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "d4_electronic_systems_analyst",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[electronic_systems_analyst-2217.30]"
+      ],
+      "remediation": "Electronic systems analyst enters at D4 and takes the Art. 63 annual allowance."
     },
     {
       "id": "worker_category_ds4_directors",
@@ -2815,11 +3504,13 @@
         "section": "Art. 52"
       },
       "discriminant": "ds4_directors",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The DS4 price exists; actual nursing or rehabilitation director qualifications remain caller-classified."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[DS4]"
+      ],
+      "remediation": "Use DS4 for a certified nursing, technical or rehabilitation area director; distinguish the residential rehab allowance."
     },
     {
       "id": "worker_category_ds_coordinator_after_24_months",
@@ -2830,11 +3521,67 @@
         "section": "Art. 52"
       },
       "discriminant": "ds_coordinator_after_24_months",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need 24 months in a qualifying coordination assignment for DS, separate from the monthly coordination allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[coordination]"
+      ],
+      "remediation": "Select DS through DS3 from the starting D grade after two years of certified coordination, not just receipt of a coordination allowance."
+    },
+    {
+      "id": "worker_category_ds_initial_profiles",
+      "institute": "worker_category",
+      "variant": "ds_initial_profiles",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "ds_initial_profiles",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[head_nurse-2136.80]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[head_midwife-2136.80]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[course_director-2101.08]"
+      ],
+      "remediation": "Initial head nurse, head midwife or course director. Only the two clinical heads take the Art. 63 allowance."
+    },
+    {
+      "id": "worker_category_e1_deputy_administrative_director",
+      "institute": "worker_category",
+      "variant": "e1_deputy_administrative_director",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "e1_deputy_administrative_director",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[classified_deputy_administrative_director-3426.10]"
+      ],
+      "remediation": "Deputy administrative director of a classified hospital, IRCCS or presidio, with the Art. 64 allowance."
+    },
+    {
+      "id": "worker_category_e1_scientific_coadjutors",
+      "institute": "worker_category",
+      "variant": "e1_scientific_coadjutors",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "e1_scientific_coadjutors",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[scientific_coadjutor-3389.52]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[classified_scientific_coadjutor-3535.85]"
+      ],
+      "remediation": "Coadjutor biologist, chemist, physicist, psychologist, sociologist, pedagogue or pharmacist. Select the classified-facility profile for the higher Art. 64 amount."
     },
     {
       "id": "worker_category_e2_directors",
@@ -2845,11 +3592,14 @@
         "section": "Art. 52"
       },
       "discriminant": "e2_directors",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "E2 rates exist, but the qualifying director/facility classification is unresolved as a grade-selection rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[E2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[director-251]"
+      ],
+      "remediation": "Price the specified scientific and classified director roles at E2 and the ordinary director there above 250 beds."
     },
     {
       "id": "worker_category_e_by_bed_count",
@@ -2860,11 +3610,35 @@
         "section": "Art. 52"
       },
       "discriminant": "e_by_bed_count",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No verified E assignment by institution type, bed count and managerial profile; the monthly minimum alone is priced."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[director-150]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[director-151]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[director-250]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_bed_bands_follow_the_establishment_type_not_headcount[director-251]"
+      ],
+      "remediation": "Choose E up to 150 beds, E1 from 151 to 250, and E2 above 250 for an ordinary facility administrative director."
+    },
+    {
+      "id": "worker_category_e_scientific_assistants",
+      "institute": "worker_category",
+      "variant": "e_scientific_assistants",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "e_scientific_assistants",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[scientific_assistant-2745.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[classified_scientific_assistant-2745.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_scientific_assistant_allowance_in_an_ordinary_facility[hired0-2745.06]"
+      ],
+      "remediation": "Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility."
     },
     {
       "id": "worker_category_operai_impiegati",
@@ -2875,11 +3649,13 @@
         "section": "Art. 46"
       },
       "discriminant": "operai_impiegati",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Cannot infer legal blue- or white-collar class merely from a pay grade that spans profiles; validate the applicable classification."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_two_initial_b_profiles_share_gross_but_not_legal_category"
+      ],
+      "remediation": "Use the initial qualification for legal category; B order clerks and electronic centre operators are impiegati even before advancement."
     },
     {
       "id": "worker_category_oss_b2_initial",
@@ -2890,11 +3666,13 @@
         "section": "Art. 52"
       },
       "discriminant": "oss_b2_initial",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No declared OSS qualification-to-B2 assignment test for the starting grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_entry_profile_prices_the_correct_grade[OSS]"
+      ],
+      "remediation": "Start a certified OSS at B2; move to B3 only through the separate service-passage rule."
     },
     {
       "id": "worker_category_oss_b3_after_three_years",
@@ -2905,11 +3683,30 @@
         "section": "Art. 48"
       },
       "discriminant": "oss_b3_after_three_years",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].role_transitions",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need the first-of-next-month B3 transition after three years as an OSS rather than an arbitrary B3 hire date."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[oss]"
+      ],
+      "remediation": "Pay B3 from the month after thirty-six months of certified OSS service; no earlier retroactive difference before April 2020."
+    },
+    {
+      "id": "worker_category_qualified_technical_assistant",
+      "institute": "worker_category",
+      "variant": "qualified_technical_assistant",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "qualified_technical_assistant",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[qualified_technical_assistant-1857.14]"
+      ],
+      "remediation": "The appropriately qualified technical assistant enters C1."
     },
     {
       "id": "worker_category_rehab_center_director_e_e1",
@@ -2920,11 +3717,32 @@
         "section": "Allegato 6"
       },
       "discriminant": "rehab_center_director_e_e1",
-      "rule": "ccnl/sanita-privata-aiop-aris:worker_category",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The E1 allowance is priced. Need separate centre service mix to select E or E1, with the E seniority bracket."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_rehab_director_pay_follows_service_mix_and_seniority[day-entry]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_rehab_director_pay_follows_service_mix_and_seniority[day-senior]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_rehab_director_pay_follows_service_mix_and_seniority[full-service]"
+      ],
+      "remediation": "Select E for day and outpatient centres or E1 for the full-service centre, including the senior E supplement."
+    },
+    {
+      "id": "worker_category_technical_professional_associate",
+      "institute": "worker_category",
+      "variant": "technical_professional_associate",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 52"
+      },
+      "discriminant": "technical_professional_associate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.entry_profiles",
+      "calculation": "worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_classification_text.py::test_other_initial_qualifications_use_their_own_table_position[technical_professional_associate-1953.87]"
+      ],
+      "remediation": "A technical-professional associate enters D."
     },
     {
       "id": "working_hours_apprentice_training",
@@ -2935,11 +3753,13 @@
         "section": "Art. 23"
       },
       "discriminant": "apprentice_training",
-      "rule": "ccnl/sanita-privata-aiop-aris:working_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules.reasons[0]",
       "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No time-classification case counts internal and external scheduled training as hours worked under this apprenticeship."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_an_apprentice_is_paid_for_approved_training_inside_the_shift"
+      ],
+      "remediation": "Treat scheduled apprentice course time as paid work for wages and contributable time; no separate overtime payment or loss of accrual."
     },
     {
       "id": "working_hours_changing_time_uniform",

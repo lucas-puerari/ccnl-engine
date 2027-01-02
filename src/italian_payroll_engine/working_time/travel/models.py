@@ -15,7 +15,10 @@ from italian_payroll_engine.working_time.travel.agreed.models import AgreedDiari
 from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
 from italian_payroll_engine.working_time.travel.hours.models import TravelHoursTiers
 from italian_payroll_engine.working_time.travel.mission.models import MissionDiaria
-from italian_payroll_engine.working_time.travel.quota.models import TravelQuotas
+from italian_payroll_engine.working_time.travel.quota.models import (
+    FuelMileageRule,
+    TravelQuotas,
+)
 from italian_payroll_engine.working_time.travel.receipts.models import (
     MissionExpenses,
     MonthlyMissionReceipts,
@@ -244,6 +247,7 @@ class CcnlTravelAllowance(BaseModel):
     relocation_months: RelocationMonths | None = None
     host_element: str | None = None
     documented_refunds: dict[str, RuleProvenance] = Field(default_factory=dict)
+    fuel_mileage: FuelMileageRule | None = None
     provenance: RuleProvenance | None = None
 
     @property

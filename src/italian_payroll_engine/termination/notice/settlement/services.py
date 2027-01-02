@@ -1,8 +1,8 @@
 """The separate tax of the notice indemnity of a run (art. 19 c. 2 TUIR).
 
-The pay left to the term of a fixed-term contract ended early is taxed with
-it, the same way: an indemnity received once on the end of the employment
-(art. 17 c. 1 lett. a TUIR).
+The pay left to the term of a fixed-term contract ended early and the death
+month balance paid to survivors are taxed with it: sums received once on the
+end of the employment (art. 17 c. 1 lett. a and art. 7 c. 3 TUIR).
 
 The indemnity is taxed apart "per il loro ammontare complessivo, al netto
 dei contributi obbligatori dovuti per legge, con l'aliquota determinata
@@ -48,6 +48,7 @@ _KINDS = frozenset({
     "fixed_term_indemnity_item",
     "ownership_change_indemnity_item",
     "resignation_indemnity_item",
+    "death_month_balance_item",
 })
 _CAPABILITY = "termination_notice"
 #: Issue of an indemnity the run cannot tax: no TFR rate in the run.
@@ -111,10 +112,15 @@ def notice_tax(
         return NoticeTax(decisions=(untaxed,))
     rate = _rate(ctx, settled_rate)
     if rate is None:
+        subject = (
+            "the survivor payment"
+            if any(i.kind == "death_month_balance_item" for i in notices)
+            else "the notice indemnity"
+        )
         issue = CalculationIssue(
             code=RATE_UNKNOWN,
             message=(
-                "the notice indemnity is taxed at the rate of the TFR of the "
+                f"{subject} is taxed at the rate of the TFR of the "
                 "termination (art. 19 c. 2 TUIR), which the run does not "
                 "settle: pass a TerminationTFREvent; no tax is withheld on it"
             ),

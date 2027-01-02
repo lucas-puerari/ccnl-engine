@@ -101,6 +101,10 @@ class SicknessEpisode:
             Read only by an INPS regime with a requirement.
         continuous_work_days_before: Certified continuous days actually worked
             with this employer immediately before the episode, for a supplement.
+        prior_inps_days_in_year: Aggregate sickness days counted against the
+            INPS cap before the start of this episode in its calendar year,
+            when individual records are incomplete. This is a total, not in
+            addition to the dated records; those still count for comporto.
         prior_worked_days: Days of work activity of a fixed-term worker in
             the 12 months before the episode, with every employer (D.L.
             463/1983 art. 5 c. 1); ``None`` when not stated.  Read only for
@@ -216,6 +220,7 @@ class SicknessEpisode:
     continuous_work_days_before: int | None = None
     prior_normal_net_monthly_pay: Decimal | None = None
     waiting_monthly_global_addition: Decimal | None = None
+    prior_inps_days_in_year: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)

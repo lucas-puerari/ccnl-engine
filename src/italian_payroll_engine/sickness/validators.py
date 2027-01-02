@@ -145,6 +145,14 @@ def validate_episode(episode: SicknessEpisode) -> None:
         optional=True,
     )
     require_int(
+        episode.prior_inps_days_in_year,
+        f"{_OWNER}.prior_inps_days_in_year",
+        feature=_FEATURE,
+        minimum=0,
+        maximum=366,
+        optional=True,
+    )
+    require_int(
         episode.continuous_work_days_before,
         f"{_OWNER}.continuous_work_days_before",
         feature=_FEATURE,

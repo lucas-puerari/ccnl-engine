@@ -121,6 +121,8 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "paid_holiday_days": "PeriodFacts.paid_holiday_days",
     "presence_days": "PeriodFacts.presence_days",
     "cash_duty_days": "PeriodFacts.cash_duty_days",
+    "qualifying_presence_days": "PeriodFacts.qualifying_presence_days",
+    "annual_attendance": "PeriodFacts.annual_attendance",
     "service_percentage_pay": "PeriodFacts.service_percentage_pay",
     "home_work": "PeriodFacts.home_work",
     "measured_hours": "HomeWorkFacts.measured_hours",

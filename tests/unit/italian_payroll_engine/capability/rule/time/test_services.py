@@ -35,6 +35,18 @@ _CCNL = "commercio-confcommercio"
 _ABSENCE = AbsenceEvent(WEEKDAY, Decimal(4))
 
 
+def test_holiday_rest_reports_the_settlement_and_the_hourly_base_not_a_band() -> None:
+    """The delayed cash payment does not use a holiday work supplement band."""
+    event = HolidayWorkEvent(WEEKDAY, unrested_hours=Decimal(2))
+    ctx = context("sanita-privata-aiop-aris", "A1", event)
+    rules = _supplement_rules(ctx, HolidayWorkEvent)
+    assert [name.split(":")[-1] for name, _ in rules] == [
+        "work_rules.time_supplements.holiday_rest_settlement",
+        "work_rules.time_supplements.hourly_base_method",
+    ]
+    assert all(record is not None for _, record in rules)
+
+
 def test_absence_reports_the_rule_and_record() -> None:
     """An absence with a derived rate reports its CCNL clause and source."""
     ctx = context(_CCNL, "4", _ABSENCE)

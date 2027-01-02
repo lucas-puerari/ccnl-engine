@@ -101,3 +101,34 @@ def test_sanita_certified_stay() -> None:
     assert treatment.day(1, _TODAY).rate * _DAILY == Decimal(100)
     assert treatment.comporto_count(_TODAY) == 365
     assert treatment.chain_days(_TODAY) == 366
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+def test_a_prolonged_relapse_crossing_day_540_keeps_the_job_to_600() -> None:
+    """Art. 43 p. 58: 539 past days plus today's relapse reaches 540.
+
+    No additional employer sick pay after day 365: the A1 daily amount is
+    still 1,506.44 / 26 x 0, even as the job remains protected through 600.
+    """
+    first = date(2026, 3, 10)
+    last = first + timedelta(days=61)
+    past = (
+        SicknessEpisode(
+            "prior", first - timedelta(days=546), first - timedelta(days=8)
+        ),
+    )
+    long = SicknessEpisode(
+        "relapse",
+        first,
+        last,
+        relapse_of="prior",
+        serious_illness=True,
+        hospital_stays=((first, last),),
+    )
+    treatment = _treatment(_SANITA, long, past)
+    assert treatment.comporto_count(first) == 540
+    end = first + timedelta(days=60)
+    assert treatment.comporto_count(end) == 600
+    assert not treatment.day(61, end).beyond_comporto
+    assert treatment.day(61, end).rate * Decimal("57.94") == Decimal(0)
+    assert treatment.day(62, last).beyond_comporto

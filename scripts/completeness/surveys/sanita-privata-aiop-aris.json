@@ -26,7 +26,7 @@
       "clause": "Art. 58",
       "text": 0,
       "page": 88,
-      "quote": "la retribuzione mensile sarà decurtata in rapporto e nella misura della durata della prestazione lavorativa non esplicata",
+      "quote": "la retribuzione mensile sarà decurtata in rapporto e nella misura della durata della prestazione lavorativa non esplicata, facendosi riferimento ai parametri retributivi, orari e giornalieri, come innanzi",
       "requirement_ids": [
         "absence_deduction_unpaid_absence"
       ]
@@ -131,6 +131,28 @@
       ]
     },
     {
+      "id": "apprenticeship",
+      "variant": "category_a_duration",
+      "clause": "Art. 23(9)",
+      "text": 0,
+      "page": 29,
+      "quote": "12 mesi per le qualifiche inquadrate nella categoria A;",
+      "requirement_ids": [
+        "apprenticeship_category_a_duration"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "category_a_declared_extension",
+      "clause": "Art. 23(13)",
+      "text": 0,
+      "page": 30,
+      "quote": "Il periodo di apprendistato potrà essere prolungato in caso di malattia, infortunio o altra causa di sospensione involontaria del rapporto superiore a trenta giorni.",
+      "requirement_ids": [
+        "apprenticeship_category_a_declared_extension"
+      ]
+    },
+    {
       "id": "base_salary",
       "variant": "components",
       "clause": "Art. 50",
@@ -147,7 +169,7 @@
       "clause": "Art. 58",
       "text": 0,
       "page": 88,
-      "quote": "L'importo della paga oraria è determinato dividendo la paga giornaliera, come sopra calcolata, per 6, ovvero per 6,33 per coloro che effettuano l'orario di lavoro di 38 ore.",
+      "quote": "retribuzione come da relativa posizione; - retribuzione individuale di anzianità \"ad personam\"; - assegno \"ad personam\"; - indennità per mansioni superiori.",
       "requirement_ids": [
         "base_salary_daily_hourly_divisors"
       ]
@@ -615,6 +637,17 @@
       ]
     },
     {
+      "id": "coordination_allowance",
+      "variant": "assignment_at_ds_through_ds3",
+      "clause": "Art. 52, positions DS to DS3; Art. 62",
+      "text": 0,
+      "page": 85,
+      "quote": "funzioni di coordinamento ai sensi del successivo art. 62",
+      "requirement_ids": [
+        "coordination_allowance_assignment_at_ds_through_ds3"
+      ]
+    },
+    {
       "id": "death_benefit",
       "variant": "balance_of_month",
       "clause": "Art. 75",
@@ -634,6 +667,17 @@
       "quote": "multa non superiore all'importo di quattro ore della retribuzione;",
       "requirement_ids": [
         "disciplinary_deduction_fine_suspension"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "disciplinary_suspension_ten_days",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 55,
+      "quote": "sospensione dal lavoro e dalla retribuzione per un periodo non superiore a dieci giorni.",
+      "requirement_ids": [
+        "disciplinary_deduction_disciplinary_suspension_ten_days"
       ]
     },
     {
@@ -727,7 +771,7 @@
     {
       "id": "night_work",
       "variant": "ordinary_2_74_hour",
-      "clause": "Art. 61",
+      "clause": "Art. 61; Art. 22 (part time)",
       "text": 0,
       "page": 90,
       "quote": "euro 2,74 lorde per ogni ora di servizio prestato tra le 22.00 e le ore 6.00.",
@@ -738,7 +782,7 @@
     {
       "id": "on_call",
       "variant": "short_shift_10_percent",
-      "clause": "Art. 60",
+      "clause": "Art. 60; Art. 22 (part time)",
       "text": 0,
       "page": 90,
       "quote": "la predetta indennità viene corrisposta proporzionalmente alla durata stessa, maggiorata del 10%;",
@@ -749,7 +793,7 @@
     {
       "id": "on_call",
       "variant": "twelve_hours_21_69",
-      "clause": "Art. 60",
+      "clause": "Art. 60; Art. 22 (part time)",
       "text": 0,
       "page": 90,
       "quote": "Detto servizio ha durata di 12 ore e dà diritto ad un compenso di 21,69 euro lorde per ogni 12 ore;",
@@ -807,7 +851,7 @@
       "clause": "Art. 18",
       "text": 0,
       "page": 20,
-      "quote": "In tale ipotesi, le ore di lavoro settimanalmente programmate oltre le 36/38 ore non danno luogo alle maggiorazioni previste per il lavoro supplementare e straordinario.",
+      "quote": "periodi, fino a quattro mesi nell'anno, con orario di lavoro settimanale fino ad un massimo di 44 ore nella settimana",
       "requirement_ids": [
         "overtime_planned_multieweek_exemption"
       ]
@@ -1222,7 +1266,7 @@
     {
       "id": "risk_allowance",
       "variant": "radiation_1239_50_year",
-      "clause": "Art. 61",
+      "clause": "Art. 61(a)",
       "text": 0,
       "page": 90,
       "quote": "viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto.",
@@ -1250,6 +1294,28 @@
       "quote": "Posizione B1:Impiegato d'ordine a far data dal",
       "requirement_ids": [
         "seniority_b1_impiegato_cuoco_five_years"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "a1_two_years",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 73,
+      "quote": "Ente o Gruppo e con la stessa",
+      "requirement_ids": [
+        "seniority_a1_two_years"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "a2_three_years",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 73,
+      "quote": "una anzianità di tre anni di servizio nello",
+      "requirement_ids": [
+        "seniority_a2_three_years"
       ]
     },
     {
@@ -1364,6 +1430,17 @@
     },
     {
       "id": "seniority",
+      "variant": "ds1_coordinator_letter_b",
+      "clause": "Art. 52, DS1 letter b)",
+      "text": 0,
+      "page": 84,
+      "quote": "un'anzianità pari a 20 anni in tale funzione e nello stesso Ente o Gruppo;",
+      "requirement_ids": [
+        "seniority_ds1_coordinator_letter_b"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "ds2_25_years",
       "clause": "Art. 52",
       "text": 0,
@@ -1375,6 +1452,17 @@
     },
     {
       "id": "seniority",
+      "variant": "ds2_coordinator_letter_b",
+      "clause": "Art. 52, DS2 letter b)",
+      "text": 0,
+      "page": 85,
+      "quote": "un'anzianità pari 25 anni in tale funzione e nello stesso Ente o Gruppo;",
+      "requirement_ids": [
+        "seniority_ds2_coordinator_letter_b"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "ds3_30_years",
       "clause": "Art. 52",
       "text": 0,
@@ -1382,6 +1470,17 @@
       "quote": "un'anzianità pari a 30 anni nella stessa",
       "requirement_ids": [
         "seniority_ds3_30_years"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "ds3_coordinator_letter_b",
+      "clause": "Art. 52, DS3 letter b)",
+      "text": 0,
+      "page": 85,
+      "quote": "un'anzianità pari 30 anni in tale funzione e nello stesso Ente o Gruppo;",
+      "requirement_ids": [
+        "seniority_ds3_coordinator_letter_b"
       ]
     },
     {
@@ -1441,11 +1540,22 @@
     },
     {
       "id": "sickness",
+      "variant": "post_inps_episodes",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 60,
+      "quote": "o se non è indennizzata a causa del superamento dei 180 giorni nell’anno solare in caso di assenza per non più di due episodi morbosi, il datore di lavoro è tenuto ad integrare le prestazioni economiche assicurative",
+      "requirement_ids": [
+        "sickness_post_inps_episodes"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "lifesaving_full_pay",
       "clause": "Art. 43",
       "text": 0,
       "page": 59,
-      "quote": "In tali giornate il dipendente ha diritto all'intero trattamento economico previsto dall'art. 58 del presente c.c.n.l.",
+      "quote": "In tali giornate il dipendente ha diritto all'intero trattamento economico previsto dall'art. 58 del presente c.c.n.l. […] I giorni di assenza dovuti al ricovero ospedaliero, alle terapie e agli effetti collaterali delle stesse, di cui ai commi precedenti, sono debitamente certificati",
       "requirement_ids": [
         "sickness_lifesaving_full_pay"
       ]
@@ -1500,7 +1610,7 @@
       "clause": "Art. 63",
       "text": 0,
       "page": 94,
-      "quote": "Posizione DS1 - euro 428,66",
+      "quote": "Caposala, Capo ostetrica, Coord. personale infermieristico",
       "requirement_ids": [
         "specific_allowance_ds_nursing_428_66"
       ]
@@ -1508,7 +1618,7 @@
     {
       "id": "sunday_holiday",
       "variant": "holiday_half_shift_8_91",
-      "clause": "Art. 61(b)",
+      "clause": "Art. 61(b); Art. 22 (part time)",
       "text": 0,
       "page": 91,
       "quote": "8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore.",
@@ -1519,7 +1629,7 @@
     {
       "id": "sunday_holiday",
       "variant": "holiday_over_half_shift_17_82",
-      "clause": "Art. 61(b)",
+      "clause": "Art. 61(b); Art. 22 (part time)",
       "text": 0,
       "page": 90,
       "quote": "un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno",
@@ -1533,15 +1643,26 @@
       "clause": "Art. 31",
       "text": 0,
       "page": 42,
-      "quote": "Qualora l'organizzazione del lavoro non consenta la fruizione del riposo entro l'indicato termine, sarà corrisposta la paga oraria di cui all'art. 58 per le ore effettivamente prestate in occasione delle predette festività",
+      "quote": "entro quattro mesi dalla data della festività infrasettimanale non fruita […] sarà corrisposta la paga oraria di cui all’art. 58 per le ore effettivamente prestate",
       "requirement_ids": [
         "sunday_holiday_holiday_rest_or_pay"
       ]
     },
     {
       "id": "sunday_holiday",
+      "variant": "weekly_rest_coincidence",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 42,
+      "quote": "il lavoratore ha diritto di fruire di un ulteriore giorno di riposo",
+      "requirement_ids": [
+        "sunday_holiday_weekly_rest_coincidence"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
       "variant": "sunday_shift",
-      "clause": "Art. 30",
+      "clause": "Art. 30; Art. 22 (part time)",
       "text": 0,
       "page": 41,
       "quote": "questa verrà considerata come una normale giornata di lavoro e la relativa retribuzione non subirà alcuna maggiorazione, ad eccezione della corresponsione dell'indennità festiva.",
@@ -1734,6 +1855,17 @@
       "quote": "euro 16,42 per ogni pasto;",
       "requirement_ids": [
         "travel_allowance_rehab_center_meals_lodging"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "reparatory_2020",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 87,
+      "quote": "la prima, di valore pari al 55%, con la retribuzione di competenza del mese di luglio 2020;",
+      "requirement_ids": [
+        "una_tantum_2020_reparatory"
       ]
     },
     {
@@ -2042,6 +2174,193 @@
       "quote": "In tali giornate il dipendente ha diritto all'intero trattamento economico",
       "requirement_ids": [
         "sickness_certified_therapy_days"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "assistant_cook",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 73,
+      "quote": "Posizione A2:Aiuto cuoco, Ausiliario",
+      "requirement_ids": [
+        "worker_category_assistant_cook"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "category_b2_other_profiles",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 76,
+      "quote": "motoria in acqua, Operaio impiantista.",
+      "requirement_ids": [
+        "worker_category_category_b2_other_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "qualified_technical_assistant",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 78,
+      "quote": "Assistente tecnico dotato di titolo specifico",
+      "requirement_ids": [
+        "worker_category_qualified_technical_assistant"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "chaplain",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 79,
+      "quote": "socio-sanitario); assistente sociale, cappellano.",
+      "requirement_ids": [
+        "worker_category_chaplain"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "administrative_associate",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 80,
+      "quote": "Collaboratore amministrativo (già",
+      "requirement_ids": [
+        "worker_category_administrative_associate"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "technical_professional_associate",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 80,
+      "quote": "Collaboratore tecnico-professionale",
+      "requirement_ids": [
+        "worker_category_technical_professional_associate"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "d4_electronic_systems_analyst",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 84,
+      "quote": "p.l.; Analista di sistemi elettronici.",
+      "requirement_ids": [
+        "worker_category_d4_electronic_systems_analyst"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "ds_initial_profiles",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 84,
+      "quote": "Capo-ostetrica e di Direttore dei Corsi.",
+      "requirement_ids": [
+        "worker_category_ds_initial_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "e_scientific_assistants",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 86,
+      "quote": "Assistente: biologo, chimico, fisico,",
+      "requirement_ids": [
+        "worker_category_e_scientific_assistants"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "e1_scientific_coadjutors",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 86,
+      "quote": "Coadiutore: biologo, chimico, fisico,",
+      "requirement_ids": [
+        "worker_category_e1_scientific_coadjutors"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "e1_deputy_administrative_director",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 86,
+      "quote": "letto, Vicedirettore amministrativo di",
+      "requirement_ids": [
+        "worker_category_e1_deputy_administrative_director"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "ordinary_effective_date",
+      "clause": "Art. 4",
+      "text": 0,
+      "page": 2,
+      "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula",
+      "requirement_ids": [
+        "overtime_ordinary_effective_date"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "teacher_and_educator_start_month",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 78,
+      "quote": "- dal mese successivo alla data di",
+      "requirement_ids": [
+        "seniority_teacher_and_educator_start_month"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "initial_qualifications",
+      "clause": "Arts. 23 and 52",
+      "text": 0,
+      "page": 27,
+      "quote": "L'apprendistato professionalizzante è ammesso per tutte le qualifiche e mansioni comprese nelle",
+      "requirement_ids": [
+        "apprenticeship_initial_qualifications"
+      ]
+    },
+    {
+      "id": "personal_allowance",
+      "variant": "legacy_personal_award_unlisted_grade",
+      "clause": "Art. 51 and Tabella 2",
+      "text": 0,
+      "page": 105,
+      "quote": "C4            D3              39,77",
+      "requirement_ids": [
+        "personal_allowance_legacy_personal_award_unlisted_grade"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "part_time_presence_award",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 24,
+      "quote": "Il trattamento economico, ivi compresi i trattamenti accessori, gli automatismi di carriera ed ogni indennità a qualsiasi titolo erogata, viene determinato riproporzionando la retribuzione complessiva",
+      "requirement_ids": [
+        "bonus_pdr_part_time_presence_award"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "part_time_daily_allowances",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 24,
+      "quote": "In caso di tempo parziale verticale con prestazione piena, tutte le indennità di turno e di presenza vengono corrisposte in misura integrale per l'intera giornata di lavoro.",
+      "requirement_ids": [
+        "shift_allowance_part_time_daily_allowances"
       ]
     }
   ],
