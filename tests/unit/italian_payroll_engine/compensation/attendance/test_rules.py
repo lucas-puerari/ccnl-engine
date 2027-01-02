@@ -6,7 +6,10 @@ from datetime import date
 
 import pytest
 
-from italian_payroll_engine.compensation.attendance.rules import leaver_year
+from italian_payroll_engine.compensation.attendance.rules import (
+    active_days,
+    leaver_year,
+)
 from italian_payroll_engine.inputs import EmploymentPeriod
 
 _LONG = date(2020, 7, 1)
@@ -41,3 +44,13 @@ def test_a_year_that_starts_in_january() -> None:
     """In January the year just ended is the whole calendar year before."""
     period = EmploymentPeriod(_LONG, date(2026, 1, 15))
     assert leaver_year(period, date(2026, 1, 15), 1) == (date(2025, 1, 1), 365)
+
+
+def test_days_of_the_active_months() -> None:
+    """From 30 June: one day of June, then the days of July and August."""
+    first = date(2026, 6, 30)
+    assert active_days(first, 40, None) == 40
+    assert active_days(first, 40, frozenset({6})) == 1
+    assert active_days(first, 40, frozenset({7})) == 31
+    assert active_days(first, 40, frozenset({6, 8})) == 9
+    assert active_days(first, 0, frozenset({6})) == 0

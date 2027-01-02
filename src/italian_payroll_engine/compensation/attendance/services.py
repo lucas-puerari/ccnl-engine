@@ -8,12 +8,18 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.attendance.models import AnnualAttendance
-from italian_payroll_engine.compensation.attendance.rules import leaver_year
+from italian_payroll_engine.compensation.attendance.rules import (
+    active_days,
+    leaver_year,
+)
 from italian_payroll_engine.compensation.holiday_bonus.services import (
     HolidayBonusSettlement,
     pays_month,
 )
-from italian_payroll_engine.compensation.presence.part_time.rules import presence_shares
+from italian_payroll_engine.compensation.presence.part_time.rules import (
+    presence_shares,
+    week_share,
+)
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -65,30 +71,45 @@ class _ExitAward:
     source: SourceLocation | None
     first: date
     elapsed: int
-    limit: Decimal
+    limit: int
     days: AnnualAttendance | None
 
 
 def _exit_days(
-    ctx: RunContext, clause: AttendanceAward, elapsed: int, share: Decimal
+    ctx: RunContext, clause: AttendanceAward, limit: int
 ) -> AnnualAttendance | None:
     """Return the days of presence of the award year due at the exit.
 
     A year too short to earn anything needs no count.  A plan repeats its
-    default facts on every run, so a count above the contracted share of the
-    days elapsed is that of the award already paid in its month: it is not
-    used, and the award is never paid twice on the same days.
+    default facts on every run: a count above ``limit`` is that of the award
+    already paid in its month, and it is not paid again.
 
     Returns:
         The days, or ``None`` when unstated or of another award year.
     """
-    every_day = AnnualAttendance(worked_days=elapsed, protected_days=0)
-    if not clause.amount(every_day, share):
+    parameters = ctx.contract.ccnl.parameters
+    share, _ = presence_shares(parameters.presence_part_time_proration, ctx.request)
+    most = AnnualAttendance(worked_days=limit, protected_days=0)
+    if not clause.amount(most, share):
         return AnnualAttendance(worked_days=0, protected_days=0)
     days = ctx.request.annual_attendance
-    if days is None or days.worked_days + days.protected_days > elapsed * share:
+    if days is None or days.worked_days + days.protected_days > limit:
         return None
     return days
+
+
+def _day_limit(ctx: RunContext, first: date, elapsed: int) -> int:
+    """Return the most days of presence the award year due at the exit can hold.
+
+    Returns:
+        Its calendar days in the active months, at the share of the week the
+        roster works where the agreement prorates the days of presence.
+    """
+    if not ctx.contract.ccnl.parameters.presence_part_time_proration:
+        return elapsed
+    pattern = ctx.request.work_pattern
+    months = None if pattern is None else pattern.months
+    return int(active_days(first, elapsed, months) * week_share(ctx.request))
 
 
 def _exit_due(ctx: RunContext) -> _ExitAward | None:
@@ -110,16 +131,14 @@ def _exit_due(ctx: RunContext) -> _ExitAward | None:
     ):
         return None
     first, elapsed = leaver_year(period, ended, clause.pay_month)
-    share, _ = presence_shares(
-        ctx.contract.ccnl.parameters.presence_part_time_proration, ctx.request
-    )
+    limit = _day_limit(ctx, first, elapsed)
     return _ExitAward(
         clause=clause,
         source=clause.at_exit.location,
         first=first,
         elapsed=elapsed,
-        limit=elapsed * share,
-        days=_exit_days(ctx, clause, elapsed, share),
+        limit=limit,
+        days=_exit_days(ctx, clause, limit),
     )
 
 
@@ -139,7 +158,7 @@ def _exit_notice(award: _ExitAward) -> tuple[CalculationIssue, ...]:
                 "the last pay holds no attendance award: state in "
                 "PeriodFacts.annual_attendance the actual and protected days "
                 f"from {award.first} to {last}; a count above "
-                f"{award.limit.normalize():f} is taken as that of another year"
+                f"{award.limit} is taken as that of another year"
             ),
             status=CalculationStatus.PROVISIONAL,
             source=award.source,

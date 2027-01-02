@@ -8,7 +8,23 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 
-__all__ = ["leaver_year"]
+__all__ = ["active_days", "leaver_year"]
+
+
+def active_days(first: date, days: int, months: frozenset[int] | None) -> int:
+    """Count the calendar days from ``first`` that fall in the active months.
+
+    Args:
+        first: The first day.
+        days: How many days follow one another from it.
+        months: Months of the year worked; ``None`` for all.
+
+    Returns:
+        The days in those months.
+    """
+    if months is None:
+        return days
+    return sum((first + timedelta(days=n)).month in months for n in range(days))
 
 
 def leaver_year(

@@ -183,13 +183,47 @@ def test_a_hire_in_the_award_month_owes_no_year() -> None:
 
 
 def test_a_count_of_another_year_is_not_paid_twice() -> None:
-    """Facts repeated by a plan: 258 and 129 days were paid in July."""
-    full = _context(date(2026, 11, 30), 258)
-    assert not attendance_issue(full)
-    assert not attendance_award(full).items
-    half = _context(date(2026, 11, 30), 129, vertical=True)
-    assert _codes(half) == [_UNSTATED]
-    assert not attendance_award(half).items
+    """Facts repeated by a plan: 258 and 129 days were paid in July.
+
+    Until 30 November no count can earn, so nothing is to be stated.
+    """
+    for days, vertical in ((258, False), (129, True), (None, True)):
+        ctx = _context(date(2026, 11, 30), days, vertical=vertical)
+        assert not attendance_issue(ctx)
+        assert not attendance_award(ctx).items
+
+
+@pytest.mark.parametrize(
+    ("days", "gross", "codes"),
+    [
+        (114, 0, []),
+        (115, 15, []),
+        (129, 225, []),
+        (184, 300, []),
+        (185, 0, [_UNSTATED]),
+        (None, 0, [_UNSTATED]),
+    ],
+)
+def test_a_season_from_july_to_december_earns_its_award(
+    days: int | None, gross: int, codes: list[str]
+) -> None:
+    """Six active months halve the thresholds, not the 184 days worked in."""
+    ctx = _context(date(2026, 12, 31), days)
+    pattern = WorkPattern(None, frozenset(range(7, 13)))
+    ctx = replace(ctx, request=replace(ctx.request, work_pattern=pattern))
+    assert attendance_award(ctx).amount == Decimal(gross)
+    assert _codes(ctx) == codes
+
+
+def test_an_agreement_without_proration_counts_every_day() -> None:
+    """The thresholds and the limit are then those of full time."""
+    ctx = _context(days=258, vertical=True)
+    parameters = ctx.contract.ccnl.parameters.model_copy(
+        update={"presence_part_time_proration": False}
+    )
+    ccnl = ctx.contract.ccnl.model_copy(update={"parameters": parameters})
+    ctx = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+    assert attendance_award(ctx).amount == Decimal(450)
 
 
 @pytest.mark.parametrize(
