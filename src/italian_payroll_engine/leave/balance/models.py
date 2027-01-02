@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from decimal import Decimal
-from typing import final
+from typing import TYPE_CHECKING, final
 
 from italian_payroll_engine.amount.policies import in_engine_context
 from italian_payroll_engine.collection.validators import items_of_type, tuple_of
@@ -34,9 +34,13 @@ from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
+    require_date,
     require_decimal,
     require_int,
 )
+
+if TYPE_CHECKING:
+    from datetime import date
 
 __all__ = ["LeaveAccount", "LeaveBalance"]
 
@@ -210,6 +214,8 @@ class LeaveAccount:
             which a CCNL may withhold as they are taken (Autoscuole art. 23 D
             c. 5); ``None`` when not known, or after a run of a CCNL without
             the clause, which needs no such part.
+        weekly_absent_days: Recorded non-work dates still relevant to a worked
+            week that closes after this run; empty without such a credit.
 
     Raises:
         InvalidInputError: When a balance is not a :class:`LeaveBalance`,
@@ -219,6 +225,7 @@ class LeaveAccount:
     balances: tuple[LeaveBalance, ...] = ()
     known: bool = True
     insurer_ferie: Decimal | None = _ZERO
+    weekly_absent_days: tuple[date, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "LeaveAccount.balances"
@@ -237,6 +244,8 @@ class LeaveAccount:
             raise InvalidInputError(msg, field=path, feature=_FEATURE)
         object.__setattr__(self, "balances", balances)
         require_bool(self.known, "LeaveAccount.known", feature=_FEATURE)
+        for day in self.weekly_absent_days:
+            require_date(day, "LeaveAccount.weekly_absent_days", feature=_FEATURE)
         require_decimal(
             self.insurer_ferie,
             "LeaveAccount.insurer_ferie",

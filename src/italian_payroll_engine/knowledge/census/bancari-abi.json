@@ -4876,9 +4876,20 @@
       "calculation": "working_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_weekly_credit"
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_weekly_credit",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_whole_week_absence_in_the_run",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_week_end_absence_and_exit",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_exit_closes_the_final_partial_week_once",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_half_time_weekly_credit_and_quadro_exclusion",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_full_day_permits_remove_one_april_week",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_ferie_crossing_month_end_removes_the_week_once",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_no_weekly_credit_without_work_in_april[sickness]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_no_weekly_credit_without_work_in_april[maternity]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_no_weekly_credit_without_work_in_april[injury]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_no_weekly_credit_without_work_in_april[parental]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py::test_no_weekly_credit_without_work_in_april[ferie]"
       ],
-      "remediation": "Art. 3 c. 2, pp. 11-12: employer-certified reassigned complementary staff earn 2.5 ROL hours per week worked, in addition to the ordinary 7.4 annual hours; four weeks add 10 hours (EUR 133.82 at 3A1)."
+      "remediation": "Art. 3 c. 2, pp. 11-12: employer-certified reassigned complementary staff earn 2.5 ROL hours per week worked, in addition to the ordinary 7.4 annual hours; four weeks add 10 hours (EUR 133.82 at 3A1). Count a week only if at least one scheduled day was actually worked, even in part. Whole-day sickness, injury, maternity, parental leave, ferie and permits do not count as work; spread ferie over scheduled working days from the stated start. Sunday assigns the week to its month, except that a worked final partial week belongs to the exit month. The preceding run carries known absences into the next month; a standalone run cannot infer unstated prior-month absences. DECLARED READINGS: prorate weekly hours at the same contractual-to-full-time ratio as annual ROL (D.Lgs. 81/2015 art. 7 c. 2). Quadri have flexible, self-managed time rather than fixed weekly hours to reduce (art. 96 c. 2 and clarification c. 1, signed pp. 230-231), so this weekly credit is not due."
     },
     {
       "id": "working_time_data_centre_shift_break",

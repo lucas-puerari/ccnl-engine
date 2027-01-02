@@ -106,30 +106,55 @@ def worked_weeks(
     period: EmploymentPeriod | None,
     absent: frozenset[date],
     weekday_hours: tuple[Decimal, ...],
+    *,
+    close_on_exit: bool = False,
+    include_sunday: bool = False,
 ) -> int:
     """Count weeks ending this month with at least one worked scheduled day.
 
     Returns:
         The number of Sunday-ending weeks with a scheduled day in employment
         not wholly absent; dates in a preceding month belong to the week
-        ending here. A day worked in part still counts.
+        ending here. With ``close_on_exit`` the last partial week belongs
+        to the exit month. With ``include_sunday`` a scheduled Sunday can
+        count. A day worked in part still counts.
     """
+    first = date(year, month, 1)
     last = date(year, month, calendar.monthrange(year, month)[1])
-    end = date(year, month, 1)
+    exit_day = None if period is None or not close_on_exit else period.ended_on
+    if exit_day is not None and exit_day < first:
+        return 0
+    end = first + timedelta(days=_SUNDAY - first.weekday())
     count = 0
-    while end <= last:
-        if end.weekday() == _SUNDAY:
-            count += any(
-                weekday_hours[(day := end - timedelta(days=offset)).weekday()] > 0
-                and (period is None or period.started_on <= day)
-                and (
-                    period is None or period.ended_on is None or day <= period.ended_on
-                )
-                and day not in absent
-                for offset in range(1, 7)
-            )
-        end += timedelta(days=1)
+    while end <= last or (exit_day is not None and first <= exit_day <= last < end):
+        last_workday = end if include_sunday else end - timedelta(days=1)
+        count += _week_worked(
+            end - timedelta(days=6), last_workday, period, absent, weekday_hours
+        )
+        if exit_day is not None and exit_day <= end:
+            break
+        end += timedelta(days=7)
     return count
+
+
+def _week_worked(
+    first: date,
+    last: date,
+    period: EmploymentPeriod | None,
+    absent: frozenset[date],
+    weekday_hours: tuple[Decimal, ...],
+) -> bool:
+    """Check the days under contract in this week.
+
+    Returns:
+        Whether a scheduled day was worked at least in part.
+    """
+    if period is not None:
+        first = max(first, period.started_on)
+        if period.ended_on is not None:
+            last = min(last, period.ended_on)
+    days = (first + timedelta(days=offset) for offset in range((last - first).days + 1))
+    return any(weekday_hours[day.weekday()] > 0 and day not in absent for day in days)
 
 
 def ferie_month_service(facts: AccrualFacts, *, whole_absence: bool) -> MonthService:
@@ -279,7 +304,10 @@ def _weekly_permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, b
         return _ZERO, False
     if weekly.role not in facts.roles:
         return _ZERO, True
-    return weekly.hours * Decimal(facts.worked_weeks) * _TWELVE, True
+    ratio = facts.part_time_ratio if weekly.prorate else None
+    return weekly.hours * Decimal(facts.worked_weeks) * _TWELVE * (
+        Decimal(1) if ratio is None else ratio
+    ), True
 
 
 def _abolished_credit(
@@ -386,4 +414,6 @@ def accrue_month(
             else None,
             ferie_ratio=facts.hours_ratio if bucket is LeaveBucket.FERIE else None,
         )
+    if account.weekly_absent_days != facts.weekly_absent_days:
+        return replace(account, weekly_absent_days=facts.weekly_absent_days)
     return account

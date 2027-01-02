@@ -146,6 +146,7 @@ class AccrualFacts:
     hours_ratio: Decimal | None = None
     vertical_week_ratio: Decimal | None = None
     worked_weeks: int = 0
+    weekly_absent_days: tuple[date, ...] = ()
     sick_twelfths: Decimal = Decimal(0)
 
     @property

@@ -19568,7 +19568,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "302638932509e95e98f8c4e75647173364748b9a982197a023c736e624b75735",
+    "source_hash": "7f33bbdc2c893bd9e546fdfb063b6b2366fd525868e06b6295a0aad1737213ec",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21590,6 +21590,7 @@
           "worked_week_hours": {
             "role": "complementary_reassigned",
             "hours": "2.5",
+            "prorate": true,
             "provenance": {
               "status": "verified",
               "location": {
@@ -26064,6 +26065,7 @@
             "worked_week_hours": {
               "role": "complementary_reassigned",
               "hours": "2.5",
+              "prorate": true,
               "provenance": {
                 "status": "verified",
                 "location": {

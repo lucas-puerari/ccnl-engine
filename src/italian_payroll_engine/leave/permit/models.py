@@ -70,6 +70,7 @@ class WorkedWeekHours(BaseModel):
     Attributes:
         role: Employer-stated assignment required for the weekly credit.
         hours: Permit hours earned for each week with at least one worked day.
+        prorate: Scale the weekly hours by the same part-time ratio as annual hours.
         provenance: Signed source of the weekly credit.
     """
 
@@ -77,6 +78,7 @@ class WorkedWeekHours(BaseModel):
 
     role: str = Field(min_length=1)
     hours: Decimal = Field(gt=_ZERO)
+    prorate: bool = False
     provenance: RuleProvenance | None = None
 
 
