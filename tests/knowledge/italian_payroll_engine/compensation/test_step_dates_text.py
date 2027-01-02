@@ -1,5 +1,7 @@
 """Contractual boundaries for the first payment of a seniority increment."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -30,11 +32,17 @@ def _line(
     hired: date,
     year: int,
     month: int,
-    kind: type[BaseSalaryEarning] | type[SeniorityEarning] = SeniorityEarning,
+    kind: type[BaseSalaryEarning | SeniorityEarning] = SeniorityEarning,
     *,
     category: WorkerCategory | None = None,
     subsector: str | None = None,
+    legacy: bool | None = None,
 ) -> Decimal:
+    """Return the monthly line to compare with the contract's calculation.
+
+    Returns:
+        The amount of the selected earnings kind, or zero if none is paid.
+    """
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year, month),
@@ -49,7 +57,11 @@ def _line(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
-            employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
+            employer=EmployerProfile(
+                headcount=Headcount(20),
+                subsector=subsector,
+                legacy_section_applicable=legacy,
+            ),
         )
     )
     return sum(
@@ -59,6 +71,11 @@ def _line(
 
 
 def _scatti(slug: str, level: str, hired: date, year: int, month: int) -> Decimal:
+    """Return the applicable increment for the ordinary schedule.
+
+    Returns:
+        The seniority line of the payslip.
+    """
     return _line(slug, level, hired, year, month)
 
 
@@ -136,6 +153,36 @@ def test_igiene_art_30(
     assert _scatti("igiene-ambientale-utilitalia", "D2", hired, year, month) == Decimal(
         amount
     )
+
+
+@pytest.mark.census("igiene-ambientale-utilitalia")
+@pytest.mark.parametrize(
+    ("legacy", "year", "month", "amount"),
+    [
+        (True, 2026, 6, "7.62"),
+        (True, 2026, 7, "22.86"),
+        (True, 2026, 12, "22.86"),
+        (True, 2027, 1, "22.86"),
+        (False, 2027, 1, "25.40"),
+        (False, 2026, 7, "10.16"),
+        (None, 2026, 7, "10.16"),
+    ],
+)
+def test_igiene_art_30_uses_the_employers_july_cycle(
+    legacy: bool | None, year: int, month: int, amount: str
+) -> None:
+    """D2 at 15.24: 18/36 in July 2023, increasing to 54/36 in July 2026.
+
+    The ordinary employers pay 24/36 from January 2024 and 60/36 from 2027.
+    """
+    assert _line(
+        "igiene-ambientale-utilitalia",
+        "D2",
+        date(2022, 1, 1),
+        year,
+        month,
+        legacy=legacy,
+    ) == Decimal(amount)
 
 
 @pytest.mark.parametrize(

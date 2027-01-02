@@ -4899,12 +4899,16 @@
         "document_id": "igiene-ambientale-consolidato-2026",
         "section": "Art. 30 nota a verbale"
       },
-      "discriminant": "former_2016_july_triennia",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 30 nota a verbale); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "discriminant": "EmployerProfile.legacy_section_applicable",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments.legacy_cycle",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for seniority_former_2016_july_triennia. Prior 2016 CCNL cohort accrues increases on July 1 every three years."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[True-2026-6-7.62]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[True-2026-7-22.86]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[False-2026-7-10.16]"
+      ],
+      "remediation": "Art. 30 nota a verbale (PDF p. 100): '1º luglio 2023; 1º luglio 2026; 1º luglio 2029'. State the legacy employer fact for the 6 December 2016 CCNL or the 22 October 2018 harmonisation agreement, not the 10 July 2016 notice regime. Without it, the January cycle applies."
     },
     {
       "id": "seniority_grade_change_carryover",

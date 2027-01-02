@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 49 su 526 |
+| **Clausole con risposta** | 50 su 526 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -148,7 +148,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Tutela della retribuzione | Art. 15 dichiarazione 2 | non ancora calcolata |
     | Tutela della retribuzione | Art. 34 A comma 3 | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 25 clausole, 8 calcolate"
+??? note "Scatti e premi di anzianità: 25 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Appendice A Art. 8 | non ancora calcolata |
@@ -167,7 +167,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Scatti di anzianità | Art. 30 comma 4 | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 30 comma 6 | non ancora calcolata |
     | Scatti di anzianità | Art. 30 comma 8 | non ancora calcolata |
-    | Scatti di anzianità | Art. 30 nota a verbale | non ancora calcolata |
+    | Scatti di anzianità | Art. 30 nota a verbale | calcolata |
     | Scatti di anzianità | Art. 34 | non ancora calcolata |
     | Scatti di anzianità | Art. 34 C | non ancora calcolata |
     | Scatti di anzianità | Art. 6 c. 11 | non ancora calcolata |

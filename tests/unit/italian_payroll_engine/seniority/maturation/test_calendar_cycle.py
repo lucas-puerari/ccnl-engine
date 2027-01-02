@@ -1,5 +1,7 @@
 """Fixed January anniversaries, first fractional awards and their caps."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Literal
@@ -7,11 +9,13 @@ from typing import Literal
 import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.seniority.maturation.models import JanuaryCycle
 from italian_payroll_engine.seniority.maturation.rules import (
     cycle_paid_months,
     next_january_months,
+    with_legacy_cycle,
 )
 from italian_payroll_engine.seniority.models import SeniorityIncrements
 from italian_payroll_engine.seniority.rules import (
@@ -52,6 +56,65 @@ def test_only_completed_fixed_cycles_release_service(
         )
         == expected
     )
+
+
+@pytest.mark.parametrize(
+    ("pay", "expected"),
+    [
+        (date(2023, 6, 30), 0),
+        (date(2023, 7, 1), 18),
+        (date(2026, 6, 30), 18),
+        (date(2026, 7, 1), 54),
+        (date(2029, 6, 30), 54),
+        (date(2029, 7, 1), 90),
+    ],
+)
+def test_fixed_july_cycle(pay: date, expected: int) -> None:
+    """The cycle releases the accumulated triennium only as July begins."""
+    cycle = JanuaryCycle(anchor_year=2023, anchor_month=7)
+    fact = SeniorityFact.since(date(2022, 1, 1), SenioritySource.EMPLOYER_RECORDS)
+    ordinary = fact.months_in_month(pay.year, pay.month)
+    assert (
+        next_january_months(fact, pay, ordinary, cycle=cycle, cadence_months=36)
+        == expected
+    )
+
+
+@pytest.mark.parametrize(("day", "expected"), [(17, 24), (18, 23)])
+def test_july_cycle_keeps_the_partial_hire_month_rule(day: int, expected: int) -> None:
+    """Fifteen days in July count; fourteen do not."""
+    cycle = JanuaryCycle(anchor_year=2023, anchor_month=7)
+    fact = SeniorityFact.since(date(2024, 7, day), SenioritySource.EMPLOYER_RECORDS)
+    pay = date(2026, 7, 1)
+    assert (
+        next_january_months(fact, pay, 23, cycle=cycle, cadence_months=36) == expected
+    )
+
+
+@pytest.mark.parametrize("legacy", [False, None, True])
+def test_only_an_explicit_legacy_fact_switches_the_configured_cycle(
+    legacy: bool | None,
+) -> None:
+    """The ordinary January cadence and rates remain intact without the fact."""
+    ccnl = load_ccnl("igiene-ambientale-utilitalia")
+    effective = with_legacy_cycle(ccnl, legacy)
+    rules = effective.parameters.seniority_increments
+    if legacy is True:
+        assert rules.january_cycle == JanuaryCycle(anchor_year=2023, anchor_month=7)
+        assert rules.cadence_months == 36
+        assert (
+            rules.amount_by_level
+            == ccnl.parameters.seniority_increments.amount_by_level
+        )
+    else:
+        assert effective is ccnl
+        assert rules.january_cycle == _CYCLE
+
+
+def test_an_unconfigured_schedule_does_not_read_the_legacy_fact() -> None:
+    """The field can apply to an unrelated rule without altering this cycle."""
+    ccnl = load_ccnl("farmacie-municipalizzate-assofarm")
+    assert with_legacy_cycle(ccnl, True) is ccnl
 
 
 @pytest.mark.parametrize(
@@ -113,9 +176,11 @@ def test_prorated_award_and_ceiling(
 @pytest.mark.parametrize(
     ("effective_from", "cadence"), [(None, 24), ("next_january", 23)]
 )
+@pytest.mark.parametrize("legacy", [False, True])
 def test_calendar_cycle_needs_january_and_whole_years(
     effective_from: Literal["next_january"] | None,
     cadence: int,
+    legacy: bool,
 ) -> None:
     """The cycle extends the January mode and cannot divide a year."""
     with pytest.raises(ValueError, match="whole years"):
@@ -124,8 +189,21 @@ def test_calendar_cycle_needs_january_and_whole_years(
             maximum_count=0,
             amount_by_level={},
             effective_from=effective_from,
-            january_cycle=_CYCLE,
+            january_cycle=None if legacy else _CYCLE,
+            legacy_cycle=_CYCLE if legacy else None,
         )
+
+
+@pytest.mark.parametrize(
+    ("month", "valid"), [(0, False), (1, True), (12, True), (13, False)]
+)
+def test_cycle_month_is_on_the_calendar(month: int, valid: bool) -> None:
+    """The boundary month is inclusive from January to December."""
+    if valid:
+        assert JanuaryCycle(anchor_year=2023, anchor_month=month).anchor_month == month
+    else:
+        with pytest.raises(ValueError, match="anchor_month"):
+            JanuaryCycle(anchor_year=2023, anchor_month=month)
 
 
 def test_no_fraction_survives_a_zero_cap() -> None:
