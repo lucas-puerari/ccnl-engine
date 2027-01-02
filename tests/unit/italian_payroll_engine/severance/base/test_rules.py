@@ -84,7 +84,7 @@ def test_a_list_that_only_names_the_sundays() -> None:
 def test_the_list_of_a_cohort_sets_its_supplements_and_notice() -> None:
     """The staff of 30 April 2008: premiums and notice in the base."""
     work = present(_LISTED.work_rules)
-    own = present(work.hire_cohorts[0].tfr_base)
+    own = present(work.hire_cohorts[-1].tfr_base)
     changed = work.model_copy(update=with_cohort_base(work, own))
     assert changed.tfr_base is own
     assert present(changed.supplement_tfr).premiums is SupplementTfr.INCLUDED
@@ -96,6 +96,6 @@ def test_the_list_of_a_cohort_sets_its_supplements_and_notice() -> None:
 def test_a_cohort_without_notice_rules() -> None:
     """Nothing to change in rules the agreement does not have."""
     work = present(_LISTED.work_rules)
-    own = present(work.hire_cohorts[0].tfr_base)
+    own = present(work.hire_cohorts[-1].tfr_base)
     bare = work.model_copy(update={"notice": None})
     assert with_cohort_base(bare, own)["notice"] is None
