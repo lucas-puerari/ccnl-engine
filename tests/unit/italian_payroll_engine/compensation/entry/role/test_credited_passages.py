@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -22,6 +24,9 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.compensation.entry.models import RoleTransition
 
 _CCNL = load_ccnl("sanita-privata-aiop-aris")
 _D = _CCNL.level_by_code("D")
@@ -65,12 +70,45 @@ def test_select_the_highest_earned_passage_without_accrued_scatti() -> None:
     assert _credited_level(_D, _worker(300, apprentice=True), _DAY, _STEPS) is _D
 
 
-def test_distinguish_missing_service_and_conflicting_qualifications() -> None:
+@pytest.mark.parametrize(
+    ("months", "roles", "field", "message"),
+    [
+        (
+            None,
+            _STEPS,
+            "Employment.seniority.career_months",
+            "the role passage needs qualifying career months in the employer records",
+        ),
+        (
+            300,
+            list(_D.role_transitions),
+            "Employment.roles",
+            "multiple career passages",
+        ),
+    ],
+    ids=["unknown-service", "two-clocks"],
+)
+def test_distinguish_missing_service_and_conflicting_qualifications(
+    months: int | None, roles: list[RoleTransition], field: str, message: str
+) -> None:
     """Do not substitute overall seniority or choose between two career clocks."""
-    with pytest.raises(InvalidInputError, match="needs qualifying career months"):
-        _credited_level(_D, _worker(None), _DAY, _STEPS)
-    with pytest.raises(InvalidInputError, match="multiple career passages"):
-        _credited_level(_D, _worker(300), _DAY, list(_D.role_transitions))
+    with pytest.raises(InvalidInputError) as error:
+        _credited_level(_D, _worker(months), _DAY, roles)
+    assert message in str(error.value)
+    assert error.value.field == field
+    assert error.value.feature == "base_salary"
+
+
+def test_service_is_counted_to_the_end_of_the_previous_month() -> None:
+    """A month completing on 1 March does not count for the March run."""
+    worker = _worker(179)
+    assert worker.seniority is not None
+    worker = replace(
+        worker, seniority=replace(worker.seniority, as_of=date(2026, 2, 1))
+    )
+    assert _credited_level(_D, worker, _DAY, _STEPS) is _D
+    april = _credited_level(_D, worker, date(2026, 4, 1), _STEPS)
+    assert april.transition_to == "D1"
 
 
 @pytest.mark.parametrize(

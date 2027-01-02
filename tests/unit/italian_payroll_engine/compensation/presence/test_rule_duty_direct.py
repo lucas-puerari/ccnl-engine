@@ -119,11 +119,29 @@ def test_declared_fractions_do_not_fall_back_to_ordinary_attendance() -> None:
         )
 
 
-@pytest.mark.parametrize("value", [("code",), {"code": Decimal("31.01")}, {"code": -1}])
-def test_qualifying_days_reject_invalid_facts(value: object) -> None:
+@pytest.mark.parametrize(
+    ("value", "field", "message"),
+    [
+        (
+            ("code",),
+            "",
+            "a mapping of allowance codes to qualifying days; got ('code',)",
+        ),
+        ({1: Decimal(1)}, "", "a str; got 1"),
+        ({"code": Decimal("31.01")}, ".code", "a finite Decimal >= 0 and <= 31"),
+        ({"code": Decimal("-0.01")}, ".code", "a finite Decimal >= 0 and <= 31"),
+        ({"code": 1}, ".code", "a finite Decimal >= 0 and <= 31"),
+    ],
+)
+def test_qualifying_days_reject_invalid_facts(
+    value: object, field: str, message: str
+) -> None:
     """An invalid mapping or day quantity is not taken as zero attendance."""
-    with pytest.raises(InvalidInputError, match="qualifying_presence_days"):
+    with pytest.raises(InvalidInputError) as error:
         validate_qualifying_days(value, owner="PeriodFacts")
+    assert error.value.field == f"PeriodFacts.qualifying_presence_days{field}"
+    assert error.value.feature == "presence_allowances"
+    assert str(error.value).startswith(f"{error.value.field} must be {message}")
 
 
 def test_qualifying_days_accept_unknown_and_certified_fractions() -> None:

@@ -6,6 +6,7 @@ from calendar import monthrange
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -14,10 +15,12 @@ from italian_payroll_engine.balance.serializers import (
     period_state_from_json,
     period_state_to_json,
 )
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.period.inputs import (
     EmploymentPeriod,
     TerminationCause,
 )
+from italian_payroll_engine.event.total.handlers import _EventTotals
 from italian_payroll_engine.events import AbsenceEvent, TerminationTFREvent
 from italian_payroll_engine.inputs import Weekday, WeeklyHours
 from italian_payroll_engine.ledger.models import AccountKind
@@ -26,10 +29,19 @@ from italian_payroll_engine.period.step.input.death.services import (
     run_death_month_balance as death_month_balance,
 )
 from italian_payroll_engine.run.models import PayrollRun, RunKind
+from italian_payroll_engine.termination.death.month.services import (
+    DeathMonthSettlement,
+)
+from italian_payroll_engine.termination.death.month.services import (
+    death_month_balance as quoted_balance,
+)
 from italian_payroll_engine.termination.notice.settlement.services import notice_tax
 from tests.unit.italian_payroll_engine.working_time.category.builders import context
 
 _CCNL = "sanita-privata-aiop-aris"
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 @pytest.mark.parametrize(
@@ -232,3 +244,92 @@ def test_a_contract_without_the_clause_has_no_survivor_balance() -> None:
     assert not death_month_balance(
         replace(ctx, request=replace(ctx.request, employment_period=period))
     ).items
+
+
+def _closing(day: date) -> RunContext:
+    """Return the March termination run of a worker who died on ``day``.
+
+    Returns:
+        The context, without quoting any wage.
+    """
+    ctx = context(_CCNL, "A1")
+    period = EmploymentPeriod(date(2020, 1, 1), day, TerminationCause.DEATH)
+    assert ctx.request.run is not None
+    run = replace(ctx.request.run, run_kind=RunKind.TERMINATION)
+    return replace(
+        ctx,
+        request=replace(ctx.request, run=run, employment_period=period),
+        payment=replace(ctx.payment, run_id=run.identifier),
+    )
+
+
+def _quote(_: RunContext) -> tuple[Decimal, Decimal]:
+    return Decimal(100), Decimal(250)
+
+
+@pytest.mark.parametrize(
+    ("day", "amounts"),
+    [
+        (date(2026, 2, 27), []),
+        (date(2025, 3, 27), []),
+        (date(2026, 3, 30), [Decimal(150)]),
+        (date(2026, 3, 31), []),
+    ],
+)
+def test_only_a_death_before_the_end_of_the_run_month_is_quoted(
+    day: date, amounts: list[Decimal]
+) -> None:
+    """The balance covers the days of the run month after the death."""
+    settlement = quoted_balance(_closing(day), _quote)
+    assert [item.amount for item in settlement.items] == amounts
+
+
+def test_a_contract_without_work_rules_owes_no_balance() -> None:
+    """No rules means no clause to pay."""
+    ctx = _closing(date(2026, 3, 30))
+    ccnl = ctx.contract.ccnl.model_copy(update={"work_rules": None})
+    ctx = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+    assert not quoted_balance(ctx, _quote).items
+
+
+def test_the_posted_balance_carries_its_label_policy_and_rule() -> None:
+    """A contract with no ruleset is identified by its slug and the year."""
+    ctx = _closing(date(2026, 3, 30))
+    ccnl = ctx.contract.ccnl.model_copy(update={"ruleset": None})
+    ctx = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+    settlement = quoted_balance(ctx, _quote)
+    (item,), (entry,), (decision,) = (
+        settlement.items,
+        settlement.entries,
+        settlement.decisions,
+    )
+    assert item.source == (
+        "Indennità agli aventi diritto — retribuzione fino a fine mese"
+    )
+    assert entry.policy_decision_id == "it/earning/death_month_balance"
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.reason_code == "death_month_balance_due"
+    assert decision.rule == f"ccnl/{_CCNL}:work_rules.death_month_balance"
+    assert decision.rule_version == "2026"
+    assert decision.inputs == {
+        "accrued_wage": Decimal(100),
+        "month_end_wage": Decimal(250),
+    }
+
+
+def test_the_settlement_adds_only_its_decisions_to_the_event_totals() -> None:
+    """The survivor payment enters no contribution, TFR or tax base."""
+    zero = Decimal(0)
+    (first,) = quoted_balance(_closing(date(2026, 3, 30)), _quote).decisions
+    totals = _EventTotals(
+        inps_base=Decimal(1),
+        tfr_base=Decimal(2),
+        irpef_base=Decimal(3),
+        fringe_value=zero,
+        fringe_inps=zero,
+        fringe_irpef=zero,
+        substitute_base=zero,
+        decisions=(first,),
+    )
+    added = DeathMonthSettlement(decisions=(first,)).added_to(totals)
+    assert added == replace(totals, decisions=(first, first))

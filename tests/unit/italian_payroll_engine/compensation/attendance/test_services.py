@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -18,12 +18,17 @@ from italian_payroll_engine.compensation.attendance.services import (
     attendance_issue,
 )
 from italian_payroll_engine.compensation.presence.part_time.rules import presence_shares
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+)
 from italian_payroll_engine.inputs import (
     AnnualAttendance,
     EmploymentPeriod,
     WeeklyHours,
     WorkPattern,
 )
+from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
@@ -84,8 +89,18 @@ def test_target_is_taxable_and_missing_differs_from_zero() -> None:
     """A 256+2 day year earns 450; zero days are certified, not missing."""
     missing = _context()
     known_zero = _context(attendance=AnnualAttendance(worked_days=0, protected_days=0))
-    (issue,) = attendance_issue(missing)
-    assert issue.fact == "annual_attendance"
+    clause = _clause_due(missing)
+    assert clause is not None
+    assert attendance_issue(missing) == (
+        CalculationIssue(
+            code="annual_attendance_unknown",
+            message="State the actual and protected days of the attendance award year",
+            status=CalculationStatus.INCOMPLETE,
+            source=clause.provenance.location,
+            fact="annual_attendance",
+            capability="base_salary",
+        ),
+    )
     assert not attendance_award(missing).items
     assert not attendance_issue(known_zero)
     assert not attendance_award(known_zero).items
@@ -93,6 +108,79 @@ def test_target_is_taxable_and_missing_differs_from_zero() -> None:
     assert paid.amount == Decimal(450)
     assert paid.taxed == (True, True, True)
     assert paid.entries[0].amount == paid.items[0].amount == Decimal(450)
+
+
+def test_the_posting_and_its_decision_are_traceable() -> None:
+    """A contract with no ruleset is identified by its slug and the year."""
+    ctx = _context(attendance=_TARGET)
+    clause = _clause_due(ctx)
+    assert clause is not None
+    ccnl = ctx.contract.ccnl.model_copy(update={"ruleset": None})
+    paid = attendance_award(replace(ctx, contract=replace(ctx.contract, ccnl=ccnl)))
+    (item,), (entry,), (decision,) = paid.items, paid.entries, paid.decisions
+    assert isinstance(item, FixedAllowanceEarning)
+    assert (item.quantity, item.allowance_code, item.source) == (
+        Decimal(1),
+        "ATTENDANCE_AWARD",
+        "Annual attendance award",
+    )
+    assert entry.policy_decision_id == "it/earning/ordinary"
+    assert (decision.capability, decision.status, decision.reason_code) == (
+        "base_salary",
+        CalculationStatus.FINAL,
+        "attendance_award_paid",
+    )
+    assert decision.rule == f"ccnl/{_AGREEMENT}:parameters.attendance_award"
+    assert decision.rule_version == "2026"
+    assert decision.source == clause.provenance.location
+    assert decision.amount == Decimal(450)
+    assert decision.inputs == {
+        "worked_days": Decimal(256),
+        "protected_days": Decimal(2),
+        "day_share": Decimal(1),
+        "hours_per_day_share": Decimal(1),
+    }
+
+
+def test_the_clause_applies_from_its_effective_day() -> None:
+    """A competence day equal to the effective day is already covered."""
+    ctx = _context()
+    parameters = ctx.contract.ccnl.parameters
+    assert parameters.attendance_award is not None
+    for offset, due in ((0, True), (1, False)):
+        start = ctx.contract.tctx.competence + timedelta(days=offset)
+        clause = parameters.attendance_award.model_copy(
+            update={"effective_from": start}
+        )
+        ccnl = ctx.contract.ccnl.model_copy(
+            update={
+                "parameters": parameters.model_copy(update={"attendance_award": clause})
+            }
+        )
+        changed = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+        assert (_clause_due(changed) is not None) is due
+
+
+@pytest.mark.parametrize(
+    ("maximum", "share", "worked", "gross"),
+    [
+        (267, "0.25", 65, "112.50"),
+        (265, "0.5", 200, "285.00"),
+    ],
+    ids=["target-64.5-is-65", "maximum-132.5-is-133"],
+)
+def test_half_a_day_of_a_prorated_threshold_rounds_up(
+    maximum: int, share: str, worked: int, gross: str
+) -> None:
+    """Halves go up even when the whole day below is even."""
+    clause = _clause_due(_context())
+    assert clause is not None
+    clause = AttendanceAward.model_validate({
+        **clause.model_dump(),
+        "maximum_days": maximum,
+    })
+    attendance = AnnualAttendance(worked_days=worked, protected_days=0)
+    assert clause.amount(attendance, Decimal(share)) == Decimal(gross)
 
 
 def test_counts_and_tariff_bounds_cannot_contradict_each_other() -> None:

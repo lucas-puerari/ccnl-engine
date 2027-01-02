@@ -46,6 +46,10 @@ def test_grade_bounds_and_cutoff_are_checked() -> None:
     assert not band.includes(_DAY, 151)
     assert not band.includes(_DAY, None)
     assert not band.includes(date(2020, 7, 1), 121)
+    assert band.includes(band.from_day, 121)
+    assert not _CCNL.parameters.entry_profiles["ordinary_administrative_office_head"][
+        1
+    ].includes(_DAY, None)
     with pytest.raises(ValidationError, match="minimum beds cannot exceed"):
         ProfileGrade.model_validate({**band.model_dump(), "minimum_beds": 151})
 
@@ -65,23 +69,72 @@ def test_profile_selects_a_grade_category_and_pay_roles() -> None:
     assert trade.roles is None
 
 
-def test_missing_beds_unknown_profiles_and_conflicting_categories_are_not_guessed() -> (
-    None
-):
+_NEEDS_BEDS = (
+    "EmployerProfile.licensed_beds",
+    "this contractual profile requires the establishment's licensed beds",
+)
+_NOT_SELECTED = (
+    "Employment.level_code",
+    "state an in-force contractual profile and its licensed beds if required",
+)
+
+
+@pytest.mark.parametrize(
+    ("profile", "period", "category", "error_text"),
+    [
+        ("classified_administrative_office_head", (2026, 3), None, _NEEDS_BEDS),
+        ("ordinary_administrative_office_head", (2026, 3), None, _NEEDS_BEDS),
+        ("ordinary_administrative_office_head", (2020, 9), None, _NOT_SELECTED),
+        ("unknown", (2026, 3), None, _NOT_SELECTED),
+        (
+            "general_auxiliary",
+            (2026, 3),
+            WorkerCategory.IMPIEGATO,
+            (
+                "Employment.category",
+                "contradicts the certified profile",
+            ),
+        ),
+    ],
+    ids=["banded", "open-bands", "not-in-force", "unknown", "category"],
+)
+def test_missing_beds_unknown_profiles_and_conflicting_categories_are_not_guessed(
+    profile: str,
+    period: tuple[int, int],
+    category: WorkerCategory | None,
+    error_text: tuple[str, str],
+) -> None:
     """A required facility size or a legal category conflict blocks pricing."""
-    with pytest.raises(InvalidInputError, match="licensed beds"):
-        with_entry_profile(
-            _request("profile:classified_administrative_office_head"), _CCNL
-        )
-    with pytest.raises(InvalidInputError, match="in-force contractual profile"):
-        with_entry_profile(_request("profile:unknown"), _CCNL)
     request = replace(
-        _request("profile:general_auxiliary"), category=WorkerCategory.IMPIEGATO
+        _request(f"profile:{profile}"),
+        period_id=PeriodId(year=period[0], month=period[1]),
+        category=category,
     )
-    with pytest.raises(InvalidInputError, match="contradicts the certified profile"):
+    with pytest.raises(InvalidInputError) as error:
         with_entry_profile(request, _CCNL)
-    with pytest.raises(InvalidInputError, match="licensed_beds"):
-        _request("profile:general_auxiliary", 0)
+    assert error.value.field == error_text[0]
+    assert error_text[1] in str(error.value)
+    assert error.value.feature == "base_salary"
+
+
+def test_a_profile_is_in_force_on_the_first_day_of_the_month() -> None:
+    """A grade starting on the 1st applies to that month, one on the 2nd does not."""
+    key = "ordinary_administrative_office_head"
+    for day, banded_error in ((1, _NEEDS_BEDS), (2, _NOT_SELECTED)):
+        bands = tuple(
+            grade.model_copy(update={"from_day": date(2026, 3, day)})
+            for grade in _CCNL.parameters.entry_profiles[key]
+        )
+        parameters = _CCNL.parameters.model_copy(
+            update={"entry_profiles": {key: bands}}
+        )
+        ccnl = _CCNL.model_copy(update={"parameters": parameters})
+        with pytest.raises(InvalidInputError) as error:
+            with_entry_profile(_request(f"profile:{key}"), ccnl)
+        assert error.value.field == banded_error[0]
+        if day == 1:
+            selected = with_entry_profile(_request(f"profile:{key}", 250), ccnl)
+            assert selected.level_code == "D2"
 
 
 @pytest.mark.parametrize(
