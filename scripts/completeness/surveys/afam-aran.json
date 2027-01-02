@@ -1278,6 +1278,39 @@
       "requirement_ids": [
         "pension_fund_espero_cash_base"
       ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "espero_member_election",
+      "text": 10,
+      "page": 9,
+      "clause": "Art. 14(3)",
+      "quote": "si determina automaticamente la cessazione dell’obbligo contributivo a carico del datore di lavoro.",
+      "requirement_ids": [
+        "pension_fund_espero_member_election"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "espero_paid_absence_carry",
+      "text": 10,
+      "page": 7,
+      "clause": "Art. 11(3)",
+      "quote": "in tali casi la contribuzione sarà pari a quella versata al fondo nell’ultimo mese solare precedente gli eventi citati.",
+      "requirement_ids": [
+        "pension_fund_espero_paid_absence_carry"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "espero_unpaid_suspension",
+      "text": 10,
+      "page": 8,
+      "clause": "Art. 13(3)",
+      "quote": "ma sono sospese le contribuzioni al Fondo.",
+      "requirement_ids": [
+        "pension_fund_espero_unpaid_suspension"
+      ]
     }
   ],
   "exclusions": [

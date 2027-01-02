@@ -1,4 +1,4 @@
-"""What a transfer is paid: days of diaria, a share of the pay or months of it."""
+"""What a transfer is paid: days of diaria, a share or months of pay, an amount."""
 
 from __future__ import annotations
 
@@ -7,9 +7,15 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["RelocationDays", "RelocationMonths", "RelocationShare"]
+__all__ = [
+    "RelocationDays",
+    "RelocationMonths",
+    "RelocationSettlement",
+    "RelocationShare",
+]
 
 
 class RelocationShare(BaseModel):
@@ -110,3 +116,24 @@ class RelocationMonths(BaseModel):
     member_hours: Decimal | None = Field(default=None, gt=0)
     divisor: Decimal = Field(default=Decimal(173), gt=0)
     tfr_base: Literal["none", "whole"] | None = None
+
+
+class RelocationSettlement(BaseModel):
+    """A fixed amount paid once for a transfer, by the family.
+
+    Forze di polizia, D.P.R. 51/2009 art. 14 c. 5: "all'atto del trasferimento
+    del nucleo familiare nella nuova sede di servizio, [...] un'indennità di
+    euro 1.500,00. Tale indennità è corrisposta nella misura di euro 775,00 al
+    personale senza famiglia a carico o al seguito".
+
+    Attributes:
+        alone: Amount of a worker no dependant or child moves with.
+        family: Amount of a worker at least one of them moves with.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    alone: TimeSeries
+    family: TimeSeries
+    provenance: RuleProvenance

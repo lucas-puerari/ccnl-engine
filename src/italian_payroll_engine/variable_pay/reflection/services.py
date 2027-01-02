@@ -19,6 +19,10 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.presence.rules import ferie_day_rate
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
+from italian_payroll_engine.leave.prior_year.rules import (
+    FERIE_ALLOWANCE,
+    ferie_allowance,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.variable_pay.commission.rules import (
@@ -135,7 +139,8 @@ def absence_pay(
 
     Returns:
         ``chain`` with the diaria share and the commissions of the ferie and
-        paid permits, and the average shift premium of the ferie and holidays.
+        paid permits, the average shift premium of the ferie and holidays, and
+        the ferie allowance of the year before.
     """
     paid = diaria.absence_pay(chain, ccnl, request, competence)
     holidays = repo.load_national_holidays().in_year(competence.year)
@@ -168,6 +173,13 @@ def absence_pay(
             code="supplementary_average",
             description="deferred supplementary work on ferie",
         )
+    paid = with_commission(
+        paid,
+        ferie_allowance(ccnl, request, competence),
+        code=FERIE_ALLOWANCE,
+        description="ferie allowance on the variable pay of the year before",
+        tfr=False,
+    )
     return with_commission(paid, leave_commission(ccnl, request, competence))
 
 

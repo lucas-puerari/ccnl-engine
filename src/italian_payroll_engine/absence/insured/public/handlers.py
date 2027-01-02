@@ -32,7 +32,10 @@ from italian_payroll_engine.absence.insured.permit.inputs import (
     InsuredPermitKind,
 )
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
-from italian_payroll_engine.absence.insured.public.rules import PublicPay
+from italian_payroll_engine.absence.insured.public.rules import (
+    PublicPay,
+    paid_share,
+)
 from italian_payroll_engine.absence.insured.public.services import (
     clause_unread,
     post_public_leave,
@@ -131,7 +134,8 @@ def handle_public_span(
         units, deduction = deducted_days(terms.pay, taken)
         days = len(taken)
     deduction = terms.pay.bounded(deduction)
-    pay = PublicPay(units, deduction, money(deduction * clause.share), Decimal(days))
+    paid = money(deduction * paid_share(terms.pay, clause))
+    pay = PublicPay(units, deduction, paid, Decimal(days))
     return post_public_leave(
         capability, pay, span, clause.provenance.location, terms, ctx
     )
@@ -192,9 +196,10 @@ def handle_public_permit(
     days = event.days_within(*span)
     units, quota = deducted_days(terms.pay, days)
     whole = terms.pay.bounded(quota)
+    share = paid_share(terms.pay, clause)
     return _days_and_hours(
-        (units, whole, money(whole * clause.share), Decimal(len(days))),
-        _hours(event.hours, span, clause.share, ctx, (PERMITS, HOURS_UNDERIVED)),
+        (units, whole, money(whole * share), Decimal(len(days))),
+        _hours(event.hours, span, share, ctx, (PERMITS, HOURS_UNDERIVED)),
         (PERMITS, span, clause),
         terms,
         ctx,
@@ -270,10 +275,11 @@ def handle_public_violence(
     days = tuple(day for day in event.days if span[0] <= day <= span[1])
     units, quota = deducted_days(terms.pay, days)
     whole = terms.pay.bounded(quota)
+    share = paid_share(terms.pay, clause)
     where = (VIOLENCE, VIOLENCE_HOURS_UNDERIVED)
     return _days_and_hours(
-        (units, whole, money(whole * clause.share), Decimal(len(days))),
-        _hours(event.hours, span, clause.share, ctx, where),
+        (units, whole, money(whole * share), Decimal(len(days))),
+        _hours(event.hours, span, share, ctx, where),
         (VIOLENCE, span, clause),
         terms,
         ctx,

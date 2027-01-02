@@ -1868,6 +1868,17 @@
       "requirement_ids": [
         "sickness_third_party_recovery"
       ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "clause": "Art. 75(7)",
+      "text": 1,
+      "page": 96,
+      "quote": "non sono dovuti al personale cessato dal\nservizio per motivi disciplinari",
+      "requirement_ids": [
+        "thirteenth_month_disciplinary_exit"
+      ]
     }
   ],
   "exclusions": [

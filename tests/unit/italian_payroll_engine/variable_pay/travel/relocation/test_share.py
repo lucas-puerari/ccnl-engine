@@ -82,7 +82,9 @@ def test_an_allowance_needs_one_clause() -> None:
     diaria = {"rate": "0.10", "base": "pay"}
 
     for alone in ({"relocation_share": share}, {"relocation_months": months}):
-        assert CcnlTravelAllowance.model_validate(alone).transfers_alone
+        rules = CcnlTravelAllowance.model_validate(alone)
+        assert rules.transfers_alone
+        assert not rules.refunds_alone
     for both in (
         {"relocation_months": months, "daily_share": diaria},
         {"relocation_months": months, "travel_hours_share": "0.5"},

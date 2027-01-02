@@ -31,6 +31,7 @@ from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.fund.contractual.rules import contractual_run
 from italian_payroll_engine.fund.universal.rules import contractual_clause
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pay_item.services import _apply_extra_month_policy
 from italian_payroll_engine.pension_fund.compulsory.rules import beside_compulsory
 from italian_payroll_engine.pension_fund.conversion.services import (
     converted_seniority,
@@ -39,6 +40,7 @@ from italian_payroll_engine.pension_fund.decision.rules import (
     carry_cash,
     cash_rule,
     minimum_extra,
+    paid_named,
     suspend_cash,
 )
 from italian_payroll_engine.pension_fund.enrolment.fee.services import (
@@ -57,6 +59,8 @@ from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.event.total.handlers import _EventTotals
     from italian_payroll_engine.pension_fund.rules import (
         PensionContribution,
         PensionFundTerms,
@@ -140,6 +144,41 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
         pre_1996_unknown=False,
         erc_unknown=False,
     )
+
+
+def with_run_pay(
+    ctx: RunContext,
+    totals: _EventTotals,
+    terms: PensionFundTerms | None,
+    windows: tuple[MonthlyPayChain, ...],
+) -> PensionFundTerms | None:
+    """Return ``terms`` with the contractual minimum the run really pays.
+
+    A fund that follows the events (``minimum_events``) counts its named
+    elements alone: the absences take their share off, arrears add to them,
+    and the ratei settled with the last pay bring the named elements of the
+    extra month.
+
+    Args:
+        ctx: Context of the run.
+        totals: Totals of the events of the run.
+        terms: Terms of the fund, ``None`` without an enrolment.
+        windows: The chain each settled extra month is paid at; empty when
+            all take the ratei chain of the run.
+
+    Returns:
+        ``terms`` unchanged for a fund that does not follow the events.
+    """
+    if terms is None or not terms.fund.minimum_events:
+        return terms
+    base = paid_named(
+        terms.minimum_base, ctx.tfr_pay, totals.tfr_lost, totals.tfr_arrears
+    )
+    chains = windows or (ctx.ratei_chain,) * len(ctx.settlements)
+    for accrual, chain in zip(ctx.settlements, chains, strict=True):
+        paid = _apply_extra_month_policy(chain, accrual.kind.value, accrual.fraction)
+        base += paid.base + minimum_extra(paid, terms.fund)
+    return replace(terms, minimum_base=base)
 
 
 def _inputs(pension: PensionContribution) -> dict[str, Decimal | str]:

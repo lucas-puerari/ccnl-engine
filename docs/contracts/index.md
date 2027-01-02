@@ -11,11 +11,11 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 |---|---|---:|---|---:|---|
 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | H011 | 2.353.179 | marzo&nbsp;2024 | 130 su 130 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | C011 | 1.584.560 | novembre&nbsp;2025 | 104 su 104 | 🤖&nbsp;AI |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 100 su 112 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 114 su 115 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 145 su 150 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 195 su 198 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 197 su 198 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 150 su 151 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 136 su 138 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | S305 | 1.254.737 | luglio&nbsp;2026 | 137 su 138 | 📝&nbsp;Bozza |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | H501 | 804.464 | ottobre&nbsp;2025 | 69 su 69 | 🤖&nbsp;AI |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi a orario ridotto, art. 14 c. 2)](lavoro-domestico-convivente-orario-ridotto.md) | H501 | 804.464 | ottobre&nbsp;2025 | 68 su 68 | 🤖&nbsp;AI |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (non conviventi)](lavoro-domestico-non-convivente.md) | H501 | 804.464 | ottobre&nbsp;2025 | 69 su 69 | 🤖&nbsp;AI |
@@ -25,12 +25,12 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | H052 | 562.729 | luglio&nbsp;2024 | 119 su 119 | 📝&nbsp;Bozza |
 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | H052 | 562.729 | luglio&nbsp;2024 | 169 su 169 | 🤖&nbsp;AI |
 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | H052 | 562.729 | luglio&nbsp;2024 | 167 su 167 | 🤖&nbsp;AI |
-| [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | S205 | 537.450 | ottobre&nbsp;2025 | 161 su 174 | 📝&nbsp;Bozza |
+| [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | S205 | 537.450 | ottobre&nbsp;2025 | 173 su 180 | 📝&nbsp;Bozza |
 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra)](logistica-trasporto-confetra.md) | I100 | 531.762 | dicembre&nbsp;2024 | 119 su 119 | 🤖&nbsp;AI |
 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | I100 | 531.762 | dicembre&nbsp;2024 | 151 su 151 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | C030 | 513.858 | novembre&nbsp;2024 | 203 su 203 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | C018 | 383.068 | giugno&nbsp;2026 | 185 su 185 | 🤖&nbsp;AI |
-| [CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN](funzioni-locali-aran.md) | S105 | 382.820 | ottobre&nbsp;2026 | 109 su 169 | 📝&nbsp;Bozza |
+| [CCNL Comparto Funzioni Locali 2022-2024 e 2025-2027 — ARAN](funzioni-locali-aran.md) | S105 | 382.820 | ottobre&nbsp;2026 | 161 su 170 | 📝&nbsp;Bozza |
 | [CCNL Cooperative Sociali (Confcooperative/Legacoop/AGCI)](cooperative-sociali.md) | T151 | 370.134 | gennaio&nbsp;2024 | 117 su 117 | 🤖&nbsp;AI |
 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | K511 | 368.373 | giugno&nbsp;2021 | 78 su 81 | 📝&nbsp;Bozza |
 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | K511 | 368.373 | giugno&nbsp;2025 | 78 su 78 | 🤖&nbsp;AI |
@@ -41,16 +41,16 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | B011 | 215.950 | aprile&nbsp;2025 | 157 su 157 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | E012 | 210.296 | marzo&nbsp;2024 | 65 su 330 | 📝&nbsp;Bozza |
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | H008 | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
-| [CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN](funzioni-centrali-aran.md) | S005 | 192.966 | agosto&nbsp;2026 | 66 su 169 | 📝&nbsp;Bozza |
+| [CCNL Comparto Funzioni Centrali 2022-2024 e 2025-2027 — ARAN](funzioni-centrali-aran.md) | S005 | 192.966 | agosto&nbsp;2026 | 150 su 170 | 📝&nbsp;Bozza |
 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | F015 | 178.173 | maggio&nbsp;2025 | 208 su 208 | 🤖&nbsp;AI |
 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | B371 | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | D014 | 157.917 | novembre&nbsp;2024 | 232 su 232 | 🤖&nbsp;AI |
 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | T011 | 146.397 | ottobre&nbsp;2020 | 214 su 214 | 📝&nbsp;Bozza |
 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | V751 | 143.396 | luglio&nbsp;2024 | 36 su 45 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | T141 | 134.985 | gennaio&nbsp;2025 | 192 su 192 | 🤖&nbsp;AI |
-| [DPR 53/2025 e DPR 226/2026 — Forze di Polizia ad ordinamento civile (2022-2024 e 2025-2027)](forze-polizia-ordinamento-civile.md) | N/A | 133.775 | ottobre&nbsp;2026 | 19 su 67 | 📝&nbsp;Bozza |
-| [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Sanitari: psicologi, farmacisti, biologi, fisici, chimici)](dirigenza-sanitaria-area-sanita-aran.md) | S225 | 133.021 | febbraio&nbsp;2026 | 63 su 101 | 📝&nbsp;Bozza |
-| [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | S225 | 133.021 | febbraio&nbsp;2026 | 84 su 117 | 📝&nbsp;Bozza |
+| [DPR 53/2025 e DPR 226/2026 — Forze di Polizia ad ordinamento civile (2022-2024 e 2025-2027)](forze-polizia-ordinamento-civile.md) | N/A | 133.775 | ottobre&nbsp;2026 | 62 su 70 | 📝&nbsp;Bozza |
+| [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Sanitari: psicologi, farmacisti, biologi, fisici, chimici)](dirigenza-sanitaria-area-sanita-aran.md) | S225 | 133.021 | febbraio&nbsp;2026 | 91 su 101 | 📝&nbsp;Bozza |
+| [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | S225 | 133.021 | febbraio&nbsp;2026 | 105 su 117 | 📝&nbsp;Bozza |
 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | K411 | 132.714 | novembre&nbsp;2025 | 181 su 185 | 📝&nbsp;Bozza |
 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | H515 | 129.883 | maggio&nbsp;2024 | 88 su 88 | 🤖&nbsp;AI |
 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | K540 | 123.298 | dicembre&nbsp;2025 | 50 su 526 | 📝&nbsp;Bozza |
