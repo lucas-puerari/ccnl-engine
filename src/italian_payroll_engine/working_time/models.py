@@ -186,6 +186,8 @@ class TimeSupplements(BaseModel):
     codes for the default quota, in addition to the salary and seniority
     selected by the method; ``None`` uses the method's ordinary selection.
     ``hourly_base_elements`` rules others (:class:`HourlyBaseElements`).
+    ``holiday_rest_settlement`` sources payment of declared holiday hours left
+    without compensatory rest at the deadline, at the ordinary hourly quota.
     ``hourly_base_yearly_payments`` adds to the overtime hour, and to a band that
     says so, the rateo of the further payments (Sanità art. 47 c. 7);
     ``hourly_variants``: shifts, part-time staff.
@@ -220,6 +222,7 @@ class TimeSupplements(BaseModel):
     individual_elements: IndividualElementsRule | None = None
     hourly_base_excluded: tuple[str, ...] = Field(default=())
     hourly_base_allowances: tuple[str, ...] | None = None
+    holiday_rest_settlement: RuleProvenance | None = None
     hourly_base_elements: HourlyBaseElements = HourlyBaseElements()
     hourly_base_yearly_payments: int | None = Field(default=None, ge=13, le=16)
     hourly_variants: HourlyVariants | None = None

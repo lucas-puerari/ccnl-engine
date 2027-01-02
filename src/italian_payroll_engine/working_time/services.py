@@ -34,6 +34,7 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.facade import (
     AbsenceEvent,
+    HolidayWorkEvent,
     OvertimeEvent,
 )
 from italian_payroll_engine.event.standard.handlers import _standard_event_gross
@@ -76,6 +77,7 @@ from italian_payroll_engine.working_time.supplement.policies import (
     supplement_decision,
     supplement_issue,
 )
+from italian_payroll_engine.working_time.supplement.rest.rules import holiday_rest_pay
 from italian_payroll_engine.working_time.supplement.sunday.rules import (
     sunday_night_issue,
 )
@@ -305,6 +307,8 @@ def resolve_work_event(
     Returns:
         The resolution, with :func:`shift_week_notices`.
     """
+    if isinstance(event, HolidayWorkEvent) and event.unrested_hours is not None:
+        return holiday_rest_pay(event, event.unrested_hours, hourly)
     paid = _priced(event, bands, shift_week_terms(event, hourly))
     return replace(paid, issues=paid.issues + shift_week_notices(event, hourly))
 

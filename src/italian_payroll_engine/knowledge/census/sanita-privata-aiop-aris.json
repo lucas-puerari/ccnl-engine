@@ -2435,11 +2435,13 @@
         "section": "Art. 31"
       },
       "discriminant": "holiday_rest_or_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands[HOLIDAY_OVER_HALF_SHIFT,HOLIDAY_HALF_SHIFT_OR_LESS]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.holiday_rest_settlement",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Holiday premium exists, but delayed rest or hourly payment after four months needs a due-date and no-duplicate-payment case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_holiday_rest_text.py::test_expired_rest_only_pays_the_hours_not_the_premium"
+      ],
+      "remediation": "In the month the four months expire, state the holiday hours left without rest. Pay those hours at Art. 58 pay without a second Art. 61 indemnity or Art. 59 premium."
     },
     {
       "id": "sunday_holiday_sunday_shift",

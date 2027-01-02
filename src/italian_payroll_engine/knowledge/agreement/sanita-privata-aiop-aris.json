@@ -9090,7 +9090,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "32b7fb7ddae258b8c9325d7e9c4e050d0df1f8a695e1584dfdaa55f680a74adc",
+    "source_hash": "94d2bdc63a267a40f44c46be3717e18106df5c01a224e350591ae1ce1994023c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9193,6 +9193,22 @@
     },
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
+      "holiday_rest_settlement": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+            "title": "CCNL Sanità privata AIOP-ARIS, 8 ottobre 2020",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08-10-2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "42",
+          "section": "Art. 31",
+          "quote": "Qualora l'organizzazione del lavoro non consenta la fruizione del riposo entro l'indicato termine, sarà corrisposta la paga oraria di cui all'art. 58 per le ore effettivamente prestate"
+        },
+        "transformation": "State unrested_hours in the settlement month when the four-month deadline expires. Pay those hours at the ordinary Art. 58 hourly quota. Pay the Art. 61 indemnity or Art. 59 premium only with the original work, never again on settlement. No cross-month tracking."
+      },
       "hourly_base_allowances": [
         "LEGACY_HEALTH_PROFESSION",
         "HIGHER_DUTIES"
@@ -9705,7 +9721,7 @@
               }
             ]
           },
-          "hours_paid_apart": true,
+          "hours_paid_apart": false,
           "service": "over_half_shift",
           "provenance": {
             "status": "verified",
@@ -9722,7 +9738,7 @@
               "section": "Art. 4; Art. 31 (rest not enjoyable within four months); Art. 61(b)",
               "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | Qualora l'organizzazione del lavoro non consenta la fruizione del riposo entro l'indicato termine, sarà corrisposta la paga oraria di cui all'art. 58 per le ore effettivamente prestate in occasione delle predette festività, con pagamento dell'indennità per servizio festivo di cui all'art. 61 o della maggiorazione di cui all'art. 59, secondo le rispettive discipline contrattuali. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
             },
-            "transformation": "When the rest cannot be taken within four months, art. 31 pays the hours worked at the hourly pay of art. 58 on top of the monthly pay and the indennità festiva (hours_paid_apart true: the engine posts the indennità and reports the hours). EUR 17.82 per turn (more than half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
+            "transformation": "The work month pays only the indennità festiva, even if rest has yet to be given. When the four months expire without full rest, state the remaining hours separately as HolidayWorkEvent.unrested_hours; the Art. 58 principal is then paid without repeating the indemnity. EUR 17.82 per turn (more than half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -9749,7 +9765,7 @@
               }
             ]
           },
-          "hours_paid_apart": true,
+          "hours_paid_apart": false,
           "service": "half_shift_or_less",
           "provenance": {
             "status": "verified",
@@ -9766,7 +9782,7 @@
               "section": "Art. 4; Art. 31 (rest not enjoyable within four months); Art. 61(b)",
               "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | Qualora l'organizzazione del lavoro non consenta la fruizione del riposo entro l'indicato termine, sarà corrisposta la paga oraria di cui all'art. 58 per le ore effettivamente prestate in occasione delle predette festività, con pagamento dell'indennità per servizio festivo di cui all'art. 61 o della maggiorazione di cui all'art. 59, secondo le rispettive discipline contrattuali. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
             },
-            "transformation": "When the rest cannot be taken within four months, art. 31 pays the hours worked at the hourly pay of art. 58 on top of the monthly pay and the indennità festiva (hours_paid_apart true: the engine posts the indennità and reports the hours). EUR 8.91 per turn (at least two hours and at most half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
+            "transformation": "The work month pays only the indennità festiva, even if rest has yet to be given. When the four months expire without full rest, state the remaining hours separately as HolidayWorkEvent.unrested_hours; the Art. 58 principal is then paid without repeating the indemnity. EUR 8.91 per turn (at least two hours and at most half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
