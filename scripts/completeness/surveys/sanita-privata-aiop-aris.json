@@ -671,6 +671,17 @@
       ]
     },
     {
+      "id": "disciplinary_deduction",
+      "variant": "disciplinary_suspension_ten_days",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 55,
+      "quote": "sospensione dal lavoro e dalla retribuzione per un periodo non superiore a dieci giorni.",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_suspension"
+      ]
+    },
+    {
       "id": "fixed_term",
       "variant": "post_expiry_premium",
       "clause": "Art. 24(E)",

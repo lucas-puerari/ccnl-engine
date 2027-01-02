@@ -739,6 +739,23 @@
       "remediation": "Text EUR 3554.39 matches bundle and test."
     },
     {
+      "id": "base_salary_lower_duties_incapacity",
+      "institute": "base_salary",
+      "variant": "lower_duties_incapacity",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 17"
+      },
+      "discriminant": "lower_duties_incapacity",
+      "rule": "Employment.individual_elements",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_incapacity_reassignment_retains_previous_pay"
+      ],
+      "remediation": "State the non-absorbable difference needed to retain the old treatment as an individual element. Do not add a second grade salary."
+    },
+    {
       "id": "base_salary_promotion_superminimum_absorption",
       "institute": "base_salary",
       "variant": "promotion_superminimum_absorption",
@@ -992,6 +1009,44 @@
         "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_death_text.py::test_death_balance_is_separate_from_wages_and_tfr"
       ],
       "remediation": "Pay the share of the monthly wage from the day after death through month-end to the persons entitled, separately from TFR and notice. Apply separate tax. L. 153/1969 art. 12(4)(b) excludes sums arising from termination other than notice indemnity."
+    },
+    {
+      "id": "disciplinary_deduction_fine_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_suspension",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 42"
+      },
+      "discriminant": "fine_suspension",
+      "rule": "work_rules.absence_rules.reasons; DisciplinaryFineEvent",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_four_hour_fine_is_a_net_withholding",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_disciplinary_suspension_at_ten_days_is_unpaid",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_disciplinary_suspension_cannot_cover_eleven_days"
+      ],
+      "remediation": "Cap a net fine at four hourly quotas. The separate unpaid suspension may span at most ten calendar days; use the stated working days for the deduction."
+    },
+    {
+      "id": "fixed_term_post_expiry_premium",
+      "institute": "fixed_term",
+      "variant": "post_expiry_premium",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 24(E)"
+      },
+      "discriminant": "post_expiry_premium",
+      "rule": "compensation.overrun: D.Lgs. 81/2015 art. 22",
+      "calculation": "fixed_term",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_fixed_term_continuation_prices_days_nine_ten_and_eleven[22-117.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_fixed_term_continuation_prices_days_nine_ten_and_eleven[21-130.26]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_fixed_term_continuation_prices_days_nine_ten_and_eleven[20-156.31]"
+      ],
+      "remediation": "Declare the original term and actual continuation. The existing statutory calculation pays 20% through day ten, 40% thereafter, through conversion."
     },
     {
       "id": "higher_duties_non_prevalent_hours",
@@ -1427,6 +1482,23 @@
         "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_paid_time_text.py::test_approved_permission_is_paid_without_spending_ferie[safety-duties]"
       ],
       "remediation": "Pay site-approved representative time; the annual pool is 40, 120 or 240 hours by site size, with a 20-hour floor at larger sites."
+    },
+    {
+      "id": "paid_leave_serious_family_illness_three_days",
+      "institute": "paid_leave",
+      "variant": "serious_family_illness_three_days",
+      "source": {
+        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
+        "section": "Art. 34(1)"
+      },
+      "discriminant": "serious_family_illness_three_days",
+      "rule": "work_rules.absence_rules.reasons",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_restored_clauses_text.py::test_three_approved_serious_family_illness_days_keep_full_pay"
+      ],
+      "remediation": "Keep pay whole for the approved three working days per year under Law 53/2000 and D.M. 278/2000. The caller certifies eligibility and remaining annual days; calendar span is not the working-day limit."
     },
     {
       "id": "paid_leave_study_exams",

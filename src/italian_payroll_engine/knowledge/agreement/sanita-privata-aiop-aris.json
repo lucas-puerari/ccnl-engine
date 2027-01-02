@@ -9229,7 +9229,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "e9ffe6f058dcd9f2a3a0438418fac726607e4424e59448238da2f5f45e43c38e",
+    "source_hash": "d8ac487116ab1037444e15cbaac524b5c4341bc5148ae939c4cd2e1754a9dca7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10794,6 +10794,68 @@
               "effective_from": "2020-10-09"
             },
             "transformation": "Only the requested leave approved when the same admission continues at day 600 is recorded here, after the 600th protected day. End on discharge or day 690, whichever comes first. Certify the approved continuous dates as an AbsenceEvent with no pay due, not as overlapping sickness. The absence reason enforces a 90-calendar-day maximum per approved spell."
+          }
+        },
+        {
+          "reason": "serious_family_illness",
+          "shares": [
+            {
+              "valid_from": "2020-10-09",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "45",
+              "section": "Art. 34(1)",
+              "quote": "spetta al lavoratore un permesso di tre giorni lavorativi all'anno"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Keep pay whole for the approved three working days per year under Law 53/2000 and D.M. 278/2000. The caller certifies eligibility and remaining annual days; calendar span is not the working-day limit."
+          }
+        },
+        {
+          "reason": "disciplinary_suspension",
+          "suspends_accrual": true,
+          "longest_days": 10,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "55",
+              "section": "Art. 42",
+              "quote": "sospensione dal lavoro e dalla retribuzione per un periodo non superiore a dieci giorni."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:44:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "For a certified disciplinary suspension, reject a spell longer than ten calendar days and deduct the stated working days as unpaid time, separately from any net fine."
           }
         }
       ]
