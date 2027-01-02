@@ -11,6 +11,8 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
+from italian_payroll_engine.run.types import RunKind
 from italian_payroll_engine.working_time.inputs import (
     NightShiftEvent,
     OvertimeEvent,
@@ -23,6 +25,7 @@ if TYPE_CHECKING:
 
 _FISM = "scuole-materne-fism"
 _ANINSEI = "scuole-private-laiche-aninsei"
+_WEEK = WeeklyHours(Decimal(38))
 
 
 @pytest.mark.parametrize("ccnl_id", [_FISM, _ANINSEI])
@@ -48,7 +51,10 @@ def _ctx(
         full_time_weekly_hours=week, events=events, level_code=level
     )
     contract = SimpleNamespace(ccnl=load_ccnl(ccnl_id))
-    return cast("RunContext", SimpleNamespace(request=request, contract=contract))
+    return cast(
+        "RunContext",
+        SimpleNamespace(request=request, contract=contract, defaulted_week=False),
+    )
 
 
 _DAY = date(2026, 3, 10)
@@ -110,3 +116,52 @@ def test_overtime_without_a_stated_rate_takes_the_hour_too() -> None:
 def test_nothing_is_noticed_without_an_unstated_week_to_price(ctx: RunContext) -> None:
     """Each leaves the hour as it is stated or as the level has it."""
     assert unstated_week_issue(ctx) is None
+
+
+def _defaulted(
+    kind: RunKind, *, hire: object = None, week: WeeklyHours | None = _WEEK
+) -> RunContext:
+    request = SimpleNamespace(full_time_weekly_hours=week, employment_period=hire)
+    payment = SimpleNamespace(run_id=SimpleNamespace(kind=kind))
+    return cast(
+        "RunContext",
+        SimpleNamespace(request=request, payment=payment, defaulted_week=True),
+    )
+
+
+@pytest.mark.parametrize("kind", [RunKind.REGULAR, RunKind.TERMINATION])
+@pytest.mark.parametrize(
+    ("hire", "asked"),
+    [
+        (object(), ""),
+        (None, ", read without the day of the hire (Employment.employment_period)"),
+    ],
+)
+def test_the_week_of_the_ccnl_is_noticed(
+    kind: RunKind, hire: object, asked: str
+) -> None:
+    """The hours taken, and the hire day when it is not stated."""
+    issue = unstated_week_issue(_defaulted(kind, hire=hire))
+
+    assert issue is not None
+    assert issue.code == "full_time_week_default"
+    assert issue.capability == "working_hours"
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert issue.fact == "full_time_weekly_hours"
+    assert issue.blocks is False
+    assert issue.message == (
+        "the employment states no weekly hours: the run takes 38 hours, the week "
+        f"of the CCNL for the hire and the firm{asked}; the hourly divisor and the "
+        "permits follow it; state Employment.full_time_weekly_hours"
+    )
+
+
+@pytest.mark.parametrize(
+    ("kind", "week"),
+    [(RunKind.THIRTEENTH, _WEEK), (RunKind.FOURTEENTH, _WEEK), (RunKind.REGULAR, None)],
+)
+def test_a_run_without_hours_has_no_notice(
+    kind: RunKind, week: WeeklyHours | None
+) -> None:
+    """An extra month reads no week."""
+    assert unstated_week_issue(_defaulted(kind, week=week)) is None

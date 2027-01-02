@@ -189,6 +189,10 @@ class EmployerFund(BaseModel):
     (superminimi, assegni ad personam: Logistica art. 50);
     ``minimum_events`` follows the pay of the run: the absences take their
     share of it off, arrears and settled ratei add to it (Espero).
+    ``minimum_leaves_out`` holds, by level, the part of the base salary that is not
+    the minimum its base is of (Panificazione artigianato art. 66: the
+    "retribuzione tabellare", without the indennità speciale of art. 33); the
+    fund is then on the contractual minimum and has no ``universal_rate``.
     ``fixed_base_by_level`` holds dated fixed monthly bases for funds whose
     contribution base is ``FIXED_BY_LEVEL``; each level has its own source.
     ``universal_rate`` is a rate the employer owes for every worker, enrolled
@@ -226,6 +230,7 @@ class EmployerFund(BaseModel):
     minimum_allowances: tuple[str, ...] = ()
     minimum_seniority: bool = False
     minimum_individual: bool = False
+    minimum_leaves_out: dict[str, TimeSeries] = Field(default_factory=dict)
     minimum_events: bool = False
     fixed_base_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
     enrolment_fee: PensionEnrolmentFee | None = None
@@ -233,6 +238,14 @@ class EmployerFund(BaseModel):
     universal_rate: TimeSeries | None = None
     cash_suspension: RuleProvenance | None = None
     paid_absence_carry: RuleProvenance | None = None
+
+    @model_validator(mode="after")
+    def _check_left_out(self) -> Self:
+        on_minimum = self.contribution_base is FundContributionBase.CONTRACTUAL_MINIMUM
+        if self.minimum_leaves_out and (not on_minimum or self.universal_rate):
+            msg = f"fund {self.code}: minimum_leaves_out is for a voluntary minimum"
+            raise ValueError(msg)
+        return self
 
     def rate_series(self) -> tuple[tuple[str, TimeSeries | None], ...]:
         """Return the series of the fund a run may read, by key.

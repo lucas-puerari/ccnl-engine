@@ -117,10 +117,11 @@ def test_holding_limits_by_payroll_year() -> None:
             "Limiti chiusi con una fonte: 125; limiti chiusi con una nostra scelta: 54."
         ),
         "limitations-year": "2026",
-        "limitations-holding": "25",
+        "limitations-holding": "26",
         # Includes the declared AIOP-ARIS Table 2 residual at D4 and DS.
         "limitations-current": "7",
-        "limitations-later": "16",
+        # Includes the declared Distribuzione cooperativa vacancy allowance (Oct 2027).
+        "limitations-later": "17",
         "limitations-none": "2",
         "limitations-past": "",
     }

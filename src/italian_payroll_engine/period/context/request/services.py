@@ -66,6 +66,9 @@ from italian_payroll_engine.period.context.request.net_cap.services import net_c
 from italian_payroll_engine.period.context.request.qualified.services import (
     qualified_chain,
 )
+from italian_payroll_engine.period.context.request.week.services import (
+    with_default_week,
+)
 from italian_payroll_engine.period.context.services import RunContext
 from italian_payroll_engine.period.payslip.services import resolve_payment
 from italian_payroll_engine.seniority.freeze.rules import frozen_training
@@ -226,6 +229,7 @@ def build_pay_context(
     ccnl = resolve_ccnl(repo, request.ccnl_id)
     request = on_term_level(with_entry_profile(request, ccnl), ccnl)
     request, defaulted_subsector = with_level_material(request, repo)
+    request, defaulted_week = with_default_week(request, ccnl)
     contract = with_premiums(load_contract(request, repo), request, repo)
     request, public_regime_notice = with_public_regime(request, contract.ccnl.meta)
     worker_category = resolve_worker_category(
@@ -261,8 +265,7 @@ def build_pay_context(
     request, contract = _with_equalisation(request, contract, payment.run_id.kind)
     request = lodging_fringe(request, chain, payment.run_id.kind)
     schedule = resolve_withholding_schedule(request, payment, contract.ccnl, competence)
-    opening = request.opening_state
-    withholding = schedule.position(payment, opening.cash.paid_runs)
+    withholding = schedule.position(payment, request.opening_state.cash.paid_runs)
     proration = with_level_hours(
         run_proration(request, contract.ccnl, kind, worker_category),
         request,
@@ -338,6 +341,7 @@ def build_pay_context(
         RunContext(
             request=request,
             defaulted_subsector=defaulted_subsector,
+            defaulted_week=defaulted_week,
             public_regime_notice=public_regime_notice,
             tfr_only_pay=tfr_only_pay(chain, contract.ccnl.meta),
             repo=repo,
@@ -357,7 +361,7 @@ def build_pay_context(
                 as_of=competence,
                 ccnl_id=contract.ccnl.meta.ccnl_id,
                 sector=contract.ccnl.meta.tax_sector,
-                gross_ytd=opening.cash.earnings.gross,
+                gross_ytd=request.opening_state.cash.earnings.gross,
             ),
             cp=CompetencePeriod(
                 year=request.period_id.year, month=request.period_id.month

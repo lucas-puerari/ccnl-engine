@@ -16,6 +16,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.validators import (
     parse_enum,
+    require_bool,
     require_date,
     require_decimal,
     require_int,
@@ -103,6 +104,9 @@ class WorkInjuryEvent:
             surgical limit, explicit non-payment, or unstated.
         direct_fund_days_by_year: Days already paid by the fund for other
             injuries by calendar year; unlisted years have no earlier days.
+        inail_recognized: Whether INAIL recognised the injury.  ``False``: it pays
+            no indemnity, and the employer no top-up where the CCNL ties it to
+            the indemnity; ``None`` keeps the indemnity.
 
     Raises:
         InvalidInputError: When a field is not of its type or the inability
@@ -123,6 +127,7 @@ class WorkInjuryEvent:
     direct_fund_days_by_year: dict[int, int] | None = None
     insurer_net_daily_pay: Decimal | None = None
     continuous_work_days_before: int | None = None
+    inail_recognized: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in (
@@ -141,6 +146,9 @@ class WorkInjuryEvent:
         ):
             path, count = f"WorkInjuryEvent.{name}", getattr(self, name)
             require_int(count, path, feature=_INJURY, minimum=0, optional=True)
+        if self.inail_recognized is not None:
+            path = "WorkInjuryEvent.inail_recognized"
+            require_bool(self.inail_recognized, path, feature=_INJURY)
         _check_wages(self.contractual_wage_by_year)
         _check_fund_facts(self.direct_fund_payment, self.direct_fund_days_by_year)
         if self.serious_illness_kind is not None:

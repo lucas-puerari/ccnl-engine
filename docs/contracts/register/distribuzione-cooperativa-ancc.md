@@ -10,7 +10,7 @@
 | **Lavoratori** | 72.740 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 4 su 77 |
+| **Clausole con risposta** | 100 su 102 |
 
 [← Scheda del contratto](../distribuzione-cooperativa-ancc.md)
 
@@ -34,17 +34,17 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 
 | | |
 |---|---|
-| **Calcolo di base** | ✅ |
-| **Limiti di questo contratto** | — |
+| **Calcolo di base** | ⏳ |
+| **Limiti di questo contratto** | base_salary (dal 01/10/2027) |
 
-Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 28 verified / 47 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 27 verified / 61 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -258,7 +258,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
-Nessun limite ancora valido registrato per questo contratto.
+!!! warning "distribuzione-cooperativa-ancc/vacancy_allowance_2027 · base_salary · effetto sugli importi: yes · awaiting_publication"
+    INDENNITÀ DI VACANZA CONTRATTUALE (art. 9 A c. 5, renewal of 2024, CNEL 183889 p. 3): the CCNL expires on 31 March 2027. Without an agreement, 'dopo un periodo di 6 mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d indennità di vacanza contrattuale) per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.
+
+    **Quando:** si applica `base_salary`; dal 2027-10-01.
+
+    **Come si risolve:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 9 from 1 October 2027 at 30% of the 2027 forecast.
 
 ### Di tutto il motore
 
@@ -272,6 +277,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | https://olympus.uniurb.it/index.php?option=com_content&view=article&id=31717:coop29324&catid=262&Itemid=139 | altro | 2024-03-29 | [↗](https://olympus.uniurb.it/index.php?option=com_content&view=article&id=31717:coop29324&catid=262&Itemid=139) |
 | https://ilccnl.it/contratto/ccnl/cooperative-di-consumo | tabella_retributiva | 2024-03-29 | [↗](https://ilccnl.it/contratto/ccnl/cooperative-di-consumo) |
 | Ipotesi di accordo di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, Roma 29 marzo 2024 (deposito CNEL, accordo 183889, scansione firmata) | cnel | 2024-03-29 | [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) |
+| CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765) | cnel | 2011-12-22 | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) |
 
 ??? note "Note di copertura"
     SALARY MODEL: split. base_salary = minimo tabellare only. fixed_allowances per level: (1) CONTINGENZA frozen since January 1993, level-specific constant; (2) TERZO_ELEMENTO 3.07 EUR all levels, constant; (3) INDENNITA_FUNZIONE 250.76 EUR, Q only, constant since 2008. Total monthly = base_salary + CONTINGENZA + TERZO_ELEMENTO (+ INDENNITA_FUNZIONE for Q). Verified against kitech.it Dec 2025 table: Q=2985.20 (expected 2985.23), L1=2533.93 (expected 2533.96), L4=1763.99 (expected 1764.02). 3-cent gap = TERZO_ELEMENTO rounding (3.07 filcams vs 3.10 kitech); filcams used.

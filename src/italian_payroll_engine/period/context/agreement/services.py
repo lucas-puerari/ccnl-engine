@@ -241,6 +241,7 @@ def load_contract(
         ),
         ccnl,
         request.run,
+        request.employment_period,
     )
     if not level_in_force(selected_level, tctx.competence):
         msg = (

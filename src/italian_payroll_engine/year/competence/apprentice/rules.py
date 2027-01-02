@@ -45,13 +45,22 @@ def plan_apprentice(employment: Employment, year: int, run: PayrollRun) -> Emplo
 
 
 def employment_on(
-    timeline: Timeline, run: PayrollRun, paid_on: date, year: int
+    timeline: Timeline,
+    run: PayrollRun,
+    paid_on: date,
+    year: int,
+    pay_until: date | None = None,
 ) -> Employment:
     """Return the employment a run of a year plan pays.
 
     Returns:
         The employment of ``timeline`` with the changes up to
         :func:`~italian_payroll_engine.employment.change.services.terms_day`, an
-        apprentice with the months of ``run`` (:func:`plan_apprentice`).
+        apprentice with the months of ``run`` (:func:`plan_apprentice`); no
+        change after ``pay_until``, the last day of the month whose pay an
+        extra month is.
     """
-    return plan_apprentice(in_force_on(timeline, terms_day(run, paid_on)), year, run)
+    day = terms_day(run, paid_on)
+    if pay_until is not None:
+        day = min(day, pay_until)
+    return plan_apprentice(in_force_on(timeline, day), year, run)

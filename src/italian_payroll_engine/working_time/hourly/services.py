@@ -8,6 +8,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.compensation.hourly.inclusive.rules import supplement_chain
 from italian_payroll_engine.compensation.presence.part_time.rules import presence_shares
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
@@ -66,7 +67,13 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
     ruleset = ccnl.ruleset
     return HourlyTerms(
         ccnl=ccnl,
-        chain=ctx.full_time_chain,
+        chain=supplement_chain(
+            ccnl,
+            request.roles,
+            request.level_code,
+            ctx.full_time_chain,
+            ctx.contract.tctx.competence,
+        ),
         pay_chain=ctx.chain,
         month_chain=ctx.regular_chain,
         level_code=request.level_code,

@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 261 su 526 |
+| **Clausole con risposta** | 263 su 531 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -33,6 +33,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **D1** | 1.839,19 € | 1.871,02 € | 1.906,39 € | 1.941,76 € | +35,37 € | 10,33 € | 1.849,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D1&shown=1839.19+from+2026-10-01%3B+1871.02+from+2027-01-01%3B+1906.39+from+2027-08-01%3B+1941.76+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **D2s** | 1.663,25 € | 1.692,03 € | 1.724,01 € | 1.755,99 € | +31,98 € | 10,33 € | 1.673,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D2s&shown=1663.25+from+2026-10-01%3B+1692.03+from+2027-01-01%3B+1724.01+from+2027-08-01%3B+1755.99+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.439,36 € | 1.464,27 € | 1.491,95 € | 1.519,63 € | +27,68 € | 10,33 € | 1.449,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D2&shown=1439.36+from+2026-10-01%3B+1464.27+from+2027-01-01%3B+1491.95+from+2027-08-01%3B+1519.63+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
+| **J** | 1.226,54 € | 1.226,54 € | 1.226,54 € | 1.226,54 € | - | 10,33 € | 1.236,87 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=J&shown=1226.54+from+2026-10-01%3B+1226.54+from+2027-01-01%3B+1226.54+from+2027-08-01%3B+1226.54+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
@@ -97,7 +98,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 59 clausole, 30 calcolate"
+??? note "Paga base: 61 clausole, 31 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 15, nota 7 | calcolata |
@@ -122,6 +123,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Appendice A Art. 16 commi 2-5 | non ancora calcolata |
     | Minimo tabellare | Appendice A Art. 8 | non ancora calcolata |
     | Minimo tabellare | Appendice A Art. 8 comma 8 | non ancora calcolata |
+    | Minimo tabellare | Appendice A, Art. 16, Quadri | non ancora calcolata |
     | Minimo tabellare | Appendice B Art. 15 | non ancora calcolata |
     | Minimo tabellare | Appendice B Art. 16 | non ancora calcolata |
     | Minimo tabellare | Appendice B Art. 16 comma 8 | non ancora calcolata |
@@ -138,6 +140,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Art. 27 c. 3 | calcolata |
     | Minimo tabellare | Art. 27 c. 4 | calcolata |
     | Minimo tabellare | Art. 27 chiarimento | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 27 rinnovo; Art. 15 D c. 3 a p. 69 | calcolata |
     | Minimo tabellare | Art. 27 tabella | non ancora calcolata |
     | Minimo tabellare | Art. 28 | calcolata |
     | Minimo tabellare | Art. 44 bis c. 10 | calcolata |
@@ -182,14 +185,14 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Inquadramento e apprendistato: 58 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Apprendistato (3 clausole) | Art. 14 c. 5 | calcolata |
     | Apprendistato | Art. 14 comma 10 | non ancora calcolata |
     | Apprendistato | Art. 14 comma 30 | non ancora calcolata |
     | Apprendistato | Art. 14 comma 5 | calcolata |
-    | Apprendistato (3 clausole) | Art. 14 tabella | calcolata |
     | Categoria di inquadramento (4 clausole) | Allegato 15 | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Appendice B Art. 15 | non ancora calcolata |
-    | Categoria di inquadramento | Appendice B Art. 16 comma 11 | non ancora calcolata |
     | Categoria di inquadramento | Appendice B Art. 32 disposizioni | non ancora calcolata |
+    | Categoria di inquadramento | Appendice B, Art. 16 c. 11 (pp. 191-192) | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 15 area conduzione | non ancora calcolata |
     | Categoria di inquadramento | Art. 15 area impianti | non ancora calcolata |
     | Categoria di inquadramento | Art. 15 area impianti livelli 2/3 | non ancora calcolata |
@@ -296,7 +299,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività (2 clausole) | Art. 32 lett. c | calcolata |
     | Retribuzione festività soppresse (3 clausole) | Appendice A Art. 21 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 81 clausole, 62 calcolate"
+??? note "Ferie, permessi e congedi: 81 clausole, 63 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze non retribuite | Art. 28 cc. 1-2 | calcolata |
@@ -329,8 +332,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Permessi retribuiti (2 clausole) | Art. 39 c. 2 | calcolata |
     | Permessi retribuiti (3 clausole) | Art. 40 | calcolata |
     | Permessi retribuiti | Art. 41 | non ancora calcolata |
+    | Permessi retribuiti | Art. 41 A c. 10 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 41 A c. 4 | calcolata |
-    | Permessi retribuiti | Art. 41 A comma 10 | non ancora calcolata |
     | Permessi retribuiti | Art. 41 A comma 5 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 42 c. 9 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 46 a) c. 1 | calcolata |
@@ -351,7 +354,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Permessi retribuiti (2 clausole) | Art. 69 c. 7 | calcolata |
     | Permessi sindacali retribuiti | Allegato 9 g | non ancora calcolata |
 
-??? note "Malattia e infortunio: 30 clausole, 25 calcolate"
+??? note "Malattia e infortunio: 31 clausole, 25 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 11 | calcolata |
@@ -376,6 +379,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Malattia | Art. 43 G c. 1 | calcolata |
     | Malattia (2 clausole) | Art. 43 G c. 1 a | calcolata |
     | Malattia | Art. 43 G c. 1 b | calcolata |
+    | Malattia | Art. 43 G c. 2 | non ancora calcolata |
     | Malattia | Art. 43 G c. 3 | calcolata |
     | Malattia | Art. 43 H | non ancora calcolata |
 
@@ -388,7 +392,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo di maternità | Art. 45 | calcolata |
     | Congedo di maternità | Art. 45 A comma 2 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 62 clausole, 22 calcolate"
+??? note "Indennità, trasferte e rimborsi: 63 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità aziendale speciale | Appendice A Art. 27 | non ancora calcolata |
@@ -409,6 +413,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di trasferta | Art. 33 | calcolata, lettura da confermare |
     | Indennità di trasferta | Art. 33 | non cambia la busta paga |
     | Indennità di trasferta (2 clausole) | Art. 33 c. 4 b | calcolata |
+    | Indennità di trasferta | Art. 33 c. 4 b | non ancora calcolata |
     | Indennità di trasferta | Art. 33 c. 5 | calcolata |
     | Indennità di trasporto | Art. 17 trasporto lunga percorrenza comma 6 | non cambia la busta paga |
     | Indennità integrativa | Art. 32 lett. d | calcolata |
@@ -502,7 +507,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattenute disciplinari | Art. 68 comma 5 | non ancora calcolata |
     | Trattenute sindacali (2 clausole) | Art. 58, 2 c. 2 | calcolata |
 
-??? note "Fine del rapporto e TFR: 46 clausole, 21 calcolate"
+??? note "Fine del rapporto e TFR: 47 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo TFR | Allegato 10 punti 2-4 | non ancora calcolata |
@@ -537,6 +542,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattamento di fine rapporto | Appendice A Art. 71 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 44 bis comma 4 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 5 c. 12 | calcolata |
+    | Trattamento di fine rapporto | Art. 71 c. 2 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 71 cc. 2-3 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 71 norma speciale | calcolata |
     | Trattamento di fine rapporto | Art. 9 comma 3 | non ancora calcolata |
@@ -568,7 +574,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     Per avere la paga di un'ora si divide la paga del mese per 169.
 
 ??? note "Da dove vengono i minimi"
-    **Fonte dei minimi:** [igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)](https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf), p. 97.
+    **Fonte dei minimi:** [igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)](https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf), p. 97; [CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)](https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf), p. 96.
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/igiene-ambientale-utilitalia.md): fonti, controlli e limiti.

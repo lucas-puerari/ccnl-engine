@@ -20,7 +20,8 @@ impiegato of March 2026 with his increments (ferie, ROL, ex festività):
 - Ortofrutticoli 4, 1,780.63: 148.39; 5.5 h / 173 = 56.61, no ex festività.
 - Studi 4, 1,635.42: 22 / 12 = 1.8333 days, 115.32; 3.3333 h / 170 = 32.07; a
   third of a day (art. 98) / 26 = 20.97.
-- Distribuzione cooperativa 4, 1,803.88: 150.32; 6 h / 165 = 65.60; 29.15.
+- Distribuzione cooperativa 4, 1,803.88: 150.32; 6 h / 168 = 64.42; 28.63 (a
+  hire after 22 December 2011 works 40 hours, art. 113 c. 5).
 - Farmacie private 2, 1,840.84: 153.40; 3.3333 h / 173 = 35.47; 28.38.
 - Farmacie rurali 2, 1,792.20: 149.35; 34.53; 27.63.
 """
@@ -48,7 +49,7 @@ _MONTHS: dict[str, tuple[str, int, tuple[str, ...]]] = {
     "agenti-immobiliari-fiaip": ("IV", 15, ("152.43", "50.81", "29.03")),
     "ortofrutticoli-agrumari": ("4", 15, ("148.39", "56.61")),
     "studi-professionali-confprofessioni": ("4", 15, ("115.32", "32.07", "20.97")),
-    "distribuzione-cooperativa-ancc": ("4", 16, ("150.32", "65.60", "29.15")),
+    "distribuzione-cooperativa-ancc": ("4", 16, ("150.32", "64.42", "28.63")),
     "farmacie-private-h121": ("2", 16, ("153.40", "35.47", "28.38")),
     "farmacie-rurali-sussidiate-h121": ("2", 16, ("149.35", "34.53", "27.63")),
 }

@@ -36,13 +36,22 @@ def _rates(
 
 
 def test_ancc_rates_of_articles_121_to_132() -> None:
-    """20/25/35/55% overtime, ordinary night 25%, rest day and holiday 35%."""
+    """20/25/35/55% overtime, ordinary night 25%, rest day and holiday 35%.
+
+    Part time 35%, 1.5% and 36.5% (arts. 108 and 109, renewal of 2024); nothing
+    to the staff with directive duties (art. 123).
+    """
     assert _rates("distribuzione-cooperativa-ancc") == {
         "OT_DIURNO": ("0.20", None),
         "OT_DIURNO_EXTRA": ("0.25", 48),
         "OT_FESTIVO": ("0.35", None),
         "OT_NOTTURNO": ("0.55", None),
         "OT_NOTTURNO_FESTIVO": ("0.55", None),
+        "OT_SUPPLEMENTARE_PT": ("0.35", None),
+        "OT_CLAUSOLA_COLLOCAZIONE": ("0.015", None),
+        "OT_CLAUSOLA_AUMENTO": ("0.365", None),
+        "OT_DIURNO_PREPOSTI": ("0", None),
+        "OT_DIURNO_EXTRA_PREPOSTI": ("0", Decimal(48)),
         "ANCC_NOTTURNO": ("0.25", None),
         "ANCC_FESTIVO": ("0.35", None),
         "ANCC_RIPOSO": ("0.35", None),

@@ -33,6 +33,7 @@ def _event(**facts: object) -> WorkInjuryEvent:
             "WorkInjuryEvent.prior_average_net_monthly_pay",
         ),
         ({"injury_on": "2026-03-03"}, "WorkInjuryEvent.injury_on"),
+        ({"inail_recognized": 1}, "WorkInjuryEvent.inail_recognized"),
     ],
 )
 def test_a_bad_fact_is_refused_by_name(facts: dict[str, object], field: str) -> None:
