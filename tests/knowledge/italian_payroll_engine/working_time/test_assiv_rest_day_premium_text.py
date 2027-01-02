@@ -58,8 +58,6 @@ def _rest(service: str) -> HolidayWorkEvent:
     ],
     ids=["recovered", "recovered-late", "overtime-rest-day", "overtime-holiday"],
 )
-def test_the_premium_of_a_rest_day_and_of_a_holiday(
-    event: WorkEvent, pay: str
-) -> None:
+def test_the_premium_of_a_rest_day_and_of_a_holiday(event: WorkEvent, pay: str) -> None:
     """The amount the event adds to the month."""
     assert _paid(event) - _paid() == Decimal(pay)

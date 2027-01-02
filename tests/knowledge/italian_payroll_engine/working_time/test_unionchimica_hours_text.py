@@ -118,8 +118,6 @@ def test_the_weekly_tiers_of_the_overtime(
     1.10) = 41.45.  From 1 May 10% from 37.5: 12.9543 x 3.30 = 42.75.  Past 48,
     30%: 12.9543 x (2 x 1.10 + 2 x 1.30) = 62.18.
     """
-    event = OvertimeEvent(
-        day, Decimal(hours), weekly_hours_before=Decimal(before)
-    )
+    event = OvertimeEvent(day, Decimal(hours), weekly_hours_before=Decimal(before))
 
     assert paid(run(day.month, event), "_evt0") == Decimal(amount)

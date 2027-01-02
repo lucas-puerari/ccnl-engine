@@ -43,6 +43,8 @@ _MINIMI = {
     (2026, 3): "2080.91 1936.20 1828.24 1758.00 1656.98 1595.91 1521.84",
     (2026, 11): "2106.03 1959.57 1850.31 1779.22 1676.98 1615.17 1540.21",
 }
+
+
 def _category(level: str) -> WorkerCategory:
     return WorkerCategory.IMPIEGATO if level == "1" else WorkerCategory.OPERAIO
 

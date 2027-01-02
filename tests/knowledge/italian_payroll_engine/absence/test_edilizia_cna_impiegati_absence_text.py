@@ -6,17 +6,21 @@ CCNL edilizia artigianato, print of 20 May 2025 (PDF 0c6e4b8d8ade...), PDF pages
   six years the whole pay for six months and 50% for the rest; past six years the
   whole pay for six months, 75% for three and 50% for the rest.  With several
   illnesses, three months past the six: the first in full, the others at 50%.
+  The pay is that of art. 48 elements 1 to 8, on 173 hours: minimo, contingenza,
+  scatti, and the EDR as a continuing and fixed sum (element 7).
 - Allegato B, point 4 (p. 158): with no work paid in the month, "le imposte ed i
   contributi effettivi sugli accantonamenti" come off the 18.5% itself.  Level 3
   operaio, March 2026, 22 days of 8 hours at 11.240289: 18.5% of 1,978.29 is
   365.98.  The contributions are 100.21 on 1,056.00: 34.73 of it.  The IRPEF of
   the run is 178.30 on 1,943.16: 30.39 of the other 331.25.  Left, 300.86.
+  The 1,943.16 is the gross 2,093.80 less 100.21 of contributions and 50.43 of
+  renewal pay under the substitute tax.
 """
 
 from __future__ import annotations
 
 from datetime import date
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal
 
 import pytest
 
@@ -41,9 +45,9 @@ def _ill(first: date, last: date = _LAST) -> SicknessEpisode:
     return SicknessEpisode(f"from-{first}", first, last)
 
 
-def _share(
+def _firm(
     hired: date, episode: SicknessEpisode, earlier: tuple[SicknessEpisode, ...] = ()
-) -> tuple[Decimal, Decimal]:
+) -> Decimal:
     month = run(
         3,
         episode,
@@ -53,17 +57,17 @@ def _share(
         hired=hired,
         earlier=earlier,
     )
-    return paid(month, "_abs"), paid(month, "_crnz") + paid(month, "_intg")
+    return paid(month, "_crnz") + paid(month, "_intg")
 
 
 @pytest.mark.parametrize(
-    ("hired", "since", "rate"),
+    ("hired", "since", "firm"),
     [
-        (date(2025, 1, 1), date(2026, 3, 2), "1"),
-        (date(2022, 1, 1), date(2025, 8, 1), "0.5"),
-        (date(2018, 1, 1), date(2026, 3, 2), "1"),
-        (date(2018, 1, 1), date(2025, 8, 1), "0.75"),
-        (date(2018, 1, 1), date(2025, 5, 1), "0.5"),
+        (date(2025, 1, 1), date(2026, 3, 2), "1007.76"),
+        (date(2022, 1, 1), date(2025, 8, 1), "509.69"),
+        (date(2018, 1, 1), date(2026, 3, 2), "1030.97"),
+        (date(2018, 1, 1), date(2025, 8, 1), "773.23"),
+        (date(2018, 1, 1), date(2025, 5, 1), "515.49"),
     ],
     ids=[
         "two-years",
@@ -73,26 +77,29 @@ def _share(
         "senior-month-11",
     ],
 )
-def test_one_illness_of_an_impiegato(hired: date, since: date, rate: str) -> None:
-    """The share of the pay withheld in March, by service and month of illness."""
-    withheld, firm = _share(hired, _ill(since))
+def test_one_illness_of_an_impiegato(hired: date, since: date, firm: str) -> None:
+    """What the firm pays of 2-13 March, by service and month of illness.
 
-    assert withheld > 0
-    assert firm == (withheld * Decimal(rate)).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    80 hours of 173 of the month: 2,179.28 with no scatto is 1,007.76; 2,204.38
+    with two, half is 509.69; 2,229.48 with four is 1,030.97, 75% 773.23, half
+    515.49.
+    """
+    assert _firm(hired, _ill(since)) == Decimal(firm)
 
 
 @pytest.mark.parametrize(
-    ("ended", "rate"),
-    [(date(2025, 9, 30), "1"), (date(2025, 11, 30), "0.5")],
+    ("ended", "firm"),
+    [(date(2025, 9, 30), "1007.76"), (date(2025, 11, 30), "503.88")],
     ids=["first-added-month", "third-added-month"],
 )
-def test_several_illnesses_add_three_months(ended: date, rate: str) -> None:
-    """After one from 1 April 2025, a second on 2 March 2026, under two years."""
-    earlier = (_ill(date(2025, 4, 1), ended),)
-    withheld, firm = _share(date(2025, 1, 1), _ill(date(2026, 3, 2)), earlier)
+def test_several_illnesses_add_three_months(ended: date, firm: str) -> None:
+    """After one from 1 April 2025, a second on 2 March 2026, under two years.
 
-    assert withheld > 0
-    assert firm == (withheld * Decimal(rate)).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    The whole 1,007.76 in the first added month, half of it later.
+    """
+    earlier = (_ill(date(2025, 4, 1), ended),)
+
+    assert _firm(date(2025, 1, 1), _ill(date(2026, 3, 2)), earlier) == Decimal(firm)
 
 
 def test_a_month_without_work_bears_its_own_withholdings() -> None:
