@@ -2119,6 +2119,24 @@
       "remediation": "2008 art. 20 c. 9 p. 17 pays the accrued thirteenth to the last effective day of probation service."
     },
     {
+      "id": "thirteenth_month_reduced_pay",
+      "institute": "thirteenth_month",
+      "variant": "reduced_pay",
+      "source": {
+        "document_id": "dlcps-263-1946-art7",
+        "section": "Art. 7, comma 3; CCNL 16/10/2008 art. 93(1)(g)"
+      },
+      "discriminant": "reduced_pay",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#parameters.thirteenth_reduced_pay",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_reduced_thirteenth_text.py::test_reduced_university_thirteenth_amount",
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_reduced_thirteenth_text.py::test_sickness_and_criminal_allowance_ratei_use_the_paid_share"
+      ],
+      "remediation": "Art. 7(3), preserved by CCNL 2008 art. 93(1)(g), scales reduced sickness ratei. Precautionary criminal allowance scales the rateo instead of excluding it (worker-favourable interpretation; the statute distinguishes suspension of pay from reduced pay). The parental rateo remains intact under D.Lgs. 151/2001 art. 34(5)."
+    },
+    {
       "id": "thirteenth_month_university",
       "institute": "thirteenth_month",
       "variant": "university",

@@ -296,6 +296,26 @@
         },
         "transformation": "The caller states the exact annual tabular salary and project amount already paid in the year; limit each designated bonus to the remaining 15% of the annual table."
       }
+    },
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "preserve_parental": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "dlcps-263-1946-art7",
+            "title": "D.Lgs.C.P.S. 25 ottobre 1946, n. 263, art. 7 (tredicesima mensilità dei personali statali), testo vigente",
+            "kind": "legge",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-25;263~art7",
+            "published_on": "1946-10-25",
+            "sha256": "18895e3af27ee38b65a2e852383b4c810d837db120c4aa21b6c1e5678dd1e472"
+          },
+          "section": "Art. 7, comma 3; CCNL 16/10/2008 art. 93(1)(g)",
+          "quote": "il relativo rateo della gratificazione è ridotto nella stessa proporzione della riduzione di dette competenze"
+        },
+        "transformation": "Proportion the thirteenth to reduced sickness pay. For the criminal precautionary allowance, the favourable reading proportions the rateo to the allowance rather than treating the period as a suspension without salary. Parental leave is protected separately under D.Lgs. 151/2001 art. 34(5)."
+      }
     }
   },
   "levels": [
@@ -1707,7 +1727,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "b01aca9adc107681323807ffcab6c35c52c662ddee75aaa631946ae1ec1a5713",
+    "source_hash": "bcd39123efbb5ecfcf08e3d28dc1386a37702db494dc65cdf15a6d6cf1ac3570",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
