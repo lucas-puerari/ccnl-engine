@@ -97,13 +97,27 @@ def own_parameters(
     }
 
 
+def _own_insured(rules: SubsectorRules) -> dict[str, object]:
+    """Return the treatment of the insured absences the sub-sector sets.
+
+    Returns:
+        The injury and the maternity rules, those set alone.
+    """
+    own: dict[str, object] = {}
+    if rules.injury_rules is not None:
+        own |= {"injury": rules.injury_rules, "legacy_section_injury": None}
+    if rules.maternity is not None:
+        own["maternity"] = rules.maternity
+    return own
+
+
 def own_work_rules(
     work: CCNLWorkRules, rules: SubsectorRules, category: WorkerCategory | None
 ) -> CCNLWorkRules:
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
-        ``work`` with the sickness, injury, Sunday-holiday, trasferta,
+        ``work`` with the sickness, injury, maternity, Sunday-holiday, trasferta,
         time-supplement, notice, standby, crew and monthly-ratei rules that
         are set, the TFR rule, the caps of the fines, the absence rules of
         ``category`` and the leave rules: a sub-sector with ``leave_rules`` has
@@ -145,8 +159,7 @@ def own_work_rules(
         }
     if rules.sickness_rules is not None:
         update["legacy_section_sickness_rules"] = None
-    if rules.injury_rules is not None and work.insured_absence is not None:
-        update["insured_absence"] = work.insured_absence.model_copy(
-            update={"injury": rules.injury_rules, "legacy_section_injury": None}
-        )
+    insured = _own_insured(rules)
+    if insured and work.insured_absence is not None:
+        update["insured_absence"] = work.insured_absence.model_copy(update=insured)
     return work.model_copy(update=update)

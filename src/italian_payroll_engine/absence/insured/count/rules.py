@@ -22,6 +22,8 @@ if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
     from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
 
+#: Code of the notice of a top-up a long absence after the birth takes away.
+ABSENCE_ASSUMED = "maternity_absence_after_birth_assumed"
 #: Code of the notice of a leave that may be the later part of another event.
 FIRST_DAY_ASSUMED = "maternity_first_day_assumed"
 
@@ -64,6 +66,39 @@ def first_day_notice(
                 f"leave, counted here from {event.started_on.isoformat()}: if an "
                 "earlier event holds the first part of the same leave, state "
                 "MaternityLeaveEvent.first_day_of_leave"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        ),
+    )
+
+
+def long_absence_notice(
+    event: MaternityLeaveEvent, rules: MaternityRules | None, *, topped_up: bool
+) -> tuple[CalculationIssue, ...]:
+    """Return the notice of a top-up due only for a short absence after the birth.
+
+    Args:
+        event: The leave of the run.
+        rules: The maternity rules of the CCNL, ``None`` without any.
+        topped_up: Whether the run pays a top-up of the leave.
+
+    Returns:
+        A provisional notice that does not block when the CCNL limits the absence
+        and the event does not say whether it is longer; else nothing.
+    """
+    months = None if rules is None else rules.longest_absence_after_birth
+    if months is None or event.long_absence_after_birth is not None or not topped_up:
+        return ()
+    return (
+        CalculationIssue(
+            code=ABSENCE_ASSUMED,
+            capability="maternity_leave",
+            message=(
+                f"the CCNL tops up the leave when the whole absence after the birth "
+                f"lasts {months} months at most, and the run takes it as such: state "
+                "MaternityLeaveEvent.long_absence_after_birth"
             ),
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.CONDITION,

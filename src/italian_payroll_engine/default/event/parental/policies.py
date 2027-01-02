@@ -44,6 +44,10 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "the leave starts with this event; a CCNL that counts its top-up in "
         "months has a maternity_first_day_assumed notice when the event is shorter"
     ),
+    "MaternityLeaveEvent.long_absence_after_birth": absence_is_fact(
+        "an absence after the birth within the months of a CCNL that limits it: the "
+        "top-up is paid with a maternity_absence_after_birth_assumed notice"
+    ),
     "WorkInjuryEvent.inail_extra_months_pay": requires_fact(
         "workplace_injury",
         "event.inail_extra_months_pay",

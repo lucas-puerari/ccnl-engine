@@ -59,6 +59,10 @@ class OvertimeKind(StrEnum):
         MULTIWEEK_SUDDEN: Hours of a multi-week schedule for sudden needs,
             Monday to Friday, premium only.
         MULTIWEEK_SUDDEN_SATURDAY: The same hours on a Saturday.
+        MOVED_HOURS: Hours of a full-time worker that the employer moves out of
+            the ordinary timetable (Telecomunicazioni art. 26 c. 2: "ore di
+            lavoro non coincidenti con la collocazione ordinaria", 15%):
+            already in the pay, they take the premium of their band only.
         RECOVERY_COURSE: Hours of a teacher's recovery course beyond the
             orario d'obbligo (scuola, Tabella E1.6), paid at their band.
         EXTRA_TEACHING: Additional teaching hours of a teacher.
@@ -94,6 +98,7 @@ class OvertimeKind(StrEnum):
     MULTIWEEK_SATURDAY = "plurisettimanale_sabato"
     MULTIWEEK_SUDDEN = "plurisettimanale_improvviso"
     MULTIWEEK_SUDDEN_SATURDAY = "plurisettimanale_improvviso_sabato"
+    MOVED_HOURS = "ore_spostate"
     RECOVERY_COURSE = "corso_recupero"
     EXTRA_TEACHING = "insegnamento_aggiuntivo"
     EXTRA_NON_TEACHING = "non_insegnamento_aggiuntivo"
@@ -111,6 +116,7 @@ PREMIUM_ONLY = frozenset({
     OvertimeKind.MULTIWEEK_SATURDAY,
     OvertimeKind.MULTIWEEK_SUDDEN,
     OvertimeKind.MULTIWEEK_SUDDEN_SATURDAY,
+    OvertimeKind.MOVED_HOURS,
 })
 
 

@@ -8,9 +8,9 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 766 | 3003 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 671 | 423 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1285 | 4856 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 358 485 | 0 | 1425 | 4830 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
-| artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
+| artigianato | 8 | 1 280 694 | 0 | 218 | 820 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
 | agricoltura | 8 | 749 675 | 0 | 80 | 318 | 5 | `operai-agricoli-florovivaisti` |
 | credito | 3 | 384 920 | 0 | 54 | 529 | 0 | `bancari-abi` |
@@ -98,7 +98,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | [`alimentari-federalimentare`](../contracts/alimentari-federalimentare.md) | 210 296 | 📝 Bozza | 0 | 11 | 290 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 161 320 | 🤖 AI | 0 | 0 | 137 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | 🤖 AI | 0 | 1 | 297 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
-| [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | 📝 Bozza | 0 | 39 | 30 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | 📝 Bozza | 0 | 179 | 4 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | 📝 Bozza | 0 | 56 | 125 | aggregatore | nessuno | nessuno |
 | [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | 📝 Bozza | 0 | 99 | 36 | aggregatore | nessuno | nessuno |
 | [`autoferrotranvieri-internavigatori`](../contracts/autoferrotranvieri-internavigatori.md) | 111 699 | 📝 Bozza | 0 | 138 | 115 | parte firmataria o fonte ufficiale | nessuno | nessuno |
@@ -152,7 +152,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`metalmeccanico-artigianato`](../contracts/metalmeccanico-artigianato.md) (riferimento) | 513 858 | 🤖 AI | 0 | 41 | 177 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`edilizia-artigianato-cna`](../contracts/edilizia-artigianato-cna.md) | 178 173 | 🤖 AI | 0 | 17 | 117 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
-| [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 143 396 | 📝 Bozza | 0 | 8 | 89 | aggregatore | nessuno | nessuno |
+| [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 143 396 | 📝 Bozza | 0 | 100 | 87 | aggregatore | nessuno | nessuno |
 | [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 129 883 | 🤖 AI | 0 | 2 | 50 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 116 360 | 📝 Bozza | 0 | 51 | 11 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 94 732 | 🤖 AI | 0 | 0 | 141 | parte firmataria o fonte ufficiale | maintainer | 2027-02-01 |

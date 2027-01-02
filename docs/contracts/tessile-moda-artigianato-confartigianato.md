@@ -8,7 +8,7 @@
 | **Codice CNEL** | V751 |
 | **Ultimo rinnovo** | 16 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 14 |
+| **Clausole con risposta** | 36 su 45 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -30,6 +30,7 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 | **5s** | 1.934,62 € | 2.012,99 € | +78,37 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=5s&shown=1934.62+from+2025-10-01%3B+2012.99+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.751,06 € | 1.813,56 € | +62,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=5&shown=1751.06+from+2025-10-01%3B+1813.56+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **4** | 1.617,92 € | 1.675,42 € | +57,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=4&shown=1617.92+from+2025-10-01%3B+1675.42+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+| **3s** | 1.699,03 € | 1.768,42 € | +69,39 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=3s&shown=1699.03+from+2025-10-01%3B+1768.42+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **3** | 1.551,03 € | 1.606,03 € | +55,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=3&shown=1551.03+from+2025-10-01%3B+1606.03+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.485,39 € | 1.538,39 € | +53,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=2&shown=1485.39+from+2025-10-01%3B+1538.39+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.404,41 € | 1.454,41 € | +50,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato&level=1&shown=1404.41+from+2025-10-01%3B+1454.41+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
@@ -58,6 +59,18 @@ Vale la colonna «Dal …» con la data più recente già passata.
     | **3** | 1.649,46 € | 1.716,46 € | +67,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+chimica&level=3&shown=1649.46+from+2025-10-01%3B+1716.46+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **2** | 1.576,67 € | 1.640,68 € | +64,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+chimica&level=2&shown=1576.67+from+2025-10-01%3B+1640.68+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.473,01 € | 1.532,83 € | +59,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+chimica&level=1&shown=1473.01+from+2025-10-01%3B+1532.83+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+
+    Vale la colonna «Dal …» con la data più recente già passata.
+
+??? note "Minimi del settore: concia"
+    | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Aumento dal 1° ottobre 2026 | Errore? |
+    |---|---:|---:|---:|---|
+    | **6** | 2.048,42 € | 2.131,57 € | +83,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+concia&level=6&shown=2048.42+from+2025-10-01%3B+2131.57+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+    | **5** | 1.843,02 € | 1.917,80 € | +74,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+concia&level=5&shown=1843.02+from+2025-10-01%3B+1917.80+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+    | **4** | 1.747,55 € | 1.818,74 € | +71,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+concia&level=4&shown=1747.55+from+2025-10-01%3B+1818.74+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+    | **3** | 1.649,46 € | 1.716,46 € | +67,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+concia&level=3&shown=1649.46+from+2025-10-01%3B+1716.46+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+    | **2** | 1.576,67 € | 1.640,68 € | +64,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+concia&level=2&shown=1576.67+from+2025-10-01%3B+1640.68+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
+    | **1** | 1.473,01 € | 1.532,83 € | +59,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+concia&level=1&shown=1473.01+from+2025-10-01%3B+1532.83+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
     Vale la colonna «Dal …» con la data più recente già passata.
 
@@ -133,15 +146,18 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi pi
 
 ## Ferie
 
-Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+20 giorni di ferie all'anno, a tempo pieno.
 
-| Anzianità | Giorni all'anno |
-|---|---:|
-| All'inizio | 20 |
-| Dopo 10 anni | 22 |
-| Dopo 15 anni | 23 |
+- Con la settimana di 6 giorni: 24 giorni.
 
-In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+Alcuni gruppi hanno regole diverse:
+
+- Settore chimica: all'inizio 20 giorni, dopo 10 anni 22 giorni, dopo 15 anni 23 giorni.
+- Settore vetro: all'inizio 20 giorni, dopo 10 anni 22 giorni, dopo 15 anni 23 giorni.
+- Settore ceramica: all'inizio 20 giorni, dopo 12 anni 21 giorni.
+- Settore concia: all'inizio 20 giorni, dopo 10 anni 22 giorni, dopo 15 anni 23 giorni.
+
+In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
@@ -165,27 +181,101 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
+??? note "Paga base: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Minimo tabellare | Verbale del 24 luglio 2024, art. 67 | calcolata |
+    | Retribuzione a cottimo | Art. 73 | non ancora calcolata |
+
+??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Art. 67 | calcolata |
+    | Scatti di anzianità | Art. 67, Settore occhialeria | calcolata |
+
+??? note "Inquadramento e apprendistato: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato | Art. 68, punto 7 - Retribuzione | calcolata |
+    | Mansioni superiori | Art. 99 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 12 clausole, 5 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Somma una tantum | Art. 32 | non ancora calcolata |
+    | Tredicesima | Artt. 53, 107, 116 | calcolata |
+
+??? note "Orario, straordinari e turni: 5 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Banca ore | Artt. 44, 45 | non ancora calcolata |
+    | Lavoro a turni | Art. 46 | calcolata |
+    | Lavoro notturno | Art. 43 | calcolata |
+    | Orario di lavoro | Art. 48 | calcolata |
+    | Orario flessibile | Art. 41 | non ancora calcolata |
+
+??? note "Domeniche e festività: 3 clausole, 3 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Domeniche e festività | Artt. 49, 111, 115 | calcolata |
+    | Lavoro festivo | Artt. 43, 47, 111, 115 | calcolata |
+    | Maggiorazione per festività | Art. 36 | calcolata |
+
+??? note "Ferie, permessi e congedi: 5 clausole, 4 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Congedo per vittime di violenza | Art. 84 bis | calcolata |
+    | Ferie | Art. 52 | calcolata |
+    | Permessi per lutto | Artt. 51, 55 | non ancora calcolata |
+    | Permessi retribuiti | Art. 49 | calcolata |
+    | Permessi retribuiti | Artt. 49, 50 | calcolata |
+
+??? note "Malattia e infortunio: 12 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 110 | calcolata |
-    | Infortunio sul lavoro | Art. 110 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 97 | non ancora calcolata |
-    | Malattia (3 clausole) | Art. 109 | calcolata |
-    | Malattia (2 clausole) | Art. 109 | non ancora calcolata |
-    | Malattia (2 clausole) | Art. 118 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 110 | non cambia la busta paga |
+    | Infortunio sul lavoro | Art. 97 | non cambia la busta paga |
+    | Malattia (5 clausole) | Art. 109 | calcolata |
+    | Malattia (2 clausole) | Art. 118 | calcolata |
     | Malattia | Art. 97 | calcolata |
     | Malattia | Art. 97 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
+??? note "Maternità, paternità e famiglia: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenuta per assenza | Art. 37 - Determinazione della retribuzione oraria | calcolata, lettura da confermare |
+    | Congedo di maternità | Art. 65 | calcolata |
+    | Congedo di maternità | Art. 65, Settore Chimica e Settore Ceramica | calcolata |
+    | Congedo matrimoniale | Art. 64 | calcolata |
+
+??? note "Indennità, trasferte e rimborsi: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Indennità di cassa | Artt. 86, 114 | calcolata |
+    | Indennità di trasferta | Art. 85 | non cambia la busta paga |
+
+??? note "Part-time e contratti a termine: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Part-time | Art. 71 | non ancora calcolata |
+
+??? note "Fondi, previdenza e welfare: 3 clausole, 2 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Enti bilaterali | Art. 23 | calcolata |
+    | Fondo pensione | Art. 25 | non cambia la busta paga |
+    | Fondo sanitario | Art. 24 | calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Multa disciplinare | Art. 102 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 37 - Determinazione della retribuzione oraria | calcolata |
+
+??? note "Altro: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Lavoro a domicilio | Art. 112 | non ancora calcolata |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
@@ -253,6 +343,42 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 30 | 80% del livello finale |
         | 30 | fine | 100% del livello finale |
 
+    ??? note "Per i livelli 4, 5, 6, 7: gruppo 1 concia"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 75% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 85% del livello finale |
+        | 36 | 42 | 90% del livello finale |
+        | 42 | 48 | 90% del livello finale |
+        | 48 | 54 | 95% del livello finale |
+        | 54 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 3s: gruppo 2 concia"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 75% del livello finale |
+        | 24 | 30 | 80% del livello finale |
+        | 30 | 36 | 80% del livello finale |
+        | 36 | 42 | 90% del livello finale |
+        | 42 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 3: gruppo 3 concia"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 75% del livello finale |
+        | 24 | 30 | 80% del livello finale |
+        | 30 | fine | 100% del livello finale |
+
     ??? note "Per i livelli A, B: gruppo 1 ceramica"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
@@ -289,7 +415,7 @@ La data di scadenza non è nei dati di questa pagina.
         | 24 | 30 | 80% del livello finale |
         | 30 | fine | 100% del livello finale |
 
-    ??? note "Per i livelli 2, 3, 4, 5, 5s, 6, 6S, 7, A, B, C, D, E: impiegati amministrativi"
+    ??? note "Per i livelli 2, 3, 3s, 4, 5, 5s, 6, 6S, 7, A, B, C, D, E: impiegati amministrativi"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 6 | 70% del livello finale |
@@ -304,7 +430,7 @@ La data di scadenza non è nei dati di questa pagina.
     Per avere la paga di un'ora si divide la paga del mese per 173.
 
 ??? note "Da dove vengono i minimi"
-    **Fonte dei minimi:** [Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive](https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf), p. 6; [CCNL Area Tessile-Moda, Chimica-Ceramica per i dipendenti delle aziende artigiane (14 dicembre 2017), testo CNA](https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf), p. 115.
+    **Fonte dei minimi:** [Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive](https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf), p. 6; [CCNL Area Tessile-Moda, Chimica-Ceramica per i dipendenti delle aziende artigiane (14 dicembre 2017), testo CNA](https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf), p. 115; [CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)](https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf), p. 71.
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/tessile-moda-artigianato-confartigianato.md): fonti, controlli e limiti.

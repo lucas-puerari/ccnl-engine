@@ -8,7 +8,15 @@ import pytest
 from pydantic import ValidationError
 
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
-from italian_payroll_engine.absence.insured.models import InjuryBand, InjuryRates
+from italian_payroll_engine.absence.insured.models import (
+    InjuryBand,
+    InjuryRates,
+    InsuredAbsenceRules,
+)
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 
 def test_the_rate_of_a_day_is_the_band_it_falls_in() -> None:
@@ -43,3 +51,12 @@ def test_bands_are_in_day_order() -> None:
 
     with pytest.raises(ValidationError, match="day order"):
         InjuryRates.model_validate(data)
+
+
+def test_a_paternity_top_up_is_refused_where_inps_pays_directly() -> None:
+    """The employer has no indemnity to bring to the whole pay."""
+    clause = RuleProvenance(status=ProvenanceStatus.MISSING)
+
+    assert InsuredAbsenceRules(paternity_full_pay=clause).paternity_full_pay == clause
+    with pytest.raises(ValidationError, match="INPS pays directly"):
+        InsuredAbsenceRules(paternity_full_pay=clause, inps_pays_directly=clause)

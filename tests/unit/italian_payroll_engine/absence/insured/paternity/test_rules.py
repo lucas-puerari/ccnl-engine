@@ -10,6 +10,7 @@ has no one to pay it and is refused.
 from __future__ import annotations
 
 from datetime import date, timedelta
+from decimal import Decimal
 
 import pytest
 
@@ -17,7 +18,11 @@ from italian_payroll_engine.absence.insured.paternity.models import (
     PaternityRules,
     statutory_days,
 )
-from italian_payroll_engine.absence.insured.paternity.rules import employer_split
+from italian_payroll_engine.absence.insured.paternity.rules import (
+    employer_split,
+    full_pay,
+)
+from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import PaternityLeaveEvent
 from italian_payroll_engine.provenance.source.rule.models import (
@@ -175,3 +180,23 @@ def test_ten_days_taken_before_leave_only_the_ccnl_days() -> None:
             _rules(2, date(2025, 3, 1)),
             _MONTH,
         )
+
+
+@pytest.mark.parametrize(
+    ("indemnity", "owed", "added"),
+    [(70, 0, 30), (70, 40, 40), (100, 0, 0), (130, 0, 0)],
+    ids=["missing-pay", "more-already-owed", "nothing-missing", "inps-above-the-pay"],
+)
+def test_the_whole_pay_adds_what_inps_leaves_out(
+    indemnity: int, owed: int, added: int
+) -> None:
+    """On 100 taken off: the difference, never less than what is owed already."""
+    pay = InsuredPay(
+        Decimal(1), Decimal(100), Decimal(indemnity), 1, integration=Decimal(owed)
+    )
+
+    brought = full_pay(pay, RuleProvenance(status=ProvenanceStatus.MISSING))
+
+    assert brought.integration == Decimal(added)
+    assert (brought.deduction, brought.indemnity) == (pay.deduction, pay.indemnity)
+    assert full_pay(pay, None) == pay

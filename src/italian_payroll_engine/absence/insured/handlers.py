@@ -21,6 +21,7 @@ from italian_payroll_engine.absence.insured.base.rules import leave_base, withhe
 from italian_payroll_engine.absence.insured.count.rules import (
     counted_from,
     first_day_notice,
+    long_absence_notice,
 )
 from italian_payroll_engine.absence.insured.disease.rules import (
     disease_notice,
@@ -217,7 +218,13 @@ def _handle_maternity_leave(
     if terms is None or terms.pay is None:
         return no_quota(MATERNITY)
     since = counted_from(event)
-    rules, unknown = top_up_of_category(terms.rules, terms.category, since, span[0])
+    rules, unknown = top_up_of_category(
+        terms.rules,
+        terms.category,
+        since,
+        span[0],
+        long_absence=event.long_absence_after_birth,
+    )
     base = leave_base(
         event.maternity_base_pay,
         terms,
@@ -253,9 +260,9 @@ def _handle_maternity_leave(
     ]
     effect.issues = [] if modelled else [not_modelled(MATERNITY)]
     effect.issues.extend((*base.issues, *unknown, *asked, *terms.payer(MATERNITY)))
-    effect.issues.extend(
-        first_day_notice(event, rules, topped_up=bool(pay.integration))
-    )
+    topped_up = bool(pay.integration)
+    effect.issues.extend(first_day_notice(event, rules, topped_up=topped_up))
+    effect.issues.extend(long_absence_notice(event, rules, topped_up=topped_up))
     effect.cover = day_cover(pay)
     effect.insurer_ratei = pay.insurer_ratei
     days = span_days(*span, since, 0)
