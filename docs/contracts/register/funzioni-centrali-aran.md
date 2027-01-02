@@ -10,7 +10,7 @@
 | **Lavoratori** | 192.966 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 150 su 170 |
+| **Clausole con risposta** | 148 su 212 |
 
 [← Scheda del contratto](../funzioni-centrali-aran.md)
 
@@ -18,6 +18,8 @@
     - ARAN
     - CISL FP
     - CISL
+    - FP CGIL
+    - CGIL
     - CONFSAL UNSA
     - CONFSAL
     - FLP
@@ -39,17 +41,17 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 
 | | |
 |---|---|
-| **Calcolo di base** | ✅ |
-| **Limiti di questo contratto** | — |
+| **Calcolo di base** | ⚠️ |
+| **Limiti di questo contratto** | base_salary |
 
-Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 1. Funzioni mancanti: 3. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 45 verified / 139 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 41 verified / 148 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -186,7 +188,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 | `PII2` | PII 2 - ENAC, ANSFISA, ANSV | € 2,820.80 | 2027-01-01 |
 | `PII1` | PII 1 - ENAC, ANSFISA, ANSV | € 2,471.60 | 2027-01-01 |
 | `ELEVATE_PROFESSIONALITA` | Area Elevate Professionalità | € 3,107.21 | 2027-01-01 |
-| `FUNZIONARI` | Area Funzionari ed Elevata Qualificazione — Funzionari | € 2,275.39 | 2027-01-01 |
+| `FUNZIONARI` | Area Funzionari | € 2,275.39 | 2027-01-01 |
 | `ASSISTENTI` | Area Assistenti | € 1,873.56 | 2027-01-01 |
 | `OPERATORI` | Area Operatori | € 1,780.57 | 2027-01-01 |
 
@@ -228,19 +230,19 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     apprendistato assente dal CCNL vigente (fonte primaria: indice ARAN CCNL 2022-2024, Art. 1-38 senza capitolo apprendistato) e dal CCNL Ministeri 12/6/2003 richiamato dall'Art. 38 Conferme, che esclude espressamente gli apprendisti dall'ambito di applicazione (fonte secondaria: olympus.uniurb.it); quadro normativo PA D.Lgs. 165/2001 non prevede apprendistato ex D.Lgs. 81/2015.
     
-    CCNL 2025-2027 (S005), signed definitively on 6 August 2026 and in force from 7 August 2026. The increases due from 1 January 2025 and 1 January 2026 are arrears. Three pay tables: 1 January 2025, 2026 and 2027. Source: the text signed at ARAN, published on aranagenzia.it, Tabella 3, p. 66.
+    CCNL 2025-2027 (S005), signed definitively on 6 August 2026 and in force from 7 August 2026. The increases due from 1 January 2025 and 1 January 2026 are arrears. Three pay tables: 1 January 2025, 2026 and 2027. Source: the text signed at ARAN, published on aranagenzia.it, Tabella 3, p. 66. Signatories of the 6 August 2026 agreement include FP CGIL, CGIL, UIL PA and UIL.
     
     codice CNEL S005 confermato da tre fonti secondarie convergenti: lavoro-economia.it (intestazione pagina "CCNL Comparto Funzioni Centrali [Cnel: S005]"), blia.it (ID S005-209278), contratticcnl.it (/ccnl/s005/). Verificato 2026-09-09.
     
     progressione economica non automatica — differenziali stipendiali assegnati per graduatoria (Art. 16 CCNL 2022-2024); seniority_increments.maximum_count=0.
     
-    AGENCIES (CCNL 6 August 2026, tabelle 2 and 4, PDF p. 65-67): for ENAC, ANSFISA and ANSV the professionisti di II qualifica (PII 1-4 super) and the ispettori specialisti have their own tabellare, modelled as levels of the sub-sector enac_ansfisa_ansv; their other positions are transposed into the areas. AGID moved to the ordinary tables from 1 November 2024 (CCNL 27 January 2025 art. 30 c. 3), before the window of this ruleset.
+    AGENCY GRIDS: the dataset starts on 9 May 2022. ENAC, ANSFISA and ANSV PII 1 to 4 super have the exact 2024 grades from Table 5, but no earlier amounts. The historical A/B/C grades and AGID grades are not selectable. AGID moved to the ordinary grid on 1 November 2024, inside the window. January to October 2024 Professional F9 was EUR 47,001.67/12 = EUR 3,916.81, not ordinary EP EUR 2,886.21. Do not select an ordinary area as a substitute. Full ordinary payslips before 2026 are refused because public-sector tax tables are missing. Historical reinstatement in a supported run still uses the selected code: an ordinary code is not an AGID or ENAC legacy grade.
     
     PENSION FUND. Perseo Sirio (1% + 1% of the retribuzione utile ai fini del TFR). Enrolment is a fact: the silenzio-assenso of the hires from 2 January 2019 (accordo ARAN 16/09/2021) is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual.
     
-    WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; until one is stated a notice names them with their amounts, whatever the other roles. A visit of art. 23 (c246097, p. 32) is a MedicalVisitEvent: without hours it is a whole day, paid without the accessory pay. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of overtime, shifts, night and holiday work, and the half of the salary of a suspension. A short strike also takes off ria and assegno_personale (a continuing personal allowance that is not absorbed), not position or responsibility pay. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39).
+    WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; until one is stated a notice names them with their amounts, whatever the other roles. A visit under 2025-2027 art. 23 (p. 32) is a MedicalVisitEvent: without hours it is a whole day, paid without the accessory pay. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of overtime, shifts, night and holiday work, and the half of the salary of a suspension. A short strike also takes off ria and assegno_personale (a continuing personal allowance that is not absorbed), not position or responsibility pay. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of ordinary sickness; qualifying hospital stays and post-hospital convalescence retain fixed, recurring accessory pay, including position pay (2022-2024 art. 24(10)(a), PDF p. 39).
     
-    SALARY TABLES: 1.11.2022-31.12.2023 CCNL 9.5.2022 Tabella H (new classification from 1.11.2022; elevate professionalità art. 53: 35,000 a year with the tredicesima); 2024 CCNL 27.1.2025 Tabella 2; 2025, 2026, 2027 CCNL 6.8.2026 Tabella 3. Monthly = annual / 12, the tredicesima paid apart. Hourly divisor 156 (art. 29 c. 3), daily 30 (art. 29 c. 4).
+    SALARY TABLES: ordinary areas from 1 November 2022 (2019-2021 Table H), January 2024 (2022-2024 Table 2) and January 2025, 2026 and 2027 (2025-2027 Table 3). Annual divided by 12, with the thirteenth separate, except the EUR 35,000 EP rate through December 2023: it already includes the thirteenth, so divide by 13 (EUR 2,692.31). See the agency coverage note for exceptions.
     
 
 ## Prove { #prove }

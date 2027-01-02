@@ -65,7 +65,8 @@ def test_ministries_bands_follow_the_days_worked(
     365 days worked pay 365 days: 9/18 are 182.5, whole up to 3 July; 3/18 are
     60.8 at 90%, up to 1 September; then 50%. July: (3 + 27 x 0.9) / 30 of the
     month = 1,669.45. October: 917.28. With 60 days worked the first two months
-    are whole and nothing is paid in April.
+    are whole when the certificate is short of two months (2016-2018 art. 55(1)(b),
+    p. 62); nothing is paid in April, after the 60 paid days.
     """
     last = date(2026, month + 1, 1) if month < 12 else date(2027, 1, 1)
     illness = SicknessEpisode(
@@ -77,6 +78,27 @@ def test_ministries_bands_follow_the_days_worked(
     assert _month(
         "funzioni-centrali-aran", month, date(2026, 12, 31), illness
     ) == Decimal(paid)
+
+
+@pytest.mark.census("funzioni-centrali-aran")
+@pytest.mark.parametrize(
+    ("start", "amount"),
+    [pytest.param(6, "1767.29", id="old"), pytest.param(7, "1834.56", id="new")],
+)
+def test_ministries_full_pay_floor_changes_in_august(start: int, amount: str) -> None:
+    """2016-2018 art. 55(1)(b), p. 62; 2025-2027 art. 30(1)(b3), p. 44.
+
+    This is a long absence. With 90 paid days the old full band is 45 days.
+    Starting August 6, September has 19 full days and 11 at 90%: 1,834.56/30
+    times (19 + 11 x .90) = 1,767.29. An August 7 start gets the new floor;
+    all of September is paid at 100%, 1,834.56.
+    """
+    episode = SicknessEpisode(
+        "term", date(2026, 8, start), date(2026, 10, 31), prior_worked_days=90
+    )
+    assert _month("funzioni-centrali-aran", 9, date(2026, 12, 31), episode) == Decimal(
+        amount
+    )
 
 
 @pytest.mark.parametrize(

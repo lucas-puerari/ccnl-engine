@@ -25,8 +25,10 @@ class PaidPeriodProportion(BaseModel):
     ``scale_by_contract`` uses the agreed term to scale the tiers, and
     tests the full-pay threshold against payable rather than certified days.
     ``initial_full_pay_floor`` applies that threshold even for a longer
-    certificate, without enlarging the paid period. ``term_caps_protection``
-    applies the contract length and end to job protection independently.
+    certificate, without enlarging the paid period. ``full_pay_floor_from``
+    restricts the floor to episodes starting on or after that date.
+    ``term_caps_protection`` applies the contract length and end to job
+    protection independently.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -38,6 +40,7 @@ class PaidPeriodProportion(BaseModel):
     provenance: RuleProvenance
     scale_by_contract: bool = False
     initial_full_pay_floor: bool = False
+    full_pay_floor_from: date | None = None
     term_caps_protection: bool = False
 
     def paid_days(self, prior_worked_days: int | None) -> int:
@@ -76,7 +79,7 @@ class PaidPeriodProportion(BaseModel):
             return ordinary.model_copy(update={"full_pay_days": paid, "steps": ()})
 
         full = ceil(ordinary.full_pay_days * scale / self.reference_days)
-        if self.initial_full_pay_floor:
+        if self._has_full_pay_floor(started_on):
             full = max(full, (cutoff - started_on).days)
         full = min(paid, full)
         steps = []
@@ -94,4 +97,9 @@ class PaidPeriodProportion(BaseModel):
             steps.append(step.model_copy(update={"day_from": first, "day_until": stop}))
         return ordinary.model_copy(
             update={"full_pay_days": full, "steps": tuple(steps)}
+        )
+
+    def _has_full_pay_floor(self, started_on: date) -> bool:
+        return self.initial_full_pay_floor and (
+            self.full_pay_floor_from is None or started_on >= self.full_pay_floor_from
         )

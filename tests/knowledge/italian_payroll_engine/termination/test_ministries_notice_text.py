@@ -170,6 +170,36 @@ def test_fixed_term_notice_per_fifteen_contracted_days(
     assert due.amount == Decimal(amount)
 
 
+@pytest.mark.parametrize(
+    ("day", "first", "last"),
+    [
+        pytest.param(27, "2025-02-01", "2025-03-31", id="old"),
+        pytest.param(28, "2025-01-29", "2025-03-28", id="new"),
+    ],
+)
+def test_notice_start_changes_on_28_january(day: int, first: str, last: str) -> None:
+    """2016-2018 art. 67(3), p. 83; 2022-2024 art. 28(3), p. 44.
+
+    A 27 January act starts on 1 February; a 28 January act starts on 29 January.
+    No 2025 tax tables: settle on exit in January 2026, after both two-month
+    periods have elapsed. There is no unworked service and no indemnity.
+    """
+    end = date(2026, 1, 31)
+    result = commercio_run(
+        NoticeIndemnityEvent(date(2025, 1, day)),
+        month=1,
+        ccnl_id=_CCNL,
+        level_code=_LEVEL,
+        employment_period=EmploymentPeriod(date(2023, 1, 1), end, _DISMISSAL, False),
+    )
+    (notice,) = [d for d in result.decisions if d.reason_code == "notice_worked"]
+    assert (
+        notice.inputs["notice_first_day"],
+        notice.inputs["notice_last_day"],
+        notice.amount,
+    ) == (first, last, Decimal(0))
+
+
 def test_exit_after_half_of_probation_owes_no_notice() -> None:
     """c209278 art. 12(6) p. 22: after the midpoint, no notice and no payment."""
     end = date(2026, 3, 10)

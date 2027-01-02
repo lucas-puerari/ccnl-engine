@@ -72,10 +72,9 @@ class NoticeRules(BaseModel):
             ``up_to_months`` with the open-ended band last.
         starts: The day the notice starts from.
         starts_from: The first day an act must be received on for
-            :attr:`starts` to apply; an act received earlier starts the day
-            after, under the text the CCNL replaced (RSA AIOP art. 66: the
-            1st or the 16th only from the effect of the CCNL of 10 December
-            2026); ``None`` for any act.
+            :attr:`starts` to apply; ``None`` for any act.
+        starts_before: The start for an act received before :attr:`starts_from`.
+            Defaults to the day after receipt (as before RSA AIOP art. 66).
         suspended_by: The documented absences that keep the notice from
             starting and interrupt it (Assofarm art. 43 c. 6: sickness and
             injury); empty when none does.
@@ -193,6 +192,7 @@ class NoticeRules(BaseModel):
     bands: tuple[NoticeBand, ...] = Field(min_length=1)
     starts: NoticeStart = NoticeStart.DAY_AFTER
     starts_from: date | None = None
+    starts_before: NoticeStart = NoticeStart.DAY_AFTER
     suspended_by: tuple[NoticeAbsence, ...] = ()
     suspended_on: tuple[TerminationCause, ...] = (
         TerminationCause.DISMISSAL,
@@ -321,11 +321,11 @@ class NoticeRules(BaseModel):
         """Return the day the notice of ``band`` starts from, for an act.
 
         Returns:
-            The start of the band or of the CCNL; the day after for an act
-            received before :attr:`starts_from`.
+            The start of the band or of the CCNL; :attr:`starts_before` for an
+            act received before :attr:`starts_from`.
         """
         if self.starts_from is not None and received_on < self.starts_from:
-            return NoticeStart.DAY_AFTER
+            return self.starts_before
         return band.starts or self.starts
 
     def in_tfr_base(self, band: NoticeBand) -> bool:

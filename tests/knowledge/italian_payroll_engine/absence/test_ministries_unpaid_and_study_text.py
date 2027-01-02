@@ -16,7 +16,12 @@ from italian_payroll_engine.events import (
     StudyPermitEvent,
     StudyPermitKind,
 )
-from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, Permanent
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    Permanent,
+    WeeklyHours,
+)
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("funzioni-centrali-aran")
@@ -113,6 +118,41 @@ def test_study_hours_of_a_fixed_term() -> None:
     assert _study(4, 70, fixed_term=True) == Decimal("1834.56")
     with pytest.raises(InvalidInputError, match="hours of right_to_study"):
         _study(5, 70, fixed_term=True)
+
+
+@pytest.mark.parametrize(
+    "day",
+    [pytest.param(_DAY, id="earlier"), pytest.param(date(2026, 9, 2), id="express")],
+)
+def test_part_time_study_ceiling(day: date) -> None:
+    """2022-2024 art. 26(1), p. 41: 150 h x 18/36 = 75 h, paid.
+
+    2019-2021 art. 33(9), p. 44, prorates absences (declared study reading);
+    2025-2027 art. 29(9)(b) and (10)(b), p. 42, expressly prorates hourly ones.
+    Half of 1,834.56 is 917.28; the last eligible hour does not reduce it.
+    """
+
+    def run(before: int) -> Decimal:
+        result = commercio_run(
+            StudyPermitEvent(
+                day, StudyPermitKind.RIGHT_TO_STUDY, Decimal(1), Decimal(before)
+            ),
+            month=day.month,
+            ccnl_id=_CCNL,
+            level_code="ASSISTENTI",
+            weekly_hours=WeeklyHours(Decimal(18)),
+            full_time_weekly_hours=WeeklyHours(Decimal(36)),
+        )
+        (base,) = [
+            item.amount
+            for item in result.pay_items
+            if item.kind == "base_salary_earning"
+        ]
+        return base
+
+    assert run(74) == Decimal("917.28")
+    with pytest.raises(InvalidInputError, match="of the 75"):
+        run(75)
 
 
 def test_medical_hours_keep_the_whole_pay() -> None:
