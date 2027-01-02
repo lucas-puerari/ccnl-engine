@@ -110,6 +110,26 @@ def test_the_other_limits_of_the_fund_stay(fields: dict[str, object]) -> None:
 
 
 @pytest.mark.parametrize(
+    ("category", "level", "probation_until", "owed"),
+    [
+        (_O, "3", date(2026, 2, 28), True),
+        (_I, "3", date(2026, 2, 28), False),
+        (_O, "4", date(2026, 2, 28), False),
+        (_O, "3", date(2026, 3, 1), False),
+    ],
+    ids=["all-met", "other-category", "other-level", "in-probation"],
+)
+def test_the_category_the_level_and_the_day_decide_together(
+    category: WorkerCategory, level: str, probation_until: date, *, owed: bool
+) -> None:
+    """A fund of the operai of level 3 after the prova."""
+    fund = _fund(categories=[_O], levels=["3"], excludes_probation=True)
+    request = _request()
+    request.employment_period.__dict__["probation_until"] = probation_until
+    assert owes_element_alone(fund, request, category, level, _DAY) is owed
+
+
+@pytest.mark.parametrize(
     "fields",
     [{"alternative": None}, {"alternative_in_pay": True}],
     ids=["no-element", "element-in-the-pay"],
