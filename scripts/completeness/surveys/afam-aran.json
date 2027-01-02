@@ -50,9 +50,9 @@
       "signed_on": "2018-04-19"
     },
     {
-      "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
-      "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea",
-      "version": "CCNI Scuola 31 August 1999",
+      "url": "https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf",
+      "sha256": "0f6d8e88aedf63d145dcb5fbd8078be7f711c9cd8bb54adf69f7cacee101adfa",
+      "version": "CCNI Scuola 31 August 1999, GU 212 of 9 September 1999, S.O. 171",
       "signed_on": "1999-08-31"
     },
     {
@@ -60,6 +60,12 @@
       "sha256": "4d80caf3b1ace80bc67a897b297481d516dd62e50b5040a3d7c5e60fd3642047",
       "version": "AFAM second economic biennium 2008-2009, 4 August 2010",
       "signed_on": "2010-08-04"
+    },
+    {
+      "url": "https://www.fondoespero.it/cms/resource/open/585/accordo-istitutivo-compressed.pdf",
+      "sha256": "bf5cb2874af1b5274dcb1c1a643763ce0304d2e09451859d67a487c2e15bb2c0",
+      "version": "Accordo istitutivo Fondo Scuola Espero",
+      "signed_on": "2001-03-14"
     }
   ],
   "institutes": [
@@ -132,7 +138,7 @@
     {
       "id": "base_salary",
       "variant": "afam_2024_2025_baseline",
-      "clause": "Art. 31, Tabella D2",
+      "clause": "Art. 31; Tabella D2 n. 1",
       "text": 1,
       "page": 45,
       "quote": "Gli importi annui lordi degli stipendi tabellari, risultanti dall’applicazione del\n   comma 1, terzo alinea, sono rideterminati nelle misure e con le decorrenze di cui\n   alle allegate Tabelle D2.",
@@ -495,7 +501,7 @@
     {
       "id": "sickness",
       "variant": "fixed_term_thirty_days_half_pay",
-      "clause": "Art. 7 c. 1 replacing Art. 13 c. 9 of the 2005 CCNL",
+      "clause": "Art. 7 c. 1 replacing Art. 13 c. 9 of the 2005 CCNL; see also AFAM 2005 art. 13(1), art. 11(8)(a) and D.L. 112/2008 art. 71",
       "text": 5,
       "page": 6,
       "quote": "conservazione del posto per un periodo non superiore a 30 giorni annuali, retribuiti al 50%.",
@@ -506,7 +512,7 @@
     {
       "id": "sickness",
       "variant": "fixed_term_first_month_full_next_two_half",
-      "clause": "Art. 13",
+      "clause": "Art. 13; see also AFAM 2005 art. 13(1), art. 11(8)(a) and D.L. 112/2008 art. 71",
       "text": 3,
       "page": 13,
       "quote": "50% nel secondo e terzo mese",
@@ -715,7 +721,7 @@
     {
       "id": "work_injury",
       "variant": "full_salary_until_recovery",
-      "clause": "Art. 15",
+      "clause": "Art. 15(1), referring to art. 11(8)(a)",
       "text": 3,
       "page": 15,
       "quote": "In tale periodo al dipendente spetta l'intera retribuzione di cui all’art. 11, comma 8, lett. a).",
@@ -913,10 +919,10 @@
     {
       "id": "role_allowance",
       "variant": "afam_admin",
-      "clause": "Art. 173",
-      "text": 2,
-      "page": 204,
-      "quote": "l’indennità di amministrazione dei direttori amministrativi",
+      "clause": "Tabella D5, note 1 e 2",
+      "text": 1,
+      "page": 65,
+      "quote": "gli incrementi di cui alla presente tavola sono da riferirsi alla previgente voce retributiva",
       "requirement_ids": [
         "role_allowance_afam_admin"
       ]
@@ -957,7 +963,7 @@
     {
       "id": "termination_tfr",
       "variant": "afam_2024",
-      "clause": "Art. 31",
+      "clause": "Art. 31; art. 32(2); Tabella D2 n. 1",
       "text": 1,
       "page": 45,
       "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi, per tredici mensilità",
@@ -1212,8 +1218,8 @@
       "variant": "teacher_director_fixed",
       "clause": "Table B, fixed base",
       "text": 8,
-      "page": 62,
-      "quote": "importo base in misura 4.728.000",
+      "page": 80,
+      "quote": "importo base in misura fissa 4.728.000",
       "requirement_ids": [
         "role_allowance_teacher_director_fixed"
       ]
@@ -1223,10 +1229,54 @@
       "variant": "teacher_director_isia",
       "clause": "Table B, fixed base",
       "text": 8,
-      "page": 62,
-      "quote": "importo base in misura 4.728.000",
+      "page": 80,
+      "quote": "importo base in misura fissa 4.728.000",
       "requirement_ids": [
         "role_allowance_teacher_director_isia"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "precautionary_suspension",
+      "clause": "Art. 26(1)",
+      "text": 2,
+      "page": 40,
+      "quote": "con conservazione della retribuzione.",
+      "requirement_ids": [
+        "base_salary_precautionary_suspension"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "recalled_from_leave",
+      "clause": "Art. 9(10)",
+      "text": 3,
+      "page": 9,
+      "quote": "il personale ha diritto al rimborso delle spese documentate per il viaggio di rientro in sede e per quello di ritorno nella località dalla quale è stato richiamato",
+      "requirement_ids": [
+        "travel_allowance_recalled_from_leave"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "paid_hold_same_month_sanction",
+      "clause": "Art. 26(2)",
+      "text": 2,
+      "page": 40,
+      "quote": "il periodo dell'allontanamento cautelativo deve essere computato nella sanzione",
+      "requirement_ids": [
+        "disciplinary_suspension_paid_hold_same_month_sanction"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "espero_cash_base",
+      "text": 10,
+      "page": 7,
+      "clause": "Art. 11, comma 2; see also Espero contribution sheet p. 3 n. 4",
+      "quote": "posizione stipendiale, indennità integrativa speciale e tredicesima mensilità",
+      "requirement_ids": [
+        "pension_fund_espero_cash_base"
       ]
     }
   ],
@@ -1353,5 +1403,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "The second economic biennium of 4 August 2010 is available; its historical increases and awards are outside the current payroll years. A reprint of 11 April 2006 is available but Table E differs on the final effective date between local editions. The older school sources locate the fixed teacher-director amount, annual parameter and function differential. The 2005 harassment annex remains missing, and legacy clauses are not exhaustively audited."
+  "perimeter_reason": "The second economic biennium of 4 August 2010 is available; its historical increases and awards are outside the current payroll years. A reprint of 11 April 2006 is available but Table E differs on the final effective date between local editions. The older school sources locate the fixed teacher-director amount, annual parameter and function differential. The 2005 harassment annex remains missing, and legacy clauses are not exhaustively audited. The earlier audit identified a remaining applicability question for April 2006 Art. 7 and EQ pay: January 2024 Art. 159(6) retains underlying terms, while December 2025 Art. 33 and July 2026 Art. 18 update amounts. ARAN compilation pp. 86–87 reprint Tables C–E. The operative AFAM Espero affiliation text was not located."
 }

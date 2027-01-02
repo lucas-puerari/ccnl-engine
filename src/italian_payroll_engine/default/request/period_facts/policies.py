@@ -338,6 +338,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "only an active allowance that counts contractually eligible days asks "
         "for this count; zero states that no days qualify",
     ),
+    "PeriodFacts.agile_work_days": absence_is_fact(
+        "no formally agile dates reported for the contractual claim check"
+    ),
     "PeriodFacts.weekly_rest_days": absence_is_fact(
         "the regular weekly rest day applies to holiday coincidence"
     ),

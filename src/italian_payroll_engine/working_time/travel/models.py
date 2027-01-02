@@ -275,9 +275,19 @@ class CcnlTravelAllowance(BaseModel):
 
     @model_validator(mode="after")
     def _bands_or_quotas(self) -> Self:
+        """Allow documented reimbursements without a flat travel allowance.
+
+        Returns:
+            The validated travel rules.
+
+        Raises:
+            ValueError: If daily payment methods conflict or no rule is stated.
+        """
         kinds = self._daily_kinds
         relocation = self.relocation_share or self.relocation_months
-        if kinds > 1 or (self.transfers_alone and relocation is None):
+        if kinds > 1 or (
+            self.transfers_alone and relocation is None and not self.documented_refunds
+        ):
             msg = "bands, quotas, meal days, a daily or expense share: exactly one"
             raise ValueError(msg)
         return self

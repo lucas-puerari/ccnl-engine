@@ -3542,6 +3542,41 @@
       },
       "fixed_allowances": [
         {
+          "code": "IND_CTER_IVP",
+          "description": "Indennità di valorizzazione professionale CTER IV",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "150.00"
+              }
+            ]
+          },
+          "role": "cter_iv_ivp_awarded",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ricerca-2006-2009",
+                "title": "CCNL ricerca 2006-2009, signed 13 May 2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-RICERCA-2006-09_firma.pdf",
+                "sha256": "0d82017b1c53d8d588d493000abada181453f26986870594c3e86b2e1f56dbb6",
+                "published_on": "2009-05-13"
+              },
+              "page": "3",
+              "section": "Art. 5, comma 1",
+              "quote": "nella misura di 150,00 euro lordi per dodici mensilità"
+            },
+            "transformation": "The employer states an actual CTER IV award under 1996 art. 42; neither the selection nor the body-wide 5% ceiling is inferred from individual facts. No source was found for inclusion in the public TFS/TFR bases."
+          }
+        },
+        {
           "code": "RADIATION_CONTINUOUS",
           "description": "Radiation risk continuous exposure",
           "monthly": {
@@ -4460,6 +4495,10 @@
     "notes": [
       {
         "kind": "info",
+        "text": "DIVISOR AND PUBLIC COVERAGE: 156 is a declared monthly conversion (36 × 52 / 12), not a quoted divisor; CCNL Ricerca 21/2/2002 art. 48(1) specifies 36 weekly hours. CTPS and no public life-insurance charge are retained as modelling assumptions: the signed pay texts reviewed do not establish enrolment for all bodies."
+      },
+      {
+        "kind": "info",
         "text": "SCOPE: staff of the enti pubblici di ricerca (ASI included): levels IV-VIII (Tabella C3, one tabellare) and the ricercatori and tecnologi of levels I-III (Tabella C4, seven bands of anzianità di servizio as seniority steps), from 1.1.2024 (CCNL 2022-2024) and 2025-2027 (CCNL 2025-2027)."
       },
       {
@@ -4523,7 +4562,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "330ef0bda1931168b78474d81d277f34bfc3ebc52be6e7de61fb4b123d6ea955",
+    "source_hash": "5d721957f3ffc72fea9f21f81c41c3cc8bd283c60df10439d9a90610f8c5030f",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -4807,7 +4846,8 @@
             },
             "note": "DL 463/1983 art. 5 limits paid days by the work in the preceding twelve months (minimum 30, maximum 180), already modelled by SicknessEpisode.prior_worked_days. The regular 18-month treatment comprises 9 full, 3 at 90%, 6 at 50%; each tier is scaled to that paid duration. For certified absences below two calendar months the entire paid duration receives full pay; no job-retention limit is shortened by the pay calculation."
           }
-        }
+        },
+        "medical_visit_hours_per_day": "6"
       },
       "provenance": {
         "status": "derived",
@@ -4838,14 +4878,52 @@
             "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "154-155",
-          "section": "Art. 130 cc. 1, 3(b), 6",
+          "page": "156",
+          "section": "Art. 130 cc. 1-2, 3(b), 4, 6-7",
           "quote": "Ai dipendenti sono riconosciuti specifici permessi per l’espletamento di visite, terapie, prestazioni specialistiche od esami diagnostici, fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore annuali"
         },
-        "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run."
+        "transformation": "The leave bank is 18 hours per applicable leave year. Hourly visits retain accessory pay; a whole-day visit loses the first-ten-day accessory share. Previous hours and the scheduled hours of a full day are employer facts. The year boundary is administered by the employer, not assumed by the payroll run. The bank follows part-time hours (c. 7) and six hourly hours count as one day (c. 4). DECLARED READING: an hourly visit that falls in a reduced sickness band is priced on monthly fixed pay / 156 (36 x 52 / 12); six hours are one day only for the comporto (c. 4)."
       },
       "hospital_convalescence_preserves_accessory": true,
-      "service_cause_full_pay": true
+      "service_cause_full_pay": true,
+      "service_cause_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ricerca-1998-2001",
+            "title": "CCNL enti di ricerca 1998-2001, signed 21 February 2002",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/20020221_L_CCNL.pdf",
+            "sha256": "862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a"
+          },
+          "page": "20",
+          "section": "Art. 18 c. 2",
+          "quote": "Nel caso in cui l'assenza sia dovuta a malattia riconosciuta dipendente da causa di servizio, al lavoratore spetta l'intera retribuzione di cui all' art. 17, comma 9, lettera a), per tutti i periodi di conservazione del posto"
+        },
+        "transformation": "The caller states the recognized service cause on the episode. CCNL 2019-2021 art. 142 c. 1 b) keeps the criteria of art. 18 for fixed-term staff."
+      },
+      "medical_visit_fixed_term_bank": {
+        "minimum_months": 6,
+        "round_half_up_only": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "170",
+            "section": "Art. 142 c. 1 e-f",
+            "quote": "nel caso di rapporto di lavoro a tempo determinato di durata non inferiore a sei mesi continuativi, comprensivi anche di eventuali proroghe"
+          },
+          "transformation": "The bank needs an agreed term of at least six continuous months, extensions included; then 18 hours are prorated by the agreed days in the calendar year and a fraction of half an hour or more rounds up. A smaller fraction is kept, in favour of the worker. An undated term keeps 18 hours with a notice."
+        }
+      },
+      "medical_visit_hourly_divisor": "156"
     },
     "notice": {
       "bands": [
@@ -5038,7 +5116,7 @@
             "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "158",
+          "page": "159",
           "section": "Art. 132, comma 8 — Congedi dei genitori",
           "quote": "8. I genitori lavoratori, anche adottivi o affidatari, con rapporto di lavoro, sia a tempo pieno che a tempo parziale, possono fruire anche su base oraria dei periodi di congedo parentale. Tale modalità di utilizzo non è cumulabile con gli altri permessi e riposi previsti dal d.lgs. n. 151 del 2001. Ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a tempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un giorno. In caso di part-time il suddetto numero di ore è riproporzionato per tenere conto della minore durata della prestazione lavorativa. I congedi parentali ad ore non sono, in ogni caso, fruibili per meno di un’ora e non riducono le ferie"
         },
@@ -5486,9 +5564,10 @@
     },
     "criminal_suspension": {
       "table_share": "0.5",
-      "seniority_whole": true,
+      "seniority_whole": false,
+      "table_includes_seniority": true,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-ir-2019-2021",
@@ -5498,20 +5577,11 @@
             "published_on": "2024-01-18",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "40",
+          "page": "42",
           "section": "Art. 27 c. 7",
           "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T21:00:51Z",
-          "verification_status": "verified",
-          "effective_from": "2024-01-19",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T21:00:51Z",
-          "review_id": "2026-12-24-ai-enti-ricerca-aran-employer-paid-leaves"
-        }
+        "transformation": "Half of the whole tabellare of the level, seniority step included; individual seniority pay (RIA) and the family allowance are kept whole and stated by the caller. Art. 22 c. 1 (PDF p. 32) names the staff of the research bodies; Table C4 gives one stipendio tabellare for each seniority band."
       }
     }
   },

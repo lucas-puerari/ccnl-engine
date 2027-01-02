@@ -240,6 +240,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     annual_attendance: AnnualAttendance | None = None
     holidays_as_permit: tuple[str, ...] = ()
     weekly_rest_days: frozenset[date] | None = None
+    agile_work_days: tuple[date, ...] = ()
     meal_benefit_days: int | None = None
     meal_voucher_count: int | None = None
     meal_voucher_cost: Decimal | None = None

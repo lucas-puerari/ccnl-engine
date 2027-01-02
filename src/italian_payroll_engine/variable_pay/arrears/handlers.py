@@ -55,6 +55,8 @@ _ZERO = Decimal(0)
 SEPARATE_TAXATION = "separate_taxation"
 #: Reason of arrears of the tax year of the run: ordinary IRPEF.
 ORDINARY_TAXATION = "ordinary_taxation"
+#: Reason for a reconciliation of gross pay already paid in the tax year.
+GROSS_PAY_RECOVERY = "gross_pay_recovery"
 #: Reason of a sum paid once because of the termination (art. 17 c. 1 lett. a).
 TERMINATION_AWARD = "termination_award"
 #: Reason of arrears whose reference period is not stated.
@@ -105,7 +107,11 @@ def _decision(
             CalculationStatus.INCOMPLETE if amount is None else CalculationStatus.FINAL
         ),
         reason_code=reason,
-        rule=separate_tax_rule(tax_year).rule,
+        rule=(
+            "ArrearsEvent.recover_overpayment"
+            if reason == GROSS_PAY_RECOVERY
+            else separate_tax_rule(tax_year).rule
+        ),
         rule_version=str(tax_year),
         inputs={
             "tax_year": str(tax_year),
@@ -229,6 +235,39 @@ def _apart(
     )
 
 
+def _gross_recovery(event: ArrearsEvent, ctx: _EventHandlerCtx) -> Decimal:
+    """Return the signed reversal for an earlier month in this tax year.
+
+    Returns:
+        The negative of the reconciled gross overpayment.
+
+    Raises:
+        InvalidInputError: When the reference is missing, outside the tax
+            year or not earlier than the competence month, or the event
+            claims separate taxation.
+    """
+    reference = event.reference_period
+    separate = (
+        event.on_termination
+        or event.separate_tax_rate is not None
+        or event.unused_deductions is not None
+    )
+    if (
+        reference is None
+        or reference.year != ctx.tax_year
+        or (reference.year, reference.month) >= (ctx.cp.year, ctx.cp.month)
+        or separate
+    ):
+        msg = (
+            "gross recovery needs an earlier month in this tax year "
+            "and ordinary taxation"
+        )
+        raise InvalidInputError(
+            msg, field="ArrearsEvent.recover_overpayment", feature=_CAPABILITY
+        )
+    return -event.amount
+
+
 def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
     """Handle contract-renewal arrears.
 
@@ -238,18 +277,22 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
     Arrears of the tax year of the run are posted to CASH_EARNINGS and
     enter the IRPEF base of the run.  All enter its TFR base, except those of
     an item the CCNL leaves out of it (``ArrearsEvent.in_tfr_base``).
+    An explicit same-year recovery reverses ordinary cash and bases.
 
     Returns:
         Handler result with the arrears item, its postings, the INPS and TFR
         bases it adds and its taxation decision.
     """
-    gross = event.amount
     tax_year = ctx.tax_year
-    reason = (
-        TERMINATION_AWARD
-        if event.on_termination
-        else _reason(event.reference_period, tax_year, ctx.evt_id)
-    )
+    if event.recover_overpayment:
+        gross, reason = _gross_recovery(event, ctx), GROSS_PAY_RECOVERY
+    else:
+        gross = event.amount
+        reason = (
+            TERMINATION_AWARD
+            if event.on_termination
+            else _reason(event.reference_period, tax_year, ctx.evt_id)
+        )
     arrears_resolution = _require_resolution(ctx.resolver, _CAPABILITY, ctx.context)
     item = ContractRenewalArrears(
         item_id=ctx.evt_id,
@@ -270,7 +313,7 @@ def _handle_arrears(event: ArrearsEvent, ctx: _EventHandlerCtx) -> EventEffect:
     ]
     included = _treatment_from_resolution(arrears_resolution).tfr and event.in_tfr_base
     tfr = gross if included else _ZERO
-    if reason == ORDINARY_TAXATION:
+    if reason in {ORDINARY_TAXATION, GROSS_PAY_RECOVERY}:
         return EventEffect(
             items=[item],
             intents=intents,

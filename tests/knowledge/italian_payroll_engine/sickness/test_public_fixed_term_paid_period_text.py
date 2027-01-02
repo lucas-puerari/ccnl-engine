@@ -21,7 +21,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 @pytest.mark.parametrize(
     ("agreement", "level", "march_integration"),
     [
-        ("universita-aran", "COLLABORATORE", "1397.49"),
+        ("universita-aran", "COLLABORATORE", "1528.12"),
         ("enti-ricerca-aran", "VI", "1555.26"),
     ],
 )
@@ -32,8 +32,10 @@ def test_90_paid_days_proportion_all_bands(
 
     January 16 to February 28 has 44 sick days. March 1 is day 45 at
     full pay, March 2-16 are 15 days at 90%, and March 17-30 are 14 at
-    50%: (1 + 15*.9 + 14*.5)/30 = 21.5/30 of monthly tabular.
-    1949.99 * 21.5/30 = EUR 1397.49, 2170.13 * 21.5/30 = EUR 1555.26.
+    50%: (1 + 15*.9 + 14*.5)/30 = 21.5/30 of monthly pay.
+    University includes Ateneo after day ten (2008 art. 35(15) p. 29;
+    2000 art. 34(8)(a) pp. 51-52): 2132.25 gives rounded segments
+    71.08 + 959.51 + 497.53 = 1528.12. Research: 2170.13 * 21.5/30 = 1555.26.
     """
     result = commercio_run(
         SicknessEpisode(
@@ -54,9 +56,9 @@ def test_90_paid_days_proportion_all_bands(
 @pytest.mark.parametrize(
     ("agreement", "level", "expected", "prior"),
     [
-        ("universita-aran", "COLLABORATORE", "130.00", 30),
+        ("universita-aran", "COLLABORATORE", "142.15", 30),
         ("enti-ricerca-aran", "VI", "144.68", 30),
-        ("universita-aran", "COLLABORATORE", "130.00", None),
+        ("universita-aran", "COLLABORATORE", "142.15", None),
         ("enti-ricerca-aran", "VI", "144.68", None),
     ],
 )
@@ -67,7 +69,8 @@ def test_illness_under_two_months_keeps_full_rate_within_paid_days(
 
     With only 30 reference work days, 30 days are paid; Feb 1-28 are 28,
     so March 1-2 alone are paid, both at 100%, March 3-15 at zero.
-    1949.99 * 2/30 = EUR 130.00; 2170.13 * 2/30 = EUR 144.68.
+    University, including Ateneo after day ten under 2008 art. 35(15)
+    p. 29: 2132.25 * 2/30 = EUR 142.15; 2170.13 * 2/30 = EUR 144.68.
     """
     result = commercio_run(
         SicknessEpisode(

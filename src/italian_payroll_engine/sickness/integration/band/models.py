@@ -136,6 +136,8 @@ class SicknessSeniorityBand(BaseModel):
     window_days: int | None = Field(default=None, ge=1)
     pay_window_months: int | None = Field(default=None, ge=1)
     pay_year_start_month: int | None = Field(default=None, ge=1, le=12)
+    # Fixed year for job protection, independent of the economic window.
+    comporto_year_start_month: int | None = Field(default=None, ge=1, le=12)
     steps: tuple[SicknessDayBand, ...] = ()
     serious_steps: tuple[SicknessDayBand, ...] = ()
     extra_steps: tuple[SicknessDayBand, ...] = ()

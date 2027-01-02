@@ -375,7 +375,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 25 p. 36: \"con decorrenza dall’1/1/2024\"; 2024 C3/C4 replaced by art. 12 Tabelle C3/C4 effective 1 January 2025, before 1 January 2026."
+      "remediation": "Art. 25 p. 36: C3/C4 apply in the contractual data for 2024; art. 12 C3/C4 replace them from 1 January 2025. Bundled public-sector fiscal tables do not support a full 2024 payslip."
     },
     {
       "id": "base_salary_researcher_historical_1999",
@@ -524,6 +524,23 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sanction_withholds_five_days_of_salary"
       ],
       "remediation": "Art. 24 c. 1(d-e), pp. 32-33 supersedes the older art. 27: \"privazione della retribuzione\" is deducted for the sanctioned days."
+    },
+    {
+      "id": "fixed_allowance_cter_ivp",
+      "institute": "fixed_allowance",
+      "variant": "cter_ivp",
+      "source": {
+        "document_id": "ccnl-ricerca-2006-2009",
+        "section": "Art. 5, comma 1"
+      },
+      "discriminant": "cter_ivp",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels.fixed_allowances[IND_CTER_IVP].monthly",
+      "calculation": "fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_cter_text.py::test_awarded_cter_allowance_pays_twelve_instalments"
+      ],
+      "remediation": "2009 art. 5(1), PDF p. 3: EUR 150 for twelve months. The employer states the award in Employment.roles as cter_iv_ivp_awarded; the selective 5% ceiling is administered by the body. An unstated award pays nothing with a non-blocking notice. Public end-of-service inclusion is not established by this clause."
     },
     {
       "id": "fixed_allowance_ente",
@@ -960,9 +977,13 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_fixed_term_bank_follows_the_agreed_term[None-bank3-notices3-enti-ricerca-aran-VI]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_fixed_term_bank_follows_the_agreed_term[end1-bank1-notices1-enti-ricerca-aran-VI]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_fixed_term_bank_follows_the_agreed_term[end2-bank2-notices2-enti-ricerca-aran-VI]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_part_time_scales_the_bank[enti-ricerca-aran-VI]",
         "tests/knowledge/italian_payroll_engine/sickness/test_education_medical_visits_text.py::test_research_daily_and_hourly_visit"
       ],
-      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer."
+      "remediation": "2024 art. 130 pp. 154-155: 18 hours per applicable leave year, with caller-stated previously used hours. EUR 108.17 deducted, EUR 104.03 sick pay: EUR 4.14/day allowance lost; hourly leave loses EUR 0. A whole day takes the first-ten-day sickness accessory cut; hourly visits retain it. Scheduled hours for a whole day are supplied by the employer. The bank follows part-time hours (c. 7); six hourly hours are one sickness day (c. 4). Fixed terms: none under six agreed months, then 18 hours prorated on the days of the year; an undated term keeps 18 hours with a notice."
     },
     {
       "id": "paid_leave_personal_18_hours",
@@ -1130,6 +1151,7 @@
       "calculation": "pension_fund",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_tecnologi_perseo_text.py::test_enrolled_worker_and_employer_pay_one_percent_each[enti-ricerca-aran-VI-21.70]",
         "tests/unit/italian_payroll_engine/pension_fund/test_perseo_research_university.py::test_enrolled_public_worker_month[enti-ricerca-aran-day0]"
       ],
       "remediation": "1% employee and 1% employer on TFR base match Art. 22. Exact CCNL pytest node collected (not run)."
@@ -1230,9 +1252,10 @@
       "calculation": "precautionary_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_scale_step_is_halved_and_only_ria_is_whole[enti-ricerca-aran-III-2476.16]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[enti-ricerca-aran-VIII-impiegato-36-1880.26]"
       ],
-      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 940.13; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
+      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 940.13; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified. The seniority band is inside the tabellare: level III from thirty years, half of EUR 4,832.32."
     },
     {
       "id": "precautionary_suspension_paid",
@@ -1959,7 +1982,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 25 c. 2, 2025 agreement p. 36, table C3 p. 56: \"Dal 1.1.2024\"; replaced by 2026 agreement table C3 p. 24 from 1 January 2025, before any computed month from 1 January 2026."
+      "remediation": "Art. 26(2) pp. 36–37 takes only increases matured at exit. The contractual C3/C4 data use the 2024 tables through December, then the 2025 tables. Bundled public-sector fiscal tables do not support a full 2024 or 2025 termination calculation."
     },
     {
       "id": "thirteenth_month_disability_leave",

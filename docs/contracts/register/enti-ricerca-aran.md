@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 144 su 149 |
+| **Clausole con risposta** | 145 su 150 |
 
 [← Scheda del contratto](../enti-ricerca-aran.md)
 
@@ -45,7 +45,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 34 verified / 26 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 34 verified / 27 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -148,6 +148,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | CCNL Research management, researchers and technologists, 5 March 1998 | gazzetta | — | [↗](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO) |
 
 ??? note "Note di copertura"
+    DIVISOR AND PUBLIC COVERAGE: 156 is a declared monthly conversion (36 × 52 / 12), not a quoted divisor; CCNL Ricerca 21/2/2002 art. 48(1) specifies 36 weekly hours. CTPS and no public life-insurance charge are retained as modelling assumptions: the signed pay texts reviewed do not establish enrolment for all bodies.
+    
     SCOPE: staff of the enti pubblici di ricerca (ASI included): levels IV-VIII (Tabella C3, one tabellare) and the ricercatori and tecnologi of levels I-III (Tabella C4, seven bands of anzianità di servizio as seniority steps), from 1.1.2024 (CCNL 2022-2024) and 2025-2027 (CCNL 2025-2027).
     
     ALLOWANCES: the indennità di valorizzazione professionale of levels I-III is a fixed allowance for 13 mensilità (IND_VALORIZZAZIONE). The monthly quota of the indennità di Ente of levels IV-VIII is set by the integrative bargaining of each body (CCNL 7/4/2006 art. 14 c. 2: 'La quota mensile dell'indennità di ente, stabilita in sede di contrattazione integrativa [...] è definita in ciascun Ente'; https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-RICERCA-7-APRILE-2006.pdf, sha256 86188afeb4c34f78a88cc719a7ef23d89e4f8b421e4ff92c33e92e5ac15b2023, p. 15): a fact of the employer, which the caller states as IndividualElement with code ind_ente; the national tables only raise its annual amount.

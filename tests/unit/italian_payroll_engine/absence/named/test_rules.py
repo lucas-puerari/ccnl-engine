@@ -97,7 +97,8 @@ def test_criminal_suspensions_keep_explicit_flags_and_following_events(
     other = replace(_LEAVE, reason="other")
     events = (event, other)
     expected = replace(event, suspends_accrual=bool(stated), no_pay_due=bool(stated))
-    assert with_named_leaves(events, ccnl) == (expected, other)
+    assert with_named_leaves(events, ccnl, "ASSISTENTE") == (expected, other)
+    assert with_named_leaves(events, ccnl, "DOCENTE_SECONDARIA") == events
     assert (
         with_named_leaves(events, ccnl.model_copy(update={"work_rules": None}))
         == events

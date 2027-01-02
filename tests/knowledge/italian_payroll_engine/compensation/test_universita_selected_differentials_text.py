@@ -1,9 +1,7 @@
 """University individually awarded pay, signed 2008 and 2024 agreements.
 
 The local administration supplies awards, selection dates and retained individual
-amounts. Annex G p. 223 is an image in the supplied extraction: its figures are
-not independently legible; the EUR 1,350 and 2,200 figures below are supplied
-in the census and need verification against the printed table.
+amounts. The signed Annex G (printed p. 221, PDF p. 223) sets annual amounts.
 """
 
 from __future__ import annotations
@@ -66,7 +64,7 @@ def test_local_responsibility_awards() -> None:
 def test_selected_differentials_and_thirteen_instalments() -> None:
     """2024 art. 86(1-3), p. 103 and Annex G p. 223 (image).
 
-    The supplied census gives 1,350 yearly for collaborators and 2,200
+    Annex G gives 1,350 yearly for collaborators and 2,200
     for EP, each up to five awards. Two awards are 2,700/13 = 207.6923...
     and one EP award is 2,200/13 = 169.2307..., respectively. The caller
     reports the awarded monthly figure, not an automatic seniority step.
@@ -94,6 +92,15 @@ def test_selected_differentials_and_thirteen_instalments() -> None:
     assert gross_before_public_tfr(with_award) - gross_before_public_tfr(
         without
     ) == Decimal("169.23")
+
+
+@pytest.mark.parametrize(
+    ("level", "monthly"), [("FUNZIONARIO", "119.23"), ("OPERATORE", "92.31")]
+)
+def test_other_annex_g_differentials(level: str, monthly: str) -> None:
+    """Annex G PDF p. 223, art. 86: €1,550 / 13 or €1,200 / 13."""
+    awarded = IndividualElement("annex_g_award", Decimal(monthly))
+    assert _difference(level, awarded) == Decimal(monthly)
 
 
 def test_retained_classification_difference_and_promotion_floor() -> None:
