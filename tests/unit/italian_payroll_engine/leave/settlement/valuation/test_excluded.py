@@ -17,7 +17,7 @@ from italian_payroll_engine.agreement.validity.rules import TimeSeries, Validity
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.change.stretch.models import MonthChains
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.inputs import WeeklyHours, WorkPattern
 from italian_payroll_engine.leave.balance.models import LeaveAccount
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.models import LeaveRules
@@ -134,3 +134,30 @@ def test_the_floor_of_the_days_compares_the_same_basis(
     pays = [_D(2030), _D(1030)]
     assert seen[0] == (_D(1030), _D(1530), pays)
     assert seen[1:] == ([(_D(1030), _D(1015), pays)] if changed else [])
+
+
+@pytest.mark.parametrize(
+    ("prorated", "hours", "pay"),
+    [(True, 8, 2050), (True, 4, 1025), (False, 8, None)],
+    ids=["whole-days", "half-days", "no-clause"],
+)
+def test_a_day_of_three_a_week_is_priced_without_the_named_codes(
+    *, prorated: bool, hours: int, pay: int | None
+) -> None:
+    """Three days of five: a whole day is a full-time day, a half one its half.
+
+    The full-time month is 2,000 + 20 + 30, the 200 named apart.
+    """
+    days = (_D(hours),) * 3 + (_D(0),) * 4
+    run = run_context(
+        month=6,
+        weekly_hours=WeeklyHours(_D(3 * hours)),
+        full_time_weekly_hours=WeeklyHours(_D(40)),
+        work_pattern=WorkPattern(weekday_hours=days),
+    )
+    rules = _RULES.model_copy(update={"vertical_week_prorated": prorated})
+    terms = _settlement_terms(
+        replace(run, month_chains=MonthChains(_CHAIN, _CHAIN)),
+        LeaveTerms(rules, "test", "1"),
+    )
+    assert terms.vertical_ferie_pay == (None if pay is None else _D(pay))

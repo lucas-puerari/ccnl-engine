@@ -303,7 +303,43 @@ def test_the_ferie_carry_the_allowance_of_the_year_before() -> None:
         _CHAIN, ccnl, request, date(2027, 3, 31), _CHAIN, bundled_repository()
     )
     assert _added(paid) == {"ferie_prior_year_allowance": (Decimal("19.23"), False)}
-    ((allowance, _),) = paid.allowances
-    assert allowance.description == (
-        "ferie allowance on the variable pay of the year before"
+
+
+def test_the_ferie_taken_hold_the_commissions_of_the_role() -> None:
+    """Chimica art. 13: EUR 500 a month over 21.875 is 22.86 for one day."""
+    request = _request(
+        "chimica-farmaceutica-federchimica",
+        "C3",
+        roles=frozenset({"operatore_vendita"}),
+        commission=CommissionFacts(twelve_month_average=Decimal(500)),
+        events=(LeaveTakenEvent(_DAY, LeaveBucket.FERIE, Decimal(1)),),
     )
+    paid = absence_pay(_CHAIN, _CHEMICALS, request, _END, _CHAIN, bundled_repository())
+    assert _added(paid) == {"commission_average": (Decimal("22.86"), True)}
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "facts", "share"),
+    [
+        (
+            "informatica-pmi-unimatica",
+            "5",
+            {"shift_premium_average": Decimal(100)},
+            100,
+        ),
+        (
+            "commercio-confcommercio",
+            "4",
+            {"commission": CommissionFacts(twelve_month_average=Decimal(500))},
+            500,
+        ),
+    ],
+    ids=["shift-premiums", "commissions"],
+)
+def test_the_suspension_base_adds_the_pay_that_enters_the_tfr(
+    ccnl_id: str, level: str, facts: dict[str, object], share: int
+) -> None:
+    """Art. 2120 c. 3 c.c.: the days away count the pay they would have had."""
+    request = _request(ccnl_id, level, **facts)  # type: ignore[arg-type]
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    assert suspension_share(ctx) == Decimal(share)

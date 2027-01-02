@@ -13,6 +13,13 @@ if TYPE_CHECKING:
 
 __all__ = ["ferie_allowance_issue"]
 
+_MESSAGE = (
+    "the ferie are paid with a share of the allowances of the year before "
+    "that the CCNL names (shift pay and the like): state "
+    "PeriodFacts.prior_year_work_allowances, zero for none; this run "
+    "pays no such share"
+)
+
 
 def ferie_allowance_issue(ctx: RunContext) -> CalculationIssue | None:
     """Report ferie taken under the clause with no yearly total stated.
@@ -32,12 +39,7 @@ def ferie_allowance_issue(ctx: RunContext) -> CalculationIssue | None:
     return CalculationIssue(
         code="prior_year_work_allowances_unknown",
         capability="leave",
-        message=(
-            "the ferie are paid with a share of the allowances of the year before "
-            "that the CCNL names (shift pay and the like): state "
-            "PeriodFacts.prior_year_work_allowances, zero for none; this run "
-            "pays no such share"
-        ),
+        message=_MESSAGE,
         status=CalculationStatus.PROVISIONAL,
         fact="prior_year_work_allowances",
         blocks=False,

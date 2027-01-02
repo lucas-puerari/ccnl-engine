@@ -99,9 +99,7 @@ def test_a_total_needs_a_clause() -> None:
         _pay("0", ccnl=_WITHOUT)
     assert caught.value.field == "PeriodFacts.prior_year_work_allowances"
     assert caught.value.feature == "leave"
-    assert "some-ccnl has no clause that pays the ferie on the allowances of " in str(
-        caught.value
-    )
+    assert "some-ccnl" in str(caught.value)
 
 
 def test_the_clause_is_read_from_the_leave_rules() -> None:

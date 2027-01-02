@@ -20,6 +20,7 @@ __all__ = ["FERIE_ALLOWANCE", "ferie_allowance", "ferie_allowance_clause"]
 
 #: Code of the allowance that carries the daily amounts of the ferie taken.
 FERIE_ALLOWANCE = "ferie_prior_year_allowance"
+_NO_CLAUSE = "has no clause that pays the ferie on the allowances of the year before"
 
 
 def ferie_allowance_clause(ccnl: CCNL) -> PriorYearFerieAllowance | None:
@@ -50,12 +51,11 @@ def ferie_allowance(
         return Decimal(0)
     clause = ferie_allowance_clause(ccnl)
     if clause is None:
-        msg = (
-            f"{ccnl.meta.ccnl_id} has no clause that pays the ferie on the "
-            "allowances of the year before"
-        )
+        msg = f"{ccnl.meta.ccnl_id} {_NO_CLAUSE}"
         raise InvalidInputError(
-            msg, field="PeriodFacts.prior_year_work_allowances", feature="leave"
+            msg,
+            field="PeriodFacts.prior_year_work_allowances",
+            feature="leave",
         )
     daily = total / clause.divisor
     if competence < clause.valid_from or daily < clause.minimum:

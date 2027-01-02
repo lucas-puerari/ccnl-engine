@@ -310,7 +310,7 @@ def test_known_lots_have_a_floor_of_their_own(monkeypatch: pytest.MonkeyPatch) -
     ],
     ids=["every-day-worked", "whole-days", "half-days", "long-days"],
 )
-@pytest.mark.parametrize("stretches", [(), ("first", "last")])
+@pytest.mark.parametrize("stretches", [(), ("first", "middle", "last")])
 def test_a_vertical_week_values_its_days_by_their_hours(
     monkeypatch: pytest.MonkeyPatch,
     week: Decimal | None,
@@ -324,9 +324,12 @@ def test_a_vertical_week_values_its_days_by_their_hours(
     read = {"last" if stretches else "whole": _D(1000)}
     rules = LeaveRules(default_annual_days=_D(20))
     monkeypatch.setattr(_MODULE + "vertical_week_ratio", lambda _ctx, _rules: week)
-    monkeypatch.setattr(_MODULE + "part_time_ratio", lambda _: hours)
+    monkeypatch.setattr(
+        _MODULE + "part_time_ratio",
+        lambda request: hours if request is ctx.request else None,
+    )
     monkeypatch.setattr(
         _MODULE + "_monthly_pay",
-        lambda _, chain, used: read[chain] if used is rules else None,
+        lambda run, chain, used: read[chain] if (run, used) == (ctx, rules) else None,
     )
     assert _vertical_ferie_pay(cast("RunContext", ctx), rules) == expected
