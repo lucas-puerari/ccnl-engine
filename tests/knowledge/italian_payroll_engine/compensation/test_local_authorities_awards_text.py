@@ -135,6 +135,10 @@ def _assert_ordinary_award_bases(
         ),  # 4,000 / 12
         pytest.param("ISTRUTTORI", "200", id="police-instructor"),  # 2,400 / 12
         pytest.param("FUNZIONARI_EQ", "300", id="police-functionary"),  # 3,600 / 12
+        # 2022-2024 Art. 49(1), p. 65: 22 days x a local increase of 1.00.
+        pytest.param("ISTRUTTORI", "22", id="blind-switchboard"),
+        # Art. 17(1)(h), pp. 27-28: a lawyer's fee settled at 1,500.
+        pytest.param("FUNZIONARI_EQ", "1500", id="statutory-incentive"),
     ],
 )
 @pytest.mark.parametrize(

@@ -216,6 +216,7 @@
     ],
     "thirteenth_reduced_pay": {
       "enabled": true,
+      "preserve_parental": true,
       "provenance": {
         "status": "derived",
         "location": {
@@ -231,7 +232,7 @@
           "section": "Art. 60 c. 6",
           "quote": "è ridotto nella stessa proporzione della riduzione del trattamento economico"
         },
-        "transformation": "Apply the reduced-pay rate to the accrual of its period, not to the full annual thirteenth. For a named criminal suspension paid as an indemnity, retain a reduced rateo instead of treating it as total loss of pay under c. 5. The ordinary half rate preserves EUR 90.59 in a suspended month on a EUR 2,174.27 thirteenth. State previously lost monthly ratei for periods or individual shares not reconstructed in the paying run.",
+        "transformation": "Apply the reduced-pay rate to the accrual of its period, not to the full annual thirteenth. For a named criminal suspension paid as an indemnity, retain a reduced rateo instead of treating it as total loss of pay under c. 5. The ordinary half rate preserves EUR 90.59 in a suspended month on a EUR 2,174.27 thirteenth. State previously lost monthly ratei for periods or individual shares not reconstructed in the paying run. No day of parental leave reduces the thirteenth: art. 44 c. 2 (PDF p. 64) says so of all its periods, and c. 6 leaves the law untouched (D.Lgs. 151/2001 art. 34 c. 5).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -366,8 +367,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -385,11 +387,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -407,8 +406,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -426,11 +426,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "The table sets one amount for the whole area and names no profile. DECLARED READING, the one more favourable to the worker: 'ove attribuita' (art. 99 c. 3 lett. c, p. 141) and 'ove spettante' (art. 92 c. 1, p. 136) mean the areas of the table, against those it leaves out, not some workers of an area. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -449,8 +446,9 @@
           },
           "role": "coadiutore_amministrativo",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -468,11 +466,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "402.83 a year over 12, for the role coadiutore_amministrativo; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -491,8 +486,9 @@
           },
           "role": "operatore_tecnico",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -510,11 +506,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "402.83 a year over 12, for the role operatore_tecnico; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -533,8 +526,9 @@
           },
           "role": "operatore_tecnico_addetto_assistenza",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -552,11 +546,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "402.83 a year over 12, for the role operatore_tecnico_addetto_assistenza; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -575,8 +566,9 @@
           },
           "role": "ausiliario_specializzato",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -594,11 +586,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "278.89 a year over 12, for the role ausiliario_specializzato; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -663,9 +652,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -683,11 +673,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -710,10 +697,12 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -755,6 +744,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -776,12 +789,14 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -823,6 +838,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -844,6 +883,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -851,6 +891,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -892,6 +933,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -913,6 +978,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -921,6 +987,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -962,6 +1029,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -1066,6 +1157,7 @@
           "role": "reorganization_without_assignment",
           "uncommon_role": true,
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "monthly": {
             "periods": [
               {
@@ -1153,6 +1245,7 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1202,6 +1295,7 @@
           },
           "role": "puericultrice",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1332,6 +1426,7 @@
           },
           "role": "oss",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1465,6 +1560,7 @@
           },
           "role": "massaggiatore",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1516,8 +1612,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -1535,11 +1632,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -1557,8 +1651,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1576,11 +1671,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "The table sets one amount for the whole area and names no profile. DECLARED READING, the one more favourable to the worker: 'ove attribuita' (art. 99 c. 3 lett. c, p. 141) and 'ove spettante' (art. 92 c. 1, p. 136) mean the areas of the table, against those it leaves out, not some workers of an area. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -1599,8 +1691,9 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1618,11 +1711,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "764.36 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -1641,8 +1731,9 @@
           },
           "role": "puericultrice",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1660,11 +1751,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "640.41 a year over 12, for the role puericultrice; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -1683,8 +1771,9 @@
           },
           "role": "massaggiatore",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1702,11 +1791,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "516.46 a year over 12, for the role massaggiatore; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -1724,7 +1810,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1742,16 +1828,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "700 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_base",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -1766,7 +1850,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1784,16 +1868,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1500 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_medio",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -1808,7 +1890,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1826,16 +1908,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "2000 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_elevato",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_RISCHIO_RADIOLOGICO",
@@ -1897,9 +1977,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1917,11 +1998,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -1944,10 +2022,12 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1989,6 +2069,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -2010,12 +2114,14 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2057,6 +2163,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -2078,6 +2208,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -2085,6 +2216,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2126,6 +2258,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -2147,6 +2303,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -2155,6 +2312,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2196,6 +2354,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -2300,6 +2482,7 @@
           "role": "reorganization_without_assignment",
           "uncommon_role": true,
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "monthly": {
             "periods": [
               {
@@ -2387,6 +2570,7 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2436,6 +2620,7 @@
           },
           "role": "puericultrice",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2566,6 +2751,7 @@
           },
           "role": "oss_senior",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2699,6 +2885,7 @@
           },
           "role": "massaggiatore_senior",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2832,6 +3019,7 @@
           },
           "role": "assistente_infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2883,8 +3071,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -2902,11 +3091,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -2924,8 +3110,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -2943,11 +3130,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "The table sets one amount for the whole area and names no profile. DECLARED READING, the one more favourable to the worker: 'ove attribuita' (art. 99 c. 3 lett. c, p. 141) and 'ove spettante' (art. 92 c. 1, p. 136) mean the areas of the table, against those it leaves out, not some workers of an area. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -2966,8 +3150,9 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -2985,11 +3170,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "764.36 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -3008,8 +3190,9 @@
           },
           "role": "puericultrice",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3027,11 +3210,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "640.41 a year over 12, for the role puericultrice; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -3050,8 +3230,9 @@
           },
           "role": "massaggiatore_senior",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3069,11 +3250,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "516.46 a year over 12, for the role massaggiatore_senior; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -3092,8 +3270,9 @@
           },
           "role": "operatore_tecnico_coordinatore",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3111,11 +3290,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "483.40 a year over 12, for the role operatore_tecnico_coordinatore; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -3133,7 +3309,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3151,16 +3327,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "930 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_base",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -3175,7 +3349,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3193,16 +3367,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1800 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_medio",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -3217,7 +3389,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3235,16 +3407,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "3000 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_elevato",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_RISCHIO_RADIOLOGICO",
@@ -3306,9 +3476,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3326,11 +3497,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -3353,10 +3521,12 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3398,6 +3568,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -3419,12 +3613,14 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3466,6 +3662,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -3487,6 +3707,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -3494,6 +3715,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3535,6 +3757,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -3556,6 +3802,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -3564,6 +3811,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3605,6 +3853,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -3727,6 +3999,7 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3857,6 +4130,7 @@
           },
           "role": "professionista_tutela_malato",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3990,6 +4264,7 @@
           },
           "role": "tecnico_radiologia",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4123,6 +4398,7 @@
           },
           "role": "assistente_sanitario",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4256,6 +4532,7 @@
           },
           "role": "fisioterapista",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4389,6 +4666,7 @@
           },
           "role": "ostetrica",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4440,8 +4718,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -4459,11 +4738,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -4485,7 +4761,7 @@
             "incarico_elevato"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2022-2024-aran",
@@ -4503,15 +4779,13 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1000 a year over 13 payments. Due to every worker of the area without a medium or high assignment, with no selection: art. 22 c. 1 lett. a (p. 30) 'per il personale neoassunto [...] e per il personale non destinatario di un incarico di media o elevata complessità, è attribuito un incarico di funzione professionale di complessità base'. From 1 January 2023 at the same amount: arts. 31 c. 1 lett. a, 32 c. 8 and 38 c. 2 CCNL 2.11.2022 (pp. 48, 52, 57), which end the older assignments that day. It takes the place of the former qualification allowance of category D, which Tabella K no longer gives to this area; the indennità professionale specifica stays beside it, both listed in art. 92 c. 1 (p. 136). The company agreement may raise it by up to 50%: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -4526,7 +4800,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2022-2024-aran",
@@ -4544,16 +4818,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "4000 a year over 13 payments. The fixed part (parte fissa); the variable part, up to 9,500 a year in all, is set by each Azienda: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_medio",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -4568,7 +4840,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2022-2024-aran",
@@ -4586,16 +4858,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "9501 a year over 13 payments. The fixed part (parte fissa); the variable part, up to 13,500 a year in all, is set by each Azienda: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_elevato",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_PROFESSIONALE_SPECIFICA",
@@ -4611,8 +4881,9 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -4630,11 +4901,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -4653,8 +4921,9 @@
           },
           "role": "ostetrica",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -4672,11 +4941,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role ostetrica; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -4695,8 +4961,9 @@
           },
           "role": "assistente_sanitario",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -4714,11 +4981,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role assistente_sanitario; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -4737,8 +5001,9 @@
           },
           "role": "tecnico_radiologia",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -4756,11 +5021,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1239.50 a year over 12, for the role tecnico_radiologia; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -4828,9 +5090,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -4848,11 +5111,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -4877,6 +5137,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4919,10 +5180,12 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4964,6 +5227,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -4985,12 +5272,14 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5032,6 +5321,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -5053,6 +5366,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -5060,6 +5374,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5101,6 +5416,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -5122,6 +5461,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -5130,6 +5470,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5171,6 +5512,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "136",
+                  "section": "Art. 92 c. 1 b",
+                  "quote": "rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -5292,8 +5657,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -5311,11 +5677,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -5336,7 +5699,7 @@
             "senza_incarico_di_posizione"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5354,15 +5717,13 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "10000 a year over 13 payments. Due to the whole area: art. 27 c. 1 (p. 40) 'L’incarico di posizione è conferito a tutto il personale [...] inquadrato nell’area del personale ad elevata qualificazione', and cc. 7, 10 and 11 (pp. 41-42) keep the fixed part after a negative review, a revocation or a reorganisation. C. 6 gives it to the newly hired 'dopo il superamento del periodo di prova': the role senza_incarico_di_posizione leaves it out until then. It absorbs the overtime (c. 9), the coordination allowance and that of art. 86 c. 5 CCNL 21.5.2018 (c. 7), not the indennità professionale specifica (art. 93 c. 1, p. 137). The variable part, up to 20,000 a year in all, is set by each Azienda: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_PROFESSIONALE_SPECIFICA",
@@ -5378,8 +5739,9 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5397,11 +5759,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
           }
@@ -5420,8 +5779,9 @@
           },
           "role": "ostetrica",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5439,11 +5799,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role ostetrica; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
           }
@@ -5462,8 +5819,9 @@
           },
           "role": "assistente_sanitario",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5481,11 +5839,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role assistente_sanitario; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
           }
@@ -5504,8 +5859,9 @@
           },
           "role": "tecnico_radiologia",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5523,11 +5879,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1239.50 a year over 12, for the role tecnico_radiologia; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
           }
@@ -5556,6 +5909,7 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5686,6 +6040,7 @@
           },
           "role": "professionista_tutela_malato",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5819,6 +6174,7 @@
           },
           "role": "tecnico_radiologia",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5952,6 +6308,7 @@
           },
           "role": "assistente_sanitario",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6085,6 +6442,7 @@
           },
           "role": "fisioterapista",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6218,6 +6576,7 @@
           },
           "role": "ostetrica",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6309,9 +6668,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -6329,11 +6689,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -6356,10 +6713,12 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6401,6 +6760,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "137",
+                  "section": "Art. 93 c. 1 b",
+                  "quote": "indennità correlate alle condizioni di lavoro (Indennità di rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -6422,12 +6805,14 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
             "bilingual_regional_c1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6469,6 +6854,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "137",
+                  "section": "Art. 93 c. 1 b",
+                  "quote": "indennità correlate alle condizioni di lavoro (Indennità di rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -6490,6 +6899,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -6497,6 +6907,7 @@
             "bilingual_regional_b2"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6538,6 +6949,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "137",
+                  "section": "Art. 93 c. 1 b",
+                  "quote": "indennità correlate alle condizioni di lavoro (Indennità di rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -6559,6 +6994,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -6567,6 +7003,7 @@
             "bilingual_regional_b1"
           ],
           "uncommon_role": true,
+          "accessory_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6608,6 +7045,30 @@
                   "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
                   "verification_status": "unverified"
                 }
+              },
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "137",
+                  "section": "Art. 93 c. 1 b",
+                  "quote": "indennità correlate alle condizioni di lavoro (Indennità di rischio radiologico, bilinguismo, indennità di polizia giudiziaria)"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "transformation": "The allowance is accessory pay, so it is not due in the first ten days of a sickness: the 2022-2024 Art. 40 c. 11 a (PDF p. 60) keeps only the fundamental pay of Art. 92 c. 1 a (or 93 c. 1 a) for them."
               }
             ]
           }
@@ -6685,6 +7146,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6728,6 +7190,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6767,6 +7230,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6806,6 +7270,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6855,6 +7320,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6924,259 +7390,6 @@
             "transformation": "Keep the compartment Art. 109 amount of EUR 103.29 for 12 months for certified permanent exposure. The other compartment professional allowances do not apply."
           },
           "accessory_pay": true
-        },
-        {
-          "code": "BILINGUAL_C1",
-          "description": "Bilingual allowance, C1",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "350.00"
-              }
-            ]
-          },
-          "role": "bilingual_regional_c1",
-          "also_roles": [],
-          "excluded_roles": [],
-          "uncommon_role": true,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-sanita-2019-2021",
-                "title": "CCNL Comparto Sanità 2019-2021",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-              },
-              "page": "153",
-              "section": "Art. 112 c. 2",
-              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
-            },
-            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-              "verification_status": "unverified"
-            },
-            "corroboration": [
-              {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "region-taa-bur-2025-11-20",
-                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
-                    "kind": "altro",
-                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
-                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
-                  },
-                  "page": "5",
-                  "section": "Art. 3 c. 1",
-                  "quote": "annue/mensili lorde indicate nella tabella"
-                },
-                "transformation": "Annex K image p. 25, C1: EUR 350.00 monthly from 1 January 2024, transcribed in the local report.",
-                "extraction": {
-                  "method": "manual",
-                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-                  "verification_status": "unverified"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "code": "BILINGUAL_B2",
-          "description": "Bilingual allowance, B2",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "300.00"
-              }
-            ]
-          },
-          "role": "bilingual_regional_b2",
-          "also_roles": [],
-          "excluded_roles": [
-            "bilingual_regional_c1"
-          ],
-          "uncommon_role": true,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-sanita-2019-2021",
-                "title": "CCNL Comparto Sanità 2019-2021",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-              },
-              "page": "153",
-              "section": "Art. 112 c. 2",
-              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
-            },
-            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-              "verification_status": "unverified"
-            },
-            "corroboration": [
-              {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "region-taa-bur-2025-11-20",
-                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
-                    "kind": "altro",
-                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
-                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
-                  },
-                  "page": "5",
-                  "section": "Art. 3 c. 1",
-                  "quote": "annue/mensili lorde indicate nella tabella"
-                },
-                "transformation": "Annex K image p. 25, B2: EUR 300.00 monthly from 1 January 2024, transcribed in the local report.",
-                "extraction": {
-                  "method": "manual",
-                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-                  "verification_status": "unverified"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "code": "BILINGUAL_B1",
-          "description": "Bilingual allowance, B1",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "240.00"
-              }
-            ]
-          },
-          "role": "bilingual_regional_b1",
-          "also_roles": [],
-          "excluded_roles": [
-            "bilingual_regional_c1",
-            "bilingual_regional_b2"
-          ],
-          "uncommon_role": true,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-sanita-2019-2021",
-                "title": "CCNL Comparto Sanità 2019-2021",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-              },
-              "page": "153",
-              "section": "Art. 112 c. 2",
-              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
-            },
-            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-              "verification_status": "unverified"
-            },
-            "corroboration": [
-              {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "region-taa-bur-2025-11-20",
-                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
-                    "kind": "altro",
-                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
-                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
-                  },
-                  "page": "5",
-                  "section": "Art. 3 c. 1",
-                  "quote": "annue/mensili lorde indicate nella tabella"
-                },
-                "transformation": "Annex K image p. 25, B1: EUR 240.00 monthly from 1 January 2024, transcribed in the local report.",
-                "extraction": {
-                  "method": "manual",
-                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-                  "verification_status": "unverified"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "code": "BILINGUAL_A2",
-          "description": "Bilingual allowance, A2",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "200.00"
-              }
-            ]
-          },
-          "role": "bilingual_regional_a2",
-          "also_roles": [],
-          "excluded_roles": [
-            "bilingual_regional_c1",
-            "bilingual_regional_b2",
-            "bilingual_regional_b1"
-          ],
-          "uncommon_role": true,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-sanita-2019-2021",
-                "title": "CCNL Comparto Sanità 2019-2021",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-              },
-              "page": "153",
-              "section": "Art. 112 c. 2",
-              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
-            },
-            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-              "verification_status": "unverified"
-            },
-            "corroboration": [
-              {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "region-taa-bur-2025-11-20",
-                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
-                    "kind": "altro",
-                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
-                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
-                  },
-                  "page": "5",
-                  "section": "Art. 3 c. 1",
-                  "quote": "annue/mensili lorde indicate nella tabella"
-                },
-                "transformation": "Annex K image p. 25, A2: EUR 200.00 monthly from 1 January 2024, transcribed in the local report.",
-                "extraction": {
-                  "method": "manual",
-                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-                  "verification_status": "unverified"
-                }
-              }
-            ]
-          }
         }
       ],
       "provenance": {
@@ -7257,6 +7470,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7301,6 +7515,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7340,6 +7555,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7379,6 +7595,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7418,6 +7635,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7467,6 +7685,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7536,259 +7755,6 @@
             "transformation": "Keep the compartment Art. 109 amount of EUR 103.29 for 12 months for certified permanent exposure. The other compartment professional allowances do not apply."
           },
           "accessory_pay": true
-        },
-        {
-          "code": "BILINGUAL_C1",
-          "description": "Bilingual allowance, C1",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "350.00"
-              }
-            ]
-          },
-          "role": "bilingual_regional_c1",
-          "also_roles": [],
-          "excluded_roles": [],
-          "uncommon_role": true,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-sanita-2019-2021",
-                "title": "CCNL Comparto Sanità 2019-2021",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-              },
-              "page": "153",
-              "section": "Art. 112 c. 2",
-              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
-            },
-            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-              "verification_status": "unverified"
-            },
-            "corroboration": [
-              {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "region-taa-bur-2025-11-20",
-                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
-                    "kind": "altro",
-                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
-                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
-                  },
-                  "page": "5",
-                  "section": "Art. 3 c. 1",
-                  "quote": "annue/mensili lorde indicate nella tabella"
-                },
-                "transformation": "Annex K image p. 25, C1: EUR 350.00 monthly from 1 January 2024, transcribed in the local report.",
-                "extraction": {
-                  "method": "manual",
-                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-                  "verification_status": "unverified"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "code": "BILINGUAL_B2",
-          "description": "Bilingual allowance, B2",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "300.00"
-              }
-            ]
-          },
-          "role": "bilingual_regional_b2",
-          "also_roles": [],
-          "excluded_roles": [
-            "bilingual_regional_c1"
-          ],
-          "uncommon_role": true,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-sanita-2019-2021",
-                "title": "CCNL Comparto Sanità 2019-2021",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-              },
-              "page": "153",
-              "section": "Art. 112 c. 2",
-              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
-            },
-            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-              "verification_status": "unverified"
-            },
-            "corroboration": [
-              {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "region-taa-bur-2025-11-20",
-                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
-                    "kind": "altro",
-                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
-                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
-                  },
-                  "page": "5",
-                  "section": "Art. 3 c. 1",
-                  "quote": "annue/mensili lorde indicate nella tabella"
-                },
-                "transformation": "Annex K image p. 25, B2: EUR 300.00 monthly from 1 January 2024, transcribed in the local report.",
-                "extraction": {
-                  "method": "manual",
-                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-                  "verification_status": "unverified"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "code": "BILINGUAL_B1",
-          "description": "Bilingual allowance, B1",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "240.00"
-              }
-            ]
-          },
-          "role": "bilingual_regional_b1",
-          "also_roles": [],
-          "excluded_roles": [
-            "bilingual_regional_c1",
-            "bilingual_regional_b2"
-          ],
-          "uncommon_role": true,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-sanita-2019-2021",
-                "title": "CCNL Comparto Sanità 2019-2021",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-              },
-              "page": "153",
-              "section": "Art. 112 c. 2",
-              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
-            },
-            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-              "verification_status": "unverified"
-            },
-            "corroboration": [
-              {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "region-taa-bur-2025-11-20",
-                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
-                    "kind": "altro",
-                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
-                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
-                  },
-                  "page": "5",
-                  "section": "Art. 3 c. 1",
-                  "quote": "annue/mensili lorde indicate nella tabella"
-                },
-                "transformation": "Annex K image p. 25, B1: EUR 240.00 monthly from 1 January 2024, transcribed in the local report.",
-                "extraction": {
-                  "method": "manual",
-                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-                  "verification_status": "unverified"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "code": "BILINGUAL_A2",
-          "description": "Bilingual allowance, A2",
-          "monthly": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "200.00"
-              }
-            ]
-          },
-          "role": "bilingual_regional_a2",
-          "also_roles": [],
-          "excluded_roles": [
-            "bilingual_regional_c1",
-            "bilingual_regional_b2",
-            "bilingual_regional_b1"
-          ],
-          "uncommon_role": true,
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-sanita-2019-2021",
-                "title": "CCNL Comparto Sanità 2019-2021",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-              },
-              "page": "153",
-              "section": "Art. 112 c. 2",
-              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
-            },
-            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-              "verification_status": "unverified"
-            },
-            "corroboration": [
-              {
-                "status": "derived",
-                "location": {
-                  "source_document": {
-                    "document_id": "region-taa-bur-2025-11-20",
-                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
-                    "kind": "altro",
-                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
-                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
-                  },
-                  "page": "5",
-                  "section": "Art. 3 c. 1",
-                  "quote": "annue/mensili lorde indicate nella tabella"
-                },
-                "transformation": "Annex K image p. 25, A2: EUR 200.00 monthly from 1 January 2024, transcribed in the local report.",
-                "extraction": {
-                  "method": "manual",
-                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
-                  "verification_status": "unverified"
-                }
-              }
-            ]
-          }
         }
       ],
       "provenance": {
@@ -7830,11 +7796,11 @@
       },
       {
         "kind": "info",
-        "text": "Seniority via DEP (Differenziali Economici di Professionalità) per Art. 60 Fondo incarichi: selective procedure, not automatic — maximum_count=0."
+        "text": "Seniority via DEP (Differenziali Economici di Professionalità) per Art. 19 CCNL 2.11.2022, paid by the Fondo incarichi of its Art. 102: selective procedure, not automatic — maximum_count=0."
       },
       {
         "kind": "info",
-        "text": "PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (from 2024), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: an individual element."
+        "text": "PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (from 2024), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: the individual element assignment_variable, the code the first ten days of sickness leave out and the overtime threshold counts."
       },
       {
         "kind": "info",
@@ -7870,7 +7836,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "bd93cb558a2c1ed33eb3dbbdbefa4ba6ddb26f023d2498ff43aaf93a8b1b2435",
+    "source_hash": "b5c42893362e140ed76d7003f539c6e87ca5c593bb81290a45244d82a4a569c9",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8750,6 +8716,35 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "52",
+                    "section": "Art. 32 c. 6",
+                    "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Before the 2025 signature the assignment absorbed the overtime with no threshold; its calls of the pronta disponibilità stay paid."
+                }
+              },
+              {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
                 "value": "0"
@@ -8799,6 +8794,35 @@
           "kind": "percentage",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "52",
+                    "section": "Art. 32 c. 6",
+                    "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Before the 2025 signature the assignment absorbed the overtime with no threshold; its calls of the pronta disponibilità stay paid."
+                }
+              },
               {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
@@ -8850,6 +8874,35 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "52",
+                    "section": "Art. 32 c. 6",
+                    "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Before the 2025 signature the assignment absorbed the overtime with no threshold; its calls of the pronta disponibilità stay paid."
+                }
+              },
+              {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
                 "value": "0"
@@ -8900,6 +8953,35 @@
           "kind": "percentage",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "52",
+                    "section": "Art. 32 c. 6",
+                    "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata assorbe il compenso per il lavoro straordinario, fatto salvo quanto previsto all’art. 31 comma 7"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Before the 2025 signature the assignment absorbed the overtime with no threshold; its calls of the pronta disponibilità stay paid."
+                }
+              },
               {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
@@ -9013,7 +9095,14 @@
               "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
             }
           },
-          "fixed_per_hour": true
+          "fixed_per_hour": true,
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI",
+            "ELEVATA_QUALIFICAZIONE"
+          ]
         },
         {
           "code": "U_HOLIDAY_1",
@@ -9055,7 +9144,14 @@
               "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
             }
           },
-          "fixed_per_hour": true
+          "fixed_per_hour": true,
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI",
+            "ELEVATA_QUALIFICAZIONE"
+          ]
         },
         {
           "code": "U_HOLIDAY_COMPENSATORY_REST_2",
@@ -9097,7 +9193,14 @@
               "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
             }
           },
-          "fixed_per_hour": true
+          "fixed_per_hour": true,
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI",
+            "ELEVATA_QUALIFICAZIONE"
+          ]
         },
         {
           "code": "U_DAY_SHIFT_3",
@@ -9202,6 +9305,35 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "5.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "150-151",
+                    "section": "Art. 107 cc. 2 and 7",
+                    "quote": "compete una indennità giornaliera lorda per giornata di presenza, negli importi di seguito indicati"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Same amounts of the 2025 text, from 1 January 2023 (c. 7). The units of the prison health service enter only with the 2025 signature: Art. 107 c. 2 does not list them."
+                }
+              },
+              {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
                 "value": "5.00"
@@ -9252,6 +9384,35 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "1.50",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "150-151",
+                    "section": "Art. 107 cc. 2 and 7",
+                    "quote": "compete una indennità giornaliera lorda per giornata di presenza, negli importi di seguito indicati"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  },
+                  "transformation": "Same amounts of the 2025 text, from 1 January 2023 (c. 7). The units of the prison health service enter only with the 2025 signature: Art. 107 c. 2 does not list them."
+                }
+              },
+              {
                 "valid_from": "2025-10-28",
                 "valid_until": null,
                 "value": "1.50"
@@ -9292,6 +9453,371 @@
             },
             "transformation": "The operatore tecnico addetto all'assistenza of the support area: 1.50 a day of presence. The caller states the days of presence in the unit as a shift of this service (ShiftWorkEvent.service), beside the day of the shift allowance: art. 67 c. 6 and art. 68 let the two be paid together."
           }
+        },
+        {
+          "code": "RESEARCH_U_NIGHT_0",
+          "description": "Indennità per servizio notturno ordinario dalle 22 alle 6; elevabile dalla contrattazione integrativa.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "4.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 3",
+              "quote": "Al personale di tutti i ruoli e di tutte le aree compete una indennità oraria per il servizio notturno effettuato tra le ore 22 e le ore 6 del giorno successivo, pari a 4,00 euro"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "fixed_per_hour": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
+        },
+        {
+          "code": "RESEARCH_U_HOLIDAY_1",
+          "description": "Indennità per servizio ordinario in giorno festivo; cumulabile con quella notturna.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "2.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 4",
+              "quote": "Per il servizio prestato in giorno festivo compete un’indennità oraria pari a euro 2,55 lorde."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "fixed_per_hour": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
+        },
+        {
+          "code": "RESEARCH_U_HOLIDAY_COMPENSATORY_REST_2",
+          "description": "Festivo infrasettimanale: indennità mantenuta anche scegliendo il riposo compensativo; non cumulabile come fascia aggiuntiva alla fascia holiday.",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "2.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 4-5",
+              "quote": "Per il servizio prestato in giorno festivo compete un’indennità oraria pari a euro 2,55 lorde."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "fixed_per_hour": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
+        },
+        {
+          "code": "RESEARCH_U_DAY_SHIFT_3",
+          "description": "Indennità per giornata effettiva di lavoro in servizio organizzato su almeno due turni; spetta anche a chi opera su un solo turno; esclusa l’area di elevata qualificazione.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "2.07"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 2",
+              "quote": "Al personale di tutti i ruoli e di tutte le aree, con esclusione dell’area del personale di elevata qualificazione"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "per_shift": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
+        },
+        {
+          "code": "RESEARCH_U_NIGHT_SHIFT_4",
+          "description": "Stessa indennità giornaliera di turno, inclusi montante e smontante del turno notturno; non da sommare alla fascia day_shift nella stessa giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "2.07"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 2",
+              "quote": "Al personale di tutti i ruoli e di tutte le aree, con esclusione dell’area del personale di elevata qualificazione"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "per_shift": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
         }
       ],
       "hourly_base_yearly_payments": 13,
@@ -9343,8 +9869,11 @@
       "overtime_bank_share": "1",
       "individual_elements": {
         "in_hourly_base": "included",
+        "codes": [
+          "dep"
+        ],
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "ccnl-sanita-2022-2024-aran",
@@ -9361,14 +9890,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T19:53:56Z",
-            "verification_status": "verified",
-            "effective_from": "2025-10-28",
-            "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T19:53:56Z",
-            "review_id": "2026-12-24-ai-sanita-aran-clauses"
+            "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-28"
           },
-          "transformation": "The differenziali economici di professionalità, individual elements the caller states, are in the base of the overtime (art. 47 c. 7 CCNL 2.11.2022) and of the strike (art. 57). The clause does not list the RIA nor an assegno ad personam: a worker with one of them has it in the base too, the reading more favourable on the overtime."
+          "transformation": "The base of the overtime (art. 47 c. 7 CCNL 2.11.2022, PDF p. 70) and of the strike (art. 57, PDF p. 84) is closed: the tabellare and the differenziali economici di professionalità, which the caller states as the individual element dep. The RIA, an assegno ad personam and the variable part of an assignment are of lett. c) and stay in the hours priced on it: an unpaid absence, a leave, the supplementary hours. Declared reading: art. 84 c. 3 CCNL 2.11.2022 (PDF p. 122) caps the fine at four hours of \"retribuzione\" without saying which; the cap is of the same base, the lower and so the one more favourable to the worker."
         }
       },
       "supplementary_excess": {
@@ -9839,7 +10365,7 @@
         "fixed_term_paid_period": {
           "reference_days": 540,
           "minimum_days": 30,
-          "maximum_days": 180,
+          "maximum_days": 540,
           "full_under_months": 2,
           "scale_by_contract": true,
           "provenance": {
@@ -9859,12 +10385,12 @@
             },
             "extraction": {
               "method": "ai",
-              "model": "gpt-6.2-sol",
-              "extraction_timestamp": "2026-12-31T03:28:27Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
               "verification_status": "unverified",
               "effective_from": "2025-10-28"
             },
-            "transformation": "Scale the 270/90/180 day Art. 40 bands by agreed length over the ordinary 540 days, rounded up at tier boundaries. The payable days under the referenced statute are a separate ceiling. Pay the eligible period entirely at 100% if it is no longer than two calendar months, even if the certificate is longer. End protection and employer pay at the term or earlier cessation, without raising the ordinary comporto. A six-month term with 90 payable days gives 90 days at 100%, rather than 45 at 100%, 15 at 90%, and 30 at 50% if the paid period scaled the tiers: 16.5 equivalent daily quotas more, or EUR 1,096.72 before calendar exclusions at the SUPPORTO quota of EUR 1,728.16/26."
+            "transformation": "Scale the 270/90/180 day Art. 40 bands by agreed length over the ordinary 540 days, rounded up at tier boundaries. The payable days under the referenced statute are a separate ceiling. DECLARED READING: that ceiling is the days worked in the twelve months before (D.L. 463/1983 art. 5 c. 1, 30 at least by c. 3) within the 18 months of Art. 40, 540 days: the statute refers to 'i limiti massimi di durata previsti dalle vigenti disposizioni', and no text names the 180 days of the INPS indemnity, which does not insure this staff. Pay the eligible period entirely at 100% if it is no longer than two calendar months, even if the certificate is longer. End protection and employer pay at the term or earlier cessation, without raising the ordinary comporto. A six-month term with 90 payable days gives 90 days at 100%, rather than 45 at 100%, 15 at 90%, and 30 at 50% if the paid period scaled the tiers: 16.5 equivalent daily quotas more, or EUR 1,096.72 before calendar exclusions at the SUPPORTO quota of EUR 1,728.16/26."
           }
         },
         "medical_visit_hours_per_day": "6"
@@ -9891,9 +10417,12 @@
           "verification_status": "unverified",
           "effective_from": "2025-10-27"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 27 October 2025 art. 40(11)-(12) and CCNL 2 November 2022 arts. 92(1) and 93(1): tabular pay, professional qualification and specific professional allowances, nursing and patient protection allowances, and fixed function and position pay are basic. Radiological risk and judicial police allowances are accessory. Contract renewal advances stay paid. Art. 40(11)-(12) preserves accessory pay for certified post-hospital convalescence; art. 42(1)-(2) preserves individual pay for a recognised, still eligible service cause."
+        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 27 October 2025 art. 40(11)-(12) and CCNL 2 November 2022 arts. 92(1) and 93(1): tabular pay, professional qualification and specific professional allowances, nursing and patient protection allowances, and fixed function and position pay are basic. Radiological risk, judicial police and bilingual allowances are accessory, and so is the variable part of the function or position allowance (Art. 92(1)(b), PDF p. 136: 'indennità di funzione di parte variabile'; Art. 93(1)(b), p. 137: 'indennità di posizione di parte variabile'), which the caller states as the individual element assignment_variable. Contract renewal advances stay paid. Art. 40(11)-(12) preserves accessory pay for certified post-hospital convalescence; art. 42(1)-(2) preserves individual pay for a recognised, still eligible service cause."
       },
       "first_days_without_accessory_pay": 10,
+      "individual_accessory_pay_codes": [
+        "assignment_variable"
+      ],
       "hospital_convalescence_preserves_accessory": true,
       "service_cause_full_pay": true,
       "medical_visit_hours_limit": "18",
@@ -10212,6 +10741,37 @@
       "table_share": "0.5",
       "seniority_whole": false,
       "use_working_day_quota": true,
+      "table_elements": {
+        "codes": [
+          "dep"
+        ],
+        "level_codes": [
+          "COLLABORATORE_RICERCA_SANITARIA"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+              "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+              "published_on": "2024-02-21",
+              "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+            },
+            "page": "7",
+            "section": "Art. 4 c. 1",
+            "quote": "“differenziali economici di\nprofessionalità” da intendersi come incrementi stabili dello stipendio tabellare."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "For the research support staff the differenziali are part of the stipendio tabellare the indemnity halves. In the ordinary areas art. 19 c. 1 of the CCNL of 2 November 2022 calls them an increase of the trattamento economico: they stay out there."
+        }
+      },
       "provenance": {
         "status": "derived",
         "location": {
@@ -10223,7 +10783,7 @@
             "published_on": "2018-05-21",
             "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
           },
-          "page": "81",
+          "page": "82",
           "section": "Art. 68 c. 7",
           "quote": "pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
         },
@@ -10324,6 +10884,35 @@
         {
           "leave": "maternity_leave",
           "share": "1",
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 c. 2",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -10355,6 +10944,35 @@
         {
           "leave": "paternity_leave",
           "share": "1",
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 c. 2",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -10387,6 +11005,35 @@
           "leave": "parental_leave",
           "share": "1",
           "max_days": 30,
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 cc. 2 and 3",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it. C. 3 pays the first thirty days \"per intero secondo quanto previsto dal comma 2\". Declared reading: the later days have the share of art. 34 D.Lgs. 151/2001, not the pay of c. 2, so the exclusion does not reach them and their share is of the whole pay, the reading more favourable to the worker. The end of c. 2 keeps for all the periods of parental leave the seniority, the leave days and the thirteenth, \"ad eccezione degli emolumenti accessori connessi all’effettiva presenza in servizio\": it does not decide the point, because this allowance is a monthly amount due \"per tutta la durata del periodo di esposizione\" (art. 109 c. 1 CCNL 2.11.2022, PDF p. 152), not by the day of presence. A month at 80% holds 82.63 of it, one at 30% holds 30.99: the other reading pays neither."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -10420,6 +11067,35 @@
           "share": "1",
           "max_days": 30,
           "child_age_years": 3,
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 cc. 2 and 4",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it. C. 4 pays the thirty days \"secondo le modalità di cui al comma 2\"."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -10451,6 +11127,35 @@
         {
           "leave": "gender_violence_leave",
           "share": "1",
+          "not_paid": {
+            "codes": [
+              "IND_RISCHIO_RADIOLOGICO"
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "64",
+                "section": "Art. 44 c. 2",
+                "quote": "con esclusione dei compensi per lavoro straordinario e delle indennità per prestazioni disagiate, pericolose o dannose per la salute"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "The radiological risk allowance (art. 109 CCNL 2.11.2022, 103.29 a month) is the fixed allowance for work dangerous to the health. The professional allowance of the radiology technicians is of their profile and stays. The allowance is not pay the leave loses: the credit fund does not hold it. Art. 53 c. 3 CCNL 2.11.2022 (PDF p. 77) gives the leave the pay of the maternity leave; its art. 60 is replaced by this article (c. 8)."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -10580,6 +11285,35 @@
       "minimum_turn_hours": "0.01",
       "turn_rate": {
         "periods": [
+          {
+            "valid_from": "2022-11-03",
+            "valid_until": "2025-10-28",
+            "value": "21.60",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2019-2021",
+                  "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                  "published_on": "2022-11-02",
+                  "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                },
+                "page": "67",
+                "section": "Art. 44 c. 7",
+                "quote": "La pronta disponibilità ha durata di norma di dodici ore; essa dà diritto ad una indennità oraria di euro 1,80 lorde"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2022-11-03"
+              },
+              "transformation": "1.80 x 12 = 21.60 a turn. In force from the day after the signature (Art. 2 c. 2, PDF p. 10)."
+            }
+          },
           {
             "valid_from": "2025-10-28",
             "valid_until": null,
@@ -10831,7 +11565,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2025-10-27",
+                "valid_from": "2025-10-28",
                 "valid_until": null,
                 "value": "50"
               }
@@ -10858,9 +11592,9 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T02:50:01.678073+00:00",
               "verification_status": "unverified",
-              "effective_from": "2025-10-27"
+              "effective_from": "2025-10-28"
             },
-            "note": "State approved hours only for eligible full-time healthcare professionals. Declare a more favourable local agreement separately; no inference of institutional funding ceilings."
+            "note": "State approved hours only for eligible full-time healthcare professionals. Declare a more favourable local agreement separately; no inference of institutional funding ceilings. In force from the day after the signature (Art. 2 c. 2, PDF p. 7)."
           }
         },
         {
@@ -11422,5 +12156,30 @@
       }
     ],
     "review_due": "2027-01-31"
-  }
+  },
+  "reinstatement_backpay": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+        "kind": "amministrazione",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+        "published_on": "2018-05-21",
+        "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
+      },
+      "page": "83",
+      "section": "Art. 69 c. 4",
+      "quote": "Il dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati\ncorrisposti nel periodo di licenziamento, tenendo conto anche dell’eventuale periodo\ndi sospensione antecedente escluse le indennità comunque legate alla presenza in\nservizio ovvero alla prestazione di lavoro straordinario."
+    },
+    "extraction": {
+      "method": "ai",
+      "model": "claude-opus-5-6",
+      "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+      "verification_status": "unverified",
+      "effective_from": "2018-05-22"
+    },
+    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the allowances of the roles held and the individual elements stated (differenziali, RIA, variable part of an assignment), less what was already paid (already_paid: the indemnity of art. 68 c. 7). Left out as tied to the presence: the radiological risk allowance, due 'per tutta la durata del periodo di esposizione' (art. 109 c. 1 CCNL 2 November 2022, PDF p. 152), the shifts and the overtime. Declared reading: the judicial police allowance is restored, 'fissa ed annua' for a qualification (art. 111 c. 1, p. 153). Art. 68 c. 8 (p. 82) settles a suspension ended by an acquittal in the same way. The thirteenth of the restored months is not priced: state it as arrears."
+  },
+  "reinstatement_individual_pay": true
 }

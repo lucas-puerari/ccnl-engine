@@ -59,7 +59,7 @@ _POSTS = {
         _DIRIGENTE,
         "5606.55",
     ),
-    "forze-polizia-ordinamento-civile": ("AGENTE", _IMPIEGATO, "1801.53"),
+    "forze-polizia-ordinamento-civile": ("AGENTE", _IMPIEGATO, "2419.05"),
 }
 _WEDDING = date(2026, 3, 7)
 

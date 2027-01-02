@@ -221,7 +221,13 @@ def plan_year(
         leave_share=leave_share(extra_month_share, events),
         reduced_pay_days={}
         if ccnl is None
-        else reduced_shares(ccnl, events, plan.employment.level_code),
+        else reduced_shares(
+            ccnl,
+            events,
+            plan.employment.level_code,
+            worker=kind,
+            recorded=recorded,
+        ),
         kind_days=kind_days,
         monthly=monthly,
     )

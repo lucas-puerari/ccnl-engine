@@ -44,8 +44,8 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "TravelAllowanceEvent.mission_hours": absence_is_fact(
         "read only by a CCNL that sets the diaria by mission duration "
-        "(Studi art. 115) and without daily_amount; some clauses pay with a "
-        "notice when it is unstated (Federdat GPG art. 100)"
+        "(Studi art. 115, Forze di polizia) and without daily_amount; some "
+        "clauses pay with a notice when it is unstated (Federdat GPG art. 100)"
     ),
     "TravelAllowanceEvent.habitual_travel": absence_is_fact(
         "occasional travel; travel habitual to the job is a fact of the "
@@ -130,9 +130,9 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "TravelAllowanceEvent.travel_hours": absence_is_fact(
         "read only by a CCNL that pays the hours of travel outside the "
-        "working hours (Laterizi art. 89): there, unstated, the event "
-        "without daily_amount pays the allowance alone with a notice, and is "
-        "rejected when no amount of the day is due"
+        "working hours (Laterizi art. 89, Forze di polizia): there, unstated, "
+        "the event without daily_amount pays the allowance alone with a notice, "
+        "and where a share of the pay is due without an allowance is rejected"
     ),
     "TravelAllowanceEvent.travel_hours_at_work": absence_is_fact(
         "read only by a CCNL that pays whole the first hours of travel of a "

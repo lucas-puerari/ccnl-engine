@@ -174,7 +174,11 @@ def test_police_certified_service() -> None:
 
 @pytest.mark.census("forze-polizia-ordinamento-civile")
 def test_police_recognised_service_injury() -> None:
-    """Keep the fixed pay even when ordinary health leave is at half pay."""
+    """Keep the fixed pay even when ordinary health leave is at half pay.
+
+    D.P.R. 57/2022 art. 29 p. 44: fixed and continuing pay, so the stipend and
+    the pensionable allowance, 1,801.53 + 617.52 = 2,419.05; half is 1,209.53.
+    """
     first = date(2026, 3, 1)
     start = first - 366 * _DAY
     employment = {"level_code": "AGENTE", "category": WorkerCategory.IMPIEGATO}
@@ -190,10 +194,10 @@ def test_police_recognised_service_injury() -> None:
         "regular", 3, ccnl=_POLICE, employment=employment, events=(health,)
     )
     assert recognised.period_gross - recognised.unpaid_absence_deduction == Decimal(
-        "1801.53"
+        "2419.05"
     )
     assert unrecognised.period_gross - unrecognised.unpaid_absence_deduction == Decimal(
-        "900.77"
+        "1209.53"
     )
 
 

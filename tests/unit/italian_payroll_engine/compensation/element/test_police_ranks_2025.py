@@ -51,8 +51,47 @@ def _allowance(
         seniority_months=months,
         level_started_on=started,
     )
-    items = tuple(item.code for item, _ in chain.allowances)
-    return sum((value for _, value in chain.allowances), Decimal(0)), items
+    seniority = [
+        (item.code, value)
+        for item, value in chain.allowances
+        if item.code != "INDENNITA_PENSIONABILE"
+    ]
+    assert len(chain.allowances) == len(seniority) + 1
+    return (
+        sum((value for _, value in seniority), Decimal(0)),
+        tuple(item for item, _ in seniority),
+    )
+
+
+@pytest.mark.census("forze-polizia-ordinamento-civile")
+@pytest.mark.parametrize(
+    ("day", "amounts"),
+    [
+        (date(2023, 12, 31), ("571.26", "782.53", "810.72", "932.67")),
+        (date(2024, 1, 1), ("608.39", "833.39", "863.42", "993.29")),
+        (date(2025, 12, 31), ("608.39", "833.39", "863.42", "993.29")),
+        (date(2026, 1, 1), ("617.52", "845.89", "876.37", "1008.19")),
+        (date(2027, 1, 1), ("648.56", "888.42", "920.43", "1058.88")),
+    ],
+)
+def test_pensionable_allowance_by_rank_and_date(
+    day: date, amounts: tuple[str, ...]
+) -> None:
+    """Monthly tables, paid thirteen times and out of the buonuscita.
+
+    D.P.R. 57/2022 art. 4 p. 36, D.P.R. 53/2025 art. 4 p. 46, D.P.R. 226/2026
+    art. 4 pp. 30-31; L. 34/1984 art. 3 for the thirteenth month.
+    """
+    ranks = ("AGENTE", "VICE_SOV", "VICE_ISP", "COMM_CAPO")
+    for rank, amount in zip(ranks, amounts, strict=True):
+        (item,) = (
+            a
+            for a in _POLICE.level_by_code(rank).fixed_allowances
+            if a.code == "INDENNITA_PENSIONABILE"
+        )
+        assert item.monthly.value_at(day) == Decimal(amount)
+        assert item.months_per_year == 13
+        assert not item.tfr_relevant
 
 
 @pytest.mark.parametrize(
