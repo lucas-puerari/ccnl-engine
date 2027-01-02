@@ -105,6 +105,8 @@ class TravelDailyShare(BaseModel):
             ``"hourly"`` for the hour of the premiums of the CCNL, on its own
             divisor (Edilizia ANCE art. 21: the elements of art. 24 n. 3).
         divisor: Divisor of the monthly pay that gives the daily one.
+        discount_before_rounding: Apply the mission discount to the raw share,
+            not the rounded daily allowance (Unimatica art. 47).
         no_overnight_discount: Share the diaria drops by on a day without
             an overnight stay away (Commercio: a third; Farmacie municipalizzate
             art. 26: all, the diaria is "per ogni pernottamento").
@@ -179,6 +181,7 @@ class TravelDailyShare(BaseModel):
     rate: Decimal = Field(gt=Decimal(0), le=Decimal(5))
     base: Literal["minimum", "pay", "normal", "hourly"]
     divisor: Decimal = Field(default=Decimal(26), gt=Decimal(0))
+    discount_before_rounding: bool = False
     no_overnight_discount: Decimal = Field(
         default=Decimal(0), ge=Decimal(0), le=Decimal(1)
     )

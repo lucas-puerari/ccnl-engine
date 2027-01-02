@@ -19,7 +19,11 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import DisciplinaryFineEvent, StudyPermitEvent
+from italian_payroll_engine.events import (
+    DisciplinaryFineEvent,
+    StudyPermitEvent,
+    TravelAllowanceEvent,
+)
 from italian_payroll_engine.leave.study.models import StudyPermitKind
 from tests.knowledge.italian_payroll_engine.federmeccanica_cases import IMPIEGATO, run
 
@@ -71,6 +75,28 @@ def test_the_union_dues(month: int, *, thirteenth: bool, amounts: list[str]) -> 
     ]
 
     assert dues == amounts
+
+
+@pytest.mark.parametrize(
+    ("over_month", "over_two", "amount"),
+    [(False, False, "29.15"), (True, False, "19.44"), (True, True, "9.72")],
+    ids=["first-month", "second-month", "third-month"],
+)
+def test_the_mission_share_is_taken_before_rounding(
+    *, over_month: bool, over_two: bool, amount: str
+) -> None:
+    """Art. 47 p. 73: 30%, 20%, 10% of 2,105.47 x 7.8 / 169."""
+    event = TravelAllowanceEvent(
+        _DAY,
+        days=1,
+        outside_municipality=True,
+        meals_lodging="none",
+        mission_over_month=over_month,
+        mission_over_two_months=over_two,
+    )
+    (found,) = (d for d in _run(event).decisions if d.capability == "travel_allowance")
+
+    assert found.inputs["daily_amount"] == Decimal(amount)
 
 
 def test_a_fine_stops_at_three_hours() -> None:

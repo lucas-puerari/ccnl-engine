@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -435,6 +436,21 @@ def test_resolve_supplement_units(
         assert inputs["daily_divisor"] == Decimal(26)
         assert inputs["daily_quota"] == Decimal(1680) / Decimal(26)
         assert inputs["daily_divisor_rule"] == terms.rule_of("work_rules.absence_rules")
+
+
+@pytest.mark.parametrize(
+    ("monthly", "amount"),
+    [("1946.83", "34.76"), ("1946.84", "34.77"), ("1946.85", "34.77")],
+)
+def test_an_exact_half_cent_is_not_lost_to_the_hourly_division(
+    monthly: str, amount: str
+) -> None:
+    """Six hours at 50% over 168 straddle 34.765."""
+    ccnl = load_ccnl("logistica-trasporto-confetra")
+    terms = _terms(ccnl, chain=replace(_CHAIN, base=Decimal(monthly)))
+    event = HolidayWorkEvent(_DAY, hours=Decimal(6), kind=HolidayWorkKind.NIGHT_SUNDAY)
+
+    assert resolve_supplement(event, terms).amount == Decimal(amount)
 
 
 def test_a_band_paid_by_the_hour_asks_for_the_hours() -> None:

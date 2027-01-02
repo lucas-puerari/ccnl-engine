@@ -36,6 +36,7 @@ from italian_payroll_engine.variable_pay.travel.rules import (
     capped,
     discounted_daily,
     divided_band,
+    mission_discount,
     tfr_part,
     unstated_duration,
 )
@@ -222,8 +223,13 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     if rules.daily_share is not None:
         share = rules.daily_share
         monthly = terms.share_base(share, event.event_date)
-        daily = share_amount(event, share, monthly, rota=terms.rota)
-        return discounted_daily(event, rules, daily)
+        return share_amount(
+            event,
+            share,
+            monthly,
+            rota=terms.rota,
+            discount=mission_discount(event, rules),
+        )
     return _band_daily_amount(event, rules, terms)
 
 

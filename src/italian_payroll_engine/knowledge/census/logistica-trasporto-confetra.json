@@ -1734,16 +1734,17 @@
       "variant": "compensatory_sunday",
       "source": {
         "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
-        "section": "Art. 12"
+        "section": "Art. 12 c. 4"
       },
       "discriminant": "compensatory_sunday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.time_supplements",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_logistica_sunday.py::test_sunday_work_with_compensatory_rest[sunday-0.20]"
+        "tests/integration/italian_payroll_engine/working_time/test_logistica_sunday.py::test_sunday_work_with_compensatory_rest[sunday-0.20]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_logistica_flexibility_text.py::test_six_sunday_night_hours_round_the_premium_once"
       ],
-      "remediation": "Recheck the linked collected node against this clause when source changes."
+      "remediation": "Recheck the 20% day and 50% night premiums; divide by the hourly divisor after applying the hours and rate."
     },
     {
       "id": "sunday_holiday_holiday_work",

@@ -48,6 +48,20 @@ def test_a_day_trip_pays_the_hours_worked() -> None:
     assert share_amount(event, _LEGNO, _MONTHLY) == Decimal("12.00")
 
 
+@pytest.mark.parametrize(
+    ("hours", "amount"), [("9.73", "7.30"), ("9.74", "7.31"), ("9.75", "7.31")]
+)
+def test_the_short_trip_share_is_not_rounded_before_its_discount(
+    hours: str, amount: str
+) -> None:
+    """At 15% of EUR 10 an hour, half off leaves EUR 0.75 per hour."""
+    event = _event(overnight=False, worked_hours=Decimal(hours))
+    discount = Decimal("0.5")
+
+    share = _LEGNO.model_copy(update={"discount_before_rounding": True})
+    assert share_amount(event, share, _MONTHLY, discount=discount) == Decimal(amount)
+
+
 def test_a_day_with_an_overnight_stay_takes_the_diaria() -> None:
     """20% of 1740 over 26."""
     event = _event(overnight=True)
@@ -76,6 +90,35 @@ def test_the_lapidei_need_the_mission_hours() -> None:
     """A mission that does not state its hours is rejected."""
     with pytest.raises(MissingRuleError, match="hours of the whole mission"):
         short_trip(_event(), _LAPIDEI, _MONTHLY)
+
+
+@pytest.mark.parametrize(
+    ("monthly", "expected"),
+    [("1943.49", "19.43"), ("1943.50", "19.44"), ("1943.51", "19.44")],
+)
+def test_the_full_day_share_is_discounted_before_its_rounding(
+    monthly: str, expected: str
+) -> None:
+    """Half of 20% over ten days, around the exact half cent 19.435."""
+    share = TravelDailyShare(
+        rate=Decimal("0.20"),
+        base="pay",
+        divisor=Decimal(10),
+        discount_before_rounding=True,
+    )
+
+    assert share_amount(_event(), share, Decimal(monthly), discount=Decimal("0.5")) == (
+        Decimal(expected)
+    )
+
+
+def test_existing_rules_can_still_discount_the_rounded_daily_share() -> None:
+    """19.4349 rounds down; the old two-stage calculation instead pays 19.44."""
+    share = TravelDailyShare(rate=Decimal("0.20"), base="pay", divisor=Decimal(10))
+
+    assert share_amount(
+        _event(), share, Decimal("1943.49"), discount=Decimal("0.5")
+    ) == Decimal("19.44")
 
 
 def test_a_share_without_the_rules_pays_the_diaria() -> None:

@@ -24,6 +24,7 @@ __all__ = [
     "capped",
     "discounted_daily",
     "divided_band",
+    "mission_discount",
     "tfr_part",
     "unstated_duration",
 ]
@@ -176,12 +177,23 @@ def discounted_daily(
     Returns:
         The rounded reduced rate, or the unchanged rate without a discount.
     """
-    discount = max(
+    discount = mission_discount(event, rules)
+    return money(daily * (Decimal(1) - discount)) if discount else daily
+
+
+def mission_discount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance
+) -> Decimal:
+    """Select the discount the travel facts trigger.
+
+    Returns:
+        The largest applicable travel discount, or zero.
+    """
+    return max(
         rules.habitual_discount if event.habitual_travel else _ZERO,
         rules.long_mission_discount if event.mission_over_month else _ZERO,
         rules.two_month_mission_discount if event.mission_over_two_months else _ZERO,
     )
-    return money(daily * (Decimal(1) - discount)) if discount else daily
 
 
 def unstated_duration(

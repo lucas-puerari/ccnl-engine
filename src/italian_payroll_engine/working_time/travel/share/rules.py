@@ -163,7 +163,7 @@ def short_trip(
         return None
     _require(event, "worked_hours", "the hours worked on the day trip")
     hourly = monthly / share.day_trip_hour_divisor
-    return money(share.day_trip_hour_rate * hourly * (event.worked_hours or _ZERO))
+    return share.day_trip_hour_rate * hourly * (event.worked_hours or _ZERO)
 
 
 def day_trip_amount(

@@ -145,6 +145,16 @@ def test_the_sunday_of_a_six_day_week_pays_thirty_five_percent(
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
+def test_six_sunday_night_hours_round_the_premium_once() -> None:
+    """Art. 12 c. 4: (1,916.84 + 30.00) x 6 x 50% / 168 = 34.765."""
+    event = HolidayWorkEvent(
+        _SUNDAY, hours=Decimal(6), kind=HolidayWorkKind.NIGHT_SUNDAY
+    )
+
+    assert _paid(event) == Decimal("34.77")
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_a_rest_moved_without_notice_pays_forty_percent() -> None:
     """Art. 10 c. 3: six hours on the day of the missed rest, 27.81."""
     event = HolidayWorkEvent(
