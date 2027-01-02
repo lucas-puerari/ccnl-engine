@@ -11,7 +11,10 @@ from italian_payroll_engine.agreement.validity.rules import TimeSeries, Validity
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.pension_fund.decision.rules import minimum_extra
+from italian_payroll_engine.pension_fund.decision.rules import (
+    minimum_extra,
+    minimum_left_out,
+)
 
 
 def _allowance(code: str, *, individual: bool = False) -> Allowance:
@@ -60,3 +63,33 @@ def test_each_flag_adds_its_elements(update: dict[str, object], extra: str) -> N
     fund = _PRIAMO.model_copy(update=update)
 
     assert minimum_extra(_CHAIN, fund) == Decimal(extra)
+
+
+def _from(value: int, changed: int) -> TimeSeries:
+    first, second = date(2025, 1, 1), date(2026, 1, 1)
+    return TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=first, valid_until=second, value=Decimal(value)),
+            ValidityPeriod(valid_from=second, valid_until=None, value=Decimal(changed)),
+        )
+    )
+
+
+@pytest.mark.parametrize(
+    ("day", "named", "left_out"),
+    [
+        (date(2026, 3, 1), "5", "125"),
+        (date(2025, 3, 1), "5", "50"),
+        (date(2026, 3, 1), "other", "0"),
+    ],
+    ids=["in-force", "earlier", "unnamed-level"],
+)
+def test_the_share_of_the_level_is_left_out_of_the_pay_of_the_run(
+    day: date, named: str, left_out: str
+) -> None:
+    """250 of 2,000, or 100 of 2,000 before, on the 1,000 a part-time run pays."""
+    level = load_ccnl("metalmeccanico-confapi").levels[0]
+    level = level.model_copy(update={"code": "5", "base_salary": _from(2000, 2000)})
+    fund = _PRIAMO.model_copy(update={"minimum_leaves_out": {named: _from(100, 250)}})
+
+    assert minimum_left_out(_CHAIN, fund, level, day) == Decimal(left_out)

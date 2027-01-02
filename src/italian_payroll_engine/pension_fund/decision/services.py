@@ -39,6 +39,7 @@ from italian_payroll_engine.pension_fund.decision.rules import (
     carry_cash,
     cash_rule,
     minimum_extra,
+    minimum_left_out,
     suspend_cash,
 )
 from italian_payroll_engine.pension_fund.enrolment.fee.services import (
@@ -115,7 +116,9 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
         level_code=ctx.request.level_code,
         first_enrolled_on=None if history is None else history.first_enrolled_on,
     )
-    extra = minimum_extra(ctx.chain, terms.fund)
+    extra = minimum_extra(ctx.chain, terms.fund) - minimum_left_out(
+        ctx.chain, terms.fund, contract.level, contract.tctx.competence
+    )
     terms = replace(terms, minimum_base=terms.minimum_base + extra)
     if terms.fund.paid_month_only:
         terms = _paid_part(terms, paid_share(ctx, event_pay))
