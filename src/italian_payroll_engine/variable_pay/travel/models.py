@@ -169,15 +169,30 @@ class TravelTerms:
             return None
         if self.level_code is not None and self.level_code in rules.by_level:
             return rules.by_level[self.level_code]
+        return self._of_category(rules, day, transfer=transfer)
+
+    def _of_category(
+        self, rules: CcnlTravelAllowance, day: date, *, transfer: bool
+    ) -> CcnlTravelAllowance:
+        """Return the allowance of the worker's category.
+
+        Returns:
+            The ``by_category`` allowance, else ``rules``; the common one for
+            a trasferta of a worker whose category is not stated.
+
+        Raises:
+            MissingRuleError: When the category is not stated and the amounts
+                differ by category.
+        """
         if not rules.by_category:
             return rules
-        if self.category is None:
-            common = None if transfer else _same_trasferta(rules)
-            if common is not None:
-                return common
-            msg = "the CCNL pays the trasferta by category: state the category"
-            raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
-        return rules.by_category.get(self.category, rules)
+        if self.category is not None:
+            return rules.by_category.get(self.category, rules)
+        common = None if transfer else _same_trasferta(rules)
+        if common is not None:
+            return common
+        msg = "the CCNL pays the trasferta by category: state the category"
+        raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
 
     def _of_role(self, rules: CcnlTravelAllowance) -> CcnlTravelAllowance:
         """Return the allowance of the worker's role when the CCNL sets one apart.
