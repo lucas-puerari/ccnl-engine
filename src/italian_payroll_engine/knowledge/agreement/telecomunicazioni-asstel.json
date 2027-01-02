@@ -5608,7 +5608,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "047785b6ba75c2e5b738cf4c807e76ed505680b6675b5c1681d9edb0983a0460",
+    "source_hash": "0af5a8c4f488650b9ad6774dafe5b4e481dd339522f2c7ac5f8aef55f7875130",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7631,7 +7631,7 @@
           "section": "Art. 32 c. 19",
           "quote": "percepisce una indennità corrispondente all’ultima retribuzione e matura integralmente anzianità, ferie, tredicesima mensilità, Trattamento di Fine Rapporto (TFR)"
         },
-        "transformation": "The days of the law at the last pay: the employer adds what the INPS day leaves out of the pay taken off, at the 100% of the maternity of art. 38 c. 2.",
+        "transformation": "Art. 32 c. 19 measures the allowance on last pay, supplied for INPS as GenderViolenceLeaveEvent.violence_base_pay. DECLARED READING: the employer covers a positive difference only. The existing maternity floor uses current pay; it cannot use the last-pay comparator. A EUR 100 increase would raise a binding target by EUR 3.85 per full day.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -7652,14 +7652,14 @@
             "rate": "0.5"
           },
           {
-            "day_from": 366,
+            "day_from": 486,
             "rate": "0"
           }
         ],
         "after_probation": "everyone",
         "not_fixed_term": true,
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "ccnl-tlc-2026-coordinato-fistel",
@@ -7670,9 +7670,9 @@
             },
             "page": "96, 98",
             "section": "Art. 37, comma 3; art. 36, comma 10",
-            "quote": "3. Nei casi di infortunio sul lavoro e malattia professionale, il lavoratore non in prova assunto con contratto a tempo indeterminato ha diritto, per l'intero periodo di assenza come sopra determinato, al trattamento economico nelle misure e per i periodi fissati al comma 10 dell'art. 36 (Trattamento in caso di malattia e infortunio non sul lavoro), con deduzione di quanto l'Istituto assicuratore dovesse eventualmente corrispondergli direttamente. [art. 36 c. 10] 180 giorni di calendario ad intera retribuzione; 185 giorni di calendario al 50% della retribuzione."
+            "quote": "al trattamento economico nelle misure e per i periodi fissati al comma 10 dell’art. 36 [...] con deduzione di quanto l’Istituto assicuratore dovesse eventualmente corrispondergli direttamente. [...] il periodo di conservazione del posto ed il relativo trattamento retributivo sono prolungati sino ad un massimo di ulteriori 120 giorni di calendario."
           },
-          "transformation": "The whole pay for 180 calendar days, half for 185, then INAIL alone. INAIL pays the worker (\"corrispondergli direttamente\") and more than the half, which adds nothing: so the longer period of an unbroken absence (120 days more) changes no amount. The days are those after the injury day and are not added to those of a sickness (art. 36 c. 11 speaks of the \"infortunio non sul lavoro\"). A fixed-term worker and one in the probation have the law alone.",
+          "transformation": "For a continuous injury or occupational disease event: full pay through day 180 and half through day 485, less direct INAIL and only until the clinical or insured endpoint. DECLARED READING: the continuity extension keeps the half-pay rate. Separate spells after one return of at most two months and the certified 120-day life-saving-therapy extension at 50% are not linked by this schedule. No contractual top-up in probation or for a fixed term.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",

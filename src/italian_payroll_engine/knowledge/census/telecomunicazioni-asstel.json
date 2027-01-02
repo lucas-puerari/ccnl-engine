@@ -1700,7 +1700,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_family_leave_text.py::test_ten_days_of_violence_leave"
       ],
-      "remediation": "The three more months of c. 20 are of a company agreement"
+      "remediation": "Supply last pay for the INPS benefit. The maternity floor still uses current pay; last-pay employer comparison is not modelled. At C1 a EUR 100 increase changes a binding floor by EUR 3.85 per full day."
     },
     {
       "id": "paid_leave_marriage_clerk_in_probation",
@@ -3330,9 +3330,10 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_injury_sickness_measure_text.py::test_telecomunicazioni"
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_sickness_measure_text.py::test_telecomunicazioni",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_sickness_measure_text.py::test_telecomunicazioni_continuous_injury_extension"
       ],
-      "remediation": "Recheck arts. 36 and 37 at the next renewal"
+      "remediation": "The continuous event includes up to 120 more days at 50% (Art. 36 c. 10, p. 96), less INAIL. Separate spells after a short return and the certified life-saving-therapy extension remain caller-managed."
     }
   ]
 }

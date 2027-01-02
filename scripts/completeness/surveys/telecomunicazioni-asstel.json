@@ -1079,10 +1079,10 @@
     {
       "id": "paid_leave",
       "variant": "gender_violence_three_months",
-      "clause": "Art. 32",
+      "clause": "Art. 32 c. 19",
       "text": 0,
-      "page": 89,
-      "quote": "come previsto dall’art. 24 D.Lgs. n. 80/2015, un congedo retribuito della durata massima di tre",
+      "page": 90,
+      "quote": "una indennità corrispondente all’ultima retribuzione",
       "requirement_ids": [
         "paid_leave_gender_violence_three_months"
       ]
@@ -2100,10 +2100,10 @@
     {
       "id": "workplace_injury",
       "variant": "sick_pay_schedule",
-      "clause": "Art. 37",
+      "clause": "Art. 37 c. 3",
       "text": 0,
       "page": 98,
-      "quote": "determinato, al trattamento economico nelle misure e per i periodi fissati al comma 10 dell’art.",
+      "quote": "al trattamento economico nelle misure e per i periodi fissati al comma 10 dell’art. 36",
       "requirement_ids": [
         "workplace_injury_sick_pay_schedule"
       ]
