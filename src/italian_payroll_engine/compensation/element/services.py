@@ -30,10 +30,6 @@ from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipPr
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.cadence.rules import months_before_change
-from italian_payroll_engine.seniority.promotion.policies import (
-    award_months,
-    promotion_months,
-)
 from italian_payroll_engine.seniority.repricing.rules import (
     earned_seniority,
     maxed_bonus,
@@ -134,24 +130,7 @@ def _resolve_chain(
     seniority = service.fact
     increment_months = service.increment_months
     rules = ccnl.parameters.seniority_increments
-    stated_clock = (
-        service.months
-        if increment_months is None
-        or rules.step_start.for_category(worker.category) != "same_month"
-        else increment_months
-    )
     at_change = months_before_change(rules.cadence_change, seniority)
-    reset = promotion_months(
-        rules,
-        level.code,
-        seniority,
-        worker.hired_on,
-        as_of,
-        category=worker.category,
-        ended_on=worker.ended_on,
-    )
-    if reset is not None:
-        increment_months = reset
     if isinstance(contract_type, Apprentice):
         contract_type = dual_cohort(ccnl, level, contract_type, worker.hired_on)
         contract_type = completed_contract(
@@ -198,18 +177,10 @@ def _resolve_chain(
         if (
             seniority is not None
             and seniority.earned is not None
-            and stated_clock is not None
+            and service.months is not None
             and eligible_for_seniority
         ):
-            then, now = award_months(
-                rules,
-                level.code,
-                seniority,
-                worker.hired_on,
-                stated_clock,
-                reset,
-                category=worker.category,
-            )
+            then, now = service.award_clock or (seniority.months, service.months)
             with rule_scope(feature="seniority"):
                 stated = earned_seniority(
                     rules,
@@ -226,7 +197,7 @@ def _resolve_chain(
         elif (
             seniority is not None
             and seniority.promotion is not None
-            and stated_clock is not None
+            and service.months is not None
             and _reprices_on_promotion(ccnl, worker.category)
             and eligible_for_seniority
         ):
@@ -236,7 +207,7 @@ def _resolve_chain(
                     level.code,
                     seniority.promotion,
                     seniority,
-                    stated_clock,
+                    service.months,
                     as_of,
                     worker_category=worker.category,
                     roles=worker.roles,

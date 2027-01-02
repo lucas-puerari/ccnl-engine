@@ -66,7 +66,11 @@ class SeniorityFact:
             matured (:class:`EarnedIncrements`).  The runs pay that amount
             and add only the increments matured after ``as_of``, priced by
             the CCNL table of the run, up to its maximum count.  ``None``
-            prices every increment by that table.
+            prices every increment by that table. For a same-month agreement,
+            state the steps in pay in the month of ``as_of``, as printed on
+            its payslip, including a step that starts on the first of that
+            month. The apprenticeship credit and adjustment in force then
+            are already part of that award; a stated zero is also binding.
         promotion: The last change of level (:class:`SeniorityPromotion`),
             read by agreements that restart the clock or reprice earlier
             increments. Under a restart rule, state the nomination even

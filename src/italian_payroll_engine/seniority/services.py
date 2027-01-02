@@ -35,7 +35,6 @@ from italian_payroll_engine.seniority.cohort.rules import (
 )
 from italian_payroll_engine.seniority.credit.rules import credited_increment_months
 from italian_payroll_engine.seniority.maturation.rules import seniority_months_at
-from italian_payroll_engine.seniority.promotion.policies import promotion_months
 from italian_payroll_engine.seniority.rules import (
     NOT_APPLICABLE_BY_CONTRACT,
     increments_apply,
@@ -259,23 +258,10 @@ def _decision_clocks(ctx: RunContext, day: date) -> tuple[int | None, int | None
     ccnl, level = ctx.contract.ccnl, ctx.contract.level
     rules, request = ccnl.parameters.seniority_increments, ctx.request
     timing = rules.step_start.for_category(ctx.worker_category)
-    ended_on = getattr(request.employment_period, "ended_on", None)
     if timing != "same_month":
-        months = seniority_months_at(request.seniority, day, timing, ended_on)
+        months = seniority_months_at(request.seniority, day, timing)
         return months, credited_increment_months(months, rules, request)
-    months, credited = service_clocks(
-        ccnl, request, ctx.worker_category, day, level.code
-    )
-    reset = promotion_months(
-        rules,
-        level.code,
-        request.seniority,
-        getattr(request.employment_period, "started_on", None),
-        day,
-        category=ctx.worker_category,
-        ended_on=ended_on,
-    )
-    return months, credited if reset is None else reset
+    return service_clocks(ccnl, request, ctx.worker_category, day, level.code)[:2]
 
 
 def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecision:

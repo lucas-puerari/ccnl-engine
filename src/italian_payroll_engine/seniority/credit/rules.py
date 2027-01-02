@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 def credited_increment_months(
     months: int | None,
     rules: SeniorityIncrements,
-    request: PeriodCalculationRequest,
+    request: PeriodCalculationRequest | None,
 ) -> int | None:
     """Return completed whole months for integer increment thresholds.
 
@@ -29,8 +29,11 @@ def credited_increment_months(
     Returns:
         Months applicable to increments: the service months alone when the
         duration is unknown (a lower bound, reported as provisional), and
-        ``None`` only without the ordinary seniority fact.
+        ``None`` only without the ordinary seniority fact. Without a request,
+        no apprenticeship or plan-based adjustment is applied.
     """
+    if request is None:
+        return months
     late = plan_months(rules.counted_after, request.roles)
     if months is not None and late is not None:
         months = max(months - late, 0)

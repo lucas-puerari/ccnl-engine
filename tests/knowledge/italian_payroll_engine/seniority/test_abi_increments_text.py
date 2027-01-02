@@ -87,11 +87,14 @@ def test_the_step_must_mature_by_the_last_day_of_employment(
     assert decision.inputs["months_at_run"] == str(47 if last_day == 14 else 48)
 
 
-@pytest.mark.parametrize(("award_day", "count"), [(14, 0), (15, 1)])
-def test_a_nomination_award_counts_completed_months_on_its_actual_day(
-    award_day: int, count: int
+@pytest.mark.parametrize(
+    ("award_day", "count", "gross"),
+    [(1, 1, "4506.49"), (14, 0, "4396.88"), (15, 1, "4506.49")],
+)
+def test_a_march_nomination_award_states_what_is_in_march_pay(
+    award_day: int, count: int, gross: str
 ) -> None:
-    """Either a zero award before maturity or one stated step pays 109.61."""
+    """March already includes the 109.61 step; a stated zero overrides it."""
     fact = SeniorityFact(
         314,
         date(2026, 3, award_day),
@@ -100,7 +103,33 @@ def test_a_nomination_award_counts_completed_months_on_its_actual_day(
         earned=EarnedIncrements(count, count * Decimal("109.61")),
     )
     result = commercio_run(ccnl_id="bancari-abi", level_code="QD3", seniority=fact)
-    assert result.period_gross == Decimal("4506.49")  # 4396.88 + 109.61
+    assert result.period_gross == Decimal(gross)  # 4396.88 + count * 109.61
+
+
+def test_a_former_apprentices_award_already_includes_the_credit() -> None:
+    """36 + half of 36 = 54 credited months; one 49.54 step, not two."""
+    fact = SeniorityFact(
+        36,
+        date(2026, 1, 1),
+        SenioritySource.PAYSLIP,
+        apprenticeship_months=36,
+        earned=EarnedIncrements(1, Decimal("49.54")),
+    )
+    result = commercio_run(ccnl_id="bancari-abi", level_code="3A1", seniority=fact)
+    assert amounts(result, "seniority") == [Decimal("49.54")]
+    assert result.period_gross == Decimal("2791.88")  # 2742.34 + 49.54
+
+
+def test_the_frozen_clock_reaches_its_fifth_step_in_short_february() -> None:
+    """July 2008 to February 2026: 211 - 19 = 192 = 48 + 4 * 36 months."""
+    result = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        month=2,
+        employment_period=EmploymentPeriod(date(2008, 7, 31)),
+    )
+    assert amounts(result, "seniority") == [Decimal("247.70")]  # 5 * 49.54
+    assert result.period_gross == Decimal("2962.98")  # 2715.28 + 247.70
 
 
 def test_the_year_plan_and_tfr_use_the_march_step() -> None:

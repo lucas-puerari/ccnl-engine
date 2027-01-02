@@ -97,8 +97,14 @@ def _category_chain(
         scaling applied to it.
     """
     hired_on = getattr(request.employment_period, "started_on", None)
-    months, increment_months = service_clocks(
-        contract.ccnl, request, worker_category, contract.tctx.pay, request.level_code
+    timing = contract.ccnl.parameters.seniority_increments.step_start
+    clock_level = (
+        contract.level.code
+        if timing.for_category(worker_category) == "same_month"
+        else request.level_code
+    )
+    months, increment_months, award = service_clocks(
+        contract.ccnl, request, worker_category, contract.tctx.pay, clock_level
     )
     chain, scaling = _resolve_chain(
         contract.ccnl,
@@ -111,12 +117,12 @@ def _category_chain(
             weekly_hours=_hours_value(request.weekly_hours) if part_time else None,
             full_time_weekly_hours=_hours_value(request.full_time_weekly_hours),
             hired_on=hired_on,
-            ended_on=getattr(request.employment_period, "ended_on", None),
         ),
         service=ChainSeniority(
             months=months,
             increment_months=increment_months,
             fact=request.seniority,
+            award_clock=award,
             level_started_on=step_started_on(
                 contract.ccnl,
                 contract.ccnl.level_by_code(request.level_code),

@@ -2982,9 +2982,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_apprentice_credit_text.py::test_half_of_a_completed_apprenticeship_counts_towards_the_first_step"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_apprentice_credit_text.py::test_half_of_a_completed_apprenticeship_counts_towards_the_first_step",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_a_former_apprentices_award_already_includes_the_credit"
       ],
-      "remediation": "Art. 36(5), p. 86: SeniorityFact.apprenticeship_months 36 adds 18 to 30 regular months and EUR 49.54; fraction-of-month credit untested."
+      "remediation": "Art. 36(5), p. 86: SeniorityFact.apprenticeship_months 36 adds 18 to 30 regular months and EUR 49.54. An award of that step already reflects the credit; fraction-of-month credit untested."
     },
     {
       "id": "seniority_increments_annex_table",
@@ -3016,9 +3017,10 @@
       "calculation": "seniority_increments",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_an_area_worker_gets_the_first_increment_after_four_years"
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_an_area_worker_gets_the_first_increment_after_four_years",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_the_frozen_clock_reaches_its_fifth_step_in_short_february"
       ],
-      "remediation": "Art. 103 p. 249: first 3A1 EUR 49.54 after 48 months; three-year follow-on and frozen period remain untested."
+      "remediation": "Art. 103 p. 249: first 3A1 EUR 49.54 after 48 months; the 31 July 2008 hire has five steps, EUR 247.70, in February 2026 after the 19-month freeze."
     },
     {
       "id": "seniority_increments_areas_1994_cohort_twelve",
@@ -3054,7 +3056,9 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[round-down]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[round-up]",
         "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_restarts_the_first_four_years[QD3-QD2]",
-        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_restarts_the_first_four_years[QD4-QD2]"
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_restarts_the_first_four_years[QD4-QD2]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_a_march_nomination_award_states_what_is_in_march_pay[1-1-4506.49]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_a_march_nomination_award_states_what_is_in_march_pay[14-0-4396.88]"
       ],
       "remediation": "DECLARED READING: under Art. 94 cc. 1–2 (signed pp. 227–228), steps restart from zero (“in luogo dei precedenti”) on entry to QD3, or to QD4 from below QD3. For known hires after 1 July 1995, no steps carry over by default; the first matures at 48 months from nomination, the others every 36. A separately stated voluntary earned award stays, and later steps use that clock. Art. 107 cc. 2(b) and 4 could instead carry the nearest total and the time towards the next step into the new grade. Under the declared reading those clauses apply to other moves, not this restart. See FISAC https://www.fisac-cgil.it/wp-content/uploads/2013/02/PassaggioAreeProfessionaliQuadrDirettivi.pdf §5 and Alfabeto http://www.sanpaolo.fisac.cgil.it/alfabeto/47quadri.pdf §47.5. Art. 107 c. 1 retains the number at the new rates; c. 3 instead applies c. 2 when the old count exceeds credited service. The employer states the nearest count subject to the c. 4 service cap, e.g. a direct Unified Area → 3A2 move (not to 3A1). For a separate art. 107 c. 5 amount outside the restart, set steps_only and as_of; table renewals do not absorb it and later level moves require a new employer-stated balance."
     },

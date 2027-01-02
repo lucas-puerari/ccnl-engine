@@ -22,7 +22,6 @@ class ChainWorker:
     hired_on: date | None
     weekly_hours: Decimal | None
     full_time_weekly_hours: Decimal | None
-    ended_on: date | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -34,3 +33,4 @@ class ChainSeniority:
     level_started_on: date | None
     fact: SeniorityFact | None
     career_months: int | None
+    award_clock: tuple[int, int] | None = None

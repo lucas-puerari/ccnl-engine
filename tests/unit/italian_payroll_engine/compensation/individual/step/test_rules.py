@@ -32,6 +32,7 @@ from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.cadence.models import CadenceChange
 from italian_payroll_engine.seniority.definitions.models import SeniorityTier
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.seniority.models import StepStart
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -95,7 +96,12 @@ def test_the_steps_count_the_service_at_the_first_of_each_month(
     asked: list[tuple[object, ...]] = []
     steps = iter((3, 5))
 
-    def count(*args: object, worker_category: WorkerCategory | None) -> int:
+    def count(
+        *args: object,
+        worker_category: WorkerCategory | None,
+        months_at_change: int | None,
+    ) -> int:
+        assert months_at_change is None
         asked.append((*args, worker_category))
         return next(steps)
 
@@ -185,6 +191,49 @@ def test_stated_award_respects_the_cap_when_service_matures_a_step(
     assert paid_step_increase(
         ccnl, "QD3", fact, feb, mar, request=None, category=None
     ) == Decimal(whole)
+
+
+@pytest.mark.parametrize(
+    ("adjustment", "stated", "early", "late"),
+    [
+        (12, 0, date(2028, 8, 1), date(2028, 9, 1)),
+        (-12, 1, date(2027, 8, 1), date(2027, 9, 1)),
+    ],
+)
+@pytest.mark.parametrize("with_request", [False, True])
+def test_adjustment_already_in_force_belongs_to_the_award(
+    adjustment: int,
+    stated: int,
+    early: date,
+    late: date,
+    *,
+    with_request: bool,
+) -> None:
+    """40 ± 12 in January is 52 or 28; the next threshold is 84 or 48."""
+    fact = _fact(
+        40,
+        date(2026, 1, 31),
+        step_months_adjustment=adjustment,
+        earned=EarnedIncrements(stated, stated * Decimal("49.54")),
+    )
+    ccnl = load_ccnl("bancari-abi")
+    request = _request(fact) if with_request else None
+    assert _payable_span(ccnl, "3A1", fact, early, request, None) == (1 - stated, 0)
+    assert _payable_span(ccnl, "3A1", fact, late, request, None) == (1 - stated, 1)
+    assert paid_step_increase(
+        ccnl, "3A1", fact, early, late, request=request, category=None
+    ) == Decimal("49.54")
+
+
+@pytest.mark.parametrize("earned", [None, EarnedIncrements(0, Decimal(0))])
+def test_standalone_next_month_still_counts_the_previous_month(
+    earned: EarnedIncrements | None,
+) -> None:
+    """A 15 March anniversary waits until April, with or without a stated award."""
+    fact = _fact(47, date(2026, 2, 15), earned=earned)
+    ccnl = _abi(step_start=StepStart())
+    assert _payable_span(ccnl, "3A1", fact, _MAR, None, None) == (0, 0)
+    assert _payable_span(ccnl, "3A1", fact, date(2026, 4, 1), None, None) == (0, 1)
 
 
 def test_a_renewal_cannot_revalue_an_already_absorbed_step() -> None:

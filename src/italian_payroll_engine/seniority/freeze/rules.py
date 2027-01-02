@@ -123,6 +123,8 @@ def matured_without_freeze(
     freezes: tuple[SeniorityFreeze, ...],
     fact: SeniorityFact,
     through: date,
+    *,
+    same_month: bool = False,
 ) -> int:
     """Remove service anniversaries that fall within a freeze.
 
@@ -132,16 +134,19 @@ def matured_without_freeze(
     """
     frozen = 0
     for freeze in freezes:
-        if fact.as_of >= freeze.valid_until:
+        first, stop = freeze.valid_from, freeze.valid_until
+        if same_month:
+            first, stop = first.replace(day=1), stop.replace(day=1)
+        if fact.as_of >= stop:
             continue
-        if freeze.valid_from <= fact.as_of:
+        if first <= fact.as_of:
             # A clock set during a freeze resumes on its first unfrozen day.
-            resumed = SeniorityFact(fact.months, freeze.valid_until, fact.source)
+            resumed = SeniorityFact(fact.months, stop, fact.source)
             frozen += _aged_since(fact, through) - _aged_since(resumed, through)
             fact = resumed
             continue
-        start = freeze.valid_from - timedelta(days=1)
-        end = min(through, freeze.valid_until - timedelta(days=1))
+        start = first - timedelta(days=1)
+        end = min(through, stop - timedelta(days=1))
         if start < end:
             frozen += _aged_since(fact, end) - _aged_since(fact, start)
     return max(0, months - frozen)

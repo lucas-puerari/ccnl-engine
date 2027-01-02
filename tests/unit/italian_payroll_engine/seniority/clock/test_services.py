@@ -17,9 +17,11 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.inputs import (
     Apprentice,
+    EarnedIncrements,
     EmploymentPeriod,
     Permanent,
     SeniorityFact,
+    SeniorityPromotion,
     SenioritySource,
     WorkerCategory,
 )
@@ -104,7 +106,8 @@ def _clocks(
     category: WorkerCategory | None = None,
     level: str = "3A4",
 ) -> tuple[int | None, int | None]:
-    return service_clocks(ccnl, request, category, _PAY, level)
+    months, steps, _ = service_clocks(ccnl, request, category, _PAY, level)
+    return months, steps
 
 
 @pytest.mark.parametrize(
@@ -260,19 +263,201 @@ def test_credit_and_adjustment_apply_to_the_same_month_clock(
     ("first", "last", "steps"),
     [
         (date(2026, 3, 15), date(2026, 4, 1), 47),
-        (date(2026, 3, 16), date(2026, 4, 1), 48),
+        (date(2026, 3, 16), date(2026, 4, 1), 47),
         (date(2026, 3, 1), date(2026, 3, 15), 48),
-        (date(2026, 3, 1), date(2026, 3, 16), 47),
+        (date(2026, 3, 1), date(2026, 3, 16), 48),
         (date(2026, 4, 1), date(2026, 5, 1), 48),
     ],
 )
-def test_a_freeze_covers_the_anniversary_from_its_first_day_not_its_last(
+def test_same_month_freezes_count_from_the_start_month_to_the_end_month(
     first: date, last: date, steps: int
 ) -> None:
-    """A 15 March anniversary counts only if it falls outside the freeze."""
+    """Start months are included, end months excluded on the calendar clock."""
     freeze = SeniorityFreeze(valid_from=first, valid_until=last)
     ccnl = _abi(step_start=StepStart(default="same_month"), freezes=(freeze,))
     assert _clocks(ccnl, _request(_fact(0, date(2022, 3, 15)))) == (47, steps)
+
+
+@pytest.mark.parametrize("day", [1, 15, 28, 29, 30, 31])
+def test_february_freeze_adjusted_clock_does_not_depend_on_the_hire_day(
+    day: int,
+) -> None:
+    """The fifth step is at 192 months: 211 calendar months less 19 frozen."""
+    start = date(2008, 7, day)
+    request = _request(_fact(0, start), hired=start)
+    ccnl = load_ccnl("bancari-abi")
+    assert [
+        service_clocks(ccnl, request, None, date(2026, m, 1), "3A1")[1]
+        for m in (1, 2, 3)
+    ] == [191, 192, 193]
+
+
+@pytest.mark.parametrize(
+    ("hire", "end", "steps"),
+    [
+        (date(2020, 2, 29), date(2025, 2, 27), 59),
+        (date(2020, 2, 29), date(2025, 2, 28), 60),
+        (date(2020, 2, 29), date(2025, 3, 1), 60),
+        (date(2022, 3, 15), date(2026, 3, 14), 47),
+        (date(2022, 3, 15), date(2026, 3, 15), 48),
+        (date(2022, 3, 15), date(2026, 3, 16), 48),
+        (date(2022, 3, 31), date(2026, 4, 29), 48),
+        (date(2022, 3, 31), date(2026, 4, 30), 49),
+        (date(2022, 3, 31), date(2026, 5, 1), 49),
+    ],
+)
+def test_only_the_last_day_of_employment_checks_the_clamped_anniversary(
+    hire: date, end: date, steps: int
+) -> None:
+    """A 29 February or 31st anniversary matures on a shorter month's last day."""
+    year, month = (
+        (2025, 2) if hire.year == 2020 else (2026, 3) if hire.day == 15 else (2026, 4)
+    )
+    pay = date(year, month, 1)
+    request = replace(
+        _request(_fact(0, hire), hired=hire, run=pay),
+        employment_period=EmploymentPeriod(hire, end),
+    )
+    ccnl = load_ccnl("bancari-abi")
+    assert service_clocks(ccnl, request, None, pay, "3A1")[1] == steps
+
+
+@pytest.mark.parametrize("award_month", [2, 3, 4])
+@pytest.mark.parametrize("adjustment", [-1, 0, 1])
+@pytest.mark.parametrize("level", ["3A4", "QD3"])
+def test_award_and_run_use_the_same_adjusted_calendar_clock(
+    award_month: int,
+    adjustment: int,
+    level: str,
+) -> None:
+    """The step is due in March; the February freeze slows the nomination clock."""
+    hired = date(2020, 1, 1)
+    fact = replace(
+        _fact(
+            48 + award_month - 3 - 6 - adjustment,
+            date(2026, award_month, 28),
+            step_months_adjustment=adjustment,
+            apprenticeship_months=12,
+        ),
+        earned=EarnedIncrements(0, Decimal(0)),
+        promotion=SeniorityPromotion(date(2022, 2 + adjustment, 15), "QD2"),
+    )
+    freeze = SeniorityFreeze(valid_from=date(2026, 2, 1), valid_until=date(2026, 3, 1))
+    freezes = (freeze,) if level == "QD3" else ()
+    ccnl = _abi(step_start=StepStart(default="same_month"), freezes=freezes)
+    request = _request(fact, hired=hired, level=level)
+    assert service_clocks(ccnl, request, None, _PAY, level)[1:] == (
+        48,
+        (45 + award_month, 48),
+    )
+    assert service_clocks(ccnl, request, None, date(2026, 4, 1), level)[1:] == (
+        49,
+        (45 + award_month, 49),
+    )
+
+
+def test_a_freeze_stops_both_the_hire_award_and_the_run_until_service_resumes() -> None:
+    """A 47-month fact set during a freeze reaches 48 the month after restart."""
+    freeze = SeniorityFreeze(valid_from=date(2026, 1, 1), valid_until=date(2026, 3, 1))
+    ccnl = _abi(step_start=StepStart(default="same_month"), freezes=(freeze,))
+    fact = replace(_fact(47, date(2026, 2, 28)), earned=EarnedIncrements(0, Decimal(0)))
+    request = _request(fact)
+    assert service_clocks(ccnl, request, None, _PAY, "3A4")[1:] == (47, (47, 47))
+    assert service_clocks(ccnl, request, None, date(2026, 4, 1), "3A4")[1:] == (
+        48,
+        (47, 48),
+    )
+
+
+@pytest.mark.parametrize(
+    ("hired", "months"), [(date(2020, 1, 15), (47, 48)), (date(2020, 1, 16), (0, 0))]
+)
+def test_age_and_cohort_limit_both_the_award_and_run(
+    hired: date,
+    months: tuple[int, int],
+) -> None:
+    """The worker turned 18 in March 2022, but only the older hire is eligible."""
+    provenance = load_ccnl("bancari-abi").parameters.seniority_increments.provenance
+    assert provenance is not None
+    ccnl = _abi(
+        step_start=StepStart(default="same_month"),
+        hired_until=date(2020, 1, 15),
+        counted_from_age=SeniorityAge(
+            age=18, hired_from=date(2020, 1, 1), provenance=provenance
+        ),
+    )
+    fact = replace(
+        _fact(60, date(2026, 2, 1), birth_date=date(2004, 3, 31)),
+        earned=EarnedIncrements(0, Decimal(0)),
+    )
+    request = _request(fact, hired=hired)
+    assert service_clocks(ccnl, request, None, _PAY, "3A4")[1:] == (months[1], months)
+
+
+def test_nomination_restarts_in_its_month_and_an_older_award_uses_zero() -> None:
+    """The hire clock runs in February; the new clock starts at zero in March."""
+    fact = replace(
+        _fact(83, date(2026, 2, 15)),
+        promotion=SeniorityPromotion(date(2026, 3, 15), "QD2"),
+        earned=EarnedIncrements(1, Decimal("109.61")),
+    )
+    ccnl = load_ccnl("bancari-abi")
+    request = _request(fact, level="QD3")
+    assert service_clocks(ccnl, request, None, date(2026, 2, 1), "QD3")[1:] == (
+        83,
+        (83, 83),
+    )
+    assert service_clocks(ccnl, request, None, date(2026, 3, 1), "QD3")[1:] == (
+        0,
+        (0, 0),
+    )
+    assert service_clocks(ccnl, request, None, date(2026, 4, 1), "QD3")[1:] == (
+        1,
+        (0, 1),
+    )
+
+
+@pytest.mark.parametrize(
+    ("end", "steps"),
+    [(date(2018, 7, 31), 47), (date(2018, 8, 1), 48), (date(2018, 8, 2), 48)],
+)
+def test_a_clock_started_during_the_freeze_matures_from_resumption(
+    end: date,
+    steps: int,
+) -> None:
+    """The hire was frozen from day one; four years from 1 August is 1 August."""
+    hire = date(2013, 11, 15)
+    pay = end.replace(day=1)
+    request = replace(
+        _request(_fact(0, hire), hired=hire, run=pay),
+        employment_period=EmploymentPeriod(hire, end),
+    )
+    assert service_clocks(load_ccnl("bancari-abi"), request, None, pay, "3A1")[1:] == (
+        steps,
+        None,
+    )
+
+
+def test_legacy_nomination_prices_award_on_its_actual_day() -> None:
+    """Legacy pay uses the first, but the stated award has reached the 15th."""
+    fact = replace(
+        _fact(84, date(2026, 3, 15)),
+        promotion=SeniorityPromotion(date(2022, 3, 15), "QD2"),
+        earned=EarnedIncrements(1, Decimal("109.61")),
+    )
+    request = _request(fact, level="QD3")
+    assert service_clocks(_abi(), request, None, _PAY, "QD3")[1:] == (47, (48, 47))
+
+
+def test_same_month_january_effective_from_also_applies_at_the_award() -> None:
+    """Only service through the previous December counts at either date."""
+    fact = replace(
+        _fact(48, date(2025, 12, 31)), earned=EarnedIncrements(0, Decimal(0))
+    )
+    ccnl = _abi(
+        step_start=StepStart(default="same_month"), effective_from="next_january"
+    )
+    assert service_clocks(ccnl, _request(fact), None, _PAY, "3A4")[1:] == (48, (36, 48))
 
 
 def test_next_january_keeps_only_the_months_of_the_past_year() -> None:
@@ -291,7 +476,7 @@ def test_an_advance_of_the_fourteenth_counts_the_service_from_the_hire() -> None
         run=date(2026, 5, 27),
     )
     ccnl = load_ccnl("federcasa")
-    assert service_clocks(ccnl, request, None, date(2026, 3, 1), "A1") == (12, 12)
+    assert service_clocks(ccnl, request, None, date(2026, 3, 1), "A1") == (12, 12, None)
 
 
 @pytest.mark.parametrize(

@@ -11,14 +11,13 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.cadence.rules import months_before_change
-from italian_payroll_engine.seniority.clock.services import service_clocks
+from italian_payroll_engine.seniority.clock.services import (
+    same_month_clocks,
+    service_clocks,
+)
 from italian_payroll_engine.seniority.maturation.rules import (
     next_january_months,
     step_service_date,
-)
-from italian_payroll_engine.seniority.promotion.policies import (
-    award_months,
-    promotion_months,
 )
 from italian_payroll_engine.seniority.repricing.rules import earned_increment_span
 from italian_payroll_engine.seniority.rules import (
@@ -151,56 +150,34 @@ def _payable_span(
         a fixed earned award is not itself a new step.
     """
     rules = ccnl.parameters.seniority_increments
+    timing = rules.step_start.for_category(category)
+    clock: int | None
+    at_change = None
     if request is None:
-        service = (
-            fact.service_months_on(
-                step_service_date(at, rules.step_start.for_category(category))
-            )
-            or 0
-        )
-        standalone = max(0, service + (fact.step_months_adjustment or 0))
-        if fact.earned is None:
-            return 0, _resolve_seniority_count(
-                rules, level, None, standalone, worker_category=category
-            )
-        return earned_increment_span(
-            rules, level, fact.earned, fact.months, service, worker_category=category
-        )
-    if isinstance(request.contract_type, Apprentice) or term_excluded(
-        rules, request.contract_type
-    ):
-        return 0, 0
-    if at < fact.as_of and fact.service_months_on(at) is None:
-        return 0, 0
-    months, adjusted = service_clocks(ccnl, request, category, at, level)
-    at_change = months_before_change(rules.cadence_change, fact)
-    hired = getattr(request.employment_period, "started_on", None)
-    reset = promotion_months(
-        rules,
-        level,
-        fact,
-        hired,
-        at,
-        category=category,
-        ended_on=getattr(request.employment_period, "ended_on", None),
-    )
-    stated_clock = (
-        months if rules.step_start.for_category(category) != "same_month" else adjusted
-    )
-    if fact.earned is not None and stated_clock is not None:
-        then, now = award_months(
-            rules, level, fact, hired, stated_clock, reset, category=category
-        )
+        if timing == "same_month":
+            clock, award = same_month_clocks(rules, level, fact, category, at)
+        else:
+            service = fact.service_months_on(step_service_date(at, timing)) or 0
+            clock = max(0, service + (fact.step_months_adjustment or 0))
+            award = (fact.months, service)
+    else:
+        if (
+            isinstance(request.contract_type, Apprentice)
+            or term_excluded(rules, request.contract_type)
+            or (at < fact.as_of and fact.service_months_on(at) is None)
+        ):
+            return 0, 0
+        _, clock, award = service_clocks(ccnl, request, category, at, level)
+        at_change = months_before_change(rules.cadence_change, fact)
+    if fact.earned is not None and award is not None:
         return earned_increment_span(
             rules,
             level,
             fact.earned,
-            then,
-            now,
+            *award,
             worker_category=category,
             months_at_change=at_change,
         )
-    clock = reset if reset is not None else adjusted if adjusted is not None else months
     return 0, _resolve_seniority_count(
         rules, level, None, clock, worker_category=category, months_at_change=at_change
     )

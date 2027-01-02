@@ -11,6 +11,7 @@ started ``months - first`` months before the competence month.
 from __future__ import annotations
 
 from calendar import monthrange
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -45,6 +46,20 @@ def step_service_date(
     return cutoff if ended_on is None else min(cutoff, ended_on)
 
 
+def step_month(pay: date, anchor: date, ended_on: date | None = None) -> date:
+    """Find the calendar month the same-month clock can count through.
+
+    Returns:
+        The first of the pay month, or the last eligible month for a leaver.
+        An anniversary absent from a short month falls on its last day.
+    """
+    cutoff = step_service_date(pay, "same_month", ended_on)
+    first = cutoff.replace(day=1)
+    if cutoff.day < min(anchor.day, monthrange(cutoff.year, cutoff.month)[1]):
+        return date.fromordinal(max(1, first.toordinal() - 1)).replace(day=1)
+    return first
+
+
 def seniority_months_at(
     fact: SeniorityFact | None,
     competence: date,
@@ -58,6 +73,11 @@ def seniority_months_at(
     """
     if fact is None:
         return None
+    if timing == "same_month":
+        month = step_month(competence, fact.as_of, ended_on)
+        return (
+            replace(fact, as_of=fact.as_of.replace(day=1)).service_months_on(month) or 0
+        )
     months = fact.months_in_month(competence.year, competence.month)
     if timing == "next_month":
         return months

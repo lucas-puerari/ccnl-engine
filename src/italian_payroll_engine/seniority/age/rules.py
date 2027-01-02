@@ -55,6 +55,8 @@ def months_from_age(
     birth: date | None,
     hired_on: date | None,
     competence: date,
+    *,
+    same_month: bool = False,
 ) -> int:
     """Return the months of service the increments of the run count.
 
@@ -68,6 +70,7 @@ def months_from_age(
     adult = _birthday(birth, rule.age)
     if adult <= hired_on:
         return months
+    adult = adult.replace(day=1) if same_month else adult
     if adult > competence:
         return 0
     since = SeniorityFact.since(adult, SenioritySource.EMPLOYER_RECORDS)

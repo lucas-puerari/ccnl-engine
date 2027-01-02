@@ -10,11 +10,11 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.inputs import SeniorityPromotion
+from italian_payroll_engine.inputs import SeniorityFact, SeniorityPromotion
 from italian_payroll_engine.seniority.freeze.models import SeniorityFreeze
 from italian_payroll_engine.seniority.promotion.policies import (
-    award_months,
-    promotion_months,
+    legacy_promotion_clocks,
+    restart_passage,
 )
 from italian_payroll_engine.seniority.promotion.rules import (
     before_promotion,
@@ -103,6 +103,23 @@ def test_the_seniority_takes_the_last_promotion() -> None:
     assert with_promotion(None, trail_of("4", None)) is None
 
 
+def promotion_months(
+    rules: SeniorityIncrements,
+    level: str,
+    fact: SeniorityFact,
+    hired: date | None,
+    pay: date,
+) -> int | None:
+    """Read the day-based compatibility path.
+
+    Returns:
+        The nomination override, if any.
+    """
+    return legacy_promotion_clocks(
+        rules, level, fact, hired, pay, rules.step_start.default, fact.months
+    )[0]
+
+
 def test_restart_clock_only_on_a_qualifying_nomination() -> None:
     """The new clock ages in calendar months, without applying it to legacy hires."""
     rules = load_ccnl("bancari-abi").parameters.seniority_increments
@@ -113,7 +130,7 @@ def test_restart_clock_only_on_a_qualifying_nomination() -> None:
     assert promotion_months(rules, "QD4", promoted, hire, day) == 48
     assert promotion_months(rules, "QD2", promoted, hire, day) is None
     assert promotion_months(rules, "QD3", promoted, hire, day) == 48
-    assert promotion_months(rules, "QD4", None, hire, day) is None
+    assert restart_passage(rules, "QD4", None, hire) is None
     assert promotion_months(rules, "QD4", fact, hire, day) is None
     assert promotion_months(rules, "QD4", promoted, None, day) is None
     assert promotion_months(rules, "QD4", promoted, date(1995, 7, 1), day) is None
@@ -151,8 +168,12 @@ def test_award_anchored_before_nomination_uses_zero_on_the_new_clock() -> None:
     fact = replace(
         new_hire(2000), promotion=SeniorityPromotion(date(2022, 3, 15), "QD2")
     )
-    elapsed = promotion_months(rules, "QD3", fact, hire, march)
-    assert award_months(rules, "QD3", fact, hire, 314, elapsed) == (0, 48)
+    assert legacy_promotion_clocks(
+        rules, "QD3", fact, hire, march, "same_month", 314
+    ) == (
+        48,
+        (0, 48),
+    )
 
 
 def _restart_rules(**update: object) -> SeniorityIncrements:
