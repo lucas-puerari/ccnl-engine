@@ -10,7 +10,7 @@
 | **Lavoratori** | 132.714 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 181 su 185 |
+| **Clausole con risposta** | 183 su 188 |
 
 [← Scheda del contratto](../telecomunicazioni-asstel.md)
 

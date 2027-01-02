@@ -8,7 +8,7 @@
 | **Codice CNEL** | V751 |
 | **Ultimo rinnovo** | 16 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 36 su 45 |
+| **Clausole con risposta** | 41 su 52 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -193,9 +193,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Scatti di anzianità | Art. 67 | calcolata |
     | Scatti di anzianità | Art. 67, Settore occhialeria | calcolata |
 
-??? note "Inquadramento e apprendistato: 2 clausole, 1 calcolata"
+??? note "Inquadramento e apprendistato: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Apprendistato | Art. 68 punto 3 lett. d) | calcolata |
     | Apprendistato | Art. 68, punto 7 - Retribuzione | calcolata |
     | Mansioni superiori | Art. 99 | non cambia la busta paga |
 
@@ -205,29 +206,34 @@ La data di scadenza non è nei dati di questa pagina.
     | Somma una tantum | Art. 32 | non ancora calcolata |
     | Tredicesima | Artt. 53, 107, 116 | calcolata |
 
-??? note "Orario, straordinari e turni: 5 clausole, 3 calcolate"
+??? note "Orario, straordinari e turni: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Artt. 44, 45 | non ancora calcolata |
     | Lavoro a turni | Art. 46 | calcolata |
-    | Lavoro notturno | Art. 43 | calcolata |
+    | Lavoro notturno (2 clausole) | Art. 43 | calcolata |
+    | Lavoro notturno | Artt. 33, 43 | calcolata |
+    | Lavoro notturno | Artt. 33, 43 | non ancora calcolata |
     | Orario di lavoro | Art. 48 | calcolata |
     | Orario flessibile | Art. 41 | non ancora calcolata |
 
-??? note "Domeniche e festività: 3 clausole, 3 calcolate"
+??? note "Domeniche e festività: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività | Artt. 49, 111, 115 | calcolata |
+    | Lavoro domenicale | Art. 43, Settore Ceramica, punti 6-8 | calcolata |
     | Lavoro festivo | Artt. 43, 47, 111, 115 | calcolata |
     | Maggiorazione per festività | Art. 36 | calcolata |
 
-??? note "Ferie, permessi e congedi: 5 clausole, 4 calcolate"
+??? note "Ferie, permessi e congedi: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per vittime di violenza | Art. 84 bis | calcolata |
     | Ferie | Art. 52 | calcolata |
     | Permessi per lutto | Artt. 51, 55 | non ancora calcolata |
     | Permessi retribuiti | Art. 49 | calcolata |
+    | Permessi retribuiti | Art. 64 | calcolata |
+    | Permessi retribuiti | Art. 64 | non ancora calcolata |
     | Permessi retribuiti | Artt. 49, 50 | calcolata |
 
 ??? note "Malattia e infortunio: 12 clausole, 9 calcolate"
