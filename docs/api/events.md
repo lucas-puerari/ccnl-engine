@@ -106,7 +106,9 @@ La visita medica retribuita si indica con la data e, se fruita a ore, con le ore
 
 ::: italian_payroll_engine.events.SeriousIllnessKind
 
-In un episodio di malattia, `serious_illness_kind` registra una condizione documentata, non l'idoneità prevista dal contratto. Il contratto seleziona le condizioni ammesse con `SicknessCumulation.qualifying_kinds`. Se l'insieme è vuoto, il flag `serious_illness` determina i limiti estesi. Per l'art. 41 II servono un certificato specialistico attuale per una grave patologia elencata, l'invalidità civile certificata ai sensi della L. 68/99 oppure una terapia salvavita certificata collegata a una delle due condizioni.
+In un episodio di malattia, `serious_illness_kind` registra una condizione documentata, non l'idoneità prevista dal contratto. Il contratto seleziona le condizioni ammesse con `SicknessCumulation.qualifying_kinds`. Se l'insieme è vuoto, il flag `serious_illness` determina i limiti estesi.
+
+Per l'art. 41 II del CCNL Poste Italiane servono un certificato specialistico attuale per una grave patologia elencata, l'invalidità civile certificata ai sensi della L. 68/99 oppure una terapia salvavita certificata collegata a una delle due condizioni.
 
 ::: italian_payroll_engine.events.InpsSicknessBase
 
