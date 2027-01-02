@@ -23,7 +23,10 @@ from italian_payroll_engine.severance.public.base.rules import (
     tfr_only_codes,
     tfr_only_pay,
 )
-from italian_payroll_engine.working_time.hourly.components.rules import in_kind
+from italian_payroll_engine.working_time.hourly.components.rules import (
+    SENIORITY,
+    in_kind,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.inputs import AbsenceEvent
@@ -84,7 +87,8 @@ def _never_in_tfr(
         for a, _ in (() if terms.chain is None else terms.chain.allowances)
         if not a.tfr_relevant
     }
-    if event.hourly_rate is not None or not codes:
+    steps = Decimal(0) if terms.chain is None else terms.chain.seniority_outside_tfr
+    if event.hourly_rate is not None or not (codes or steps):
         return Decimal(0)
     if named(event, terms):
         return lost_outside_tfr(event, terms)
@@ -92,7 +96,10 @@ def _never_in_tfr(
     lost = service_lost(event, terms)
     if lost:
         base = base.without({code for code, _ in base.components} - set(lost))
-    outside = sum((v for code, v in base.components if code in codes), Decimal(0))
+    shares = dict.fromkeys(codes, Decimal(1)) | {SENIORITY: steps}
+    outside = sum(
+        (v * shares.get(code, Decimal(0)) for code, v in base.components), Decimal(0)
+    )
     if not outside:
         return outside
     deducted = priced.hours * (priced.hourly_rate or Decimal(0))

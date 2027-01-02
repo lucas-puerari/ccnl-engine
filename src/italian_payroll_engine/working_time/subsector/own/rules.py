@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
     from italian_payroll_engine.agreement.validity.rules import TimeSeries
     from italian_payroll_engine.compensation.models import CCNLParameters, Level
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.working_time.subsector.models import SubsectorRules
 
 __all__ = ["own_levels", "own_months", "own_parameters", "own_work_rules"]
@@ -128,6 +129,20 @@ def _own_insured(rules: SubsectorRules) -> dict[str, object]:
     return own
 
 
+def _own_sickness(work: CCNLWorkRules, rules: SubsectorRules) -> SicknessRules | None:
+    """Return the sickness rules the sub-sector sets.
+
+    Returns:
+        Its own rules, or those of the CCNL with the short-absence deductions
+        of the sub-sector alone; ``None`` when it sets neither.
+    """
+    short = rules.short_absence_deductions
+    sick = rules.sickness_rules or work.sickness_rules
+    if short is None or sick is None:
+        return rules.sickness_rules
+    return sick.model_copy(update={"short_absence_deductions": short})
+
+
 def own_work_rules(
     work: CCNLWorkRules, rules: SubsectorRules, category: WorkerCategory | None
 ) -> CCNLWorkRules:
@@ -147,7 +162,7 @@ def own_work_rules(
         leave = leave.model_copy(update={"flexibility": flex})
     leave = hourly_leave(leave, rules.accrual_by_hour)
     own = {
-        "sickness_rules": rules.sickness_rules,
+        "sickness_rules": _own_sickness(work, rules),
         "sickness_rules_by_category": rules.sickness_rules_by_category or None,
         "apprentice_sickness_rules_by_category": (
             rules.apprentice_sickness_rules_by_category or None
