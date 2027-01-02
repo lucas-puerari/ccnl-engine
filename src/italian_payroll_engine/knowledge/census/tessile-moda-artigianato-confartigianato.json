@@ -82,9 +82,27 @@
       "discriminant": "concia_level_3s",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The concia has a level 3 super: 1,606.85, 1,699.03 from October 2025 and 1,768.42 from October 2026 (p. 71), increment 13.68 (p. 90). Read today as chimica level 3, 1,649.46: EUR 49.57 a month too little. Data work, no new rule: a concia sub-sector with the rules of chimica, the level and the apprenticeship groups of its own (p. 93: levels 4 to 7 for 5 years, 3 super for 4, 3 for 3)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_a_level_of_another_sector_is_refused[chimica-3s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_a_level_of_another_sector_is_refused[concia-5s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_a_level_of_another_sector_is_refused[concia-6S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_a_level_of_another_sector_is_refused[vetro-3s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_apprentice_of_the_fifth_semester[chimica-4-1398.04]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_apprentice_of_the_fifth_semester[concia-3-1319.57]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_apprentice_of_the_fifth_semester[concia-3s-1359.22]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_apprentice_of_the_fifth_semester[concia-4-1485.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_notice_of_the_level_three_super[120-20-90-60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_notice_of_the_level_three_super[59-10-45-30]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_notice_of_the_level_three_super[60-15-75-45]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_pay_of_the_tanneries[3-9-1649.46]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_pay_of_the_tanneries[3s-10-1768.42]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_pay_of_the_tanneries[3s-9-1699.03]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_pay_of_the_tanneries[4-9-1747.55]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_steps_of_the_level_three_super[since0-1740.07]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_steps_of_the_level_three_super[since1-1767.43]"
+      ],
+      "remediation": "The rule is derived: another model still has to read pp. 8, 71, 90, 93 and 122. The better terms a tannery applied before 16 July 2024 (p. 8) are stated by the caller."
     },
     {
       "id": "bereavement_leave_three_days",
@@ -120,9 +138,10 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_element_of_a_firm_outside_the_funds[funds2-55.00]",
         "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[None]",
         "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[chimica]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[occhialeria]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_firm_pays_the_two_funds[occhialeria]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_monthly_extras_text.py::test_the_solidarity_contribution_on_the_ebna_share"
       ],
-      "remediation": "The rule is derived: another model still has to read art. 23, pp. 23-24."
+      "remediation": "The rule is derived: another model still has to read art. 23, pp. 23-24. The solidarity rate of 10% was read on the EBNA page, which names other artisan agreements; the share of 43.84 it applies to is that of p. 24."
     },
     {
       "id": "cash_handling_six_per_cent",
@@ -329,9 +348,11 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole_for_five_months[None-1344.23-66.68]",
-        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole_for_five_months[ceramica-1405.50-69.72]",
-        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole_for_five_months[chimica-1429.53-70.92]"
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[None-1344.23-66.68-None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[ceramica-1405.50-69.72-None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[chimica-1429.53-70.92-73.79]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[concia-1472.49-73.05-76.03]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[vetro-1429.53-70.92-73.79]"
       ],
       "remediation": "The rule is derived: another model still has to read art. 65, pp. 86-87."
     },
@@ -344,11 +365,21 @@
         "section": "Art. 65, Settore Chimica and Settore Ceramica"
       },
       "discriminant": "terms_by_sector",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.maternity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The maternity rule has no sub-sector: in chimica, gomma plastica and vetro the top-up lasts the whole compulsory leave, also past five months (about EUR 70 a month at level 3); in ceramica nothing is due when the absence after the birth lasts more than 7 months (up to EUR 350 paid too much at level D). Add a maternity rule to SubsectorRules with no month cap, and a condition on the absence after the birth."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_ceramica_tops_up_seven_months_after_the_birth_at_most[False-69.72-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_ceramica_tops_up_seven_months_after_the_birth_at_most[None-69.72-True]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_ceramica_tops_up_seven_months_after_the_birth_at_most[True-None-False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[None-1344.23-66.68-None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[ceramica-1405.50-69.72-None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[chimica-1429.53-70.92-73.79]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[concia-1472.49-73.05-76.03]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_net_pay_is_whole[vetro-1429.53-70.92-73.79]",
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_maternity_text.py::test_the_other_sectors_have_no_such_limit"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 65, pp. 86-87. In the ceramica the caller states MaternityLeaveEvent.long_absence_after_birth; what earlier runs topped up is not taken back."
     },
     {
       "id": "night_work_ordinary_hours",
@@ -544,11 +575,23 @@
         "section": "Art. 46"
       },
       "discriminant": "team_increment",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.shift_averages",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Team work of the Area Tessile/Moda: 1.05% of the pay on the team hours, the half hour of rest included, counted by twelfths in ferie, thirteenth and TFR. At level 3, EUR 16.29 for a whole month. The engine has the shift band but not its twelfths in the other institutes: that part is engine work."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_a_holiday_on_a_saturday_holds_the_team_percentage",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-15.06-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[None-15.06-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[occhialeria-15.27-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_hours_in_teams[occhialeria-15.27-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_other_area_has_its_own_turns",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_sickness_holds_the_team_percentage",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_twelfths_of_the_thirteenth[None-0-1606.03]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_twelfths_of_the_thirteenth[None-12-1622.89]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_twelfths_of_the_thirteenth[None-6-1614.46]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_twelfths_of_the_thirteenth[chimica-12-1716.46]"
+      ],
+      "remediation": "The rule is derived: another model still has to read arts. 33, 46 and 111, pp. 73, 80 and 128. Declared reading: the ferie hold the 1.05% whole while the worker is in teams, not by twelfths."
     },
     {
       "id": "sickness_certified_disability_comporto",
@@ -793,11 +836,17 @@
         "section": "Art. 48"
       },
       "discriminant": "discontinuous_chimica",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.time_supplements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Operai of chimica, gomma plastica and vetro on discontinuous work, a week of 50 hours: the normal hours over 8 a day are paid at 65% of the hour, EUR 6.20 at level 3. No rule pays ordinary hours at a reduced rate beside the monthly pay: engine work."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_fifty_hours_of_discontinuous_work[chimica-None-268.04]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_fifty_hours_of_discontinuous_work[chimica-since2-274.33]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_fifty_hours_of_discontinuous_work[vetro-None-268.04]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_fifty_hours_reach_the_thirteenth_and_not_the_overtime",
+        "tests/knowledge/italian_payroll_engine/working_time/test_moda_artigianato_teams_text.py::test_the_impiegati_have_no_discontinuous_hours"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 48, pp. 80-81. The role discontinuo_50_ore is of 50 hours in five days; another division of the week has another amount and is not computed."
     },
     {
       "id": "workplace_injury_clinical_retention",

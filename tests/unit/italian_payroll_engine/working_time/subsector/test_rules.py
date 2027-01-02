@@ -41,6 +41,7 @@ def test_the_subsectors_of_the_levels_are_accepted() -> None:
         "calzaturiero",
         "ceramica",
         "chimica",
+        "concia",
         "lavorazioni_a_mano",
         "occhialeria",
         "pulitintolavanderie",
@@ -175,14 +176,14 @@ def _works(ccnl: CCNL) -> dict[str, Decimal | None]:
 def test_a_run_of_no_subsector_is_of_the_main_sector() -> None:
     """Tessile-moda artigianato has rules of its own: no chimica band, not unknown.
 
-    Art. 43 p. 77: night 33%, where chimica pays 30%; no day shift band.
+    Night 33% (art. 43 p. 77) and teams 1.05% (art. 46 p. 80), not 30% and 3%.
     """
     ccnl, unknown = with_subsector(_ART, None, None, level_code="4")
     works = _works(ccnl)
     assert not unknown
     assert works.get("night_holiday") == Decimal("0.50")
     assert works.get("night") == Decimal("0.33")
-    assert "day_shift" not in works
+    assert works.get("day_shift") == Decimal("0.0105")
 
 
 @pytest.mark.parametrize(

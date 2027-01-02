@@ -66,6 +66,14 @@ def test_the_firm_pays_the_two_funds(subsector: str | None) -> None:
     assert outside.period_gross - result.period_gross == 55
 
 
+def test_the_solidarity_contribution_on_the_ebna_share() -> None:
+    """EBNA page, artisan firms: 43.84 (art. 23 p. 24) / 12 x 10%, 0.37 a month."""
+    (item,) = (
+        i for i in _pay().pay_items if i.item_id == "ebna_2026-03-regular_solidarity"
+    )
+    assert item.amount == Decimal("0.37")
+
+
 @pytest.mark.parametrize(
     ("funds", "extra"),
     [({"sanarti"}, "30.00"), ({"ebna"}, "25.00"), (set(), "55.00")],
