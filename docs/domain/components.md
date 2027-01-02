@@ -108,7 +108,9 @@ Il datore domestico non è sostituto d’imposta, cioè non trattiene e versa le
 
 ## Trattamento di fine rapporto { #11-tfr-trattamento-di-fine-rapporto }
 
-Il TFR è la somma che si accumula durante il rapporto. La [quota TFR](../engine/pay-components-tfr.md#tfr) matura sulla retribuzione rilevante divisa per 13,5. Dove si applica, il motore sottrae fino a capienza lo 0,50% già compreso nell’IVS del datore. Usa l’imponibile IVS, anche per voci fuori dalla base TFR. Non lo sottrae per apprendisti, PA senza FPLD, lavoro domestico e aliquote contrattuali superiori alla quota di legge. Una quota solo arrotondata, come il 7,40% negli ortofrutticoli, non esclude la sottrazione.
+Il TFR si accumula durante il rapporto. La [quota TFR](../engine/pay-components-tfr.md#tfr) matura sulla retribuzione rilevante divisa per 13,5. Dove si applica, il motore sottrae dalla quota lo 0,50% già compreso nell’IVS del datore, mai oltre la quota. Usa l’imponibile IVS, anche per voci fuori dalla base TFR.
+
+Non lo sottrae per apprendisti, PA senza FPLD, lavoro domestico e aliquote contrattuali superiori alla quota di legge. Una quota solo arrotondata, come il 7,40% negli ortofrutticoli, non esclude la sottrazione.
 
 Indica `Employment.tfr_treasury_fund` quando il datore deve versare la quota non destinata alla previdenza complementare al [Fondo Tesoreria](../engine/pay-components-tfr.md#fondo-tesoreria). Non dedurlo dall’organico del singolo cedolino. Vedi [Rivalutazione e imposta sul fondo](../engine/pay-components-tfr-revaluation.md) per il fondo degli anni precedenti.
 
