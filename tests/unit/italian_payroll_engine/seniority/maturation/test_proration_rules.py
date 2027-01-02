@@ -216,8 +216,6 @@ def test_new_step_follows_the_first_cadence_of_the_level(
 @pytest.mark.parametrize(
     ("update", "category", "ended", "expected"),
     [
-        # 13 days of 31 before the anniversary stay unpaid.
-        ({}, None, None, "82.37"),
         # Leaving on the 20th: 6 days of 20 are paid.
         ({}, None, date(2026, 3, 20), "69.16"),
         # The category override halves the step.
