@@ -7,9 +7,11 @@ Calendar days: level I, 55 for over 5 and up to 10 years; level VI, 30 over
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.employment.period.inputs import TerminationCause
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
@@ -36,3 +38,19 @@ def test_the_calendar_days_of_a_dismissal(
 
     assert due.inputs["notice_days"] == days
     assert due.inputs["notice_last_day"] == last_day
+
+
+@pytest.mark.census("ooss-unsic-confsal")
+def test_level_five_eight_years_for_both_causes() -> None:
+    """34 omitted days: (1,735.04 + 2 x 17.35) x 14/12 x 34/30 = 2,339.99."""
+    worker = Leaver("ooss-unsic-confsal", "5", date(2018, 1, 1))
+    act = date(2026, 3, 10)
+    due = decision(terminate(worker, act), "notice_indemnity_due")
+    withheld = decision(
+        terminate(worker, act, TerminationCause.RESIGNATION),
+        "notice_withheld_from_worker",
+    )
+    assert due.inputs["notice_days"] == "35"
+    assert due.inputs["notice_last_day"] == "2026-04-13"
+    assert due.inputs["unworked_days"] == withheld.inputs["unworked_days"] == "34"
+    assert due.amount == withheld.amount == Decimal("2339.99")

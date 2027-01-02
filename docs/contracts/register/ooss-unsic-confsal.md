@@ -10,7 +10,7 @@
 | **Lavoratori** | 5.272 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 2 su 91 |
+| **Clausole con risposta** | 5 su 91 |
 
 [← Scheda del contratto](../ooss-unsic-confsal.md)
 

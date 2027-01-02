@@ -127,7 +127,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | I911 | 6.364 | maggio&nbsp;2025 | 8 su 102 | 📝&nbsp;Bozza |
 | [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | S025 | 6.169 | ottobre&nbsp;2025 | 11 su 112 | 📝&nbsp;Bozza |
 | [CCNL Dipendenti delle Farmacie Municipalizzate (ASSOFARM)](farmacie-municipalizzate-assofarm.md) | H124 | 5.401 | luglio&nbsp;2022 | 2 su 36 | 📝&nbsp;Bozza |
-| [CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)](ooss-unsic-confsal.md) | V925 | 5.272 | gennaio&nbsp;2023 | 2 su 91 | 📝&nbsp;Bozza |
+| [CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)](ooss-unsic-confsal.md) | V925 | 5.272 | gennaio&nbsp;2023 | 5 su 91 | 📝&nbsp;Bozza |
 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | I481 | 5.018 | settembre&nbsp;2024 | 8 su 90 | 📝&nbsp;Bozza |
 | [CCNL Consorzi di Bonifica (SNEBI-FLAI-FAI-FILBI)](consorzi-di-bonifica-snebi.md) | A131 | circa 4.000 | maggio&nbsp;2025 | 12 su 217 | 📝&nbsp;Bozza |
 | [CCNL Attivita Agromeccaniche (Contoterzismo) CAI Agromec-FAI-FLAI-UILA](contoterzismo-caiagromec.md) | A051 | circa 4.000 | giugno&nbsp;2024 | 7 su 59 | 📝&nbsp;Bozza |
