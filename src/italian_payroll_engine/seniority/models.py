@@ -18,6 +18,7 @@ from italian_payroll_engine.seniority.cadence.models import CadenceChange
 from italian_payroll_engine.seniority.cohort.apprentice.models import ApprenticeCohort
 from italian_payroll_engine.seniority.cohort.models import FrozenCohort, InServiceCohort
 from italian_payroll_engine.seniority.definitions.models import (
+    HeldSteps,
     PromotionRepricing,
     RaisedMaximum,
     SeniorityTier,
@@ -166,6 +167,8 @@ class SeniorityIncrements(BaseModel):
     art. 22: "calcolata sulla retribuzione tabellare del livello di
     appartenenza in vigore al momento della maturazione dello scatto"); an
     increment matured before the series starts takes its first amount.
+    ``held_steps`` keeps the amount of those matured by a day until a length of
+    service; the others have the table of the run.
     ``raised_maximum`` keeps the increments past an older maximum from starting,
     and so from taking an amount, before the day it was raised.
     """
@@ -221,6 +224,7 @@ class SeniorityIncrements(BaseModel):
     requires_step_assessment: bool = False
     priced_at_maturation: bool = False
     raised_maximum: RaisedMaximum | None = None
+    held_steps: HeldSteps | None = None
     maxed_bonus: MaxedBonus | None = None
     provenance: RuleProvenance | None = None
 
@@ -247,6 +251,11 @@ class SeniorityIncrements(BaseModel):
             check_flat_constraints(self)
         if self.cadence_change is not None:
             check_cadence_change(self)
+        if self.held_steps is not None and (
+            self.tiers or self.january_cycle or self.priced_at_maturation
+        ):
+            msg = "held_steps needs flat increments priced on the table of the run"
+            raise ValueError(msg)
         check_former_training(self)
         if (self.january_cycle is not None or self.legacy_cycle is not None) and (
             self.effective_from != "next_january" or self.cadence_months % 12

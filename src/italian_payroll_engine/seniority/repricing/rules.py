@@ -37,10 +37,11 @@ def _priced_months(increments: SeniorityIncrements, months: int) -> int | None:
 
     Returns:
         ``months`` when an increment keeps the amount in force when it
-        matured (Multiservizi art. 22), ``None`` when every one is priced
-        on the table of the run.
+        matured (Multiservizi art. 22), for good or for some years (Legno
+        art. 40), ``None`` when every one is priced on the table of the run.
     """
-    return months if increments.priced_at_maturation else None
+    dated = increments.priced_at_maturation or increments.held_steps is not None
+    return months if dated else None
 
 
 def _promotion_months(

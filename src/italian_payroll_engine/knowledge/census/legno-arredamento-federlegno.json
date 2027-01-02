@@ -2695,7 +2695,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Engine work needed. Art. 40 (2010 text, PDF p. 90: 'In caso di passaggio di categoria il lavoratore manterrà l'importo degli aumenti periodici già maturati'): the steps matured before a change of category keep their amount until the sixth two-year period. Missing: the repricing at 144 months, as in seniority_sixth_biennium_update; on_promotion.kept_fixed keeps them for good. Today they take the amounts of the new level at once: 0.57 euro a month too much for one step from AS2 to AS3 (10.22 and 9.66 until December 2026; table on the same page)."
+      "remediation": "Engine work needed. Art. 40 (2010 text, PDF p. 90: 'In caso di passaggio di categoria il lavoratore manterrà l'importo degli aumenti periodici già maturati'): the steps matured before a change of category keep their amount until the sixth two-year period. Missing: an end at 144 months of on_promotion.kept_fixed, which keeps them for good. Today they take the amounts of the new level at once: 0.57 euro a month too much for one step from AS2 to AS3 (10.22 and 9.66 until December 2026; table on the same page)."
     },
     {
       "id": "seniority_five_biennial",
@@ -2791,7 +2791,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_first_step_of_2027[AS3]",
         "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_first_step_of_2027[AS4]"
       ],
-      "remediation": "The new amounts on the steps that mature from January 2027. Steps matured before keep the old amount up to the sixth two years: see seniority_sixth_biennium_update, still open."
+      "remediation": "The new amounts on the steps that mature from January 2027; those of before are in the row seniority_sixth_biennium_update."
     },
     {
       "id": "seniority_pre_1979_cohort_12",
@@ -2817,11 +2817,19 @@
         "section": "Art. 40"
       },
       "discriminant": "sixth_biennium_update",
-      "rule": "ccnl/legno-arredamento-federlegno:seniority",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work needed. 2026 art. 40 (PDF pp. 35-36): steps matured by 31 December 2026 keep the old amount until the sixth two-year period of service (144 months) is over, then all take the new one. Missing in parameters.seniority_increments: priced_at_maturation with a full repricing at a number of months of service. Today every step takes the amounts of January 2027: AS1 with three steps 32.73 and not 27.27, 5.46 euro a month too much; AD3 with five up to 14.75. priced_at_maturation alone would underpay who is past 144 months."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.seniority_increments.held_steps",
+      "calculation": "src/italian_payroll_engine: held_steps",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_held_steps_text.py::test_the_steps_of_before_2027[december-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_held_steps_text.py::test_the_steps_of_before_2027[december]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_held_steps_text.py::test_the_steps_of_before_2027[january]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_held_steps_text.py::test_the_steps_of_before_2027[long-before]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_held_steps_text.py::test_the_steps_of_before_2027[month-before-12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_held_steps_text.py::test_the_steps_of_before_2027[three-steps]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_held_steps_text.py::test_the_steps_of_before_2027[twelve-years]"
+      ],
+      "remediation": "The steps matured by 31 December 2026 keep the old amount up to 144 months of service, read from Employment.seniority. With the number of steps alone, and no service, every step has the table of the month."
     },
     {
       "id": "severe_illness_unpaid_leave_365days_2016",

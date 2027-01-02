@@ -1005,6 +1005,34 @@
           ]
         }
       },
+      "held_steps": {
+        "matured_until": "2026-12-31",
+        "until_months": 144,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "legno-ipotesi-2026-09-03",
+              "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+              "published_on": "2026-09-03",
+              "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+            },
+            "page": "35-36",
+            "section": "Art. 40 Aumenti periodici di anzianità",
+            "quote": "Gli aumenti periodici maturati fino alla data del 31/12/2026 verranno aggiornati ai nuovi valori allo scadere del 6° biennio di anzianità di servizio presso l’azienda; per i lavoratori che abbiano già maturato tale anzianità gli aumenti periodici verranno aggiornati a decorrere dal 1/01/2027"
+          },
+          "transformation": "Read on the page image. The steps matured by 31 December 2026 keep the amount of the table until 31 December 2026; those matured later have the new one; from the month after the sixth two-year period of service (144 months) every step has the new one, from January 2027 for who already has them. A step that matures in December 2026 is paid from January 2027 at the old amount ('dal primo mese immediatamente successivo'). The service is that of Employment.seniority.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2027-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -8212,7 +8240,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "13530e7b09aaa028be2fec0074ced293a7f15270f99365dc20bfe8eebb4dfd5a",
+    "source_hash": "2843a049c099fbce8bbe3289c6b69d028c31c3fdb7cfee7151697b566e10c9e1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
