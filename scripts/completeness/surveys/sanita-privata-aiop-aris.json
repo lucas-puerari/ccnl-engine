@@ -1283,7 +1283,7 @@
       "clause": "Art. 52",
       "text": 0,
       "page": 73,
-      "quote": "una anzianità di tre anni di servizio nello",
+      "quote": "una anzianità di tre anni di servizio nello stesso Ente o Gruppo e con la stessa qualifica.",
       "requirement_ids": [
         "seniority_a2_three_years"
       ]
@@ -1400,6 +1400,17 @@
     },
     {
       "id": "seniority",
+      "variant": "ds1_coordinator_letter_b",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 84,
+      "quote": "un'anzianità pari a 20 anni in tale funzione e nello stesso Ente o Gruppo;",
+      "requirement_ids": [
+        "seniority_ds1_20_years"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "ds2_25_years",
       "clause": "Art. 52",
       "text": 0,
@@ -1411,11 +1422,33 @@
     },
     {
       "id": "seniority",
+      "variant": "ds2_coordinator_letter_b",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 85,
+      "quote": "un'anzianità pari 25 anni in tale funzione e nello stesso Ente o Gruppo;",
+      "requirement_ids": [
+        "seniority_ds2_25_years"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "ds3_30_years",
       "clause": "Art. 52",
       "text": 0,
       "page": 85,
       "quote": "un'anzianità pari a 30 anni nella stessa",
+      "requirement_ids": [
+        "seniority_ds3_30_years"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "ds3_coordinator_letter_b",
+      "clause": "Art. 52",
+      "text": 0,
+      "page": 85,
+      "quote": "un'anzianità pari 30 anni in tale funzione e nello stesso Ente o Gruppo;",
       "requirement_ids": [
         "seniority_ds3_30_years"
       ]

@@ -20,6 +20,10 @@ pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
     [
         ("A", "category_a_same_qualification", 24, "1467.45", "1506.44"),
         ("A1", "category_a_same_qualification", 36, "1506.44", "1544.35"),
+        ("A", "category_a_same_qualification", 36, "1506.44", "1544.35"),
+        ("D", "assigned_clinical_coordinator", 240, "2101.08", "2180.26"),
+        ("D", "assigned_clinical_coordinator", 300, "2180.26", "2261.56"),
+        ("D", "assigned_clinical_coordinator", 360, "2261.56", "2345.38"),
         ("B", "office_order_or_cook", 60, "1579.86", "1624.54"),
         ("B3", "legacy_educator_or_teacher", 60, "1697.76", "1733.54"),
         ("B4", "legacy_educator_or_teacher_with_diploma", 180, "1733.54", "1803.61"),
@@ -36,6 +40,10 @@ pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
     ids=[
         "A1-two-years",
         "A2-three-years",
+        "A-direct-A2",
+        "D-direct-DS1",
+        "D-direct-DS2",
+        "D-direct-DS3",
         "office-cook",
         "educator-five",
         "educator-fifteen",
@@ -67,7 +75,12 @@ def test_an_anniversary_on_the_first_changes_the_following_month(
         ccnl_id=_CCNL, level_code=grade, seniority=credit, roles=role, month=4
     )
     other = commercio_run(ccnl_id=_CCNL, level_code=grade, seniority=credit, month=4)
-    assert march.period_gross == other.period_gross == Decimal(old)
+    assert march.period_gross == Decimal(old)
+    unqualified = {
+        "A": "1467.45" if months == 36 else old,
+        "D": "1953.87",
+    }
+    assert other.period_gross == Decimal(unqualified.get(grade, old))
     assert april.period_gross == Decimal(new)
 
 

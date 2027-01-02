@@ -1925,9 +1925,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[A2-three-years]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[A2-three-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[A-direct-A2]"
       ],
-      "remediation": "Use certified service in the same qualification and entity or group, counted from hiring, not from A1: the qualification does not change on passage to A1. Apply from the month after 36 completed months."
+      "remediation": "Use certified service in the same qualification and entity or group, counted from hiring, not from A1: the qualification does not change on passage to A1. Apply from the month after 36 completed months. Apply A2 directly from stated A once the three-year threshold is met."
     },
     {
       "id": "seniority_apprentice_exclusion",
@@ -2133,9 +2134,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS1]"
       ],
-      "remediation": "Apply DS1 after twenty years in a qualifying head, director or coordination function in the same entity or group."
+      "remediation": "Apply DS1 after twenty years in a qualifying head, director or coordination function in the same entity or group. Also apply directly from stated D for certified Art. 62 coordination (letter b), choosing the highest earned position."
     },
     {
       "id": "seniority_ds2_25_years",
@@ -2150,9 +2152,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS2]"
       ],
-      "remediation": "Use twenty-five qualifying years of specialist lineage or coordination at the DS2 passage."
+      "remediation": "Use twenty-five qualifying years of specialist lineage or coordination at the DS2 passage. Also apply directly from stated D for certified Art. 62 coordination (letter b), choosing the highest earned position."
     },
     {
       "id": "seniority_ds3_30_years",
@@ -2167,9 +2170,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS3]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS3]"
       ],
-      "remediation": "Use thirty qualifying years of the listed function for DS3, preserving the DS2 rate in the qualifying month."
+      "remediation": "Use thirty qualifying years of the listed function for DS3, preserving the DS2 rate in the qualifying month. Also apply directly from stated D for certified Art. 62 coordination (letter b), choosing the highest earned position."
     },
     {
       "id": "seniority_frozen_1993_ria",
