@@ -18,7 +18,7 @@ from italian_payroll_engine.absence.insured.public.parental.handlers import (
     handle_public_parental_hours,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
@@ -132,9 +132,16 @@ def test_statutory_floor_compares_previous_theoretical_pay(difference: int) -> N
     if difference > 0:
         (issue,) = effect.issues
         # 70.72 * 1.00 / 2298.21 = 0.03077, rounded to cents.
-        assert issue.message.endswith("are owed up to 0.03 more")
+        assert issue.message == (
+            "the month before the leave has 2299.21 of pay, more than the 2298.21 "
+            "of fixed pay the days are paid on: if the indemnity of the law, which "
+            "holds the shift and variable pay, is the least due (art. 2 c. 2 "
+            "D.Lgs. 151/2001), the days after the first ones are owed up to 0.03 more"
+        )
         assert (issue.code, issue.blocks) == ("public_leave_statutory_floor", False)
         assert issue.capability == "parental_leave"
+        assert issue.status is CalculationStatus.PROVISIONAL
+        assert issue.cause is IssueCause.CONDITION
     else:
         assert not effect.issues
 
@@ -321,10 +328,67 @@ def test_unpriced_reduced_hours_preserve_the_missing_history_issue() -> None:
     ]
 
 
-def test_hourly_floor_applies_only_to_the_reduced_day_in_the_span() -> None:
-    """7.2h cost 106.07; 90% is 95.46, but the prior-pay gap applies to just 42.43."""
+@pytest.mark.parametrize(
+    ("before", "paid", "more"),
+    [
+        (27, "176.79", None),
+        (28, "176.79", None),
+        (29, "159.11", "3.08"),
+        (30, "141.43", "6.15"),
+        (31, "141.43", "6.15"),
+    ],
+)
+def test_daily_floor_at_the_allowance_boundary(
+    before: int, paid: str, more: str | None
+) -> None:
+    """Two whole-day requests cost 176.79; no daily request can split a day.
+
+    One day after the cap: 176.79 / 2 x 80% = 70.72; the gap is
+    70.72 x 100 / 2298.21 = 3.08. Two days: 176.79 x 80% = 141.43,
+    and 141.43 x 100 / 2298.21 = 6.15. No statutory days means no notice.
+    """
     event = replace(
-        _hours(Decimal("29.5")),
+        _day(
+            before, parental_base_pay=InpsSicknessBase(Decimal("2398.21"), Decimal(0))
+        ),
+        ended_on=WEEK[1],
+    )
+    effect = run_handler(handle_public_parental, event, _RULE)
+    assert [i.amount for i in effect.items] == [Decimal("176.79"), Decimal(paid)]
+    assert [i.message.rsplit("up to ", 1)[-1] for i in effect.issues] == (
+        [] if more is None else [f"{more} more"]
+    )
+
+
+@pytest.mark.parametrize(
+    ("before", "paid", "more"),
+    [
+        ("28.99", "106.07", None),
+        ("29", "106.07", None),
+        ("29.01", "105.86", "0.04"),
+        ("29.49", "95.68", "1.81"),
+        ("29.5", "95.46", "1.85"),
+        ("29.51", "95.25", "1.88"),
+        ("29.75", "90.16", "2.77"),
+        ("29.99", "85.07", "3.66"),
+        ("30", "84.86", "3.69"),
+        ("30.01", "84.86", "3.69"),
+    ],
+)
+def test_hourly_floor_applies_only_to_the_reduced_hours_in_the_span(
+    before: str, paid: str, more: str | None
+) -> None:
+    """Two 3.6h halves cost 2298.21 / 156 x 7.2 = 106.07.
+
+    The fractions past the cap are 0, 0, .01, .49, .50, .51, .75, .99,
+    1 and 1. At 80% these buy 0, 0, .85, 41.58, 42.43, 43.28, 63.64,
+    84.01, 84.86 and 84.86 of statutory pay, respectively. Multiply each
+    nonzero amount by 100 / 2298.21 for the notice. In particular at 29.75,
+    only 1.8h of the first day and 3.6h of the second count: 106.07 x 5.4/7.2
+    x .80 = 63.64, and 63.64 x 100 / 2298.21 = 2.77, not 3.92 on all 90.16.
+    """
+    event = replace(
+        _hours(Decimal(before)),
         hours=(
             LeaveHours(WEEK[0], Decimal("3.6")),
             LeaveHours(WEEK[1], Decimal("3.6")),
@@ -332,10 +396,44 @@ def test_hourly_floor_applies_only_to_the_reduced_day_in_the_span() -> None:
         parental_base_pay=InpsSicknessBase(Decimal("2398.21"), Decimal(0)),
     )
     effect = run_handler(handle_public_parental_hours, event, _RULE)
-    assert [i.amount for i in effect.items] == [Decimal("106.07"), Decimal("95.46")]
+    assert [i.amount for i in effect.items] == [Decimal("106.07"), Decimal(paid)]
+    assert [i.code for i in effect.issues] == (
+        [] if more is None else ["public_leave_statutory_floor"]
+    )
+    assert [i.message.rsplit("up to ", 1)[-1] for i in effect.issues] == (
+        [] if more is None else [f"{more} more"]
+    )
+
+
+def test_hourly_floor_counts_earlier_hours_and_keeps_each_statutory_rate() -> None:
+    """February consumes half a day; the last whole-paid quarter is in March.
+
+    Of the 7.2h in March (106.07), 1.8h are paid whole, 1.8h at 30%, and
+    3.6h are unpaid: 106.07 x (.25 + .25 x .30) = 34.47 paid. The floor
+    uses only 106.07 x .25 x .30 = 7.96; 7.96 x 100 / 2298.21 = 0.35.
+    April is not part of this payslip either.
+    """
+    equivalence = ParentalHourlyClause(
+        month_hours=Decimal(216), provenance=_RULE.provenance
+    )
+    event = replace(
+        _hours(Decimal("29.25")),
+        hours=(
+            LeaveHours(date(2026, 2, 27), Decimal("3.6")),
+            LeaveHours(WEEK[0], Decimal("7.2")),
+            LeaveHours(date(2026, 4, 1), Decimal("3.6")),
+        ),
+        taken=ParentalLeaveTaken(90, 90, 89),
+        individual_income=Decimal(100000),
+        parental_base_pay=InpsSicknessBase(Decimal("2398.21"), Decimal(0)),
+    )
+    effect = run_handler(
+        handle_public_parental_hours, event, _RULE, hourly_clause=equivalence
+    )
+    assert [i.amount for i in effect.items] == [Decimal("106.07"), Decimal("34.47")]
     (issue,) = effect.issues
     assert issue.code == "public_leave_statutory_floor"
-    assert issue.message.endswith("are owed up to 1.85 more")
+    assert issue.message.endswith("are owed up to 0.35 more")
 
 
 @pytest.mark.parametrize("income", [None, Decimal(10000)])

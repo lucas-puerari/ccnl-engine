@@ -278,6 +278,28 @@ def test_shift_pay_the_reduced_days_may_be_owed(
     assert _blockers(result) == set()
 
 
+def test_hourly_parental_floor_excludes_hours_paid_in_full() -> None:
+    """CCNL art. 44 c. 3 pays the first 30 days "per intero"; the rest get 80%.
+
+    Of 7.2h costing 106.07, 1.8h are still within the 30 days. The floor
+    under art. 2 c. 2 D.Lgs. 151/2001 concerns the remaining 5.4h:
+    106.07 x 5.4 / 7.2 x 80% = 63.64; 63.64 x 100 / 2298.21 = 2.77.
+    Pay stays 90.16 (106.07 x 85%), with a loss of 15.91.
+    """
+    event = _by_the_hour("29.75", 30)
+    result = run(
+        replace(
+            event, parental_base_pay=InpsSicknessBase(Decimal("2398.21"), Decimal(0))
+        )
+    )
+
+    assert _lost(result) == Decimal("15.91")
+    assert result.period_net == run(event).period_net
+    (notice,) = [i for i in result.issues if i.code == "public_leave_statutory_floor"]
+    assert notice.message.endswith("are owed up to 2.77 more")
+    assert not notice.blocks
+
+
 @pytest.mark.parametrize(
     "event",
     [

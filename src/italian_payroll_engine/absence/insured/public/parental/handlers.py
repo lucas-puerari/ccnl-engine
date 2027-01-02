@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from decimal import Decimal
+from fractions import Fraction
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.handlers import _span
@@ -63,6 +64,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.parental.hourly.inputs import (
         HourlyParentalLeaveEvent,
     )
+    from italian_payroll_engine.absence.insured.parental.hourly.rules import HourlyDays
     from italian_payroll_engine.absence.insured.parental.inputs import (
         ParentalLeaveEvent,
     )
@@ -165,6 +167,29 @@ def _reduced(
     return {d: s if s < clause.share else _ZERO for d, s in shares.items()}
 
 
+def _reduced_hours(
+    days: HourlyDays, remaining: Decimal, span: tuple[date, date]
+) -> dict[date, Decimal]:
+    """Count only the statutory pay after the contractual hours run out.
+
+    Returns:
+        The statutory share of all leave hours on each day in the pay period.
+        Earlier days still consume the allowance.
+    """
+    left = max(Fraction(remaining), Fraction(0))
+    shares: dict[date, Decimal] = {}
+    for day, parts in days.pieces.items():
+        paid = Fraction(0)
+        for part, rate in parts:
+            covered = min(part, left)
+            left -= covered
+            paid += (part - covered) * Fraction(rate or _ZERO)
+        if span[0] <= day <= span[1]:
+            share = paid / days.share(day)
+            shares[day] = Decimal(share.numerator) / Decimal(share.denominator)
+    return shares
+
+
 def handle_public_parental(
     event: ParentalLeaveEvent,
     ctx: _EventHandlerCtx,
@@ -237,7 +262,8 @@ def handle_public_parental_hours(
         before is None, missing_sixth_end=False, cohort_unknown=unknown
     )
     limit = Decimal(clause.max_days or 0)
-    shares = part_shares(days.pieces, clause, limit if before is None else before)
+    used = limit if before is None else before
+    shares = part_shares(days.pieces, clause, used)
     in_span = {d: share for d, share in shares.items() if span[0] <= d <= span[1]}
     if rule is not None and rule.daily_quota_hours:
         deduction = _deduction(event, span, terms, ctx)
@@ -271,7 +297,7 @@ def handle_public_parental_hours(
         *_floor_notice(
             event.parental_base_pay,
             terms.pay,
-            paid_back(deduction, _reduced(in_span, clause), taken),
+            paid_back(deduction, _reduced_hours(days, limit - used, span), taken),
         ),
     ]
     return effect
