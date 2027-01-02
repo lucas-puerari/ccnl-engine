@@ -71,7 +71,7 @@ def _premium(result: PeriodResult, capability: str) -> Decimal:
         d
         for d in result.decisions
         if d.capability == capability
-        and d.reason_code in ("ccnl_supplement_applied", "ccnl_hourly_rate_derived")
+        and d.reason_code in {"ccnl_supplement_applied", "ccnl_hourly_rate_derived"}
     ]
     assert decision.amount is not None
     return decision.amount
