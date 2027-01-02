@@ -6451,7 +6451,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "5ce6b8939d5d5031404fbabf2e656702afdc5bcadbc818cafdaa9212037626cc",
+    "source_hash": "3ceec27a7b5c747f5a52db3026c2cfc672682421cd0766f1b8c9ce607063e73f",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6698,11 +6698,13 @@
           "RET_POSIZIONE",
           "RPD_0",
           "RPD_15",
-          "RPD_28"
+          "RPD_28",
+          "IND_AMMINISTRAZIONE"
         ],
         "short_illness_accessory_workdays": 15,
         "short_illness_accessory_codes": [
-          "CIA"
+          "CIA",
+          "IND_AMMINISTRAZIONE"
         ]
       },
       "first_days_without_accessory_pay": 10,
@@ -6780,6 +6782,24 @@
             "quote": "conservazione del posto per un periodo non superiore a 30 giorni annuali, retribuiti al 50%."
           },
           "transformation": "The caller selects this role for the appointment under paragraph 9, not an academic-year or didactic appointment under paragraphs 3-4. Pay half for up to 30 days in a one-year lookback within employment; the clause does not name a fixed annual reset date. The ordinary first-ten-day statutory accessory deduction still applies."
+        },
+        "owed": {
+          "excluded": [
+            "CIA",
+            "RPR_0",
+            "RPR_15",
+            "RPR_28",
+            "RET_POSIZIONE",
+            "RPD_0",
+            "RPD_15",
+            "RPD_28",
+            "IND_AMMINISTRAZIONE"
+          ],
+          "short_illness_accessory_workdays": 15,
+          "short_illness_accessory_codes": [
+            "CIA",
+            "IND_AMMINISTRAZIONE"
+          ]
         }
       },
       "academic_year_or_didactic_appointment": {
@@ -6819,6 +6839,25 @@
             "quote": "in ciascun anno accademico la retribuzione spettante al personale di cui al comma precedente è corrisposta per intero durante il primo mese di assenza, nella misura del 50% nel secondo e terzo mese"
           },
           "transformation": "Thirty-day pay months: first 30 days full, next 60 days half, then none. Protection lasts 270 days over three academic years. For the pay-year boundary, the November to October academic cycle of art. 10 c. 8 (p. 10) is used; where ambiguous, restarting the paid period favours the worker. The caller identifies the eligible fixed-term appointment by role."
+        },
+        "first_days_without_accessory_pay": 10,
+        "owed": {
+          "excluded": [
+            "CIA",
+            "RPR_0",
+            "RPR_15",
+            "RPR_28",
+            "RET_POSIZIONE",
+            "RPD_0",
+            "RPD_15",
+            "RPD_28",
+            "IND_AMMINISTRAZIONE"
+          ],
+          "short_illness_accessory_workdays": 15,
+          "short_illness_accessory_codes": [
+            "CIA",
+            "IND_AMMINISTRAZIONE"
+          ]
         }
       }
     },

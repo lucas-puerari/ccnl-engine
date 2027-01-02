@@ -1355,9 +1355,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_paid_month_boundaries[30-50]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_academic_year_restarts_paid_month"
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_academic_year_restarts_paid_month",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_ordinary_sickness_does_not_restore_professional_pay[academic_year_or_didactic_appointment-1009.35]"
       ],
-      "remediation": "Art. 13(3)-(4) pp. 12-13: identify academic or didactic fixed-term hire; 30 sick days at full pay, 60 at half, reset each November."
+      "remediation": "Art. 13(3)-(4) pp. 12-13: identify academic or didactic fixed-term hire; 30 sick days at full pay, 60 at half, reset each November. Art. 13(1) retains the ordinary accessory-pay rule of art. 11(8)(a) and D.L. 112/2008 art. 71 cuts all accessories for the first ten days. RPD/RPR are not restored in ordinary sickness. The expressly protected absences are separate."
     },
     {
       "id": "sickness_fixed_term_thirty_days_half_pay",
@@ -1374,9 +1375,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_half_through_day_thirty[29-50]",
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_half_through_day_thirty[30-0]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_only_through_contract_end"
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_only_through_contract_end",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_ordinary_sickness_does_not_restore_professional_pay[short_fixed_term_appointment-504.68]"
       ],
-      "remediation": "2010 Art. 7(1) p. 6: identify a short fixed-term hire and its end. Pay up to 30 eligible days at half pay; no fixed reset date is stated."
+      "remediation": "2010 Art. 7(1) p. 6: identify a short fixed-term hire and its end. Pay up to 30 eligible days at half pay; no fixed reset date is stated. Art. 13(1) retains the ordinary accessory-pay rule of art. 11(8)(a) and D.L. 112/2008 art. 71 cuts all accessories for the first ten days. RPD/RPR are not restored in ordinary sickness. The expressly protected absences are separate."
     },
     {
       "id": "sickness_permanent_9_3_6_month_tiers",
