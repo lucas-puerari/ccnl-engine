@@ -102,7 +102,13 @@ def _elements(held: dict[str, str]) -> tuple[IndividualElement, ...]:
 def test_personal_pay_of_the_month_and_of_the_thirteenth(
     level: str, held: dict[str, str], month: str, thirteenth: str
 ) -> None:
-    """Table plus the elements; the compartment allowance only in the month."""
+    """Table plus the elements; the compartment allowance only in the month.
+
+    Arts. 101-102, p. 119: when the duties require a professional qualification,
+    registration is not necessary for the increment. State (1,600 + 200) / 13
+    = 138.46 rather than 123.08 for Funzionari, or (750 + 150) / 13 = 69.23
+    rather than 57.69 for Istruttori, after the employer confirms eligibility.
+    """
     march = commercio_run(
         ccnl_id=_AGREEMENT, level_code=level, individual_elements=_elements(held)
     )

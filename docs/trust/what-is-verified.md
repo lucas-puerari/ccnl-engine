@@ -21,7 +21,7 @@ I test verificano che il motore applichi le regole modellate. Non dimostrano che
 
 ## Correttezza delle fonti { #layer-2-source-correctness }
 
-Una tabella vecchia resta scorretta, anche se il software la applica senza errori. Solo i contratti collettivi (CCNL) hanno un livello di verifica. Fisco, INPS e addizionali registrano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->43<!-- /trust:readiness-ai --> CCNL verificati con AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> con controllo umano e <!-- trust:rules-verified -->11125<!-- /trust:rules-verified --> regole pagabili verificate.
+Una tabella vecchia resta scorretta, anche se il software la applica senza errori. Solo i contratti collettivi (CCNL) hanno un livello di verifica. Fisco, INPS e addizionali registrano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->43<!-- /trust:readiness-ai --> CCNL verificati con AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> con controllo umano e <!-- trust:rules-verified -->11095<!-- /trust:rules-verified --> regole pagabili verificate.
 
 ## Completezza del caso { #layer-3-case-completeness }
 
@@ -65,7 +65,7 @@ Usa una bozza per stime o prove, non per presentare un netto certo. Per un contr
 
 ## Cosa non viene verificato { #what-is-not-verified }
 
-Il bundle contiene <!-- trust:reference-cases -->81<!-- /trust:reference-cases --> casi tabellari: <!-- trust:reference-cases-verified -->17<!-- /trust:reference-cases-verified --> confrontati con un cedolino o esempio ufficiale, <!-- trust:reference-cases-generated -->31<!-- /trust:reference-cases-generated --> con un altro programma su dati fittizi e <!-- trust:reference-cases-source-linked -->33<!-- /trust:reference-cases-source-linked --> collegati solo alle tabelle modellate. Non verificano un cedolino completo. Vedi [Criteri delle prove](../contributing/quality-and-review.md#reference-case-verification-status) e [come confrontare il tuo caso](comparing-payroll-results.md).
+Il bundle contiene <!-- trust:reference-cases -->83<!-- /trust:reference-cases --> casi tabellari: <!-- trust:reference-cases-verified -->17<!-- /trust:reference-cases-verified --> confrontati con un cedolino o esempio ufficiale, <!-- trust:reference-cases-generated -->32<!-- /trust:reference-cases-generated --> con un altro programma su dati fittizi e <!-- trust:reference-cases-source-linked -->34<!-- /trust:reference-cases-source-linked --> collegati solo alle tabelle modellate. Non verificano un cedolino completo. Vedi [Criteri delle prove](../contributing/quality-and-review.md#reference-case-verification-status) e [come confrontare il tuo caso](comparing-payroll-results.md).
 
 ## Note sulla copertura e semplificazioni { #coverage-notes-and-simplifications }
 

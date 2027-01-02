@@ -21,6 +21,7 @@ from italian_payroll_engine.variable_pay.commission.window.rules import (
     commission_worker,
     field_of,
     month_commissions,
+    notice_only_average,
     reads_average_only,
     role_leave_average,
     suspension_average,
@@ -36,6 +37,7 @@ if TYPE_CHECKING:
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _COOPERATIVE = load_ccnl("alimentaristi-cooperative-e016")
+_HOSPITALS = load_ccnl("sanita-privata-aiop-aris")
 _BARE = _COMMERCIO.model_copy(update={"work_rules": None})
 _VP = frozenset({"viaggiatore_piazzista"})
 _ALL = CommissionFacts(
@@ -320,3 +322,38 @@ def test_the_flat_mission_rate_is_refused_without_the_role() -> None:
         check_commission(load_ccnl("bancari-abi"), _request("3A1", facts))
 
     assert raised.value.field == "CommissionFacts.flat_mission_monthly"
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+def test_the_clause_on_the_notice_reads_its_average_alone() -> None:
+    """Sanità privata art. 72: no other institute, and no commission worker."""
+    stated = _request("C", CommissionFacts(notice_average=Decimal("37.50")))
+    assert field_of(_HOSPITALS, stated, Window.NOTICE) == "notice_average"
+    assert all(
+        field_of(_HOSPITALS, stated, window) is None
+        for window in Window
+        if window is not Window.NOTICE
+    )
+    assert not commission_worker(_HOSPITALS, stated)
+    check_commission(_HOSPITALS, stated)
+    with pytest.raises(InvalidInputError, match=r"CommissionFacts\.leave_amount"):
+        check_commission(_HOSPITALS, _request("C", _leave()))
+
+
+def _leave() -> CommissionFacts:
+    return CommissionFacts(leave_amount=Decimal(1))
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+def test_the_average_only_the_notice_holds() -> None:
+    """Unknown without the amount; zero where the extra months hold it too."""
+    facts = CommissionFacts(notice_average=Decimal(4))
+    assert notice_only_average(_HOSPITALS, _request("C", facts)) == Decimal(4)
+    assert notice_only_average(_HOSPITALS, _request("C")) is None
+    assert notice_only_average(_COMMERCIO, _request("4", facts)) == 0
+    assert notice_only_average(_COMMERCIO, _request("4")) == 0
+    assert notice_only_average(_BARE, _request("4")) == 0
+    metal = load_ccnl("metalmeccanico-confapi")
+    assert not commission_worker(metal, _request("C2", facts))
+    assert notice_only_average(metal, _request("C2", facts)) == 0
+    assert notice_only_average(metal, _request("C2")) == 0

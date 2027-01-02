@@ -35,7 +35,10 @@ from italian_payroll_engine.termination.notice.fixed_term.rules import closure_c
 from italian_payroll_engine.termination.notice.period.rules import period_terms
 from italian_payroll_engine.termination.notice.protection.rules import housed_notice
 from italian_payroll_engine.termination.notice.regime.rules import regime_unknown
-from italian_payroll_engine.variable_pay.commission.window.rules import Window
+from italian_payroll_engine.variable_pay.commission.window.rules import (
+    Window,
+    notice_only_average,
+)
 from italian_payroll_engine.variable_pay.reflection.services import (
     notice_shift_pay,
     run_pay_share,
@@ -103,7 +106,8 @@ class NoticeTerms:
             none.
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority, cash
             allowances, the elements paid by the hour, the pay share of an agreed
-            diaria, the shift premium, the free board and lodging, a porter's too.
+            diaria, the shift premium, the free board and lodging, a porter's too,
+            the average variable pay of art. 2121 c. 2.
         yearly_payments: Monthly payments of a year (13 or 14).
         extra_unpaid: What the extra months of a year leave out of
             ``monthly``: the elements they do not pay.
@@ -326,6 +330,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     day = ctx.contract.tctx.competence
     payments = yearly_payments(ccnl, day)
     average, unpaid = notice_shift_pay(ctx, chain, payments)
+    unpaid += (notice_only_average(ccnl, request) or 0) * (payments - 12)
     full_month = ccnl.parameters.hourly_divisor.value_at(day)
     month = full_month * (part_time_ratio(request) or 1)
     paid_by_hour = Decimal(0)

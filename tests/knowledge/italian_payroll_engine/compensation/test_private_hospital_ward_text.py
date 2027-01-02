@@ -10,6 +10,11 @@ from italian_payroll_engine import PeriodFacts
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _CCNL = "sanita-privata-aiop-aris"
+_TABELLARE = {
+    "D": Decimal("1953.87"),
+    "B2": Decimal("1669.36"),
+    "A1": Decimal("1506.44"),
+}
 pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
 
 
@@ -49,6 +54,8 @@ def test_only_qualifying_days_at_the_correct_rate(
 
     Add only those amounts to D 1,953.87, B2 1,669.36, or A1 1,506.44.
     Other attendance does not change the rate or number of days paid.
+    Art. 73 p. 99 names none of these allowances, but p. 92 makes home care
+    alone part of the "nozione di retribuzione": only that is in the TFR base.
     """
     result = commercio_run(
         ccnl_id=_CCNL,
@@ -60,7 +67,8 @@ def test_only_qualifying_days_at_the_correct_rate(
     )
     (tfr,) = (d for d in result.decisions if d.capability == "tfr")
     assert result.period_gross == Decimal(gross)
-    assert tfr.inputs["base"] == Decimal(gross)
+    home = code.startswith("HOME_CARE")
+    assert tfr.inputs["base"] == (Decimal(gross) if home else _TABELLARE[grade])
 
 
 def test_home_service_can_cumulate_and_zero_is_known() -> None:

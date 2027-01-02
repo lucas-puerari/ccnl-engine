@@ -45,6 +45,11 @@ class PaidShare(BaseModel):
         valid_from: First day of the absence the share holds for.
         share: Share of the normal pay paid, above 0 and at most 1.
         base: The monthly elements the share is of, when not the whole pay.
+        service_needed: Whether a whole working day of the absence earns none of
+            the allowances prorated by the service
+            (``AbsenceRules.service_prorated_allowances``): Sanità privata art.
+            34 n. 8, "salva la presenza in servizio per almeno due ore".  The
+            other elements are then paid whole.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -52,6 +57,22 @@ class PaidShare(BaseModel):
     valid_from: date
     share: Decimal = Field(gt=Decimal(0), le=Decimal(1))
     base: HourlyBaseMethod | None = None
+    service_needed: bool = False
+
+    @model_validator(mode="after")
+    def _whole_but_for_the_service(self) -> Self:
+        """Require the whole pay where only the service allowances are lost.
+
+        Returns:
+            The share.
+
+        Raises:
+            ValueError: When a part of the pay, or of some elements, is paid.
+        """
+        if self.service_needed and (self.share != 1 or self.base is not None):
+            msg = "service_needed is for an absence otherwise paid whole"
+            raise ValueError(msg)
+        return self
 
 
 class AbsenceReason(BaseModel):

@@ -4534,8 +4534,9 @@
           "RPR_15",
           "RPR_28"
         ],
+        "minimum_events": true,
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "fondo-espero-scheda-destinatari-2026",
@@ -4548,16 +4549,13 @@
             "section": "Destinatari; tabella DIPENDENTI PUBBLICI (D.Lgs. 124/1993)",
             "quote": "a) i dipendenti statali della scuola (compresi i dipendenti dell'AFAM) [...] DIPENDENTI PUBBLICI D.Lgs. 124/1993) [...] Assunti dopo il 31-dic-2000 ovvero a tempo determinato 100% 1% 1%"
           },
-          "transformation": "For the cash shares, the founding agreement art. 11(2) names posizione stipendiale, IIS and thirteenth; the fund sheet p. 3 n. 4 adds retribuzione professionale (read to include AFAM RPD and RPR). Seniority bands are part of the tabellare and IIS is conglobated. CIA is not named. Public TFR allocated to the fund remains notional.",
+          "transformation": "For the cash shares, the founding agreement art. 11(2) names posizione stipendiale, IIS and thirteenth; the fund sheet p. 3 n. 4 adds retribuzione professionale (read to include AFAM RPD and RPR). Seniority bands are part of the tabellare and IIS is conglobated. CIA is not named. Public TFR allocated to the fund remains notional. Absences take their share off the named pay, arrears and the thirteenth settled with the last pay add to it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-14T00:00:00Z",
             "effective_from": "2026-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-14T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-14-ai-afam-espero"
+            "verification_status": "unverified"
           }
         },
         "enrolment_fee": {
@@ -4601,6 +4599,52 @@
               "verification_status": "unverified"
             }
           }
+        },
+        "paid_absence_carry": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "espero-founding-agreement-2001",
+              "title": "Accordo istitutivo Fondo Scuola Espero, 14 marzo 2001",
+              "kind": "altro",
+              "url": "https://www.fondoespero.it/cms/resource/open/585/accordo-istitutivo-compressed.pdf",
+              "published_on": "2001-03-14",
+              "sha256": "bf5cb2874af1b5274dcb1c1a643763ce0304d2e09451859d67a487c2e15bb2c0"
+            },
+            "page": "7",
+            "section": "Art. 11(3)",
+            "quote": "in tali casi la contribuzione sarà pari a quella versata al fondo nell’ultimo mese solare precedente gli eventi citati."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:20:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "For qualifying paid sickness, injury and paid maternity, carry the employer-confirmed ordinary employee and employer cash shares from the calendar month before the absence began. Exclude fees and unrelated compulsory contributions. Do not recalculate with current gross or change the notional TFR destination; borderline and split periods use confirmed fund treatment. AFAM pays the amounts of arts. 11 and 16 of this agreement: CCNL 16 February 2005 art. 60(3), PDF p. 51."
+        },
+        "cash_suspension": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "espero-founding-agreement-2001",
+              "title": "Accordo istitutivo Fondo Scuola Espero, 14 marzo 2001",
+              "kind": "altro",
+              "url": "https://www.fondoespero.it/cms/resource/open/585/accordo-istitutivo-compressed.pdf",
+              "published_on": "2001-03-14",
+              "sha256": "bf5cb2874af1b5274dcb1c1a643763ce0304d2e09451859d67a487c2e15bb2c0"
+            },
+            "page": "8-9",
+            "section": "Arts. 13(3), 14(3)",
+            "quote": "si determina automaticamente la cessazione dell’obbligo contributivo a carico del datore di lavoro."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T15:20:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Stop both voluntary cash shares without ending membership for a confirmed effective election or an unpaid suspension under Art. 13(3). Statute Art. 8(7), physical p. 6, preserves the TFR destination and allows resumption. The caller supplies the effective collection status and the unpaid dates where applicable; no filing deadline or split period is inferred. It binds the AFAM staff as members of the fund (fund sheet of 28 October 2026, p. 1); CCNL 16 February 2005 art. 60(3), PDF p. 51, refers only to arts. 11 and 16."
         }
       }
     ],
@@ -6360,13 +6404,14 @@
               "section": "Table B, fixed base and row e)",
               "quote": "spettante in misura unica"
             },
-            "transformation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements.",
+            "transformation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. It is accessory pay (CCNL 16 February 2005 art. 64 c. 1, PDF p. 52: only the table pay and the personal allowances are 'trattamento fondamentale'), so the first ten days of an illness take it off (D.L. 112/2008 art. 71). After them it stays: art. 33 c. 6, GU p. 30, pays it for the 'situazioni di stato assimilate al servizio' and reduces it only where the salary is reduced.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-31T12:50:42.449847+00:00",
               "verification_status": "unverified"
             }
-          }
+          },
+          "accessory_pay": true
         },
         {
           "code": "TEACHER_DIRECTION_ISIA",
@@ -6397,13 +6442,14 @@
               "section": "Table B, fixed base",
               "quote": "importo base in misura fissa 4.728.000"
             },
-            "transformation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements.",
+            "transformation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. It is accessory pay (CCNL 16 February 2005 art. 64 c. 1, PDF p. 52: only the table pay and the personal allowances are 'trattamento fondamentale'), so the first ten days of an illness take it off (D.L. 112/2008 art. 71). After them it stays: art. 33 c. 6, GU p. 30, pays it for the 'situazioni di stato assimilate al servizio' and reduces it only where the salary is reduced.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-31T12:50:42.449847+00:00",
               "verification_status": "unverified"
             }
-          }
+          },
+          "accessory_pay": true
         }
       ],
       "provenance": {
@@ -6475,7 +6521,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "5302c1307b3b0686cda6befcb3a49fda5ae0f0763235f049b91ac5d83456c52c",
+    "source_hash": "1609404ec18fd4feab1a457cf2c70c88c6fbd90ea8c6b3ad54c71f18a19673b3",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6649,7 +6695,35 @@
             "transformation": "Four separate paid rest days in the academic year; tracked apart from ferie as day-valued giornate_permesso."
           }
         }
-      ]
+      ],
+      "termination": {
+        "ferie_divisor": "30",
+        "permits_hourly": false,
+        "requires_cashout_eligibility": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-afam-2002-2005",
+              "title": "CCNL AFAM 16 febbraio 2005",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+              "published_on": "2005-02-16",
+              "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+            },
+            "page": "8-9",
+            "section": "Art. 9 cc. 1, 8, 13",
+            "quote": "qualora le ferie spettanti a tale data non siano state fruite per esigenze di servizio, si procede al pagamento sostitutivo delle stesse sulla base del trattamento economico di cui al comma 1."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:47:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "The days of leave left at the end of the employment are paid on the normal pay of art. 9 c. 1, overtime and pay tied to actual work left out. The employer states the eligibility: leave not taken for service needs, or a teacher leaving in the probation, whose days are due in any case (CCNL 4 August 2010 art. 10 c. 6, PDF p. 7). DECLARED READING: no AFAM text divides the month for a day of leave; the by-30 day of the absences (work_rules.absence_rules.daily_divisor_method) is used, as in the school, university and research sections. The four rest days of c. 6 are not paid."
+        }
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -6712,7 +6786,7 @@
           "section": "Art. 11(1), (8)-(9)",
           "quote": "intera retribuzione fissa mensile, con esclusione di ogni altro compenso accessorio, comunque denominato, per i primi nove mesi di assenza."
         },
-        "transformation": "Art. 11 c. 8(a), PDF p. 11: fixed continuous accessory pay of technical and administrative staff is due for illnesses shorter than 15 working days; for the first ten sick days art. 71 D.L. 112/2008 cuts accessory pay. CIA is restored on paid days after day ten of a qualifying short illness. Without a stated working pattern the calendar illness is counted on five weekdays; six-day schedules require caller verification. Other accessory pay stays excluded."
+        "transformation": "Art. 11 c. 8(a), PDF p. 11: fixed continuous accessory pay of technical and administrative staff is due for illnesses shorter than 15 working days; for the first ten sick days art. 71 D.L. 112/2008 cuts accessory pay. The CIA, the administration allowance and the professional allowance of accompanists and laboratory technicians (2024 art. 177 c. 1, PDF p. 206: 'avente natura accessoria', twelve months) are restored on paid days after day ten of a qualifying short illness. Without a stated working pattern the calendar illness is counted on five weekdays; six-day schedules require caller verification. Other accessory pay stays excluded."
       },
       "owed": {
         "excluded": [
@@ -6724,12 +6798,16 @@
           "RPD_0",
           "RPD_15",
           "RPD_28",
-          "IND_AMMINISTRAZIONE"
+          "IND_AMMINISTRAZIONE",
+          "PROF_ACCOMP",
+          "PROF_LAB"
         ],
         "short_illness_accessory_workdays": 15,
         "short_illness_accessory_codes": [
           "CIA",
-          "IND_AMMINISTRAZIONE"
+          "IND_AMMINISTRAZIONE",
+          "PROF_ACCOMP",
+          "PROF_LAB"
         ]
       },
       "first_days_without_accessory_pay": 10,
@@ -6840,12 +6918,16 @@
             "RPD_0",
             "RPD_15",
             "RPD_28",
-            "IND_AMMINISTRAZIONE"
+            "IND_AMMINISTRAZIONE",
+            "PROF_ACCOMP",
+            "PROF_LAB"
           ],
           "short_illness_accessory_workdays": 15,
           "short_illness_accessory_codes": [
             "CIA",
-            "IND_AMMINISTRAZIONE"
+            "IND_AMMINISTRAZIONE",
+            "PROF_ACCOMP",
+            "PROF_LAB"
           ]
         },
         "service_cause_full_pay": true,
@@ -6961,12 +7043,16 @@
             "RPD_0",
             "RPD_15",
             "RPD_28",
-            "IND_AMMINISTRAZIONE"
+            "IND_AMMINISTRAZIONE",
+            "PROF_ACCOMP",
+            "PROF_LAB"
           ],
           "short_illness_accessory_workdays": 15,
           "short_illness_accessory_codes": [
             "CIA",
-            "IND_AMMINISTRAZIONE"
+            "IND_AMMINISTRAZIONE",
+            "PROF_ACCOMP",
+            "PROF_LAB"
           ]
         },
         "service_cause_full_pay": true,
@@ -7521,14 +7607,15 @@
           "status": "derived",
           "location": {
             "source_document": {
-              "document_id": "ccnl-ir-2016-2018",
-              "title": "CCNL Istruzione e Ricerca 2016-2018",
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
               "kind": "amministrazione",
-              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/02/CCNL-Istruzione-e-Ricerca-del-19_4_2018-firmato-SNALS-il-06_9_2018.pdf",
-              "sha256": "01412bd8eb7ce17d029392c4aee131609c8379b9cbe50c1ffe53d9c3e4846cfc"
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
             },
-            "page": "128",
-            "section": "Art. 101 c. 3",
+            "page": "185",
+            "section": "Art. 154 c. 3",
             "quote": "multa di importo pari a quattro ore di retribuzione"
           },
           "transformation": "For the fine only, divide monthly pay by 324 annual teaching hours / 12, pursuant to CCNL AFAM 4 August 2010 art. 12 p. 8. This does not set an hourly divisor for other pay."
@@ -7642,6 +7729,29 @@
           "transformation": "Reimburse documented travel in both directions and approved prepaid or incurred costs for the unused leave period. Pay approved receipts in full, using the employer-supplied exempt portion. No separate domestic flat mission allowance: the existing domestic travel rule records its statutory suppression."
         }
       }
+    },
+    "agile_claim_exclusions": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-ir-2019-2021",
+          "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+          "kind": "amministrazione",
+          "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+          "published_on": "2024-01-18",
+          "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+        },
+        "page": "25",
+        "section": "Art. 14 c. 3",
+        "quote": "non è possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in condizioni di rischio."
+      },
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2027-01-02T14:47:00Z",
+        "verification_status": "unverified"
+      },
+      "transformation": "Check employer-confirmed formal agile dates against dated overtime, missions and hardship or risk claims before pricing. Ordinary pay is not reduced. Resolve conflicting dates rather than silently denying worked time. Split aggregated travel claims by date if agile dates are present. This rule does not apply to ordinary work merely performed off site."
     }
   },
   "verification": {
