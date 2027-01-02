@@ -28,3 +28,25 @@ def test_held_by_reads_every_role() -> None:
     assert allowance.held_by(frozenset({"a", "b"}))
     assert not allowance.held_by(frozenset({"a"}))
     assert not allowance.held_by(frozenset({"a", "b", "c"}))
+
+
+def test_a_single_allowance_has_two_ways_to_qualify() -> None:
+    """The primary role or both alternative roles qualify, unless excluded."""
+    allowance = Allowance.model_validate({
+        "code": "DS",
+        "description": "Nursing coordination",
+        "monthly": {
+            "periods": [
+                {"valid_from": "2020-10-09", "valid_until": None, "value": "35.72"}
+            ]
+        },
+        "role": "head_nurse",
+        "alternative_roles": ["nurse", "coordinator"],
+        "excluded_roles": ["excluded"],
+    })
+    assert allowance.held_by(frozenset({"head_nurse"}))
+    assert allowance.held_by(frozenset({"nurse", "coordinator"}))
+    assert allowance.held_by(frozenset({"head_nurse", "nurse", "coordinator"}))
+    assert not allowance.held_by(frozenset({"coordinator"}))
+    assert not allowance.held_by(frozenset({"nurse"}))
+    assert not allowance.held_by(frozenset({"nurse", "coordinator", "excluded"}))

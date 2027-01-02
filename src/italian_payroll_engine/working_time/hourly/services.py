@@ -8,6 +8,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.compensation.presence.part_time.rules import presence_shares
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
 from italian_payroll_engine.employment.full_time.rules import (
@@ -92,6 +93,9 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         full_time_week_days=request.full_time_week_days,
         employed=_employed(ctx),
         schedule_covered=ctx.proration.schedule_covered,
+        turn_hours_share=presence_shares(
+            ccnl.parameters.presence_part_time_proration, request
+        )[1],
         absences=tuple(
             e
             for e in request.events

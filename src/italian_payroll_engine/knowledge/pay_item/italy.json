@@ -469,6 +469,20 @@
     "legal_basis": "CCNL ABI arts. 88(4) and 90(1-4), pp. 217 and 219: exceptional sum due only on termination, separate from the notice and outside TFR. Separately taxed at the TFR rate under DPR 917/1986 (TUIR) arts. 17(1)(a) and 19(2). Excluded from INPS under Law 153/1969 art. 12(4)(b), as replaced by D.Lgs. 314/1997 art. 6; the exception for substitute notice does not apply to the additional sum."
   },
   {
+    "policy_id": "it/earning/death_month_balance",
+    "policy_version": "2026.1",
+    "kinds": [
+      "death_month_balance_item"
+    ],
+    "effective_from": "2000-01-01",
+    "effective_until": null,
+    "tax": "separate",
+    "contribution": "excluded",
+    "tfr": "excluded",
+    "cost": "employee_cash",
+    "legal_basis": "AIOP-ARIS Art. 75: additional sum to survivors measured by the wages to month-end, not wages for actual service. Separate tax under TUIR arts. 7(3), 17(1)(a) and 19(2). L. 153/1969 art. 12(4)(b), as replaced by D.Lgs. 314/1997 art. 6, excludes sums arising from termination other than notice indemnity."
+  },
+  {
     "policy_id": "it/leave/settlement",
     "policy_version": "2026.1",
     "kinds": [

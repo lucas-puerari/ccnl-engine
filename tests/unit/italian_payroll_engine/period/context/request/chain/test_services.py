@@ -252,19 +252,23 @@ def test_a_promotion_in_the_month_keeps_the_category_and_the_full_time() -> None
     assert old_part.seniority == _amount(_POSTAL, "4", WorkerCategory.OPERAIO) / 2
 
 
-@pytest.mark.parametrize(("convert", "kept"), [(False, 2), (True, 1)])
+@pytest.mark.parametrize(
+    ("asked", "kept"),
+    [(None, "63.11"), (date(2022, 3, 1), "23.94"), (date(2024, 3, 1), "63.11")],
+)
 def test_converted_seniority_freezes_only_the_increments_already_matured(
-    *, convert: bool, kept: int
+    asked: date | None,
+    kept: str,
 ) -> None:
-    """Igiene ambientale art. 65 A bis: freeze at the conversion month, not today."""
+    """Igiene: January 2021 awards 22/36; January 2024 takes it to 58/36."""
     hired = date(2019, 3, 1)
     enrollment = PensionFundEnrolment(
         "PREVIAMBIENTE",
         Decimal("0.013"),
         tfr_to_fund=True,
         conventional_base=Decimal("2077.84"),
-        seniority_to_fund=convert,
-        seniority_converted_on=date(2024, 3, 1) if convert else None,
+        seniority_to_fund=asked is not None,
+        seniority_converted_on=asked,
     )
     ctx = _context(
         "igiene-ambientale-utilitalia",
@@ -274,8 +278,7 @@ def test_converted_seniority_freezes_only_the_increments_already_matured(
         seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
     )
     chain, _ = base_chain(ctx.request, ctx.contract, ctx.worker_category)
-    # The worker had 60 months at conversion, 84 at payment: one vs two 36-month steps.
-    assert chain.seniority == Decimal("39.17") * kept
+    assert chain.seniority == Decimal(kept)
 
 
 @pytest.mark.parametrize("promotion", [False, True])

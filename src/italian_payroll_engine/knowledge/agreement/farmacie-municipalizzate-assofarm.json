@@ -739,7 +739,13 @@
           "effective_from": "2020-01-01"
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "effective_from": "next_january",
+      "january_cycle": {
+        "anchor_year": 2014,
+        "partial_counts_as_step": true
+      },
+      "permanent_only": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -3985,7 +3991,7 @@
     "version": "2026.2",
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
-    "source_hash": "3cb7bd5ec03b17a6031d8f644bde9c5e1f8771aa8a6ad2573729c26309439ea5",
+    "source_hash": "48d0db05901f145ed7fc7249fa9628a95f9e7237332f08a843de13c012b2808a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -48,6 +48,7 @@ from italian_payroll_engine.absence.insured.violence.rules import (
     accrued_profit,
     agreed_pay,
     clause_pay,
+    maternity_floor,
     split_leave,
 )
 from italian_payroll_engine.absence.payer.rules import day_cover
@@ -225,6 +226,9 @@ def _handle_gender_violence_leave(
         ctx.hourly,
         monthly_hours,
         adjustment=terms.pay.bounded(deduction) - deduction,
+    )
+    own += maternity_floor(
+        terms.rules, span[0], terms.pay.bounded(deduction) + hourly, indemnity
     )
     diaria = money(agreed_pay(shares, hours, terms.pay, monthly_hours, rate))
     effect = post_lines(

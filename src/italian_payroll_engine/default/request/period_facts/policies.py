@@ -301,6 +301,19 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "paid by the hour below the monthly bound is undetermined; zero "
         "states no days present",
     ),
+    "PeriodFacts.annual_attendance": requires_fact(
+        "base_salary",
+        "facts.annual_attendance",
+        _PERIOD_REPORTED,
+        "unknown worked and protected day counts for an award in its due pay month",
+    ),
+    "PeriodFacts.qualifying_presence_days": requires_fact(
+        "base_salary",
+        "facts.qualifying_presence_days",
+        _PERIOD_REPORTED,
+        "unknown qualifying days by allowance code; an active rule needs its own "
+        "certified count, zero when no days qualify",
+    ),
     "PeriodFacts.cash_duty_days": requires_fact(
         "base_salary",
         "facts.cash_duty_days",

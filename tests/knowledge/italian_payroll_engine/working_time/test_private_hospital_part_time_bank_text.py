@@ -7,7 +7,9 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
+    FlexibilityWeekEvent,
     LeaveBucket,
     NightShiftEvent,
     OvertimeEvent,
@@ -44,6 +46,95 @@ def test_teleworker_requested_overtime_uses_the_ordinary_premium() -> None:
     assert result.period_gross == Decimal("1529.62")
 
 
+def test_programmed_multiweek_hours_are_not_paid_as_overtime() -> None:
+    """Art. 18(4) p. 20: 44 and 28 average to 36; March stays at 1,506.44.
+
+    One extra hour not in the programme still pays 1,506.44 / 156 x 1.20.
+    """
+    high = FlexibilityWeekEvent(
+        date(2026, 3, 2), Decimal(44), programme_hours=Decimal(44)
+    )
+    low = FlexibilityWeekEvent(
+        date(2026, 3, 9), Decimal(28), programme_hours=Decimal(44)
+    )
+    extra = OvertimeEvent(date(2026, 3, 12), Decimal(1), kind=OvertimeKind.WEEKDAY)
+    planned = commercio_run(high, low, ccnl_id=_CCNL, level_code="A1")
+    with_extra = commercio_run(high, low, extra, ccnl_id=_CCNL, level_code="A1")
+    decisions = [d for d in planned.decisions if d.reason_code == "flexibility_week"]
+    assert [d.inputs["permit_hours"] for d in decisions] == [Decimal(0)] * 2
+    assert planned.period_gross == Decimal("1506.44")
+    assert with_extra.period_gross == Decimal("1518.03")
+
+
+@pytest.mark.parametrize(
+    ("grade", "salary", "normal", "excess"),
+    [
+        ("D3", "2147.12", 36, 8),
+        ("D4", "2209.98", 38, 6),
+        ("DS3", "2345.38", 36, 8),
+        ("DS4", "2418.05", 38, 6),
+        ("E", "2410.22", 38, 6),
+        ("E1", "2936.33", 38, 6),
+        ("E2", "3554.39", 38, 6),
+    ],
+    ids=["D3", "D4", "DS3", "DS4", "E", "E1", "E2"],
+)
+def test_four_month_schedule_uses_the_grade_week(
+    grade: str, salary: str, normal: int, excess: int
+) -> None:
+    """The 44-hour scheduled week adds no premium to the Table 1 grade salary."""
+    event = FlexibilityWeekEvent(_DAY, Decimal(44), programme_high_months=4)
+    result = commercio_run(event, ccnl_id=_CCNL, level_code=grade)
+    (decision,) = (d for d in result.decisions if d.reason_code == "flexibility_week")
+    assert decision.inputs["normal_weekly_hours"] == Decimal(normal)
+    assert decision.inputs["planned_excess_hours"] == Decimal(excess)
+    assert result.period_gross == Decimal(salary)
+
+
+def test_five_high_months_cannot_be_a_payroll_exempt_schedule() -> None:
+    """Art. 18(4) limits the high periods, not the length of the annual budget."""
+    event = FlexibilityWeekEvent(_DAY, Decimal(44), programme_high_months=5)
+    with pytest.raises(InvalidInputError, match="at most 4 months"):
+        commercio_run(event, ccnl_id=_CCNL, level_code="D4")
+
+
+@pytest.mark.parametrize(
+    ("day", "prior", "notices"),
+    [
+        (10, 48, ()),
+        (10, 49, ("overtime_annual_limit_passed",)),
+        (12, 48, ("vertical_overtime_outside_schedule",)),
+    ],
+    ids=["day-50", "day-51", "unscheduled"],
+)
+def test_vertical_overtime_checks_the_workday_and_fifty_hour_limit(
+    day: int, prior: int, notices: tuple[str, ...]
+) -> None:
+    """Art. 22 p. 24: pay 753.22 + 2 x 1,506.44 / 156 x 1.20 = 776.40.
+
+    The employer is warned at 51 cumulative hours or on a day the vertical
+    pattern does not work, without withholding earned wages.
+    """
+    pattern = WorkPattern(weekday_hours=tuple(map(Decimal, (6, 6, 6, 0, 0, 0, 0))))
+    event = OvertimeEvent(
+        date(2026, 3, day),
+        Decimal(2),
+        kind=OvertimeKind.WEEKDAY,
+        annual_overtime_hours_before=Decimal(prior),
+    )
+    result = commercio_run(
+        event,
+        ccnl_id=_CCNL,
+        level_code="A1",
+        work_pattern=pattern,
+        weekly_hours=_HALF,
+        full_time_weekly_hours=_FULL,
+    )
+    checked = {"overtime_annual_limit_passed", "vertical_overtime_outside_schedule"}
+    assert checked & {i.code for i in result.issues} == set(notices)
+    assert result.period_gross == Decimal("776.40")
+
+
 def test_ordinary_half_time_salary() -> None:
     """P. 24, 'riproporzionando': 1,506.44 x 18/36 = 753.22 in March."""
     result = commercio_run(
@@ -65,6 +156,30 @@ def test_vertical_full_night_shift_gets_the_whole_premium() -> None:
         full_time_weekly_hours=_FULL,
     )
     assert result.period_gross == Decimal("769.66")
+
+
+@pytest.mark.parametrize(
+    ("hours", "days"),
+    [((6, 6, 6, 0, 0, 0, 0), "17"), ((3, 3, 3, 3, 3, 3, 0), "34")],
+    ids=["vertical", "horizontal"],
+)
+def test_annual_leave_follows_days_and_not_hours(
+    hours: tuple[int, ...], days: str
+) -> None:
+    """Art. 22 p. 24: 34 x 3/6 / 12 in March, or 34/12 across six days."""
+    result = commercio_run(
+        ccnl_id=_CCNL,
+        level_code="A1",
+        full_time_week_days=6,
+        work_pattern=WorkPattern(weekday_hours=tuple(map(Decimal, hours))),
+        weekly_hours=_HALF,
+        full_time_weekly_hours=_FULL,
+    )
+    (ferie,) = (
+        b.accrued for b in result.leave_balances if b.bucket is LeaveBucket.FERIE
+    )
+    assert round(ferie * 12, 6) == Decimal(days)
+    assert result.period_gross == Decimal("753.22")
 
 
 @pytest.mark.parametrize(

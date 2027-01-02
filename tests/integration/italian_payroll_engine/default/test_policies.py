@@ -48,6 +48,11 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "EmployerProfile.licensed_beds": (
+        "missing beds for a bed-dependent profile raises before producing a result; "
+        "test_private_hospital_classification_text.py exercises the missing fact "
+        "and the stated bed bands"
+    ),
     "EmployerProfile.bank_service_lapsed_hours": (
         "read only after the conditional bank deadline; "
         "test_ricerca_bank_text.py tests the missing and stated fact"

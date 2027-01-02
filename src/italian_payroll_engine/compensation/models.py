@@ -17,18 +17,24 @@ from italian_payroll_engine.compensation.accrual_rule.models import (
     ExtraMonthAccrualRule,
 )
 from italian_payroll_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
+from italian_payroll_engine.compensation.attendance.models import AttendanceAward
 from italian_payroll_engine.compensation.cohort.models import ClassTable, CohortSalary
 from italian_payroll_engine.compensation.entry.models import (
     LevelPassage,
     RoleTransition,
     TransitionHireBand,
 )
+from italian_payroll_engine.compensation.entry.profile.rules import ProfileGrade
 from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
 from italian_payroll_engine.compensation.fixed_term.models import FixedTermPay
 from italian_payroll_engine.compensation.hardship.models import HardshipAllowances
 from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
 from italian_payroll_engine.compensation.home_work.models import HomeWorkRules
 from italian_payroll_engine.compensation.hourly.models import HourlyPay
+from italian_payroll_engine.compensation.individual.award.models import IndividualAward
+from italian_payroll_engine.compensation.individual.promotion.models import (
+    PromotionAbsorption,
+)
 from italian_payroll_engine.compensation.individual.step.models import (
     RelativeAbsorption,
 )
@@ -112,7 +118,11 @@ class CCNLParameters(BaseModel):
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
     the INPS fund that replaces the FPLD (Fondo di quiescenza ex IPOST).
     ``daily_presence_allowances``: rates paid per counted qualifying day,
-    rather than a fraction of monthly pay; ``meal_benefit_daily``: the
+    rather than a fraction of monthly pay; ``presence_part_time_proration``:
+    apportion daily presence allowances, turn allowances and the attendance
+    award by hours per attended day, and the award thresholds by contracted
+    days (AIOP/ARIS Art. 22).
+    ``meal_benefit_daily``: the
     non-remunerative meal voucher value per eligible day;
     ``meal_indennity_daily``: the valore convenzionale of a meal owed and not given;
     ``meal_benefit_min_headcount``: the employees the employer needs for it.
@@ -209,7 +219,12 @@ class CCNLParameters(BaseModel):
     loyalty_premium: LoyaltyPremium | None = None
     holiday_bonus: HolidayBonus | None = None
     season_end_bonus: SeasonEndBonus | None = None
+    attendance_award: AttendanceAward | None = None
+    entry_profiles: dict[str, tuple[ProfileGrade, ...]] = Field(default_factory=dict)
+    individual_awards: dict[str, IndividualAward] = Field(default_factory=dict)
+    promotion_absorption: PromotionAbsorption | None = None
     daily_presence_allowances: tuple[DailyPresenceAllowance, ...] = ()
+    presence_part_time_proration: bool = False
     meal_benefit_daily: TimeSeries | None = None
     meal_employee_contribution: MealContribution | None = None
     project_pay_cap: ProjectPayCap | None = None

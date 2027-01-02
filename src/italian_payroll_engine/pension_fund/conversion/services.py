@@ -26,12 +26,17 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pension_fund.enrolment.rules import fund_of
 from italian_payroll_engine.pension_fund.inputs import (
     PENSION_FEATURE,
     PensionFundEnrolment,
 )
-from italian_payroll_engine.seniority.maturation.rules import seniority_months_at
+from italian_payroll_engine.seniority.maturation.rules import (
+    cycle_paid_months,
+    next_january_months,
+    seniority_months_at,
+)
 from italian_payroll_engine.seniority.rules import seniority_maximum
 
 if TYPE_CHECKING:
@@ -39,6 +44,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.fund.models import SeniorityConversion
     from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
+    from italian_payroll_engine.seniority.models import SeniorityIncrements
 
 __all__ = ["converted_seniority", "kept_seniority_months", "seniority_conversion"]
 
@@ -122,6 +128,29 @@ def kept_seniority_months(request: PeriodCalculationRequest) -> int:
     return request.seniority.months_at(day)
 
 
+def kept_cycle_months(
+    request: PeriodCalculationRequest, rules: SeniorityIncrements
+) -> int:
+    """Find the service already awarded at the date of the fund election.
+
+    Returns:
+        The January clock at the election, or zero with no prior award date.
+    """
+    enrolment, fact = request.pension_fund, request.seniority
+    if not isinstance(enrolment, PensionFundEnrolment) or fact is None:
+        return 0
+    day = enrolment.seniority_converted_on
+    if day is None:
+        return 0
+    return next_january_months(
+        fact,
+        day,
+        fact.months_in_month(day.year, day.month),
+        cycle=rules.january_cycle,
+        cadence_months=rules.cadence_months,
+    )
+
+
 def converted_seniority(ctx: RunContext) -> Decimal:
     """Return the monthly amount the converted increments pay the fund.
 
@@ -136,7 +165,8 @@ def converted_seniority(ctx: RunContext) -> Decimal:
     contract = ctx.contract
     conversion = seniority_conversion(contract.ccnl, ctx.request)
     day = contract.tctx.competence
-    months = seniority_months_at(ctx.request.seniority, day)
+    fact = ctx.request.seniority
+    months = seniority_months_at(fact, day)
     series = (
         None if conversion is None else conversion.by_level.get(contract.level.code)
     )
@@ -144,6 +174,16 @@ def converted_seniority(ctx: RunContext) -> Decimal:
         return _ZERO
     rules = contract.ccnl.parameters.seniority_increments
     most = seniority_maximum(rules, contract.level.code, ctx.worker_category)
+    if (cycle := rules.january_cycle) is not None and fact is not None:
+        cadence = rules.cadence_months
+        awarded = next_january_months(
+            fact, day, months, cycle=cycle, cadence_months=cadence
+        )
+        kept_months = kept_cycle_months(ctx.request, rules)
+        moved = cycle_paid_months(cycle, awarded, cadence, most) - cycle_paid_months(
+            cycle, kept_months, cadence, most
+        )
+        return money(series.value_at(day) * max(0, moved) / cadence)
     kept = min(kept_seniority_months(ctx.request) // rules.cadence_months, most)
     own = conversion.cadence_months
     if own is None:

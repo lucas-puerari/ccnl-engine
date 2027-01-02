@@ -8,7 +8,7 @@
 | **Codice CNEL** | H124 |
 | **Ultimo rinnovo** | 7 luglio 2022 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 2 su 36 |
+| **Clausole con risposta** | 2 su 37 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -91,9 +91,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 3 c. 3 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | non ancora calcolata |
     | Minimo tabellare | Art. 60; Allegato B | calcolata, lettura da confermare |
 
-??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
+??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Scatti di anzianità | Art. 23 cc. 2–3 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 23; Allegato E [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata, lettura da confermare |
 
 ??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"

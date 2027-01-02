@@ -373,4 +373,40 @@ def test_a_missing_fact_of_the_day_names_what_to_supply(
     assert raised.value.detail == (
         f"the CCNL diaria depends on {what}, and the event does not state it"
     )
+
+
+@pytest.mark.parametrize(
+    ("rules", "event", "fact", "field"),
+    [
+        (
+            CcnlTravelAllowance(quotas=_in_kind_quotas()),
+            _event(),
+            "whether board and lodging are in kind",
+            "board_in_kind",
+        ),
+        (
+            CcnlTravelAllowance(quotas=_in_kind_quotas()),
+            _event(board_in_kind=True),
+            "the hours away of each day",
+            "hours_away",
+        ),
+        (
+            CcnlTravelAllowance(overnight=_series("30"), quotas=_quotas()),
+            _event(),
+            "whether the day has an overnight stay away",
+            "overnight",
+        ),
+    ],
+)
+def test_a_missing_fact_is_said_in_words_and_as_a_field(
+    rules: CcnlTravelAllowance,
+    event: TravelAllowanceEvent,
+    fact: str,
+    field: str,
+) -> None:
+    """The caller reads what the diaria depends on and the field to pass."""
+    with pytest.raises(MissingRuleError) as raised:
+        fixed_amount(event, rules, _RULESET)
+
+    assert f"depends on {fact}, and the event" in str(raised.value)
     assert raised.value.remediation == f"Pass TravelAllowanceEvent.{field}."

@@ -52,6 +52,8 @@ Usa questo namespace per i dati oltre al percorso comune della radice: campi opz
 
 ::: italian_payroll_engine.inputs.PaidHolidayDays
 
+::: italian_payroll_engine.inputs.AnnualAttendance
+
 ::: italian_payroll_engine.inputs.SecondLevelAgreement
 
 ::: italian_payroll_engine.inputs.SecondLevelElement

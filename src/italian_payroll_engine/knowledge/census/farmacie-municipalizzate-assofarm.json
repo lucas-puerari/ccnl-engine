@@ -321,6 +321,23 @@
       "remediation": "Configure and compute 15% monthly on-call, 10% extended opening and 15% above 44 weekly hours; collect exact CCNL tests."
     },
     {
+      "id": "seniority_january_biennia",
+      "institute": "seniority",
+      "variant": "january_biennia",
+      "source": {
+        "document_id": "assofarm-it-wp-content-uploads-2024-12-ccnl2022-2024-signedcorrect-pdf",
+        "section": "Art. 23 cc. 2–3"
+      },
+      "discriminant": "january_biennia",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-municipalizzate-assofarm.json#parameters.seniority_increments.january_cycle",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_assofarm_art_23[2025-17-2026-1-6.63]"
+      ],
+      "remediation": "Use the worker’s actual preserved balance for pre-2013 service or a promotion; Art. 23 timing is unchanged by the 2027–29 annex."
+    },
+    {
       "id": "seniority_level_scatti",
       "institute": "seniority",
       "variant": "level_scatti",

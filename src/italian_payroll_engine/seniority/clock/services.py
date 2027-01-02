@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.payment_day.rules import service_pay_date
 from italian_payroll_engine.pension_fund.conversion.services import (
+    kept_cycle_months,
     kept_seniority_months,
     seniority_conversion,
 )
@@ -167,12 +168,41 @@ def service_clocks(
             rules, level_code, fact, worker_category, service_on, request
         )
         return months, clock, award
-    credited = credited_increment_months(months, rules, request) or 0
+    step_months: int | None = months
+    if timing in {"half_month", "maturation_day"}:
+        step_months = seniority_months_at(
+            fact, service_on, timing, ended_on=getattr(period, "ended_on", None)
+        )
+    credited = credited_increment_months(step_months, rules, request) or 0
     clock = max(0, credited + (fact.step_months_adjustment or 0))
-    if rules.effective_from == "next_january":
-        clock = next_january_months(fact, pay, clock)
+    clock = _january_clock(
+        rules, fact, pay, clock, request, converted=converted is not None
+    )
     reset, award = legacy_promotion_clocks(
         rules, level_code, fact, hired, pay, timing, months
     )
     clock = clock if reset is None else reset
     return months, clock, award if fact.earned is not None else None
+
+
+def _january_clock(
+    rules: SeniorityIncrements,
+    fact: SeniorityFact,
+    pay: date,
+    clock: int,
+    request: PeriodCalculationRequest,
+    *,
+    converted: bool,
+) -> int:
+    """Apply the January payday condition to the increment clock alone.
+
+    Returns:
+        Eligible service at the January boundary or at the fund election.
+    """
+    if rules.effective_from != "next_january":
+        return clock
+    if converted and rules.january_cycle is not None:
+        return kept_cycle_months(request, rules)
+    return next_january_months(
+        fact, pay, clock, cycle=rules.january_cycle, cadence_months=rules.cadence_months
+    )

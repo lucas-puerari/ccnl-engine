@@ -10,7 +10,7 @@
 | **Lavoratori** | circa 2.133 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 5 su 121 |
+| **Clausole con risposta** | 5 su 122 |
 
 [← Scheda del contratto](../consorzi-agrari-assocap.md)
 

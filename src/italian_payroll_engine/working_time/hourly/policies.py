@@ -117,6 +117,7 @@ class HourlyTerms:
         holiday_paid: Whether the month pays a holiday quota of its own.
         absences: The unpaid absences of the run without the caller's rate.
         schedule_covered: A short employment span earns the full monthly pay.
+        turn_hours_share: Hours share of a worked day for prorated turn allowances.
     """
 
     ccnl: CCNL | None = None
@@ -145,6 +146,7 @@ class HourlyTerms:
     holiday_paid: bool = False
     absences: tuple[AbsenceEvent, ...] = ()
     schedule_covered: bool = False
+    turn_hours_share: Decimal = Decimal(1)
 
     @property
     def supplements(self) -> TimeSupplements | None:
@@ -265,8 +267,13 @@ class HourlyTerms:
         named = method or level_method(self.level, supplements.hourly_base_method)
         left_out = supplements.hourly_base_excluded if excluded is None else excluded
         elements = supplements.hourly_base_elements
+        codes = supplements.hourly_base_allowances if method is None else None
         parts_of_base = with_hourly_rates(
-            components(chain, named, left_out), chain, elements.by_hour, day, divisor
+            components(chain, named, left_out, allowances=codes),
+            chain,
+            elements.by_hour,
+            day,
+            divisor,
         )
         personal = individual(chain)
         state = "none"

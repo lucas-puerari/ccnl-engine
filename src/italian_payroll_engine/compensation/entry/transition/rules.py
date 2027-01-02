@@ -82,7 +82,9 @@ def require_preserved_seniority(
     Raises:
         InvalidInputError: If prior-level step amounts cannot be preserved.
     """
-    if _repriced_at_once(ccnl):
+    if ccnl.parameters.seniority_increments.maximum_count == 0 or _repriced_at_once(
+        ccnl
+    ):
         return
     if (
         level.transition_to is not None

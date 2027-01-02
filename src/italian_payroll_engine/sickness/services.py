@@ -49,6 +49,7 @@ from italian_payroll_engine.sickness.indemnity.services import (
 from italian_payroll_engine.sickness.models import SicknessHistory
 from italian_payroll_engine.sickness.notice.rules import notice_due
 from italian_payroll_engine.sickness.owed.rules import pay_share
+from italian_payroll_engine.sickness.pay.therapy.rules import therapy_monthly_pay
 from italian_payroll_engine.sickness.seasonal.rules import paid_by_inps
 from italian_payroll_engine.sickness.short.rules import applied_rules
 from italian_payroll_engine.sickness.term.pattern.rules import with_days_off
@@ -243,6 +244,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         rules=rules,
         quota=with_equivalent_weeks(quota, ctx, employed),
         chain=ctx.regular_chain,
+        therapy_monthly_pay=therapy_monthly_pay(ctx, ccnl_rules),
         rule=f"{_name(ccnl)}:{rule_path}",
         rule_version=(
             str(competence.year) if ccnl.ruleset is None else ccnl.ruleset.version

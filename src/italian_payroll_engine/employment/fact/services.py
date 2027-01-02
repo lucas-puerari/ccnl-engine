@@ -27,6 +27,7 @@ from italian_payroll_engine.absence.named.rules import leave_seniority_issue
 from italian_payroll_engine.agreement.cohort.rules import cohort_issue
 from italian_payroll_engine.apprenticeship.completion.rules import benefit_hire_issue
 from italian_payroll_engine.apprenticeship.valuation.rules import valuation_issue
+from italian_payroll_engine.compensation.attendance.services import attendance_issue
 from italian_payroll_engine.compensation.duties.services import duties_issues
 from italian_payroll_engine.compensation.entry.step.rules import (
     chain_entry,
@@ -281,6 +282,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         *piecework_issues(ctx),
         supplementary_average_issue(ctx),
         *presence_issues(ctx),
+        *attendance_issue(ctx),
         provincial_issue(ctx),
         provincial_wage_issue(ctx),
         premium_issue(ctx),

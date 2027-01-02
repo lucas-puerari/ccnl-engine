@@ -55,6 +55,10 @@ from italian_payroll_engine.sickness.pay.segment.rules import (
     _without_accessory,
 )
 from italian_payroll_engine.sickness.pay.site_allowance.rules import site_allowance_pay
+from italian_payroll_engine.sickness.pay.therapy.rules import (
+    alternate_basis_days,
+    therapy_target,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -170,7 +174,11 @@ def episode_pay(
     if rules is None or quota is None or chain is None:
         return None
     recognised = recognised_share(rules, episode)
-    segments = classify_days(episode, span, terms.history, rules)
+    therapy = terms.therapy_monthly_pay
+    therapy_days = alternate_basis_days(therapy, episode)
+    segments = classify_days(
+        episode, span, terms.history, rules, alternate_basis_days=therapy_days
+    )
     excluded = rules.ccnl.apprentices_excluded and terms.apprentice
     units = within_month(
         segment_units(segments, quota, unpaid=excluded),
@@ -203,10 +211,18 @@ def episode_pay(
     )
     historical = historical_gross(episode, terms)
     parts = zip(segments, units, bases, ordinary, adjustments, strict=True)
-    for segment, unit, usual, base, adjustment in parts:
+    for segment, unit, usual, base, deduction_adjustment in parts:
+        fraction = unit / quota.divisor
+        target, adjustment = therapy_target(
+            therapy,
+            therapy_days,
+            segment.first,
+            fraction,
+            (comparator_amount(base, historical, fraction), deduction_adjustment),
+        )
         paid = _segment_pay(
             segment,
-            comparator_amount(base, historical, unit / quota.divisor),
+            target,
             (recognised, terms),
             excluded=excluded or not (unit or base or adjustment),
             inps_base=inps_base,

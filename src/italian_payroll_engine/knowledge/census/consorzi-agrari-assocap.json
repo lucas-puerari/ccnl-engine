@@ -1051,6 +1051,23 @@
       "remediation": "Bundle loyalty_premium models 25th anniversary and early exit; collected early-exit tests do not prove 25th anniversary or full pay basis; add test."
     },
     {
+      "id": "seniority_first_fortnight",
+      "institute": "seniority",
+      "variant": "first_fortnight",
+      "source": {
+        "document_id": "ccnl-consorzi-agrari-2024-2027",
+        "section": "Art. 34"
+      },
+      "discriminant": "first_fortnight",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/consorzi-agrari-assocap.json#parameters.seniority_increments.step_start",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_consorzi_art_34[2024-15-26.60-53.20]"
+      ],
+      "remediation": "Confirm partial accrual in the rare month where the worker leaves after the 15th."
+    },
+    {
       "id": "seniority_increments_biennial_five",
       "institute": "seniority_increments",
       "variant": "biennial_five",

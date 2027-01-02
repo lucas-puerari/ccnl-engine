@@ -1250,10 +1250,10 @@
     {
       "id": "seniority",
       "variant": "sugar_category",
-      "clause": "Saccarifero 17",
+      "clause": "Saccarifero 17 (sostituisce Art. 46)",
       "text": 1,
       "page": 85,
-      "quote": "Impiegati: dal mese",
+      "quote": "Impiegati: dal mese in cui si compie il biennio.",
       "requirement_ids": [
         "seniority_sugar_category"
       ]

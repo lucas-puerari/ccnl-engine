@@ -112,7 +112,9 @@ def _top_up_days(
     Returns:
         Days within the run's span that remain under the cap.
     """
-    if rules is None or event.topped_up_days_before is None or event.prolonged:
+    if rules is None or event.prolonged:
+        return []
+    if rules.requires_history and event.topped_up_days_before is None:
         return []
     if rules.only_standard_rate and event.single_parent:
         return []
@@ -121,9 +123,12 @@ def _top_up_days(
         for day, rate in days.rates.items()
         if day <= span[1] and rules.covers(day, rate, standard_rate)
     ]
-    counted = enumerate(eligible, start=event.topped_up_days_before)
+    counted = enumerate(eligible, start=event.topped_up_days_before or 0)
     return [
-        day for used, day in counted if used < rules.max_days_on(day) and day >= span[0]
+        day
+        for used, day in counted
+        if day >= span[0]
+        and ((limit := rules.max_days_on(day)) is None or used < limit)
     ]
 
 
@@ -178,7 +183,7 @@ def _handle_parental_leave(
     )
     sixth_days, missing_sixth_end = sixth_month_days(event, in_span, sixth)
     counted = event.topped_up_days_before is not None or event.prolonged is True
-    missing_counter = rules is not None and not counted
+    missing_counter = rules is not None and rules.requires_history and not counted
     eligible = _top_up_days(event, days, span, rules, rates.indemnity_rate)
     integration = top_up_integration(eligible, days.rates, daily, rules, terms.pay)
     integration += sixth_month_integration(

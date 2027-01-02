@@ -61,6 +61,7 @@ from italian_payroll_engine.period.context.agreement.week.services import (
     with_worker_week,
 )
 from italian_payroll_engine.period.context.agreement.worker.rules import with_worker_pay
+from italian_payroll_engine.seniority.maturation.rules import with_legacy_cycle
 from italian_payroll_engine.sickness.counting.rules import with_window_counting
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.variant import rules as sickness_variant
@@ -70,6 +71,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL, TaxSector
     from italian_payroll_engine.capability.registry.models import CapabilityCatalog
     from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.decision.models import CalculationDecision
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.period.ports import KnowledgeRepository
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -124,6 +126,7 @@ class RunContract:
     territorial_unpriced: tuple[str, ...] = ()
     option_unstated: tuple[tuple[str, str], ...] = ()
     by_category: tuple[tuple[WorkerCategory, CCNL], ...] = ()
+    individual_decisions: tuple[CalculationDecision, ...] | None = None
 
 
 def _category(ccnl: CCNL, request: PeriodCalculationRequest) -> WorkerCategory | None:
@@ -234,7 +237,10 @@ def load_contract(
         () if family is None else repo.load_territorial_tables(family),
         _category(ccnl, request),
     )
-    ccnl = category_step(elements.ccnl, _category(ccnl, request), request.contract_type)
+    ccnl = with_legacy_cycle(
+        category_step(elements.ccnl, _category(ccnl, request), request.contract_type),
+        request.employer.legacy_section_applicable,
+    )
     ccnl = select_solidarity_fund(ccnl, tctx.competence)
     activity = cigo_activity(ccnl, request.employer.activity)
     ccnl = outside_cigo(ccnl, activity)
@@ -310,6 +316,7 @@ def load_contract(
         elements.territorial_gap,
         elements.territorial_unpriced,
         elements.option_unstated,
+        individual_decisions=elements.individual_decisions,
     )
 
 

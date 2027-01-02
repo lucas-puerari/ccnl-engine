@@ -121,3 +121,17 @@ def test_the_day_of_the_platform_is_a_date() -> None:
             headcount=Headcount(5),
             platform_presented_on="2026-02-10",  # type: ignore[arg-type]
         )
+
+
+@pytest.mark.parametrize("beds", [0, True, "120"])
+def test_licensed_beds_are_a_positive_count_when_stated(beds: object) -> None:
+    """One bed is the smallest establishment; None leaves the size unknown."""
+    assert EmployerProfile(headcount=Headcount(5)).licensed_beds is None
+    assert EmployerProfile(headcount=Headcount(5), licensed_beds=1).licensed_beds == 1
+    with pytest.raises(InvalidInputError) as error:
+        EmployerProfile(headcount=Headcount(5), licensed_beds=beds)  # type: ignore[arg-type]
+    assert str(error.value).startswith(
+        "EmployerProfile.licensed_beds must be an int >= 1; got "
+    )
+    assert error.value.field == "EmployerProfile.licensed_beds"
+    assert error.value.feature == "employer"

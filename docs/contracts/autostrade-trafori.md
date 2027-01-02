@@ -8,7 +8,7 @@
 | **Codice CNEL** | I192 |
 | **Ultimo rinnovo** | 1° gennaio 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 77 |
+| **Clausole con risposta** | 9 su 78 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -101,9 +101,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Tabella I.D.R. 2021 | calcolata, lettura da confermare |
     | Minimo tabellare | Tabella minimi | calcolata, lettura da confermare |
 
-??? note "Scatti e premi di anzianità: 2 clausole, 0 calcolate"
+??? note "Scatti e premi di anzianità: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Scatti di anzianità | Art. 36 cc. 2–3 | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 64 c. 10 | non ancora calcolata |
     | Scatti di anzianità | Art. 76 c. 5 | non ancora calcolata |
 

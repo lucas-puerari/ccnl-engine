@@ -72,6 +72,8 @@ class SicknessTerms:
             sickness rule.
         quota: Daily quota of the CCNL; ``None`` without an absence rule.
         chain: Pay chain of a fully employed month the quota divides.
+        therapy_monthly_pay: Monthly components of the target on certified
+            therapy dates, when those dates use the contractual hourly quota.
         rule: Identifier of the CCNL sickness rule.
         rule_version: Version of the CCNL ruleset.
         source: Location of the CCNL sickness rule, if recorded.
@@ -128,6 +130,7 @@ class SicknessTerms:
     rules: SickPayRules | None = None
     quota: DailyQuota | None = None
     chain: MonthlyPayChain | None = None
+    therapy_monthly_pay: Decimal | None = None
     rule: str = "work_rules.sickness_rules"
     rule_version: str = "bundle"
     source: SourceLocation | None = None

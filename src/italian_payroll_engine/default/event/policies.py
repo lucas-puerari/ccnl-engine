@@ -72,6 +72,9 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     "HolidayWorkEvent.regular": absence_is_fact(OCCASIONAL),
     "HolidayWorkEvent.third_shift_week": third_shift_week("holiday_work"),
     "HolidayWorkEvent.hours": absence_is_fact(_SUPPLEMENT_HOURS),
+    "HolidayWorkEvent.unrested_hours": absence_is_fact(
+        "no earlier holiday hours reported for cash settlement after the rest deadline"
+    ),
     "HolidayWorkEvent.shifts": absence_is_fact(_TURNS),
     "ShiftWorkEvent.shifts": absence_is_fact(_TURNS),
     "ShiftWorkEvent.regular": absence_is_fact("regular work, as a rota makes it"),

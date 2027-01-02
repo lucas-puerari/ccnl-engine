@@ -79,7 +79,9 @@ class Employment(EntrustedWork, WithheldSums):
     Attributes:
         ccnl_id: CCNL slug or CNEL code; ambiguous or unknown ids raise
             :class:`~italian_payroll_engine.errors.UnknownCcnlError` at the run.
-        level_code: Contractual level code, e.g. ``"C3"``.
+        level_code: Contractual level code, e.g. ``"C3"``. For an agreement
+            with a sourced entry profile, ``"profile:<code>"`` selects the grade
+            for a certified initial job, rather than a worker's later grade.
         contract_type: Permanent, fixed term or apprentice; determines NASpI
             surcharge and the art. 13 TUIR deduction minimum.
         category: Worker category, accepting string values. ``None`` uses the

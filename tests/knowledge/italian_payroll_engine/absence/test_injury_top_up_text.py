@@ -162,11 +162,13 @@ def test_edilizia() -> None:
 
 @pytest.mark.census("farmacie-municipalizzate-assofarm")
 def test_farmacie() -> None:
-    """2,109.97 / 26 = 81.153: 3 days 243.46; 5 days 405.76 - 341.50 = 64.26.
+    """Level 1 earns 12/24 of 25.31 in January 2026: 12.66.
 
-    INAIL's six calendar days: 292.71 x 14 / 12 = 341.50.
+    Three waiting days: 243.46 base + 1.46 step = 244.92. Five insured
+    workdays: 405.76 + 2.43 = 408.19. INAIL pays six calendar days:
+    2122.63 / 173 x 40 / 6 x 0.60 x 6 x 14/12 = 343.55; top-up 64.64.
     """
-    assert _injury(_FARMACIE) == ("243.46", "341.50", "64.26", "yes")
+    assert _injury(_FARMACIE) == ("244.92", "343.55", "64.64", "yes")
 
 
 @pytest.mark.census("cinema-audiovisivi-industria")
@@ -424,8 +426,9 @@ def test_the_law_alone_in_the_probation(ccnl_id: str, waiting: str) -> None:
         # Over six years, 13 days at three quarters give 957.98, below INAIL.
         # The full band, 2,124.75 a month: 687.78 less 644.79 = 42.99.
         (_EDILIZIA, _SEVEN_YEARS, date(2026, 7, 28), "42.99"),
-        # 1 to 9 July: 8 days of 26ths, 649.22 less 548.84 x 14 / 12.
-        (_FARMACIE, _HIRED, date(2026, 7, 28), "8.91"),
+        # 1 to 9 July: 8 days of 26ths, 649.22 base + 3.90 step;
+        # less 9 INAIL days: 552.129 x 14 / 12 = 644.15.
+        (_FARMACIE, _HIRED, date(2026, 7, 28), "8.97"),
     ],
 )
 def test_the_full_pay_ends_after_six_months(

@@ -807,6 +807,23 @@
       "remediation": "Implement 60%/70% tenure conversion at >80 monthly hours for seniority increments; collect a scenario."
     },
     {
+      "id": "seniority_remaining_days",
+      "institute": "seniority",
+      "variant": "remaining_days",
+      "source": {
+        "document_id": "autostrade-2024-07-05",
+        "section": "Art. 36 cc. 2–3"
+      },
+      "discriminant": "remaining_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#parameters.seniority_increments.step_start",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_autostrade_art_36[15-24.17]"
+      ],
+      "remediation": "Calendar days proxy for giorni lavorati; validate actual-work counting for non-standard schedules."
+    },
+    {
       "id": "seniority_tenth_year_same_level_early",
       "institute": "seniority",
       "variant": "tenth_year_same_level_early",

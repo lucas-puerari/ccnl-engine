@@ -4439,7 +4439,118 @@
           "quote": "3A | 145 | 1.561,62"
         }
       }
-    ]
+    ],
+    "seniority_increments_by_subsector": {
+      "saccarifero": {
+        "cadence_months": 24,
+        "maximum_count": 5,
+        "amount_by_level": {
+          "6": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "22.35"
+              }
+            ]
+          },
+          "5": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "24.59"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "26.83"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "29.06"
+              }
+            ]
+          },
+          "3A": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "32.42"
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "36.89"
+              }
+            ]
+          },
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "44.71"
+              }
+            ]
+          },
+          "1A": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "51.42"
+              }
+            ]
+          }
+        },
+        "apprentice_amount": {
+          "periods": [
+            {
+              "valid_from": "2023-12-01",
+              "valid_until": null,
+              "value": "0.00"
+            }
+          ]
+        },
+        "step_start": {
+          "by_category": {
+            "impiegato": "same_month",
+            "operaio": "maturation_day"
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-cooperative-2020-12-02",
+              "title": "CCNL 2 dicembre 2020, testo 2019-2023",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+              "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a"
+            },
+            "page": "85",
+            "section": "Saccarifero 17 (sostituisce Art. 46)",
+            "quote": "Impiegati: dal mese in cui si compie il biennio."
+          },
+          "transformation": "Decorrenza is a separate heading after the 1980 grandfathering paragraphs. The annex replaces the general seniority article. Workers take the calendar-day fraction of the new step from maturation. Unknown categories keep the general payment month."
+        }
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -4630,7 +4741,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
-    "source_hash": "6f7de82ccea20d768a8bb926b290d4bad5074f2529711afc9275613e353e8fb3",
+    "source_hash": "784dd3acc4cab7f1181cedaf23aa45d0b43f5fe0a95fbf1eb3f3f1aafbfbb4c2",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

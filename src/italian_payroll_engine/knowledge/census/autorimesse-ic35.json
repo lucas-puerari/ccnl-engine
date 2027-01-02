@@ -972,6 +972,23 @@
       "remediation": "Collect an autorimesse-ic35 pytest node exercising seniority/biennial_levels against the quoted Art. 42 value and all applicable boundaries; the bundle path parameters.seniority_increments alone is not test proof."
     },
     {
+      "id": "seniority_remaining_days",
+      "institute": "seniority",
+      "variant": "remaining_days",
+      "source": {
+        "document_id": "ccnl-aniasa-2022-12-15",
+        "section": "Art. 42"
+      },
+      "discriminant": "remaining_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autorimesse-ic35.json#parameters.seniority_increments.step_start",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_autorimesse_art_42[15-33.10]"
+      ],
+      "remediation": "Cross-check the separately cited 9 December 2025 accord PDF against the coordinated 2025–27 Art. 42."
+    },
+    {
       "id": "shift_work_garages",
       "institute": "shift_work",
       "variant": "garages",

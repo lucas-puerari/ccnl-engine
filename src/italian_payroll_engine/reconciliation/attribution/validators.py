@@ -135,6 +135,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     "notice_indemnity_item": frozenset({"termination_notice"}),
     "fixed_term_indemnity_item": frozenset({"termination_notice"}),
     "resignation_indemnity_item": frozenset({"termination_notice"}),
+    "death_month_balance_item": frozenset({"termination_notice"}),
     "ownership_change_indemnity_item": frozenset({"termination_notice"}),
 }
 

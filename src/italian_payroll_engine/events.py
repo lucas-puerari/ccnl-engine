@@ -77,6 +77,7 @@ from italian_payroll_engine.sickness.base.inputs import (
 )
 from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.variable_pay.travel.inputs import DocumentedRefund
+from italian_payroll_engine.working_time.travel.quota.models import FuelMileage
 
 __all__ = [
     "AbsenceEvent",
@@ -94,6 +95,7 @@ __all__ = [
     "ExtraordinaryLeaveEvent",
     "FlexibilityWeekEvent",
     "FringeEvent",
+    "FuelMileage",
     "GenderViolenceLeaveEvent",
     "HardshipWorkEvent",
     "HolidayWorkEvent",

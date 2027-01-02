@@ -18,7 +18,11 @@ from italian_payroll_engine.employment.fact.inputs import (
     WorkPattern,
 )
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.events import (
+    HolidayWorkEvent,
+    NightShiftEvent,
+    OvertimeEvent,
+)
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
@@ -28,6 +32,7 @@ from italian_payroll_engine.working_time.hourly.services import (
     hourly_terms,
 )
 from italian_payroll_engine.working_time.inputs import OvertimeKind
+from italian_payroll_engine.working_time.supplement.policies import resolve_supplement
 from tests.unit.italian_payroll_engine.working_time.category.builders import (
     SUNDAY,
     TERME,
@@ -187,6 +192,43 @@ def test_hourly_share_needs_both_weekly_hours(
 
     assert terms.part_time is part_time
     assert terms.day_share == day_share
+    assert terms.turn_hours_share == _D(1)
+
+
+@pytest.mark.parametrize(
+    ("hours", "share", "higher", "lower"),
+    [
+        ((3, 3, 3, 3, 3, 3, 0), "0.5", "8.91", "4.46"),
+        ((6, 6, 6, 0, 0, 0, 0), "1", "17.82", "8.91"),
+        ((4, 4, 4, 0, 0, 0, 0), "0.6666666666666666666666666666", "11.88", "5.94"),
+    ],
+    ids=["horizontal", "vertical", "mixed"],
+)
+def test_only_the_hours_per_worked_day_scale_hospital_turns(
+    hours: tuple[int, ...], share: str, higher: str, lower: str
+) -> None:
+    """The two Art. 61(b) turn rates scale; 3 night hours still pay 8.22."""
+    ctx = _build(
+        replace(
+            context("sanita-privata-aiop-aris", "D").request,
+            weekly_hours=WeeklyHours(_D(sum(hours))),
+            full_time_weekly_hours=WeeklyHours(_D(36)),
+            full_time_week_days=6,
+            work_pattern=WorkPattern(tuple(map(_D, hours))),
+        )
+    )
+    terms = hourly_terms(ctx)
+    assert terms.turn_hours_share == _D(share)
+    holiday = date(2026, 4, 6)
+    over = HolidayWorkEvent(holiday, hours=_D(3), shifts=1, service="over_half_shift")
+    half = HolidayWorkEvent(
+        holiday, hours=_D(2), shifts=1, service="half_shift_or_less"
+    )
+    assert resolve_supplement(over, terms).amount == _D(higher)
+    assert resolve_supplement(half, terms).amount == _D(lower)
+    assert resolve_supplement(
+        NightShiftEvent(holiday, hours=_D(3)), terms
+    ).amount == _D("8.22")
 
 
 def test_hourly_shares_follow_the_date_the_weekly_hours_change() -> None:

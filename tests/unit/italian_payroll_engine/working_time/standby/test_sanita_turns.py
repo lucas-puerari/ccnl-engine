@@ -3,6 +3,8 @@
 = 43.38 + 11.93 + 65.76 = EUR 121.07 for one hand-computed month.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -70,6 +72,24 @@ def test_rates_begin_day_after_signing() -> None:
     )
     night_pay = night.rate.value_at(date(2020, 10, 9)) * Decimal(8)
     assert (standby_pay, night_pay) == (Decimal("21.69"), Decimal("21.92"))
+
+
+@pytest.mark.parametrize(
+    ("hours", "expected"), [(4, "3.98"), (6, "5.96"), (11, "10.94"), (12, "10.85")]
+)
+def test_art_22_share_precedes_rounding_on_both_turn_bands(
+    hours: int, expected: str
+) -> None:
+    """Apply ½ to the unrounded Art. 60 amount, including the short-turn 10%."""
+    work = load_ccnl("sanita-privata-aiop-aris").work_rules
+    assert work is not None
+    assert work.standby_rules is not None
+    event = StandbyEvent(date(2026, 3, 10), StandbyKind.HOURS, Decimal(hours))
+    rate, pay = _turn_pay(
+        event, work.standby_rules, "sanita", hours_share=Decimal("0.5")
+    )
+    assert rate == Decimal("1.8075")
+    assert pay == Decimal(expected)
 
 
 @pytest.mark.parametrize("missing", ["bands", "call_fee"])

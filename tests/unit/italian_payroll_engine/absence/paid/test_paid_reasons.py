@@ -68,13 +68,26 @@ def test_the_shares_increase_in_date() -> None:
     ids=["categories", "days"],
 )
 def test_the_limits_are_of_the_shares(limits: dict[str, object]) -> None:
-    """An unpaid leave has no share to limit; a paid one takes them."""
+    """Categories require shares; days also bound leave with suspended accrual."""
     data = {**_paid()[0].model_dump(), **limits}
     assert AbsenceReason.model_validate(data).shares
 
     unpaid = {**data, "shares": (), "suspends_accrual": True}
-    with pytest.raises(ValidationError, match="for a reason with shares"):
-        AbsenceReason.model_validate(unpaid)
+    if "categories" in limits:
+        with pytest.raises(ValidationError, match="for a reason with shares"):
+            AbsenceReason.model_validate(unpaid)
+    else:
+        bounded = AbsenceReason.model_validate(unpaid)
+        assert bounded.suspends_accrual
+        assert bounded.longest_days == 1
+        with pytest.raises(
+            ValidationError, match="requires paid leave or suspended accrual"
+        ):
+            AbsenceReason.model_validate({
+                **unpaid,
+                "suspends_accrual": False,
+                "hourly_base": True,
+            })
 
 
 @pytest.mark.parametrize(

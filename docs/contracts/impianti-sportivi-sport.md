@@ -8,7 +8,7 @@
 | **Codice CNEL** | H077 |
 | **Ultimo rinnovo** | 12 gennaio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 127 |
+| **Clausole con risposta** | 12 su 128 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -82,6 +82,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Tabella A | non ancora calcolata |
     | Minimo tabellare | Tabella B | calcolata, lettura da confermare |
     | Minimo tabellare | Tabella C | calcolata, lettura da confermare |
+
+??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Scatti di anzianità | Sfera di applicazione; Art. 116(b) [↗](https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf) | calcolata, lettura da confermare |
 
 ??? note "Inquadramento e apprendistato: 17 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |

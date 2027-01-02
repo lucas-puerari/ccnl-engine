@@ -113,9 +113,12 @@ def test_the_employer_regime_selects_the_notice(
         ("ordinary_regime", "B1", 2025, 90, "2440.06", "0"),
         ("ordinary_regime", "B1", 2015, 180, "2440.06", "73.95"),
         ("ccnl_2016_regime", "C1", 2025, 30, "2059.93", "0"),
-        ("ccnl_2016_regime", "C1", 2022, 60, "2059.93", "20.92"),
+        # The 10 July 2016 notice variant uses the ordinary January cycle:
+        # January 2024 awards 24/36 of 20.92, rounded to 13.95.
+        ("ccnl_2016_regime", "C1", 2022, 60, "2059.93", "13.95"),
         ("ccnl_2016_regime", "C1", 2015, 90, "2059.93", "62.76"),
-        ("ccnl_2016_regime", "C1", 2010, 120, "2059.93", "104.60"),
+        # 168/36 x 20.92 = 97.63, still the January 2024 award in 2026.
+        ("ccnl_2016_regime", "C1", 2010, 120, "2059.93", "97.63"),
     ],
     ids=[
         "lower-30",

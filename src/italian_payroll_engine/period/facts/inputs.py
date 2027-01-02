@@ -8,10 +8,12 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.collection.validators import items_of_type, tuple_of
+from italian_payroll_engine.compensation.attendance.models import AnnualAttendance
 from italian_payroll_engine.compensation.home_work.inputs import HomeWorkFacts
 from italian_payroll_engine.compensation.presence.inputs import (
     validate_duty_days,
     validate_presence_days,
+    validate_qualifying_days,
 )
 from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
 from italian_payroll_engine.event.facade import WORK_EVENT_TYPES
@@ -24,6 +26,7 @@ from italian_payroll_engine.validators import (
     reject,
     require_date,
     require_decimal,
+    require_instance,
     require_instances,
     require_int,
     require_str,
@@ -31,6 +34,8 @@ from italian_payroll_engine.validators import (
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from italian_payroll_engine.event.facade import WorkEvent
 
 
@@ -163,6 +168,11 @@ class PeriodFacts:
             means not supplied.
         cash_duty_days: Employer-certified pairs of cash-desk hours and scheduled
             hours for each qualifying day. ``None`` means unknown; empty means none.
+        qualifying_presence_days: Certified days or day fractions per allowance
+            code. State zero when an applicable code has no qualifying days.
+            An omitted code is unknown, not ordinary attendance.
+        annual_attendance: Certified worked and protected day counts for the
+            annual award in its due pay month. ``None`` means unknown.
         weekly_rest_days: Days of weekly rest of the month, for a worker whose
             rest rotates: a holiday is compared with them, not with
             ``Employment.weekly_rest_day``.  Empty states no day of rest;
@@ -228,6 +238,8 @@ class PeriodFacts:
     site_presence_days: int | None = None
     allowance_eligible_days: int | None = None
     cash_duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None
+    qualifying_presence_days: Mapping[str, Decimal] | None = None
+    annual_attendance: AnnualAttendance | None = None
     holidays_as_permit: tuple[str, ...] = ()
     weekly_rest_days: frozenset[date] | None = None
     events: tuple[WorkEvent, ...] = ()
@@ -335,6 +347,14 @@ class PeriodFacts:
             eligible_days=self.allowance_eligible_days,
         )
         validate_duty_days(self.cash_duty_days, owner="PeriodFacts")
+        validate_qualifying_days(self.qualifying_presence_days, owner="PeriodFacts")
+        require_instance(
+            self.annual_attendance,
+            AnnualAttendance,
+            "PeriodFacts.annual_attendance",
+            feature="period_facts",
+            optional=True,
+        )
         most_of = {
             "meal_benefit_days": 31,
             "meal_voucher_count": 31,

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.validators import (
     parse_enum,
     require_bool,
@@ -219,6 +220,9 @@ class HolidayWorkEvent:
         regular: Whether the work is not occasional, which puts its pay in the
             TFR of a CCNL silent on it; ``None`` counts as occasional.
         third_shift_week: As :attr:`OvertimeEvent.third_shift_week`.
+        unrested_hours: Hours of earlier holiday work left without rest at the
+            contractual deadline. State only in the settlement month, with
+            the due date as ``event_date``; omit hours, shifts and premium.
     """
 
     event_date: date
@@ -230,13 +234,41 @@ class HolidayWorkEvent:
     service: str | None = None
     regular: bool | None = None
     third_shift_week: bool | None = None
+    unrested_hours: Decimal | None = None
+
+    def _check_rest_settlement(self) -> None:
+        """Reject mixed claims for the original work and the later payment.
+
+        Raises:
+            InvalidInputError: When the settlement hours accompany a work claim.
+        """
+        field = "HolidayWorkEvent.unrested_hours"
+        require_decimal(
+            self.unrested_hours,
+            field,
+            feature="holiday_work",
+            positive=True,
+            maximum=_HOURS_IN_A_MONTH,
+            optional=True,
+        )
+        if self.unrested_hours is not None and (
+            self.hours,
+            self.shifts,
+            self.supplement_amount,
+        ) != (None, None, None):
+            msg = (
+                "Report unrested hours in a separate settlement event, "
+                "without hours, shifts or supplement_amount"
+            )
+            raise InvalidInputError(msg, field=field, feature="holiday_work")
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "holiday_work"
+        self._check_rest_settlement()
         check_supplement(
             self.event_date,
             self.supplement_amount,
-            self.hours,
+            self.unrested_hours if self.hours is None else self.hours,
             "HolidayWorkEvent",
             feature,
             self.shifts,

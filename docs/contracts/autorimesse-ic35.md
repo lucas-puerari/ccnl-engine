@@ -8,7 +8,7 @@
 | **Codice CNEL** | IC35 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 16 su 99 |
+| **Clausole con risposta** | 16 su 100 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -98,10 +98,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 56 | non ancora calcolata |
     | Minimo tabellare | Art. 67 | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
+??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | Art. 42 | calcolata, lettura da confermare |
+    | Scatti di anzianità (2 clausole) | Art. 42 | calcolata, lettura da confermare |
 
 ??? note "Inquadramento e apprendistato: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |

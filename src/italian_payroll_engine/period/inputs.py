@@ -226,6 +226,8 @@ class PeriodInput:
             site_presence_days=facts.site_presence_days,
             allowance_eligible_days=facts.allowance_eligible_days,
             cash_duty_days=facts.cash_duty_days,
+            qualifying_presence_days=facts.qualifying_presence_days,
+            annual_attendance=facts.annual_attendance,
             holidays_as_permit=facts.holidays_as_permit,
             weekly_rest_days=facts.weekly_rest_days,
             meal_benefit_days=facts.meal_benefit_days,

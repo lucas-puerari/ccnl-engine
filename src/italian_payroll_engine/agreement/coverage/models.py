@@ -209,6 +209,8 @@ class CCNLWorkRules(BaseModel):
     ``paid_training`` the training outside the shift paid out of the working
     time; ``call_back`` the hours a sudden call after the working time adds;
     ``separate_work`` the premiums of the work apart from the normal hours;
+    ``death_month_balance`` sources the separate survivors' payment measured by
+    the ordinary monthly wages from the day after death through month-end.
     ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``fixed_term_probation`` the longest probation of a fixed term;
     ``study_permits`` the hours of the paid study permits (Commercio
@@ -291,6 +293,7 @@ class CCNLWorkRules(BaseModel):
     separate_work: SeparateWork | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
+    death_month_balance: RuleProvenance | None = None
     part_time_pay: PartTimePay | None = None
     fixed_term_probation: FixedTermProbation | None = None
     tfr_advance: TfrAdvanceRule | None = None
