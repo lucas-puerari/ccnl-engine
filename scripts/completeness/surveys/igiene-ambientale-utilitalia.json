@@ -64,8 +64,8 @@
       "id": "agency_work",
       "variant": "equal_treatment",
       "clause": "Art. 13 comma 4",
-      "text": 2,
-      "page": 49,
+      "text": 0,
+      "page": 39,
       "quote": "Il trattamento spettante al lavoratore somministrato durante la missione è quello previsto",
       "requirement_ids": [
         "agency_work_equal_treatment"
@@ -712,10 +712,10 @@
     {
       "id": "base_salary",
       "variant": "composition",
-      "clause": "Art. 27",
+      "clause": "Art. 27 c. 3",
       "text": 0,
       "page": 91,
-      "quote": "La retribuzione individuale mensile è costituita",
+      "quote": "3. La retribuzione individuale mensile è costituita dai seguenti elementi tassativi: a) la retribuzione base parametrale mensile; b) gli aumenti periodici di anzianità di cui all'art. 30; c) l'eventuale aumento di merito o superminimo, a carattere individuale; d) l'eventuale assegno ad personam.",
       "requirement_ids": [
         "base_salary_composition"
       ]
@@ -745,10 +745,10 @@
     {
       "id": "base_salary",
       "variant": "disability_reassignment_ad_personam",
-      "clause": "Art. 44 bis",
+      "clause": "Art. 44 bis c. 10",
       "text": 0,
       "page": 126,
-      "quote": "con la conservazione \"ad personam\"",
+      "quote": "10. Nel caso di accettazione il lavoratore sarà mantenuto in servizio ed inquadrato nel livello di competenza delle nuove mansioni attribuitegli, con la conservazione \"ad personam\" della differenza in cifra tra la retribuzione individuale percepita al momento dell'assegnazione del nuovo livello e la nuova retribuzione,",
       "requirement_ids": [
         "base_salary_disability_reassignment_ad_personam"
       ]
@@ -899,10 +899,10 @@
     {
       "id": "base_salary",
       "variant": "legacy_ad_personam",
-      "clause": "Art. 15",
+      "clause": "Art. 15, nota 7",
       "text": 0,
       "page": 67,
-      "quote": "della differenza tra le rispettive",
+      "quote": "con il contestuale riconoscimento ad personam, in cifra ssa non rivalutabile e non assorbibile salvo il caso del passaggio di livello di inquadramento, della differenza tra le rispettive retribuzioni base;",
       "requirement_ids": [
         "base_salary_legacy_ad_personam"
       ]
@@ -965,10 +965,10 @@
     {
       "id": "base_salary",
       "variant": "parametric_17_positions",
-      "clause": "Art. 15 comma 4",
-      "text": 2,
-      "page": 58,
-      "quote": "Alle 17 posizioni parametrali del sistema di classificazione del personale corrispondono",
+      "clause": "Art. 15 c. 4",
+      "text": 0,
+      "page": 48,
+      "quote": "Alle 17 posizioni parametrali del sistema",
       "requirement_ids": [
         "base_salary_parametric_17_positions"
       ]
@@ -1020,10 +1020,10 @@
     {
       "id": "base_salary",
       "variant": "wage_components",
-      "clause": "Art. 27 commi 2-4",
-      "text": 2,
-      "page": 94,
-      "quote": "La retribuzione globale mensile è costituita dai seguenti elementi tassativi:",
+      "clause": "Art. 27 c. 4",
+      "text": 0,
+      "page": 91,
+      "quote": "a) la retribuzione individuale mensile; b) l'indennità di funzione prevista per i Quadri; c) l'indennità integrativa di cui all'art. 32, punto 1, lett. D), per 12 mensilità; d) l'EDR di cui all'Accordo interconfederale 31 luglio 1992, pari a euro 10,33 per 13 mensilità.",
       "requirement_ids": [
         "base_salary_wage_components"
       ]
@@ -1263,8 +1263,8 @@
       "id": "company_supplement",
       "variant": "apprentice",
       "clause": "Art. 14 comma 9",
-      "text": 2,
-      "page": 51,
+      "text": 0,
+      "page": 42,
       "quote": "viene riconosciuto anche al lavoratore con",
       "requirement_ids": [
         "company_supplement_apprentice"
@@ -1274,8 +1274,8 @@
       "id": "company_supplement",
       "variant": "transfer_replacement",
       "clause": "Art. 6 comma 12",
-      "text": 2,
-      "page": 30,
+      "text": 0,
+      "page": 22,
       "quote": "i compensi e/o i trattamenti previsti dalla contrattazione di secondo livello a contenuto",
       "requirement_ids": [
         "company_supplement_transfer_replacement"
@@ -1417,8 +1417,8 @@
       "id": "expense_reimbursement",
       "variant": "cqc_renewal",
       "clause": "Art. 32 rimborsi D",
-      "text": 2,
-      "page": 106,
+      "text": 0,
+      "page": 107,
       "quote": "al dipendente è riconosciuto il rimborso delle spese di rinnovo",
       "requirement_ids": [
         "expense_reimbursement_cqc_renewal"
@@ -1428,8 +1428,8 @@
       "id": "expense_reimbursement",
       "variant": "licence_renewal",
       "clause": "Art. 32 rimborsi C",
-      "text": 2,
-      "page": 105,
+      "text": 0,
+      "page": 107,
       "quote": "sono rimborsate, previa presentazione di idonea",
       "requirement_ids": [
         "expense_reimbursement_licence_renewal"
@@ -1439,8 +1439,8 @@
       "id": "expense_reimbursement",
       "variant": "personal_car_aci",
       "clause": "Art. 32 rimborsi A",
-      "text": 2,
-      "page": 105,
+      "text": 0,
+      "page": 106,
       "quote": "ha diritto a un rimborso commisurato",
       "requirement_ids": [
         "expense_reimbursement_personal_car_aci"
@@ -1450,9 +1450,9 @@
       "id": "expense_reimbursement",
       "variant": "telework_abroad_return",
       "clause": "Art. 12 A",
-      "text": 2,
-      "page": 46,
-      "quote": "l’Azienda sarà tenuta a rimborsagli le spese",
+      "text": 0,
+      "page": 37,
+      "quote": "l'Azienda sarà tenuta a rimborsagli le spese",
       "requirement_ids": [
         "expense_reimbursement_telework_abroad_return"
       ]
@@ -1461,8 +1461,8 @@
       "id": "expense_reimbursement",
       "variant": "telework_equipment",
       "clause": "Art. 12 A",
-      "text": 2,
-      "page": 47,
+      "text": 0,
+      "page": 38,
       "quote": "provvede alla compensazione o",
       "requirement_ids": [
         "expense_reimbursement_telework_equipment"
@@ -1471,10 +1471,10 @@
     {
       "id": "expense_reimbursement",
       "variant": "transfer_rent_four_month_cap",
-      "clause": "Art. 34 A comma 4",
-      "text": 2,
-      "page": 108,
-      "quote": "fino a",
+      "clause": "Art. 34 A c. 4",
+      "text": 0,
+      "page": 110,
+      "quote": "indennizzo per anticipata risoluzione del contratto",
       "requirement_ids": [
         "expense_reimbursement_transfer_rent_four_month_cap"
       ]
@@ -1483,8 +1483,8 @@
       "id": "expense_reimbursement",
       "variant": "trip_meals_over_7_hours",
       "clause": "Art. 33 comma 4 a",
-      "text": 2,
-      "page": 106,
+      "text": 0,
+      "page": 109,
       "quote": "rimborso delle spese effettivamente sostenute per il vitto",
       "requirement_ids": [
         "expense_reimbursement_trip_meals_over_7_hours"
@@ -1581,10 +1581,10 @@
     {
       "id": "fourteenth_month",
       "variant": "all",
-      "clause": "Art. 31",
+      "clause": "Art. 31 B c. 1",
       "text": 0,
       "page": 101,
-      "quote": "pari alla retribuzione globale maturata dal lavoratore",
+      "quote": "una quattordicesima mensilità di importo pari alla retribuzione globale maturata dal lavoratore alla data di corresponsione, con esclusione dell'indennità integrativa mensile di cui all'art. 32, punto 1, lett. d) e dell'EDR di cui all'Accordo interconfederale 31 luglio 1992.",
       "requirement_ids": [
         "fourteenth_month_all"
       ]
@@ -1725,8 +1725,8 @@
       "id": "high_water_allowance",
       "variant": "venice_negotiated",
       "clause": "Art. 32 i",
-      "text": 2,
-      "page": 104,
+      "text": 0,
+      "page": 106,
       "quote": "Per la città di Venezia sarà concordata, in sede aziendale, una indennità",
       "requirement_ids": [
         "high_water_allowance_venice_negotiated"
@@ -1790,10 +1790,10 @@
     {
       "id": "integration_allowance",
       "variant": "monthly_50_euro_12",
-      "clause": "Art. 32 d",
-      "text": 2,
-      "page": 101,
-      "quote": "una indennità integrativa mensile di importo fisso pari a € 50,00",
+      "clause": "Art. 32 lett. d",
+      "text": 0,
+      "page": 103,
+      "quote": "È riconosciuta una indennità integrativa mensile di importo sso pari a € 50,00, da corrispondere per 12 mensilità",
       "requirement_ids": [
         "integration_allowance_monthly_50_euro_12"
       ]
@@ -1801,10 +1801,10 @@
     {
       "id": "integrative_allowance",
       "variant": "all",
-      "clause": "Art. 32",
+      "clause": "Art. 32 lett. d",
       "text": 0,
       "page": 103,
-      "quote": "pari a € 50,00",
+      "quote": "È riconosciuta una indennità integrativa mensile di importo sso pari a € 50,00, da corrispondere per 12 mensilità",
       "requirement_ids": [
         "integrative_allowance_all"
       ]
@@ -1868,7 +1868,7 @@
       "id": "leave_donation",
       "variant": "colleagues_families",
       "clause": "Art. 46 B",
-      "text": 2,
+      "text": 0,
       "page": 129,
       "quote": "viene consentita la cessione, a titolo gratuito, dei permessi compensativi",
       "requirement_ids": [
@@ -1912,9 +1912,9 @@
       "id": "legal_assistance",
       "variant": "job_related_proceedings",
       "clause": "Art. 66 comma 7",
-      "text": 2,
-      "page": 170,
-      "quote": "garantiscono l’assistenza legale nonché l’eventuale pagamento delle spese",
+      "text": 0,
+      "page": 168,
+      "quote": "garantiscono l'assistenza legale nonché l'eventuale pagamento delle spese",
       "requirement_ids": [
         "legal_assistance_job_related_proceedings"
       ]
@@ -1922,10 +1922,10 @@
     {
       "id": "legal_assistance",
       "variant": "quadro_proceedings",
-      "clause": "Art. 15 disciplina quadri comma 5",
-      "text": 2,
-      "page": 73,
-      "quote": "L’azienda garantisce l'assistenza legale nonché l'eventuale pagamento delle spese legali",
+      "clause": "Art. 15, Quadri, c. 5",
+      "text": 0,
+      "page": 63,
+      "quote": "L'azienda garantisce l'assistenza legale nonché l'eventuale pagamento delle spese legali",
       "requirement_ids": [
         "legal_assistance_quadro_proceedings"
       ]
@@ -1956,8 +1956,8 @@
       "id": "license_reimbursement",
       "variant": "asso_cqc_course_cost",
       "clause": "Appendice B Art. 32 rimborsi",
-      "text": 2,
-      "page": 200,
+      "text": 0,
+      "page": 196,
       "quote": "rimborserà al dipendente",
       "requirement_ids": [
         "license_reimbursement_asso_cqc_course_cost"
@@ -1967,9 +1967,9 @@
       "id": "license_reimbursement",
       "variant": "asso_driver_renewal",
       "clause": "Appendice B Art. 32 rimborsi",
-      "text": 2,
-      "page": 199,
-      "quote": "sono rimborsate le spese per il rinnovo della patente",
+      "text": 0,
+      "page": 196,
+      "quote": "sono rimborsate le spese per il rinnovo della patente,",
       "requirement_ids": [
         "license_reimbursement_asso_driver_renewal"
       ]
@@ -2088,9 +2088,9 @@
       "id": "night_work",
       "variant": "shift_start_4_am_5_to_6",
       "clause": "Art. 19 comma 13",
-      "text": 2,
-      "page": 85,
-      "quote": "l’ora dalle 5 alle 6 e per tale ora verrà corrisposta la",
+      "text": 0,
+      "page": 82,
+      "quote": "l'ora dalle 5 alle 6 e per tale ora verrà corrisposta la",
       "requirement_ids": [
         "night_work_shift_start_4_am_5_to_6"
       ]
@@ -3166,9 +3166,9 @@
       "id": "part_time",
       "variant": "minimum_hours",
       "clause": "Art. 10 comma 6",
-      "text": 2,
-      "page": 36,
-      "quote": "non sarà inferiore al 50% dell'orario normale di lavoro a tempo pieno",
+      "text": 0,
+      "page": 28,
+      "quote": "non sarà inferiore al 50% dell'orario normale di lavoro a tempo pieno.",
       "requirement_ids": [
         "part_time_minimum_hours"
       ]
@@ -3187,10 +3187,10 @@
     {
       "id": "part_time",
       "variant": "pro_rata",
-      "clause": "Art. 10 cc. 22-26",
+      "clause": "Art. 10 c. 22",
       "text": 0,
       "page": 30,
-      "quote": "trattamento economico e normativo è riproporzionato",
+      "quote": "ed il suo trattamento economico e normativo è riproporzionato",
       "requirement_ids": [
         "part_time_pro_rata"
       ]
@@ -3275,10 +3275,10 @@
     {
       "id": "pension_contributions",
       "variant": "previambiente_employee",
-      "clause": "Art. 65 A",
+      "clause": "Art. 65 A c. 5 b",
       "text": 0,
       "page": 160,
-      "quote": "l'1,30% a carico del dipendente",
+      "quote": "b. l'1,30% a carico del dipendente;",
       "requirement_ids": [
         "pension_contributions_previambiente_employee"
       ]
@@ -3286,10 +3286,10 @@
     {
       "id": "pension_contributions",
       "variant": "previambiente_employer",
-      "clause": "Art. 65 A",
+      "clause": "Art. 65 A c. 5 a",
       "text": 0,
       "page": 160,
-      "quote": "il 2,033% a carico dell'azienda",
+      "quote": "a. il 2,033% a carico dell'azienda;",
       "requirement_ids": [
         "pension_contributions_previambiente_employer"
       ]
@@ -3297,10 +3297,10 @@
     {
       "id": "pension_contributions",
       "variant": "previambiente_insurance",
-      "clause": "Art. 65 A",
+      "clause": "Art. 65 A c. 13",
       "text": 0,
       "page": 161,
-      "quote": "quota contributiva ulteriore in cifra",
+      "quote": "13. A decorrere dal 1º gennaio 2023, le aziende versano al Fondo Previambiente, in favore di tutti i lavoratori aderenti al Fondo, inclusi i lavoratori con adesione contrattuale, una quota contributiva ulteriore in cifra ssa di 5,00 euro pro-capite per 12 mensilità destinata esclusivamente alla copertura assicurativa dei casi di premorienza ed invalidità permanente",
       "requirement_ids": [
         "pension_contributions_previambiente_insurance"
       ]
@@ -3319,10 +3319,10 @@
     {
       "id": "pension_contributions",
       "variant": "previambiente_nonmember",
-      "clause": "Art. 65 A",
+      "clause": "Art. 65 A c. 11",
       "text": 0,
       "page": 160,
-      "quote": "un contributo contrattuale pari a 10 euro al mese",
+      "quote": "11. L'azienda versa al Fondo Previambiente, per i dipendenti a tempo indeterminato, anche apprendisti, che non aderiscono volontariamente al Fondo, un contributo contrattuale pari a 10 euro al mese per dodici mensilità.",
       "requirement_ids": [
         "pension_contributions_previambiente_nonmember"
       ]
@@ -3341,10 +3341,10 @@
     {
       "id": "pension_contributions",
       "variant": "seniority_conversion_existing",
-      "clause": "Art. 65 A bis",
+      "clause": "Art. 65 A bis c. 6",
       "text": 0,
       "page": 164,
-      "quote": "importi già percepiti a titolo di aumenti periodici di anzianità",
+      "quote": "sono conservati in cifra ssa non assorbibile gli importi già percepiti",
       "requirement_ids": [
         "pension_contributions_seniority_conversion_existing"
       ]
@@ -3352,10 +3352,10 @@
     {
       "id": "pension_contributions",
       "variant": "seniority_conversion_opt_in",
-      "clause": "Art. 65 A bis",
+      "clause": "Art. 65 A bis cc. 1-2",
       "text": 0,
       "page": 163,
-      "quote": "maggiorato del 10% e",
+      "quote": "maggiorato del 10% e riproporzionato su 12 mensilità",
       "requirement_ids": [
         "pension_contributions_seniority_conversion_opt_in"
       ]
@@ -3363,10 +3363,10 @@
     {
       "id": "personal_allowance",
       "variant": "level_1b_legacy_parameter",
-      "clause": "Art. 15 nota 7",
-      "text": 2,
-      "page": 58,
-      "quote": "il passaggio al parametro 88,38 con la relativa retribuzione base avviene",
+      "clause": "Art. 15, nota 7",
+      "text": 0,
+      "page": 67,
+      "quote": "il passaggio al parametro 88,38 con la relativa retribuzione base avviene alla data sopra indicata con il contestuale riconoscimento ad personam, in cifra ssa non rivalutabile e non assorbibile salvo il caso del passaggio di livello di inquadramento, della differenza tra le rispettive retribuzioni base;",
       "requirement_ids": [
         "personal_allowance_level_1b_legacy_parameter"
       ]
@@ -3374,10 +3374,10 @@
     {
       "id": "personal_allowance",
       "variant": "permanent_incapacity_downgrade",
-      "clause": "Art. 44 bis comma 10",
-      "text": 2,
-      "page": 125,
-      "quote": "con la conservazione “ad personam”",
+      "clause": "Art. 44 bis c. 10",
+      "text": 0,
+      "page": 126,
+      "quote": "10. Nel caso di accettazione il lavoratore sarà mantenuto in servizio ed inquadrato nel livello di competenza delle nuove mansioni attribuitegli, con la conservazione \"ad personam\" della differenza in cifra tra la retribuzione individuale percepita al momento dell'assegnazione del nuovo livello e la nuova retribuzione,",
       "requirement_ids": [
         "personal_allowance_permanent_incapacity_downgrade"
       ]
@@ -3440,10 +3440,10 @@
     {
       "id": "seniority",
       "variant": "assoambiente_cohort",
-      "clause": "Art. 30",
+      "clause": "Art. 30, nota a verbale",
       "text": 0,
       "page": 100,
-      "quote": "spetta ai dipendenti in servizio al 1º luglio",
+      "quote": "spetta ai dipendenti in servizio al 1º luglio di ogni triennio in relazione ai mesi di servizio prestato tra il 1º luglio del primo anno del triennio e il 30 giugno del terzo anno del medesimo triennio.",
       "requirement_ids": [
         "seniority_assoambiente_cohort"
       ]
@@ -3561,10 +3561,10 @@
     {
       "id": "seniority",
       "variant": "january_triennia",
-      "clause": "Art. 30 cc. 1–3 and n. 24",
+      "clause": "Art. 30 c. 2",
       "text": 0,
       "page": 98,
-      "quote": "in servizio al 1º gennaio di ogni triennio",
+      "quote": "2. L'importo dell'aumento periodico, calcolato in trentaseiesimi, viene attribuito ai dipendenti in servizio al 1º gennaio di ogni triennio24, in relazione ai mesi di servizio prestati tra il 1º gennaio del primo anno del triennio e il 31 dicembre del terzo anno del medesimo triennio.",
       "requirement_ids": [
         "seniority_january_triennia"
       ]
@@ -3671,10 +3671,10 @@
     {
       "id": "seniority",
       "variant": "triennial",
-      "clause": "Art. 30",
+      "clause": "Art. 30 c. 1",
       "text": 0,
       "page": 98,
-      "quote": "per ogni triennio consecutivo, un aumento",
+      "quote": "1. Il lavoratore assunto a tempo indeterminato matura, per ogni triennio consecutivo, un aumento periodico nelle misure di seguito indicate per ciascun livello di appartenenza23: Livello 1 € 15,24 2 € 17,66 3 € 19,11 4 € 20,92 5 € 21,83 6 € 24,65 7 € 26,04 8 € 29,05 Q € 39,17",
       "requirement_ids": [
         "seniority_triennial"
       ]
@@ -3682,10 +3682,10 @@
     {
       "id": "seniority",
       "variant": "triennial_level_table",
-      "clause": "Art. 30 comma 1",
-      "text": 2,
-      "page": 97,
-      "quote": "matura, per ogni triennio consecutivo, un",
+      "clause": "Art. 30 c. 1",
+      "text": 0,
+      "page": 98,
+      "quote": "Livello 1 € 15,24 2 € 17,66 3 € 19,11 4 € 20,92 5 € 21,83 6 € 24,65 7 € 26,04 8 € 29,05 Q € 39,17",
       "requirement_ids": [
         "seniority_triennial_level_table"
       ]
@@ -3715,10 +3715,10 @@
     {
       "id": "shift_allowance",
       "variant": "continuous_with_sunday_rest",
-      "clause": "Art. 32 g",
-      "text": 2,
-      "page": 102,
-      "quote": "2,45% della sola",
+      "clause": "Art. 32 lett. g c. 2",
+      "text": 0,
+      "page": 104,
+      "quote": "2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza.",
       "requirement_ids": [
         "shift_allowance_continuous_with_sunday_rest"
       ]
@@ -3726,10 +3726,10 @@
     {
       "id": "shift_allowance",
       "variant": "continuous_without_sunday_rest",
-      "clause": "Art. 32 g",
-      "text": 2,
-      "page": 102,
-      "quote": "3,65 % della sola retribuzione base parametrale mensile",
+      "clause": "Art. 32 lett. g c. 1",
+      "text": 0,
+      "page": 103,
+      "quote": "è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza.",
       "requirement_ids": [
         "shift_allowance_continuous_without_sunday_rest"
       ]
@@ -4145,9 +4145,9 @@
       "id": "standard_hours",
       "variant": "long_distance_drivers",
       "clause": "Art. 17 trasporto lunga percorrenza",
-      "text": 2,
-      "page": 80,
-      "quote": "l’orario ordinario di lavoro può essere esteso ai sensi del D. Lgs. n. 234/2007.",
+      "text": 0,
+      "page": 77,
+      "quote": "l'orario ordinario di lavoro può essere esteso ai sensi del D. Lgs. n. 234/2007.",
       "requirement_ids": [
         "standard_hours_long_distance_drivers"
       ]
@@ -4188,10 +4188,10 @@
     {
       "id": "sunday_holiday",
       "variant": "assoambiente_sunday",
-      "clause": "Appendice B Art. 32",
+      "clause": "Appendice B Art. 32 lett. c",
       "text": 0,
       "page": 194,
-      "quote": "Indennità domenicale elevata a € 7,00",
+      "quote": "e) Indennità domenicale elevata a € 7,00, dall'1-9-2012, riconosciuta ai lavoratori che prestano la propria opera in giornata di domenica con riposo settimanale compensativo in altro giorno della settimana;",
       "requirement_ids": [
         "sunday_holiday_assoambiente_sunday"
       ]
@@ -4364,10 +4364,10 @@
     {
       "id": "supplementary_pension",
       "variant": "historical_conventional_base_and_absences",
-      "clause": "Art. 65 A commi 6-8",
-      "text": 2,
-      "page": 163,
-      "quote": "costituita dalla retribuzione base parametrale mensile in atto al 1° gennaio 1997",
+      "clause": "Art. 65 A cc. 6 e 8",
+      "text": 0,
+      "page": 160,
+      "quote": "6. Le contribuzioni al Fondo, per la parte determinata percentualmente ai sensi del precedente comma 5, lettere a), b), sono calcolate sulla base retributiva convenzionale costituita dalla retribuzione base parametrale mensile in atto al 1º gennaio 1997, dall'indennità di contingenza e da un aumento periodico di anzianità, riferiti al livello d'inquadramento del dipendente interessato.",
       "requirement_ids": [
         "supplementary_pension_historical_conventional_base_and_absences"
       ]
@@ -4386,10 +4386,10 @@
     {
       "id": "supplementary_pension",
       "variant": "nonmember_ten_euros",
-      "clause": "Art. 65 A comma 11",
-      "text": 2,
-      "page": 163,
-      "quote": "un contributo contrattuale pari",
+      "clause": "Art. 65 A c. 11",
+      "text": 0,
+      "page": 160,
+      "quote": "11. L'azienda versa al Fondo Previambiente, per i dipendenti a tempo indeterminato, anche apprendisti, che non aderiscono volontariamente al Fondo, un contributo contrattuale pari a 10 euro al mese per dodici mensilità.",
       "requirement_ids": [
         "supplementary_pension_nonmember_ten_euros"
       ]
@@ -4408,10 +4408,10 @@
     {
       "id": "supplementary_pension",
       "variant": "seniority_conversion_current_workers",
-      "clause": "Art. 65 A bis comma 6",
-      "text": 2,
-      "page": 167,
-      "quote": "sono conservati in cifra fissa non assorbibile gli importi già percepiti",
+      "clause": "Art. 65 A bis c. 6",
+      "text": 0,
+      "page": 164,
+      "quote": "sono conservati in cifra ssa non assorbibile gli importi già percepiti",
       "requirement_ids": [
         "supplementary_pension_seniority_conversion_current_workers"
       ]
@@ -4430,10 +4430,10 @@
     {
       "id": "supplementary_pension",
       "variant": "seniority_conversion_new_hires",
-      "clause": "Art. 65 A bis",
-      "text": 2,
-      "page": 165,
-      "quote": "maggiorato del 10% e",
+      "clause": "Art. 65 A bis cc. 1-2",
+      "text": 0,
+      "page": 163,
+      "quote": "maggiorato del 10% e riproporzionato su 12 mensilità",
       "requirement_ids": [
         "supplementary_pension_seniority_conversion_new_hires"
       ]
@@ -4441,10 +4441,10 @@
     {
       "id": "supplementary_pension",
       "variant": "tfr_only_and_risk_five_euros",
-      "clause": "Art. 65 A commi 12-14",
-      "text": 2,
-      "page": 164,
-      "quote": "una quota contributiva ulteriore in cifra fissa di 5,00 euro pro-capite per 12 mensilità",
+      "clause": "Art. 65 A cc. 12-13",
+      "text": 0,
+      "page": 161,
+      "quote": "12. Il contributo di cui al precedente comma 11 è dovuto anche, con le medesime decorrenze e modalità, ai lavoratori che aderiscono al Fondo a seguito di conferimento, ancorché in forma tacita, del solo TFR, ai sensi dell'art. 8 comma 7, del D. Lgs. n. 252/2005.",
       "requirement_ids": [
         "supplementary_pension_tfr_only_and_risk_five_euros"
       ]
@@ -4452,10 +4452,10 @@
     {
       "id": "supplementary_pension",
       "variant": "voluntary_employer_2033pct_22_euros",
-      "clause": "Art. 65 A commi 4-5",
-      "text": 2,
-      "page": 162,
-      "quote": "il 2,033% a carico dell’azienda;",
+      "clause": "Art. 65 A c. 5 a, e",
+      "text": 0,
+      "page": 160,
+      "quote": "contributo aggiuntivo di 7,00 euro al mese per complessivi 22,00 euro al mese per dodici mensilità.",
       "requirement_ids": [
         "supplementary_pension_voluntary_employer_2033pct_22_euros"
       ]
@@ -4969,10 +4969,10 @@
     {
       "id": "thirteenth_month",
       "variant": "all",
-      "clause": "Art. 31",
+      "clause": "Art. 31 A cc. 1-2",
       "text": 0,
       "page": 101,
-      "quote": "pari alla retribuzione globale in vigore",
+      "quote": "1. Entro il 20 dicembre di ogni anno viene corrisposta a tutti i dipendenti in servizio una tredicesima mensilità pari alla retribuzione globale in vigore al 1º dicembre, con esclusione dell'indennità integrativa mensile di cui all'art. 32, punto 1, lett. d).",
       "requirement_ids": [
         "thirteenth_month_all"
       ]
@@ -5102,8 +5102,8 @@
       "id": "transport_allowance",
       "variant": "long_distance_company_agreement",
       "clause": "Art. 17 trasporto lunga percorrenza comma 6",
-      "text": 2,
-      "page": 80,
+      "text": 0,
+      "page": 77,
       "quote": "il riconoscimento di un adeguato trattamento economico accessorio",
       "requirement_ids": [
         "transport_allowance_long_distance_company_agreement"
@@ -5212,9 +5212,9 @@
       "id": "unemployment_supplement",
       "variant": "naspi_initial_amount_and_18_months",
       "clause": "Allegato 12 Art. 6 comma 5",
-      "text": 2,
-      "page": 319,
-      "quote": "un’integrazione della stessa che assicuri",
+      "text": 0,
+      "page": 326,
+      "quote": "un'integrazione della stessa che assicuri",
       "requirement_ids": [
         "unemployment_supplement_naspi_initial_amount_and_18_months"
       ]
@@ -5234,8 +5234,8 @@
       "id": "unemployment_supplement",
       "variant": "term_worker_naspi_only_first_stage",
       "clause": "Allegato 12 Art. 6 comma 6",
-      "text": 2,
-      "page": 320,
+      "text": 0,
+      "page": 326,
       "quote": "trova applicazione esclusivamente la lettera a) del precedente comma.",
       "requirement_ids": [
         "unemployment_supplement_term_worker_naspi_only_first_stage"
@@ -5366,9 +5366,9 @@
       "id": "wage_support",
       "variant": "bilateral_fund_80_percent_capped",
       "clause": "Allegato 12 Art. 6",
-      "text": 2,
-      "page": 318,
-      "quote": "80 per cento della retribuzione globale che",
+      "text": 0,
+      "page": 324,
+      "quote": "(80 per cento della retribuzione globale che",
       "requirement_ids": [
         "wage_support_bilateral_fund_80_percent_capped"
       ]
@@ -5377,8 +5377,8 @@
       "id": "wage_support",
       "variant": "fund_fixed_term_remaining_contract",
       "clause": "Allegato 12 Art. 6 comma 2",
-      "text": 2,
-      "page": 319,
+      "text": 0,
+      "page": 325,
       "quote": "per il periodo massimo di durata residua",
       "requirement_ids": [
         "wage_support_fund_fixed_term_remaining_contract"
@@ -5409,10 +5409,10 @@
     {
       "id": "witness_expenses",
       "variant": "official",
-      "clause": "Art. 32",
+      "clause": "Art. 32, rimborsi B",
       "text": 0,
       "page": 106,
-      "quote": "retribuzione globale al lavoratore intimato",
+      "quote": "È corrisposta la retribuzione globale al lavoratore intimato dall'autorità giudiziaria",
       "requirement_ids": [
         "witness_expenses_official"
       ]

@@ -51,7 +51,10 @@ if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
     from italian_payroll_engine.events import WorkEvent
 
-pytestmark = pytest.mark.legal_scenario
+pytestmark = [
+    pytest.mark.legal_scenario,
+    pytest.mark.census("igiene-ambientale-utilitalia"),
+]
 
 _SLUG = "igiene-ambientale-utilitalia"
 _FIXED_TERM = FixedTerm(renewals=0, naspi_exclusion=NaspiExclusion.NONE)

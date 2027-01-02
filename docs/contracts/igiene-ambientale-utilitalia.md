@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 168 su 526 |
+| **Clausole con risposta** | 242 su 526 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -97,11 +97,11 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 59 clausole, 24 calcolate"
+??? note "Paga base: 59 clausole, 29 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assegno ad personam | Art. 15 nota 7 | non ancora calcolata |
-    | Assegno ad personam | Art. 44 bis comma 10 | non ancora calcolata |
+    | Assegno ad personam | Art. 15, nota 7 | calcolata |
+    | Assegno ad personam | Art. 44 bis c. 10 | calcolata |
     | Assorbimento del superminimo | Art. 6 comma 13 | non ancora calcolata |
     | Divisore giornaliero | Art. 28 comma 2 | calcolata, lettura da confermare |
     | Divisore orario (2 clausole) | Allegato 9 B | non ancora calcolata |
@@ -130,17 +130,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Art. 11 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 14 | calcolata |
     | Minimo tabellare | Art. 14 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 15 | calcolata |
-    | Minimo tabellare (3 clausole) | Art. 15 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 15 | non ancora calcolata |
-    | Minimo tabellare | Art. 15 comma 4 | non ancora calcolata |
+    | Minimo tabellare (4 clausole) | Art. 15 | calcolata |
+    | Minimo tabellare | Art. 15 c. 4 | calcolata |
+    | Minimo tabellare | Art. 15, nota 7 | calcolata |
     | Minimo tabellare (3 clausole) | Art. 27 | calcolata |
-    | Minimo tabellare (2 clausole) | Art. 27 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 27 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 27 c. 3 | calcolata |
+    | Minimo tabellare | Art. 27 c. 4 | calcolata |
     | Minimo tabellare | Art. 27 chiarimento | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 27 commi 2-4 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 27 tabella | non ancora calcolata |
     | Minimo tabellare | Art. 28 | calcolata |
-    | Minimo tabellare | Art. 44 bis | non ancora calcolata |
+    | Minimo tabellare | Art. 44 bis c. 10 | calcolata |
     | Minimo tabellare | Art. 5 cc. 9-11 | non ancora calcolata |
     | Minimo tabellare | Art. 6 cc. 11-13 | non ancora calcolata |
     | Minimo tabellare | Art. 67 | non ancora calcolata |
@@ -148,8 +148,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Art. 68 | non ancora calcolata |
     | Minimo tabellare | Ipotesi 9 dicembre 2025, lett. D n. 3 c | calcolata |
     | Retribuzione tutelata nel trasferimento | Art. 34 | non ancora calcolata |
-    | Superminimo aziendale | Art. 14 comma 9 | non ancora calcolata |
-    | Superminimo aziendale | Art. 6 comma 12 | non ancora calcolata |
+    | Superminimo aziendale | Art. 14 comma 9 | non cambia la busta paga |
+    | Superminimo aziendale | Art. 6 comma 12 | non cambia la busta paga |
     | Tutela della retribuzione | Art. 15 dichiarazione 2 | non ancora calcolata |
     | Tutela della retribuzione | Art. 34 A comma 3 | non ancora calcolata |
 
@@ -166,13 +166,14 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Scatti di anzianità | Art. 15 comma 14 | non ancora calcolata |
     | Scatti di anzianità | Art. 15 commi 12-17 | non ancora calcolata |
     | Scatti di anzianità | Art. 15 dichiarazione congiunta | non ancora calcolata |
-    | Scatti di anzianità (4 clausole) | Art. 30 | calcolata, lettura da confermare |
-    | Scatti di anzianità | Art. 30 cc. 1–3 e n. 24 | calcolata, lettura da confermare |
-    | Scatti di anzianità | Art. 30 comma 1 | calcolata, lettura da confermare |
+    | Scatti di anzianità (2 clausole) | Art. 30 | calcolata, lettura da confermare |
+    | Scatti di anzianità (2 clausole) | Art. 30 c. 1 | calcolata |
+    | Scatti di anzianità | Art. 30 c. 2 | calcolata |
     | Scatti di anzianità | Art. 30 comma 4 | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 30 comma 6 | non ancora calcolata |
     | Scatti di anzianità | Art. 30 comma 8 | non ancora calcolata |
     | Scatti di anzianità | Art. 30 nota a verbale | calcolata |
+    | Scatti di anzianità | Art. 30, nota a verbale | calcolata |
     | Scatti di anzianità | Art. 34 | non ancora calcolata |
     | Scatti di anzianità | Art. 34 C | non ancora calcolata |
     | Scatti di anzianità | Art. 6 c. 11 | non ancora calcolata |
@@ -226,13 +227,13 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Quattordicesima | Appendice B Art. 31 | non ancora calcolata |
     | Quattordicesima | Appendice B Art. 31 B | non ancora calcolata |
     | Quattordicesima | Appendice C Art. 31 | non ancora calcolata |
-    | Quattordicesima | Art. 31 | calcolata, lettura da confermare |
     | Quattordicesima | Art. 31 B | calcolata |
-    | Tredicesima | Art. 31 | calcolata, lettura da confermare |
+    | Quattordicesima | Art. 31 B c. 1 | calcolata |
     | Tredicesima | Art. 31 A | calcolata |
+    | Tredicesima | Art. 31 A cc. 1-2 | calcolata |
     | Una tantum contrattuale | Ipotesi 9 dicembre 2025, d | calcolata |
 
-??? note "Orario, straordinari e turni: 62 clausole, 28 calcolate"
+??? note "Orario, straordinari e turni: 62 clausole, 27 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore (2 clausole) | Art. 22 | non ancora calcolata |
@@ -242,15 +243,16 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Banca ore | Art. 26 comma 12 | non ancora calcolata |
     | Banca ore | Art. 26 comma 2 | non ancora calcolata |
     | Indennità di turno | Art. 14 comma 8 | non ancora calcolata |
-    | Indennità di turno (2 clausole) | Art. 32 g | calcolata, lettura da confermare |
+    | Indennità di turno | Art. 32 lett. g c. 1 | calcolata |
+    | Indennità di turno | Art. 32 lett. g c. 2 | calcolata |
     | Lavoro a turni | Appendice B Art. 32 | calcolata, lettura da confermare |
     | Lavoro a turni | Appendice B Art. 32 G | calcolata, lettura da confermare |
     | Lavoro a turni (2 clausole) | Art. 32 | calcolata |
     | Lavoro flessibile (2 clausole) | Art. 18 | non ancora calcolata |
     | Lavoro notturno (2 clausole) | Art. 19 | calcolata |
-    | Lavoro notturno | Art. 19 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 19 | non cambia la busta paga |
     | Lavoro notturno | Art. 19 comma 12 | calcolata |
-    | Lavoro notturno | Art. 19 comma 13 | non ancora calcolata |
+    | Lavoro notturno | Art. 19 comma 13 | non cambia la busta paga |
     | Maggiorazioni retributive | Art. 19 comma 14 | non ancora calcolata |
     | Orario di lavoro | Allegato 9 b | non ancora calcolata |
     | Orario di lavoro | Art. 17 | calcolata |
@@ -259,7 +261,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Orario flessibile (2 clausole) | Art. 18 B comma 5 | non ancora calcolata |
     | Orario ordinario | Art. 17 comma 1 | non ancora calcolata |
     | Orario ordinario | Art. 17 comma 9 | non ancora calcolata |
-    | Orario ordinario | Art. 17 trasporto lunga percorrenza | non ancora calcolata |
+    | Orario ordinario | Art. 17 trasporto lunga percorrenza | non cambia la busta paga |
     | Orario ordinario | Art. 18 A comma 4 | non ancora calcolata |
     | Pausa retribuita | Art. 17 | calcolata |
     | Reperibilità (3 clausole) | Allegato 9 c | non ancora calcolata |
@@ -272,7 +274,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Straordinario | Allegato 4 | non ancora calcolata |
     | Straordinario | Allegato 9 b | non ancora calcolata |
     | Straordinario | Allegato 9 b 2 | non ancora calcolata |
-    | Straordinario | Art. 17 | non ancora calcolata |
+    | Straordinario | Art. 17 | non cambia la busta paga |
     | Straordinario (2 clausole) | Art. 19 | calcolata |
     | Straordinario | Art. 19 | calcolata, lettura da confermare |
     | Straordinario | Art. 19 comma 1 | non ancora calcolata |
@@ -283,8 +285,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività | Allegato 9 b 3 | non ancora calcolata |
-    | Domeniche e festività | Appendice B Art. 32 | calcolata, lettura da confermare |
     | Domeniche e festività | Appendice B Art. 32 C | calcolata, lettura da confermare |
+    | Domeniche e festività | Appendice B Art. 32 lett. c | calcolata |
     | Domeniche e festività (2 clausole) | Art. 19 c. 7 | calcolata |
     | Domeniche e festività | Art. 20 | non ancora calcolata |
     | Domeniche e festività | Art. 20 c. 4 | calcolata |
@@ -299,7 +301,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze non retribuite | Art. 36 comma 3 | non ancora calcolata |
-    | Cessione solidale delle ferie | Art. 46 B | non ancora calcolata |
+    | Cessione solidale delle ferie | Art. 46 B | non cambia la busta paga |
     | Ferie (2 clausole) | Appendice B Art. 21 | non ancora calcolata |
     | Ferie | Art. 17 | non ancora calcolata |
     | Ferie | Art. 21 c. 1 | calcolata |
@@ -307,7 +309,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Ferie (2 clausole) | Art. 23 c. 2 | calcolata |
     | Ferie (2 clausole) | Art. 23 c. 3 | calcolata |
     | Ferie | Art. 23 c. 8 | calcolata |
-    | Ferie | Art. 46 | non ancora calcolata |
+    | Ferie | Art. 46 | non cambia la busta paga |
     | Permessi per festività soppresse | Appendice A Art. 21 | non ancora calcolata |
     | Permessi per festività soppresse | Appendice A Art. 21 tabella | non ancora calcolata |
     | Permessi retribuiti | Allegato 8 Art. 5 c. 6 | calcolata |
@@ -387,12 +389,12 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo di maternità | Art. 45 | calcolata |
     | Congedo di maternità | Art. 45 A comma 2 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 62 clausole, 21 calcolate"
+??? note "Indennità, trasferte e rimborsi: 62 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità aziendale speciale | Appendice A Art. 27 | non ancora calcolata |
-    | Indennità di acqua alta | Art. 32 | non ancora calcolata |
-    | Indennità di acqua alta | Art. 32 i | non ancora calcolata |
+    | Indennità di acqua alta | Art. 32 | non cambia la busta paga |
+    | Indennità di acqua alta | Art. 32 i | non cambia la busta paga |
     | Indennità di cassa (2 clausole) | Appendice A Art. 32 | non ancora calcolata |
     | Indennità di cassa (2 clausole) | Art. 32 lett. a | calcolata |
     | Indennità di disagio (3 clausole) | Allegato 9 d | non ancora calcolata |
@@ -402,16 +404,16 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di lavaggio (4 clausole) | Appendice B Art. 32 lett. l | calcolata |
     | Indennità di trasferimento | Art. 34 | non ancora calcolata |
     | Indennità di trasferimento (2 clausole) | Art. 34 A c. 4 | calcolata |
-    | Indennità di trasferta | Appendice B Art. 37 | non ancora calcolata |
-    | Indennità di trasferta | Art. 12 | non ancora calcolata |
-    | Indennità di trasferta | Art. 32 | non ancora calcolata |
+    | Indennità di trasferta | Appendice B Art. 37 | non cambia la busta paga |
+    | Indennità di trasferta | Art. 12 | non cambia la busta paga |
+    | Indennità di trasferta | Art. 32 | non cambia la busta paga |
     | Indennità di trasferta | Art. 33 | calcolata, lettura da confermare |
-    | Indennità di trasferta | Art. 33 | non ancora calcolata |
+    | Indennità di trasferta | Art. 33 | non cambia la busta paga |
     | Indennità di trasferta (2 clausole) | Art. 33 c. 4 b | calcolata |
     | Indennità di trasferta | Art. 33 c. 5 | calcolata |
-    | Indennità di trasporto | Art. 17 trasporto lunga percorrenza comma 6 | non ancora calcolata |
-    | Indennità integrativa | Art. 32 | calcolata, lettura da confermare |
-    | Indennità integrativa mensile | Art. 32 d | calcolata, lettura da confermare |
+    | Indennità di trasporto | Art. 17 trasporto lunga percorrenza comma 6 | non cambia la busta paga |
+    | Indennità integrativa | Art. 32 lett. d | calcolata |
+    | Indennità integrativa mensile | Art. 32 lett. d | calcolata |
     | Indennità per lavoro sulla neve | Art. 32 b | non ancora calcolata |
     | Indennità per sgombero neve | Art. 32 | non ancora calcolata |
     | Indennità personale pregressa | Appendice A Art. 27 dichiarazione | non ancora calcolata |
@@ -419,73 +421,78 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità personale pregressa | Appendice B Art. 32, abrogazioni cc. 1-2 | calcolata |
     | Indennità professionali (3 clausole) | Allegato 9 d | non ancora calcolata |
     | Indennità professionali | Art. 14 | non ancora calcolata |
-    | Rimborso patente e CQC (2 clausole) | Appendice B Art. 32 rimborsi | non ancora calcolata |
-    | Rimborso rinnovo CQC | Art. 32 | non ancora calcolata |
-    | Rimborso rinnovo patente | Appendice B Art. 32 | non ancora calcolata |
-    | Rimborso rinnovo patente | Art. 32 | non ancora calcolata |
-    | Rimborso spese (2 clausole) | Art. 12 A | non ancora calcolata |
-    | Rimborso spese | Art. 32 rimborsi A | non ancora calcolata |
-    | Rimborso spese | Art. 32 rimborsi C | non ancora calcolata |
-    | Rimborso spese | Art. 32 rimborsi D | non ancora calcolata |
-    | Rimborso spese | Art. 33 comma 4 a | non ancora calcolata |
-    | Rimborso spese | Art. 34 A comma 4 | non ancora calcolata |
-    | Rimborso spese per testimonianza | Art. 32 | non ancora calcolata |
+    | Rimborso patente e CQC (2 clausole) | Appendice B Art. 32 rimborsi | non cambia la busta paga |
+    | Rimborso rinnovo CQC | Art. 32 | non cambia la busta paga |
+    | Rimborso rinnovo patente | Appendice B Art. 32 | non cambia la busta paga |
+    | Rimborso rinnovo patente | Art. 32 | non cambia la busta paga |
+    | Rimborso spese (2 clausole) | Art. 12 A | non cambia la busta paga |
+    | Rimborso spese | Art. 32 rimborsi A | non cambia la busta paga |
+    | Rimborso spese | Art. 32 rimborsi C | non cambia la busta paga |
+    | Rimborso spese | Art. 32 rimborsi D | non cambia la busta paga |
+    | Rimborso spese | Art. 33 comma 4 a | non cambia la busta paga |
+    | Rimborso spese | Art. 34 A c. 4 | non cambia la busta paga |
+    | Rimborso spese per testimonianza | Art. 32, rimborsi B | calcolata |
     | Vitto e alloggio (2 clausole) | Allegato 9 e | non ancora calcolata |
     | Vitto e alloggio | Appendice B Art. 32 | non ancora calcolata |
     | Vitto e alloggio (2 clausole) | Art. 32 | non ancora calcolata |
     | Vitto e alloggio | Art. 32 rimborsi E | non ancora calcolata |
 
-??? note "Part-time e contratti a termine: 15 clausole, 6 calcolate"
+??? note "Part-time e contratti a termine: 15 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Contratto a tempo determinato | Art. 11 comma 15 | non ancora calcolata |
-    | Lavoro in somministrazione | Art. 13 comma 4 | non ancora calcolata |
+    | Lavoro in somministrazione | Art. 13 comma 4 | non cambia la busta paga |
     | Part-time | Allegato 4 | non ancora calcolata |
     | Part-time | Appendice B Art. 6 | non ancora calcolata |
     | Part-time (2 clausole) | Art. 10 c. 12 | calcolata |
     | Part-time (4 clausole) | Art. 10 c. 19 | calcolata |
-    | Part-time | Art. 10 cc. 22-26 | non ancora calcolata |
+    | Part-time | Art. 10 c. 22 | calcolata |
     | Part-time | Art. 10 comma 26 | non ancora calcolata |
-    | Part-time | Art. 10 comma 6 | non ancora calcolata |
+    | Part-time | Art. 10 comma 6 | non cambia la busta paga |
     | Prosecuzione del contratto a termine (2 clausole) | Art. 11 comma 13 | non ancora calcolata |
 
 ??? note "Fondi, previdenza e welfare: 40 clausole, 25 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assistenza legale | Art. 15 disciplina quadri comma 5 | non ancora calcolata |
-    | Assistenza legale | Art. 66 comma 7 | non ancora calcolata |
+    | Assistenza legale | Art. 15, Quadri, c. 5 | non cambia la busta paga |
+    | Assistenza legale | Art. 66 comma 7 | non cambia la busta paga |
     | Assistenza sanitaria integrativa | Art. 65 B comma 2 | calcolata |
     | Assistenza sanitaria integrativa | Art. 65 B comma 6 | calcolata |
     | Buoni pasto | Appendice B Art. 32 F | non ancora calcolata |
-    | Cassa integrazione salariale | Allegato 12 art. 6 | non ancora calcolata |
+    | Cassa integrazione salariale | Allegato 12 art. 6 | non cambia la busta paga |
     | Contributi al fondo di solidarietà | Allegato 12 art. 9 | calcolata, lettura da confermare |
     | Contributi al fondo di solidarietà | Allegato 12 art. 9 comma 5 | calcolata, lettura da confermare |
-    | Contributi al fondo pensione (5 clausole) | Art. 65 A | calcolata, lettura da confermare |
+    | Contributi al fondo pensione | Art. 65 A | calcolata, lettura da confermare |
     | Contributi al fondo pensione | Art. 65 A | non ancora calcolata |
-    | Contributi al fondo pensione (2 clausole) | Art. 65 A bis | calcolata, lettura da confermare |
+    | Contributi al fondo pensione | Art. 65 A bis c. 6 | calcolata |
+    | Contributi al fondo pensione | Art. 65 A bis cc. 1-2 | calcolata |
+    | Contributi al fondo pensione | Art. 65 A c. 11 | calcolata |
+    | Contributi al fondo pensione | Art. 65 A c. 13 | calcolata |
+    | Contributi al fondo pensione | Art. 65 A c. 5 a | calcolata |
+    | Contributi al fondo pensione | Art. 65 A c. 5 b | calcolata |
     | Contributi al fondo pensione | Rinnovo 9 dicembre 2025 b | calcolata, lettura da confermare |
     | Contributi al fondo sanitario | Art. 65 B | calcolata |
     | Contributi al fondo sanitario | Rinnovo 9 dicembre 2025 b | calcolata |
-    | Contributi welfare integrativo | Appendice 3 punto 1 c | calcolata, lettura da confermare |
+    | Contributi welfare integrativo | Appendice 3 punto 1 c | calcolata |
     | Contributi welfare integrativo | Rinnovo 9 dicembre 2025 b | calcolata, lettura da confermare |
     | Contributo al fondo di solidarietà | Allegato 12 Art. 9 | calcolata, lettura da confermare |
     | Contributo al fondo di solidarietà | Allegato 12 Art. 9 comma 3 | non ancora calcolata |
     | Garanzia della retribuzione | Allegato 9 E | non ancora calcolata |
-    | Integrazione della NASpI | Allegato 12 Art. 6 comma 5 | non ancora calcolata |
-    | Integrazione della NASpI | Allegato 12 Art. 6 comma 6 | non ancora calcolata |
-    | Integrazione della NASpI | Allegato 12 art. 6 | non ancora calcolata |
-    | Integrazione della NASpI | Allegato 12 art. 6 comma 5 | non ancora calcolata |
-    | Previdenza complementare | Art. 65 A bis | calcolata, lettura da confermare |
-    | Previdenza complementare | Art. 65 A bis comma 6 | calcolata, lettura da confermare |
+    | Integrazione della NASpI | Allegato 12 Art. 6 comma 5 | non cambia la busta paga |
+    | Integrazione della NASpI | Allegato 12 Art. 6 comma 6 | non cambia la busta paga |
+    | Integrazione della NASpI | Allegato 12 art. 6 | non cambia la busta paga |
+    | Integrazione della NASpI | Allegato 12 art. 6 comma 5 | non cambia la busta paga |
+    | Previdenza complementare | Art. 65 A bis c. 6 | calcolata |
+    | Previdenza complementare | Art. 65 A bis cc. 1-2 | calcolata |
     | Previdenza complementare | Art. 65 A bis commi 2-5 | calcolata, lettura da confermare |
-    | Previdenza complementare | Art. 65 A comma 11 | calcolata, lettura da confermare |
-    | Previdenza complementare | Art. 65 A commi 12-14 | calcolata, lettura da confermare |
-    | Previdenza complementare | Art. 65 A commi 4-5 | calcolata, lettura da confermare |
-    | Previdenza complementare | Art. 65 A commi 6-8 | calcolata, lettura da confermare |
+    | Previdenza complementare | Art. 65 A c. 11 | calcolata |
+    | Previdenza complementare | Art. 65 A c. 5 a, e | calcolata |
+    | Previdenza complementare | Art. 65 A cc. 12-13 | calcolata |
+    | Previdenza complementare | Art. 65 A cc. 6 e 8 | calcolata |
     | Previdenza complementare | Art. 65 A dichiarazione | calcolata, lettura da confermare |
     | Previdenza complementare (2 clausole) | Art. 65 A tabella | non ancora calcolata |
-    | Sostegno alla retribuzione | Allegato 12 Art. 6 | non ancora calcolata |
-    | Sostegno alla retribuzione | Allegato 12 Art. 6 comma 2 | non ancora calcolata |
+    | Sostegno alla retribuzione | Allegato 12 Art. 6 | non cambia la busta paga |
+    | Sostegno alla retribuzione | Allegato 12 Art. 6 comma 2 | non cambia la busta paga |
 
 ??? note "Trattenute, sindacato e sanzioni: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |

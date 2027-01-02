@@ -1,8 +1,8 @@
 """Servizi ambientali: the permits "con decorrenza della retribuzione globale".
 
 C1 hired in 2014, September 2026: 2148.77 + 69.73 + 10.33 + 50.00 = 2278.83.  A
-day without pay would take off 2278.83 / 26 = 87.65; a paid one takes off
-nothing and leaves the TFR, the extra months and the leave as they are.
+paid day takes off nothing and leaves the TFR, the extra months and the leave as
+they are.
 
 The days and hours of each permit in a year are for the caller to count; the
 run refuses only an absence longer than the clause in one go (art. 40: fifteen

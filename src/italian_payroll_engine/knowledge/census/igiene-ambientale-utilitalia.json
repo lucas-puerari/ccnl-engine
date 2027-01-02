@@ -58,9 +58,9 @@
       "discriminant": "equal_treatment",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 13 comma 4); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "agency_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for agency_work_equal_treatment. Apply CCNL pay during agency assignment."
+      "remediation": "The user of agency work owes the pay to the agency, which runs the payslip: no amount of this agreement is missing. P. 39: \"Il trattamento spettante al lavoratore somministrato durante la missione è quello previsto\"."
     },
     {
       "id": "allowances_apprentice",
@@ -165,9 +165,9 @@
       "discriminant": "donated_leave",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 46); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for annual_leave_donated_leave. Support voluntary transfer of excess vacation and permissions within employer"
+      "remediation": "The days move from one leave account to another, free of charge: no pay changes. State the leave used as donated. P. 129: \"cessione, a titolo gratuito, dei permessi compensativi\"."
     },
     {
       "id": "annual_leave_five_day",
@@ -1026,14 +1026,18 @@
       "variant": "composition",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 27"
+        "section": "Art. 27 c. 3"
       },
       "discriminant": "composition",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_a_protected_difference[absorbed]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_a_protected_difference[kept]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_items_of_a_month"
+      ],
+      "remediation": "State merit and ad personam as individual elements."
     },
     {
       "id": "base_salary_contract_transfer",
@@ -1074,14 +1078,16 @@
       "variant": "disability_reassignment_ad_personam",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 44 bis"
+        "section": "Art. 44 bis c. 10"
       },
       "discriminant": "disability_reassignment_ad_personam",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 44 bis); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for base_salary_disability_reassignment_ad_personam. Preserve salary difference on disability reassignment"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_a_protected_difference[kept]"
+      ],
+      "remediation": "State the amount as a non-absorbable individual element."
     },
     {
       "id": "base_salary_driver_licence_suspension",
@@ -1144,7 +1150,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "remediation": "Art. 11 c. 13, p. 34, as art. 22 D.Lgs. 81/2015: a day worked past the term of the contract adds 20% of its pay, 40% from the eleventh. The engine has no event for those days: 17.53 a day at C1 (20% of 87.65)."
     },
     {
       "id": "base_salary_funeral_external_ccnl_reference",
@@ -1235,9 +1241,16 @@
       "discriminant": "historical_levels",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/base_salary_historical_levels asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-08-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-12-01]"
+      ],
+      "remediation": "Every level at each date of the tables on pp. 96-97."
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -1292,14 +1305,16 @@
       "variant": "legacy_ad_personam",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 15"
+        "section": "Art. 15, nota 7"
       },
       "discriminant": "legacy_ad_personam",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 15); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for base_salary_legacy_ad_personam. Preserve nonabsorbable fixed legacy 1B difference for eligible 2016-cohort."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_a_protected_difference[kept]"
+      ],
+      "remediation": "State the amount as a non-absorbable individual element."
     },
     {
       "id": "base_salary_level_table_j_to_q_2024",
@@ -1355,11 +1370,18 @@
         "section": "Art. 15"
       },
       "discriminant": "new_parameters",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-08-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-12-01]"
+      ],
+      "remediation": "Every level at each date of the tables on pp. 96-97."
     },
     {
       "id": "base_salary_new_scale",
@@ -1370,11 +1392,18 @@
         "section": "Art. 15"
       },
       "discriminant": "new_scale",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-08-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-12-01]"
+      ],
+      "remediation": "Every level at each date of the tables on pp. 96-97."
     },
     {
       "id": "base_salary_parametric_17_positions",
@@ -1382,14 +1411,21 @@
       "variant": "parametric_17_positions",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 15 comma 4"
+        "section": "Art. 15 c. 4"
       },
       "discriminant": "parametric_17_positions",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 15 comma 4); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for base_salary_parametric_17_positions. Compute monthly base for 17 positions, B/A split for grades 1-7."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-08-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-12-01]"
+      ],
+      "remediation": "Every position in force at each date of the tables on pp. 96-97."
     },
     {
       "id": "base_salary_precautionary_suspension",
@@ -1464,14 +1500,16 @@
       "variant": "wage_components",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 27 commi 2-4"
+        "section": "Art. 27 c. 4"
       },
       "discriminant": "wage_components",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/base_salary_wage_components asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_items_of_a_month"
+      ],
+      "remediation": "The quadri allowance is proved by its own row."
     },
     {
       "id": "base_salary_year_2027_tranches",
@@ -1807,9 +1845,9 @@
       "discriminant": "apprentice",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 14 comma 9); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "company_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for company_supplement_apprentice. Include apprentice in second-level company compensation."
+      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 42: \"viene riconosciuto anche al lavoratore con\"."
     },
     {
       "id": "company_supplement_transfer_replacement",
@@ -1822,9 +1860,9 @@
       "discriminant": "transfer_replacement",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 6 comma 12); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "company_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for company_supplement_transfer_replacement. Replace outgoing company economic terms with Art. 2(C) terms."
+      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 22: \"i compensi e/o i trattamenti previsti dalla contrattazione di secondo livello a contenuto\"."
     },
     {
       "id": "cqc_renewal_drivers",
@@ -1837,9 +1875,9 @@
       "discriminant": "drivers",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "cqc_renewal",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for cqc_renewal_drivers. Implement and exercise cqc_renewal/drivers: Art. 32, PDF p. 107, including applicable amount, eligibility and timing."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 107: \"rimborso delle spese di rinnovo\"."
     },
     {
       "id": "daily_divisor_hourly_times_39_over_6",
@@ -2063,9 +2101,9 @@
       "discriminant": "cqc_renewal",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 rimborsi D); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for expense_reimbursement_cqc_renewal. Reimburse CQC qualification renewal if employer does not contract agency."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 107: \"al dipendente è riconosciuto il rimborso delle spese di rinnovo\"."
     },
     {
       "id": "expense_reimbursement_licence_renewal",
@@ -2078,9 +2116,9 @@
       "discriminant": "licence_renewal",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 rimborsi C); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for expense_reimbursement_licence_renewal. Reimburse qualified drivers' documented licence renewal including public medical examination."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 107: \"sono rimborsate, previa presentazione di idonea\"."
     },
     {
       "id": "expense_reimbursement_personal_car_aci",
@@ -2093,9 +2131,9 @@
       "discriminant": "personal_car_aci",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 rimborsi A); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for expense_reimbursement_personal_car_aci. Reimburse approved private car at ACI petrol 1300cc tariff."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 106: \"ha diritto a un rimborso commisurato\"."
     },
     {
       "id": "expense_reimbursement_telework_abroad_return",
@@ -2108,9 +2146,9 @@
       "discriminant": "telework_abroad_return",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 12 A); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for expense_reimbursement_telework_abroad_return. Reimburse actual return-to-site travel and travel back for teleworkers abroad."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 37: \"l'Azienda sarà tenuta a rimborsagli le spese\"."
     },
     {
       "id": "expense_reimbursement_telework_equipment",
@@ -2123,9 +2161,9 @@
       "discriminant": "telework_equipment",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 12 A); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for expense_reimbursement_telework_equipment. Cover direct costs of regular telework equipment and support."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 38: \"provvede alla compensazione o\"."
     },
     {
       "id": "expense_reimbursement_transfer_rent_four_month_cap",
@@ -2133,14 +2171,14 @@
       "variant": "transfer_rent_four_month_cap",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 34 A comma 4"
+        "section": "Art. 34 A c. 4"
       },
       "discriminant": "transfer_rent_four_month_cap",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 34 A comma 4); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for expense_reimbursement_transfer_rent_four_month_cap. Reimburse early lease penalty capped at four months rent; travel and household moving expenses."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 110: \"indennizzo per anticipata risoluzione del contratto\"."
     },
     {
       "id": "expense_reimbursement_trip_meals_over_7_hours",
@@ -2153,9 +2191,9 @@
       "discriminant": "trip_meals_over_7_hours",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 33 comma 4 a); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for expense_reimbursement_trip_meals_over_7_hours. Reimburse reasonable documented meals for trips over seven hours."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 109: \"rimborso delle spese effettivamente sostenute per il vitto\"."
     },
     {
       "id": "fixed_term_continuation_days_1_to_10",
@@ -2170,7 +2208,7 @@
       "calculation": "fixed_term_continuation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for fixed_term_continuation_days_1_to_10. Compute 20 percent uplift for days 1-10 after expiry."
+      "remediation": "Art. 11 c. 13, p. 34, as art. 22 D.Lgs. 81/2015: a day worked past the term of the contract adds 20% of its pay, 40% from the eleventh. The engine has no event for those days: 17.53 a day at C1 (20% of 87.65)."
     },
     {
       "id": "fixed_term_continuation_days_after_10",
@@ -2185,7 +2223,7 @@
       "calculation": "fixed_term_continuation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for fixed_term_continuation_days_after_10. Compute 40 percent uplift after day 10."
+      "remediation": "Art. 11 c. 13, p. 34, as art. 22 D.Lgs. 81/2015: a day worked past the term of the contract adds 20% of its pay, 40% from the eleventh. The engine has no event for those days: 17.53 a day at C1 (20% of 87.65)."
     },
     {
       "id": "fixed_term_prorated_entitlements",
@@ -2273,9 +2311,9 @@
       "discriminant": "venice",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "flood_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for flood_allowance_venice. Implement and exercise flood_allowance/venice: Art. 32, PDF p. 106, including applicable amount, eligibility and timing."
+      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 106: \"Per la città di Venezia sarà concordata\"."
     },
     {
       "id": "fourteenth_month_all",
@@ -2283,14 +2321,31 @@
       "variant": "all",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 31"
+        "section": "Art. 31 B c. 1"
       },
       "discriminant": "all",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.additional_months",
       "calculation": "src/italian_payroll_engine: fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[A2s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[B1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[B1s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[B2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[B2s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[C1s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[C2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[C2s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[D1s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[D2s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[Q]"
+      ],
+      "remediation": "Paid between 15 June and 15 July: state the month of the run."
     },
     {
       "id": "fourteenth_month_asso_july_pay_august_july_accrual",
@@ -2509,9 +2564,9 @@
       "discriminant": "venice_negotiated",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 32 i); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "high_water_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for high_water_allowance_venice_negotiated. Implement negotiated Venice flood duty allowance."
+      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 106: \"Per la città di Venezia sarà concordata, in sede aziendale, una indennità\"."
     },
     {
       "id": "holiday_leave_pre_2008_suppressed_holiday_cash",
@@ -2597,14 +2652,19 @@
       "variant": "monthly_50_euro_12",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 d"
+        "section": "Art. 32 lett. d"
       },
       "discriminant": "monthly_50_euro_12",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances[INDEMN_INT].monthly",
       "calculation": "integration_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances[INDEMN_INT].monthly is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/integration_allowance_monthly_50_euro_12 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_half_the_hours",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_items_of_a_month"
+      ],
+      "remediation": "Twelve months: in neither extra month, nor in the TFR."
     },
     {
       "id": "integrative_allowance_all",
@@ -2612,14 +2672,19 @@
       "variant": "all",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32 lett. d"
       },
       "discriminant": "all",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances[INDEMN_INT].monthly",
       "calculation": "src/italian_payroll_engine: integrative_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_fourteenth_has_neither[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_half_the_hours",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_items_of_a_month"
+      ],
+      "remediation": "Twelve months: in neither extra month, nor in the TFR."
     },
     {
       "id": "late_payment_interest_asso_three_percent_plus_discount_rate",
@@ -2715,9 +2780,9 @@
       "discriminant": "colleagues_families",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 46 B); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "leave_donation",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for leave_donation_colleagues_families. Transfer accrued paid leave to colleagues for serious health-related assistance, subject to agreement."
+      "remediation": "The days move from one leave account to another, free of charge: no pay changes. State the leave used as donated. P. 129: \"viene consentita la cessione, a titolo gratuito, dei permessi compensativi\"."
     },
     {
       "id": "legacy_allowance_asso_driver_personal_nonstacking",
@@ -2788,9 +2853,9 @@
       "discriminant": "job_related_proceedings",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 66 comma 7); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "legal_assistance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for legal_assistance_job_related_proceedings. Cover defense/legal expenses for job-related proceedings when not due to worker fault."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 168: \"garantiscono l'assistenza legale nonché l'eventuale pagamento delle spese\"."
     },
     {
       "id": "legal_assistance_quadro_proceedings",
@@ -2798,14 +2863,14 @@
       "variant": "quadro_proceedings",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 15 disciplina quadri comma 5"
+        "section": "Art. 15, Quadri, c. 5"
       },
       "discriminant": "quadro_proceedings",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 15 disciplina quadri comma 5); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "legal_assistance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for legal_assistance_quadro_proceedings. Cover legal costs for non-wilful/non-grossly-negligent professional proceedings."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 63: \"L'azienda garantisce l'assistenza legale nonché l'eventuale pagamento delle spese legali\"."
     },
     {
       "id": "licence_renewal_assoambiente_legacy",
@@ -2818,9 +2883,9 @@
       "discriminant": "assoambiente_legacy",
       "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "licence_renewal",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for licence_renewal_assoambiente_legacy. Reimburse qualifying driver licence renewal and CQC course cost if not company provided"
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 196: \"rimborsate le spese per il rinnovo della patente\"."
     },
     {
       "id": "licence_renewal_drivers",
@@ -2833,9 +2898,9 @@
       "discriminant": "drivers",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "licence_renewal",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for licence_renewal_drivers. Implement and exercise licence_renewal/drivers: Art. 32, PDF p. 107, including applicable amount, eligibility and timing."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 107: \"le spese per il rinnovo della patente\"."
     },
     {
       "id": "license_reimbursement_asso_cqc_course_cost",
@@ -2848,9 +2913,9 @@
       "discriminant": "asso_cqc_course_cost",
       "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 32 rimborsi); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "license_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for license_reimbursement_asso_cqc_course_cost. Employer must cover mandatory CQC training or refund worker if course not arranged."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 196: \"rimborserà al dipendente\"."
     },
     {
       "id": "license_reimbursement_asso_driver_renewal",
@@ -2863,9 +2928,9 @@
       "discriminant": "asso_driver_renewal",
       "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 32 rimborsi); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "license_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for license_reimbursement_asso_driver_renewal. Reimburse documented license renewal for drivers and regular business vehicle users."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 196: \"sono rimborsate le spese per il rinnovo della patente,\"."
     },
     {
       "id": "maternity_apprentice",
@@ -2972,9 +3037,9 @@
       "discriminant": "early_start",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "remediation": "A rate of at most 20% that a company agreement must set for turns from 4 in the morning: the text sets no national one. P. 82: \"maggiorata della percentuale non superiore al 20%\"."
     },
     {
       "id": "night_work_holiday",
@@ -3041,9 +3106,9 @@
       "discriminant": "shift_start_4_am_5_to_6",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 19 comma 13); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "night_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for night_work_shift_start_4_am_5_to_6. Apply company-agreed premium of up to 20 percent for 05-06 on shifts starting at 04."
+      "remediation": "A rate of at most 20% that a company agreement must set for turns from 4 in the morning: the text sets no national one. P. 82: \"l'ora dalle 5 alle 6 e per tale ora verrà corrisposta la\"."
     },
     {
       "id": "on_call_actual_work_premiums",
@@ -3371,9 +3436,9 @@
       "discriminant": "long_haul",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 17); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "overtime",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for overtime_long_haul. Apply overtime only beyond agreed ordinary hours for eligible long-haul drivers."
+      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 77: \"Le maggiorazioni per lavoro straordinario saranno riconosciute oltre\"."
     },
     {
       "id": "overtime_part_time_2022_declaration",
@@ -4698,9 +4763,9 @@
       "discriminant": "minimum_hours",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 10 comma 6); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for part_time_minimum_hours. Apply minimum 50% working schedule and three continuous hours daily."
+      "remediation": "A limit on the hours the contract may state; it pays nothing. P. 28: \"non sarà inferiore al 50% dell'orario normale di lavoro a tempo pieno.\"."
     },
     {
       "id": "part_time_overtime_night_holiday_entitlement",
@@ -4723,14 +4788,16 @@
       "variant": "pro_rata",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 10 cc. 22-26"
+        "section": "Art. 10 c. 22"
       },
       "discriminant": "pro_rata",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 10 cc. 22-26); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for part_time_pro_rata. Pro-rate every eligible entitlement by contracted work fraction and changes in hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_half_the_hours"
+      ],
+      "remediation": "State the weekly hours and the 38 of full time."
     },
     {
       "id": "part_time_proportional_monthly_accruals",
@@ -4855,14 +4922,17 @@
       "variant": "previambiente_employee",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A"
+        "section": "Art. 65 A c. 5 b"
       },
       "discriminant": "previambiente_employee",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE]",
       "calculation": "pension_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/pension_contributions_previambiente_employee asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_enrolled_on_the_conventional_base[FixedTerm(renewals=0, naspi_exclusion=<NaspiExclusion.NONE: 'none'>, qualifying_years=None, peak_period=None, planned_months=None, term_ends_on=None, first_term_ends_on=None, entry_pay=False, paid_as_permanent=False, type='fixed_term')]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_enrolled_on_the_conventional_base[Permanent(type='permanent', entry_pay=False, entry_pay_clause=None)]"
+      ],
+      "remediation": "State the conventional base: the table of p. 162 gives the amounts."
     },
     {
       "id": "pension_contributions_previambiente_employer",
@@ -4870,14 +4940,17 @@
       "variant": "previambiente_employer",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A"
+        "section": "Art. 65 A c. 5 a"
       },
       "discriminant": "previambiente_employer",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE]",
       "calculation": "pension_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/pension_contributions_previambiente_employer asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_enrolled_on_the_conventional_base[FixedTerm(renewals=0, naspi_exclusion=<NaspiExclusion.NONE: 'none'>, qualifying_years=None, peak_period=None, planned_months=None, term_ends_on=None, first_term_ends_on=None, entry_pay=False, paid_as_permanent=False, type='fixed_term')]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_enrolled_on_the_conventional_base[Permanent(type='permanent', entry_pay=False, entry_pay_clause=None)]"
+      ],
+      "remediation": "State the conventional base."
     },
     {
       "id": "pension_contributions_previambiente_insurance",
@@ -4885,14 +4958,18 @@
       "variant": "previambiente_insurance",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A"
+        "section": "Art. 65 A c. 13"
       },
       "discriminant": "previambiente_insurance",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE]",
       "calculation": "pension_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/pension_contributions_previambiente_insurance asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_month_without_pay_owes_the_insurance_alone",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_not_enrolled[fixed_term]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_not_enrolled[permanent]"
+      ],
+      "remediation": "Owed for members by contract too."
     },
     {
       "id": "pension_contributions_previambiente_level_tables",
@@ -4915,14 +4992,17 @@
       "variant": "previambiente_nonmember",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A"
+        "section": "Art. 65 A c. 11"
       },
       "discriminant": "previambiente_nonmember",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.contractual_fund_contribution",
       "calculation": "pension_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/pension_contributions_previambiente_nonmember asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_not_enrolled[fixed_term]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_not_enrolled[permanent]"
+      ],
+      "remediation": "Permanent workers and apprentices who have not joined; 5.00 more for the insurance."
     },
     {
       "id": "pension_contributions_previambiente_part_time",
@@ -4937,7 +5017,7 @@
       "calculation": "pension_contributions",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/pension_contributions_previambiente_part_time asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "remediation": "Art. 65 A, dichiarazione, p. 161: the fixed sums are whole for part time. The engine does not reduce them (rule in parameters.contractual_fund_contribution); missing a test with the amounts of a part-time member."
     },
     {
       "id": "pension_contributions_seniority_conversion_existing",
@@ -4945,14 +5025,16 @@
       "variant": "seniority_conversion_existing",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A bis"
+        "section": "Art. 65 A bis c. 6"
       },
       "discriminant": "seniority_conversion_existing",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE].seniority_conversion",
       "calculation": "pension_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE].seniority_conversion is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/pension_contributions_seniority_conversion_existing asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/conversion/test_services.py::test_in_service_keeps_the_increments_already_matured"
+      ],
+      "remediation": "State PensionFundEnrolment.seniority_to_fund and the steps already in pay."
     },
     {
       "id": "pension_contributions_seniority_conversion_opt_in",
@@ -4960,14 +5042,17 @@
       "variant": "seniority_conversion_opt_in",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A bis"
+        "section": "Art. 65 A bis cc. 1-2"
       },
       "discriminant": "seniority_conversion_opt_in",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE].seniority_conversion",
       "calculation": "pension_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE].seniority_conversion is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/pension_contributions_seniority_conversion_opt_in asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/conversion/test_services.py::test_increment_paid_to_the_fund_instead_of_the_pay",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_converted_seniority_stays_whole_in_a_month_paid_in_part"
+      ],
+      "remediation": "State PensionFundEnrolment.seniority_to_fund."
     },
     {
       "id": "personal_allowance_level_1b_legacy_parameter",
@@ -4975,14 +5060,16 @@
       "variant": "level_1b_legacy_parameter",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 15 nota 7"
+        "section": "Art. 15, nota 7"
       },
       "discriminant": "level_1b_legacy_parameter",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 15 nota 7); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "personal_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for personal_allowance_level_1b_legacy_parameter. Protect difference from former 1B parameter 90 as fixed non-revaluable nonabsorbable personal amount."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_a_protected_difference[kept]"
+      ],
+      "remediation": "State the amount as a non-absorbable individual element."
     },
     {
       "id": "personal_allowance_permanent_incapacity_downgrade",
@@ -4990,14 +5077,16 @@
       "variant": "permanent_incapacity_downgrade",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 44 bis comma 10"
+        "section": "Art. 44 bis c. 10"
       },
       "discriminant": "permanent_incapacity_downgrade",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 44 bis comma 10); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "personal_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for personal_allowance_permanent_incapacity_downgrade. Protect individual salary differential as personal allowance on medically required downgrade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_a_protected_difference[kept]"
+      ],
+      "remediation": "State the amount as a non-absorbable individual element."
     },
     {
       "id": "relocation_allowance_dismissal_return",
@@ -5092,14 +5181,29 @@
       "variant": "assoambiente_cohort",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 30"
+        "section": "Art. 30, nota a verbale"
       },
       "discriminant": "assoambiente_cohort",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments",
       "calculation": "src/italian_payroll_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30[2022-17-2026-12-7.62]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30[2022-17-2027-1-22.86]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30[2022-18-2026-12-7.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30[2022-18-2027-1-22.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30[2024-17-2026-12-0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30[2024-17-2027-1-12.70]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30[2024-18-2027-1-12.28]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[False-2026-7-10.16]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[False-2027-1-25.40]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[None-2026-7-10.16]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[True-2026-12-22.86]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[True-2026-6-7.62]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[True-2026-7-22.86]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30_uses_the_employers_july_cycle[True-2027-1-22.86]"
+      ],
+      "remediation": "State an employer of the CCNL of 6 December 2016."
     },
     {
       "id": "seniority_b_to_a",
@@ -5261,16 +5365,24 @@
       "variant": "january_triennia",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 30 cc. 1–3 and n. 24"
+        "section": "Art. 30 c. 2"
       },
       "discriminant": "january_triennia",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments.january_cycle",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_igiene_art_30[2024-17-2027-1-12.70]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[q]"
       ],
-      "remediation": "Implement the separate July cycle for the former 2016 CCNL once the employer regime is captured; the separately cited C551 page has not been matched to this clause."
+      "remediation": "The steps of the cycle are paid from 1 January 2024 and 2027; the cycle from July of the other employers has its own row."
     },
     {
       "id": "seniority_junior",
@@ -5330,7 +5442,7 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "remediation": "Art. 30 c. 4, p. 99: the steps stop at an amount, and the engine stops at a count. Levels 5, 6 and 7 reach 240.13, 271.15 and 312.48 in place of 240.20, 271.10 and 312.50: at most 0.07 a month, after more than thirty years. Needs a maximum amount by level in the seniority rule."
     },
     {
       "id": "seniority_parametric_b_to_a_five_years",
@@ -5413,14 +5525,24 @@
       "variant": "triennial",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 30"
+        "section": "Art. 30 c. 1"
       },
       "discriminant": "triennial",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments",
       "calculation": "src/italian_payroll_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[q]"
+      ],
+      "remediation": "State the seniority or the hire date."
     },
     {
       "id": "seniority_triennial_level_table",
@@ -5428,14 +5550,24 @@
       "variant": "triennial_level_table",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 30 comma 1"
+        "section": "Art. 30 c. 1"
       },
       "discriminant": "triennial_level_table",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments.amount_by_level",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/seniority_triennial_level_table asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[8]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_the_steps_of_every_level[q]"
+      ],
+      "remediation": "State the seniority or the hire date."
     },
     {
       "id": "seniority_triennial_maximum_table",
@@ -5450,7 +5582,7 @@
       "calculation": "seniority",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.seniority_increments is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/seniority_triennial_maximum_table asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "remediation": "Art. 30 c. 4, p. 99: the steps stop at an amount, and the engine stops at a count. Levels 5, 6 and 7 reach 240.13, 271.15 and 312.48 in place of 240.20, 271.10 and 312.50: at most 0.07 a month, after more than thirty years. Needs a maximum amount by level in the seniority rule."
     },
     {
       "id": "shift_allowance_apprentice_training_period",
@@ -5473,14 +5605,17 @@
       "variant": "continuous_with_sunday_rest",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 g"
+        "section": "Art. 32 lett. g c. 2"
       },
       "discriminant": "continuous_with_sunday_rest",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/shift_allowance_continuous_with_sunday_rest asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_ten_days_of_rotating_shifts[sunday_four]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_ten_days_of_rotating_shifts[sunday_three]"
+      ],
+      "remediation": "State a ShiftWorkEvent with the service."
     },
     {
       "id": "shift_allowance_continuous_without_sunday_rest",
@@ -5488,14 +5623,17 @@
       "variant": "continuous_without_sunday_rest",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 g"
+        "section": "Art. 32 lett. g c. 1"
       },
       "discriminant": "continuous_without_sunday_rest",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/shift_allowance_continuous_without_sunday_rest asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_ten_days_of_rotating_shifts[moved_four]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_ten_days_of_rotating_shifts[moved_three]"
+      ],
+      "remediation": "State a ShiftWorkEvent with the service."
     },
     {
       "id": "shift_work_asso_continuous_three_shift_365_percent",
@@ -6073,9 +6211,9 @@
       "discriminant": "long_distance_drivers",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 17 trasporto lunga percorrenza); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "standard_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for standard_hours_long_distance_drivers. Apply extended regular driver hours and exclude qualifying driving breaks."
+      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 77: \"l'orario ordinario di lavoro può essere esteso ai sensi del D. Lgs. n. 234/2007.\"."
     },
     {
       "id": "standard_hours_multiperiod_no_overtime",
@@ -6128,14 +6266,17 @@
       "variant": "assoambiente_sunday",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 32"
+        "section": "Appendice B Art. 32 lett. c"
       },
       "discriminant": "assoambiente_sunday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sunday_holiday_assoambiente_sunday asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_an_ordinary_sunday[4]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_an_ordinary_sunday[7]"
+      ],
+      "remediation": "The same 7.00 as art. 32 lett. c."
     },
     {
       "id": "sunday_holiday_coincidence_sunday_or_rest",
@@ -6397,14 +6538,19 @@
       "variant": "historical_conventional_base_and_absences",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A commi 6-8"
+        "section": "Art. 65 A cc. 6 e 8"
       },
       "discriminant": "historical_conventional_base_and_absences",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE]",
       "calculation": "supplementary_pension",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_pension_historical_conventional_base_and_absences asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_enrolled_on_the_conventional_base[FixedTerm(renewals=0, naspi_exclusion=<NaspiExclusion.NONE: 'none'>, qualifying_years=None, peak_period=None, planned_months=None, term_ends_on=None, first_term_ends_on=None, entry_pay=False, paid_as_permanent=False, type='fixed_term')]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_enrolled_on_the_conventional_base[Permanent(type='permanent', entry_pay=False, entry_pay_clause=None)]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_month_paid_in_part_owes_the_share_paid",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_month_without_pay_owes_the_insurance_alone"
+      ],
+      "remediation": "State the conventional base of the level."
     },
     {
       "id": "supplementary_pension_historical_grade_employer_table",
@@ -6427,14 +6573,17 @@
       "variant": "nonmember_ten_euros",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A comma 11"
+        "section": "Art. 65 A c. 11"
       },
       "discriminant": "nonmember_ten_euros",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.contractual_fund_contribution",
       "calculation": "supplementary_pension",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.contractual_fund_contribution is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_pension_nonmember_ten_euros asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_not_enrolled[fixed_term]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_not_enrolled[permanent]"
+      ],
+      "remediation": "Permanent workers and apprentices who have not joined; 5.00 more for the insurance."
     },
     {
       "id": "supplementary_pension_part_time_nonproration_fixed",
@@ -6457,14 +6606,16 @@
       "variant": "seniority_conversion_current_workers",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A bis comma 6"
+        "section": "Art. 65 A bis c. 6"
       },
       "discriminant": "seniority_conversion_current_workers",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE].seniority_conversion",
       "calculation": "supplementary_pension",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE].seniority_conversion is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_pension_seniority_conversion_current_workers asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/conversion/test_services.py::test_in_service_keeps_the_increments_already_matured"
+      ],
+      "remediation": "State PensionFundEnrolment.seniority_to_fund and the steps already in pay."
     },
     {
       "id": "supplementary_pension_seniority_conversion_grade_caps",
@@ -6487,14 +6638,17 @@
       "variant": "seniority_conversion_new_hires",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A bis"
+        "section": "Art. 65 A bis cc. 1-2"
       },
       "discriminant": "seniority_conversion_new_hires",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE].seniority_conversion",
       "calculation": "supplementary_pension",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE].seniority_conversion is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_pension_seniority_conversion_new_hires asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/conversion/test_services.py::test_increment_paid_to_the_fund_instead_of_the_pay",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_converted_seniority_stays_whole_in_a_month_paid_in_part"
+      ],
+      "remediation": "State PensionFundEnrolment.seniority_to_fund."
     },
     {
       "id": "supplementary_pension_tfr_only_and_risk_five_euros",
@@ -6502,14 +6656,16 @@
       "variant": "tfr_only_and_risk_five_euros",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A commi 12-14"
+        "section": "Art. 65 A cc. 12-13"
       },
       "discriminant": "tfr_only_and_risk_five_euros",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.contractual_fund_contribution",
       "calculation": "supplementary_pension",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.contractual_fund_contribution is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_pension_tfr_only_and_risk_five_euros asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_tfr_only.py::test_previambiente_owes_its_contractual_contribution"
+      ],
+      "remediation": "State the enrolment by the TFR alone."
     },
     {
       "id": "supplementary_pension_voluntary_employer_2033pct_22_euros",
@@ -6517,14 +6673,17 @@
       "variant": "voluntary_employer_2033pct_22_euros",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 65 A commi 4-5"
+        "section": "Art. 65 A c. 5 a, e"
       },
       "discriminant": "voluntary_employer_2033pct_22_euros",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE]",
       "calculation": "supplementary_pension",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_pension_voluntary_employer_2033pct_22_euros asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_enrolled_on_the_conventional_base[FixedTerm(renewals=0, naspi_exclusion=<NaspiExclusion.NONE: 'none'>, qualifying_years=None, peak_period=None, planned_months=None, term_ends_on=None, first_term_ends_on=None, entry_pay=False, paid_as_permanent=False, type='fixed_term')]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_enrolled_on_the_conventional_base[Permanent(type='permanent', entry_pay=False, entry_pay_clause=None)]"
+      ],
+      "remediation": "State the conventional base. 30.50 in place of 22.00 from 2027 is another row."
     },
     {
       "id": "termination_indemnity_incapacity_tenure_table",
@@ -7360,14 +7519,34 @@
       "variant": "all",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 31"
+        "section": "Art. 31 A cc. 1-2"
       },
       "discriminant": "all",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.additional_months",
       "calculation": "src/italian_payroll_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_accrues_by_months_of_fifteen_days[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_accrues_by_months_of_fifteen_days[fourteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_accrues_by_months_of_fifteen_days[whole-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[A2s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[B1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[B1s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[B2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[B2s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[C1s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[C2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[C2s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[D1s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[D2s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_extra_months_text.py::test_the_thirteenth_has_the_edr_and_not_the_integrativa[Q]"
+      ],
+      "remediation": "Paid in December on the pay of 1 December."
     },
     {
       "id": "thirteenth_month_global_december_proportional",
@@ -7565,9 +7744,9 @@
       "discriminant": "long_distance_company_agreement",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 17 trasporto lunga percorrenza comma 6); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "transport_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for transport_allowance_long_distance_company_agreement. Compute company-agreed long-distance accessory remuneration instead of normal travel allowance."
+      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 77: \"il riconoscimento di un adeguato trattamento economico accessorio\"."
     },
     {
       "id": "travel_allowance_assoambiente_2008_commute",
@@ -7580,9 +7759,9 @@
       "discriminant": "assoambiente_2008_commute",
       "rule": "No value-bearing bundle field or engine path for this clause (Appendice B Art. 37); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "travel_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for travel_allowance_assoambiente_2008_commute. Preserve commute reimbursement only for eligible pre-May 2008 cohort under company plan"
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 198: \"mantenimento ai soli dipendenti in forza al 30-4-2008\"."
     },
     {
       "id": "travel_allowance_company_agreement",
@@ -7595,9 +7774,9 @@
       "discriminant": "company_agreement",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 33); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "travel_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for travel_allowance_company_agreement. Implement and exercise travel_allowance/company_agreement: Art. 33, PDF p. 109, including applicable amount, eligibility and timing."
+      "remediation": "The amount is left to the company agreement: the text sets no national one. State what the company pays. P. 109: \"superiore a trenta giorni calendariali consecutivi\"."
     },
     {
       "id": "travel_allowance_overnight",
@@ -7628,9 +7807,9 @@
       "discriminant": "own_vehicle",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "travel_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for travel_allowance_own_vehicle. Implement and exercise travel_allowance/own_vehicle: Art. 32, PDF p. 106, including applicable amount, eligibility and timing."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 106: \"indennità chilometrica\"."
     },
     {
       "id": "travel_allowance_remote_worker_return",
@@ -7643,9 +7822,9 @@
       "discriminant": "remote_worker_return",
       "rule": "No value-bearing bundle field or engine path for this clause (Art. 12); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "travel_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for travel_allowance_remote_worker_return. Reimburse actual return travel expenses for overseas teleworker called to office."
+      "remediation": "A refund of a documented expense, outside the pay and its bases: the text sets no amount of its own. P. 37: \"l'Azienda sarà tenuta a rimborsagli le spese effettivamente\"."
     },
     {
       "id": "travel_allowance_repeated_24_hour_cycles",
@@ -7710,9 +7889,9 @@
       "discriminant": "naspi_initial_amount",
       "rule": "No value-bearing bundle field or engine path for this clause (Allegato 12 art. 6 comma 5); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "unemployment_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for unemployment_supplement_naspi_initial_amount. Supplement NASPI to initial amount for benefit duration and up to 18 more months; requires persisted unemployed status"
+      "remediation": "Paid by the bilateral solidarity fund on its own terms; the employer owes the contribution, not the benefit. P. 326: \"un'integrazione della stessa che assicuri il mantenimento di un trattamento complessivo pari all'ammontare inizialmente liquidato dall'INPS;\"."
     },
     {
       "id": "unemployment_supplement_naspi_initial_amount_and_18_months",
@@ -7725,9 +7904,9 @@
       "discriminant": "naspi_initial_amount_and_18_months",
       "rule": "No value-bearing bundle field or engine path for this clause (Allegato 12 Art. 6 comma 5); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "unemployment_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for unemployment_supplement_naspi_initial_amount_and_18_months. Supplement NASPI to initial INPS amount during benefit and up to 18 more months on exhaustion, subject to eligibility."
+      "remediation": "Paid by the bilateral solidarity fund on its own terms; the employer owes the contribution, not the benefit. P. 326: \"un'integrazione della stessa che assicuri\"."
     },
     {
       "id": "unemployment_supplement_solidarity_fund",
@@ -7740,9 +7919,9 @@
       "discriminant": "solidarity_fund",
       "rule": "No value-bearing bundle field or engine path for this clause (Allegato 12 art. 6); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "unemployment_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for unemployment_supplement_solidarity_fund. Fund-funded NASPI supplements and special retirement allowances subject to approved agreements"
+      "remediation": "Paid by the bilateral solidarity fund on its own terms; the employer owes the contribution, not the benefit. P. 325: \"erogazione di prestazioni integrative, in termini di importi o durate, rispetto alla Nuova\"."
     },
     {
       "id": "unemployment_supplement_term_worker_naspi_only_first_stage",
@@ -7755,9 +7934,9 @@
       "discriminant": "term_worker_naspi_only_first_stage",
       "rule": "No value-bearing bundle field or engine path for this clause (Allegato 12 Art. 6 comma 6); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "unemployment_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for unemployment_supplement_term_worker_naspi_only_first_stage. Term workers eligible only for first-stage NASPI supplement; early retirement benefit subject to company agreement, not national fixed amount."
+      "remediation": "Paid by the bilateral solidarity fund on its own terms; the employer owes the contribution, not the benefit. P. 326: \"trova applicazione esclusivamente la lettera a) del precedente comma.\"."
     },
     {
       "id": "union_dues_monthly_deduction",
@@ -7859,7 +8038,7 @@
       "calculation": "unpaid_absence",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for unpaid_absence_unjustified_days. Withhold wage for unjustified absence."
+      "remediation": "Art. 36 c. 3, p. 111, names a deduction and not its base. The engine takes 2218.50 / 26 = 85.33 a day at C1, the individual pay; on the whole month (2278.83) it would be 87.65. Needs a clause or a reading on the base of the day lost before a test can close it."
     },
     {
       "id": "wage_absorption_unlawful_level_transfer",
@@ -7902,9 +8081,9 @@
       "discriminant": "solidarity_fund_80_percent",
       "rule": "No value-bearing bundle field or engine path for this clause (Allegato 12 art. 6); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "wage_integration",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for wage_integration_solidarity_fund_80_percent. 80% lost gross wages on suspended hours subject to indexed statutory cap and employer-size duration; employer pays then offsets INPS"
+      "remediation": "Paid by the bilateral solidarity fund on its own terms; the employer owes the contribution, not the benefit. P. 324: \"80 per cento della retribuzione globale che sarebbe spettata al lavoratore per le ore di lavoro\"."
     },
     {
       "id": "wage_protection_driver_reorganisation",
@@ -7947,9 +8126,9 @@
       "discriminant": "bilateral_fund_80_percent_capped",
       "rule": "No value-bearing bundle field or engine path for this clause (Allegato 12 Art. 6); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "wage_support",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for wage_support_bilateral_fund_80_percent_capped. For eligible suspended/reduced hours compute 80% of foregone global wages subject to indexed statutory cap and employer-size duration."
+      "remediation": "Paid by the bilateral solidarity fund on its own terms; the employer owes the contribution, not the benefit. P. 324: \"(80 per cento della retribuzione globale che\"."
     },
     {
       "id": "wage_support_fund_fixed_term_remaining_contract",
@@ -7962,9 +8141,9 @@
       "discriminant": "fund_fixed_term_remaining_contract",
       "rule": "No value-bearing bundle field or engine path for this clause (Allegato 12 Art. 6 comma 2); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
       "calculation": "wage_support",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for wage_support_fund_fixed_term_remaining_contract. For term staff limit fund wage integration to remaining contract; employer advances fund-approved benefit reimbursed by INPS."
+      "remediation": "Paid by the bilateral solidarity fund on its own terms; the employer owes the contribution, not the benefit. P. 325: \"per il periodo massimo di durata residua\"."
     },
     {
       "id": "welfare_contributions_additional_2027",
@@ -7990,11 +8169,15 @@
         "section": "Appendice 3 punto 1 c"
       },
       "discriminant": "previambiente_insurance_2023",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.contractual_fund_contribution.monthly_by_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.employer_funds[PREVIAMBIENTE]",
       "calculation": "welfare_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contractual_fund_contribution.monthly_by_level holds the €5 insurance amount; collect a CCNL-specific test for the 2023 insurance eligibility, amount and dates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_month_without_pay_owes_the_insurance_alone",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_not_enrolled[fixed_term]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/services/test_previambiente.py::test_not_enrolled[permanent]"
+      ],
+      "remediation": "The same 5.00 as art. 65 A c. 13."
     },
     {
       "id": "witness_expenses_official",
@@ -8002,14 +8185,16 @@
       "variant": "official",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32, rimborsi B"
       },
       "discriminant": "official",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 32); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.reasons[court_witness]",
       "calculation": "witness_expenses",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for witness_expenses_official. Implement and exercise witness_expenses/official: Art. 32, PDF p. 106, including applicable amount, eligibility and timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_paid_leave_text.py::test_a_paid_permit_keeps_the_month_whole[court_witness-8-1]"
+      ],
+      "remediation": "State an AbsenceEvent with the reason court_witness: the month stays whole. The refund of the expenses is outside the pay."
     },
     {
       "id": "worker_category_administrative_level_3",
