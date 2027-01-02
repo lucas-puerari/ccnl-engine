@@ -18,7 +18,10 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.entry.models import LevelPassage
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.employment.fact.passage.rules import passage_issues
+from italian_payroll_engine.employment.fact.passage.rules import (
+    hire_date_notice,
+    passage_issues,
+)
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.inputs import (
@@ -277,3 +280,49 @@ def test_a_passage_has_one_time(months: int | None, day: str | None) -> None:
         ValueError, match="Value error, a passage is after some months or from a day"
     ):
         LevelPassage.model_validate(data)
+
+
+def _pharmacist(
+    level: str = "1", contract: object = None, hired: date | None = None
+) -> RunContext:
+    ccnl = load_ccnl("farmacie-private-h121")
+    period = None if hired is None else EmploymentPeriod(hired)
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(
+                contract_type=contract or Permanent(), employment_period=period
+            ),
+            contract=SimpleNamespace(level=ccnl.level_by_code(level)),
+        ),
+    )
+
+
+def test_the_notice_that_asks_for_the_hire_date() -> None:
+    """Farmacie art. 3: level 1 is paid, and the passage to Q3 is not read."""
+    (issue,) = hire_date_notice(_pharmacist())
+
+    assert issue.code == "level_passage_hire_date_unknown"
+    assert issue.capability == "base_salary"
+    assert issue.message == (
+        "the CCNL moves a worker from level 1 to level Q3 after 24 months of "
+        "service, and the hire date is not stated: the run pays level 1; state "
+        "Employment.employment_period, or the new level when the months are past"
+    )
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert (issue.fact, issue.cause) == ("employment_period", IssueCause.FACT)
+    assert issue.blocks is False
+
+
+@pytest.mark.parametrize(
+    "context",
+    [
+        _pharmacist(hired=date(2026, 1, 1)),
+        _pharmacist(level="2"),
+        _pharmacist(contract=Apprentice(3)),
+    ],
+    ids=["hire-date-stated", "no-passage", "apprentice"],
+)
+def test_when_the_hire_date_is_not_asked_for(context: RunContext) -> None:
+    """With the date, at a level without a passage, and for an apprentice."""
+    assert hire_date_notice(context) == ()

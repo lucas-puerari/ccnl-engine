@@ -24,6 +24,7 @@ from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySour
 _LOGISTICS = "logistica-trasporto-confetra"
 _CRAFTS = "metalmeccanico-artigianato"
 _PORTERS = "portieri-fabbricati-confedilizia"
+_PHARMACY = "farmacie-private-h121"
 
 
 @pytest.mark.parametrize(
@@ -54,6 +55,31 @@ def test_transition_errors_identify_the_fact_to_correct(
             absent=Absences(),
         )
     assert (caught.value.field, caught.value.feature) == (field, "base_salary")
+
+
+@pytest.mark.parametrize(
+    ("hire", "code"),
+    [
+        (None, "1"),
+        (date(2023, 8, 1), "1"),
+        (date(2023, 7, 31), "Q3"),
+    ],
+    ids=["unstated", "next-month", "month-of-the-end"],
+)
+def test_a_level_that_pays_without_the_hire_date(hire: date | None, code: str) -> None:
+    """Farmacie art. 3, level 1: Q3 after 24 months, level 1 without the date."""
+    ccnl = load_ccnl(_PHARMACY)
+    level = ccnl.level_by_code("1")
+    found = transitioned_level(
+        ccnl,
+        level,
+        Permanent(),
+        date(2025, 7, 1),
+        None,
+        hired_on=hire,
+        absent=Absences(),
+    )
+    assert found.code == code
 
 
 @pytest.mark.parametrize(
