@@ -127,12 +127,24 @@ def test_two_supplementary_hours() -> None:
     assert events_pay(result) == ["25.78"]
 
 
-def test_fifteen_days_of_notice_on_a_change_of_contractor() -> None:
-    """Half of 1,938.73 with its thirteenth share, 2,100.29 / 2 = 1,050.15."""
+@pytest.mark.parametrize(
+    ("cause", "paid", "owed"),
+    [
+        (TerminationCause.DISMISSAL, ["1050.15"], []),
+        (TerminationCause.RESIGNATION, [], ["210.03 for 3 unworked days"]),
+    ],
+    ids=["dismissal", "resignation"],
+)
+def test_the_notice_on_a_change_of_contractor(
+    cause: TerminationCause, paid: list[str], owed: list[str]
+) -> None:
+    """15 and 3 days of 1,938.73 with its thirteenth share, 2,100.29 over 30.
+
+    The employer pays his; what the worker owes is stated by the run, which asks
+    for the pay it may be withheld from.
+    """
     day = date(2026, 6, 15)
-    period = EmploymentPeriod(
-        date(2015, 1, 1), day, TerminationCause.DISMISSAL, just_cause=False
-    )
+    period = EmploymentPeriod(date(2015, 1, 1), day, cause, just_cause=False)
     result = run_tlc(
         6,
         level="CRM-C1",
@@ -142,4 +154,6 @@ def test_fifteen_days_of_notice_on_a_change_of_contractor() -> None:
         events=(NoticeIndemnityEvent(received_on=day),),
     )
 
-    assert events_pay(result) == ["1050.15"]
+    asked = [str(i) for i in result.issues if i.code == "notice_owed_by_worker"]
+    assert events_pay(result) == paid
+    assert [o in a for o, a in zip(owed, asked, strict=True)] == [True] * len(owed)

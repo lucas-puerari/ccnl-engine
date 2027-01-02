@@ -76,3 +76,23 @@ def test_the_steps_matured_before_a_promotion_keep_their_amount() -> None:
     result = run_tlc(hired=date(2017, 6, 1), employment={"seniority": fact})
 
     assert cents(result, "seniority") == {"seniority": "92.96"}
+
+
+@pytest.mark.parametrize(
+    ("level", "hired", "employer", "months"),
+    [
+        ("A1", date(2024, 6, 1), {}, 18),
+        ("A2", date(2025, 7, 1), {}, 12),
+        ("A2", date(2023, 1, 1), {}, 36),
+        ("CRM-B1", date(2025, 7, 1), {"subsector": "crm_bpo"}, 12),
+    ],
+    ids=["first-level", "customer-care", "second-level", "crm-customer-care"],
+)
+def test_the_run_warns_of_a_passage_to_the_next_level(
+    level: str, hired: date, employer: dict[str, str], months: int
+) -> None:
+    """P. 54, cap. D, 18 and 36 months; pp. 59 and 141, 12 for the customer care."""
+    result = run_tlc(8, level=level, hired=hired, employer=employer)
+    notices = [str(i) for i in result.issues if i.code == "level_passage_reached"]
+
+    assert any(f"after {months} months" in n for n in notices)

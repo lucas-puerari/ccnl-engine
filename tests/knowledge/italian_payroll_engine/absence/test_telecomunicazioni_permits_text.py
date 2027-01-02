@@ -5,7 +5,9 @@ quindici giorni consecutivi" (art. 32 c. 5, PDF p. 88); study "per un massimo di
 150 ore pro-capite per triennio" (art. 33 c. 2, p. 91); exams "i due giorni
 lavorativi, precedenti la sessione di esami" and, at the university, "ulteriori
 nove giorni lavorativi complessivi in ragione d'anno civile" (art. 34 cc. 3-4, p.
-92); the permits of L. 104/1992 count for the TFR (art. 39 c. 1, p. 101).
+92); a month of unpaid leave "non è computabile nell'anzianità di servizio" (art. 34
+c. 13, p. 93; also art. 32 c. 14, p. 89, and art. 39 c. 8, p. 101); the permits of
+L. 104/1992 count for the TFR (art. 39 c. 1, p. 101).
 
 Level C1: a day off without pay takes 1,988.73 / 26 = 76.49.  A fine is "non
 superiore a tre ore della retribuzione base" (art. 46, p. 111): three hours of
@@ -85,6 +87,22 @@ def test_a_day_without_pay() -> None:
     event = AbsenceEvent(event_date=_DAY, hours=Decimal(8))
 
     assert events_pay(run_tlc(events=(event,))) == ["76.49"]
+
+
+def test_a_month_of_unpaid_leave_accrues_nothing() -> None:
+    """March without pay: 1,988.73 taken off and no ferie."""
+    event = AbsenceEvent(
+        date(2026, 3, 1),
+        Decimal(173),
+        end_date=date(2026, 3, 31),
+        no_pay_due=True,
+        suspends_accrual=True,
+    )
+    result = run_tlc(events=(event,))
+
+    assert result.unpaid_absence_deduction == Decimal("1988.73")
+    (ferie,) = [b for b in result.leave_balances if b.bucket.value == "ferie"]
+    assert ferie.accrued_twelfths == Decimal(0)
 
 
 @pytest.mark.parametrize(("fine", "taken"), [("33.00", "33.00"), ("34.00", "33.79")])
