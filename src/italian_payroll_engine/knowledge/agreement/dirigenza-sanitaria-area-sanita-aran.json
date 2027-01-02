@@ -2752,7 +2752,8 @@
             "direttore_sc",
             "rapporto_non_esclusivo",
             "professioni_sanitarie",
-            "specializzando"
+            "specializzando",
+            "esclusivita_ex_direttore_sc"
           ],
           "career_service": true,
           "service_months_threshold": 0,
@@ -2853,7 +2854,8 @@
             "rapporto_non_esclusivo",
             "professioni_sanitarie",
             "esclusivita_trattenuta_fino_5",
-            "specializzando"
+            "specializzando",
+            "esclusivita_ex_direttore_sc"
           ],
           "career_service": true,
           "service_months_threshold": 60,
@@ -2954,7 +2956,8 @@
             "rapporto_non_esclusivo",
             "professioni_sanitarie",
             "esclusivita_trattenuta_5_15",
-            "specializzando"
+            "specializzando",
+            "esclusivita_ex_direttore_sc"
           ],
           "career_service": true,
           "service_months_threshold": 180,
@@ -3537,7 +3540,8 @@
               "effective_from": "2019-12-19"
             },
             "transformation": "A negative evaluation of the Collegio tecnico puts off the higher band by one year. State the role esclusivita_trattenuta_fino_5 only for the months of that delay: the lower band is paid and the higher one left out."
-          }
+          },
+          "service_months_threshold": 60
         },
         {
           "code": "ESCLUSIVITA_TRATTENUTA_5_15",
@@ -3637,7 +3641,8 @@
               "effective_from": "2019-12-19"
             },
             "transformation": "A negative evaluation of the Collegio tecnico puts off the higher band by one year. State the role esclusivita_trattenuta_5_15 only for the months of that delay: the lower band is paid and the higher one left out."
-          }
+          },
+          "service_months_threshold": 180
         },
         {
           "code": "ANTICIPAZIONE_2022_2023",
@@ -3838,6 +3843,106 @@
             },
             "transformation": "Art. 14 c. 3 CCNL 27.2.2026 (PDF p. 20): EUR 14.935,00 over 13 payments, half of it: 574.42. Declared reading: the value of a month is the yearly amount over 13. State the role of the post replaced, besides the role of the own post. For a temporary absence nothing is due in the first two months, unless the absence lasts longer: then also those months are paid (cc. 1-2), so state the role from the first month once the two are passed. Not in the TFR base: art. 34 CCNL 10.2.2004 does not list it."
           }
+        },
+        {
+          "code": "ESCLUSIVITA_EX_DIRETTORE_SC",
+          "description": "Indennità di esclusività of the head of a complex structure not confirmed after a negative evaluation: the band just below (art. 62 c. 2 CCNL 19.12.2019), with the role 'esclusivita_ex_direttore_sc'",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "value": "1035.49",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(3)",
+                    "quote": "13.461,36"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "1315.07",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie",
+            "specializzando"
+          ],
+          "career_service": true,
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "contribution_relevant": true,
+          "part_time_proportionable": false,
+          "role": "esclusivita_ex_direttore_sc",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2016-2018",
+                "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+              },
+              "page": "77",
+              "section": "Art. 62 c. 2",
+              "quote": "la perdita dell’indennità di struttura complessa ove attribuita e l’attribuzione dell’indennità di esclusività della fascia immediatamente inferiore"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-12-19"
+            },
+            "transformation": "The band just below that of the heads of a complex structure is the one over fifteen years, whatever the years of service. State the role esclusivita_ex_direttore_sc in place of direttore_sc."
+          }
         }
       ],
       "provenance": {
@@ -3964,7 +4069,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "6596a146f99c65214952f50732bee599e4ee21aece487e237da23e7c6afada5d",
+    "source_hash": "0bf5d082b5a7573a8c1e18e77a7cb6d034c556ffab694392dd6f628f70ef8eda",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -4403,7 +4508,9 @@
           "rateo_base_excluded": [
             "IND_POLIZIA_GIUDIZIARIA",
             "IND_RISCHIO_RADIOLOGICO_ESPOSTO",
-            "IND_RISCHIO_RADIOLOGICO_SPECIALISTA"
+            "IND_RISCHIO_RADIOLOGICO_SPECIALISTA",
+            "SOSTITUZIONE_SC_MEDICA",
+            "SOSTITUZIONE_SS_DIPARTIMENTALE"
           ],
           "provenance": {
             "status": "derived",

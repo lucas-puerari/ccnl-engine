@@ -345,14 +345,15 @@
         "section": "Art. 62(2)"
       },
       "discriminant": "negative_evaluation",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[36]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[40]",
       "calculation": "exclusivity_allowance",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_of_trainees_and_after_a_negative_evaluation[health-first-band-held]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_of_trainees_and_after_a_negative_evaluation[health-former-director]",
         "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_of_trainees_and_after_a_negative_evaluation[health-second-band-held]"
       ],
-      "remediation": "For the year of delay state the role esclusivita_trattenuta_fino_5 or esclusivita_trattenuta_5_15. A head of a complex structure who is not confirmed loses the role direttore_sc and falls to the band of the years of service."
+      "remediation": "State the role esclusivita_ex_direttore_sc in place of direttore_sc: the band over fifteen years is paid. For the one-year delay of the other dirigenti (cc. 3-4) state esclusivita_trattenuta_fino_5 or esclusivita_trattenuta_5_15."
     },
     {
       "id": "exclusivity_allowance_nonexclusive_zero",

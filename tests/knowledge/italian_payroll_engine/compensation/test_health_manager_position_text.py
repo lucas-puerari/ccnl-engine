@@ -308,6 +308,8 @@ def test_2020_initial_position_and_guarantee(
         (_HEALTH, 2021, {"first"}, 38, "TRATTENUTA_FINO_5", "166.86"),
         (_MEDICAL, 2011, {"second"}, 38, "TRATTENUTA_5_15", "993.33"),
         (_HEALTH, 2011, {"second"}, 38, "TRATTENUTA_5_15", "565.09"),
+        (_MEDICAL, 2016, {"former"}, 38, "EX_DIRETTORE_SC", "1353.78"),
+        (_HEALTH, 2016, {"former"}, 38, "EX_DIRETTORE_SC", "1315.07"),
     ],
     ids=[
         "medical-trainee",
@@ -317,6 +319,8 @@ def test_2020_initial_position_and_guarantee(
         "health-first-band-held",
         "medical-second-band-held",
         "health-second-band-held",
+        "medical-former-director",
+        "health-former-director",
     ],
 )
 def test_exclusivity_of_trainees_and_after_a_negative_evaluation(
@@ -328,11 +332,14 @@ def test_exclusivity_of_trainees_and_after_a_negative_evaluation(
     hours, 246.11 x 32/38 = 207.25 and 166.86 x 32/38 = 140.51; Art. 87(10),
     p. 127, keeps it whole for a part-time dirigente. 2016-2018 Art. 62(3)-(4),
     p. 77: after five or fifteen years a negative evaluation delays the higher
-    band (993.33, 1,353.78; 565.09, 1,315.07) by one year.
+    band (993.33, 1,353.78; 565.09, 1,315.07) by one year. Art. 62(2): the head
+    of a complex structure who is not confirmed falls to the band just below,
+    the one over fifteen years, after ten years of service too.
     """
     names = {
         "first": "esclusivita_trattenuta_fino_5",
         "second": "esclusivita_trattenuta_5_15",
+        "former": "esclusivita_ex_direttore_sc",
     }
     pay = _march(agreement, {names.get(r, r) for r in roles}, hired, hours)
     lines = {k: v for k, v in pay.items() if k.startswith("allowance_ESCLUSIVITA")}
