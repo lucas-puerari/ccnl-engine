@@ -1,5 +1,7 @@
 """Prorate a new step whose payment starts within the competence month."""
 
+from __future__ import annotations
+
 from calendar import monthrange
 from datetime import timedelta
 from decimal import Decimal
