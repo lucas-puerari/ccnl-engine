@@ -77,7 +77,7 @@ def test_level_one_is_paid_without_the_hire_date(ccnl: str, amount: Decimal) -> 
     """The 24 months cannot be read: a notice asks for the date, nothing stops."""
     worker = replace(pharmacist(ccnl, "1"), employment_period=None)
     result = pharmacy_run(worker, 3)
-    (notice,) = (i for i in result.issues if i.fact == "employment_period")
+    (notice,) = (i for i in result.issues if "the hire date" in i.message)
 
     assert result.period_gross == amount
     assert notice.blocks is False

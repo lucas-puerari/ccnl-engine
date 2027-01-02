@@ -106,7 +106,7 @@ def hire_date_notice(ctx: RunContext) -> tuple[CalculationIssue, ...]:
                 "new level when the months are past"
             ),
             status=CalculationStatus.PROVISIONAL,
-            fact="employment_period",
+            cause=IssueCause.CONDITION,
             blocks=False,
         ),
     )

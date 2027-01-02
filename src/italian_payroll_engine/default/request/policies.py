@@ -121,7 +121,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "is named by pension_fund_service_unknown or sickness_service_unknown, "
         "an allowance of the staff in service on a day (FISM art. 46) by "
         "allowance_hire_date_unknown, an elemento perequativo by "
-        "equalisation_service_unknown",
+        "equalisation_service_unknown, a passage of level by service by "
+        "level_passage_hire_date_unknown",
     ),
     "Employment.weekly_hours": requires_fact(
         "base_salary",

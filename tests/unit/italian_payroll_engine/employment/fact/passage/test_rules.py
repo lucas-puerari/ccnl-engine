@@ -310,7 +310,7 @@ def test_the_notice_that_asks_for_the_hire_date() -> None:
         "Employment.employment_period, or the new level when the months are past"
     )
     assert issue.status is CalculationStatus.PROVISIONAL
-    assert (issue.fact, issue.cause) == ("employment_period", IssueCause.FACT)
+    assert issue.cause is IssueCause.CONDITION
     assert issue.blocks is False
 
 
