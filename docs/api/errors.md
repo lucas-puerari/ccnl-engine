@@ -11,7 +11,7 @@ Intercetta `PayrollEngineError` o una sua sottoclasse quando gestisci un ingress
 | `MissingRequiredFactError` | `missing_required_fact` | Il calcolo richiede un fatto non fornito da chi chiama |
 | `UnsupportedTaxYearError` | `unsupported_tax_year` | Mancano le tabelle fiscali per l'anno del pagamento |
 | `OutOfScopeError` | `out_of_scope` | Il motore non modella il calcolo richiesto |
-| `DataIntegrityError` | `data_integrity` | File incluso mancante, illeggibile, non JSON o diverso dall'hash del manifesto (verificato una volta per risorsa), oppure invariante di stato violata. Reinstalla il pacchetto |
+| `DataIntegrityError` | `data_integrity` | File incluso mancante, illeggibile, non JSON o non corrispondente all'hash del manifesto (verificato una volta per risorsa), oppure invariante di stato violata. Reinstalla il pacchetto |
 
 Gli ingressi sono dataclass immutabili, validati alla creazione. I validatori condivisi controllano tipo e intervallo degli scalari:
 
