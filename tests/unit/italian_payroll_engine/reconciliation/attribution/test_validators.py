@@ -3,13 +3,17 @@
 from dataclasses import replace
 from decimal import Decimal
 
+import pytest
+
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
 from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
 from italian_payroll_engine.reconciliation.attribution.validators import (
+    ACCOUNT_CAPABILITIES,
     check_amount_has_decision,
+    entry_capabilities,
 )
 from italian_payroll_engine.reconciliation.types import (
     InvariantCode,
@@ -19,6 +23,7 @@ from tests.unit.italian_payroll_engine.reconciliation.builders import (
     COMPETENCE,
     PAYMENT_DATE,
     ResultBuilder,
+    ledger_entry,
 )
 
 
@@ -77,3 +82,22 @@ def test_reports_only_nonzero_entries_without_a_matching_decision() -> None:
             actual=Decimal(-2),
         ),
     ]
+
+
+def test_the_award_of_a_bilateral_fund_is_posted_by_the_bonus() -> None:
+    """Its own pay-item kind keeps the capability of a bonus."""
+    entry = ledger_entry("award", AccountKind.CASH_EARNINGS, Decimal(100))
+    award = entry.model_copy(
+        update={"pay_item_kind": "bilateral_income_support_earning"}
+    )
+    assert entry_capabilities(award) == {"bonus"}
+
+
+def test_an_account_without_a_capability_maps_to_none_of_them(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An account nobody mapped gives an empty set, not a missing value."""
+    entry = ledger_entry("tfr", AccountKind.TFR_ACCRUAL, Decimal(10))
+    assert entry_capabilities(entry) == {"tfr"}
+    monkeypatch.delitem(ACCOUNT_CAPABILITIES, AccountKind.TFR_ACCRUAL)
+    assert entry_capabilities(entry) == frozenset()

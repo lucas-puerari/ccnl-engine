@@ -12,7 +12,7 @@ Aggiungi i dati che conosci e controlla quelli usati. Se lasci un campo vuoto, l
 
 - **Lordo:** paga prima delle trattenute.
 - **Netto:** quanto ricevi.
-- **Costo per il datore:** comprende anche le spese dell'azienda e il TFR (somma che matura durante il rapporto e di norma si riceve alla fine).
+- **Costo per il datore:** comprende anche le spese dell'azienda e il TFR (somma che matura durante il rapporto e di norma si riceve alla fine). Non comprende le indennità che l'azienda anticipa e poi recupera, per esempio quella INPS di malattia.
 
 Controlla i mesi con paghe extra, ferie pagate o aumenti del minimo. Residenza, familiari a carico, redditi precedenti, tariffa assicurativa dell'azienda, ore extra e assenze possono cambiare la stima. Inserisci i dati mancanti e riprova.
 
