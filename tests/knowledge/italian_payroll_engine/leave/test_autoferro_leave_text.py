@@ -66,3 +66,28 @@ def test_one_month_of_leave_at_the_end(level: str, hired: date, amount: str) -> 
     )
 
     assert paid(result, "leave_ferie") == [Decimal(amount)]
+
+
+@pytest.mark.parametrize(
+    ("ended", "amounts"),
+    [
+        (date(2026, 3, 31), ["64.87"]),
+        (date(2026, 6, 30), ["64.87"]),
+        (date(2026, 9, 30), []),
+        (date(2026, 11, 30), ["68.20"]),
+    ],
+    ids=["19-march", "corpus-domini", "no-holiday", "4-november"],
+)
+def test_an_abolished_holiday_not_used(ended: date, amounts: list[str]) -> None:
+    """Accordo of 2015, art. 29 (p. 48): "una quota giornaliera di retribuzione".
+
+    19 March, Ascension, Corpus Domini (4 June 2026) and 4 November, not 29
+    June.  A thirtieth of 1,946.12 to July, 64.87, and of 2,046.12 from August,
+    68.20, for the day that falls in the month of the exit.
+    """
+    period = EmploymentPeriod(
+        date(2020, 1, 1), ended, ended_by=TerminationCause.RESIGNATION
+    )
+    result = run(month=ended.month, period=period)
+
+    assert paid(result, "leave_ex_festivita") == [Decimal(a) for a in amounts]

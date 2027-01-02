@@ -218,7 +218,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoferrotranvieri-internavigatori",
       "ruleset_version": "2026.2",
-      "source_hash": "eaba3c82dbdfa2b0fa663cb89870adbaae73841d163ab3ccdd97ee53bbdde24c",
+      "source_hash": "80f1dbb99de9549f0e03dbf846b791d37947facb6f1fa08a1713677e6e95c59d",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/autoferrotranvieri-internavigatori.json.gz"

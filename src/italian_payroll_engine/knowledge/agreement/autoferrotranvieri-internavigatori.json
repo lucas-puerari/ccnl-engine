@@ -12501,7 +12501,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "eaba3c82dbdfa2b0fa663cb89870adbaae73841d163ab3ccdd97ee53bbdde24c",
+    "source_hash": "80f1dbb99de9549f0e03dbf846b791d37947facb6f1fa08a1713677e6e95c59d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13621,7 +13621,7 @@
                 "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
               },
               "section": "art. 29 c. 1",
-              "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+              "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL e riferiti a: 19 marzo (San Giuseppe) Ascensione Corpus Domini 4 novembre (Unità Nazionale)",
               "page": "48"
             },
             "extraction": {
@@ -13632,7 +13632,13 @@
               "effective_from": "2015-11-28"
             },
             "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
-          }
+          },
+          "abolished_days": [
+            "03-19",
+            "ascension",
+            "corpus_domini",
+            "11-04"
+          ]
         }
       ],
       "termination": {
@@ -14978,7 +14984,7 @@
                   "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
                 },
                 "section": "art. 29 c. 1",
-                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL e riferiti a: 19 marzo (San Giuseppe) Ascensione Corpus Domini 4 novembre (Unità Nazionale)",
                 "page": "48"
               },
               "extraction": {
@@ -14989,7 +14995,13 @@
                 "effective_from": "2015-11-28"
               },
               "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
-            }
+            },
+            "abolished_days": [
+              "03-19",
+              "ascension",
+              "corpus_domini",
+              "11-04"
+            ]
           }
         ],
         "termination": {
@@ -15099,7 +15111,7 @@
                   "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
                 },
                 "section": "art. 29 c. 1",
-                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL e riferiti a: 19 marzo (San Giuseppe) Ascensione Corpus Domini 4 novembre (Unità Nazionale)",
                 "page": "48"
               },
               "extraction": {
@@ -15110,7 +15122,13 @@
                 "effective_from": "2015-11-28"
               },
               "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
-            }
+            },
+            "abolished_days": [
+              "03-19",
+              "ascension",
+              "corpus_domini",
+              "11-04"
+            ]
           }
         ],
         "termination": {
@@ -15220,7 +15238,7 @@
                   "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
                 },
                 "section": "art. 29 c. 1",
-                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL e riferiti a: 19 marzo (San Giuseppe) Ascensione Corpus Domini 4 novembre (Unità Nazionale)",
                 "page": "48"
               },
               "extraction": {
@@ -15231,7 +15249,13 @@
                 "effective_from": "2015-11-28"
               },
               "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
-            }
+            },
+            "abolished_days": [
+              "03-19",
+              "ascension",
+              "corpus_domini",
+              "11-04"
+            ]
           }
         ],
         "termination": {
@@ -15341,7 +15365,7 @@
                   "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
                 },
                 "section": "art. 29 c. 1",
-                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL e riferiti a: 19 marzo (San Giuseppe) Ascensione Corpus Domini 4 novembre (Unità Nazionale)",
                 "page": "48"
               },
               "extraction": {
@@ -15352,7 +15376,13 @@
                 "effective_from": "2015-11-28"
               },
               "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
-            }
+            },
+            "abolished_days": [
+              "03-19",
+              "ascension",
+              "corpus_domini",
+              "11-04"
+            ]
           }
         ],
         "termination": {
@@ -15462,7 +15492,7 @@
                   "sha256": "a7d7f5970a51d3c5d9ad68f6309c2021575dedba51ed5537c41a1b06702e24ed"
                 },
                 "section": "art. 29 c. 1",
-                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL",
+                "quote": "sono attribuiti 4 giorni di ferie o permesso retribuito da aggiungersi ai periodi a tale titolo riconosciuti dal CCNL e riferiti a: 19 marzo (San Giuseppe) Ascensione Corpus Domini 4 novembre (Unità Nazionale)",
                 "page": "48"
               },
               "extraction": {
@@ -15473,7 +15503,13 @@
                 "effective_from": "2015-11-28"
               },
               "transformation": "Four days of 6.5 hours, 39 over six days (art. 15 of 1976)."
-            }
+            },
+            "abolished_days": [
+              "03-19",
+              "ascension",
+              "corpus_domini",
+              "11-04"
+            ]
           }
         ],
         "termination": {
