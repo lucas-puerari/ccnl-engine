@@ -50,7 +50,7 @@ def owes_element_alone(
         True for a fixed term only too short for a fund whose element is owed to
         every worker (``alternative_short_terms``), unless the employer pays it.
     """
-    if not fund.alternative_short_terms or not _too_short(fund, request, day):
+    if fund.alternative_short_terms is None or not _too_short(fund, request, day):
         return False
     if fund.code in (request.employer.contractual_funds or ()):
         return False

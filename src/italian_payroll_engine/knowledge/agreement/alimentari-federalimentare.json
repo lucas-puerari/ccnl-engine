@@ -101,7 +101,7 @@
       },
       {
         "kind": "info",
-        "text": "SUGAR (sub-sector saccarifero, with the role sugar_industry for the higher duties; each is refused without the other): the fixed production premium, divisor 174, premiums, leave, notice of the operai and sickness of the clerks are modelled. The quattordicesima is 226 hours of normal pay (minimo, merit, steps and contingenza), the fixed premium and the IAR one month; the top-up of an absence an insurer pays counts it as one month. Not modelled: the 80% for a call from home, the 10% of the night guards, the 20% of flexible hours and the extra hours of three-shift workers."
+        "text": "SUGAR (sub-sector saccarifero, with the role sugar_industry for the higher duties; the role is refused without the sub-sector, and the higher duties without the role): the fixed production premium, divisor 174, premiums, leave, notice of the operai and sickness of the clerks are modelled. The quattordicesima is 226 hours of normal pay (minimo, merit, steps and contingenza), the fixed premium and the IAR one month; the top-up of an absence an insurer pays counts it as one month. Not modelled: the 80% for a call from home, the 10% of the night guards, the 20% of flexible hours and the extra hours of three-shift workers."
       }
     ]
   },
@@ -527,7 +527,30 @@
         "minimum_fixed_term_months": 9,
         "fixed_term_months_in_year": true,
         "opt_in_from": "2029-06-01",
-        "alternative_short_terms": true
+        "alternative_short_terms": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-industria-alimentare-2024-03-01",
+              "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+              "published_on": "2024-03-01",
+              "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+            },
+            "page": "155, 157",
+            "section": "Art. 74 bis; Art. 74 quater",
+            "quote": "le imprese non aderenti alla bilateralità e che non versano il relativo contributo dovranno erogare a ciascun lavoratore un importo forfettario pari a euro 20 lordi mensili per dodici mensilità"
+          },
+          "transformation": "The EUR 20 go to each worker, so also to the fixed terms of fewer than nine months in the year, whom FASA does not cover (art. 74 quater).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2023-12-01",
+            "verification_status": "unverified"
+          }
+        }
       },
       {
         "code": "cassa_maternita",
@@ -5733,7 +5756,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 1 (217) nuovo IAR dal 01/12/23 141,53, nuovo IAR dal 01/09/27 158,83]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5780,7 +5803,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 1 47,17, 01.01.27 70,76"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6176,7 +6199,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 2 (202) nuovo IAR dal 01/12/23 131,74, nuovo IAR dal 01/09/27 147,84]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6223,7 +6246,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 2 43,91, 01.01.27 65,87"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6619,7 +6642,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 3 (182) nuovo IAR dal 01/12/23 118,70, nuovo IAR dal 01/09/27 133,21]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6666,7 +6689,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 3 39,57, 01.01.27 59,35"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7020,7 +7043,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 4 (161) nuovo IAR dal 01/12/23 105,00, nuovo IAR dal 01/09/27 117,83]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7067,7 +7090,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 4 35,00, 01.01.27 52,50"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7421,7 +7444,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 5 (147) nuovo IAR dal 01/12/23 95,87, nuovo IAR dal 01/09/27 107,59]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7468,7 +7491,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 5 31,96, 01.01.27 47,94"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7822,7 +7845,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 6 (136) nuovo IAR dal 01/12/23 88,69, nuovo IAR dal 01/09/27 99,53]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7869,7 +7892,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 6 29,57, 01.01.27 44,35"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8223,7 +8246,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 7 (124) nuovo IAR dal 01/12/23 80,87, nuovo IAR dal 01/09/27 90,75]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8270,7 +8293,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 7 26,96, 01.01.27 40,44"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8624,7 +8647,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 8 (117) nuovo IAR dal 01/12/23 76,30, nuovo IAR dal 01/09/27 85,63]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8671,7 +8694,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 8 25,43, 01.01.27 38,15"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -9025,7 +9048,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 9 (110) nuovo IAR dal 01/12/23 71,74, nuovo IAR dal 01/09/27 80,51]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -9072,7 +9095,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 9 23,91, 01.01.27 35,87"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -9426,7 +9449,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 17; Allegato 52, all. 1",
               "quote": "Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su 13°, 14° e T.F.R. [Allegato 52: livello 10 (100) nuovo IAR dal 01/12/23 65,21, nuovo IAR dal 01/09/27 73,18]"
             },
-            "transformation": "IAR of the oil level. Scanned table, read on the image.",
+            "transformation": "IAR of the oil level. Scanned table, read on the image. The increase of 1 September 2027 is confirmed by the readable text: EUR 11 on parameter 138 (p. 278), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -9473,7 +9496,7 @@
               "section": "Art. 51 bis; Allegato 52, all. 3",
               "quote": "Trattamento mancata contrattazione di II livello 01.01.23 10 21,74, 01.01.27 32,61"
             },
-            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image.",
+            "transformation": "Element of a firm without second-level bargaining, 12 months, on no institute, as in Art. 51 bis. Scanned table, read on the image. The increase of 1 January 2027 is confirmed by the readable text: EUR 15 on parameter 137 in the general table (p. 119) and the same on 138 here (point 17, p. 277), to the cent.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -10003,7 +10026,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "241128f7764361737dac0a8a304d2a75a7270c76a7023443bf63760c146459b7",
+    "source_hash": "713f93bd612060cadbb22cab2cca025418542fe9a350ad749fd9add9bf53d197",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

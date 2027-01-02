@@ -366,7 +366,8 @@ def test_the_increases_are_those_of_the_general_table_on_138() -> None:
 
     The general table (p. 116) raises the 230 points of level 1S by 100.73,
     100.73 and 65.47: 60, 60 and 39 on 137 points.  The same sums on 138 points
-    give every scanned increase of p. 453, to the cent.
+    give every scanned increase of p. 453, to the cent.  So do the 11 euro of the
+    IAR (p. 278) and the 15 of Art. 51 bis (p. 119: 25.18 at level 1S).
     """
     points = (217, 202, 182, 161, 147, 136, 124, 117, 110, 100)
     cent = Decimal("0.01")
@@ -381,3 +382,6 @@ def test_the_increases_are_those_of_the_general_table_on_138() -> None:
         minimi = [Decimal(v) for v in _TABLE[code].split()[:4]]
         for before, after, euro in zip(minimi, minimi[1:], sums, strict=False):
             assert abs(after - before - euro * point / 138) <= cent
+        iar, iar_2027, element, element_2027 = map(Decimal, _TABLE[code].split()[4:8])
+        assert abs(iar_2027 - iar - Decimal(11) * point / 138) <= cent
+        assert abs(element_2027 - element - Decimal(15) * point / 138) <= cent

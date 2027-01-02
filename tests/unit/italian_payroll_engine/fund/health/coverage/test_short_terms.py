@@ -23,14 +23,15 @@ if TYPE_CHECKING:
 _DAY = date(2026, 3, 1)
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _ONE = {"periods": [{"valid_from": "2020-01-01", "valid_until": None, "value": "20"}]}
+_SOURCE = {"status": "assumed", "location": None, "note": "test"}
 _DATA: dict[str, object] = {
     "code": "health",
     "description": "health",
     "employer": {"monthly": _ONE},
     "alternative": {"monthly": _ONE},
     "minimum_fixed_term_months": 9,
-    "alternative_short_terms": True,
-    "provenance": {"status": "assumed", "location": None, "note": "test"},
+    "alternative_short_terms": _SOURCE,
+    "provenance": _SOURCE,
 }
 
 
@@ -94,7 +95,7 @@ def test_a_worker_of_the_fund_is_not_one_of_the_element_alone(
 @pytest.mark.parametrize(
     "fields",
     [
-        {"alternative_short_terms": False},
+        {"alternative_short_terms": None},
         {"categories": [_I]},
         {"levels": ["4"]},
         {"provinces": ["MI"]},

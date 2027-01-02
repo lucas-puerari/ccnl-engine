@@ -162,7 +162,7 @@ class ContractualFund(FundScope):
         alternative_tfr: Whether the element enters the TFR base.
         alternative_scaled: Whether the element follows the minimo of the run
             (part time, partial month); false when the text wants it whole.
-        alternative_short_terms: Whether the element is owed also to the fixed
+        alternative_short_terms: The clause that owes the element also to the fixed
             terms too short for the fund, which only an employer that does not
             pay it then owes something (Alimentari art. 74 bis: "a ciascun
             lavoratore").
@@ -237,7 +237,7 @@ class ContractualFund(FundScope):
     alternative_tfr: bool = False
     alternative_scaled: bool = True
     alternative_in_pay: bool = False
-    alternative_short_terms: bool = False
+    alternative_short_terms: RuleProvenance | None = None
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
     late_entry_whole: bool = False
@@ -282,7 +282,7 @@ class ContractualFund(FundScope):
             "alternative_in_pay needs an alternative": self.alternative_in_pay
             and self.alternative is None,
             "alternative_short_terms needs an alternative of its own": (
-                self.alternative_short_terms
+                self.alternative_short_terms is not None
                 and (self.alternative is None or self.alternative_in_pay)
             ),
         }
