@@ -3513,6 +3513,7 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_turismo_confesercenti_agency_holiday_text.py::test_eight_holiday_hours_in_a_travel_agency",
         "tests/unit/italian_payroll_engine/compensation/test_turismo_confesercenti_comparti.py::test_the_agenzie_bands_replace_the_general_ones[agenzie_viaggio-0.40-0.50-0.50-0.40-0.40]"
       ],
       "remediation": "None: the collected CCNL-specific node checks the quoted value and applicability."
