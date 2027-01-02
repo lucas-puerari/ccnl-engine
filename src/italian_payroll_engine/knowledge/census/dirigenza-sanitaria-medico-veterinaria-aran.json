@@ -168,7 +168,7 @@
       "calculation": "src/italian_payroll_engine: backpay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reconstruct the monthly normal salary during reinstatement backpay and offset documented advances and other earnings only as permitted."
+      "remediation": "Engine work: after an acquittal the whole pay of the suspended months, the variable position included, less the alimentary allowance already paid (art. 52 c. 5, PDF p. 88). Today the caller states the difference."
     },
     {
       "id": "base_salary_exhaustion_comprehensive",
@@ -268,7 +268,7 @@
       "calculation": "src/italian_payroll_engine: bilingual_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Find the applicable autonomous-province bilingualism schedule and capture the assigned language qualification and amount."
+      "remediation": "The article refers to the rates of the staff of the comparto («nella stessa misura e con le stesse modalità previste per il personale»), still unverified in that agreement: add them here once they are read in the regional source."
     },
     {
       "id": "biological_rest_radiology_15_calendar_days",
@@ -279,11 +279,11 @@
         "section": "Art. 78 c. 5"
       },
       "discriminant": "radiology_15_calendar_days",
-      "rule": "No executable bundle field for Art. 78 c. 5 (biological_rest_radiology_15_calendar_days); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 78(5), PDF p. 113: «un periodo di riposo biologico pari a 15 giorni consecutivi di calendario».",
       "calculation": "src/italian_payroll_engine: biological_rest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accrue the fifteen consecutive calendar days of biological rest in a separate exposure-based balance with the partial-month rule."
+      "remediation": "The rest keeps the monthly pay whole and adds no amount; its days are followed outside the payroll."
     },
     {
       "id": "complex_structure_allowance_director",
@@ -315,7 +315,7 @@
       "calculation": "src/italian_payroll_engine: consultancy",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply the historical ninety-five-percent consultancy rule to the contractually defined proceeds, not the gross patient invoice."
+      "remediation": "Engine work: an event with the fee collected, paid at 95% in the following month (art. 117 c. 3, PDF p. 146). Until then state the amount due as a bonus."
     },
     {
       "id": "disciplinary_fine_two_hundred_to_five_hundred",
@@ -330,7 +330,7 @@
       "calculation": "src/italian_payroll_engine: disciplinary_fine",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add a currency-denominated sanction range instead of using the unrelated cap based on hours or a fraction of daily pay."
+      "remediation": "Engine work: a disciplinary fine of an amount in euro set by the sanction, from 200 to 500 (art. 49 c. 4, PDF p. 81). Today DisciplinaryFineEvent withholds at most four hours of pay (EUR 170.95 in the worked case)."
     },
     {
       "id": "disciplinary_suspension_criminal_alimentary",
@@ -356,11 +356,13 @@
         "section": "Art. 49 cc. 5-8"
       },
       "discriminant": "no_pay",
-      "rule": "No executable bundle field for Art. 49 cc. 5-8 (disciplinary_suspension_no_pay); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.absence_rules",
       "calculation": "src/italian_payroll_engine: disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply the sanction-period pay loss for the distinct suspension bands without treating them as one event or as precautionary suspension."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_the_suspension_during_the_disciplinary_proceedings[medical]"
+      ],
+      "remediation": "State the days imposed with the reason disciplinary_suspension: each takes off 1/26 of the month."
     },
     {
       "id": "domestic_violence_leave_ninety_days",
@@ -588,11 +590,11 @@
         "section": "Art. 91 c. 7 lett. d"
       },
       "discriminant": "diagnostics_cap",
-      "rule": "No executable bundle field for Art. 91 c. 7 lett. d (intramural_proceeds_diagnostics_cap); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 91(7)(d), PDF p. 135: «non può essere superiore al 50 per cento della tariffa».",
       "calculation": "src/italian_payroll_engine: intramural_proceeds",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Calculate the diagnostic cap on the specified net proceeds before sharing the residual among the eligible clinicians."
+      "remediation": "A limit for the act of the employer that sets the fee, not an amount: state the share awarded."
     },
     {
       "id": "intramural_proceeds_team_locally_assigned",
@@ -603,11 +605,11 @@
         "section": "Art. 90 c. 2 lett. f"
       },
       "discriminant": "team_locally_assigned",
-      "rule": "No executable bundle field for Art. 90 c. 2 lett. f (intramural_proceeds_team_locally_assigned); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 90(2)(f), PDF p. 132: «avviene – da parte delle Aziende o Enti – su indicazione dell’équipe stessa».",
       "calculation": "src/italian_payroll_engine: intramural_proceeds",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Capture the approved allocation of team proceeds as worker-level inputs and verify that the gross proceeds are not counted twice."
+      "remediation": "The share of each member is set by the team: state the amount awarded."
     },
     {
       "id": "judicial_police_2019_monthly",
@@ -890,7 +892,7 @@
       "calculation": "src/italian_payroll_engine: paid_consultation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Price the recognised consultation compensation at ninety-five percent of its eligible base and keep the balance out of worker pay."
+      "remediation": "Engine work: an event with the fee collected, paid at 95% in the following month (art. 91 c. 3, PDF p. 134). Until then state the amount due as a bonus."
     },
     {
       "id": "paid_leave_bereavement",
@@ -901,11 +903,11 @@
         "section": "Art. 33 c. 1"
       },
       "discriminant": "bereavement",
-      "rule": "No executable bundle field for Art. 33 c. 1 (paid_leave_bereavement); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 33(1)(b) and (4), PDF pp. 58-59: «Durante i predetti periodi al dirigente spetta l’intera retribuzione».",
       "calculation": "src/italian_payroll_engine: paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a full-pay bereavement event with three days per qualifying death and the documented seven-working-day window."
+      "remediation": "The three days keep the monthly pay whole: nothing to state and nothing to compute."
     },
     {
       "id": "paid_leave_personal_hours",
@@ -916,11 +918,11 @@
         "section": "Art. 34 c. 1"
       },
       "discriminant": "personal_hours",
-      "rule": "No executable bundle field for Art. 34 c. 1 (paid_leave_personal_hours); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 34(1) and (3), PDF pp. 59-60: «per 18 ore retribuite nell’anno solare».",
       "calculation": "src/italian_payroll_engine: paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Track the eighteen-hour paid personal and family allowance, its first-hour minimum and consumption on a complete workday."
+      "remediation": "The eighteen hours keep the monthly pay whole: nothing to state and nothing to compute."
     },
     {
       "id": "paid_leave_wedding",
@@ -984,11 +986,13 @@
         "section": "Art. 112.5"
       },
       "discriminant": "2019_supplemental_15_percent",
-      "rule": "No executable bundle field for Art. 112.5 (part_time_2019_supplemental_15_percent); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.overtime_bands[3]",
       "calculation": "src/italian_payroll_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Price eligible historical additional hours with fifteen percent over the global hourly wage below the applicable quota."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_the_same_supplementary_rates_since_2019[dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "The 2016-2018 agreement has the same 15% on the same hour; the rate is dated from December 2019."
     },
     {
       "id": "part_time_2019_supplemental_25_percent",
@@ -999,11 +1003,13 @@
         "section": "Art. 112.6"
       },
       "discriminant": "2019_supplemental_25_percent",
-      "rule": "No executable bundle field for Art. 112.6 (part_time_2019_supplemental_25_percent); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.supplementary_excess",
       "calculation": "src/italian_payroll_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply the higher historical premium only to hours above the contractual quota that still fit within ordinary full-time hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_the_same_supplementary_rates_since_2019[dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "The 2016-2018 agreement has the same 25% past the quota; the rate is dated from December 2019."
     },
     {
       "id": "pay_divisor_daily_26",
@@ -1048,11 +1054,14 @@
         "section": "Art. 70 cc. 6-7"
       },
       "discriminant": "highest_rated",
-      "rule": "No executable bundle field for Art. 70 cc. 6-7 (performance_bonus_highest_rated); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.rating_premium_floor",
       "calculation": "src/italian_payroll_engine: performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Price the award differential using the mean positive rating award and the nationally prescribed lower bound."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_the_uplift_of_the_highest_rated[higher-local-award-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_the_uplift_of_the_highest_rated[national-floor-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "State the award, the mean award of the positively rated and the local uplift: the engine pays the greater of the local uplift and 30% of the mean."
     },
     {
       "id": "performance_bonus_individual",
@@ -1063,11 +1072,11 @@
         "section": "Art. 70 c. 4"
       },
       "discriminant": "individual",
-      "rule": "No executable bundle field for Art. 70 c. 4 (performance_bonus_individual); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 70(1) and (4), PDF p. 106: «Le Aziende ed Enti definiscono [...] i criteri per la determinazione e per l’erogazione della retribuzione di risultato».",
       "calculation": "src/italian_payroll_engine: performance_bonus",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Capture the allocated individual performance award after certified scoring rather than assuming a flat bonus for all managers."
+      "remediation": "The agreement gives no amount: state the award of the employer as a bonus."
     },
     {
       "id": "performance_bonus_regional_performance",
@@ -1078,11 +1087,11 @@
         "section": "Art. 18 c. 3"
       },
       "discriminant": "regional_performance",
-      "rule": "No executable bundle field for Art. 18 c. 3 (performance_bonus_regional_performance); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 18(3)(c), PDF p. 25: «Tali risorse sono integralmente destinate ai premi collegati alla performance».",
       "calculation": "src/italian_payroll_engine: performance_bonus",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Separate the actual regional performance award from the fund allocation, which does not itself fix a worker amount."
+      "remediation": "It feeds the fund of the employer, not the pay of a worker: state the award as a bonus."
     },
     {
       "id": "position_2019_fixed_base",
@@ -1165,7 +1174,7 @@
       "calculation": "src/italian_payroll_engine: position_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Require the departmental appointment and the awarded percentage between thirty and fifty before pricing the complex-role reference amount."
+      "remediation": "Engine work: a percentage between 30 and 50, chosen by the employer, of the highest value of the complex structure in the table of art. 14 c. 4 (c. 10, PDF p. 22). Until then state the amount within posizione_variabile."
     },
     {
       "id": "position_pay_fixed_complex_chirurgical",
@@ -1520,7 +1529,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Prorate the sickness bands to the compensated or remaining contract period and retain full pay for the article’s short-episode exception."
+      "remediation": "Engine work: the paid months of a fixed-term dirigente follow the length of the contract and never pass its end, with whole pay in the short contracts (art. 85 c. 1 lett. b-c, PDF p. 121). The bands must be counted in months of the contract, without moving the dates of the permanent staff."
     },
     {
       "id": "sickness_lifesaving",
@@ -1649,11 +1658,16 @@
         "section": "Art. 25 c. 5"
       },
       "discriminant": "director",
-      "rule": "No executable bundle field for Art. 25 c. 5 (substitution_pay_director); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[44]",
       "calculation": "src/italian_payroll_engine: substitution_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Separate the fifty-percent substitution supplement from the substitute’s own regular appointment remuneration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_substitution_of_the_head_of_a_structure[dirigenza-sanitaria-medico-veterinaria-aran-SC_CHIRURGICA-827.15-600]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_substitution_of_the_head_of_a_structure[dirigenza-sanitaria-medico-veterinaria-aran-SC_MEDICA-781.23-600]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_substitution_of_the_head_of_a_structure[dirigenza-sanitaria-medico-veterinaria-aran-SC_TERRITORIO-735.27-600]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_substitution_of_the_head_of_a_structure[dirigenza-sanitaria-medico-veterinaria-aran-SS_DIPARTIMENTALE-574.42-300]"
+      ],
+      "remediation": "State the role sostituzione_* of the post replaced; for a temporary absence only once it lasts more than two months, then from the first month."
     },
     {
       "id": "sunday_holiday_holiday_hourly",
@@ -1681,11 +1695,13 @@
         "section": "Art. 87 c. 5"
       },
       "discriminant": "part_time_15_percent",
-      "rule": "No executable bundle field for Art. 87 c. 5 (supplemental_work_part_time_15_percent); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.overtime_bands[3]",
       "calculation": "src/italian_payroll_engine: supplemental_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Price the first band on the individual global hourly wage and verify the agreed-hours quota before applying the fifteen-percent premium."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_supplementary_hours_of_a_reduced_schedule[medical-within]"
+      ],
+      "remediation": "State the supplementary hours, the agreed monthly hours and the supplementary hours already worked in the month: 15% over the global hour of art. 59 c. 2 lett. d, the thirteenth included."
     },
     {
       "id": "supplemental_work_part_time_25_percent",
@@ -1696,11 +1712,13 @@
         "section": "Art. 87 c. 6"
       },
       "discriminant": "part_time_25_percent",
-      "rule": "No executable bundle field for Art. 87 c. 6 (supplemental_work_part_time_25_percent); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.time_supplements.supplementary_excess",
       "calculation": "src/italian_payroll_engine: supplemental_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Split an event crossing the applicable quota and price only excess supplementary hours at the twenty-five-percent premium."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_supplementary_hours_of_a_reduced_schedule[medical-crossing]"
+      ],
+      "remediation": "Past a quarter of the agreed monthly hours the engine pays 25%. Vertical work in some months of the year counts on the yearly hours: that variant is not split."
     },
     {
       "id": "supplementary_indemnity_age_46_to_56",
@@ -1715,7 +1733,7 @@
       "calculation": "src/italian_payroll_engine: supplementary_indemnity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model the age-indexed increase of the supplementary indemnity, including the seven-month peak at the completed age specified."
+      "remediation": "Engine work: an indemnity the decision sets between the notice matured and the notice of the full term, with the monthly pay of the notice as its base (art. 54 cc. 1-2, PDF p. 90). The increase by completed age, seven months at 51, is added on top."
     },
     {
       "id": "supplementary_indemnity_unlawful_dismissal",
@@ -1730,7 +1748,7 @@
       "calculation": "src/italian_payroll_engine: supplementary_indemnity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Validate the indemnity delivered by the relevant decision against the notice-based minimum and contractual maximum."
+      "remediation": "Engine work: an indemnity the decision sets between the notice matured and the notice of the full term, with the monthly pay of the notice as its base (art. 54 cc. 1-2, PDF p. 90)."
     },
     {
       "id": "teaching_pay_inside_hours",
@@ -1741,11 +1759,13 @@
         "section": "Art. 45 c. 9"
       },
       "discriminant": "inside_hours",
-      "rule": "No executable bundle field for Art. 45 c. 9 (teaching_pay_inside_hours); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.separate_work.rates[1]",
       "calculation": "src/italian_payroll_engine: teaching_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Distinguish hours of remunerated teaching within service time from ordinary training attendance and pay the EUR 6 rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_three_hours_of_teaching[inside-hours-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "EUR 6 for each certified hour of a lesson given within the schedule."
     },
     {
       "id": "teaching_pay_outside_hours",
@@ -1756,11 +1776,13 @@
         "section": "Art. 45 c. 9"
       },
       "discriminant": "outside_hours",
-      "rule": "No executable bundle field for Art. 45 c. 9 (teaching_pay_outside_hours); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.separate_work.rates[0]",
       "calculation": "src/italian_payroll_engine: teaching_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply the EUR 25.82 national teaching rate to eligible hours performed outside the duty schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_three_hours_of_teaching[outside-hours-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "EUR 25.82 for each certified hour outside the schedule, all included."
     },
     {
       "id": "termination_notice_death_or_disability",
@@ -1842,11 +1864,14 @@
         "section": "Art. 13 c. 1"
       },
       "discriminant": "new_salary_effect",
-      "rule": "No executable bundle field for Art. 13 c. 1 (termination_tfr_new_salary_effect); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].base_salary",
       "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check that the revised salary changes the public severance base from the effective tranche without booking a separate allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/severance/test_health_manager_tfr_text.py::test_fixed_pay_is_in_the_tfr_base[physician]",
+        "tests/knowledge/italian_payroll_engine/severance/test_health_manager_tfr_text.py::test_fixed_pay_is_in_the_tfr_base[surgical-director]"
+      ],
+      "remediation": "The TFR base of March 2026 starts from the new tabellare of 3,846.60."
     },
     {
       "id": "thirteenth_month_daily_accrual",
@@ -1892,11 +1917,17 @@
         "section": "Art. 58 c. 2"
       },
       "discriminant": "outside_office",
-      "rule": "No executable bundle field for Art. 58 c. 2 (travel_allowance_outside_office); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.travel_allowance",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Capture the permitted travel expenses for a qualifying assignment outside the duty station and the local reimbursement conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_meals_of_a_mission[actual-cost-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_meals_of_a_mission[one-meal-cap-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_meals_of_a_mission[too-short-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_meals_of_a_mission[two-meal-cap-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_special_pay_text.py::test_special_missions_and_transport_refunds[dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "State the receipts of the approved transport; the meals of a mission are refunded up to 22.26 or 44.26 and the special activities pay 25.82 a day."
     },
     {
       "id": "welfare_integrative_company",
@@ -1907,11 +1938,11 @@
         "section": "Art. 57 c. 1"
       },
       "discriminant": "company",
-      "rule": "No executable bundle field for Art. 57 c. 1 (welfare_integrative_company); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 57(1), PDF p. 93: «la concessione di benefici di natura assistenziale e sociale».",
       "calculation": "src/italian_payroll_engine: welfare_integrative",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Carry the locally granted welfare benefit as a fact; determine whether the article itself creates a nationally priced entitlement."
+      "remediation": "Benefits are set by the company agreement, without a national amount: state the benefit granted."
     },
     {
       "id": "workplace_injury_full_pay",

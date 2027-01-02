@@ -38,6 +38,11 @@ if TYPE_CHECKING:
 _MEDICAL = "dirigenza-sanitaria-medico-veterinaria-aran"
 _HEALTH = "dirigenza-sanitaria-area-sanita-aran"
 
+pytestmark = pytest.mark.census(
+    "dirigenza-sanitaria-medico-veterinaria-aran",
+    "dirigenza-sanitaria-area-sanita-aran",
+)
+
 
 def _march(
     agreement: str, roles: set[str], *elements: IndividualElement

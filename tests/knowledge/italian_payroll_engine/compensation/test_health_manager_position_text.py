@@ -294,6 +294,10 @@ def test_2020_initial_position_and_guarantee(
     assert fixed + adjustment == Decimal(monthly)
 
 
+@pytest.mark.census(
+    "dirigenza-sanitaria-medico-veterinaria-aran",
+    "dirigenza-sanitaria-area-sanita-aran",
+)
 @pytest.mark.parametrize(
     ("agreement", "hired", "roles", "hours", "code", "monthly"),
     [

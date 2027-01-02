@@ -39,6 +39,10 @@ if TYPE_CHECKING:
 _DAY = date(2026, 3, 2)
 _MEDICAL = "dirigenza-sanitaria-medico-veterinaria-aran"
 _HEALTH = "dirigenza-sanitaria-area-sanita-aran"
+pytestmark = pytest.mark.census(
+    "dirigenza-sanitaria-medico-veterinaria-aran",
+    "dirigenza-sanitaria-area-sanita-aran",
+)
 _BOTH = pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
 
 
