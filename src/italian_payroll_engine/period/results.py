@@ -56,8 +56,10 @@ class PeriodResult:
             (sum of CASH_EARNINGS ledger entries). This is the theoretical
             wage the worker is entitled to before absence deductions.
         period_net: Net pay for this period only.
-        period_employer_cost: Employer cost net of unpaid absences:
-            ``period_gross - unpaid_absence_deduction + employer_contributions
+        period_employer_cost: What the employer bears, net of unpaid absences
+            and of the sums it recovers from an institution:
+            ``period_gross - unpaid_absence_deduction - recovered_advances
+            + employer_contributions
             + bilateral_fund_employer + tfr_accrual + non_cash_benefits
             + pension_fund_employer + pension_fund_tfr
             + tfr_treasury_fund``.  The employer contributions hold the
@@ -69,6 +71,15 @@ class PeriodResult:
         unpaid_absence_deduction: Sum of EMPLOYEE_DEDUCTIONS ledger entries.
             Represents wages not paid due to unpaid absences or sickness.
             Zero when no absences are present.
+        recovered_advances: Part of ``period_gross`` the employer pays for an
+            institution that gives it back, by set-off in the contribution
+            return or by refund: the INPS indemnities (D.L. 663/1979 art. 1,
+            D.Lgs. 151/2001 art. 43, D.Lgs. 148/2015 art. 7), the INAIL one
+            (D.P.R. 1124/1965 art. 70), the family allowance and the award of a
+            bilateral fund.  The top-up of the employer is not in it, nor is an
+            indemnity the institution pays the worker itself.  A
+            ``SickLeaveEvent`` states one amount with no INPS share: all of it
+            stays in the cost.
         closing_state: State after closing this period: the tax year state
             and the obligations.  Pass as ``opening_state`` to the next
             run of the same tax year, or to
@@ -126,6 +137,7 @@ class PeriodResult:
     benefit_breakdown: BenefitBreakdown
     run: PayrollRun | None = None
     unpaid_absence_deduction: Decimal = Decimal(0)
+    recovered_advances: Decimal = Decimal(0)
     bundle_version: str | None = None
     issues: tuple[CalculationIssue, ...] = ()
     decisions: tuple[CalculationDecision, ...] = ()

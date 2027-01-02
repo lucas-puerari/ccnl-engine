@@ -80,7 +80,7 @@ def test_a_period_carries_its_payslip_progressives_and_remittance() -> None:
 
 #: The top-level shape of a period result: renaming a field of a result
 #: type changes it, and then RESULT_SCHEMA_VERSION must be bumped with it.
-_PERIOD_SHAPE_V1 = frozenset({
+_PERIOD_SHAPE = frozenset({
     "derived",
     "engine_version",
     "result",
@@ -92,8 +92,8 @@ def test_the_shape_of_a_period_result_is_pinned() -> None:
     """An internal rename cannot change the JSON without a schema bump."""
     result = _ENGINE.calculate_period(regular_run(1))
     payload = json.loads(result_to_json(result))
-    assert set(payload) == _PERIOD_SHAPE_V1
-    assert RESULT_SCHEMA_VERSION == 1
+    assert set(payload) == _PERIOD_SHAPE
+    assert RESULT_SCHEMA_VERSION == 2
     assert sorted(payload["result"]["fields"]) == sorted(
         f for f in PeriodResult.__dataclass_fields__ if not f.startswith("_")
     )
@@ -129,7 +129,7 @@ def test_the_json_holds_the_versions_the_result_and_the_derived_values() -> None
     text = result_to_json(result)
     payload = json.loads(text)
     assert set(payload) == {"schema_version", "engine_version", "result", "derived"}
-    assert payload["schema_version"] == 1
+    assert payload["schema_version"] == 2
     assert payload["engine_version"] == __version__
     assert payload["result"]["$type"] == "PeriodResult"
     assert payload["result"]["fields"]["payment_date"] == {"$date": "2026-01-28"}
