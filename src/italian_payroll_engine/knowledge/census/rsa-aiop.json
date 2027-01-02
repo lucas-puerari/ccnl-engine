@@ -135,6 +135,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_table_of_january_2027[A-1321.46]",
         "tests/unit/italian_payroll_engine/compensation/test_rsa_aiop_2026.py::test_the_minimum_of_each_table[A-day1-1321.46]"
       ],
       "remediation": "Recheck the 2027 table."
@@ -182,6 +183,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_table_of_january_2027[C-1533.38]",
         "tests/unit/italian_payroll_engine/compensation/test_rsa_aiop_2026.py::test_the_minimum_of_each_table[C-day2-1533.38]"
       ],
       "remediation": "Recheck clause and specific collected test."
@@ -244,6 +246,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_table_of_january_2027[H-3558.25]",
         "tests/unit/italian_payroll_engine/compensation/test_rsa_aiop_2026.py::test_the_minimum_of_each_table[H-day3-3558.25]"
       ],
       "remediation": "Recheck clause and specific collected test."
@@ -261,6 +264,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_rsa_aiop_overtime_text.py::test_overtime_by_kind_of_day[weekday-2026]",
         "tests/unit/italian_payroll_engine/compensation/test_rsa_aiop_2026.py::test_the_hourly_divisor_from_the_effect[day1-165]"
       ],
       "remediation": "Recheck clause and specific collected test."
@@ -1188,7 +1192,9 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_rsa_seniority_premium.py::test_signing_date_boundary_qualifies"
+        "tests/integration/italian_payroll_engine/compensation/test_rsa_seniority_premium.py::test_signing_date_boundary_qualifies",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_seniority_premium[one-day-short]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_seniority_premium[ten-years-at-signing]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1297,7 +1303,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/sickness/variant/test_in_force.py::test_the_sickness_rules_of_the_month[12-first1-last1-147.44-294.89]"
+        "tests/integration/italian_payroll_engine/sickness/variant/test_in_force.py::test_the_sickness_rules_of_the_month[12-first1-last1-147.44-294.89]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_first_days_of_a_sickness"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1374,7 +1381,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_rsa_turns.py::test_the_turn_rates[day3-12-17.00]"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_rsa_turns.py::test_the_turn_rates[day3-12-17.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_allowances_of_the_turns[pronta-12-hours]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1391,7 +1399,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_rsa_residential.py::test_the_residential_rates[residential_day-10-day2-61.60]"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_rsa_residential.py::test_the_residential_rates[residential_day-10-day2-61.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_allowances_of_the_turns[residential-days]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1408,7 +1417,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_rsa_residential.py::test_the_residential_rates[residential_month-1-day0-79.47]"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_rsa_residential.py::test_the_residential_rates[residential_month-1-day0-79.47]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_allowances_of_the_turns[residential-month]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1425,7 +1435,8 @@
       "calculation": "src/italian_payroll_engine: standby",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/standby/test_rsa_turns.py::test_the_turn_rates[day2-6-9.35]"
+        "tests/integration/italian_payroll_engine/working_time/standby/test_rsa_turns.py::test_the_turn_rates[day2-6-9.35]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_allowances_of_the_turns[pronta-6-hours]"
       ],
       "remediation": "Recheck the 10% supplement for short turns from 11 December 2026."
     },
@@ -1472,7 +1483,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/sickness/variant/test_in_force.py::test_the_holiday_allowance[12-event1-17.82]"
+        "tests/integration/italian_payroll_engine/sickness/variant/test_in_force.py::test_the_holiday_allowance[12-event1-17.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_allowances_of_the_turns[holiday-long]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
@@ -1489,7 +1501,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/sickness/variant/test_in_force.py::test_the_holiday_allowance[12-event2-8.91]"
+        "tests/integration/italian_payroll_engine/sickness/variant/test_in_force.py::test_the_holiday_allowance[12-event2-8.91]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_rsa_aiop_2026_text.py::test_the_allowances_of_the_turns[holiday-short]"
       ],
       "remediation": "Recheck clause and specific collected test."
     },
