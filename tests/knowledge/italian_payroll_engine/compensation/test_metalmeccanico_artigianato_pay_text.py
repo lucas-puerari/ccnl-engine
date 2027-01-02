@@ -46,6 +46,11 @@ _MINIMI = {
 
 
 def _category(level: str) -> WorkerCategory:
+    """Choose a worker category for the table case.
+
+    Returns:
+        Impiegato for 1 and operaio for the other ordinary levels.
+    """
     return WorkerCategory.IMPIEGATO if level == "1" else WorkerCategory.OPERAIO
 
 
@@ -74,6 +79,41 @@ def test_the_minimo_of_each_tranche(
     )
 
     assert paid(result, f"base_salary_{year}-{month:02d}-regular") == Decimal(amount)
+
+
+def test_the_july_2025_minimi_include_both_afac_tranches() -> None:
+    """Renewal 2024 pp. 20, 24 and 27: AFAC became tabellare on 1 Dec 2024.
+
+    January 2026 still uses the July 2025 column. For each level take the
+    Nov 2023 minimum, both AFAC tranches and the Dec 2024 and July 2025 raises:
+
+    1Q/1: 1,834.76 + 62.79 + 57.77 + 62.79 + 31.40 = 2,049.51.
+    2:    1,707.17 + 58.43 + 53.75 + 58.43 + 29.21 = 1,906.99.
+    2bis: 1,611.99 + 55.17 + 50.75 + 55.17 + 27.58 = 1,800.66.
+    3:    1,550.06 + 53.05 + 48.80 + 53.05 + 26.52 = 1,731.48.
+    4:    1,460.98 + 50.00 + 46.00 + 50.00 + 25.00 = 1,631.98.
+    5:    1,407.13 + 48.16 + 44.30 + 48.16 + 24.08 = 1,571.83.
+    6:    1,341.83 + 45.92 + 42.25 + 45.92 + 22.96 = 1,498.88.
+    """
+    levels = (("1Q", WorkerCategory.QUADRO), *((lv, _category(lv)) for lv in _LEVELS))
+    for (level, category), tabellare in zip(
+        levels,
+        (
+            "2049.51",
+            "2049.51",
+            "1906.99",
+            "1800.66",
+            "1731.48",
+            "1631.98",
+            "1571.83",
+            "1498.88",
+        ),
+        strict=True,
+    ):
+        result = run(
+            1, ccnl=_ID, level=level, hired=date(2026, 1, 1), category=category
+        )
+        assert paid(result, "base_salary_2026-01-regular") == Decimal(tabellare), level
 
 
 @pytest.mark.parametrize(

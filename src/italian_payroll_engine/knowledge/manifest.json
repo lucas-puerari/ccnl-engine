@@ -4138,7 +4138,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3a1a8faa6fa388950f818b14ee04d139589f050b06bcea6eab9f1565b87ce389",
+      "source_hash": "9764e6080b5b76b2e6d3f725adad113c524c6d2bc69648f7787171c5547dd86a",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/metalmeccanico-artigianato.json.gz",

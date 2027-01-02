@@ -200,9 +200,10 @@
       "scenarios": [
         "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[1-1955.32-increases0]",
         "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]",
-        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]"
+        "tests/unit/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalmeccanico_artigianato_pay_text.py::test_the_july_2025_minimi_include_both_afac_tranches"
       ],
-      "remediation": "Recheck Accordo economico of 21 December 2023 and Art. 29 (EBNA 2026, p. 149) when the text changes. The table of April 2024 is the start of the printed increases of 2024."
+      "remediation": "The April 2024 column cannot run without 2024 tax tables. The renewal of 19 November 2024 (PDF pp. 20, 24 and 27) rolls both AFAC tranches into tabellare from December 2024; the July 2025 column still includes them and runs in January 2026. Recheck the amounts if the tables change."
     },
     {
       "id": "base_salary_hourly_divisor_173",
