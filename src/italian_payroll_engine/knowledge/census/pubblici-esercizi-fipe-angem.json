@@ -1416,7 +1416,8 @@
       "calculation": "meal_benefit",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_fipe_meal_or_the_local_price"
+        "tests/integration/italian_payroll_engine/compensation/board/price/test_board_price.py::test_the_fipe_meal_or_the_local_price",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fipe_daily_meals_text.py::test_two_meals_a_day_come_off_the_net_alone"
       ],
       "remediation": "Recheck work_rules.board_prices.meal against Allegato C c. 2 (p. 201: 0.85 plus four increases of 0.20, 1.65 from 2021) at the next renewal"
     },
@@ -2659,6 +2660,7 @@
       "calculation": "src/italian_payroll_engine: working_time",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-day]",
         "tests/unit/italian_payroll_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
