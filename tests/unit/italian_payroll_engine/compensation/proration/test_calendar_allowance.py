@@ -64,8 +64,9 @@ def test_notice_requires_a_paid_allowance_and_the_matching_role(
     short = frozenset({"school_short_appointment"})
     assert allowance_payment_notices(paid.scaled(Decimal(0)), short) == ()
     (notice,) = allowance_payment_notices(paid, short)
-    assert not notice.blocks
+    assert notice.blocks is False
     assert notice.code == "allowance_payment_reading"
+    assert notice.capability == "fixed_allowance"
     assert (notice.source is not None) is source
     assert (
         notice.message == allowance.payment_notices_by_role["school_short_appointment"]

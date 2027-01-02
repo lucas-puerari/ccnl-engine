@@ -57,6 +57,25 @@ def test_termination_settlement_and_missing_fact(
     assert exit_notice(replace(request, period_id=PeriodId(2026, 5)), ccnl) == ()
 
 
+def test_unstated_reason_asks_for_the_fact_without_blocking() -> None:
+    """The notice names the input to state and cites the forfeiture clause."""
+    ccnl = load_ccnl("istruzione-ricerca-aran")
+    clause = ccnl.parameters.thirteenth_disciplinary_exit
+    assert clause is not None
+    request = replace(
+        _request(),
+        employment_period=EmploymentPeriod(
+            date(2026, 1, 1), date(2026, 6, 30), ended_by=TerminationCause.DISMISSAL
+        ),
+    )
+    (notice,) = exit_notice(request, ccnl)
+    assert notice.blocks is False
+    assert notice.capability == "base_salary"
+    assert notice.fact == "disciplinary_dismissal"
+    assert notice.source == clause.location
+    assert "state EmploymentPeriod.disciplinary_dismissal" in notice.message
+
+
 def test_plan_keeps_fourteenth_and_unconfigured_dismissal() -> None:
     """The signed switch neither takes the fourteenth nor applies to other CCNLs."""
     ccnl = load_ccnl("commercio-confcommercio")

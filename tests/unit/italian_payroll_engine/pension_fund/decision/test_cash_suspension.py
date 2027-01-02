@@ -9,7 +9,6 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.pension_fund.decision.rules import (
     carry_cash,
     cash_rule,
@@ -18,6 +17,7 @@ from italian_payroll_engine.pension_fund.decision.rules import (
 from italian_payroll_engine.pension_fund.inputs import PaidAbsenceCashShares
 from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
 from italian_payroll_engine.pension_fund.rules import PensionFundTerms
+from tests.unit.italian_payroll_engine.refusals import assert_refused
 
 
 def _terms() -> PensionFundTerms:
@@ -53,8 +53,12 @@ def test_cash_suspension_requires_a_rule_and_keeps_tfr_destination(
     if not documented:
         fund = terms.fund.model_copy(update={"cash_suspension": None})
         terms = replace(terms, fund=fund)
-        with pytest.raises(InvalidInputError, match="does not record cash"):
-            suspend_cash(terms)
+        assert_refused(
+            lambda: suspend_cash(terms),
+            f"fund {fund.code} does not record cash contribution suspension",
+            None,
+            "pension_fund",
+        )
         return
     stopped = suspend_cash(terms)
     assert (
@@ -97,9 +101,10 @@ def test_carry_requires_regular_run_and_documented_rule(
         terms = replace(
             terms, fund=terms.fund.model_copy(update={"paid_absence_carry": None})
         )
-    with pytest.raises(
-        InvalidInputError, match="regular run and a documented fund rule"
-    ):
-        carry_cash(
-            terms, PaidAbsenceCashShares(Decimal(0), Decimal(0)), regular=regular
-        )
+    shares = PaidAbsenceCashShares(Decimal(0), Decimal(0))
+    assert_refused(
+        lambda: carry_cash(terms, shares, regular=regular),
+        "paid absence carry needs a regular run and a documented fund rule",
+        None,
+        "pension_fund",
+    )
