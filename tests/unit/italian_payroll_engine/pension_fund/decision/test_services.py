@@ -10,6 +10,7 @@ import pytest
 
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.total.handlers import _EventTotals
 from italian_payroll_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
@@ -18,7 +19,11 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from italian_payroll_engine.pension_fund.decision.services import pension_terms
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.pension_fund.decision.services import (
+    pension_terms,
+    with_run_pay,
+)
 from italian_payroll_engine.pension_fund.inputs import (
     PaidAbsenceCashShares,
     PensionFundEnrolment,
@@ -245,3 +250,88 @@ def test_a_rate_that_holds_every_institute_leaves_nothing_out() -> None:
 
     assert terms is not None
     assert terms.minimum_base == Decimal("583.97")
+
+
+def _run_totals(lost: str, arrears: str) -> _EventTotals:
+    """Return the totals of a run whose events move only the TFR base.
+
+    Returns:
+        The totals with the two amounts stated.
+    """
+    zero = Decimal(0)
+    return _EventTotals(
+        inps_base=zero,
+        tfr_base=zero,
+        irpef_base=zero,
+        fringe_value=zero,
+        fringe_inps=zero,
+        fringe_irpef=zero,
+        substitute_base=zero,
+        tfr_lost=Decimal(lost),
+        tfr_arrears=Decimal(arrears),
+    )
+
+
+@pytest.mark.parametrize(
+    ("lost", "arrears", "base"),
+    [("0", "0", "3385.54"), ("688.67", "10", "2706.87")],
+    ids=["whole", "absence-and-arrears"],
+)
+def test_espero_follows_the_pay_of_the_last_month(
+    lost: str, arrears: str, base: str
+) -> None:
+    """AFAM teacher leaving in March: month, three twelfths, absence and arrears.
+
+    2,523.41 + 231.28 = 2,754.69 and 630.85 of thirteenth; the absence takes
+    688.67 of the 2,754.69, arrears add 10.
+    """
+    ctx = run_context(
+        "afam-aran",
+        "DOCENTE_PRIMA_FASCIA",
+        employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 3, 31)),
+        pension_fund=PensionFundEnrolment("ESPERO", Decimal("0.01"), True),
+    )
+
+    terms = with_run_pay(
+        ctx, _run_totals(lost, arrears), pension_terms(ctx, Decimal(0)), ()
+    )
+
+    assert terms is not None
+    assert money(terms.minimum_base) == Decimal(base)
+
+
+def test_other_funds_keep_the_minimum_whatever_the_events() -> None:
+    """Priamo does not follow the events; no fund has no terms to change."""
+    ctx = run_context(
+        "logistica-trasporto-confetra",
+        "3",
+        pension_fund=PensionFundEnrolment("PRIAMO", Decimal("0.01"), True),
+    )
+    terms = pension_terms(ctx, Decimal(0))
+    totals = _run_totals("100", "0")
+
+    assert with_run_pay(ctx, totals, terms, ()) is terms
+    assert with_run_pay(ctx, totals, None, ()) is None
+
+
+def test_espero_takes_the_chain_of_each_settled_window() -> None:
+    """A window paid at its own chain: twice the March one gives 1,261.71.
+
+    2,754.69 of the month and three twelfths of 2 x 2,523.41 = 1,261.71.
+    """
+    ctx = run_context(
+        "afam-aran",
+        "DOCENTE_PRIMA_FASCIA",
+        employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 3, 31)),
+        pension_fund=PensionFundEnrolment("ESPERO", Decimal("0.01"), True),
+    )
+
+    terms = with_run_pay(
+        ctx,
+        _run_totals("0", "0"),
+        pension_terms(ctx, Decimal(0)),
+        (ctx.ratei_chain.scaled(Decimal(2)),),
+    )
+
+    assert terms is not None
+    assert money(terms.minimum_base) == Decimal("4016.40")

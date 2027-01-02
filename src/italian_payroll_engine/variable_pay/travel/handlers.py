@@ -192,7 +192,11 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     if event.daily_amount is not None:
         return event.daily_amount
     rules = None if terms is None else terms.resolved(event.event_date)
-    if terms is None or rules is None:
+    if (
+        terms is None
+        or rules is None
+        or (rules.refunds_alone and not event.special_mission)
+    ):
         msg = "the CCNL of the run has no travel allowance amounts: state daily_amount"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
     mission = rules.mission_expenses

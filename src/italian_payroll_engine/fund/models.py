@@ -186,7 +186,9 @@ class EmployerFund(BaseModel):
     ``minimum_seniority`` adds the seniority increments of the run (Pelli
     art. 105: the ERN, which the increments are part of);
     ``minimum_individual`` the individual elements of the worker
-    (superminimi, assegni ad personam: Logistica art. 50).
+    (superminimi, assegni ad personam: Logistica art. 50);
+    ``minimum_events`` follows the pay of the run: the absences take their
+    share of it off, arrears and settled ratei add to it (Espero).
     ``minimum_leaves_out`` holds, by level, the part of the base salary that is not
     the minimum its base is of (Panificazione artigianato art. 66: the
     "retribuzione tabellare", without the indennità speciale of art. 33); the
@@ -229,6 +231,7 @@ class EmployerFund(BaseModel):
     minimum_seniority: bool = False
     minimum_individual: bool = False
     minimum_leaves_out: dict[str, TimeSeries] = Field(default_factory=dict)
+    minimum_events: bool = False
     fixed_base_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
     enrolment_fee: PensionEnrolmentFee | None = None
     minimum_service_months: int | None = Field(default=None, ge=1)

@@ -7,7 +7,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 752 | 3004 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| pubblica-amministrazione | 14 | 7 809 255 | 0 | 1250 | 336 | 0 | `funzioni-centrali-aran` |
+| pubblica-amministrazione | 14 | 7 809 255 | 0 | 1253 | 334 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1425 | 4830 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 309 | 820 | 1 | `metalmeccanico-artigianato` |
@@ -71,7 +71,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 
 | CCNL | Lavoratori | Stato della verifica | Regole deboli | Derivate | Verificate | Fonte | Responsabile | Prossimo controllo |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`afam-aran`](../contracts/afam-aran.md) | 1 254 737 | 📝 Bozza | 0 | 22 | 26 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`afam-aran`](../contracts/afam-aran.md) | 1 254 737 | 📝 Bozza | 0 | 25 | 24 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`enti-ricerca-aran`](../contracts/enti-ricerca-aran.md) | 1 254 737 | 📝 Bozza | 0 | 27 | 34 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`istruzione-ricerca-aran`](../contracts/istruzione-ricerca-aran.md) | 1 254 737 | 📝 Bozza | 0 | 161 | 60 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-aran`](../contracts/universita-aran.md) | 1 254 737 | 📝 Bozza | 0 | 23 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |

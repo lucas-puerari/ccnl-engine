@@ -14,6 +14,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.pension_fund.decision.rules import (
     minimum_extra,
     minimum_left_out,
+    paid_named,
 )
 
 
@@ -93,3 +94,25 @@ def test_the_share_of_the_level_is_left_out_of_the_pay_of_the_run(
     fund = _PRIAMO.model_copy(update={"minimum_leaves_out": {named: _from(100, 250)}})
 
     assert minimum_left_out(_CHAIN, fund, level, day) == Decimal(left_out)
+
+
+@pytest.mark.parametrize(
+    ("tfr_pay", "lost", "arrears", "left"),
+    [
+        ("1100", "0", "0", "1000"),
+        ("1100", "275", "0", "750"),
+        ("1100", "1100", "100", "100"),
+        ("1100", "1200", "0", "0"),
+        ("1100", "0", "-90", "910"),
+        ("0", "0", "0", "0"),
+        ("1", "0", "0", "1000"),
+    ],
+    ids=["whole", "quarter", "arrears", "beyond", "recovered", "no-pay", "one-euro"],
+)
+def test_the_named_pay_loses_the_share_the_absences_take(
+    tfr_pay: str, lost: str, arrears: str, left: str
+) -> None:
+    """EUR 1,000 named of 1,100: a quarter lost leaves 750; arrears come whole."""
+    assert paid_named(
+        Decimal(1000), Decimal(tfr_pay), Decimal(lost), Decimal(arrears)
+    ) == Decimal(left)
