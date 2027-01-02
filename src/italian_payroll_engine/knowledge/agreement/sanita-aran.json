@@ -7864,7 +7864,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "0b413a04d3807e6d0b218cf1a2209de6ffbc44bea33f4f1aa103a4f40801203a",
+    "source_hash": "a9e1a334e6312dbcb43f20ad9447556c14fe1a7a7259a64a3b70303d38109093",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -9007,7 +9007,14 @@
               "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
             }
           },
-          "fixed_per_hour": true
+          "fixed_per_hour": true,
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI",
+            "ELEVATA_QUALIFICAZIONE"
+          ]
         },
         {
           "code": "U_HOLIDAY_1",
@@ -9049,7 +9056,14 @@
               "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
             }
           },
-          "fixed_per_hour": true
+          "fixed_per_hour": true,
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI",
+            "ELEVATA_QUALIFICAZIONE"
+          ]
         },
         {
           "code": "U_HOLIDAY_COMPENSATORY_REST_2",
@@ -9091,7 +9105,14 @@
               "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
             }
           },
-          "fixed_per_hour": true
+          "fixed_per_hour": true,
+          "levels": [
+            "SUPPORTO",
+            "OPERATORI",
+            "ASSISTENTI",
+            "PROFESSIONISTI",
+            "ELEVATA_QUALIFICAZIONE"
+          ]
         },
         {
           "code": "U_DAY_SHIFT_3",
@@ -9286,6 +9307,371 @@
             },
             "transformation": "The operatore tecnico addetto all'assistenza of the support area: 1.50 a day of presence. The caller states the days of presence in the unit as a shift of this service (ShiftWorkEvent.service), beside the day of the shift allowance: art. 67 c. 6 and art. 68 let the two be paid together."
           }
+        },
+        {
+          "code": "RESEARCH_U_NIGHT_0",
+          "description": "Indennità per servizio notturno ordinario dalle 22 alle 6; elevabile dalla contrattazione integrativa.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "4.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 3",
+              "quote": "Al personale di tutti i ruoli e di tutte le aree compete una indennità oraria per il servizio notturno effettuato tra le ore 22 e le ore 6 del giorno successivo, pari a 4,00 euro"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "fixed_per_hour": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
+        },
+        {
+          "code": "RESEARCH_U_HOLIDAY_1",
+          "description": "Indennità per servizio ordinario in giorno festivo; cumulabile con quella notturna.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "2.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 4",
+              "quote": "Per il servizio prestato in giorno festivo compete un’indennità oraria pari a euro 2,55 lorde."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "fixed_per_hour": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
+        },
+        {
+          "code": "RESEARCH_U_HOLIDAY_COMPENSATORY_REST_2",
+          "description": "Festivo infrasettimanale: indennità mantenuta anche scegliendo il riposo compensativo; non cumulabile come fascia aggiuntiva alla fascia holiday.",
+          "work": "holiday_compensatory_rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "2.55"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 4-5",
+              "quote": "Per il servizio prestato in giorno festivo compete un’indennità oraria pari a euro 2,55 lorde."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "fixed_per_hour": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
+        },
+        {
+          "code": "RESEARCH_U_DAY_SHIFT_3",
+          "description": "Indennità per giornata effettiva di lavoro in servizio organizzato su almeno due turni; spetta anche a chi opera su un solo turno; esclusa l’area di elevata qualificazione.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "2.07"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 2",
+              "quote": "Al personale di tutti i ruoli e di tutte le aree, con esclusione dell’area del personale di elevata qualificazione"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "per_shift": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
+        },
+        {
+          "code": "RESEARCH_U_NIGHT_SHIFT_4",
+          "description": "Stessa indennità giornaliera di turno, inclusi montante e smontante del turno notturno; non da sommare alla fascia day_shift nella stessa giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-10-28",
+                "gap_kind": "not_applicable",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                      "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                      "published_on": "2024-02-21",
+                      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+                    },
+                    "page": "29",
+                    "section": "Art. 19 c. 1 g",
+                    "quote": "il CAPO III (Sistema indennitario) fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico), del TITOLO X del CCNL 2.11.2022"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-01"
+                  },
+                  "transformation": "Capo III is excluded for the research staff, and the allowance was then its Art. 106."
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "2.07"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "92",
+              "section": "Art. 67 c. 2",
+              "quote": "Al personale di tutti i ruoli e di tutte le aree, con esclusione dell’area del personale di elevata qualificazione"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "DECLARED READING: the research section excluded only the old Art. 106. Art. 67 replaces it (c. 7, PDF p. 93) and names every role and every area, so the research staff have it from the day after the signature (Art. 2 c. 2)."
+          },
+          "per_shift": true,
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
+          ]
         }
       ],
       "hourly_base_yearly_payments": 13,

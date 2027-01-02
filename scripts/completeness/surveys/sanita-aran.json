@@ -1579,6 +1579,17 @@
       ]
     },
     {
+      "id": "shift_allowance",
+      "variant": "research_staff",
+      "clause": "Art. 67 cc. 2-4 and 7",
+      "text": 0,
+      "page": 92,
+      "quote": "Al personale di tutti i ruoli e di tutte le aree, con esclusione dell’area del personale di elevata qualificazione",
+      "requirement_ids": [
+        "shift_allowance_research_staff"
+      ]
+    },
+    {
       "id": "base_salary",
       "variant": "criminal_suspension",
       "clause": "Art. 68 c. 7",

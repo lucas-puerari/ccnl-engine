@@ -2168,7 +2168,8 @@
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[shift]"
+        "tests/integration/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[shift]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_elevated_qualification_has_the_night_but_not_the_shift"
       ],
       "remediation": "No calculation gap for the tested €2.07 daily shift allowance; test eligibility exclusions, night-shift duplication and local increases separately."
     },
@@ -2186,6 +2187,29 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 38 c. 2, PDF p. 57: «cessano di avere efficacia» includes Art. 86 c. 5. No distinct current pay; only the preserved assignment’s value may include it."
+    },
+    {
+      "id": "shift_allowance_research_staff",
+      "institute": "shift_allowance",
+      "variant": "research_staff",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 67 cc. 2-4 and 7"
+      },
+      "discriminant": "research_staff",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.supplement_bands[RESEARCH_U_DAY_SHIFT_3]",
+      "calculation": "shift_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_allowances_start_with_the_2025_signature",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[holiday-COLLABORATORE_RICERCA_SANITARIA]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[holiday-RICERCATORE_SANITARIO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[night-COLLABORATORE_RICERCA_SANITARIA]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[night-RICERCATORE_SANITARIO]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[shift-COLLABORATORE_RICERCA_SANITARIA]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_night_holiday_and_shift_allowances[shift-RICERCATORE_SANITARIO]"
+      ],
+      "remediation": "DECLARED READING: Art. 67 replaces the old Art. 106 the research section excluded (Art. 19 c. 1 g, p. 29) and names every role, so 2.07 a day, 4.00 a night hour and 2.55 a holiday hour are due from 28 October 2025, none before."
     },
     {
       "id": "sickness_comporto",
