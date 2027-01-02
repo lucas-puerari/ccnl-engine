@@ -8,7 +8,7 @@
 | **Codice CNEL** | H016 |
 | **Ultimo rinnovo** | 29 marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 94 su 102 |
+| **Clausole con risposta** | 100 su 102 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -113,28 +113,28 @@ La data di scadenza non è nei dati di questa pagina.
     | Retribuzione per promozione | Art. 45, p. 35 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
     | Retribuzione per promozione | Art. 47, p. 35 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 4 clausole, 3 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Provvigioni | Allegato 9, p. 156 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Tredicesima | Art. 190 | calcolata |
-    | Tredicesima | Art. 190 c. 1, p. 102 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non ancora calcolata |
+    | Tredicesima | Art. 190 c. 1, p. 102 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Una tantum contrattuale | Addendum 29 marzo 2024, p. 73 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
 
-??? note "Orario, straordinari e turni: 6 clausole, 4 calcolate"
+??? note "Orario, straordinari e turni: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Orario di lavoro | Art. 113 cc. 1, 5, p. 75 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non ancora calcolata |
+    | Orario di lavoro | Art. 113 cc. 1, 5, p. 75 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Orario di lavoro | Art. 124 cc. 1, 4, 9, p. 79 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Orario di lavoro | Art. 147 c. 1, p. 59 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
     | Sospensione dal lavoro | Art. 179 c. 1, p. 97 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non cambia la busta paga |
     | Straordinario | Art. 123 c. 1, p. 79 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Straordinario | Art. 126 c. 1, p. 80 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
 
-??? note "Domeniche e festività: 1 clausola, 0 calcolate"
+??? note "Domeniche e festività: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 132 c. 1, p. 82 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non ancora calcolata |
+    | Domeniche e festività | Art. 132 c. 1, p. 82 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
 
 ??? note "Ferie, permessi e congedi: 14 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -153,20 +153,19 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Congedo per donne vittime di violenza cc. 1, 4, p. 21 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
     | Permessi retribuiti | Sicurezza sul lavoro, p. 89 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 9 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 162 c. 1, p. 61 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
-    | Infortunio sul lavoro | Art. 166 c. 1, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
-    | Infortunio sul lavoro | Art. 166 c. 1, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | Art. 166 c. 1, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Infortunio sul lavoro | Art. 166 cc. 2-5, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non ancora calcolata |
     | Malattia | Art. 162 c. 1 III, p. 61 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
     | Malattia | Art. 162 c. 3, p. 61 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
-    | Malattia | Art. 164 c. 6, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | non ancora calcolata |
+    | Malattia | Art. 164 c. 6, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Malattia | Art. 164 cc. 4-5, p. 92 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
     | Malattia | art. 167, p. 93 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765) | calcolata |
 
-??? note "Maternità, paternità e famiglia: 12 clausole, 5 calcolate"
+??? note "Maternità, paternità e famiglia: 12 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 169 c. 3, p. 62 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
@@ -179,7 +178,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo parentale | Art. 170 c. 6, p. 65 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
     | Congedo parentale | Art. 170 c. 7, p. 65 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
     | Congedo parentale | Il primo anno con il tuo bambino, p. 67 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
-    | Congedo parentale | Permessi per paternità c. 1, p. 68 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Congedo parentale | Permessi per paternità c. 1, p. 68 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata |
     | Riposi per allattamento | Art. 171 c. 4, p. 66 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non cambia la busta paga |
 
 ??? note "Indennità, trasferte e rimborsi: 3 clausole, 1 calcolata"

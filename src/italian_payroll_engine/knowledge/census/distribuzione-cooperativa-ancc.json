@@ -168,7 +168,7 @@
       "calculation": "contract_vacancy",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Starts in the seventh month after 31 March 2027, so not before 1 October 2027, and hangs on an ISTAT forecast not yet published. Open again if there is no renewal. Text: 'potrà essere assorbito, fino a concorrenza, esclusivamente da somme concesse in acconto'."
+      "remediation": "Starts in the seventh month after 31 March 2027, so not before 1 October 2027, and hangs on an ISTAT forecast not yet published. Open again if there is no renewal. The limitation vacancy_allowance_2027 marks every run from that day. Text: 'potrà essere assorbito, fino a concorrenza, esclusivamente da somme concesse in acconto'."
     },
     {
       "id": "contract_vacancy_fourteen_months_30_ipca",
@@ -183,7 +183,7 @@
       "calculation": "contract_vacancy",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Starts in the seventh month after 31 March 2027, so not before 1 October 2027, and hangs on an ISTAT forecast not yet published. Open again if there is no renewal. Text: 'sarà pari al 30% dell'IPCA al netto degli energetici importati'."
+      "remediation": "Starts in the seventh month after 31 March 2027, so not before 1 October 2027, and hangs on an ISTAT forecast not yet published. Open again if there is no renewal. The limitation vacancy_allowance_2027 marks every run from that day. Text: 'sarà pari al 30% dell'IPCA al netto degli energetici importati'."
     },
     {
       "id": "disciplinary_fine_four_hours",
@@ -753,11 +753,16 @@
         "section": "Permessi per paternità c. 1, p. 68"
       },
       "discriminant": "father_extra_month",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.parental_father",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code and one fact (which parent): 30 days beyond the ones INPS pays, by the employer at 30% of the INPS daily base: 617.41 at level 4; the mother's rule gives 529.21, 88.20 short."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_extra_month_follows_the_paid_one_in_the_same_leave[father]",
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_extra_month_of_the_father_is_at_the_statutory_indemnity[father]",
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_extra_month_of_the_father_is_at_the_statutory_indemnity[mother]",
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_extra_month_of_the_father_is_at_the_statutory_indemnity[unstated]"
+      ],
+      "remediation": "The caller states the father (ParentalLeaveEvent.taken_by_father); unstated, the rule of the mother with a notice. DECLARED READING: 'la stessa indennità prevista per legge' is 30% of the base INPS pays on. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "parental_leave_full_accrual_2024",
@@ -804,6 +809,7 @@
       "calculation": "parental_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_extra_month_follows_the_paid_one_in_the_same_leave[mother]",
         "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_extra_month_of_the_mother[paid-by-inps]",
         "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_extra_month_of_the_mother[the-extra-month]"
       ],
@@ -1098,11 +1104,20 @@
         "section": "Art. 164 c. 6, p. 92"
       },
       "discriminant": "tuberculosis_after_180_days",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.sickness_rules.tuberculosis_allowance",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code and one fact (tuberculosis): 15.49 a month from day 181 while the job is kept, up to 18 months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_tuberculosis_text.py::test_a_discharge_keeps_the_job_six_months_more",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_tuberculosis_text.py::test_no_sum_outside_the_clause[another-diagnosis]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_tuberculosis_text.py::test_no_sum_outside_the_clause[inside-180-days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_tuberculosis_text.py::test_no_sum_outside_the_clause[month-nineteen]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_tuberculosis_text.py::test_no_sum_outside_the_clause[none-stated]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_tuberculosis_text.py::test_the_sum_of_a_month_after_the_180_days[day-181-alone]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_tuberculosis_text.py::test_the_sum_of_a_month_after_the_180_days[first-whole-month]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_tuberculosis_text.py::test_the_sum_of_a_month_after_the_180_days[month-eighteen]"
+      ],
+      "remediation": "The caller states the illness (SicknessEpisode.serious_illness_kind). DECLARED READING: a part of a month counts by its calendar days. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "sunday_holiday_hours_individual_elements",
@@ -1113,11 +1128,15 @@
         "section": "Art. 132 c. 1, p. 82"
       },
       "discriminant": "hours_individual_elements",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.individual_elements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code: the hours worked on a holiday at the hour with the individual elements, the 35% without them. 8 hours with a superminimo of 300: 85.53 paid, 100.07 due, 14.54 short."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_holiday_hours_text.py::test_the_superminimo_is_in_the_hour_and_not_in_the_35_per_cent[38-0-85.53-29.93]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_holiday_hours_text.py::test_the_superminimo_is_in_the_hour_and_not_in_the_35_per_cent[38-300-100.07-29.93]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_holiday_hours_text.py::test_the_superminimo_is_in_the_hour_and_not_in_the_35_per_cent[40-300-98.29-29.40]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "supplementary_pension_apprentice",
@@ -1195,11 +1214,22 @@
         "section": "Art. 190 c. 1, p. 102"
       },
       "discriminant": "november_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.extra_month_pay",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code: the 13th on the pay of November. A step paid from 1 December 2026 gives 1,818.95 at level 4, due 1,799.02: 19.93 once, about 207 for a change from level 4 to 3 on that day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_a_hire_of_december_is_paid_at_his_own_month",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_a_level_from_december_is_not_in_the_thirteenth[on0-1799.02]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_a_level_from_december_is_not_in_the_thirteenth[on1-2005.90]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_a_single_run_at_the_level_of_december_says_so[started0-True]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_a_single_run_at_the_level_of_december_says_so[started1-False]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_a_step_from_december_is_not_in_the_thirteenth[since0-1799.02-1818.95]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_a_step_from_december_is_not_in_the_thirteenth[since1-1818.95-1818.95]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_the_higher_duties_of_december_are_not_in_it[since0-1799.02]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_the_higher_duties_of_december_are_not_in_it[since1-2005.90]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_distribuzione_coop_november_pay_text.py::test_the_hours_of_december_weigh_one_twelfth"
+      ],
+      "remediation": "A run alone with a level begun in December has a notice: the caller states the level of November. DECLARED READING: who is hired in December is paid at his own month; the ratei paid at a termination are at the pay of the termination. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "thirteenth_month_unpaid_periods",
@@ -1608,11 +1638,20 @@
         "section": "Art. 113 cc. 1, 5, p. 75"
       },
       "discriminant": "default_week_by_hire_date",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.default_week",
       "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code: the week used when none is stated, 38 hours (24 of permits, divisor 165) for who was hired up to 22 December 2011, 40 (divisor 168) for later hires and small firms, with a notice that does not block. Today no stated week takes 104 hours of permits with the divisor 165: up to 80 hours, 855.28 euro a year at level 4, too much for the first; 2.29 too much on ten hours of overtime for the others. A stated week is right."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_default_week_text.py::test_a_part_time_still_states_its_full_time",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_default_week_text.py::test_the_default_pays_what_the_stated_week_pays[hired0-38]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_default_week_text.py::test_the_default_pays_what_the_stated_week_pays[hired1-40]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_default_week_text.py::test_the_week_follows_the_hire_and_the_firm[hired0-employer0-128.29-24]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_default_week_text.py::test_the_week_follows_the_hire_and_the_firm[hired1-employer1-126.00-104]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_default_week_text.py::test_the_week_follows_the_hire_and_the_firm[hired2-employer2-126.00-66]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_default_week_text.py::test_the_week_follows_the_hire_and_the_firm[hired3-employer3-126.00-66]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_default_week_text.py::test_without_the_hire_day_the_notice_asks_for_it"
+      ],
+      "remediation": "A week stated by the employer always wins; the default carries a notice that does not block. A part time still states its full time. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "working_hours_discontinuous_work",
@@ -1661,7 +1700,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Needs engine code and two facts: a loan without interest of the INAIL indemnity for two months after day 180, taken back when INAIL pays. No pay, tax or contribution; 60.00 a day make 3,600.00 lent and returned."
+      "remediation": "Not pay, tax or contribution: 'anticipi di cassa' (art. 166 c. 5), a loan without interest of the INAIL indemnity for two months after day 180, taken back when INAIL pays. Needs a loan carried from run to run; no amount earned is wrong without it. 60.00 a day make 3,600.00 lent and returned."
     },
     {
       "id": "workplace_injury_clinical_recovery",
@@ -1689,9 +1728,14 @@
       "discriminant": "first_180",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs engine code: the injury event has no input for an indemnity INAIL refuses or reduces, and the 180 days are counted for each injury, not for the year. Injured 2 to 31 March 2026 and refused: 127.08 of top-up paid at level 4, 0 due after the waiting days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_distribution_service_gaps_text.py::test_days_180_and_181",
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_refused_injury_text.py::test_a_recognised_or_unstated_injury_has_the_top_up[None]",
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_refused_injury_text.py::test_a_recognised_or_unstated_injury_has_the_top_up[True]",
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_refused_injury_text.py::test_a_refused_injury_keeps_the_waiting_days_alone"
+      ],
+      "remediation": "The caller states the refusal (WorkInjuryEvent.inail_recognized). DECLARED READING: the 180 days are of each injury, since the clause names no year. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "workplace_injury_net_ceiling",

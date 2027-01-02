@@ -10,7 +10,7 @@
 | **Lavoratori** | 72.740 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 94 su 102 |
+| **Clausole con risposta** | 100 su 102 |
 
 [← Scheda del contratto](../distribuzione-cooperativa-ancc.md)
 
@@ -34,10 +34,10 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 
 | | |
 |---|---|
-| **Calcolo di base** | ✅ |
-| **Limiti di questo contratto** | — |
+| **Calcolo di base** | ⏳ |
+| **Limiti di questo contratto** | base_salary (dal 01/10/2027) |
 
-Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
@@ -258,7 +258,12 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
-Nessun limite ancora valido registrato per questo contratto.
+!!! warning "distribuzione-cooperativa-ancc/vacancy_allowance_2027 · base_salary · effetto sugli importi: yes · awaiting_publication"
+    INDENNITÀ DI VACANZA CONTRATTUALE (art. 9 A c. 5, renewal of 2024, CNEL 183889 p. 3): the CCNL expires on 31 March 2027. Without an agreement, 'dopo un periodo di 6 mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d indennità di vacanza contrattuale) per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.
+
+    **Quando:** si applica `base_salary`; dal 2027-10-01.
+
+    **Come si risolve:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 9 from 1 October 2027 at 30% of the 2027 forecast.
 
 ### Di tutto il motore
 
