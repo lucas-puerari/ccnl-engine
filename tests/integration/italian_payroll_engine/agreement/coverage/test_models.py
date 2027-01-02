@@ -28,7 +28,8 @@ _MISSING, _NOT_APPLICABLE = SalaryGapKind.MISSING, SalaryGapKind.NOT_APPLICABLE
 #: value, and how many series declare it.
 _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     # Arts. 61-64: the text does not date these rates back to 1 July 2020.
-    ("sanita-privata-aiop-aris", _MISSING, date(2020, 10, 9)): 40,
+    # Includes the eight Art. 62 series at DS-DS3 (fixed and protected).
+    ("sanita-privata-aiop-aris", _MISSING, date(2020, 10, 9)): 48,
     # Four carried Table 2 and two Annex 6 director amounts. Art. 51
     # expressly dates the base table, not the individual awards; Annex 6
     # states current terms, not whether the prior award was absent.
