@@ -2393,7 +2393,7 @@
     "effective_from": "2021-11-01",
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
-    "source_hash": "4c790b611c5d44157d7159db6e903aac1694d2ee1467ee467d9bd795afa11dea",
+    "source_hash": "3f267c57c1b9d97cf604b76e40bb02833e07510f56bc0acd1850a71df870a6bd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3562,10 +3562,13 @@
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-6",
-                "extraction_timestamp": "2027-01-02T00:00:00Z",
-                "effective_from": "2021-11-01",
-                "verification_status": "unverified"
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-10-31T00:00:00Z",
+                "effective_from": "2021-09-07",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-10-31T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-10-31-ai-leave-accrual"
               },
               "transformation": "Hires from 1 November 2021 (hired_after 31 October 2021) of an employer with up to 40 employees: share 0 for the first 36 months, 0.5 from 36, 1 from 72. The months are the longer of those since the hire and the seniority the caller states (sector_seniority): state the service at other pharmacies documented at the hire, or from the first hire of a converted apprenticeship or fixed term, in SeniorityFact.months, and the same months with a minus in step_months_adjustment, the increments of art. 53 counting 'la stessa farmacia' only."
             }
