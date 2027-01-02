@@ -42,7 +42,7 @@ Se manca la storia contributiva, il motivo è `ceiling_not_reached` finché con 
 
 Con una percentuale, `apprenticeship` di `base_salary` rimanda alla decisione `apprenticeship_scaling`. `seniority` ha sempre una propria decisione: `not_applicable_by_contract`, `zero_confirmed`, `increments_applied` o `required_fact_missing`.
 
-L'importo di `irpef` è la quota dell'esecuzione nel conguaglio progressivo (il ricalcolo sull'anno), prima del limite della paga. Se la paga non basta, `withholding_shortfall` la rinvia alle esecuzioni successive. `decisions` indica i crediti che riducono l'imposta annua: detrazioni familiari, ulteriore detrazione, trattamento integrativo e credito per imposte estere.
+L'importo di `irpef` è la quota dell'esecuzione nel conguaglio progressivo (il ricalcolo sull'anno), prima del limite della paga. Se la paga non basta, `withholding_shortfall` rinvia l'imposta alle esecuzioni successive. `decisions` indica i crediti che riducono l'imposta annua: detrazioni familiari, ulteriore detrazione, trattamento integrativo e credito per imposte estere.
 
 Se la ritenuta riproporziona ai giorni il minimo dell'art. 13 TUIR (la detrazione minima) sotto quello intero, `irpef` registra anche `minimum_proportioned_to_days` (regola `tuir-art13-c1-a-minimum`, senza importo). Gli input sono `taxable_income`, `eligible_work_days`, `contract`, `minimum` e `tax_return_balance`, quota del minimo riconosciuta dalla dichiarazione (istruzioni CU 2026, punto 367; [regole fiscali](../engine/fiscal.md)). Un datore non sostituto d'imposta conserva solo `not_withholding_agent` per `irpef`.
 
