@@ -18,6 +18,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.events import DisciplinaryFineEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -29,6 +30,7 @@ from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("forze-polizia-ordinamento-civile")
 _HIRED = date(2020, 1, 1)
@@ -39,6 +41,7 @@ def _run(
     level: str = "AGENTE",
     *roles: str,
     since: date = _HIRED,
+    events: tuple[WorkEvent, ...] = (),
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -54,7 +57,7 @@ def _run(
                 roles=frozenset(roles),
             ),
             employer=EMPLOYER,
-            facts=PeriodFacts(),
+            facts=PeriodFacts(events=events),
         )
     )
 
@@ -135,9 +138,11 @@ def test_the_allowance_of_a_duty_is_added_to_the_month(
     """Monthly amounts of the decrees, out of the thirteenth month.
 
     D.P.R. 57/2022 art. 20 p. 42; D.P.R. 53/2025 artt. 11-15 pp. 49-50; D.P.R.
-    51/2009 art. 12 c. 3 p. 17 and table 2 p. 38.  NOCS, D.P.R.
-    57/2022 art. 13 p. 40: half the table, as the pensionable allowance is the larger of the two (L. 505/1978
-    art. 1): 228.00 / 2 = 114.00; 343.44 / 2 = 171.72; 632.91 / 2 = 316.46.
+    51/2009 art. 12 c. 3 p. 17 and table 2 p. 38.
+
+    NOCS, D.P.R. 57/2022 art. 13 p. 40: half the table, as the pensionable
+    allowance is the larger of the two (L. 505/1978 art. 1): 228.00 / 2 =
+    114.00; 343.44 / 2 = 171.72; 632.91 / 2 = 316.46.
     """
     month, extra = PayrollRun.regular(2026, 9), PayrollRun.thirteenth(2026, 12)
     with_role, without = _run(month, level, role), _run(month, level)
@@ -179,3 +184,11 @@ def test_the_nocs_allowance_grows_with_the_service(
     (291.225), ispettore superiore +29 652.54.
     """
     assert _role_pay("nocs_operator", level, years) == Decimal(amount)
+
+
+def test_the_fine_is_capped_at_five_thirtieths() -> None:
+    """D.P.R. 737/1981 art. 4: stipend and fixed allowances, 2,419.05 x 5/30."""
+    fine = DisciplinaryFineEvent(date(2026, 9, 10), Decimal(600))
+    result = _run(PayrollRun.regular(2026, 9), events=(fine,))
+    (decision,) = (d for d in result.decisions if d.capability == "disciplinary_fine")
+    assert decision.amount == Decimal("403.18")

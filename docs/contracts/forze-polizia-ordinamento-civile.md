@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 13 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 50 su 67 |
+| **Clausole con risposta** | 53 su 67 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -51,9 +51,18 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi pi
 
 ## Ferie
 
-30 giorni di ferie all'anno, a tempo pieno.
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 26 |
+| Dopo 3 anni | 28 |
+| Dopo 15 anni | 32 |
+| Dopo 25 anni | 39 |
+
+- Con la settimana di 6 giorni: all'inizio 30 giorni, dopo 3 anni 32 giorni, dopo 15 anni 37 giorni, dopo 25 anni 45 giorni.
+
+In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
@@ -124,7 +133,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Assenze dal lavoro | D.P.R. 737/1981, Art. 4 (per analogia) | calcolata, lettura da confermare |
     | Congedo per vittime di violenza | Art. 25 | calcolata |
     | Congedo straordinario | Art. 7 c. 1 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2026-10-13;226~art7) | non cambia la busta paga |
-    | Ferie | Art. 28 | non ancora calcolata |
+    | Ferie | Art. 28 | non cambia la busta paga |
     | Permessi brevi | Art. 10 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
     | Permessi per attività scientifica | Art. 27 | non ancora calcolata |
     | Permessi per donazione organi | Art. 11 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
@@ -143,7 +152,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo parentale | Art. 26 | non ancora calcolata |
     | Congedo parentale | Art. 7 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
     | Congedo parentale | Art. 8 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
-    | Rimborso spese per asilo nido | Art. 20 | non ancora calcolata |
+    | Rimborso spese per asilo nido | Art. 20 | non cambia la busta paga |
 
 ??? note "Indennità, trasferte e rimborsi: 29 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -185,7 +194,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Multa disciplinare | Art. 4 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1981-10-25;737~art4) | calcolata, lettura da confermare |
+    | Multa disciplinare | Art. 4 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1981-10-25;737~art4) | calcolata |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 156.

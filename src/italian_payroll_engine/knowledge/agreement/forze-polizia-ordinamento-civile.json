@@ -29,7 +29,9 @@
       "OSAPP",
       "UILPA PP",
       "USPP",
-      "CISL FNS"
+      "CISL FNS",
+      "CON.SI.PE.",
+      "F.S.A. C.N.P.P./S.PP."
     ],
     "sources": [
       {
@@ -23640,11 +23642,11 @@
       },
       {
         "kind": "info",
-        "text": "Perimetro DPR 53/2025 — Art. 1: personale non dirigente delle Forze di polizia ad ordinamento civile (Polizia di Stato) e militare (Polizia Penitenziaria). Forze Armate (Esercito, Marina, Aeronautica), Carabinieri e Guardia di Finanza non rientrano."
+        "text": "Perimetro DPR 53/2025 — Art. 1: personale non dirigente delle Forze di polizia ad ordinamento civile (Polizia di Stato e Corpo di polizia penitenziaria). Forze Armate (Esercito, Marina, Aeronautica), Carabinieri e Guardia di Finanza non rientrano."
       },
       {
         "kind": "info",
-        "text": "Modello parametrico. Stipendio mensile = param × punto_parametrale_annuo / 12. Punto parametrale: T1 183,6993 €/anno (1/4/2022), T2 184,0659 €/anno (1/7/2022–31/12/2023), T3 195,50 €/anno (1/1/2024–). Fonte: Art. 6 DPR 53/2025 e ipotesi di accordo 18/12/2024."
+        "text": "Modello parametrico. Stipendio mensile = param × punto_parametrale_annuo / 12. Punto parametrale: T1 183,6993 €/anno (1/4/2022), T2 184,0659 €/anno (1/7/2022–31/12/2023), T3 195,50 €/anno (1/1/2024–). Fonte: Art. 2 DPR 53/2025 e ipotesi di accordo 18/12/2024."
       },
       {
         "kind": "info",
@@ -23656,7 +23658,7 @@
       },
       {
         "kind": "info",
-        "text": "divisore orario 156 (36h/settimana) — DPR 18 giugno 2002 n. 164 (orario di lavoro Polizia di Stato), 36h × 52 / 12 = 156. Stessa derivazione degli altri contratti PA."
+        "text": "divisore orario 156 (36h/settimana) — DPR 31 luglio 1995 n. 395 art. 12 e DPR 16 aprile 2009 n. 51 art. 15 (orario di lavoro), 36h × 52 / 12 = 156. Stessa derivazione degli altri contratti PA."
       },
       {
         "kind": "info",
@@ -23687,7 +23689,7 @@
       },
       {
         "kind": "info",
-        "text": "Firmatari Polizia di Stato: SIULP, SAP, SIAP, FSP Polizia di Stato (ES-LS-CONSAP-M.P.), Federazione COISP-MOSAP, SILP CGIL. Firmatari Polizia Penitenziaria: SAPPE, SINAPPE, OSAPP, UILPA PP, USPP, CISL FNS. Fonte: testo DPR 53/2025."
+        "text": "Firmatari Polizia di Stato: SIULP, SAP, SIAP, FSP Polizia di Stato (ES-LS-CONSAP-M.P.), Federazione COISP-MOSAP, SILP CGIL. Firmatari Polizia Penitenziaria: SAPPE, SINAPPE, OSAPP, UILPA PP, USPP, CISL FNS; per il DPR 226/2026 anche CON.SI.PE. e F.S.A. C.N.P.P./S.PP. Fonte: testo DPR 53/2025 e DPR 226/2026."
       },
       {
         "kind": "simplification",
@@ -23749,7 +23751,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "f70b27fb2424a2b93f295f1ea78738fc9b0e76af2f9b6120c1a04ba83a6dd83e",
+    "source_hash": "3416a4973988225c534f78f290b0857bad54b274d6ea9a722f39baf849b36969",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -35461,29 +35463,177 @@
       "declared_reading": true
     },
     "leave_rules": {
-      "default_annual_days": "30",
+      "default_annual_days": "28",
       "entitlement_tiers": [
         {
           "service_months_min": 0,
-          "annual_days": "30"
+          "annual_days": "26"
+        },
+        {
+          "service_months_min": 36,
+          "annual_days": "28"
+        },
+        {
+          "service_months_min": 180,
+          "annual_days": "32"
+        },
+        {
+          "service_months_min": 300,
+          "annual_days": "39"
         }
       ],
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-forze-polizia-civile-2025",
-            "title": "CCNL Forze di Polizia ad Ordinamento Civile (ARAN) 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://nazionale.autonomidipolizia.it/wp-content/uploads/2024/12/ipotesi-accordo-18-12-2024.pdf"
+            "document_id": "dpr-395-1995-art-14",
+            "title": "D.P.R. 31 luglio 1995 n. 395, art. 14 (Normattiva)",
+            "kind": "dpr",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1995-07-31;395~art14",
+            "sha256": "04d68582eb85beb68d211c240be4517134a1d4cec0027e10af284b82b56491ad"
           },
-          "section": "Art. ferie — 30 giorni di congedo ordinario annuo"
+          "section": "Art. 14(5)",
+          "quote": "sono ridotti rispettivamente a 28, 32, 39 giorni lavorativi ed a 26 giorni lavorativi per i dipendenti nei primi 3 anni di servizio"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
           "verification_status": "unverified",
-          "effective_from": "2025-01-01"
+          "effective_from": "2022-01-01"
+        },
+        "transformation": "Week of five days: 26 working days in the first three years, 28 after them, 32 over fifteen years and 39 over twenty-five. The service in the other police and armed forces counts (D.P.R. 39/2018 art. 9 c. 5): the caller states it in the seniority."
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "32",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "30"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "32"
+            },
+            {
+              "service_months_min": 180,
+              "annual_days": "37"
+            },
+            {
+              "service_months_min": 300,
+              "annual_days": "45"
+            }
+          ],
+          "permit_hours": [
+            {
+              "bucket": "ex_festivita",
+              "hours": "24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "dpr-395-1995-art-14",
+                    "title": "D.P.R. 31 luglio 1995 n. 395, art. 14 (Normattiva)",
+                    "kind": "dpr",
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1995-07-31;395~art14",
+                    "sha256": "04d68582eb85beb68d211c240be4517134a1d4cec0027e10af284b82b56491ad"
+                  },
+                  "section": "Art. 14(4)",
+                  "quote": "sono altresì attribuite 4 giornate di riposo da fruire nell'anno solare"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T00:00:00Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-01-01"
+                },
+                "transformation": "Four rest days of 6 hours on a week of six days and 36 hours."
+              }
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-395-1995-art-14",
+                "title": "D.P.R. 31 luglio 1995 n. 395, art. 14 (Normattiva)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1995-07-31;395~art14",
+                "sha256": "04d68582eb85beb68d211c240be4517134a1d4cec0027e10af284b82b56491ad"
+              },
+              "section": "Art. 14(2)",
+              "quote": "la durata del congedo ordinario è rispettivamente di 37 e di 45 giorni lavorativi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2022-01-01"
+            },
+            "transformation": "Week of six days: 30 working days in the first three years, 32 after them, 37 over fifteen years and 45 over twenty-five."
+          }
+        }
+      ],
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "28.8"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-395-1995-art-14",
+                "title": "D.P.R. 31 luglio 1995 n. 395, art. 14 (Normattiva)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1995-07-31;395~art14",
+                "sha256": "04d68582eb85beb68d211c240be4517134a1d4cec0027e10af284b82b56491ad"
+              },
+              "section": "Art. 14(4)",
+              "quote": "sono altresì attribuite 4 giornate di riposo da fruire nell'anno solare"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2022-01-01"
+            },
+            "transformation": "Four rest days of 7.2 hours on a week of five days and 36 hours."
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "dpr-395-1995-art-14",
+              "title": "D.P.R. 31 luglio 1995 n. 395, art. 14 (Normattiva)",
+              "kind": "dpr",
+              "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1995-07-31;395~art14",
+              "sha256": "04d68582eb85beb68d211c240be4517134a1d4cec0027e10af284b82b56491ad"
+            },
+            "section": "Art. 14(6)",
+            "quote": "La frazione di mese superiore a 15 giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-01-01"
+          },
+          "transformation": "Twelfths of the service in the year of hire and of leaving."
         }
       }
     },
