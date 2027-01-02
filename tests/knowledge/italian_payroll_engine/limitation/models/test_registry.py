@@ -300,13 +300,15 @@ def test_unsourced_midpoint_components_are_an_open_limitation(
     federlegno = next(
         c for c in ccnls if c.meta.ccnl_id == "legno-arredamento-federlegno"
     )
-    assert all(
-        track.provenance is not None
-        and track.provenance.location is not None
-        and track.provenance.location.page == "35"
+    pages = {
+        track.name: track.provenance.location.page
         for track in federlegno.apprenticeship
-        if isinstance(track, ApprenticeshipUnderClassification)
-    )
+        if track.provenance is not None and track.provenance.location is not None
+    }
+    assert len(pages) == len(federlegno.apprenticeship)
+    # The percentages of the diploma track are their own clause, art. 17 p. 40.
+    assert pages.pop("qualifica_diploma") == "40"
+    assert set(pages.values()) == {"35"}
 
 
 def test_the_cumulation_window_covers_the_per_episode_ccnls(
