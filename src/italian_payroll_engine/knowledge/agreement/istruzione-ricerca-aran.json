@@ -7408,7 +7408,7 @@
             "section": "Scheda 'I destinatari e i contributi', Dipendenti pubblici",
             "quote": "DIPENDENTI PUBBLICI (D.Lgs. 124/1993): Assunti dopo il 31-dic-2000 ovvero a tempo determinato: Quota TFR 100%, Lavoratore 1%, Datore di lavoro 1% [...] (1) Le quote di TFR dei dipendenti pubblici prima della cessazione del servizio non sono versate al Fondo ma sono accantonate figurativamente presso l'INPS Gestione ex INPDAP [...] (4) La contribuzione destinata al Fondo dalle Amministrazioni e dai lavoratori, è pari all'1% dei seguenti elementi retributivi: retribuzione tabellare, indennità integrativa speciale, tredicesima mensilità e retribuzione professionale (5) Misura minima per avere diritto al contributo del datore di lavoro."
           },
-          "transformation": "1% employer and at least 1% worker of the retribuzione tabellare (with the indennita integrativa speciale, conglobated in the tabellare of this file), the tredicesima and the retribuzione professionale: the TFR base of the engine, which holds the pay this file models. The TFR conferred and the 1.2% of an optant are accrued notionally by INPS, not paid to the fund.",
+          "transformation": "The listed elements are position pay with conglobated IIS, thirteenth and RPD. The engine still uses the broader TFR base for the 1% cash shares; this is a declared unresolved gap, not an interpretation of the signed base. Conferred TFR remains notionally accrued at INPS.",
           "note": "Read from the PDF the url serves (sha256 1c1edd47165239d4faf3cd1c2689091392d73a0716e070e939110d8f764c2e8a); the footnotes are images, read by OCR. No human review recorded."
         },
         "enrolment_fee": {
@@ -19290,11 +19290,11 @@
       },
       {
         "kind": "source",
-        "text": "CNEL S305 da kitech.it per comparto Istruzione e Ricerca personale docente. Confermato coerente con S325 (area dirigenza IR)."
+        "text": "S305 is the declared agreement identifier for the Comparto Istruzione e Ricerca. This is classification metadata, not a payroll entitlement or an independent confirmation of S325."
       },
       {
         "kind": "info",
-        "text": "Platea ~1,2M: ~800k docenti (infanzia, primaria, secondaria I e II), ~230k ATA scuola, ~130k personale università e ricerca, ~80k AFAM (quifinanza.it)."
+        "text": "Workforce counts are not used in payroll. Published press estimates are descriptive only; no headcount is inferred for an employer or this school section."
       },
       {
         "kind": "info",
@@ -19302,11 +19302,11 @@
       },
       {
         "kind": "info",
-        "text": "Layer 2 implemented. Part-time: engine scales by part_time_pct. Fixed-term: PA is excluded from NASpI addizionale (lavoratori delle pubbliche amministrazioni in statutory exclusion list per INPS guidance); fixed_term_additional_rate=0.000 in tax file. Apprenticeship: no ARAN CCNL defines percentage or under-classification tracks; narrow high-qualification form under D.Lgs. 81/2015 Art. 47 exists for research profiles but is not operationalized in any examined CCNL."
+        "text": "Part time uses the stated contractual ratio. L. 92/2012 art. 2 c. 29 excludes public-administration employees from NASpI addizionale. The high-qualification apprenticeship mentioned in D.Lgs. 81/2015 art. 47 is not modeled as a school wage track."
       },
       {
         "kind": "info",
-        "text": "Personale università, ricerca e AFAM: non modellato separatamente (trattamento retributivo distinto con sezioni specifiche nel CCNL). SIMPLIFICATION: unico JSON copre principalmente la scuola."
+        "text": "This knowledge file implements the Scuola section. University, technologist, research and AFAM have their own agreement files."
       },
       {
         "kind": "simplification",
@@ -19315,15 +19315,15 @@
       },
       {
         "kind": "info",
-        "text": "Hourly divisor 156 = 36h/settimana × 52/12, the hourly rate of the ATA staff. The docenti (orario cattedra, 18 hours of teaching) need no INAIL daily base: the staff of the State schools takes no INAIL indemnity of temporary inability (gestione per conto dello Stato) and the school pays the whole pay of an injury (insured_absence.injury)."
+        "text": "ATA: 156 is derived from 36 hours x 52 / 12 (2007 art. 51 c. 1). For teachers, retain 156 as the worker-favourable deduction reading, not a signed teacher divisor: D.Lgs. 297/1994 art. 595 fixes no numeric divisor. For hourly supplements requiring a derived base, the minimo_tabellare is a declared reading, not a verified ordinary rate (2007 art. 16 c. 4 only says retribuzione spettante). Scheduled school pay, not INAIL daily indemnity, covers eligible State-school injury."
       },
       {
         "kind": "info",
-        "text": "PENSION FUND. Fondo Scuola Espero (1% + 1%); enrolment is a fact, the silenzio-assenso of the hires from 2019 is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual."
+        "text": "Espero enrollment must be stated; the engine does not infer silent assent or fixed-term enrollment eligibility. 1% + 1% is sourced to Art. 11(2) and the information sheet. The still wider TFR-based cash contribution and pre-2026 rate gap are declared; the TFR conferred stays a notional INPS accrual."
       },
       {
         "kind": "info",
-        "text": "ASSICURAZIONE SOCIALE VITA. The employers of this CCNL are Amministrazioni dello Stato (the State schools; the forze di polizia), which INPS circ. 104/2014 leaves out of the Assicurazione Sociale Vita (ex ENPDEP): meta.public_life_insurance is false."
+        "text": "Declared scope: State-school employers modeled here are outside ex ENPDEP. The bundle cites INPS circ. 104/2014 for the classification; that primary circular was not independently read for this review."
       },
       {
         "kind": "info",
@@ -19343,7 +19343,7 @@
       },
       {
         "kind": "info",
-        "text": "FROM 1.1.2022 TO 31.1.2023: the tabellare dal 1.1.2021 of Tabella C1 of the CCNL 2019-2021 (column 1) and, apart, the elemento perequativo by fascia (column 2, 12 instalments assumed), conglobated in the tabellare from 1.2.2023."
+        "text": "FROM 1.1.2022 TO 31.1.2023: the tabellare dal 1.1.2021 of Tabella C1 of the CCNL 2019-2021 (column 1) and, apart, the elemento perequativo by fascia (column 2, 12 instalments assumed), conglobated in the tabellare from 1.2.2023. Exclude separate EP from TFS and TFR (INPS 3224 §3); apply the published MEF/RGS anticipation bands separately for 2022 and 2023 and the distinct statutory 2023 supplement."
       }
     ]
   },
@@ -19353,7 +19353,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "c63abb10239d3fcdda5aa2ce6b9d27c99072c14604b0560eb7a764fa191a07da",
+    "source_hash": "aeac578dd8340c81d563dc341d5a86572cdaac6d656db14c69a5a8413283bfac",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

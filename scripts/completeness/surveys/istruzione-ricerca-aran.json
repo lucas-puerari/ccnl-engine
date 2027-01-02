@@ -347,7 +347,7 @@
     {
       "id": "base_salary",
       "variant": "school_2024",
-      "clause": "Art. 12",
+      "clause": "Art. 12 (historical gross schedule)",
       "text": 1,
       "page": 24,
       "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
@@ -380,7 +380,7 @@
     {
       "id": "base_salary",
       "variant": "school_ata_2021",
-      "clause": "Tabella B1",
+      "clause": "Tabella B1 (historical gross schedule)",
       "text": 2,
       "page": 238,
       "quote": "Tabella B1 – SCUOLA",
@@ -391,7 +391,7 @@
     {
       "id": "base_salary",
       "variant": "school_ata_2024",
-      "clause": "Tabella E1.5",
+      "clause": "Tabella E1.5 (historical gross schedule)",
       "text": 2,
       "page": 256,
       "quote": "16.427,76",
@@ -402,7 +402,7 @@
     {
       "id": "base_salary",
       "variant": "school_ata_2024_increment",
-      "clause": "Tabella A1",
+      "clause": "Tabella A1 (historical gross schedule)",
       "text": 1,
       "page": 48,
       "quote": "CCNL COMPARTO ISTRUZIONE E RICERCA 2022-2024",
@@ -1051,7 +1051,7 @@
     {
       "id": "night_work",
       "variant": "school",
-      "clause": "Art. 80",
+      "clause": "Art. 80 (modeled rates from 2024)",
       "text": 2,
       "page": 96,
       "quote": "Le indennità di lavoro notturno e/o festivo",
@@ -1117,7 +1117,7 @@
     {
       "id": "overtime",
       "variant": "school_ata_area_rates",
-      "clause": "Tabella E1.7",
+      "clause": "Tabella E1.7 (modeled rates from 2024)",
       "text": 2,
       "page": 257,
       "quote": "OPERATORI/COLLABORATORI",
@@ -1139,7 +1139,7 @@
     {
       "id": "overtime",
       "variant": "school_teacher_activity_rates",
-      "clause": "Tabella E1.6",
+      "clause": "Tabella E1.6 (modeled rates from 2024)",
       "text": 2,
       "page": 257,
       "quote": "€ 55,00",
@@ -1150,7 +1150,7 @@
     {
       "id": "overtime",
       "variant": "teacher_excess_hours",
-      "clause": "Art. 45",
+      "clause": "Art. 45 (prior ordinary excess-hour terms retained by reference)",
       "text": 2,
       "page": 67,
       "quote": "Le attività aggiuntive e le ore eccedenti d’insegnamento restano disciplinate",
@@ -1810,7 +1810,7 @@
     {
       "id": "termination_tfr",
       "variant": "school_2024",
-      "clause": "Art. 12",
+      "clause": "Art. 12 (historical gross schedule)",
       "text": 1,
       "page": 24,
       "quote": "con decorrenza dall’1/1/2024: degli importi mensili lordi",
@@ -2121,7 +2121,7 @@
       "clause": "March 2001 Espero agreement Art. 11(2)",
       "text": 5,
       "page": 481,
-      "quote": "Eventuali voci ulteriori, utili al fine del trattamento di fine rapporto, saranno definite tra le parti,",
+      "quote": "posizione stipendiale, indennità integrativa speciale e tredicesima mensilità",
       "requirement_ids": [
         "pension_fund_espero_base_per_component"
       ]

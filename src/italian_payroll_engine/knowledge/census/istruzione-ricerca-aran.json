@@ -472,7 +472,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 12 c. 2 p. 22: \"importi annui lordi degli stipendi tabellari\"; Tabella A2 p. 48 was replaced by 2027 Tabella A2 p. 15 from 1 January 2025; no 2024 payroll month is computable."
+      "remediation": "CCNL 2022-24 Art. 12 c. 2 and A2 set the 2024 contractual gross schedule; loaded from 1 January 2024. The bundled local tax/sector tables do not support a full 2024 public-sector net payslip."
     },
     {
       "id": "base_salary_school_assistants",
@@ -521,7 +521,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella C1 p. 243: \"Retribuzione tabellare dal 1.1.2021\"; superseded by \"con EP conglobato\" from 1 February 2023; no 2022 payroll month is computable."
+      "remediation": "Tabella B1 is not an independent extra payment. C1 PDF pp. 245-246 provides the tabellare effective in the historical schedule from January 2022; from February 2023 the schedule uses conglobated table pay and discontinues the separate EP."
     },
     {
       "id": "base_salary_school_ata_2024",
@@ -536,7 +536,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella E1.5 p. 254: \"decorrenti dalla data di entrata in vigore\"; Art. 59 p. 75 makes this 1 May 2024. Replaced by 2025 Tabella A2 p. 48 from 1 January 2024; no 2024 payroll month is computable."
+      "remediation": "E1.5 PDF p. 256 supplies the classification alignment from May (Art. 59 c. 1), not a separate increment. The historical 2024 tabellare is priced from the later 2022-24 A2, effective January 2024."
     },
     {
       "id": "base_salary_school_ata_2024_increment",
@@ -551,7 +551,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Tabella A1 p. 46: \"Incrementi mensili della retribuzione tabellare\"; replaced by 2027 Tabella A1 p. 13 from 1 January 2025; no 2024 payroll month is computable."
+      "remediation": "2022-24 A1 PDF p. 48 is the uplift already included in 2024 A2 tabellare. Do not pay it twice, or infer the amount of the worker’s December 2023 advance from it."
     },
     {
       "id": "base_salary_school_ata_equalisation_embedded",
@@ -1625,7 +1625,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[DOCENTE_SECONDARIA-roles2-night_holiday-41.25]",
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_educational_festive_turn_table_e18[educator-festive]"
       ],
-      "remediation": "Art. 80 c. 3 PDF p. 96: \"Le indennità di lavoro notturno e/o festivo\" are paid per eligible educational or special-school turn at E1.8 rates."
+      "remediation": "Art. 80 c. 3 PDF p. 96: \"Le indennità di lavoro notturno e/o festivo\" are paid per eligible educational or special-school turn at E1.8 rates. These dated bands start in 2024; no 2022-2023 event rate is inferred from them."
     },
     {
       "id": "ordinary_unpaid_day_declared_quota",
@@ -1790,7 +1790,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night-22.54]",
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_hours_text.py::test_authorized_ata_hours_table_e17[FUNZIONARIO_ED_ESPERTO-night_holiday-26.95]"
       ],
-      "remediation": "Tabella E1.7 PDF p. 257: \"Ore aggiuntive Diurne Notturne o festive Notturne e festive\"; all nine area/rate cells pay two hours."
+      "remediation": "Tabella E1.7 PDF p. 257: \"Ore aggiuntive Diurne Notturne o festive Notturne e festive\"; all nine area/rate cells pay two hours. These dated bands start in 2024; no 2022-2023 event rate is inferred from them."
     },
     {
       "id": "overtime_school_ata_recovery_cashout",
@@ -1826,7 +1826,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
       ],
-      "remediation": "Tabella E1.6 p. 255: \"€ 55,00\" for recovery, EUR 38.50 for teaching and EUR 19.25 for non-teaching; the activity selects the hourly band."
+      "remediation": "Tabella E1.6 p. 255: \"€ 55,00\" for recovery, EUR 38.50 for teaching and EUR 19.25 for non-teaching; the activity selects the hourly band. These dated bands start in 2024; no 2022-2023 event rate is inferred from them."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -1860,7 +1860,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]"
       ],
-      "remediation": "Art. 45 p. 65: \"ore eccedenti d’insegnamento\" retain existing rules; approved additional teaching pays EUR 38.50/hour under E1.6."
+      "remediation": "Art. 45 preserves the earlier distinct ore eccedenti regimes; regular excess teaching hours are not inferred from E1.6. EUR 38.50 is only for the stated additional teaching activity, not a historical or ordinary excess-hour base."
     },
     {
       "id": "overtime_teacher_extra_activities",
@@ -2160,7 +2160,7 @@
       "calculation": "pension_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Separate the Art. 11(2) cash base from TFR. Confirm CIA, other allowances and retrospective lines against the fund's listed components before switching the base."
+      "remediation": "March 2001 agreement Art. 11(2), PDF p. 481, lists position pay, IIS and thirteenth; the current Espero information sheet note 4 adds RPD. The existing cash contribution still uses the broader TFR base and only has rates dated from 2026. A separate component base with actual event and thirteenth settlement attribution and the correct tax projection remains unimplemented; do not treat CIA, DSGA, positions or the separate EP as signed Espero cash bases."
     },
     {
       "id": "pension_fund_espero_cash_minimum",
@@ -3010,7 +3010,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 12 p. 22 (2025) was replaced from 1 January 2025 by Art. 4 and Table A2 p. 15 (2027); no 2024 computed payroll month."
+      "remediation": "Art. 12 supplies the historical 2024 tabellare and Art. 13 governs its downstream effects. Read the contractual gross schedule even though the bundled full public-sector net calculation for 2024 lacks tax/sector tables; do not post A1 separately."
     },
     {
       "id": "termination_tfr_school_salary_increases",
