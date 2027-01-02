@@ -78,7 +78,7 @@ Chi ha iniziato dopo dicembre 2020 non lo ha. Per gli altri, con `None`, il calc
 
 L'art. 65 lett. A prevede 2,033% a carico del datore e almeno 1,30% a carico del lavoratore su base convenzionale (`contribution_base` `conventional`): paga base del livello al 1 gennaio 1997, contingenza e uno scatto. Le tabelle CCNL coprono solo i livelli anteriori alla classificazione del 1 febbraio 2026. Passa la base in `PensionFundEnrolment.conventional_base`; se è `None`, il motore omette le quote e segnala `pension_fund_conventional_base_unknown`. L'aliquota del lavoratore sopra il minimo si applica alla base TFR.
 
-- Per l'iscritto vanno anche 22 € mensili (30,50 € da gennaio 2027, `EmployerFund.enrolled_monthly`).
+- Per l'iscritto il datore versa al fondo anche 22 € mensili (30,50 € da gennaio 2027, `EmployerFund.enrolled_monthly`).
 - Per ogni iscritto sono dovuti 5 € per l'assicurazione.
 - Per un non iscritto a tempo indeterminato o apprendistato sono dovuti altri 10 € al fondo (`ContractualFundContribution.not_enrolled_monthly`, `permanent_only`), su 12 mensilità.
 
