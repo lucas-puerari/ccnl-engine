@@ -498,6 +498,16 @@
       "requirement_ids": [
         "night_work_ceramica_nights_in_rotation"
       ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "concia_clerk_levels",
+      "clause": "Art. 68 punto 3 lett. d)",
+      "page": 92,
+      "quote": "dei livelli dal 7° al 3° (3° Super per gli impiegati)",
+      "requirement_ids": [
+        "apprenticeship_concia_clerk_levels"
+      ]
     }
   ],
   "perimeter_verified": false,

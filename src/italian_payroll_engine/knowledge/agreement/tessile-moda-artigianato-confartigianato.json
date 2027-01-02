@@ -12265,6 +12265,41 @@
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
         }
+      },
+      "destinations_by_subsector": {
+        "concia": {
+          "levels": [
+            "3s",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "92",
+              "section": "Art. 68 punto 3 lett. d)",
+              "quote": "d) per il settore Concia per i profili dei lavoratori operai, intermedi ed impiegati dei livelli dal 7° al 3° (3° Super per gli impiegati) e per le relative mansioni."
+            },
+            "transformation": "For the clerks the range ends at the level 3 super: the third and the second are not open to them. The third stays open to the operai and the intermedi (gruppo_3_concia).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T18:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
       }
     }
   ],

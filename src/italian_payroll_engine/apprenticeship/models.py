@@ -118,6 +118,25 @@ def _validate_extension(
         raise ValueError(msg)
 
 
+class SectorDestinations(BaseModel):
+    """The levels a track of every sector opens in one of them.
+
+    Attributes:
+        levels: Destination levels of the apprentices of the sub-sector.
+        provenance: Source of the limit.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    levels: tuple[str, ...]
+    provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        _validate_destination_levels(self.levels)
+        return self
+
+
 class ApprenticeshipPercentage(BaseModel):
     """Percentage-based apprenticeship track.
 
@@ -138,6 +157,8 @@ class ApprenticeshipPercentage(BaseModel):
     ``categories`` limits the track to those, if any. ``training_months`` and
     ``suspension_extension_over_days`` date the qualified pay as in
     :class:`ApprenticeshipUnderClassification` (Studi professionali arts. 28 and 30).
+    ``destinations_by_subsector`` replaces ``destination_levels`` in a sub-sector
+    that opens fewer of them (Tessile-moda artigianato art. 68 p. 3, Concia).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -149,6 +170,9 @@ class ApprenticeshipPercentage(BaseModel):
     reference_level: str | None = None
     categories: tuple[WorkerCategory, ...] = ()
     subsectors: tuple[str, ...] = ()
+    destinations_by_subsector: dict[str, SectorDestinations] = Field(
+        default_factory=dict
+    )
     objective_one: bool = False
     named_only: bool = False
     signed_before: date | None = None

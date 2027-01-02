@@ -55,6 +55,24 @@
       "remediation": "The rule is derived: another model still has to read arts. 52 and 53, pp. 83-84. The sub-sectors chimica, vetro and ceramica have the days of a five-day week only."
     },
     {
+      "id": "apprenticeship_concia_clerk_levels",
+      "institute": "apprenticeship",
+      "variant": "concia_clerk_levels",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 68 punto 3 lett. d)"
+      },
+      "discriminant": "concia_clerk_levels",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_no_clerk_apprentice_of_the_tanneries_goes_to_a_lower_level",
+        "tests/knowledge/italian_payroll_engine/compensation/test_moda_artigianato_concia_text.py::test_the_clerk_apprentices_of_the_tanneries_start_from_the_three_super"
+      ],
+      "remediation": "The administrative track, named by the caller, is refused below the level 3 super in the tanneries. Another model still has to read p. 92."
+    },
+    {
       "id": "apprenticeship_confirmed_net_cap",
       "institute": "apprenticeship",
       "variant": "confirmed_net_cap",
