@@ -670,7 +670,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_suspension_text.py::test_precautionary_suspension_replaces_normal_pay[month]",
         "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_suspension_text.py::test_eligible_ria_and_family_allowance_are_not_halved"
       ],
-      "remediation": "Replace a fully suspended month with half tabellare; retain declared RIA and any eligible family benefit at their full amounts."
+      "remediation": "Replace a fully suspended month with half tabellare; retain declared RIA and any eligible family benefit at their full amounts. Not computed yet: half of the differentials, which are salary too (2019-2021 Art. 73(1)(a), p. 94), 28.85 a month for one of an Istruttore, and the smaller thirteenth of Art. 75(9), p. 96. The compartment allowance is not owed: it is not salary, and is reduced or suspended as the tabellare is (CCNL of 22 January 2004 Art. 33(3), p. 19)."
     },
     {
       "id": "disciplinary_suspension_no_pay",
