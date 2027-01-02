@@ -149,6 +149,6 @@ def test_the_notice_not_given_on_dismissal(level: str, indemnity: str) -> None:
     """
     end = date(2026, 11, 30)
 
-    assert _event_pay(
-        level, NoticeIndemnityEvent(end), month=11, ended=end
-    ) == Decimal(indemnity)
+    assert _event_pay(level, NoticeIndemnityEvent(end), month=11, ended=end) == Decimal(
+        indemnity
+    )

@@ -67,9 +67,7 @@ def _march(
                 roles=roles,
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(_HIRED),
-                seniority=SeniorityFact.since(
-                    _HIRED, SenioritySource.EMPLOYER_RECORDS
-                ),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
             ),
             employer=EmployerProfile(headcount=Headcount(20)),

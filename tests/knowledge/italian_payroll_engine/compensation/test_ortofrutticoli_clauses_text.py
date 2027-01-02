@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -41,6 +41,8 @@ from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.inputs import PeriodState
 
 pytestmark = pytest.mark.census("ortofrutticoli-agrumari")
 
@@ -55,21 +57,32 @@ def _run(
     month: int = 2,
     *,
     hired: date = _HIRED,
-    employment: dict[str, Any] | None = None,
-    **run: Any,
+    contract: Permanent | FixedTerm | None = None,
+    category: WorkerCategory | None = None,
+    period: EmploymentPeriod | None = None,
+    events: tuple[WorkEvent, ...] = (),
+    hours: int | None = None,
+    employer: EmployerProfile | None = None,
+    opening_state: PeriodState | None = None,
 ) -> PeriodResult:
-    worker: dict[str, Any] = {
-        "ccnl_id": _CCNL,
-        "level_code": level,
-        "contract_type": Permanent(),
-        "employment_period": EmploymentPeriod(hired, None),
-        "seniority": SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
-        "pension_fund": NoPensionFund(),
-    }
+    employment = Employment(
+        ccnl_id=_CCNL,
+        level_code=level,
+        category=category,
+        contract_type=contract or Permanent(),
+        employment_period=period or EmploymentPeriod(hired, None),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        pension_fund=NoPensionFund(),
+    )
     return regular_period(
         month=month,
-        employment=Employment(**{**worker, **(employment or {})}),
-        **run,
+        employment=employment,
+        employer=employer or EmployerProfile(headcount=Headcount(10)),
+        events=events,
+        opening_state=opening_state,
+        ordinary_hours_worked=None
+        if hours is None
+        else ContributableHours(Decimal(hours)),
     )
 
 
@@ -134,10 +147,9 @@ def test_the_holidays_of_a_sunday(
     """
     result = _run(
         month=11,
-        employment={"contract_type": contract, "category": WorkerCategory.OPERAIO},
-        ordinary_hours_worked=ContributableHours(Decimal(120))
-        if contract is _SEASONAL
-        else None,
+        contract=contract,
+        category=WorkerCategory.OPERAIO,
+        hours=120 if contract is _SEASONAL else None,
     )
 
     assert _paid(result, "sunday_holiday") == [Decimal(q) for q in quotas]
@@ -167,8 +179,9 @@ def test_the_seasonal_indemnity_leaves_overtime_out() -> None:
     """
     result = _run(
         month=7,
-        employment={"contract_type": _SEASONAL, "category": WorkerCategory.OPERAIO},
-        ordinary_hours_worked=ContributableHours(Decimal(120)),
+        contract=_SEASONAL,
+        category=WorkerCategory.OPERAIO,
+        hours=120,
         events=(OvertimeEvent(date(2026, 7, 6), Decimal(2)),),
     )
 
@@ -191,14 +204,12 @@ def test_the_contribution_to_fondo_est(
 ) -> None:
     """Art. 23, p. 16: 10 euro a month, fixed terms of five months or more."""
     result = _run(
-        employment={
-            "contract_type": FixedTerm() if ended else Permanent(),
-            "employment_period": EmploymentPeriod(
-                date(2026, 1, 1),
-                ended,
-                TerminationCause.FIXED_TERM_EXPIRY if ended else None,
-            ),
-        }
+        contract=FixedTerm() if ended else Permanent(),
+        period=EmploymentPeriod(
+            date(2026, 1, 1),
+            ended,
+            TerminationCause.FIXED_TERM_EXPIRY if ended else None,
+        ),
     )
 
     assert [
@@ -237,11 +248,9 @@ def test_the_notice_not_given_on_dismissal(
         level,
         11,
         hired=hired,
-        employment={
-            "employment_period": EmploymentPeriod(
-                hired, end, TerminationCause.DISMISSAL, just_cause=False
-            )
-        },
+        period=EmploymentPeriod(
+            hired, end, TerminationCause.DISMISSAL, just_cause=False
+        ),
         events=(NoticeIndemnityEvent(end),),
     )
 
@@ -257,11 +266,9 @@ def test_the_notice_withheld_on_resignation() -> None:
     result = _run(
         "6",
         11,
-        employment={
-            "employment_period": EmploymentPeriod(
-                _HIRED, end, TerminationCause.RESIGNATION, just_cause=False
-            )
-        },
+        period=EmploymentPeriod(
+            _HIRED, end, TerminationCause.RESIGNATION, just_cause=False
+        ),
         events=(NoticeIndemnityEvent(end, withheld_from_worker=True),),
     )
 

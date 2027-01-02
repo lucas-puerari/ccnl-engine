@@ -68,9 +68,7 @@ def _run(
             pension_fund=NoPensionFund(),
         ),
         events=events,
-        opening_state=fresh_tax_year(2026, leave_balances=carried)
-        if carried
-        else None,
+        opening_state=fresh_tax_year(2026, leave_balances=carried) if carried else None,
     )
 
 
