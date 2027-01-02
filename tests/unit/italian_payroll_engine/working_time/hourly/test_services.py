@@ -14,7 +14,6 @@ from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
@@ -25,6 +24,7 @@ from italian_payroll_engine.events import (
     NightShiftEvent,
     OvertimeEvent,
 )
+from italian_payroll_engine.inputs import ContributableHours
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
