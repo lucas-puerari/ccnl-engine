@@ -16,6 +16,7 @@ from italian_payroll_engine.absence.named import rules as named_rules
 from italian_payroll_engine.absence.named.rules import (
     leave_seniority_issue,
     paid_share_of,
+    service_lost,
     suspending_leave,
     tfr_goes_on,
     with_named_leaves,
@@ -366,3 +367,46 @@ def test_the_base_of_a_share_is_asked_for_the_absence(
 
     assert share == Decimal("0.4")
     base.assert_called_once_with(date(2026, 6, 1), FIELD, "absence", "minimo")
+
+
+_VISIT = AbsenceEvent(
+    date(2026, 3, 10), Decimal(6), working_days=1, reason="cup_medical_visit"
+)
+
+
+def _hospital_terms(*, radiation: bool = True) -> HourlyTerms:
+    """Return 900 a month and, with ``radiation``, 100 of that allowance.
+
+    Returns:
+        The terms of a private hospital worker of level D.
+    """
+    ccnl = load_ccnl("sanita-privata-aiop-aris")
+    (allowance,) = (
+        a
+        for a in ccnl.level_by_code("D").fixed_allowances
+        if a.code == "IND_RISCHIO_RADIAZIONI"
+    )
+    pairs = ((allowance, Decimal(100)),) if radiation else ()
+    chain = MonthlyPayChain(Decimal(900), Decimal(0), pairs)
+    return HourlyTerms(ccnl=ccnl, chain=chain, pay_chain=chain, level_code="D")
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+def test_a_whole_day_of_visit_pays_all_but_the_radiation_allowance() -> None:
+    """Art. 34 n. 8: 900 of 1,000, and all of it without the allowance."""
+    terms = _hospital_terms()
+    assert paid_share_of(_VISIT, terms) == Decimal("0.9")
+    assert paid_share_of(_VISIT, _hospital_terms(radiation=False)) == 1
+    assert paid_share_of(replace(_VISIT, working_days=None), terms) == 1
+    assert paid_share_of(replace(_VISIT, reason="fitness_exam"), terms) == 1
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+def test_the_allowances_a_day_without_service_loses() -> None:
+    """Only a whole day of the reason that asks for the service."""
+    terms = _hospital_terms()
+    assert service_lost(_VISIT, terms) == ("IND_RISCHIO_RADIAZIONI",)
+    assert service_lost(replace(_VISIT, working_days=None), terms) == ()
+    assert service_lost(replace(_VISIT, reason="fitness_exam"), terms) == ()
+    assert service_lost(replace(_VISIT, reason=None), terms) == ()
+    assert service_lost(_VISIT, HourlyTerms()) == ()

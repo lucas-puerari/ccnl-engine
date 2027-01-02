@@ -46,6 +46,14 @@ def test_the_ccnl_puts_in_the_productivity_bonus() -> None:
     assert bonus_tfr(ccnl, _event("bonus"), _IN, _POLICY) == (_POLICY, ())
 
 
+def test_a_closed_list_leaves_the_productivity_bonus_out() -> None:
+    """Without a notice; what the event states still comes first."""
+    ccnl = load_ccnl("sanita-privata-aiop-aris")
+    assert bonus_tfr(ccnl, _event(), _IN, _POLICY) == (Decimal(0), ())
+    assert bonus_tfr(ccnl, _event("bonus"), _IN, _POLICY) == (_POLICY, ())
+    assert bonus_tfr(ccnl, _event(stated=True), _IN, _POLICY) == (_IN, ())
+
+
 @pytest.mark.parametrize("ccnl_id", [None, "commercio-confcommercio"])
 def test_a_ccnl_without_the_clause_follows_the_policy(ccnl_id: str | None) -> None:
     """No notice either."""

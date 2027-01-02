@@ -82,7 +82,11 @@ from italian_payroll_engine.working_time.supplement.sunday.rules import (
     sunday_night_issue,
 )
 from italian_payroll_engine.working_time.tfr.policies import stated_band
-from italian_payroll_engine.working_time.tfr.rules import TfrShare, tfr_share
+from italian_payroll_engine.working_time.tfr.rules import (
+    TfrShare,
+    ordinary_pay,
+    tfr_share,
+)
 from italian_payroll_engine.working_time.week.shift.rules import (
     shift_week_notices,
     shift_week_terms,
@@ -156,7 +160,9 @@ def _overtime(
         paid,
         tuple(decisions),
         issues + notices,
-        tfr=tfr_share(hourly.ccnl, event, _standard_event_gross(paid), own),
+        tfr=tfr_share(
+            hourly.ccnl, event, _standard_event_gross(paid), own, ordinary_pay(paid)
+        ),
     )
 
 

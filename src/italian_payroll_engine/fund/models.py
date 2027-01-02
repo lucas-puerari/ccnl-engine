@@ -186,7 +186,9 @@ class EmployerFund(BaseModel):
     ``minimum_seniority`` adds the seniority increments of the run (Pelli
     art. 105: the ERN, which the increments are part of);
     ``minimum_individual`` the individual elements of the worker
-    (superminimi, assegni ad personam: Logistica art. 50).
+    (superminimi, assegni ad personam: Logistica art. 50);
+    ``minimum_events`` follows the pay of the run: the absences take their
+    share of it off, arrears and settled ratei add to it (Espero).
     ``fixed_base_by_level`` holds dated fixed monthly bases for funds whose
     contribution base is ``FIXED_BY_LEVEL``; each level has its own source.
     ``universal_rate`` is a rate the employer owes for every worker, enrolled
@@ -224,6 +226,7 @@ class EmployerFund(BaseModel):
     minimum_allowances: tuple[str, ...] = ()
     minimum_seniority: bool = False
     minimum_individual: bool = False
+    minimum_events: bool = False
     fixed_base_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
     enrolment_fee: PensionEnrolmentFee | None = None
     minimum_service_months: int | None = Field(default=None, ge=1)

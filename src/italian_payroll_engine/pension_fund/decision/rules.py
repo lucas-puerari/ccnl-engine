@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.pension_fund.rules import PensionFundTerms
     from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["carry_cash", "cash_rule", "minimum_extra", "suspend_cash"]
+__all__ = ["carry_cash", "cash_rule", "minimum_extra", "paid_named", "suspend_cash"]
 
 _ZERO = Decimal(0)
 
@@ -39,6 +39,28 @@ def minimum_extra(chain: MonthlyPayChain, fund: EmployerFund) -> Decimal:
         if allowance.code in named or (fund.minimum_individual and allowance.individual)
     )
     return extra + (chain.seniority if fund.minimum_seniority else _ZERO)
+
+
+def paid_named(
+    named: Decimal, tfr_pay: Decimal, lost: Decimal, arrears: Decimal
+) -> Decimal:
+    """Return the named pay of a month after its absences and arrears.
+
+    An absence takes off the whole TFR pay, so each element, named by the
+    fund or not, loses the same share of it.  Arrears are pay of the named
+    elements due for an earlier month.
+
+    Args:
+        named: Pay of the month in the elements the fund names.
+        tfr_pay: TFR pay of the month, the named elements and the others.
+        lost: What the absences take off ``tfr_pay``.
+        arrears: Arrears in the TFR pay of the run, below zero when recovered.
+
+    Returns:
+        The named pay left, from zero, and the arrears.
+    """
+    kept = max(tfr_pay - lost, _ZERO) / tfr_pay if tfr_pay > 0 else _ZERO
+    return named * kept + arrears
 
 
 def suspend_cash(terms: PensionFundTerms) -> PensionFundTerms:
