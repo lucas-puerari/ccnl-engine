@@ -847,6 +847,26 @@
       "remediation": "Art. 56 c. 2 leaves fixed-term staff of more than six months to the firm"
     },
     {
+      "id": "equalisation_element_unprotected_absence",
+      "institute": "equalisation_element",
+      "variant": "unprotected_absence",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 56 c. 3"
+      },
+      "discriminant": "unprotected_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_months_lost_are_asked_without_a_block",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_months_of_an_unprotected_absence_are_not_paid[0-paid0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_months_of_an_unprotected_absence_are_not_paid[12-paid2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_the_months_of_an_unprotected_absence_are_not_paid[3-paid1]"
+      ],
+      "remediation": "The caller states the months of the year before lost to an absence c. 3 does not protect (PriorYearTaxFacts.unprotected_absence_months). Another model still has to read c. 3."
+    },
+    {
       "id": "fixed_allowance_c4_59_39",
       "institute": "fixed_allowance",
       "variant": "c4_59_39",
@@ -1357,8 +1377,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day-after-two-earlier]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day-after-two-earlier]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_four_overtime_hours[day]"
       ],
       "remediation": "Art. 30 c. 11. The caller states the kind of the hours and whether the worker is on shifts."
     },
@@ -1416,10 +1436,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[up-to-45]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[past-45]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[across-45]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[past-45]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[saturday-past-45]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours[up-to-45]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_overtime_table_text.py::test_multi_week_hours_without_the_week_ask_for_it"
       ],
       "remediation": "Art. 26 c. 3. The caller states the hours of the week before the event."
@@ -1668,6 +1688,24 @@
       "remediation": "The three more months of c. 20 are of a company agreement"
     },
     {
+      "id": "paid_leave_marriage_clerk_in_probation",
+      "institute": "paid_leave",
+      "variant": "marriage_clerk_in_probation",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32 c. 5"
+      },
+      "discriminant": "marriage_clerk_in_probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_clerk_or_quadro_in_probation_has_no_contract_pay[impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_clerk_or_quadro_in_probation_has_no_contract_pay[quadro]"
+      ],
+      "remediation": "Art. 32 c. 5 excludes impiegati and quadri in stated probation: no contractual pay for the 15 days (994.37 at level C1). The repealed R.D.L. 1334/1937 and L. 2387/1937 do not override the clause."
+    },
+    {
       "id": "paid_leave_marriage_fifteen_days",
       "institute": "paid_leave",
       "variant": "marriage_fifteen_days",
@@ -1683,6 +1721,26 @@
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_the_marriage_leave_is_paid_whole"
       ],
       "remediation": "Recheck art. 32 c. 5 at the next renewal"
+    },
+    {
+      "id": "paid_leave_marriage_operaio_in_probation",
+      "institute": "paid_leave",
+      "variant": "marriage_operaio_in_probation",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32 c. 5"
+      },
+      "discriminant": "marriage_operaio_in_probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_probation_not_stated_is_asked",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_an_operaio_in_probation_keeps_what_inps_owes[day-after]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_an_operaio_in_probation_keeps_what_inps_owes[into-april]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_an_operaio_in_probation_keeps_what_inps_owes[last-day-of-probation]"
+      ],
+      "remediation": "An operaio in probation keeps what INPS owes alone. Another model still has to read p. 88."
     },
     {
       "id": "paid_leave_violence_accrual",
@@ -1732,9 +1790,11 @@
       "calculation": "paid_study_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_study_hours_are_paid_in_the_month[exam_preparation-16]"
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_study_hours_are_paid_in_the_month[exam_preparation-16]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_the_exam_days_of_a_part_timer[horizontal]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_the_exam_days_of_a_part_timer[vertical]"
       ],
-      "remediation": "The exam days themselves are an absence the caller does not state: nothing is taken off"
+      "remediation": "The exam days themselves are an absence the caller does not state: nothing is taken off. The 16 hours are in proportion for a horizontal part time"
     },
     {
       "id": "paid_study_leave_university_nine_days",
@@ -2798,8 +2858,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_indemnity_in_lieu[june]",
         "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_indemnity_in_lieu[july]",
+        "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_indemnity_in_lieu[june]",
         "tests/knowledge/italian_payroll_engine/termination/test_tlc_notice_text.py::test_the_worker_who_resigns_owes_the_same"
       ],
       "remediation": "Art. 50; recheck at the next renewal."

@@ -72,8 +72,10 @@ def _handle_study_permit(event: StudyPermitEvent, ctx: _EventHandlerCtx) -> Even
     allowance = _allowance(event, ctx)
     if event.kind is StudyPermitKind.EXAM_SELECTION:
         return day_permit(event, allowance, ctx)
-    ratio = None if ctx.leave is None else ctx.leave.part_time_ratio
-    granted = allowance.hours_for(ratio)
+    leave = ctx.leave
+    ratio = None if leave is None else leave.part_time_ratio
+    vertical = leave is not None and leave.vertical
+    granted = allowance.hours_for(ratio, vertical=vertical)
     source = allowance.provenance.location
     path = f"{_PATH}.{event.kind}"
     term = allowance.fixed_term_bank

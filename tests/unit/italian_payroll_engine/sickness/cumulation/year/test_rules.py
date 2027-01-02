@@ -13,6 +13,10 @@ from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.comporto.disability.models import (
+    DisabilityBand,
+    DisabilityExtension,
+)
 from italian_payroll_engine.sickness.comporto.models import ComportoBand, ComportoWindow
 from italian_payroll_engine.sickness.cumulation.handlers import UNSUMMED, year_issues
 from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
@@ -604,3 +608,45 @@ def test_the_longer_window_starts_the_day_after_the_anniversary(
 
     assert year.window is not None
     assert year.window.comporto_days == days
+
+
+@pytest.mark.parametrize(
+    ("days", "disabled", "windowed", "beyond"),
+    [
+        (274, False, True, False),
+        (275, False, True, True),
+        (364, True, True, False),
+        (365, True, True, True),
+        (364, True, False, False),
+        (365, True, False, True),
+    ],
+)
+def test_a_certified_disability_adds_days_to_each_comporto(
+    days: int, disabled: bool, windowed: bool, beyond: bool
+) -> None:
+    """Nine months of one illness, and of several over 24 months, and 90 days."""
+    window = ComportoWindow(
+        seniority_months_from=0, window_months=24, comporto_days=274
+    )
+    rules = _RULES.model_copy(
+        update={
+            "carenza_by_event": None,
+            "comporto_calendar_year": False,
+            "comporto_bands": (
+                ComportoBand(seniority_months_from=0, comporto_days=274),
+            ),
+            "comporto_windows": (window,) if windowed else (),
+            "disability_extension": DisabilityExtension(
+                valid_from=date(2024, 7, 16),
+                bands=(DisabilityBand(seniority_months_from=0, extra_days=90),),
+                rate=Decimal(0),
+            ),
+        }
+    )
+    first = date(2025, 2, 1)
+    worker = SicknessWorker(disabled=disabled)
+    year = YearTreatment(
+        rules, _episode("one", first, 400), (), worker, lambda _i: _ONE
+    )
+    day = date.fromordinal(first.toordinal() + days - 1)
+    assert year.day(days, day).beyond_comporto is beyond

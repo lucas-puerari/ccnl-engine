@@ -39,6 +39,7 @@ from italian_payroll_engine.run.types import PeriodId
         ("thirteenth_shift_months", True),
         ("thirteenth_reduced_ratei", True),
         ("fourteenth_shift_months", True),
+        ("ferie_shift_share", True),
         ("piecework_hourly_average", True),
         ("work_pattern", True),
         ("weekly_rest_day", False),

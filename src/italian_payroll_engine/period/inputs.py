@@ -202,6 +202,7 @@ class PeriodInput:
             thirteenth_shift_months=facts.thirteenth_shift_months,
             thirteenth_reduced_ratei=facts.thirteenth_reduced_ratei,
             fourteenth_shift_months=facts.fourteenth_shift_months,
+            ferie_shift_share=facts.ferie_shift_share,
             service_percentage_pay=facts.service_percentage_pay,
             home_work=facts.home_work,
             solidarity_lost_tfr_pay=facts.solidarity_lost_tfr_pay,
