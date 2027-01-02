@@ -101,7 +101,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_temporary_ata_cia_partial_month",
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_open_clauses_text.py::test_2027_ata_cia_from_replacement_table[COLLABORATORE_SCOLASTICO-94.60]"
       ],
-      "remediation": "Art. 82 cc. 5, 7-8 p. 75: \"1/30 per ciascun giorno\"; a 15-day temporary service earns half CIA, with current table A5."
+      "remediation": "Art. 82 cc. 5, 7-8 p. 75: \"1/30 per ciascun giorno\"; a 15-day temporary service earns half CIA, with current table A5. Art. 82 c. 5 limits eligibility to annual vacancies and appointments through teaching activities; the Arts. 81/83 referral for RPD does not override the express CIA recipient list. Short ATA omitted; litigation-based variants are outside the clause."
     },
     {
       "id": "allowance_overseas_fixed_term_nonresident_site",
@@ -1368,9 +1368,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired3-RPD_0-210.40]",
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired4-RPD_15-258.70]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired5-RPD_28-328.60]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired5-RPD_28-328.60]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_short_substitute_rpd_text.py::test_short_substitute_rpd_uses_thirtieths"
       ],
-      "remediation": "Table A3 p. 17: teacher seniority selects 210.40, 258.70 or 328.60 EUR monthly from 2027."
+      "remediation": "Table A3 p. 17: teacher seniority selects 210.40, 258.70 or 328.60 EUR monthly from 2027. CCNL 2003 art. 81 c. 3 refers to CCNI 31.8.1999 art. 25 for modalities, not its recipient list (declared worker-favourable reading). In partial months, use calendar service days / 30 under c. 5. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
     },
     {
       "id": "fixed_allowance_school_rpd_dsga_cia",

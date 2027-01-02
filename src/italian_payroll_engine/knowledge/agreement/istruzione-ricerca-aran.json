@@ -8545,10 +8545,12 @@
               "section": "Tabella A5; Art. 82 c. 3 (2007)",
               "quote": "Collaboratori 5,80 94,60"
             },
-            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged. 2022-24 A5 adds the distinct 2024 increment; art. 74 cc. 3-4 (2019-21) only creates functionary CIA on 1 May 2024."
+            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged. 2022-24 A5 adds the distinct 2024 increment; art. 74 cc. 3-4 (2019-21) only creates functionary CIA on 1 May 2024.",
+            "note": "CCNL 2007 art. 82 cc. 5 and 8: one thirtieth per service day in a partial month, for an eligible appointment only. Short ATA appointments are not within the signed CIA recipients."
           },
           "accessory_pay": true,
-          "fixed_term_role": "school_annual_or_june_appointment"
+          "fixed_term_role": "school_annual_or_june_appointment",
+          "calendar_thirtieths": true
         },
         {
           "code": "ATA_POSITION_COLLABORATOR",
@@ -9870,10 +9872,12 @@
               "section": "Tabella A5; Art. 82 c. 3 (2007)",
               "quote": "Collaboratori 5,80 94,60"
             },
-            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged. 2022-24 A5 adds the distinct 2024 increment; art. 74 cc. 3-4 (2019-21) only creates functionary CIA on 1 May 2024."
+            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged. 2022-24 A5 adds the distinct 2024 increment; art. 74 cc. 3-4 (2019-21) only creates functionary CIA on 1 May 2024.",
+            "note": "CCNL 2007 art. 82 cc. 5 and 8: one thirtieth per service day in a partial month, for an eligible appointment only. Short ATA appointments are not within the signed CIA recipients."
           },
           "accessory_pay": true,
-          "fixed_term_role": "school_annual_or_june_appointment"
+          "fixed_term_role": "school_annual_or_june_appointment",
+          "calendar_thirtieths": true
         },
         {
           "code": "ATA_POSITION_OPERATOR",
@@ -11156,10 +11160,12 @@
               "section": "Tabella A5; Art. 82 c. 3 (2007)",
               "quote": "Collaboratori 5,80 94,60"
             },
-            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged. 2022-24 A5 adds the distinct 2024 increment; art. 74 cc. 3-4 (2019-21) only creates functionary CIA on 1 May 2024."
+            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged. 2022-24 A5 adds the distinct 2024 increment; art. 74 cc. 3-4 (2019-21) only creates functionary CIA on 1 May 2024.",
+            "note": "CCNL 2007 art. 82 cc. 5 and 8: one thirtieth per service day in a partial month, for an eligible appointment only. Short ATA appointments are not within the signed CIA recipients."
           },
           "accessory_pay": true,
-          "fixed_term_role": "school_annual_or_june_appointment"
+          "fixed_term_role": "school_annual_or_june_appointment",
+          "calendar_thirtieths": true
         },
         {
           "code": "ATA_POSITION_FIRST",
@@ -12559,9 +12565,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "RPD_15",
@@ -12716,9 +12727,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "RPD_28",
@@ -12872,9 +12888,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "IVC_2022_2023_0",
@@ -14090,9 +14111,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "RPD_15",
@@ -14247,9 +14273,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "RPD_28",
@@ -14403,9 +14434,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "IVC_2022_2023_0",
@@ -15573,9 +15609,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "RPD_15",
@@ -15730,9 +15771,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "RPD_28",
@@ -15886,9 +15932,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "IVC_2022_2023_0",
@@ -17056,9 +17107,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "RPD_15",
@@ -17213,9 +17269,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "RPD_28",
@@ -17369,9 +17430,14 @@
               "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
-            }
+            },
+            "note": "CCNL 2003 art. 81 c. 3 refers to payment modalities in CCNI 31.8.1999 art. 25 c. 5 (GU 212, S.O. 171 pp. 23-24): one thirtieth per calendar service day in a partial month. RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
           },
-          "accessory_pay": true
+          "accessory_pay": true,
+          "calendar_thirtieths": true,
+          "payment_notices_by_role": {
+            "school_short_appointment": "RPD is included for a short substitute under the worker-favourable reading of CCNL 2003 art. 81 c. 3. The administration may not pay it without a claim (Cass. 20015/2018, judgment text not read)."
+          }
         },
         {
           "code": "IVC_2022_2023_0",
@@ -18451,10 +18517,12 @@
               "section": "Tabella A5; Art. 82 c. 3 (2007)",
               "quote": "Collaboratori 5,80 94,60"
             },
-            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged. 2022-24 A5 adds the distinct 2024 increment; art. 74 cc. 3-4 (2019-21) only creates functionary CIA on 1 May 2024."
+            "transformation": "2019-2021 Table E1.4 p. 253 sets the 2022 school-area CIA (A/As 79.40, B/C 87.50; new classification 79.40/87.50/98.00); 2022-2024 Table A5 p. 50 sets the 2025 rates; 2025-2027 Table A5 p. 17 sets the 2027 rates. Twelve months, included in TFR under Art. 82 c. 3 p. 73 (2007); DSGA receives the fixed direction allowance instead. On fixed-term contracts CCNL Scuola 2006-2009 art. 82 c. 5 (PDF p. 75) pays CIA only for annual vacancy or through-June appointments; the caller declares school_annual_or_june_appointment. Permanent staff unchanged. 2022-24 A5 adds the distinct 2024 increment; art. 74 cc. 3-4 (2019-21) only creates functionary CIA on 1 May 2024.",
+            "note": "CCNL 2007 art. 82 cc. 5 and 8: one thirtieth per service day in a partial month, for an eligible appointment only. Short ATA appointments are not within the signed CIA recipients."
           },
           "accessory_pay": true,
-          "fixed_term_role": "school_annual_or_june_appointment"
+          "fixed_term_role": "school_annual_or_june_appointment",
+          "calendar_thirtieths": true
         },
         {
           "code": "DSGA_FIXED",
@@ -19285,7 +19353,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "38e123a56f415de28cb03f929d7668c08b4c6165bdda5379213cf879cd3c8419",
+    "source_hash": "c63abb10239d3fcdda5aa2ce6b9d27c99072c14604b0560eb7a764fa191a07da",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

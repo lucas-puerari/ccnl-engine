@@ -18,6 +18,9 @@ from italian_payroll_engine.capability.registry.services import (
     capability_report,
     case_facts,
 )
+from italian_payroll_engine.compensation.allowance.notices import (
+    allowance_payment_notices,
+)
 from italian_payroll_engine.compensation.entry.absences.rules import entry_absences
 from italian_payroll_engine.compensation.home_work.validators import home_work_issues
 from italian_payroll_engine.compensation.meal.contribution.services import (
@@ -222,6 +225,7 @@ def _input_issues(
         raised
         + settlement_issues(ctx.request, ctx.contract.ccnl, ctx.settlements)
         + exit_notice(ctx.request, ctx.contract.ccnl)
+        + allowance_payment_notices(ctx.chain, ctx.request.roles)
         + (
             (notice,)
             if (notice := reduced_pay_issue(ctx.request, ctx.contract.ccnl))

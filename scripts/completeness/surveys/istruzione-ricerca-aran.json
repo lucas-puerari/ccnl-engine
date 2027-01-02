@@ -60,6 +60,12 @@
       "sha256": "3c5e45302b7f1943209eda6147873bd31281f59a8bab8fbf628e51132c4df180",
       "version": "MEF, Emolumento accessorio una tantum 2023 - Scuola",
       "signed_on": "2023-01-25"
+    },
+    {
+      "url": "https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf",
+      "sha256": "0f6d8e88aedf63d145dcb5fbd8078be7f711c9cd8bb54adf69f7cacee101adfa",
+      "version": "CCNI 31 agosto 1999, GU 212, S.O. 171",
+      "signed_on": "1999-08-31"
     }
   ],
   "institutes": [
@@ -121,7 +127,7 @@
     {
       "id": "allowance",
       "variant": "ata_cia_fixed_term_proration",
-      "clause": "Art. 82",
+      "clause": "Art. 82 cc. 5, 7-8 (annual and through-teaching appointments)",
       "text": 3,
       "page": 75,
       "quote": "detto compenso è liquidato al personale in ragione di 1/30 per ciascun giorno di",
@@ -2228,6 +2234,17 @@
       "quote": "di Euro 63,84 per i docenti e di Euro 44,11 per il personale ATA.",
       "requirement_ids": [
         "bonus_lump_sum_school_2022_23_service"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "school_rpd_calendar_quota",
+      "clause": "Art. 25 c. 5, referred to by CCNL 2003 Art. 81 c. 3",
+      "text": 10,
+      "page": 24,
+      "quote": "in ragione di 1/30 per ciascun giorno di servizio prestato o situazioni di stato assimilate al servizio.",
+      "requirement_ids": [
+        "fixed_allowance_school_rpd"
       ]
     }
   ],
