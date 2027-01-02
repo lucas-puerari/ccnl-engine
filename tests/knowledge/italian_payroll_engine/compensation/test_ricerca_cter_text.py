@@ -17,18 +17,20 @@ def test_awarded_cter_allowance_pays_twelve_instalments() -> None:
 
     C3 p. 27: IV €31,148.85 / 12 = €2,595.74 with no IVP in the thirteenth.
     """
-    worker = {
-        "ccnl_id": "enti-ricerca-aran",
-        "level_code": "IV",
-        "roles": frozenset({"cter_iv_ivp_awarded"}),
-    }
-    regular = commercio_run(**worker)
+    roles = frozenset({"cter_iv_ivp_awarded"})
+    regular = commercio_run(ccnl_id="enti-ricerca-aran", level_code="IV", roles=roles)
     assert [
         item.amount
         for item in regular.pay_items
         if getattr(item, "allowance_code", None) == "IND_CTER_IVP"
     ] == [Decimal("150.00")]
-    extra = commercio_run(month=12, run=PayrollRun.thirteenth(2026, 12), **worker)
+    extra = commercio_run(
+        month=12,
+        run=PayrollRun.thirteenth(2026, 12),
+        ccnl_id="enti-ricerca-aran",
+        level_code="IV",
+        roles=roles,
+    )
     without = commercio_run(
         month=12,
         run=PayrollRun.thirteenth(2026, 12),

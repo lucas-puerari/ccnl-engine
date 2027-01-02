@@ -1,5 +1,7 @@
 """School 2007 art. 80(6) p. 73; AFAM 2005 art. 67(6) p. 54."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 

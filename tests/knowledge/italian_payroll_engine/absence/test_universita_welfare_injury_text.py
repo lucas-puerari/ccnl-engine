@@ -50,4 +50,4 @@ def test_workplace_injury_preserves_tabellare_and_ateneo() -> None:
     injured = _run(WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 20)))
     assert ordinary.period_gross == Decimal("2089.60")
     assert injured.period_gross - injured.unpaid_absence_deduction == Decimal("2089.60")
-    assert not any(i.kind == "inail_indemnity" for i in injured.pay_items)
+    assert not any(i.kind == "work_injury_item" for i in injured.pay_items)
