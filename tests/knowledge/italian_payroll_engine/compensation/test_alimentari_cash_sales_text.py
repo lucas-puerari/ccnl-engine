@@ -239,18 +239,28 @@ def test_a_month_of_sickness_past_the_fifth(
 
 @pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
-    ("level", "amount"), [("2", "3066.65"), ("3", "1270.14")], ids=["first", "second"]
+    ("level", "hired", "step_adjustment", "amount"),
+    [
+        ("2", date(2025, 4, 1), 0, "3066.65"),
+        ("3", date(2025, 4, 1), 0, "1270.14"),
+        ("3", date(2021, 3, 31), -60, "2540.28"),
+        ("3", date(2016, 3, 31), -120, "5080.56"),
+    ],
+    ids=["first", "second", "five-year-anniversary", "ten-year-anniversary"],
 )
-def test_the_indemnity_of_a_salesman_without_notice(level: str, amount: str) -> None:
-    """Art. 13, p. 174, after one year: one month, 30 days, and 15 days.
+def test_the_indemnity_of_a_salesman_without_notice(
+    level: str, hired: date, step_adjustment: int, amount: str
+) -> None:
+    """Sales Art. 13, p. 173: "hanno raggiunto" five or ten years, 30 or 60 days.
 
-    The year has no EDR and no IAR in the 14th (Art. 5, p. 167).  Level 2:
-    (2637.04 x 14 - 10.33 - 108.40) / 360 x 30 = 3066.65.  Level 3: 1566.16 +
-    522.32 + 10.33 + 85.41 = 2184.22, (2184.22 x 14 - 10.33 - 85.41) / 360 x 15
-    = 1270.14.
+    There is no EDR or IAR in the 14th (Art. 5). Level 2 at 30 days:
+    (2637.04 x 14 - 10.33 - 108.40) / 360 x 30 = 3066.65. Level 3 before
+    any pay increments: 1566.16 + 522.32 + 10.33 + 85.41 = 2184.22.
+    (2184.22 x 14 - 10.33 - 85.41) / 360 x 15, 30 or 60 gives 1270.14,
+    2540.28 or 5080.56. Step service is held at zero for the anniversary cases
+    to isolate the notice term.
     """
     ended = date(2026, 3, 31)
-    hired = date(2025, 4, 1)
     result = commercio_run(
         NoticeIndemnityEvent(ended),
         payment_date=ended,
@@ -264,7 +274,12 @@ def test_the_indemnity_of_a_salesman_without_notice(level: str, amount: str) -> 
         employment_period=EmploymentPeriod(
             hired, ended, TerminationCause.DISMISSAL, just_cause=False
         ),
-        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        seniority=SeniorityFact(
+            0,
+            hired,
+            SenioritySource.EMPLOYER_RECORDS,
+            step_months_adjustment=step_adjustment,
+        ),
     )
     assert [
         i.amount for i in result.pay_items if isinstance(i, NoticeIndemnityItem)

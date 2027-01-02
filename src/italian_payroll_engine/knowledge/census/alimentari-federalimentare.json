@@ -4144,7 +4144,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[first]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[five-year-anniversary]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[second]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_indemnity_of_a_salesman_without_notice[ten-year-anniversary]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[None-sales_representative]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[None-travelling_salesperson]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[avicoli-sales_representative]",
