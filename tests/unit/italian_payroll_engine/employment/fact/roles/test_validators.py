@@ -433,3 +433,91 @@ def test_uncommon_monthly_percentage_uses_only_current_unconditional_pay() -> No
     assert issue.cause is IssueCause.FACT
     assert issue.blocks is False
     assert "cashier (CASH, 257.74 a month)" in issue.message
+
+
+def _body(role: str, value: int, starts: date = _METAL_TABLE_START) -> Allowance:
+    return Allowance(
+        code=role.upper(),
+        description="Allowance of the body of the worker",
+        monthly=_series(value, starts),
+        role=role,
+        uncommon_role=True,
+        role_group="body",
+    )
+
+
+def _notice_of(
+    roles: frozenset[str] | None, *fixed: Allowance, daily: bool = False
+) -> str | None:
+    """Ask for the notice of a worker with these roles.
+
+    Returns:
+        Its text, or ``None`` without one.
+    """
+    presence = DailyPresenceAllowance(
+        code="DAILY",
+        description="Daily allowance",
+        rate=_series(3),
+        role="cashier",
+        uncommon_role=True,
+    )
+    agreement = _metal_agreement(fixed=fixed, daily=(presence,) if daily else ())
+    ctx = _context(repository=_SingleAgreementRepository(agreement), roles=roles)
+    issue = uncommon_role_issue(ctx)
+    return None if issue is None else issue.message
+
+
+_LANGUAGE = Allowance(
+    code="LANGUAGE",
+    description="Allowance of another kind",
+    monthly=_series(5),
+    role="language",
+    uncommon_role=True,
+)
+
+
+@pytest.mark.parametrize("roles", [frozenset(), frozenset({"language"})])
+def test_a_role_outside_the_group_keeps_its_notice(roles: frozenset[str]) -> None:
+    """Only a role of the body answers for the allowance of the body."""
+    message = _notice_of(roles, _LANGUAGE, _body("north", 10), _body("south", 20))
+    assert message == (
+        "an allowance is due to a worker with the role north (NORTH, 10 a month), "
+        "south (SOUTH, 20 a month), at full time, and none of them is stated: it "
+        "is not paid; state one of them in Employment.roles"
+    )
+
+
+def test_unstated_roles_give_one_notice_for_both_kinds() -> None:
+    """Without the roles the notice names the group and the other allowances."""
+    message = _notice_of(None, _LANGUAGE, _body("north", 10), daily=True)
+    assert message is not None
+    assert "language (LANGUAGE, 5 a month), north (NORTH, 10 a month)" in message
+    assert "cashier (DAILY, 3 a day)" in message
+    assert message.endswith("state one of them in Employment.roles")
+
+
+@pytest.mark.parametrize(
+    "fixed",
+    [
+        pytest.param((_body("north", 10), _body("south", 20)), id="in-force"),
+        pytest.param(
+            (_body("north", 10, date(2027, 1, 1)), _body("south", 20)), id="not-yet"
+        ),
+    ],
+)
+def test_a_role_of_the_group_answers_for_all_of_it(
+    fixed: tuple[Allowance, ...],
+) -> None:
+    """The stated body counts even before its own allowance starts."""
+    assert _notice_of(frozenset({"north"}), *fixed) is None
+
+
+def test_an_allowance_without_a_group_needs_only_some_answer() -> None:
+    """An empty set still means that the worker holds no other role."""
+    assert _notice_of(frozenset(), _LANGUAGE, daily=True) is None
+    message = _notice_of(None, _LANGUAGE, daily=True)
+    assert message is not None
+    assert message.endswith(
+        "and the roles are not stated: it is not paid; state the role in "
+        "Employment.roles, or an empty set for none"
+    )
