@@ -54,7 +54,7 @@ Passa `hours` per ricavare la cifra dal CCNL, oppure `supplement_amount` se la c
 
 ## Paga oraria e maggiorazioni CCNL { #hourly-rate-supplements-and-absence-quota-from-the-ccnl }
 
-La paga di un'ora è la paga mensile a tempo pieno divisa per il divisore orario valido alla data, le ore di un mese per il CCNL. Il part time non riduce la tariffa. Per l'apprendista vale la percentuale della progressione. Serve una fonte verificata per ricavare la tariffa. Per le assenze vedi [quota giornaliera e oraria](work-rules-unpaid.md#absenceevent).
+La paga di un'ora è la paga mensile a tempo pieno divisa per il divisore orario (ore al mese) valido alla data. Il part time non riduce la tariffa. Per l'apprendista vale la percentuale della progressione. Per ricavarla serve una fonte verificata. Per le assenze vedi [quota giornaliera e oraria](work-rules-unpaid.md#absenceevent).
 
 Una maggiorazione ricavata è aliquota per ore per base oraria, o per la base propria della fascia (la riga del CCNL per quel lavoro). Cerca tra le decisioni `ccnl_hourly_rate_derived` o `ccnl_supplement_applied`.
 
@@ -69,13 +69,13 @@ Per superminimi (paga oltre il minimo), merito e assegni ad personam (`Employmen
 
 La fascia sulla sola paga base, al più con contingenza, li esclude. La decisione indica `individual_elements`: `included`, `not_included` o `none`. Con elementi individuali e senza regola `verified` o `derived`, il motore non ricava la tariffa.
 
-Alcuni CCNL usano il divisore di 40 ore (`hourly_divisor_weekly_hours`: Turismo, Pubblici Esercizi, Terziario). Con un tempo pieno diverso il divisore non è modellato.
+Il divisore di alcuni CCNL vale per 40 ore a settimana (`hourly_divisor_weekly_hours`: Turismo, Pubblici Esercizi, Terziario). Con un tempo pieno diverso non è modellato.
 
 Alcuni livelli hanno più settimane normali (`usual_levels` in `week_divisors`: FISM: 32 ore docenti, 35 educatori). Se non dichiari `full_time_weekly_hours`, il motore usa il divisore del CCNL e avvisa `full_time_week_default`.
 
 Con `role_week` (Chimica affini PMI art. 16: `discontinuo` fino a 48 ore), dichiara ruolo e `full_time_weekly_hours`: minimo, scatti, divisore e `long_week_overtime_bands` seguono l'orario.
 
-La clausola `lower` di un sottosettore anticipa lo straordinario (concerie: fino a 45 ore, 10% dalla 46ª invece della 49ª).
+La clausola `lower` di un sottosettore anticipa la soglia (concerie: fino a 45 ore, 10% dalla 46ª invece della 49ª).
 
 `SupplementBand` copre `night`, `holiday`, `holiday_compensatory_rest`, `sunday`, `rest_day`, `day_shift` e `night_shift`, talvolta solo per livelli o ruoli di `Employment.roles` (Turismo `qualifica_notturna`: 12%; Terziario `impianto_carburante_autostradale`: 10% domenica). Indica i ruoli per le fasce di ruolo.
 
@@ -97,7 +97,7 @@ Se la categoria cambia la tariffa (Terme art. 24: domenica 50% operai, 65% impie
 | una regola applicabile | `MissingRuleError`, con motivo e campo da fornire |
 | un dato: giorni lavorativi dell'assenza, ruoli, tipo di turno | `InvalidInputError`, che lo nomina |
 
-Un valore passato da te vale così com'è: decisione `caller_supplied`, con i soli campi passati.
+Un tuo valore vale così com'è: decisione `caller_supplied`, con i soli campi passati.
 
 ## Straordinari e maggiorazioni nella base TFR { #overtime-and-premiums-in-the-tfr-base }
 
@@ -121,4 +121,4 @@ Indica l'abitualità con `NightShiftEvent.regular`, `HolidayWorkEvent.regular`, 
 | l'indicazione di abitualità | avviso `supplement_regularity_unstated`, con l'importo escluso |
 | la lettura della regola CCNL | avviso `supplement_tfr_not_read`; somma esclusa |
 
-Nessuno dei due avvisi blocca il cedolino. Chi nella PA matura il TFS (trattamento di fine servizio) non matura TFR e non riceve questi avvisi.
+I due avvisi non bloccano. Chi nella PA matura il TFS (trattamento di fine servizio) non matura TFR e non riceve questi avvisi.
