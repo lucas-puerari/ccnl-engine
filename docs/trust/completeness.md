@@ -46,7 +46,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [studi-professionali-confprofessioni](../contracts/register/studi-professionali-confprofessioni.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
 | [bancari-abi](../contracts/register/bancari-abi.md#prove) | ai_verified | 296/296 | 0 | 0 | 4 |
 | [chimica-farmaceutica-federchimica](../contracts/register/chimica-farmaceutica-federchimica.md#prove) | ai_verified | 157/157 | 0 | 0 | 4 |
-| [alimentari-federalimentare](../contracts/register/alimentari-federalimentare.md#prove) | draft | 65/330 | 265 requisiti, 262 esame | 0 | 3 |
+| [alimentari-federalimentare](../contracts/register/alimentari-federalimentare.md#prove) | draft | 154/330 | 176 requisiti, 175 esame | 0 | 3 |
 | [dmo-federdistribuzione](../contracts/register/dmo-federdistribuzione.md#prove) | ai_verified | 153/153 | 0 | 0 | 4 |
 | [funzioni-centrali-aran](../contracts/register/funzioni-centrali-aran.md#prove) | draft | 150/170 | 20 requisiti, 21 esame | 0 | 3 |
 | [edilizia-artigianato-cna](../contracts/register/edilizia-artigianato-cna.md#prove) | ai_verified | 208/208 | 0 | 0 | 3 |
@@ -60,7 +60,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/register/dirigenza-sanitaria-medico-veterinaria-aran.md#prove) | draft | 105/117 | 12 requisiti, 14 esame | 0 | 3 |
 | [telecomunicazioni-asstel](../contracts/register/telecomunicazioni-asstel.md#prove) | draft | 181/185 | 4 requisiti, 4 esame, 1 periodo | 0 | 3 |
 | [acconciatura-estetica-confartigianato](../contracts/register/acconciatura-estetica-confartigianato.md#prove) | ai_verified | 88/88 | 0 | 0 | 3 |
-| [igiene-ambientale-utilitalia](../contracts/register/igiene-ambientale-utilitalia.md#prove) | draft | 50/526 | 476 requisiti, 475 esame | 0 | 3 |
+| [igiene-ambientale-utilitalia](../contracts/register/igiene-ambientale-utilitalia.md#prove) | draft | 261/526 | 265 requisiti, 265 esame | 0 | 3 |
 | [panificazione-artigianato-confartigianato](../contracts/register/panificazione-artigianato-confartigianato.md#prove) | draft | 7/9 | 2 requisiti, 3 esame | 0 | 3 |
 | [legno-arredamento-federlegno](../contracts/register/legno-arredamento-federlegno.md#prove) | draft | 38/268 | 230 requisiti, 289 esame | 0 | 4 |
 | [autoferrotranvieri-internavigatori](../contracts/register/autoferrotranvieri-internavigatori.md#prove) | draft | 20/168 | 148 requisiti, 147 esame, 1 funzioni | 0 | 3 |

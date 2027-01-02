@@ -227,16 +227,18 @@ def test_a_sub_sector_pays_its_own_monthly_payments(
 
 
 def test_a_level_the_table_of_the_subsector_leaves_out_is_refused() -> None:
-    """The message names the level, the CCNL and the sub-sector."""
+    """The message names the level, the CCNL, the sub-sector and its levels."""
     level = next(lv for lv in _ART.levels if lv.absent_subsectors)
     absent = level.absent_subsectors[0]
+    own = [lv.code for lv in _ART.levels if absent in lv.subsectors]
+    assert own
 
     with pytest.raises(InvalidInputError) as exc:
         with_subsector(_ART, absent, None, level_code=level.code)
 
     assert str(exc.value) == (
         f"level {level.code!r} of {_ART.meta.ccnl_id} is not in the table "
-        f"of the sub-sector {absent!r}"
+        f"of the sub-sector {absent!r}, whose levels are {own}"
     )
     assert exc.value.field == "Employment.level_code"
     assert exc.value.feature == "employer_facts"

@@ -65,10 +65,18 @@ def _bucket_basis(
     keeps the termination basis (Sanità: no clause values the hour).
 
     Returns:
-        The basis with hourly permits for a bank with ``kind_premiums``; the
-        original basis for ferie, the other permits and the other banks.
+        The basis with hourly permits for a bank with ``kind_premiums``, with
+        its own divisor for a permit in days; the original basis for ferie,
+        the other permits and the other banks.
     """
     basis = basis_of(rules, terms)
+    if (
+        basis is not None
+        and basis.permit_day_divisor is not None
+        and bucket.unit == "days"
+        and bucket is not LeaveBucket.FERIE
+    ):
+        return basis.model_copy(update={"ferie_divisor": basis.permit_day_divisor})
     if basis is not None and bucket is LeaveBucket.WORKING_TIME_REDUCTION:
         return basis.model_copy(update={"permits_hourly": True})
     bank = rules.banked_overtime

@@ -78,6 +78,7 @@ def _entry(result: PeriodResult, account: str) -> Decimal:
     )
 
 
+@pytest.mark.census("igiene-ambientale-utilitalia")
 def test_increment_paid_to_the_fund_instead_of_the_pay() -> None:
     """99.96 employer instead of 69.24; the gross loses 23.94."""
     kept, converted = _march(converted=False), _march(converted=True)
@@ -87,6 +88,7 @@ def test_increment_paid_to_the_fund_instead_of_the_pay() -> None:
     assert kept.period_gross - converted.period_gross == Decimal("23.94")
 
 
+@pytest.mark.census("igiene-ambientale-utilitalia")
 def test_in_service_keeps_the_increments_already_matured() -> None:
     """C. 6: the fractional award stays in the pay; the full one goes to the fund."""
     since, asked = date(2019, 3, 1), date(2022, 3, 1)

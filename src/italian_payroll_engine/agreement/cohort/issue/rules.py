@@ -24,7 +24,7 @@ def unplaced(cohort: HireCohort, hired_on: date | None) -> CalculationIssue:
         (
             "hire date",
             "seniority",
-            "base_salary" if cohort.apprenticeship else "seniority",
+            _capability(cohort),
             "Employment.employment_period",
         )
         if hired_on is None
@@ -46,6 +46,18 @@ def unplaced(cohort: HireCohort, hired_on: date | None) -> CalculationIssue:
         status=CalculationStatus.INCOMPLETE,
         fact=fact,
     )
+
+
+def _capability(cohort: HireCohort) -> str:
+    """Return the capability the missing hire date of a cohort touches.
+
+    Returns:
+        ``tfr`` for the list of the TFR base, ``base_salary`` for apprenticeship
+        tracks, ``seniority`` for the other rules.
+    """
+    if cohort.tfr_base is not None:
+        return "tfr"
+    return "base_salary" if cohort.apprenticeship else "seniority"
 
 
 def leave_issue(cohort: HireCohort) -> CalculationIssue:

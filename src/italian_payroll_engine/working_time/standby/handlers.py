@@ -24,7 +24,7 @@ from italian_payroll_engine.working_time.standby.rules import (
     standby_issues,
     travel_pay,
 )
-from italian_payroll_engine.working_time.standby.share.rules import share_pay
+from italian_payroll_engine.working_time.standby.share.rules import call_rate, share_pay
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.validity.rules import TimeSeries
@@ -259,6 +259,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
         fee = _ZERO
     else:
         rate, standby, fee = _band_pay(event, rules, band, terms.ruleset)
+        fee += call_rate(event, rules.call_shares, ctx.hourly)
     call_pay = money(fee * event.calls)
     provenance = _provenance(event, rules)
     travel = travel_pay(event, rules, ctx.hourly)

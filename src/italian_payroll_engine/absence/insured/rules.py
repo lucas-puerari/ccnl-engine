@@ -124,12 +124,13 @@ class MonthPay:
     @property
     def outside_tfr(self) -> Decimal:
         """Share of :attr:`monthly` the TFR base never had (Termali: the EDR)."""
+        steps = self.chain.seniority * self.chain.seniority_outside_tfr
         never = (
             v
             for a, v in self.chain.allowances
             if a.absence_relevant and not (a.in_kind or a.tfr_relevant)
         )
-        out = sum(never, _ZERO)
+        out = sum(never, steps)
         return out / self.monthly if out else _ZERO
 
     def deducted(

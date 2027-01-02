@@ -84,6 +84,8 @@ Tassazione separata, art. 17 c. 1 lett. a TUIR: il motore sottrae i contributi I
 
 Per il solo licenziamento il CCNL può aggiungere anzianità convenzionale per titoli (Commercio allegato 6: massimo 36 mesi; `NoticeIndemnityEvent.conventional_seniority_months`). L'interesse sul TFR pagato in ritardo (`WorkRules.late_tfr_interest`, Commercio art. 255: dopo 45 giorni, tasso ufficiale più due punti) usa `TerminationTFREvent.official_rate`, matura per giorno ed è tassato all'aliquota TFR. Se manca il tasso compare `tfr_late_interest_rate_unstated`, non bloccante.
 
+Un CCNL con un elenco tassativo della base TFR lo dichiara in `WorkRules.tfr_base`: le mensilità aggiuntive escluse per tipo, i primi scatti di anzianità esclusi per valore e la giornata della festività caduta di domenica (Servizi ambientali art. 71: fuori la tredicesima e i primi 3,5 scatti; la quattordicesima entra intera). Chi era in servizio a una certa data può conservare un elenco proprio (`HireCohort.tfr_base`): senza data di assunzione compare `hire_cohort_unknown`.
+
 ## Contributo NASpI alla cessazione { #naspi-contribution-on-the-end-of-the-employment }
 
 Il cedolino di chiusura del tempo indeterminato o apprendistato, mensile di `EmploymentPeriod.ended_on` oppure di cessazione, registra `naspi_dismissal` a carico del datore (L. 92/2012 art. 2 cc. 31-32). L'importo è il 41% del massimale mensile NASpI dell'anno finale (2026: 1.584,70 €, INPS circ. 4/2026) per ogni dodici mesi di anzianità negli ultimi tre anni. Un mese con almeno 15 giorni di calendario conta intero: importo annuo diviso 12, per i mesi, troncando i centesimi (INPS circ. 44/2013 par. 2 e nota 6). Per 36 mesi nel 2026: 1.949,19 €.

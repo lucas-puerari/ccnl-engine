@@ -14,9 +14,12 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Collection
     from datetime import date
 
+    from italian_payroll_engine.compensation.fourteenth.models import FourteenthHours
     from italian_payroll_engine.compensation.models import Allowance
 
 _ZERO = Decimal(0)
+#: ``months_threshold`` of the quattordicesima.
+_FOURTEENTH = 14
 
 
 class MonthPeriod(Protocol):
@@ -38,7 +41,12 @@ class MonthlyPayChain:
     kind: it stays out of the cash gross (:attr:`allowances_total`) and
     counts in :attr:`in_kind_total`, until :meth:`for_extra_month` pays it
     in cash.  ``seniority_by_category`` marks a seniority left out because it
-    depends on a category the run does not know.
+    depends on a category the run does not know.  ``fourteenth_hours`` is the
+    clause of a quattordicesima worth more hours than a month.
+    ``seniority_outside_tfr`` is the share of a month of seniority a closed
+    list leaves out of the TFR, ``extra_months_outside_tfr`` the thresholds of
+    the extra months it leaves out, and ``outside_tfr`` marks the chain of one
+    of them.
     """
 
     base: Decimal
@@ -47,6 +55,10 @@ class MonthlyPayChain:
     limitations: tuple[str, ...] = ()
     seniority_excluded_from: frozenset[int] = frozenset()
     seniority_by_category: bool = False
+    fourteenth_hours: FourteenthHours | None = None
+    seniority_outside_tfr: Decimal = _ZERO
+    extra_months_outside_tfr: frozenset[int] = frozenset()
+    outside_tfr: bool = False
 
     def scaled(self, factor: Decimal) -> MonthlyPayChain:
         """Scale all components by ``factor``.
@@ -150,7 +162,10 @@ Allowance.part_time_proportionable` is
         provided in kind is paid in cash in the extra month (CCNL lavoro
         domestico art. 39 c. 1: the tredicesima includes the indennità
         sostitutiva of board and lodging); a ``lodging`` value in kind is
-        dropped.
+        dropped.  A quattordicesima worth more hours than a month
+        (``fourteenth_hours``) pays them on the elements its clause names.
+        A closed list of the TFR base that names the extra month takes it
+        with every step of the seniority.
 
         Args:
             months_threshold: Minimum ``months_per_year`` for inclusion.
@@ -167,11 +182,40 @@ Allowance.part_time_proportionable` is
             and not (a.in_kind and a.lodging)
         )
         excluded = months_threshold in self.seniority_excluded_from
-        return replace(
+        kept = replace(
             self,
             seniority=_ZERO if excluded else self.seniority,
             allowances=eligible,
+            seniority_outside_tfr=_ZERO,
+            outside_tfr=months_threshold in self.extra_months_outside_tfr,
         )
+        longer = self.fourteenth_hours
+        if longer is None or months_threshold != _FOURTEENTH:
+            return kept
+        return replace(
+            kept,
+            base=money(longer.raised(kept.base)),
+            seniority=money(longer.raised(kept.seniority)),
+            allowances=tuple(
+                (a, money(longer.raised(v)) if longer.covers(a) else v)
+                for a, v in kept.allowances
+            ),
+            fourteenth_hours=None,
+        )
+
+    def fourteenth_beyond_month(self) -> Decimal:
+        """Return what a whole quattordicesima pays beyond a month.
+
+        Returns:
+            The pay of the hours over those of a month, zero for a CCNL whose
+            quattordicesima is a monthly pay.
+        """
+        if self.fourteenth_hours is None:
+            return _ZERO
+        month = replace(self, fourteenth_hours=None).for_extra_month(_FOURTEENTH)
+        whole = self.for_extra_month(_FOURTEENTH)
+        pays = [c.base + c.seniority + c.allowances_total for c in (whole, month)]
+        return pays[0] - pays[1]
 
     def for_hire_date(self, hired_on: date | None) -> MonthlyPayChain:
         """Drop the allowances of a cohort the worker does not belong to.
@@ -266,9 +310,13 @@ Allowance.part_time_proportionable` is
 
         Art. 2120 c. 2 c.c.: the TFR counts every sum paid "salvo diversa
         previsione dei contratti collettivi"; the allowances flagged
-        ``tfr_relevant`` false are that provision.
+        ``tfr_relevant`` false are that provision, and so are the steps and
+        the extra months a closed list leaves out.
         """
-        return money(sum((v for a, v in self.allowances if not a.tfr_relevant), _ZERO))
+        if self.outside_tfr:
+            return self.base + self.seniority + self.allowances_total
+        out = self.seniority * self.seniority_outside_tfr
+        return money(sum((v for a, v in self.allowances if not a.tfr_relevant), out))
 
 
 @dataclass(frozen=True)

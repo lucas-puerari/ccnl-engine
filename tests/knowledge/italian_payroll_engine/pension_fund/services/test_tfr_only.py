@@ -79,6 +79,7 @@ def test_no_contribution_and_the_tfr_paid() -> None:
     assert _entry(result, "tfr_accrual") == 0
 
 
+@pytest.mark.census("igiene-ambientale-utilitalia")
 def test_previambiente_owes_its_contractual_contribution() -> None:
     """C. 12: 10 + 5 = 15.00, no rates, no conventional base needed."""
     result = _run("igiene-ambientale-utilitalia", "Q", "PREVIAMBIENTE", 3)
