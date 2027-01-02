@@ -17,7 +17,13 @@ from italian_payroll_engine.compensation.attendance.services import (
     attendance_award,
     attendance_issue,
 )
-from italian_payroll_engine.inputs import AnnualAttendance, EmploymentPeriod
+from italian_payroll_engine.compensation.presence.part_time.rules import presence_shares
+from italian_payroll_engine.inputs import (
+    AnnualAttendance,
+    EmploymentPeriod,
+    WeeklyHours,
+    WorkPattern,
+)
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
@@ -100,3 +106,111 @@ def test_counts_and_tariff_bounds_cannot_contradict_each_other() -> None:
     assert clause.amount(
         AnnualAttendance(worked_days=268, protected_days=0)
     ) == Decimal(585)
+
+
+@pytest.mark.parametrize(
+    ("days", "gross"),
+    [
+        (227, "0"),
+        (228, "0"),
+        (229, "7.50"),
+        (257, "217.50"),
+        (258, "225.00"),
+        (259, "232.50"),
+        (266, "285.00"),
+        (267, "292.50"),
+        (268, "292.50"),
+    ],
+)
+def test_horizontal_award_changes_money_not_days(days: int, gross: str) -> None:
+    """Use the unscaled day bands but half the annual award and daily rate."""
+    ctx = _context(attendance=AnnualAttendance(worked_days=days - 2, protected_days=2))
+    worker = replace(
+        ctx.request,
+        weekly_hours=WeeklyHours(Decimal(18)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+    )
+    assert attendance_award(replace(ctx, request=worker)).amount == Decimal(gross)
+
+
+@pytest.mark.parametrize(
+    ("days", "gross"),
+    [
+        (113, "0"),
+        (114, "0"),
+        (115, "15.00"),
+        (128, "210.00"),
+        (129, "225.00"),
+        (130, "240.00"),
+        (133, "285.00"),
+        (134, "300.00"),
+        (135, "300.00"),
+    ],
+)
+def test_vertical_award_rounds_half_day_up_and_uses_whole_daily_tariff(
+    days: int, gross: str
+) -> None:
+    """Half of 258/267 rounds to 129/134, at 15 euros per adjusted day."""
+    ctx = _context(attendance=AnnualAttendance(worked_days=days, protected_days=0))
+    worker = replace(
+        ctx.request,
+        work_pattern=WorkPattern(tuple(map(Decimal, (6, 6, 6, 0, 0, 0, 0)))),
+        weekly_hours=WeeklyHours(Decimal(18)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+        full_time_week_days=6,
+    )
+    assert attendance_award(replace(ctx, request=worker)).amount == Decimal(gross)
+
+
+@pytest.mark.parametrize(
+    ("enabled", "week", "months", "full_days", "weekly", "days", "day_pay"),
+    [
+        (False, (3, 3, 3, 0, 0, 0, 0), None, 6, 9, "1", "1"),
+        (True, None, None, None, 36, "1", "1"),
+        (True, (3, 3, 3, 3, 3, 3, 0), None, 6, 18, "1", "0.5"),
+        (True, (3, 3, 3, 0, 0, 0, 0), frozenset(range(1, 7)), 6, 9, "0.25", "0.5"),
+        (True, None, frozenset(range(1, 7)), None, 36, "0.5", "1"),
+        (True, (7, 7, 7, 0, 0, 0, 0), None, 6, 21, "0.5", "1"),
+        (True, (3, 3, 3, 0, 0, 0, 0), None, None, 9, "0.5", "0.5"),
+        (True, (4, 5, 0, 0, 0, 0, 0), None, 5, 9, "0.4", "0.625"),
+    ],
+)
+def test_presence_shares_distinguish_days_hours_and_active_months(
+    enabled: bool,
+    week: tuple[int, ...] | None,
+    months: frozenset[int] | None,
+    full_days: int | None,
+    weekly: int,
+    days: str,
+    day_pay: str,
+) -> None:
+    """Do not scale other contracts or double-count shortened days and weeks."""
+    pattern = (
+        WorkPattern(None if week is None else tuple(map(Decimal, week)), months)
+        if week is not None or months is not None
+        else None
+    )
+    request = replace(
+        _context().request,
+        work_pattern=pattern,
+        weekly_hours=WeeklyHours(Decimal(weekly)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+        full_time_week_days=full_days,
+    )
+    result = presence_shares(enabled, request)
+    assert result == (Decimal(days), Decimal(day_pay))
+
+
+def test_presence_amount_is_scaled_by_hours_after_counting_actual_days() -> None:
+    """Ten intensive days at 4.13 times 50% post 20.65, not 41.30."""
+    request = replace(
+        _context().request,
+        weekly_hours=WeeklyHours(Decimal(18)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+        roles=frozenset({"intensive_or_procedure_eligible"}),
+        qualifying_presence_days={"INTENSIVE_OR_PROCEDURE_DAY": Decimal(10)},
+    )
+    paid = build_context(request, bundled_repository(), bundled_policies())
+    assert [(a.code, value) for a, value in paid.chain.allowances] == [
+        ("INTENSIVE_OR_PROCEDURE_DAY", Decimal("20.65")),
+    ]

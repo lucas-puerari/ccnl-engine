@@ -118,7 +118,10 @@ class CCNLParameters(BaseModel):
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
     the INPS fund that replaces the FPLD (Fondo di quiescenza ex IPOST).
     ``daily_presence_allowances``: rates paid per counted qualifying day,
-    rather than a fraction of monthly pay; ``meal_benefit_daily``: the
+    rather than a fraction of monthly pay; ``presence_part_time_proration``:
+    apportion daily presence allowances and the attendance award by hours per
+    attended day, and the award thresholds by contracted days (AIOP/ARIS Art. 22).
+    ``meal_benefit_daily``: the
     non-remunerative meal voucher value per eligible day;
     ``meal_indennity_daily``: the valore convenzionale of a meal owed and not given;
     ``meal_benefit_min_headcount``: the employees the employer needs for it.
@@ -220,6 +223,7 @@ class CCNLParameters(BaseModel):
     individual_awards: dict[str, IndividualAward] = Field(default_factory=dict)
     promotion_absorption: PromotionAbsorption | None = None
     daily_presence_allowances: tuple[DailyPresenceAllowance, ...] = ()
+    presence_part_time_proration: bool = False
     meal_benefit_daily: TimeSeries | None = None
     meal_employee_contribution: MealContribution | None = None
     project_pay_cap: ProjectPayCap | None = None

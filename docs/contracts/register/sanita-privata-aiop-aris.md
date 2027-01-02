@@ -323,6 +323,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     At withdrawal on training completion, 15 calendar days from the end of training; not the ordinary 30-day band.
     
+    Declared Arts. 22 and 65 reading: keep day thresholds at full-time counts for horizontal part time, scaling EUR 450 and EUR 15 by hours. For vertical full days scale both day thresholds and the target award by contracted days; keep the full EUR 15 per day. Round thresholds separately to the nearest whole day, halves up (258/267 at 50% become 129/134). For a mixed pattern also apply the average hours fraction per attended day. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days.
+    
     CNEL code T011 verified at https://www.contratticcnl.it/ccnl/t011/ (146585 employees, ARIS/AIOP, ATECO 86).
     
 

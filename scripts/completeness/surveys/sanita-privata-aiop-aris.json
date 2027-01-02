@@ -2349,6 +2349,35 @@
       "requirement_ids": [
         "personal_allowance_legacy_c_to_d_transitions"
       ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "part_time_presence_award",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 24,
+      "quote": "Il trattamento economico, ivi compresi i trattamenti accessori, gli automatismi di carriera ed ogni indennità a qualsiasi titolo erogata, viene determinato riproporzionando la retribuzione complessiva",
+      "requirement_ids": [
+        "bonus_pdr_annual_presence_450",
+        "bonus_pdr_presence_adjustment_15_day"
+      ]
+    },
+    {
+      "id": "shift_allowance",
+      "variant": "part_time_daily_allowances",
+      "clause": "Art. 22",
+      "text": 0,
+      "page": 24,
+      "quote": "In caso di tempo parziale verticale con prestazione piena, tutte le indennità di turno e di presenza vengono corrisposte in misura integrale per l'intera giornata di lavoro.",
+      "requirement_ids": [
+        "home_care_allowance_a_b_initial_2_58",
+        "home_care_allowance_b2_to_ds_5_16",
+        "shift_allowance_three_shift_4_50",
+        "shift_allowance_two_shift_2_06",
+        "ward_allowance_infectious_health_5_16",
+        "ward_allowance_infectious_support_1_03",
+        "ward_allowance_intensive_operating_dialysis_4_13"
+      ]
     }
   ],
   "exclusions": [

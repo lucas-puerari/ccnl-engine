@@ -2209,7 +2209,8 @@
         },
         "transformation": "Use a single limit equal to the grade pay increase at the promotion date, not one limit per element. Date the amounts in force before the move; declare the last discretionary grade change using SeniorityPromotion. Automatic role passages carry their own date. Record amounts after earlier moves as already reduced. Frozen RIA is not a superminimum. When the order is unspecified absorb payments without deferred pay first, favouring the worker; an unanchored element is treated as current and not reduced (up to EUR 69.07 more a month on the example D-to-D1 move)."
       }
-    }
+    },
+    "presence_part_time_proration": true
   },
   "levels": [
     {
@@ -9220,6 +9221,10 @@
           },
           "transformation": "Art. 51 and Table 2 (pp. 72–73, 105): no personal award amount is published for D4 or DS. The table stops at D3. Do not infer either forfeiture of an individual undertaking or a contractual rate for either grade."
         }
+      },
+      {
+        "kind": "info",
+        "text": "Declared Arts. 22 and 65 reading: keep day thresholds at full-time counts for horizontal part time, scaling EUR 450 and EUR 15 by hours. For vertical full days scale both day thresholds and the target award by contracted days; keep the full EUR 15 per day. Round thresholds separately to the nearest whole day, halves up (258/267 at 50% become 129/134). For a mixed pattern also apply the average hours fraction per attended day. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
       }
     ]
   },
@@ -9229,7 +9234,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "d8ac487116ab1037444e15cbaac524b5c4341bc5148ae939c4cd2e1754a9dca7",
+    "source_hash": "0549e577a8c7bff52b888ec5071ff1e0ff53534d6d7583fe32ce16716342818e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

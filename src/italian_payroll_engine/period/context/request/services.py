@@ -21,6 +21,7 @@ from italian_payroll_engine.compensation.entry.profile.rules import with_entry_p
 from italian_payroll_engine.compensation.entry.term.rules import on_term_level
 from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
 from italian_payroll_engine.compensation.hourly.services import upcoming_percentages
+from italian_payroll_engine.compensation.presence.part_time.rules import presence_shares
 from italian_payroll_engine.compensation.presence.rules import (
     add_daily_presence,
     rates_of,
@@ -296,6 +297,9 @@ def build_context(
             duty_days=request.cash_duty_days,
             level=contract.level.code,
             qualifying_days=request.qualifying_presence_days,
+            day_fraction=presence_shares(
+                contract.ccnl.parameters.presence_part_time_proration, request
+            )[1],
         )
     return with_outcomes(
         _remember_completion(

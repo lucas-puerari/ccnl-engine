@@ -9,6 +9,7 @@ from italian_payroll_engine.compensation.holiday_bonus.services import (
     HolidayBonusSettlement,
     pays_month,
 )
+from italian_payroll_engine.compensation.presence.part_time.rules import presence_shares
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -17,6 +18,7 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.decision.rules import _ccnl_rule
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
 
 if TYPE_CHECKING:
@@ -69,10 +71,13 @@ def attendance_award(ctx: RunContext) -> HolidayBonusSettlement:
     clause, facts = _clause_due(ctx), ctx.request.annual_attendance
     if clause is None or facts is None:
         return HolidayBonusSettlement()
-    amount = clause.amount(facts)
+    ccnl, terms = ctx.contract.ccnl, ctx.contract.tctx
+    day_share, hour_share = presence_shares(
+        ccnl.parameters.presence_part_time_proration, ctx.request
+    )
+    amount = money(clause.amount(facts, day_share, hour_share))
     if not amount:
         return HolidayBonusSettlement()
-    ccnl, terms = ctx.contract.ccnl, ctx.contract.tctx
     rule, version = _ccnl_rule(ccnl, terms.competence.year)
     item_id = f"attendance_award_{ctx.run_id}"
     item = FixedAllowanceEarning(
@@ -106,6 +111,8 @@ def attendance_award(ctx: RunContext) -> HolidayBonusSettlement:
         inputs={
             "worked_days": Decimal(facts.worked_days),
             "protected_days": Decimal(facts.protected_days),
+            "day_share": day_share,
+            "hours_per_day_share": hour_share,
         },
     )
     return HolidayBonusSettlement(

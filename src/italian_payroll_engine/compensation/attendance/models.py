@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -64,16 +64,35 @@ class AttendanceAward(BaseModel):
             raise ValueError(msg)
         return self
 
-    def amount(self, attendance: AnnualAttendance) -> Decimal:
+    def amount(
+        self,
+        attendance: AnnualAttendance,
+        day_share: Decimal = Decimal(1),
+        hours_per_day_share: Decimal = Decimal(1),
+    ) -> Decimal:
         """Price actual and protected days together.
+
+        Round each prorated day threshold to a whole day, with halves up.
+        The target amount follows annual time; each day of variation follows
+        only the hours of an attended day.
 
         Returns:
             The nonnegative amount up to the maximum award.
         """
+        target = (self.target_days * day_share).to_integral_value(
+            rounding=ROUND_HALF_UP
+        )
+        ceiling = (self.maximum_days * day_share).to_integral_value(
+            rounding=ROUND_HALF_UP
+        )
         eligible = min(
-            self.maximum_days, attendance.worked_days + attendance.protected_days
+            ceiling, Decimal(attendance.worked_days + attendance.protected_days)
         )
         return max(
             Decimal(0),
-            self.target_amount + (eligible - self.target_days) * self.daily_adjustment,
+            (
+                self.target_amount * day_share
+                + (eligible - target) * self.daily_adjustment
+            )
+            * hours_per_day_share,
         )

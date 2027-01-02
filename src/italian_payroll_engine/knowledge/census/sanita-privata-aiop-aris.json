@@ -897,9 +897,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[target]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_attendance_is_requested_in_july_but_not_in_june"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_attendance_is_requested_in_july_but_not_in_june",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[vertical]"
       ],
-      "remediation": "Pay the national award in July using the preceding July-June cycle; request certified counts only for the due pay run."
+      "remediation": "Pay the national award in July using the preceding July-June cycle; request certified counts only for the due pay run. Declared Arts. 22 and 65 reading: keep day thresholds at full-time counts for horizontal part time, scaling EUR 450 and EUR 15 by hours. For vertical full days scale both day thresholds and the target award by contracted days; keep the full EUR 15 per day. Round thresholds separately to the nearest whole day, halves up (258/267 at 50% become 129/134). For a mixed pattern also apply the average hours fraction per attended day."
     },
     {
       "id": "bonus_pdr_company",
@@ -935,9 +937,11 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[one-missed]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[upper]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[above-upper]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[floor]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[floor]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[vertical]"
       ],
-      "remediation": "Decrease or increase by EUR 15 around 258 days; floor at zero and cap eligible attendance at 267."
+      "remediation": "Decrease or increase by EUR 15 around 258 days; floor at zero and cap eligible attendance at 267. Declared Arts. 22 and 65 reading: keep day thresholds at full-time counts for horizontal part time, scaling EUR 450 and EUR 15 by hours. For vertical full days scale both day thresholds and the target award by contracted days; keep the full EUR 15 per day. Round thresholds separately to the nearest whole day, halves up (258/267 at 50% become 129/134). For a mixed pattern also apply the average hours fraction per attended day."
     },
     {
       "id": "bonus_pdr_protected_absences",
@@ -1097,7 +1101,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[home-lower]"
       ],
-      "remediation": "Use the initial category A or initial B bracket, including later economic positions in that lineage; declare only actual home service."
+      "remediation": "Use the initial category A or initial B bracket, including later economic positions in that lineage; declare only actual home service. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "home_care_allowance_b2_to_ds_5_16",
@@ -1113,9 +1117,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[home-upper]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_home_service_can_cumulate_and_zero_is_known"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_home_service_can_cumulate_and_zero_is_known",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[vertical]"
       ],
-      "remediation": "Use initial B2 or categories C, D or DS for actual qualifying home service; declare fractions for occasional visits and keep other allowances."
+      "remediation": "Use initial B2 or categories C, D or DS for actual qualifying home service; declare fractions for occasional visits and keep other allowances. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "hour_bank_deposit_premium",
@@ -2284,7 +2290,7 @@
         "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles0-expected0]",
         "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles1-expected1]"
       ],
-      "remediation": "4.50 x 20 days=90 for both eligible role groups."
+      "remediation": "4.50 x 20 days=90 for both eligible role groups. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "shift_allowance_two_shift_2_06",
@@ -2299,9 +2305,11 @@
       "calculation": "shift_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]"
+        "tests/integration/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[vertical]"
       ],
-      "remediation": "2.06 x 20 days=41.20."
+      "remediation": "2.06 x 20 days=41.20. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "sickness_certified_therapy_days",
@@ -2928,7 +2936,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[infectious-clinical]"
       ],
-      "remediation": "Use only actual infectious-service days for clinical staff; the support tariff does not also apply."
+      "remediation": "Use only actual infectious-service days for clinical staff; the support tariff does not also apply. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "ward_allowance_infectious_support_1_03",
@@ -2945,7 +2953,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[infectious-support]"
       ],
-      "remediation": "Count actual infectious-service days for specialized auxiliaries, OTA and OSS; exclude days in other services."
+      "remediation": "Count actual infectious-service days for specialized auxiliaries, OTA and OSS; exclude days in other services. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "ward_allowance_intensive_operating_dialysis_4_13",
@@ -2960,9 +2968,11 @@
       "calculation": "ward_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[dialysis]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[dialysis]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[horizontal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[vertical]"
       ],
-      "remediation": "Count one day per eligible day across intensive, sub-intensive, operating, nephrology or dialysis services, not per ward visited."
+      "remediation": "Count one day per eligible day across intensive, sub-intensive, operating, nephrology or dialysis services, not per ward visited. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
     },
     {
       "id": "worker_category_a3_legacy_profiles",

@@ -47,6 +47,7 @@ def add_daily_presence(
     duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None,
     level: str | None = None,
     qualifying_days: Mapping[str, Decimal] | None = None,
+    day_fraction: Decimal = Decimal(1),
 ) -> MonthlyPayChain:
     """Add actual daily earnings to an already-prorated regular pay chain.
 
@@ -99,7 +100,7 @@ def add_daily_presence(
         day = rule.daily_amount(as_of, tabellare, week_days)
         if rule.tabellare_divisors:
             day = money(day)
-        earnings.append((allowance, money(day * paid)))
+        earnings.append((allowance, money(day * paid * day_fraction)))
     return replace(chain, allowances=(*chain.allowances, *earnings))
 
 
