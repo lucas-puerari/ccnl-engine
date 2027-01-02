@@ -28,7 +28,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine import InvalidInputError, PeriodResult
+from italian_payroll_engine import InvalidInputError, PayrollEngine, PeriodResult
 from italian_payroll_engine.events import (
     NoticeIndemnityEvent,
     OvertimeEvent,
@@ -41,6 +41,7 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     TerminationCause,
     WeeklyHours,
+    WorkerCategory,
 )
 from italian_payroll_engine.period.services import bundled_repository
 from italian_payroll_engine.working_time.models import WorkKind
@@ -99,6 +100,23 @@ def test_a_level_of_the_other_part_is_refused(
         run_tlc(4, level=level, employer=employer)
 
 
+def test_d1_is_a_quadro() -> None:
+    """CRM Art. 4 p. 151: 'attribuita la qualifica di “Quadro”', EUR 98.13.
+
+    April p. 156: 2419.25 + 54.99 + 98.13 = EUR 2572.37, even without
+    stating the category separately.
+    """
+    levels = PayrollEngine.bundled().list_levels(
+        "telecomunicazioni-asstel", subsector="crm_bpo"
+    )
+    assert (
+        next(level for level in levels if level.code == "CRM-D1").category
+        is WorkerCategory.QUADRO
+    )
+    result = run_tlc(4, level="CRM-D1", employer=_CRM, employment={"category": None})
+    assert _pay(result) == Decimal("2572.37")
+
+
 def test_an_unstated_activity_is_paid_by_the_general_part_with_a_notice() -> None:
     """The run says that the CRM/BPO firms have another table."""
     result = run_tlc(4)
@@ -154,13 +172,23 @@ def test_an_apprentice_bound_for_the_third_level() -> None:
     assert _pay(result) == Decimal("1524.96")
 
 
-def test_two_supplementary_hours() -> None:
-    """P. 132: 1,938.73 over 173 is 11.2065 an hour, two with the 15%, 25.78."""
+@pytest.mark.parametrize(
+    ("before", "paid"),
+    [(0, "25.78"), (4, "26.11"), (5, "26.45")],
+    ids=["below", "straddles", "above"],
+)
+def test_two_supplementary_hours(before: int, paid: str) -> None:
+    """CRM Art. 2 p. 132: 'nei limiti del 25% dell'orario settimanale'.
+
+    At 20 hours/week the threshold is five hours. Two more hours cost
+    1938.73 / 173 times 2.30, 2.33 or 2.36, depending on the split.
+    """
     event = OvertimeEvent(
         date(2026, 4, 9),
         Decimal(2),
         kind=OvertimeKind.SUPPLEMENTARY,
         hourly_rate=Decimal("1938.73") / 173,
+        weekly_supplementary_hours_before=Decimal(before),
     )
     hours = {
         "weekly_hours": WeeklyHours(Decimal(20)),
@@ -170,7 +198,7 @@ def test_two_supplementary_hours() -> None:
         4, level="CRM-C1", employer=_CRM, employment=hours, events=(event,)
     )
 
-    assert events_pay(result) == ["25.78"]
+    assert events_pay(result) == [paid]
 
 
 def _special() -> TimeSupplements:
@@ -190,6 +218,24 @@ def test_the_hours_of_a_flexible_week_are_not_paid_at_once() -> None:
     }
 
     assert rates == {"OT_PLURI": Decimal(0), "OT_FUNZIONI_DIRETTIVE": Decimal(0)}
+
+
+def test_the_certified_residual_flexible_hours_are_paid() -> None:
+    """CRM Art. 1 B.2 p. 131: hours left after the second four-month period.
+
+    Eight April C1 hours: 8 x (1938.73 + 15% x 1898.73) / 173 = EUR 102.82.
+    The declared multiplier applies 15% to TEM, not to the EUR 40 ERS.
+    """
+    tem, ordinary = Decimal("1898.73"), Decimal("1938.73")
+    event = OvertimeEvent(
+        date(2026, 4, 30),
+        Decimal(8),
+        kind=OvertimeKind.MULTIWEEK,
+        hourly_rate=ordinary / 173,
+        multiplier=1 + Decimal("0.15") * tem / ordinary,
+    )
+    result = run_tlc(4, level="CRM-C1", employer=_CRM, events=(event,))
+    assert events_pay(result) == ["102.82"]
 
 
 def _rates(rules: TimeSupplements) -> dict[str, tuple[object, ...]]:
@@ -221,7 +267,10 @@ def test_the_premiums_are_those_of_the_general_part() -> None:
     assert shared.pop("OT_PLURI_OLTRE_45")[0] == Decimal("0.15")
     assert own == shared
     assert special.overtime_bank_share == work.time_supplements.overtime_bank_share
-    assert special.supplementary_excess is None
+    assert special.supplementary_excess is not None
+    assert special.supplementary_excess.weekly
+    assert special.supplementary_excess.share == Decimal("0.25")
+    assert special.supplementary_excess.rate.value_at(_DAY) == Decimal("0.18")
 
 
 @pytest.mark.parametrize(

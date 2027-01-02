@@ -38,6 +38,8 @@ A promotion after the months each clause sets is a new level the caller
 states.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -47,7 +49,7 @@ from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import EmploymentPeriod, HigherDuties
 from italian_payroll_engine.pay_item.models import BaseSalaryEarning
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.results import PeriodResult
@@ -57,6 +59,10 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
+from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
+    cents,
+    run_tlc,
+)
 
 _OP, _IMP = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 
@@ -86,6 +92,27 @@ def _base(
     assert isinstance(result, PeriodResult)
     (base,) = [i for i in result.pay_items if isinstance(i, BaseSalaryEarning)]
     return base.amount
+
+
+@pytest.mark.census("telecomunicazioni-asstel")
+@pytest.mark.parametrize(
+    ("month", "own", "destination", "gap"),
+    [(3, "C1", "C3", "12.64"), (7, "B2", "C1", "5.44"), (7, "C1", "C3", "12.17")],
+    ids=["old-level", "higher-area", "higher-band"],
+)
+def test_asstel_pays_from_the_first_day(
+    month: int, own: str, destination: str, gap: str
+) -> None:
+    """Art. 24 cc. 3-4 p. 71: 'non inferiore alla differenza'.
+
+    One day even when replacing an absent worker. P. 154: C3 EUR 2317.44
+    less C1 EUR 1988.73 is EUR 328.71/month; C1 less B2 EUR 1841.94 is EUR
+    146.79/month. Prorated over the payable days: 26 in March, 27 in July.
+    """
+    day = date(2026, month, 10)
+    duty = HigherDuties(destination, day, day, replaces_absent=True)
+    result = run_tlc(month, level=own, employment={"higher_duties": (duty,)})
+    assert cents(result, "allowance_HIGHER_DUTIES") == {"allowance_HIGHER_DUTIES": gap}
 
 
 @pytest.mark.parametrize(

@@ -32,7 +32,7 @@ from italian_payroll_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from italian_payroll_engine.inputs import IndividualElement
+from italian_payroll_engine.inputs import IndividualElement, Weekday
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     events_pay,
     run_tlc,
@@ -71,6 +71,41 @@ def test_eight_holiday_hours(kind: HolidayWorkKind, day: date, paid: list[str]) 
     event = HolidayWorkEvent(day, hours=Decimal(8), kind=kind)
 
     assert sorted(events_pay(run_tlc(4, events=(event,)))) == paid
+
+
+@pytest.mark.parametrize(
+    ("level", "subsector", "day_pay", "night"),
+    [("C1", None, "13.52", "45.06"), ("CRM-C1", "crm_bpo", "13.17", "43.90")],
+)
+def test_rotating_sundays_and_named_holidays(
+    level: str, subsector: str | None, day_pay: str, night: str
+) -> None:
+    """Art. 30 c. 12 p. 83: worker-favourable compensatory-rest rows.
+
+    Eight hours at 15% by day or 50% by night on rotating shifts.
+    January general TEM 1948.73 and April CRM TEM 1898.73, each / 173.
+    Art. 28 cc. 3-5 p. 78 preserves the named holiday rules on 1 November.
+    """
+    employer = {} if subsector is None else {"subsector": subsector}
+    for month, day, kind, expected in (
+        (4, _SUNDAY, _K.SUNDAY, day_pay),
+        (4, _SUNDAY, _K.NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST, night),
+        (
+            11,
+            date(2026, 11, 1),
+            _K.NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST,
+            night,
+        ),
+    ):
+        event = HolidayWorkEvent(day, hours=Decimal(8), kind=kind)
+        result = run_tlc(
+            month,
+            level=level,
+            employer=employer,
+            employment={"weekly_rest_day": Weekday.MONDAY},
+            events=(event,),
+        )
+        assert events_pay(result) == [expected]
 
 
 def test_eight_night_hours() -> None:

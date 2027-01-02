@@ -23,8 +23,10 @@ from italian_payroll_engine.inputs import WeeklyHours, WorkPattern
 from italian_payroll_engine.period.context.agreement.week.services import (
     with_role_hours,
 )
+from italian_payroll_engine.working_time.overtime.day.rules import DayEvents
 from italian_payroll_engine.working_time.overtime.supplementary.rules import (
     DailyShare,
+    ExcessRate,
     SupplementaryExcess,
     excess_rate,
     missing_fact,
@@ -93,6 +95,35 @@ def test_without_the_facts_the_split_is_unknown() -> None:
         excess = excess_rate(event, rule)
         assert excess is not None
         assert excess.unknown
+
+
+@pytest.mark.parametrize(
+    ("other", "value"),
+    [("monthly", True), ("annual_when_stated", True), ("full_time_week", Decimal(40))],
+)
+def test_weekly_share_rejects_another_measure(other: str, value: object) -> None:
+    """The weekly share must not be mixed with a month, a year or the full week."""
+    fields = _rule("logistica-trasporto-confetra").model_dump()
+    fields.update({"weekly": True, other: value})
+    with pytest.raises(ValidationError, match="weekly supplementary share cannot"):
+        SupplementaryExcess.model_validate(fields)
+
+
+@pytest.mark.parametrize("mode", ["no-context", "cross-month", "within-week"])
+def test_weekly_share_uses_the_counter_of_the_week(mode: str) -> None:
+    """A 20-hour week has five base hours; four earlier leave one below."""
+    rule = _rule("logistica-trasporto-confetra").model_copy(
+        update={"share": Decimal("0.25"), "weekly": True}
+    )
+    event = replace(_event(Decimal(900)), event_date=date(2026, 4, 1))
+    if mode == "within-week":
+        event = replace(event, weekly_supplementary_hours_before=Decimal(4))
+    day = None if mode == "no-context" else DayEvents(overtime=(event,))
+    result = excess_rate(event, rule, day=day, agreed_weekly=Decimal(20))
+    if mode == "within-week":
+        assert result == ExcessRate(Decimal(9), Decimal(5), Decimal("0.40"))
+    else:
+        assert result == ExcessRate(rate=Decimal("0.40"), unknown=True)
 
 
 def test_monthly_share_ignores_annual_hours() -> None:
