@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -186,11 +187,24 @@ class SupplementPay:
         return bool(self.apart) and not unresolved
 
 
-def _day_rate(band: SupplementBand, rate: Decimal, day: dt.date) -> Decimal:
-    if f"{day:%m-%d}" in band.no_premium_days:
+def _day_rate(
+    band: SupplementBand, rate: Decimal, day: dt.date, patron: str | None
+) -> Decimal:
+    """Return the rate of ``band`` on ``day``, the patron saint day being ``patron``.
+
+    Returns:
+        Zero on a day without premium, the rate of a Sunday or of a holiday on
+        another weekday when the band has one, else ``rate``.
+    """
+    month_day = f"{day:%m-%d}"
+    if month_day in band.no_premium_days:
         return Decimal(0)
-    if band.sunday_rate is not None and day.weekday() == _SUNDAY:
-        return band.sunday_rate
+    if day.weekday() == _SUNDAY:
+        return rate if band.sunday_rate is None else band.sunday_rate
+    if band.holiday_rate is not None and (
+        month_day == patron or load_national_holidays().is_holiday(day)
+    ):
+        return band.holiday_rate
     return rate
 
 
@@ -216,7 +230,7 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     found = band_for(terms, work, day, getattr(event, "service", None))
     if isinstance(found, str | Unstated):
         reject_underived(field, feature, day, found)
-    band, rate = found[0], _day_rate(*found, day)
+    band, rate = found[0], _day_rate(*found, day, terms.patron_saint_day)
     _check_max_hours(event, band, feature)
     rate = _periodic_rate(event, band, rate, field, feature)
     if band.per_shift:
