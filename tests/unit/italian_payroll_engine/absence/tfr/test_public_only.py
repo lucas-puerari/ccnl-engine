@@ -29,7 +29,11 @@ _LEVEL = _SCHOOL.level_by_code("COLLABORATORE_SCOLASTICO")
 _CIA = next(a for a in _LEVEL.fixed_allowances if a.code == "CIA")
 _CHAIN = MonthlyPayChain(_D("1514.59"), _D(0), ((_CIA, _D("88.80")),))
 _TERMS = HourlyTerms(
-    ccnl=_SCHOOL, chain=_CHAIN, pay_chain=_CHAIN, employed=(_FIRST, _LAST)
+    ccnl=_SCHOOL,
+    level_code=_LEVEL.code,
+    chain=_CHAIN,
+    pay_chain=_CHAIN,
+    employed=(_FIRST, _LAST),
 )
 
 

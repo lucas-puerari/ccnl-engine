@@ -13790,7 +13790,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "4bee0237c3088942b88e3854e0f7fe168a294511ec1db71be2a07e27cc66807c",
+    "source_hash": "c728888d49f854b00e74debc86e370c0f5ff935ff5744dea568d6229deaa5cfb",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -15528,7 +15528,14 @@
     ],
     "criminal_suspension": {
       "table_share": "0.5",
-      "seniority_whole": true,
+      "seniority_whole": false,
+      "table_includes_seniority": true,
+      "level_codes": [
+        "COLLABORATORE_SCOLASTICO",
+        "OPERATORE",
+        "ASSISTENTE",
+        "FUNZIONARIO_ED_ESPERTO"
+      ],
       "provenance": {
         "status": "verified",
         "location": {

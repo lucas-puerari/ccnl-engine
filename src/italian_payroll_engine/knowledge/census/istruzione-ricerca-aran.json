@@ -2811,7 +2811,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_public_criminal_suspension_text.py::test_suspended_month[istruzione-ricerca-aran-COLLABORATORE_SCOLASTICO-operaio-36-1514.59]"
       ],
-      "remediation": "2024 art. 27 cc. 7-9, pp. 39-40: verified half-table indemnity and full known seniority, EUR 757.30; dated suspension and caller-stated arrears tested. RIA and family allowance require caller facts and issue notices when unknown; law/reading of accrual is notified."
+      "remediation": "CCNL 2019-2021 arts. 22 and 27 cc. 7-9 (PDF pp. 32 and 42) and CCNL 2007 art. 77: ATA only; halve the entire tabellare by salary band, not the RIA. State RIA and family allowance separately. Teaching staff remain outside this clause (art. 48 refers to the separate discipline); use employer-stated treatment. Record later judicial settlements as arrears. The ordinary rateo and accrual readings remain notified."
     },
     {
       "id": "suspension_allowance_school_precautionary_50_percent",

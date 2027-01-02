@@ -159,7 +159,11 @@ def plan_year(
     events = tuple(
         event for facts in plan.facts_by_run.values() for event in facts.events
     )
-    events = events if ccnl is None else with_named_leaves(events, ccnl)
+    events = (
+        events
+        if ccnl is None
+        else with_named_leaves(events, ccnl, plan.employment.level_code)
+    )
     ended_on = None if period is None else period.ended_on
     if ended_on is not None and extra_payment_dates is not None:
         paid = tuple(
@@ -212,7 +216,9 @@ def plan_year(
         accrual_rule=accrual_rule,
         unknown_accrual=unknown_days,
         leave_share=leave_share(extra_month_share, events),
-        reduced_pay_days={} if ccnl is None else reduced_shares(ccnl, events),
+        reduced_pay_days={}
+        if ccnl is None
+        else reduced_shares(ccnl, events, plan.employment.level_code),
         kind_days=kind_days,
         monthly=monthly,
     )

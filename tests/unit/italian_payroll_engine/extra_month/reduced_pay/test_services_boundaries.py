@@ -61,7 +61,8 @@ def test_absence_guards_and_known_half_share() -> None:
         )
         == {}
     )
-    assert _absence_shares(ccnl, event) == {_DAY: Decimal("0.5")}
+    assert _absence_shares(ccnl, event, "ASSISTENTE") == {_DAY: Decimal("0.5")}
+    assert _absence_shares(ccnl, event, "DOCENTE_SECONDARIA") == {}
     named = ccnl.model_copy(
         update={
             "work_rules": work.model_copy(
@@ -74,7 +75,7 @@ def test_absence_guards_and_known_half_share() -> None:
     )
     assert _absence_shares(named, event) == {}
     assert _event_shares(ccnl, MedicalVisitEvent(_DAY), ()) == {}
-    assert reduced_shares(ccnl, (event, event)) == {_DAY: Decimal("0.5")}
+    assert reduced_shares(ccnl, (event, event), "ASSISTENTE") == {_DAY: Decimal("0.5")}
     without_clause = ccnl.model_copy(
         update={
             "parameters": ccnl.parameters.model_copy(

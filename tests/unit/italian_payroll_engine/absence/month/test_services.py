@@ -156,10 +156,11 @@ def test_priced_absence_honors_the_caller_rate_without_a_decision() -> None:
 
 
 def test_named_suspension_uses_its_signed_salary_rule() -> None:
-    """Istruzione preserves half the table salary and all seniority in suspension."""
+    """Istruzione preserves half the table salary including the band step."""
     chain = MonthlyPayChain(_D(1800), _D(100), ())
     terms = HourlyTerms(
         ccnl=load_ccnl("istruzione-ricerca-aran"),
+        level_code="COLLABORATORE_SCOLASTICO",
         pay_chain=chain,
         employed=(date(2026, 3, 1), date(2026, 3, 31)),
     )
@@ -168,11 +169,11 @@ def test_named_suspension_uses_its_signed_salary_rule() -> None:
     )
     assert nothing_left(event, terms) is None
     settled, (decision,), _ = priced_absence(event, terms)
-    # The lost half of 1800 is 900 monthly, 30 for a day or 5/hour here.
-    assert settled.hourly_rate == _D(5)
+    # The lost half of 1900 is 950 monthly, rounded to 31.67 for a day.
+    assert settled.hourly_rate == _D("31.67") / 6
     assert (decision.reason_code, decision.amount) == (
         "criminal_suspension_indemnity",
-        _D(-30),
+        _D("-31.67"),
     )
 
 

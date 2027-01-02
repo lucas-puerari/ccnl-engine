@@ -8,7 +8,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.events import AbsenceEvent, BonusEvent
-from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
+from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.variable_pay.arrears.inputs import ArrearsEvent
 from tests.knowledge.italian_payroll_engine.employment.builders import (
@@ -73,6 +73,29 @@ def test_suspended_month(
         assert "tfr_only_employer" not in parts
         assert result.extra_months[0].months == Decimal(3)
         assert result.leave_balances[0].accrued_twelfths == Decimal(32)
+
+
+def test_ata_highest_tabellare_is_halved_before_adding_ria() -> None:
+    """Arts. 22, 27 (PDF pp. 32, 42); 2025-27 A2: 23,487.79 / 12 = 1,957.32.
+
+    At 35 years, half of 1,957.32 plus EUR 60 RIA leaves EUR 1,038.66.
+    """
+    result = commercio_run(
+        AbsenceEvent(
+            date(2026, 3, 1),
+            Decimal(160),
+            end_date=date(2026, 3, 31),
+            reason="criminal_case_suspension",
+            ria_monthly=Decimal(60),
+        ),
+        ccnl_id="istruzione-ricerca-aran",
+        level_code="COLLABORATORE_SCOLASTICO",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(1990, 3, 1)),
+        weekly_hours=WeeklyHours(Decimal(36)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+    )
+    assert gross_before_public_tfr(result, paid=True) == Decimal("1038.66")
 
 
 def test_partial_month_and_stated_individual_seniority() -> None:

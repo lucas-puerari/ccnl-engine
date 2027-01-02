@@ -473,7 +473,9 @@ def test_year_carries_contractual_reduced_pay_shares() -> None:
     )
     plan = year(commercio_l4(), periods={6: replace(RESIDENT_ALGHERO, events=(event,))})
     result = services.plan_year(
-        plan, _CALENDAR, ccnl=load_ccnl("istruzione-ricerca-aran")
+        replace(plan, employment=replace(plan.employment, level_code="ASSISTENTE")),
+        _CALENDAR,
+        ccnl=load_ccnl("istruzione-ricerca-aran"),
     )
     assert result.reduced_pay_days[day] == Decimal("0.5")
 

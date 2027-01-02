@@ -27,6 +27,7 @@ _SCHOOL = load_ccnl("istruzione-ricerca-aran")
 _MARCH = (date(2026, 3, 1), date(2026, 3, 31))
 _SCHOOL_TERMS = HourlyTerms(
     ccnl=_SCHOOL,
+    level_code="COLLABORATORE_SCOLASTICO",
     employed=_MARCH,
     pay_chain=MonthlyPayChain(Decimal(1000), Decimal(100), ()),
 )
@@ -40,6 +41,38 @@ _CALLER_CONTRADICTION = (
     "a named paid suspension cannot have a caller rate or no pay due"
 )
 _MISSING_WORKING_DAYS = "state the suspension's working days within each employed month"
+
+
+def test_ata_whole_table_and_full_ria() -> None:
+    """Half of 1100, plus 60 RIA, leaves a 490 deduction from 1100."""
+    terms = replace(_SCHOOL_TERMS, level_code="COLLABORATORE_SCOLASTICO")
+    event = replace(
+        _EVENT, event_date=_MARCH[0], end_date=_MARCH[1], ria_monthly=Decimal(60)
+    )
+    assert named(event, terms)
+    assert price(event, terms)[1][0].amount == Decimal("-490.00")
+    teacher = replace(terms, level_code="DOCENTE_SECONDARIA")
+    assert not named(event, teacher)
+    assert not named(event, replace(terms, level_code=None))
+    with pytest.raises(InvalidInputError, match="no criminal-case suspension rule"):
+        price(event, teacher)
+
+
+def _legacy_table(terms: HourlyTerms) -> HourlyTerms:
+    """Preserve the previous table treatment for agreements using it.
+
+    Returns:
+        Terms with the legacy full-seniority payment rule.
+    """
+    ccnl = present(terms.ccnl)
+    work = present(ccnl.work_rules)
+    rule = present(work.criminal_suspension).model_copy(
+        update={"table_includes_seniority": False, "seniority_whole": True}
+    )
+    contract = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"criminal_suspension": rule})}
+    )
+    return replace(terms, ccnl=contract)
 
 
 def _with_divisor(terms: HourlyTerms, method: DailyDivisorMethod | None) -> HourlyTerms:
@@ -180,7 +213,9 @@ def test_price_deducts_one_thirtieth_of_pay_not_retained_during_suspension(
     parts = ((allowance, Decimal(fixed_allowance)),) if fixed_allowance else ()
     chain = MonthlyPayChain(Decimal(1000), Decimal(100), parts)
     terms = replace(
-        _SCHOOL_TERMS, pay_chain=chain, month_chain=chain if parts else None
+        _legacy_table(_SCHOOL_TERMS),
+        pay_chain=chain,
+        month_chain=chain if parts else None,
     )
 
     priced, (decision,), notices = price(_EVENT, terms)
@@ -237,12 +272,15 @@ def test_month_bounds_and_optional_seniority_rule() -> None:
     assert rule is not None
     work = contract.work_rules.model_copy(
         update={
-            "criminal_suspension": rule.model_copy(update={"seniority_whole": False})
+            "criminal_suspension": rule.model_copy(
+                update={"table_includes_seniority": False, "seniority_whole": False}
+            )
         }
     )
     chain = MonthlyPayChain(Decimal(1000), Decimal(100), ())
     terms = HourlyTerms(
         ccnl=contract.model_copy(update={"work_rules": work}),
+        level_code="COLLABORATORE_SCOLASTICO",
         pay_chain=chain,
         month_chain=chain,
         employed=(date(2026, 3, 1), date(2026, 3, 31)),
@@ -298,6 +336,7 @@ def test_price_limits_the_monthly_difference_to_run_pay(
     )
     terms = HourlyTerms(
         ccnl=contract.model_copy(update={"parameters": parameters}),
+        level_code="COLLABORATORE_SCOLASTICO",
         month_chain=MonthlyPayChain(Decimal(1000), Decimal(0), ()),
         pay_chain=MonthlyPayChain(
             Decimal(200), Decimal(40), ((allowance, Decimal(60)),)

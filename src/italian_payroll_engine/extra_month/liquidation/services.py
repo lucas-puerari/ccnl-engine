@@ -142,7 +142,7 @@ def run_settlements(
     accruals = weighted_settlements(settled[str(regular)], request, days, share)
     reduced_clause = ccnl.parameters.thirteenth_reduced_pay
     if reduced_clause is not None and reduced_clause.enabled:
-        shares = reduced_shares(ccnl, request.events)
+        shares = reduced_shares(ccnl, request.events, request.level_code)
         accruals = tuple(
             with_reduced_pay(
                 accrual,

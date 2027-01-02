@@ -1703,10 +1703,10 @@
     {
       "id": "suspension_allowance",
       "variant": "criminal_case",
-      "clause": "Art. 27",
+      "clause": "Art. 27 c. 7 (scope: Art. 22 c. 1)",
       "text": 2,
       "page": 42,
-      "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti",
+      "quote": "pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti.",
       "requirement_ids": [
         "suspension_allowance_criminal_case"
       ]

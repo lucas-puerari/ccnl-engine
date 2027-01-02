@@ -156,7 +156,7 @@ def _standalone_accrual(
         return balanced
     return with_reduced_pay(
         balanced,
-        reduced_shares(ccnl, request.events),
+        reduced_shares(ccnl, request.events, request.level_code),
         stated | own,
         request.thirteenth_reduced_ratei or Decimal(0),
     )
