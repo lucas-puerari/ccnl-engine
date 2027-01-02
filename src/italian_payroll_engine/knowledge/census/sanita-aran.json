@@ -276,9 +276,11 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[judicial-police]",
         "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[nurse]",
         "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[personal]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[radiological-risk]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[radiological-risk]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health_restores_the_thirteenth[full-year]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health_restores_the_thirteenth[thirteenth-already-settled]"
       ],
-      "remediation": "PDF p. 83: state ReinstatementBackpayEvent with what was paid in the suspension (already_paid). Each month is restored with the allowances of the roles held, the differenziali and the RIA; shifts, overtime and the radiological risk allowance are left out. DECLARED READING: the judicial police allowance, fixed and annual, is restored. The thirteenth of the restored months is not priced: state it as ArrearsEvent."
+      "remediation": "PDF p. 83: state ReinstatementBackpayEvent with what was paid in the suspension and any separately settled thirteenth in already_paid. Restore fixed pay including role allowances, differentials and RIA, not shifts, overtime or radiological risk. DECLARED READING: the fixed annual judicial police allowance is restored in ordinary pay. The thirteenth follows 2022-2024 Art. 60 cc. 2-4 (p. 88), excluding twelve-payment allowances."
     },
     {
       "id": "base_salary_criminal_suspension",
@@ -486,12 +488,13 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_research_collaborator_keeps_the_old_band[d3]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_research_collaborator_keeps_the_old_band[d6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds3-half-time]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds3]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds6-half-time]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds6]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds]"
       ],
-      "remediation": "PDF pp. 26-27: state research_middle for an old Ds6, research_junior for a Ds3 (a part-timer too, in proportion) and no role for a Ds; for the collaborator state the bands kept as the dep element. DECLARED READING: their value is the whole difference of Tabella B (p. 30), 205.93 for D3 and 425.24 for D6."
+      "remediation": "PDF pp. 26-27: for full-time researchers use research_middle for old Ds6, research_junior for Ds3 and no assignment role for Ds. Those remaining part-time hold a Base assignment: use the former band's role only to price the fixed amount pro rata, and state only the pro-rated Base variable award, if any. For the collaborator state the bands kept as the dep element. DECLARED READING: their value is the whole difference of Tabella B (p. 30), 205.93 for D3 and 425.24 for D6."
     },
     {
       "id": "base_salary_research_profiles",
@@ -673,9 +676,10 @@
       "calculation": "disciplinary_suspension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_criminal_clearance_posts_declared_arrears"
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_criminal_clearance_posts_declared_arrears",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health_restores_the_thirteenth[full-year]"
       ],
-      "remediation": "Declare arrears after deducting actual sanctions and excluding pay contingent on presence or overtime."
+      "remediation": "State the certified restored span after accounting for actual sanctions. ReinstatementBackpayEvent includes the restored thirteenth under 2022-2024 Art. 60 cc. 2-4, p. 88; include sums separately settled in already_paid. Exclude pay contingent on presence or overtime."
     },
     {
       "id": "disciplinary_suspension_eleven_days_to_six_months",
@@ -940,6 +944,26 @@
       "remediation": "Recheck art. 45 c. 7 (PDF p. 68). The caller states the hours as overtime, or as banked, or nothing when a rest was taken instead."
     },
     {
+      "id": "overtime_function_absorption_historical",
+      "institute": "overtime",
+      "variant": "function_absorption_historical",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 32 c. 6"
+      },
+      "discriminant": "function_absorption_historical",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.role_overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[historical]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[last-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[new-signature]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[start]"
+      ],
+      "remediation": "PDF p. 52: high and medium assignments in the Professionisti area absorb ordinary overtime through 27 October 2025, regardless of award value. State the multiplier of a certified standby call-out (Art. 31 c. 7). The dated tariffs are tested directly; historical public payslips are not supported."
+    },
+    {
       "id": "overtime_function_absorption_over_5000",
       "institute": "overtime",
       "variant": "function_absorption_over_5000",
@@ -957,7 +981,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[certified-standby-call]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures"
       ],
-      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately. Until 27 October 2025 every high and medium assignment absorbed it (2022 signature, Art. 32 c. 6, p. 52): the medium one is not dated here, and no public payslip before 2026 is computed."
+      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately. See the historical absorption row for dates before 28 October 2025."
     },
     {
       "id": "overtime_hourly_base_without_personal_elements",
@@ -1428,12 +1452,14 @@
       "calculation": "patient_care_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[certified-assistant]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[health]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[midwife]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[no-certified-profile]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[oss]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[radiology]"
       ],
-      "remediation": "Recheck tabella 4 (PDF p. 108)."
+      "remediation": "Use Tabella 4 (PDF p. 108) only for the certified profile. For Assistente Infermiere check the adopting DPCM under Art. 17 c. 2 (p. 24): the 2024 rate column is not an eligibility date."
     },
     {
       "id": "performance_bonus_agency_workers",

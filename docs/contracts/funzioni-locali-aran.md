@@ -95,13 +95,13 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Scatti e premi di anzianità: 9 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità (2 clausole) | Art. 102(1) | calcolata |
     | Scatti di anzianità | Art. 14(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Scatti di anzianità | Art. 52(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Scatti di anzianità | Art. 73(1)(b) | calcolata |
     | Scatti di anzianità | Art. 78(3)(b) | calcolata |
     | Scatti di anzianità | Art. 92(1) | calcolata |
     | Scatti di anzianità | Art. 96(1) | calcolata |
+    | Scatti di anzianità (2 clausole) | Artt. 101-102 | calcolata |
     | Scatti di anzianità | Tabella A | calcolata |
 
 ??? note "Inquadramento e apprendistato: 7 clausole, 7 calcolate"
@@ -175,7 +175,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Ferie | Art. 28(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata, lettura da confermare |
     | Ferie | Art. 30(1-bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Ferie | Art. 31(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non cambia la busta paga |
-    | Ferie | Art. 39(2) | non cambia la busta paga |
+    | Ferie | Art. 39(1-4) | non cambia la busta paga |
     | Ferie | Art. 52(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 55(9) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 55(9-bis)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
@@ -234,7 +234,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di responsabilità | Art. 59(2)(e) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Indennità di responsabilità (2 clausole) | Art. 84(1) | calcolata |
     | Indennità di vigilanza | Art. 99(1) | calcolata |
-    | Indennità fissa contrattuale | Art. 36-bis(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Indennità fissa contrattuale | Art. 36-bis(1-3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Indennità fissa contrattuale | Tabella C col. 4 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Indennità per disabilità | Art. 49(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Indennità per servizio esterno | Art. 47(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
@@ -246,7 +246,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trasferta (2 clausole) | Art. 44(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Trasferta | Art. 57(1)(c) | calcolata |
     | Trasferta | Art. 57(1)(d) | calcolata |
-    | Trasferta | Art. 57(2) | calcolata |
+    | Trasferta | Art. 57(1)(g), (2-3) | calcolata |
     | Trasferta | Art. 57(5) | calcolata |
     | Trasferta | Art. 57(8) | calcolata |
     | Vitto e alloggio | Art. 11(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |

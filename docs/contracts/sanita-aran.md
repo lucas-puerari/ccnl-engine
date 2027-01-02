@@ -8,7 +8,7 @@
 | **Codice CNEL** | S205 |
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 173 su 180 |
+| **Clausole con risposta** | 174 su 181 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -124,7 +124,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Tredicesima | Art. 60 c. 4 | calcolata |
     | Tredicesima | Art. 98 c. 2 | non ancora calcolata |
 
-??? note "Orario, straordinari e turni: 20 clausole, 16 calcolate"
+??? note "Orario, straordinari e turni: 21 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di turno | Art. 38 c. 2, PDF p. 57 | non cambia la busta paga |
@@ -138,6 +138,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Prestazioni aggiuntive | Art. 32 c. 2 | calcolata |
     | Reperibilità | Art. 31 c. 7 | calcolata |
     | Straordinario | Art. 23 c. 6 | calcolata |
+    | Straordinario | Art. 32 c. 6 | calcolata |
     | Straordinario | Art. 45 c. 7 | calcolata |
     | Straordinario (2 clausole) | Art. 47 c. 8 | calcolata |
     | Straordinario | Art. 47 cc. 7-8 | calcolata |
