@@ -1067,11 +1067,14 @@
         "section": "Allegato 16"
       },
       "discriminant": "counter_hours_front_office",
-      "rule": "ccnl/poste-italiane-k700:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The engine needs the hours account paid on the overtime hour: 10 hours at level C are 156.64 euro with the 7% of annex 16, p. 190. Not posted today."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/italian_payroll_engine: leave/bank/services.py accrue_banked",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_hours_account_text.py::test_the_hours_not_rested_are_paid_after_four_months[both]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_hours_account_text.py::test_the_hours_not_rested_are_paid_after_four_months[counter]"
+      ],
+      "remediation": "State the banked hours of annex 16 with the multiplier 1.07; the caller counts the 40 hours of a year."
     },
     {
       "id": "overtime_four_rates",
@@ -1151,11 +1154,18 @@
         "section": "Art. 32 II"
       },
       "discriminant": "time_bank_unrecovered",
-      "rule": "ccnl/poste-italiane-k700:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The engine needs the hours account paid on the overtime hour: 10 hours not rested at level C are 168.35 euro with the 15% of art. 32 c. II, p. 88; the rule it has gives 144.30, without the 13th and 14th."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/italian_payroll_engine: leave/settlement/valuation/services.py bank_hour",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_hours_account_text.py::test_nothing_is_paid_before[month-after]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_hours_account_text.py::test_nothing_is_paid_before[third-month]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_hours_account_text.py::test_rested_hours_are_not_paid",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_hours_account_text.py::test_the_hours_left_at_the_end_are_paid",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_hours_account_text.py::test_the_hours_not_rested_are_paid_after_four_months[fifteen-percent]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_poste_hours_account_text.py::test_the_hours_not_rested_are_paid_after_four_months[night]"
+      ],
+      "remediation": "State the hours as banked; the caller counts the 20 and the 100 hours of a year and banks none of a quadro. Ten hours at level C are 168.35 euro."
     },
     {
       "id": "paid_leave_abolished_holidays_four_days",
@@ -1855,11 +1865,18 @@
         "section": "Art. 23 XIII"
       },
       "discriminant": "part_time_vertical_comporto",
-      "rule": "ccnl/poste-italiane-k700:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 23 c. XIII, p. 68: the limits follow the days agreed of a vertical part-time. The engine scales the limits of one illness and of a window in days (vertical_window_proportional), not the 609 and 502 days in 48 months used here: it needs the same scale there. At level C and 50% the run pays 978.71 euro a month from day 252 to day 502 in place of nothing, if the scale is the percentage."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.vertical",
+      "calculation": "src/italian_payroll_engine: sickness/cumulation/vertical/rules.py with_vertical_limits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_the_job_of_a_part_time_worker_is_kept_in_proportion[last-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_the_job_of_a_part_time_worker_is_kept_in_proportion[past]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_the_limits_follow_the_days_of_a_part_time_worker[day-301]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_the_limits_follow_the_days_of_a_part_time_worker[every-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_the_limits_follow_the_days_of_a_part_time_worker[four-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_the_limits_follow_the_days_of_a_part_time_worker[past-301]"
+      ],
+      "remediation": "State the work pattern and the days of the full-time week. Declared reading: the 502 days paid whole follow the days worked as the 609 of the comporto do."
     },
     {
       "id": "sickness_special_730_full_pay",

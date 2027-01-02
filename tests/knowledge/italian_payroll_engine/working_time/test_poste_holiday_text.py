@@ -144,7 +144,7 @@ def test_a_day_of_rest_takes_the_place_of_the_hours(
         employment={"level_code": "C"},
     )
     assert amount(result, "_evt0") == Decimal(premium)
-    assert not [i for i in result.items if i.id.endswith("_evt0_hours")]
+    assert not [i for i in result.pay_items if i.item_id.endswith("_evt0_hours")]
     assert not any(i.code == "supplement_hours_not_posted" for i in result.issues)
 
 

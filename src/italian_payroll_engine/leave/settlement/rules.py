@@ -65,9 +65,12 @@ def _bucket_basis(
     keeps the termination basis (Sanità: no clause values the hour).
 
     Returns:
-        The basis with hourly permits for a bank with ``kind_premiums``; the
+        The basis with hourly permits for a bank with ``kind_premiums``, and
+        for one with its own hour even without a termination basis; the
         original basis for ferie, the other permits and the other banks.
     """
+    if bucket in terms.hour_bases:
+        return LeaveTermination(permits_hourly=True)
     basis = basis_of(rules, terms)
     if basis is not None and bucket is LeaveBucket.WORKING_TIME_REDUCTION:
         return basis.model_copy(update={"permits_hourly": True})
@@ -104,9 +107,11 @@ def _fault(
         withhold, :data:`EXCESS_NOT_STATED` when its choice is not stated, the
         code of the missing basis of a residual; ``None`` without a fault.
     """
-    basis = _bucket_basis(bucket, rules, terms)
-    if basis is None or twelfths == _ZERO:
+    if twelfths == _ZERO:
         return None
+    basis = _bucket_basis(bucket, rules, terms)
+    if basis is None:
+        return "termination_basis_not_sourced"
     if twelfths < _ZERO:
         if basis.excess_recovery is None or bucket is not LeaveBucket.FERIE:
             return TAKEN_BEYOND_ACCRUAL
@@ -134,8 +139,11 @@ def quota_of(
         in hours, of the full-time monthly pay, the ferie divisor times the
         hours of a day of a bucket paid by the day, else the hourly divisor.
         At an expiry requiring hourly elements, the permit pay also includes
-        their hourly value multiplied by the divisor.
+        their hourly value multiplied by the divisor.  A bucket with an hour of
+        its own (``hour_bases``) has the divisor and the pay of that hour.
     """
+    if (own := terms.hour_bases.get(bucket)) is not None:
+        return own.divisor, own.monthly
     basis = _bucket_basis(bucket, rules, terms)
     divisor = None if basis is None else basis.ferie_divisor
     if bucket.unit == "days":

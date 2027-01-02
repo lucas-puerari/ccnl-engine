@@ -49,14 +49,19 @@ class VerticalWeek(BaseModel):
 
 
 class VerticalLimits(BaseModel):
-    """The limits of a vertical part time: a table by the week or a cap.
+    """The limits of a vertical part time: a table, a cap or the days worked.
 
     Attributes:
         weeks: One entry per length of the full-time week, five days first;
-            ``None`` with ``year_share``.
+            ``None`` with one of the others.
         year_share: The longest comporto, as a share of the year, for a CCNL that
             keeps the calendar days of the full time (Chimica art. 3 D 16: "non
             potrà superare l'80% della prestazione annua concordata").
+        days_worked: Whether the calendar days of the full time, those paid
+            whole and those the job is kept, are cut to the share of the days
+            worked (Poste art. 23 XIII: "il periodo di comporto verrà
+            riproporzionato in relazione alle giornate di prestazione
+            lavorativa pattuita").
         provenance: The clause.
     """
 
@@ -64,12 +69,14 @@ class VerticalLimits(BaseModel):
 
     weeks: tuple[VerticalWeek, VerticalWeek] | None = None
     year_share: Decimal | None = Field(default=None, gt=0, le=1)
+    days_worked: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _both_weeks(self) -> Self:
-        if (self.weeks is None) == (self.year_share is None):
-            msg = "vertical limits need the weeks or the share of the year"
+        stated = (self.weeks is not None, self.year_share is not None, self.days_worked)
+        if sum(stated) != 1:
+            msg = "give the weeks or the share of the year or the days worked"
             raise ValueError(msg)
         if self.weeks is not None and [w.week_days for w in self.weeks] != [5, 6]:
             msg = "vertical limits need the week of 5 days, then the one of 6"

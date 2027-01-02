@@ -3463,7 +3463,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "0ce9aecc88334343a9e84ec2368ffa20555e24fd5d1f9fb8e89abcf31639b23b",
+    "source_hash": "669814f01e53fbf08137ebb5ccb3492990493dd492646135cbc094706c23c737",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6813,6 +6813,23 @@
           },
           "transformation": "The premium of a part-time worker already holds the effect on the 13th and 14th, so the hour does not."
         }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "88",
+          "section": "Art. 32 c. II",
+          "quote": "per ciascun lavoratore confluiscono nel conto ore individuale le prime 20 ore annuali delle prestazioni straordinarie;"
+        },
+        "transformation": "The hours of overtime kept for a rest pay nothing in their month; 15% comes only with the hours not rested within four months. The first 20 hours of a year go there, and up to 100 more the worker chooses: the caller states which hours are banked and counts the 120, and does not bank those of a quadro, left out by the note to the article. Hours paid at once at level C in place of banked ones move 16.83 euro an hour earlier, no more."
       }
     },
     "absence_rules": {
@@ -7030,6 +7047,34 @@
           "quote": "proporzionato alle giornate lavorate nell’anno, se la riduzione della prestazione è"
         },
         "transformation": "Days of ferie by the days worked of the full-time week; whole for fewer hours on every day."
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "payout_after_months": 4,
+        "in_tfr": false,
+        "overtime_hour": true,
+        "kind_premiums": {
+          "weekday": "0.15",
+          "night": "0.15",
+          "holiday": "0.15",
+          "night_holiday": "0.15"
+        },
+        "year_end": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "88",
+            "section": "Art. 32 c. II",
+            "quote": "Le ore accantonate per le quali non sia stato possibile il recupero in forma specifica verranno compensate con una maggiorazione del 15% della retribuzione oraria ordinaria calcolata secondo i criteri di cui all’art. 74 del presente CCNL e da liquidarsi secondo le procedure in atto;"
+          },
+          "transformation": "Hours not rested in the four months after that of the work are paid with the pay of the fourth, at the hour of art. 74 (a 156th of minimo and contingenza with the rateo of the 13th and 14th) and 15% more, whenever they were worked: ten hours at level C are 168.35 euro. Those left at the end of the work are paid the same. Out of the TFR like the overtime (art. 78). Annex 16 (pp. 189-190) pays 7% for the hours of the counters kept open for the clients still there: the caller states them with the multiplier 1.07, 156.64 euro for ten hours."
+        }
       }
     },
     "sickness_rules": {
@@ -7072,6 +7117,25 @@
               "quote": "nella misura pari ad 1/5 della durata del contratto"
             },
             "transformation": "A fifth of the days of the contract. The two fifths of a serious illness are not encoded."
+          }
+        },
+        "vertical": {
+          "days_worked": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "68",
+              "section": "Art. 23 c. XIII",
+              "quote": "Per i lavoratori con contratto di lavoro a tempo parziale ex verticale (o ex misto, ove ancora esistenti) ferma restando la disciplina contrattuale prevista in materia di Assenze per malattie - Trattamento, di cui all’art. 41 del presente CCNL, il periodo di comporto verrà riproporzionato in relazione alle giornate di prestazione lavorativa pattuita."
+            },
+            "transformation": "The 609 days of the comporto and the 502 of them paid whole, 730 and 730 for the cases of art. 41 c. II, in proportion to the days worked over those of the full-time week, whole days only, times the months worked over twelve. DECLARED READING: the clause names the comporto; the days paid are days \"durante il periodo di comporto\" (art. 41 c. I, p. 111) and follow it. On half of the days at level C, 978.71 euro a month from day 252 to day 304 depend on this reading. The fifth of a fixed-term contract is of the contract, not scaled."
           }
         }
       },

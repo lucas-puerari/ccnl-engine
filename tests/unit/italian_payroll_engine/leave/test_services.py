@@ -74,6 +74,22 @@ def test_only_regular_pay_settles_the_bank_at_the_adjusted_monthly_rate(
         assert result.account == opening
 
 
+def test_a_bank_of_the_overtime_hour_pays_it() -> None:
+    """Poste: ten hours of August, 1,957.42 x 14 / 12 / 156 x 1.15, in December."""
+    lot = LeaveBalance(
+        _BANK, 2026, _D(120), _ZERO, premium_twelfths=_D(18), accrual_month=8
+    )
+    opening = LeaveAccount((lot,))
+    request = period_request(month=12, ccnl="poste-italiane-k700", level="C")
+    ctx = _context(request, opening)
+
+    settlement = present(
+        services._bank_payout(ctx, opening, services.leave_terms(ctx), _ZERO)
+    )
+
+    assert [i.amount for i in settlement.items] == [_D("168.35")]
+
+
 def test_conditional_bank_pays_only_hours_prevented_by_service() -> None:
     """Research art. 49: of three hours, two pay €17.50 each; one stays."""
     old = LeaveBalance(_BANK, 2025, _D(36), _ZERO)

@@ -9,9 +9,16 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.inputs import WeeklyHours, WorkPattern
 from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
+from italian_payroll_engine.sickness.cumulation.vertical.rules import (
+    with_vertical_limits,
+)
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
+from italian_payroll_engine.types import present
 from tests.knowledge.italian_payroll_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _AGREEMENT = "poste-italiane-k700"
 pytestmark = pytest.mark.census("poste-italiane-k700")
@@ -90,3 +97,68 @@ def test_a_month_of_care_is_paid_as_sickness() -> None:
         ccnl_id=_AGREEMENT, level_code="C", month=9, events=(episode,)
     )
     assert result.paid_gross == Decimal("1957.42")
+
+
+def _long_illness(month: int, *day_hours: str) -> Decimal:
+    """Pay a month of 2026 ill since 4 October 2025.
+
+    Returns:
+        The gross pay of the month.
+    """
+    hours = (*map(Decimal, day_hours), Decimal(0), Decimal(0))
+    last = date(2026, month + 1, 1) - timedelta(days=1)
+    return run(
+        "regular",
+        month,
+        hired=date(2020, 1, 1),
+        ccnl=_AGREEMENT,
+        events=(SicknessEpisode("s", date(2025, 10, 4), last),),
+        employment={
+            "level_code": "C",
+            "weekly_hours": WeeklyHours(sum(hours, Decimal(0))),
+            "full_time_weekly_hours": WeeklyHours(Decimal(36)),
+            "full_time_week_days": 5,
+            "work_pattern": WorkPattern(weekday_hours=hours),
+        },
+    ).paid_gross
+
+
+@pytest.mark.parametrize(
+    ("month", "day_hours", "due"),
+    [
+        (7, ("7.2", "7.2", "7.2", "0", "0"), "1143.86"),
+        (8, ("7.2", "7.2", "7.2", "0", "0"), "0"),
+        (8, ("6", "6", "6", "3.6", "0"), "1143.86"),
+        (8, ("4.32", "4.32", "4.32", "4.32", "4.32"), "1143.86"),
+    ],
+    ids=["day-301", "past-301", "four-days", "every-day"],
+)
+def test_the_limits_follow_the_days_of_a_part_time_worker(
+    month: int, day_hours: tuple[str, ...], due: str
+) -> None:
+    """Art. 23 c. XIII, p. 68: "in relazione alle giornate di prestazione".
+
+    Three days of five: 502 x 3 / 5 = 301 days at the whole pay, the last 31
+    July 2026, and 609 x 3 / 5 = 365 of retention.  The same 21.6 hours on
+    four days keep 401 days, on five all the 502.  Each element at 60%,
+    828.94 + 314.92 = 1,143.86 a month.
+    """
+    assert _long_illness(month, *day_hours) == Decimal(due)
+
+
+@pytest.mark.parametrize(
+    ("day_number", "beyond"), [(365, False), (366, True)], ids=["last-day", "past"]
+)
+def test_the_job_of_a_part_time_worker_is_kept_in_proportion(
+    day_number: int, *, beyond: bool
+) -> None:
+    """Art. 23 c. XIII: 609 x 3 / 5 = 365 days."""
+    rules = present(present(load_ccnl(_AGREEMENT).work_rules).sickness_rules)
+    hours = (Decimal("7.2"),) * 3 + (Decimal(0),) * 4
+    worker = SicknessWorker(week_days=5, work_pattern=WorkPattern(hours))
+    cumulation = with_vertical_limits(present(rules.cumulation), worker)
+    start = date(2025, 1, 1)
+    today = start + timedelta(days=day_number - 1)
+    episode = SicknessEpisode("s", start, today)
+    treatment = CumulativeTreatment(rules, cumulation, episode, (), worker)
+    assert treatment.day(day_number, today).beyond_comporto is beyond
