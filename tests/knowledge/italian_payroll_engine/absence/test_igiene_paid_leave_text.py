@@ -30,7 +30,8 @@ from italian_payroll_engine.events import (
     PollingDutyEvent,
     TrainingHoursEvent,
 )
-from tests.knowledge.italian_payroll_engine.igiene_cases import payslip
+from italian_payroll_engine.inputs import IndividualElement
+from tests.knowledge.italian_payroll_engine.igiene_cases import payslip, worker
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
@@ -94,6 +95,26 @@ def test_a_paid_permit_keeps_the_month_whole(
     assert paid.extra_months == plain.extra_months
     assert _tfr(paid) == _tfr(plain)
     assert unpaid.paid_gross < plain.paid_gross
+
+
+def test_study_hours_use_individual_hourly_pay() -> None:
+    """Art. 41 A c. 10 p. 114: "ore feriali diurne della retribuzione individuale".
+
+    Arts. 27 c. 3 p. 91 and 28 c. 2 p. 97: two hours of (2,080.19 + 100)
+    over 169 are 25.80, excluding EDR and integrativa. The permit pays both hours.
+    """
+    person = worker(
+        "C2s",
+        date(2026, 2, 1),
+        individual_elements=(IndividualElement("superminimo", Decimal(100)),),
+    )
+    paid = payslip(9, person, _permit("study_hours", "2"))
+    unpaid = payslip(9, person, _permit(None, "2"))
+    decision = next(d for d in paid.decisions if d.capability == "absence")
+    assert decision.inputs["hourly_base_monthly"] == Decimal("2180.19")
+    assert decision.inputs["quota_divisor"] == Decimal(169)
+    assert paid.paid_gross - unpaid.paid_gross == Decimal("25.80")
+    assert paid.paid_gross == payslip(9, person).paid_gross
 
 
 @pytest.mark.parametrize(

@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 262 su 527 |
+| **Clausole con risposta** | 263 su 531 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -98,7 +98,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 60 clausole, 31 calcolate"
+??? note "Paga base: 61 clausole, 31 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 15, nota 7 | calcolata |
@@ -123,6 +123,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Appendice A Art. 16 commi 2-5 | non ancora calcolata |
     | Minimo tabellare | Appendice A Art. 8 | non ancora calcolata |
     | Minimo tabellare | Appendice A Art. 8 comma 8 | non ancora calcolata |
+    | Minimo tabellare | Appendice A, Art. 16, Quadri | non ancora calcolata |
     | Minimo tabellare | Appendice B Art. 15 | non ancora calcolata |
     | Minimo tabellare | Appendice B Art. 16 | non ancora calcolata |
     | Minimo tabellare | Appendice B Art. 16 comma 8 | non ancora calcolata |
@@ -190,8 +191,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Apprendistato | Art. 14 comma 5 | calcolata |
     | Categoria di inquadramento (4 clausole) | Allegato 15 | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Appendice B Art. 15 | non ancora calcolata |
-    | Categoria di inquadramento | Appendice B Art. 16 comma 11 | non ancora calcolata |
     | Categoria di inquadramento | Appendice B Art. 32 disposizioni | non ancora calcolata |
+    | Categoria di inquadramento | Appendice B, Art. 16 c. 11 (pp. 191-192) | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 15 area conduzione | non ancora calcolata |
     | Categoria di inquadramento | Art. 15 area impianti | non ancora calcolata |
     | Categoria di inquadramento | Art. 15 area impianti livelli 2/3 | non ancora calcolata |
@@ -298,7 +299,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività (2 clausole) | Art. 32 lett. c | calcolata |
     | Retribuzione festività soppresse (3 clausole) | Appendice A Art. 21 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 81 clausole, 62 calcolate"
+??? note "Ferie, permessi e congedi: 81 clausole, 63 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze non retribuite | Art. 28 cc. 1-2 | calcolata |
@@ -331,8 +332,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Permessi retribuiti (2 clausole) | Art. 39 c. 2 | calcolata |
     | Permessi retribuiti (3 clausole) | Art. 40 | calcolata |
     | Permessi retribuiti | Art. 41 | non ancora calcolata |
+    | Permessi retribuiti | Art. 41 A c. 10 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 41 A c. 4 | calcolata |
-    | Permessi retribuiti | Art. 41 A comma 10 | non ancora calcolata |
     | Permessi retribuiti | Art. 41 A comma 5 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 42 c. 9 | calcolata |
     | Permessi retribuiti (2 clausole) | Art. 46 a) c. 1 | calcolata |
@@ -353,7 +354,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Permessi retribuiti (2 clausole) | Art. 69 c. 7 | calcolata |
     | Permessi sindacali retribuiti | Allegato 9 g | non ancora calcolata |
 
-??? note "Malattia e infortunio: 30 clausole, 25 calcolate"
+??? note "Malattia e infortunio: 31 clausole, 25 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 11 | calcolata |
@@ -378,6 +379,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Malattia | Art. 43 G c. 1 | calcolata |
     | Malattia (2 clausole) | Art. 43 G c. 1 a | calcolata |
     | Malattia | Art. 43 G c. 1 b | calcolata |
+    | Malattia | Art. 43 G c. 2 | non ancora calcolata |
     | Malattia | Art. 43 G c. 3 | calcolata |
     | Malattia | Art. 43 H | non ancora calcolata |
 
@@ -390,7 +392,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo di maternità | Art. 45 | calcolata |
     | Congedo di maternità | Art. 45 A comma 2 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 62 clausole, 22 calcolate"
+??? note "Indennità, trasferte e rimborsi: 63 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità aziendale speciale | Appendice A Art. 27 | non ancora calcolata |
@@ -411,6 +413,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di trasferta | Art. 33 | calcolata, lettura da confermare |
     | Indennità di trasferta | Art. 33 | non cambia la busta paga |
     | Indennità di trasferta (2 clausole) | Art. 33 c. 4 b | calcolata |
+    | Indennità di trasferta | Art. 33 c. 4 b | non ancora calcolata |
     | Indennità di trasferta | Art. 33 c. 5 | calcolata |
     | Indennità di trasporto | Art. 17 trasporto lunga percorrenza comma 6 | non cambia la busta paga |
     | Indennità integrativa | Art. 32 lett. d | calcolata |
@@ -504,7 +507,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattenute disciplinari | Art. 68 comma 5 | non ancora calcolata |
     | Trattenute sindacali (2 clausole) | Art. 58, 2 c. 2 | calcolata |
 
-??? note "Fine del rapporto e TFR: 46 clausole, 21 calcolate"
+??? note "Fine del rapporto e TFR: 47 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo TFR | Allegato 10 punti 2-4 | non ancora calcolata |
@@ -539,6 +542,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattamento di fine rapporto | Appendice A Art. 71 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 44 bis comma 4 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 5 c. 12 | calcolata |
+    | Trattamento di fine rapporto | Art. 71 c. 2 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 71 cc. 2-3 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 71 norma speciale | calcolata |
     | Trattamento di fine rapporto | Art. 9 comma 3 | non ancora calcolata |

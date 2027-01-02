@@ -854,6 +854,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "higher_duties_appendix_a_quadri",
+      "requirement_ids": [
+        "base_salary_higher_duties_appendix_a_quadri"
+      ],
+      "clause": "Appendix A, Art. 16, Quadri",
+      "text": 0,
+      "page": 182,
+      "quote": "trascorso un periodo di 180 giorni di effettivo svolgimento delle mansioni"
+    },
+    {
+      "id": "base_salary",
       "variant": "historical_levels",
       "clause": "Art. 15",
       "text": 0,
@@ -3000,10 +3011,10 @@
     {
       "id": "paid_leave",
       "variant": "study_hourly_individual",
-      "clause": "Art. 41 A comma 10",
-      "text": 2,
-      "page": 113,
-      "quote": "dette ore saranno calcolate come ore feriali diurne della",
+      "clause": "Art. 41 A c. 10",
+      "text": 0,
+      "page": 114,
+      "quote": "10. Agli effetti della retribuzione, dette ore saranno calcolate come ore feriali diurne della retribuzione individuale del lavoratore.",
       "requirement_ids": [
         "paid_leave_study_hourly_individual"
       ]
@@ -4011,6 +4022,17 @@
     },
     {
       "id": "sickness",
+      "variant": "short_deduction_collection_order",
+      "requirement_ids": [
+        "sickness_short_deduction_collection_order"
+      ],
+      "clause": "Art. 43 G c. 2",
+      "text": 0,
+      "page": 122,
+      "quote": "Le trattenute vengono effettuate prioritariamente dall'indennità integrativa mensile"
+    },
+    {
+      "id": "sickness",
       "variant": "short_episode_deduction",
       "clause": "Art. 43 G c. 1",
       "text": 0,
@@ -4847,6 +4869,17 @@
     },
     {
       "id": "termination_tfr",
+      "variant": "ordinary_night_month_threshold",
+      "requirement_ids": [
+        "termination_tfr_ordinary_night_month_threshold"
+      ],
+      "clause": "Art. 71 c. 2",
+      "text": 0,
+      "page": 177,
+      "quote": "Compenso per il lavoro notturno qualora la relativa prestazione sia stata resa per almeno il 50% dei giorni effettivamente lavorati nel singolo mese"
+    },
+    {
+      "id": "termination_tfr",
       "variant": "pre_2008_extra_allowances",
       "clause": "Appendice A Art. 71",
       "text": 0,
@@ -5144,6 +5177,17 @@
     },
     {
       "id": "travel_allowance",
+      "variant": "individual_daily_base",
+      "requirement_ids": [
+        "travel_allowance_individual_daily_base"
+      ],
+      "clause": "Art. 33 c. 4 b",
+      "text": 0,
+      "page": 108,
+      "quote": "un'indennità giornaliera pari al 50% della retribuzione individuale"
+    },
+    {
+      "id": "travel_allowance",
       "variant": "overnight",
       "clause": "Art. 33 c. 4 b",
       "text": 0,
@@ -5181,7 +5225,7 @@
       "clause": "Art. 33 c. 5",
       "text": 0,
       "page": 108,
-      "quote": "5. In caso di trasferte caratterizzate da più di un ciclo consecutivo di 24 ore, il diritto a ulteriori quote dell'indennità giornaliera di cui al comma 4, lettera b)",
+      "quote": "quote dell'indennità giornaliera di cui al comma 4, lettera b), matura a condizione che ogni ciclo",
       "requirement_ids": [
         "travel_allowance_repeated_24_hour_cycles"
       ]
@@ -5203,7 +5247,7 @@
       "clause": "Art. 33 c. 4 b",
       "text": 0,
       "page": 108,
-      "quote": "spetta al dipendente, oltre al rimborso delle spese effettivamente sostenute per il vitto e l'alloggio, nei limiti della normalità, un'indennità giornaliera pari al 50% della retribuzione individuale.",
+      "quote": "un'indennità giornaliera pari al 50% della retribuzione individuale",
       "requirement_ids": [
         "travel_allowance_trip_over_12_hours"
       ]
@@ -5497,10 +5541,10 @@
     {
       "id": "worker_category",
       "variant": "asso_higher_duties_120_150_days",
-      "clause": "Appendice B Art. 16 comma 11",
-      "text": 2,
-      "page": 195,
-      "quote": "per 120 giorni non consecutivi nel periodo di 575 giorni calendariali.",
+      "clause": "Appendix B, Art. 16 c. 11 (pp. 191-192)",
+      "text": 0,
+      "page": 192,
+      "quote": "ovvero per 150 giorni non consecutivi nel periodo di 575 giorni calendariali.",
       "requirement_ids": [
         "worker_category_asso_higher_duties_120_150_days"
       ]

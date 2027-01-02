@@ -127,7 +127,7 @@
       {
         "kind": "source",
         "capability": "sickness",
-        "text": "SHORT SICKNESS (art. 43 G c. 1, testo consolidato, PDF p. 121, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): in the year after one whose company absence rate reached 4.7%, the short events (at most 5 days) cost 35 EUR from the 6th of the year (the 5th past 13 days), 45 EUR from the 9th, and count twice towards the comporto from the 12th, never touching the INPS indemnity, in proportion to part-time hours (work_rules.sickness_rules.short_absence_deductions). The rate is a fact of the employer: the option short_sickness_deductions (EmployerProfile.options) applies them; without a stated choice they are not applied, with a non-blocking notice on a short event (maintainer decision of 2026-12-06)."
+        "text": "SHORT SICKNESS (art. 43 G c. 1, testo consolidato, PDF p. 121, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): in the year after one whose company absence rate reached 4.7%, the short events (at most 5 days) cost 35 EUR from the 6th of the year (the 5th past 13 days), 45 EUR from the 9th, and count twice towards the comporto from the 12th, never touching the INPS indemnity, in proportion to part-time hours (work_rules.sickness_rules.short_absence_deductions). The rate is a fact of the employer: the option short_sickness_deductions (EmployerProfile.options) applies them; without a stated choice they are not applied, with a non-blocking notice on a short event (maintainer decision of 2026-12-06). Art. 43 G c. 2, consolidated PDF p. 122 (https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, SHA-256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): \"Le trattenute vengono effettuate prioritariamente dall'indennità integrativa mensile\". Deduct first from each month's integrative allowance up to its EUR 50; recover year-end debt from the following first quarter's allowance within the annual ceiling, then if needed from the CRA or equivalent. The current payroll deducts from event employer pay instead; this note does not change calculation."
       },
       {
         "kind": "source",
@@ -9911,7 +9911,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "source_hash": "41fe0f4cfe6f2910a16468a13afc2f320abad964ec463b2491e0547437264748",
+    "source_hash": "628928c5f3250dafa7974c644965d5f3f1269ba7b4f9aa68bb31fb653996c567",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -11527,7 +11527,7 @@
               "section": "Art. 41 A cc. 5, 6 e 10",
               "quote": "10. Agli effetti della retribuzione, dette ore saranno calcolate come ore feriali diurne della retribuzione individuale del lavoratore."
             },
-            "transformation": "The individual pay of art. 27 c. 3: the base and the steps, without the EDR and the 50.00. 150 hours a school year, two a day."
+            "transformation": "The engine adds the individual elements to minimo_e_anzianita under work_rules.time_supplements.individual_elements (Art. 27 c. 3 p. 91). This excludes EDR and the EUR 50 integrative allowance. Divide by 169 (Art. 28 c. 2 p. 97). The caller counts up to 150 hours per school year."
           }
         },
         {
@@ -12092,7 +12092,7 @@
           "section": "Art. 33 c. 4 lett. b",
           "quote": "b) trasferta di durata superiore alle 12 ore e fino a 24 ore: - in aggiunta a quanto previsto dal precedente comma 3, spetta al dipendente, oltre al rimborso delle spese effettivamente sostenute per il vitto e l'alloggio, nei limiti della normalità, un'indennità giornaliera pari al 50% della retribuzione individuale."
         },
-        "transformation": "Half of 1/26 of the retribuzione individuale (art. 27 c. 3: base, steps, merit, ad personam), without the EDR and the 50 euro of the integrative allowance. It enters no TFR base: art. 71 cc. 2-3 (p. 177) lists the elements and does not name it."
+        "transformation": "The clause uses half of monthly individual pay over 26 (Art. 27 c. 3 p. 91 and Art. 28 c. 2 p. 97). The current normal base only includes minimum and steps. The pay base includes collective allowances but omits individual elements; hourly requires a different day-trip rule and facts. Neither can replace normal without regressions. Art. 71 cc. 2-3 (p. 177) excludes the allowance from TFR."
       },
       "relocation_months": {
         "alone": "1",
@@ -12959,7 +12959,7 @@
           "section": "Appendice A Art. 16",
           "quote": "2. Il lavoratore che, in forma esplicita e dietro preciso mandato scritto da parte dell'Azienda, sia assegnato temporaneamente a svolgere mansioni appartenenti ad un superiore livello di inquadramento, ha diritto al trattamento economico corrispondente all'attività svolta con il riconoscimento della posizione parametrale B, ove prevista, per il periodo relativo alla sua effettuazione."
         },
-        "transformation": "The difference between the base pay of position B of the higher level and that of the worker. DECLARED READING: it is base pay, so it enters the TFR base."
+        "transformation": "The difference between the base pay of position B of the higher level and that of the worker. DECLARED READING: it is base pay, so it enters the TFR base. Appendix A, Art. 16, Quadri, consolidated PDF p. 182 (https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, SHA-256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): \"trascorso un periodo di 180 giorni di effettivo svolgimento delle mansioni\". Appendix B, Art. 16 c. 11, consolidated PDF p. 192 (https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, SHA-256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): \"ovvero per 150 giorni non consecutivi nel periodo di 575 giorni calendariali.\". Appendix A p. 181 preserves four continuous months of effective service for ordinary grades. Appendix B pp. 191-192: J to 4, 120 effective days; 5 to Q, 150 effective days; consecutive or accumulated within 575 calendar days. Neither test applies to substitutions of a worker with job protection, except where the applicable clause provides for confirmation. The configured four months only represents the ordinary Appendix A passage; it does not calculate the exceptions. Temporary pay is unchanged."
       },
       "excluded_roles": []
     },
