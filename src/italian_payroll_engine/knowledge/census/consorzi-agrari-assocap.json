@@ -1395,6 +1395,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_agrarian_consortia_notice_text.py::test_the_notice_not_given[after-five-years]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-6-61-dismissal-3]"
       ],
       "remediation": "Recheck linked text and collected scenario at next renewal."
@@ -1412,6 +1413,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_agrarian_consortia_notice_text.py::test_the_notice_not_given[up-to-five-years]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[consorzi-agrari-assocap-Q-60-dismissal-2]"
       ],
       "remediation": "Recheck linked text and collected scenario at next renewal."
