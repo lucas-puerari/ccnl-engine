@@ -215,6 +215,27 @@ def test_a_season_from_july_to_december_earns_its_award(
     assert _codes(ctx) == codes
 
 
+@pytest.mark.parametrize(("days", "gross"), [(181, 300), (182, 0)])
+def test_a_season_counts_only_its_own_months(days: int, gross: int) -> None:
+    """Active from January to June: 181 days of the 365 elapsed on 30 June."""
+    ctx = _context(days=days)
+    pattern = WorkPattern(None, frozenset(range(1, 7)))
+    ctx = replace(ctx, request=replace(ctx.request, work_pattern=pattern))
+    assert attendance_award(ctx).amount == Decimal(gross)
+    assert _codes(ctx) == ([] if gross else [_UNSTATED])
+
+
+@pytest.mark.parametrize(("protected", "codes"), [(94, []), (95, [_UNSTATED])])
+def test_protected_days_count_towards_the_limit(
+    protected: int, codes: list[str]
+) -> None:
+    """Hired 294 days before: 200 worked days leave room for 94 protected."""
+    ctx = _context(hired=date(2025, 9, 10))
+    stated = AnnualAttendance(worked_days=200, protected_days=protected)
+    ctx = replace(ctx, request=replace(ctx.request, annual_attendance=stated))
+    assert _codes(ctx) == codes
+
+
 def test_an_agreement_without_proration_counts_every_day() -> None:
     """The thresholds and the limit are then those of full time."""
     ctx = _context(days=258, vertical=True)
