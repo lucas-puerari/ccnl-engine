@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 133 su 157 |
+| **Clausole con risposta** | 135 su 157 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -142,7 +142,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Art. 37 V | calcolata |
     | Domeniche e festività | Art. 74; Allegato 11 | calcolata |
 
-??? note "Ferie, permessi e congedi: 35 clausole, 16 calcolate"
+??? note "Ferie, permessi e congedi: 35 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 34 XV | calcolata |
@@ -155,7 +155,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | Allegato 2 §6.1 | non ancora calcolata |
     | Ferie | Allegato 2 §6.2 | non cambia la busta paga |
     | Ferie | Allegato 2 §7 | non cambia la busta paga |
-    | Ferie | Art. 23 XIII | non ancora calcolata |
+    | Ferie | Art. 23 XIII | calcolata |
     | Ferie (4 clausole) | Art. 36 | calcolata |
     | Ferie | Art. 36 | non cambia la busta paga |
     | Ferie | Art. 43 V-VIII | non cambia la busta paga |
@@ -178,7 +178,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 42 II-III | calcolata |
     | Permessi retribuiti | Art. 44 | calcolata |
 
-??? note "Malattia e infortunio: 11 clausole, 6 calcolate"
+??? note "Malattia e infortunio: 11 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 22 XIV | non cambia la busta paga |
@@ -190,7 +190,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | Art. 24 Trattamento normativo II | calcolata |
     | Malattia | Art. 41 I | calcolata |
     | Malattia | Art. 41 II | calcolata |
-    | Malattia | Art. 41 Nota a verbale | non ancora calcolata |
+    | Malattia | Art. 41 Nota a verbale | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

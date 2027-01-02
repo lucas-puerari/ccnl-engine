@@ -3,7 +3,8 @@
 Art. 43 IX B.1, p. 119: "un'indennità pari all'80% della retribuzione per due
 mesi di congedo fruiti entro il sesto anno".  Level C, September 2026, on
 1,957.42 x 14 / 12 = 2,283.66: 685.10 from INPS (30%) and 1,141.83 from the
-company; 570.91 with 45 of the 60 days used.  Art. 35 F II, p. 95: two months
+company; with 45 of the 60 days used 2,283.6567 x 50% x 15/30 = 570.91.
+Art. 35 F II, p. 95: two months
 more for the victims of violence "pari al 50%": 978.71.  Art. 42 II, p. 115:
 150 hours of study in two years.
 
@@ -11,7 +12,8 @@ Art. 24, p. 70: an apprentice is paid for a third of the apprenticeship, 365
 days of 36 months: ill from 1 September 2025, August 2026 is paid, September
 is not.  Art. 22 XIII, p. 58: a fixed term for a fifth of the contract: of 306
 days, 61: ill from 1 July 2026, paid until 30 August, 25 of the 26 days of
-August, 1,833.09.
+August: minimo 1,381.56 x 25/26 = 1,328.42, contingenza 524.86 x 25/26 = 504.67,
+in all 1,833.09.
 """
 
 from __future__ import annotations

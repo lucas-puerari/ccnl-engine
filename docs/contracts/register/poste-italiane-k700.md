@@ -10,7 +10,7 @@
 | **Lavoratori** | 109.180 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 133 su 157 |
+| **Clausole con risposta** | 135 su 157 |
 
 [← Scheda del contratto](../poste-italiane-k700.md)
 
@@ -266,6 +266,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Category: levels A1 and A2 are quadri (art. 21). The agreement never says operai or impiegati: for levels F to B the caller states the category, and without it the engine takes its usual rate and gives a notice.
     
     Later agreements: taken in are the public, signed ones that change a pay amount of the national text. Left out are the yearly commercial plans (art. 70, confidential) and the agreements on the delivery network of 16 July 2024, 3 December 2024 and 20 March 2025, which add allowances of their own and a 39-hour week for couriers.
+    
+    Pension fund, limits: the agreement also covers companies of the group (p. 8), and some of their workers are in the ordinary INPS fund, not in the ex IPOST one (INPS msg. 3635/2019, note 2). The rates of this file are those of Poste Italiane S.p.A.: for a worker in the ordinary fund they can be wrong. The 0.40% of assistance counts the contingenza in the fixed pay: INPS circ. 35/2011 par. 3 does not name it, so at level C it may be 1.53 euro a month too much.
     
     EDR (elemento distintivo della retribuzione): art. 65 I puts it in the monthly base pay 'ove spettante', art. 63 keeps it 'in godimento' and not absorbed on a promotion, arts. 67-68 put it in the 13th and 14th and art. 78 in the TFR; no clause sets an amount or the cohort, which is that of the workers in service before the privatisation. The worker who holds it states it as IndividualElement(code='edr', monthly=<amount in godimento>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True); a worker without one has none. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input).
     

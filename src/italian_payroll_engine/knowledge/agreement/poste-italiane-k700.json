@@ -3463,7 +3463,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "1166df23d5302c954559d7bfbd1d436d023f94c1d10a63b4d29f6f0747f82f59",
+    "source_hash": "aea62ca203a533536ba880b8681629e499f4dbe915ded641480288b6ed823bf0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4431,7 +4431,7 @@
           },
           "per_day": true,
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": null,
           "service": "half_day",
           "provenance": {
             "status": "derived",
@@ -4447,7 +4447,7 @@
               "section": "Allegato 11; art. 74, Lavoro festivo",
               "quote": "A1 34,59 45,30 34,59 22,80"
             },
-            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING for the hours: art. 37 c. IV (p. 100) gives the rest from four hours on, and half a day of 7.2 or 6 hours is less; the text does not say that the monthly pay covers them, so they are due apart and the run gives a notice."
           },
           "levels": [
             "A1"
@@ -4724,7 +4724,7 @@
           },
           "per_day": true,
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": null,
           "service": "half_day",
           "provenance": {
             "status": "derived",
@@ -4740,7 +4740,7 @@
               "section": "Allegato 11; art. 74, Lavoro festivo",
               "quote": "A2 37,87 49,59 37,87 24,96"
             },
-            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING for the hours: art. 37 c. IV (p. 100) gives the rest from four hours on, and half a day of 7.2 or 6 hours is less; the text does not say that the monthly pay covers them, so they are due apart and the run gives a notice."
           },
           "levels": [
             "A2"
@@ -5017,7 +5017,7 @@
           },
           "per_day": true,
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": null,
           "service": "half_day",
           "provenance": {
             "status": "derived",
@@ -5033,7 +5033,7 @@
               "section": "Allegato 11; art. 74, Lavoro festivo",
               "quote": "B 43,99 57,61 43,99 28,99"
             },
-            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING for the hours: art. 37 c. IV (p. 100) gives the rest from four hours on, and half a day of 7.2 or 6 hours is less; the text does not say that the monthly pay covers them, so they are due apart and the run gives a notice."
           },
           "levels": [
             "B"
@@ -5310,7 +5310,7 @@
           },
           "per_day": true,
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": null,
           "service": "half_day",
           "provenance": {
             "status": "derived",
@@ -5326,7 +5326,7 @@
               "section": "Allegato 11; art. 74, Lavoro festivo",
               "quote": "C 45,08 59,03 45,08 29,71"
             },
-            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING for the hours: art. 37 c. IV (p. 100) gives the rest from four hours on, and half a day of 7.2 or 6 hours is less; the text does not say that the monthly pay covers them, so they are due apart and the run gives a notice."
           },
           "levels": [
             "C"
@@ -5603,7 +5603,7 @@
           },
           "per_day": true,
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": null,
           "service": "half_day",
           "provenance": {
             "status": "derived",
@@ -5619,7 +5619,7 @@
               "section": "Allegato 11; art. 74, Lavoro festivo",
               "quote": "D 46,71 61,17 46,71 30,79"
             },
-            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING for the hours: art. 37 c. IV (p. 100) gives the rest from four hours on, and half a day of 7.2 or 6 hours is less; the text does not say that the monthly pay covers them, so they are due apart and the run gives a notice."
           },
           "levels": [
             "D"
@@ -5896,7 +5896,7 @@
           },
           "per_day": true,
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": null,
           "service": "half_day",
           "provenance": {
             "status": "derived",
@@ -5912,7 +5912,7 @@
               "section": "Allegato 11; art. 74, Lavoro festivo",
               "quote": "E 50,92 66,68 50,92 33,56"
             },
-            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING for the hours: art. 37 c. IV (p. 100) gives the rest from four hours on, and half a day of 7.2 or 6 hours is less; the text does not say that the monthly pay covers them, so they are due apart and the run gives a notice."
           },
           "levels": [
             "E"
@@ -6189,7 +6189,7 @@
           },
           "per_day": true,
           "base": "minimo_e_contingenza",
-          "hours_paid_apart": false,
+          "hours_paid_apart": null,
           "service": "half_day",
           "provenance": {
             "status": "derived",
@@ -6205,7 +6205,7 @@
               "section": "Allegato 11; art. 74, Lavoro festivo",
               "quote": "F 54,99 72,01 54,99 36,24"
             },
-            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). The hours are not paid apart: from four hours on the worker has a whole day of rest (art. 37 c. IV, p. 100)."
+            "transformation": "Share of a 26th of minimo and contingenza, once for the day whatever its hours (art. 74: \"La misura giornaliera\"). Halved: work of at most half the hours of the day, two at least (art. 74 c. IV). DECLARED READING for the hours: art. 37 c. IV (p. 100) gives the rest from four hours on, and half a day of 7.2 or 6 hours is less; the text does not say that the monthly pay covers them, so they are due apart and the run gives a notice."
           },
           "levels": [
             "F"
@@ -6502,11 +6502,29 @@
             "transformation": "4 days of 7.2 hours, the 36 hours of the week over five days. DECLARED READING: in the year of hire and of exit they accrue by twelfths, like the ferie. Days not taken in the year take the place of the first days of ferie, which stay due."
           }
         }
-      ]
+      ],
+      "vertical_week_prorated": true,
+      "vertical_week_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "68",
+          "section": "Art. 23 c. XIII",
+          "quote": "proporzionato alle giornate lavorate nell’anno, se la riduzione della prestazione è"
+        },
+        "transformation": "Days of ferie by the days worked of the full-time week; whole for fewer hours on every day."
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
+      "excluded_treatment_days": true,
       "cumulation": {
         "window_years": 4,
         "qualifying_kinds": [
@@ -6569,7 +6587,7 @@
           "review_id": "2026-11-08-ai-poste-special-comporto",
           "effective_from": "2024-07-23"
         },
-        "transformation": "Art. 41 I retains 609 days and 502 full-pay days for ordinary episodes from 2025. Art. 41 II extends the rolling 48-month limit to 730 days and full fixed pay for a documented qualifying episode, including ordinary and special days in the same count. The special rule starts on entry of the 2024 agreement. The listed grave pathologies with current certification, certified L. 68/99 disability and certified related life-saving therapy are represented as documented qualifying condition kinds selected by this agreement, rather than a general serious-illness flag.",
+        "transformation": "Art. 41 I retains 609 days and 502 full-pay days for ordinary episodes from 2025. Art. 41 II extends the rolling 48-month limit to 730 days and full fixed pay for a documented qualifying episode, including ordinary and special days in the same count. The special rule starts on entry of the 2024 agreement. The listed grave pathologies with current certification, certified L. 68/99 disability and certified related life-saving therapy are represented as documented qualifying condition kinds selected by this agreement, rather than a general serious-illness flag. The days of care of a worker with a disability over 50%, at most thirty a year, are paid as sickness and do not count in the limits (note to art. 41, pp. 114-115): the caller states them in SicknessEpisode.excluded_comporto_days.",
         "note": "The stated amounts are retained, but the engine currently slides the 48-month window each day, not from the start of each new episode. Contract-duration fractions and qualifying care exclusions also remain open."
       }
     },

@@ -46,6 +46,7 @@ _SUNDAY = date(2026, 12, 13)
         ("C", _K.SUNDAY, _SUNDAY, "7.2", None, "22.37"),
         ("C", _K.SUNDAY, _SUNDAY, "3.6", "half_day", "11.18"),
         ("C", _K.REST_DAY, _SUNDAY, "6", None, "33.94"),
+        ("C", _K.REST_DAY, _SUNDAY, "3", "half_day", "16.97"),
         ("A1", _K.HOLIDAY, _HOLIDAY, "7.2", None, "34.53"),
         ("F", _K.HOLIDAY, _HOLIDAY, "7.2", None, "33.80"),
     ],
@@ -56,6 +57,7 @@ _SUNDAY = date(2026, 12, 13)
         "sunday",
         "sunday-half-day",
         "rest-day",
+        "rest-day-half",
         "level-a1",
         "level-f",
     ],
@@ -68,7 +70,12 @@ def test_the_premium_of_the_day(
     service: str | None,
     premium: str,
 ) -> None:
-    """Art. 74: one amount for the day, and the hours of a holiday apart."""
+    """Art. 74: one amount for the day, and the hours of a holiday apart.
+
+    On the weekly rest day a day of rest comes only "per almeno 4 ore" (art.
+    37 c. IV, p. 100): the three hours are due apart, a declared reading, and
+    the run says it does not post them.
+    """
     event = HolidayWorkEvent(day, hours=Decimal(hours), kind=kind, service=service)
     result = run(
         "regular",
@@ -79,7 +86,8 @@ def test_the_premium_of_the_day(
     )
     assert amount(result, "_evt0") == Decimal(premium)
     named = any(i.code == "supplement_hours_not_posted" for i in result.issues)
-    assert named is (kind is _K.HOLIDAY)
+    unrested = kind is _K.REST_DAY and service == "half_day"
+    assert named is (kind is _K.HOLIDAY or unrested)
 
 
 @pytest.mark.parametrize(

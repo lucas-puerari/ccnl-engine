@@ -148,11 +148,14 @@
         "section": "Art. 23 XIII"
       },
       "discriminant": "part_time_vertical",
-      "rule": "ccnl/poste-italiane-k700:annual_leave",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 23 c. XIII, p. 68: days \"proporzionato alle giornate lavorate nell’anno\" for a vertical part-time. Not run: the caller can state the reduced days meanwhile. No money in the month."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.leave_rules.vertical_week_prorated",
+      "calculation": "src/italian_payroll_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_part_time_worker[horizontal]",
+        "tests/knowledge/italian_payroll_engine/leave/test_poste_leave_text.py::test_the_days_of_a_part_time_worker[vertical]"
+      ],
+      "remediation": "The caller states the days worked in the week (Employment.work_pattern)."
     },
     {
       "id": "annual_leave_post_2003_five_ten_years",
@@ -1795,11 +1798,14 @@
         "section": "Art. 41 Nota a verbale"
       },
       "discriminant": "disabled_treatment_thirty_days",
-      "rule": "ccnl/poste-italiane-k700:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 41, note, p. 115: 30 days a year of care paid as sickness and left out of the limits. Not run: the caller can leave the days out of the absences, so the pay stays whole."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.excluded_treatment_days",
+      "calculation": "src/italian_payroll_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_a_month_of_care_is_paid_as_sickness",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_limits_text.py::test_days_of_care_are_out_of_the_limit[thirty-days]"
+      ],
+      "remediation": "The caller states the days of care, at most thirty a year, in SicknessEpisode.excluded_comporto_days."
     },
     {
       "id": "sickness_fixed_term_one_fifth",
@@ -1853,7 +1859,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 23 c. XIII, p. 68: the limits follow the days agreed of a vertical part-time, with no formula. Not run; it touches only who passes 502 days."
+      "remediation": "Art. 23 c. XIII, p. 68: the limits follow the days agreed of a vertical part-time. The engine scales the limits of one illness and of a window in days (vertical_window_proportional), not the 609 and 502 days in 48 months used here: it needs the same scale there. At level C and 50% the run pays 978.71 euro a month from day 252 to day 502 in place of nothing, if the scale is the percentage."
     },
     {
       "id": "sickness_special_730_full_pay",

@@ -18,6 +18,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.inputs import WeeklyHours, WorkPattern
 from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("poste-italiane-k700")
@@ -76,3 +77,27 @@ def test_the_abolished_holidays(week_days: int, hours: str) -> None:
     """Art. 37 c. IX: four days of 7.2 or of 6 hours."""
     accrued = _accrued(date(2015, 1, 1), week_days, 12)
     assert accrued["ex_festivita"] == Decimal(hours)
+
+
+@pytest.mark.parametrize(
+    ("day_hours", "worked", "days"),
+    [("7.2", 3, "13.998"), ("3.6", 5, "23.33")],
+    ids=["vertical", "horizontal"],
+)
+def test_the_days_of_a_part_time_worker(day_hours: str, worked: int, days: str) -> None:
+    """Art. 23 c. XIII, p. 68: three days of five, 23.33 x 3 / 5; else whole."""
+    hours = (Decimal(day_hours),) * worked + (Decimal(0),) * (7 - worked)
+    result = run(
+        "regular",
+        9,
+        hired=date(2025, 1, 1),
+        ccnl="poste-italiane-k700",
+        employment={
+            "level_code": "C",
+            "weekly_hours": WeeklyHours(sum(hours, Decimal(0))),
+            "full_time_weekly_hours": WeeklyHours(Decimal(36)),
+            "work_pattern": WorkPattern(weekday_hours=hours),
+        },
+    )
+    accrued = {b.bucket.value: b.accrued_twelfths for b in result.leave_balances}
+    assert accrued["ferie"] == Decimal(days)
