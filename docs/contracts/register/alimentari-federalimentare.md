@@ -42,7 +42,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 304 verified / 63 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 304 verified / 155 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -266,6 +266,16 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 | Livello | Descrizione | Minimo al mese | Dal |
 |---|---|---:|:---:|
+| `OL1` | Olio e margarina, livello 1 (parametro 217) | € 2,674.68 | 2027-01-01 |
+| `OL2` | Olio e margarina, livello 2 (parametro 202) | € 2,490.42 | 2027-01-01 |
+| `OL3` | Olio e margarina, livello 3 (parametro 182) | € 2,243.12 | 2027-01-01 |
+| `OL4` | Olio e margarina, livello 4 (parametro 161) | € 1,981.34 | 2027-01-01 |
+| `OL5` | Olio e margarina, livello 5 (parametro 147) | € 1,811.90 | 2027-01-01 |
+| `OL6` | Olio e margarina, livello 6 (parametro 136) | € 1,673.87 | 2027-01-01 |
+| `OL7` | Olio e margarina, livello 7 (parametro 124) | € 1,527.76 | 2027-01-01 |
+| `OL8` | Olio e margarina, livello 8 (parametro 117) | € 1,442.16 | 2027-01-01 |
+| `OL9` | Olio e margarina, livello 9 (parametro 110) | € 1,355.76 | 2027-01-01 |
+| `OL10` | Olio e margarina, livello 10 (parametro 100) | € 1,231.73 | 2027-01-01 |
 | `1S` | 1S level — senior managers and executives (under L. 190/1985 for workers classified as Quadri) | € 2,836.32 | 2027-01-01 |
 | `1` | 1st level — managers with significant managerial and directional responsibilities | € 2,466.34 | 2027-01-01 |
 | `2` | 2nd level — intermediate managers and workers with coordination responsibilities | € 2,034.77 | 2027-01-01 |

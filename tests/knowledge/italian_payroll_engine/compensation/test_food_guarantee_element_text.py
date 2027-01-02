@@ -34,6 +34,7 @@ def _elements(ccnl: str) -> dict[str, Allowance]:
     return {
         "1S" if level.code == "1A" else level.code: allowance
         for level in load_ccnl(ccnl).levels
+        if not level.subsectors
         for allowance in level.fixed_allowances
         if allowance.code == "MANCATA_CONTRATTAZIONE"
     }

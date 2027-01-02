@@ -30,6 +30,7 @@ def _allowance(code: str, on: date) -> dict[str, Decimal]:
             a for a in level.fixed_allowances if a.code == code
         ).monthly.value_at(on)
         for level in _C.levels
+        if not level.subsectors
     }
 
 
@@ -51,7 +52,9 @@ def _allowance(code: str, on: date) -> dict[str, Decimal]:
 def test_the_minimum_table(on: date, minima: str) -> None:
     """Art. 51 lettera A: the new minima from January 2026 and January 2027."""
     assert {
-        level.code: level.base_salary.value_at(on) for level in _C.levels
+        level.code: level.base_salary.value_at(on)
+        for level in _C.levels
+        if not level.subsectors
     } == _table(minima)
 
 

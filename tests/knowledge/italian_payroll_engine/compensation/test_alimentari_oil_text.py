@@ -1,0 +1,248 @@
+"""The oil and margarine industry of the Alimentari: ten levels of its own.
+
+"Disposizioni specifiche per gli addetti all'industria olearia e margariniera"
+of the CCNL of 1 March 2024 (sha256
+11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c, PDF pages)
+and the tables of Allegato 52, read on the image of pp. 453 and 455.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import (
+    OvertimeEvent,
+    OvertimeKind,
+    ShiftKind,
+    ShiftWorkEvent,
+)
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    Permanent,
+    WorkerCategory,
+)
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.types import WorkEvent
+    from italian_payroll_engine.period.results import PeriodResult
+
+_ID = "alimentari-federalimentare"
+_OIL = "olio_margarina"
+_O, _I, _Q = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO
+_DAY = date(2026, 3, 11)
+
+#: Level: the minimi from 1/9/24, 1/1/25, 1/1/26 and 1/1/27, the IAR from
+#: 1/12/23 and 1/9/27 (Allegato 52, all. 1, p. 453), the element of Art. 51 bis
+#: to 2026 and from 2027 (all. 3, p. 455), the contingenza (Art. 52, p. 121) and
+#: the seniority step (p. 280).
+_TABLE = {
+    "OL1": "2424.65 2519.00 2613.35 2674.68 141.53 158.83 47.17 70.76 535.00 32.12",
+    "OL2": "2257.67 2345.50 2433.33 2490.42 131.74 147.84 43.91 65.87 532.82 29.81",
+    "OL3": "2033.43 2112.56 2191.69 2243.12 118.70 133.21 39.57 59.35 528.65 26.64",
+    "OL4": "1795.84 1865.84 1935.84 1981.34 105.00 117.83 35.00 52.50 524.32 22.72",
+    "OL5": "1642.54 1706.45 1770.36 1811.90 95.87 107.59 31.96 47.94 521.62 21.96",
+    "OL6": "1517.18 1576.31 1635.44 1673.87 88.69 99.53 29.57 44.35 519.47 21.15",
+    "OL7": "1384.90 1438.81 1492.72 1527.76 80.87 90.75 26.96 40.44 517.21 19.18",
+    "OL8": "1307.36 1358.23 1409.10 1442.16 76.30 85.63 25.43 38.15 516.00 18.80",
+    "OL9": "1229.01 1276.84 1324.67 1355.76 71.74 80.51 23.91 35.87 515.15 18.05",
+    "OL10": "1116.51 1159.99 1203.47 1231.73 65.21 73.18 21.74 32.61 513.13 15.68",
+}
+
+
+def _run(
+    *events: WorkEvent,
+    level: str = "OL7",
+    category: WorkerCategory = _O,
+    month: int = 3,
+    subsector: str = _OIL,
+    contract: Permanent | Apprentice | None = None,
+) -> PeriodResult:
+    return commercio_run(
+        *events,
+        run=PayrollRun.regular(2026, month),
+        payment_date=date(2026, month, 27),
+        ccnl_id=_ID,
+        level_code=level,
+        category=category,
+        contract_type=contract or Permanent(),
+        employer=EmployerProfile(
+            headcount=Headcount(50), subsector=subsector, second_level_premium=True
+        ),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize("code", _TABLE)
+def test_the_printed_amounts(code: str) -> None:
+    """Pp. 121, 280, 453 and 455, cell by cell."""
+    ccnl = load_ccnl(_ID)
+    (level,) = (lv for lv in ccnl.levels if lv.code == code)
+    monthly = {a.code: a.monthly for a in level.fixed_allowances}
+    series = [
+        level.base_salary,
+        monthly["IAR"],
+        monthly["MANCATA_CONTRATTAZIONE"],
+        monthly["CONTINGENZA"],
+        ccnl.parameters.seniority_increments_by_subsector[_OIL].amount_by_level[code],
+    ]
+    assert " ".join(str(p.value) for s in series for p in s.periods) == _TABLE[code]
+    assert [str(p.valid_from) for p in level.base_salary.periods] == [
+        "2024-09-01",
+        "2025-01-01",
+        "2026-01-01",
+        "2027-01-01",
+    ]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("level", "category", "gross"),
+    [("OL7", _O, "2101.13"), ("OL1", _Q, "3442.21"), ("OL2", _Q, "3230.72")],
+)
+def test_a_month_of_2026(level: str, category: WorkerCategory, gross: str) -> None:
+    """Minimo, contingenza, EDR and IAR, and the element of the quadri (p. 277).
+
+    OL7 1492.72 + 517.21 + 10.33 + 80.87 = 2101.13; OL1 2613.35 + 535.00 +
+    10.33 + 141.53 + 142.00 = 3442.21; OL2 2433.33 + 532.82 + 10.33 + 131.74 +
+    122.50 = 3230.72.
+    """
+    assert _run(level=level, category=category).period_gross == Decimal(gross)
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(("level", "subsector"), [("3", _OIL), ("OL7", "carni")])
+def test_the_two_scales_do_not_mix(level: str, subsector: str) -> None:
+    """P. 249: the oil section replaces Art. 26 with "un'unica scala" of its own."""
+    with pytest.raises(InvalidInputError, match="sub-sector"):
+        _run(level=level, subsector=subsector)
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("event", "amount"),
+    [
+        pytest.param(
+            OvertimeEvent(_DAY, hours=Decimal(8), kind=OvertimeKind.WEEKDAY),
+            "110.26",
+            id="to-the-48th-hour-20",
+        ),
+        pytest.param(
+            OvertimeEvent(_DAY, hours=Decimal(8), kind=OvertimeKind.NIGHT),
+            "119.45",
+            id="night-operai-30",
+        ),
+        pytest.param(
+            ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.DAY),
+            "3.68",
+            id="day-shift-4",
+        ),
+        pytest.param(
+            ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT),
+            "31.24",
+            id="night-shift-34",
+        ),
+    ],
+)
+def test_the_hours_over_the_divisor_175(event: WorkEvent, amount: str) -> None:
+    """Pp. 269-270 and 276: (1492.72 + 517.21) / 175 = 11.48531, 91.8825 for 8 h."""
+    assert [i.amount for i in _run(event).pay_items if i.item_id.endswith("_evt0")] == [
+        Decimal(amount)
+    ]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(("category", "night"), [(_O, "0.30"), (_I, "0.50")])
+def test_the_printed_rates(category: WorkerCategory, night: str) -> None:
+    """Punto 9, pp. 269-270: the greater premium absorbs the smaller one."""
+    ccnl, unknown = with_subsector(load_ccnl(_ID), _OIL, category)
+    assert not unknown
+    assert ccnl.work_rules is not None
+    supplements = ccnl.work_rules.time_supplements
+    assert supplements is not None
+    assert {
+        (str(k), str(b.hour_threshold_per_week)): str(b.rate.periods[-1].value)
+        for b in supplements.overtime_bands
+        for k in b.applies_to_kinds
+    } == {
+        ("weekday", "None"): "0.20",
+        ("weekday", "48"): "0.25",
+        ("weekday", "49"): "0.35",
+        ("night", "None"): night,
+        ("night", "48"): "0.60",
+        ("night", "49"): "0.75",
+        ("holiday", "None"): "0.50",
+        ("holiday", "48"): "0.70",
+    }
+    assert {
+        b.work.value: str(b.rate.periods[-1].value)
+        for b in supplements.supplement_bands
+    } == {
+        "holiday": "0.50",
+        "night": night,
+        "day_shift": "0.04",
+        "night_shift": "0.34",
+        "sunday": "0.30",
+    }
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_a_holiday_on_a_sunday_is_a_twenty_fifth() -> None:
+    """Pp. 272 and 276: 2 x (1492.72 + 517.21) / 25 = 160.79 on 1 November 2026."""
+    assert [
+        i.amount
+        for i in _run(month=11).pay_items
+        if i.item_id.startswith("sunday_holiday")
+    ] == [Decimal("160.79")]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_the_notice_table() -> None:
+    """P. 286: days by level under 3 years, 3 to 7 and over 7; half on resignation."""
+    ccnl, _ = with_subsector(load_ccnl(_ID), _OIL, _I)
+    assert ccnl.work_rules is not None
+    notice = ccnl.work_rules.notice
+    assert notice is not None
+    found: dict[tuple[str, str], list[int | None]] = {}
+    for band in notice.bands:
+        if _I in band.categories:
+            for level in band.levels:
+                for cause in band.causes:
+                    found.setdefault((level, str(cause)), []).append(band.days)
+    table = (
+        dict.fromkeys(("OL1", "OL2", "OL3"), ((90, 120, 150), (45, 60, 75)))
+        | dict.fromkeys(("OL4", "OL5"), ((40, 60, 90), (20, 30, 45)))
+        | {"OL6": ((30, 45, 60), (15, 22, 30))}
+        | dict.fromkeys(("OL7", "OL8", "OL9", "OL10"), ((20, 40, 50), (10, 20, 25)))
+    )
+    for code, (dismissal, resignation) in table.items():
+        assert tuple(found[code, "dismissal"]) == dismissal, code
+        assert tuple(found[code, "resignation"]) == resignation, code
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("months", "gross"),
+    [(2, "1921.89"), (6, "2011.73"), (20, "2101.13")],
+    ids=["first-period-ol9", "second-period-ol8", "third-period-ol7"],
+)
+def test_an_apprentice_climbs_to_level_7(months: int, gross: str) -> None:
+    """P. 246: level 7, periods of 6, 14 and 16 months; Art. 21, p. 52: the levels.
+
+    OL9 1324.67 + 515.15 + 10.33 + 71.74 = 1921.89; OL8 1409.10 + 516.00 +
+    10.33 + 76.30 = 2011.73; OL7 2101.13.
+    """
+    apprentice = Apprentice(
+        months, training_ends_on=date(2028, 12, 31), hired_on_unemployment_benefit=False
+    )
+    assert _run(contract=apprentice).period_gross == Decimal(gross)

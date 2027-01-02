@@ -68,23 +68,34 @@ def test_general_food_passage_after_one_and_a_half_months() -> None:
 
 
 @pytest.mark.parametrize(
-    ("role", "start", "amount"),
+    ("role", "levels", "start", "amount"),
     [
-        ("sugar_industry", 1, "125.90"),
-        ("oil_industry", 1, "39.08"),
-        ("oil_industry", 12, "0.00"),
+        ("sugar_industry", ("6", "5"), 1, "125.90"),
+        ("oil_industry", ("OL8", "OL7"), 1, "26.99"),
+        ("oil_industry", ("OL8", "OL7"), 12, "0.00"),
     ],
     ids=["sugar-from-day-one", "oil-from-day-21", "oil-wait"],
 )
-def test_section_replacement_pay(role: str, start: int, amount: str) -> None:
-    """The sugar fixed production gap is EUR 33.90 minus EUR 30.81, over 122.81."""
+def test_section_replacement_pay(
+    role: str, levels: tuple[str, str], start: int, amount: str
+) -> None:
+    """The sugar fixed production gap is EUR 33.90 minus EUR 30.81, over 122.81.
+
+    Oil, pp. 249 and 262, its own levels 8 and 7: 1492.72 + 517.21 - 1409.10 -
+    516.00 = 84.83 from day 21 of the replacement, 7 of 22 working days: 26.99.
+    """
     result = commercio_run(
         ccnl_id="alimentari-federalimentare",
-        level_code="6",
+        level_code=levels[0],
+        employer=EmployerProfile(
+            headcount=Headcount(50),
+            subsector="saccarifero" if role == "sugar_industry" else "olio_margarina",
+            second_level_premium=True,
+        ),
         roles=frozenset({role}),
         category=WorkerCategory.OPERAIO,
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
-        higher_duties=(HigherDuties("5", date(2026, 3, start), None, True),),
+        higher_duties=(HigherDuties(levels[1], date(2026, 3, start), None, True),),
     )
     assert sum(
         i.amount for i in result.pay_items if "HIGHER_DUTIES" in i.item_id

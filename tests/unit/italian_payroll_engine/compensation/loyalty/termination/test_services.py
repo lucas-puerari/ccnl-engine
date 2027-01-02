@@ -134,10 +134,19 @@ class _HourlyAwardTable(BundledKnowledgeRepository):
                 ),
             )
         )
+        assert contract.work_rules is not None
+        sectors = {
+            code: rules.model_copy(update={"hourly_divisor_by_category": {}})
+            for code, rules in contract.work_rules.subsector_rules.items()
+        }
         return contract.model_copy(
             update={
                 "parameters": contract.parameters.model_copy(
                     update={"hourly_divisor": divisor}
+                ),
+                # The 174 of the sugar industry would stand for the missing one.
+                "work_rules": contract.work_rules.model_copy(
+                    update={"subsector_rules": sectors}
                 ),
             }
         )

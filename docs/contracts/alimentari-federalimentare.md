@@ -17,6 +17,16 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Aumento dal 1° gennaio 2027 | Contingenza ed EDR | Minimo più contingenza ed EDR dal 1° gennaio 2026 | Errore? |
 |---|---:|---:|---:|---:|---:|---|
+| **OL1** | 2.613,35 € | 2.674,68 € | +61,33 € | 545,33 € | 3.158,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL1&shown=2613.35+from+2026-01-01%3B+2674.68+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OL2** | 2.433,33 € | 2.490,42 € | +57,09 € | 543,15 € | 2.976,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL2&shown=2433.33+from+2026-01-01%3B+2490.42+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OL3** | 2.191,69 € | 2.243,12 € | +51,43 € | 538,98 € | 2.730,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL3&shown=2191.69+from+2026-01-01%3B+2243.12+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OL4** | 1.935,84 € | 1.981,34 € | +45,50 € | 534,65 € | 2.470,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL4&shown=1935.84+from+2026-01-01%3B+1981.34+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OL5** | 1.770,36 € | 1.811,90 € | +41,54 € | 531,95 € | 2.302,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL5&shown=1770.36+from+2026-01-01%3B+1811.90+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OL6** | 1.635,44 € | 1.673,87 € | +38,43 € | 529,80 € | 2.165,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL6&shown=1635.44+from+2026-01-01%3B+1673.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OL7** | 1.492,72 € | 1.527,76 € | +35,04 € | 527,54 € | 2.020,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL7&shown=1492.72+from+2026-01-01%3B+1527.76+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OL8** | 1.409,10 € | 1.442,16 € | +33,06 € | 526,33 € | 1.935,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL8&shown=1409.10+from+2026-01-01%3B+1442.16+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OL9** | 1.324,67 € | 1.355,76 € | +31,09 € | 525,48 € | 1.850,15 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL9&shown=1324.67+from+2026-01-01%3B+1355.76+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
+| **OL10** | 1.203,47 € | 1.231,73 € | +28,26 € | 523,46 € | 1.726,93 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=OL10&shown=1203.47+from+2026-01-01%3B+1231.73+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **1S** | 2.770,85 € | 2.836,32 € | +65,47 € | 556,05 € | 3.326,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=1S&shown=2770.85+from+2026-01-01%3B+2836.32+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 2.409,40 € | 2.466,34 € | +56,94 € | 549,03 € | 2.958,43 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=1&shown=2409.40+from+2026-01-01%3B+2466.34+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **2** | 1.987,80 € | 2.034,77 € | +46,97 € | 540,84 € | 2.528,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=2&shown=1987.80+from+2026-01-01%3B+2034.77+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
@@ -391,11 +401,45 @@ La data di scadenza non è nei dati di questa pagina.
         | 0 | 6 | un livello sotto |
         | 6 | fine | come il livello finale |
 
+    ??? note "Per il livello OL3: olio"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
+
+    ??? note "Per i livelli OL4, OL5, OL6: olio"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 22 | un livello sotto |
+        | 22 | fine | come il livello finale |
+
+    ??? note "Per il livello OL7: olio"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 2 livelli sotto |
+        | 6 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
+
+    ??? note "Per il livello OL8: olio"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 2 livelli sotto |
+        | 6 | 18 | un livello sotto |
+        | 18 | fine | come il livello finale |
+
+    ??? note "Per il livello OL9: olio"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | un livello sotto |
+        | 6 | fine | come il livello finale |
+
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 173.
 
 ??? note "Da dove vengono i minimi"
-    **Fonte dei minimi:** [CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf), p. 116.
+    **Fonte dei minimi:** [CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf), p. 453.
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/alimentari-federalimentare.md): fonti, controlli e limiti.
