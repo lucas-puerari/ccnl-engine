@@ -1139,7 +1139,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/igiene-ambientale-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "4d8fe9968e866cc950e50920a0aea7f08d53ae905d70acc430ccbd06d2f0d6ad",
+      "source_hash": "ff666cab920d10cc299e2399931514aca0449572bbc10ca102b9a8d0c88adee8",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/igiene-ambientale-utilitalia.json.gz"
@@ -3738,7 +3738,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "260e6dc8d23d3ca02dc7ec612a8f62ab77a4fa6f6813997cb44052067d08b09f",
+      "source_hash": "4eaa99ab81fd41be1c8a180f290022765f08682da4fc6556c3b396fe2daff291",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/igiene-ambientale-utilitalia.json.gz",

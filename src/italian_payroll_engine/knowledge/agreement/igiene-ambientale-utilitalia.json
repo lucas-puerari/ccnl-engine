@@ -1384,6 +1384,127 @@
         },
         "termination_ratei": true
       }
+    ],
+    "una_tantum": [
+      {
+        "code": "UT_2025",
+        "covers_from": "2025-01-01",
+        "covers_until": "2025-06-30",
+        "month_min_days": 15,
+        "in_service_on": "2025-12-09",
+        "paid_on_exit": true,
+        "period_reductions": true,
+        "installments": [
+          {
+            "paid_in": "2026-03-01",
+            "amounts": {
+              "Q": "88.41",
+              "A1": "78.68",
+              "A2s": "70.89",
+              "A2": "67.41",
+              "B1s": "64.13",
+              "B1": "61.18",
+              "B2s": "58.16",
+              "B2": "55.69",
+              "C1s": "53.27",
+              "C1": "51.65",
+              "C2s": "50.00",
+              "C2": "47.67",
+              "D1s": "47.48",
+              "D1": "42.71",
+              "D2s": "38.44",
+              "D2": "33.97"
+            }
+          },
+          {
+            "paid_in": "2026-06-01",
+            "amounts": {
+              "Q": "88.41",
+              "A1": "78.68",
+              "A2s": "70.89",
+              "A2": "67.41",
+              "B1s": "64.13",
+              "B1": "61.18",
+              "B2s": "58.16",
+              "B2": "55.69",
+              "C1s": "53.27",
+              "C1": "51.65",
+              "C2s": "50.00",
+              "C2": "47.67",
+              "D1s": "47.48",
+              "D1": "42.71",
+              "D2s": "38.44",
+              "D2": "33.97"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "95",
+            "section": "Ipotesi 9 dicembre 2025, d. Copertura periodo 1º gennaio - 30 giugno 2025",
+            "quote": "Ai lavoratori in servizio alla data di sottoscrizione del presente accordo e alle date di erogazione delle tranches previste viene riconosciuto un importo una tantum pari a 100,00 euro lordi sul parametro medio 130,07 a titolo di copertura integrale del periodo 1º gennaio-30 giugno 2025, da corrispondersi in due tranches di pari importo, rispettivamente con la retribuzione del mese di marzo e del mese di giugno 2026"
+          },
+          "transformation": "Amounts of each level: Utilitalia circular 2661/L of 26 January 2026, p. 11, on the scale in force on 30 June 2025."
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "95",
+              "section": "Ipotesi 9 dicembre 2025, punto 1 lett. d",
+              "quote": "L'importo viene corrisposto ai lavoratori aventi diritto in misura proporzionale ai mesi di servizio prestati nel periodo 1º gennaio-30 giugno 2025; a tal fine le frazioni di mese pari o superiori a 15 giorni sono computate come mese intero, trascurandosi quelle inferiori."
+            },
+            "transformation": "Sixths of the amount, a month counted from 15 days of service."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "95",
+              "section": "Ipotesi 9 dicembre 2025, punto 1 lett. d",
+              "quote": "Il compenso spettante ai termini dei precedenti commi è proporzionalmente ridotto al personale con contratto di lavoro a tempo parziale, in relazione alla ridotta prestazione lavorativa."
+            },
+            "transformation": "The share of the weekly hours."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "95",
+              "section": "Ipotesi 9 dicembre 2025, punto 1 lett. d",
+              "quote": "a titolo di copertura integrale del periodo 1º gennaio-30 giugno 2025"
+            },
+            "transformation": "Arrears of the months it covers; the same clause keeps it out of every contractual and legal institute, the TFR included."
+          }
+        }
+      }
     ]
   },
   "apprenticeship": [
@@ -6214,7 +6335,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "source_hash": "4d8fe9968e866cc950e50920a0aea7f08d53ae905d70acc430ccbd06d2f0d6ad",
+    "source_hash": "ff666cab920d10cc299e2399931514aca0449572bbc10ca102b9a8d0c88adee8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6689,32 +6810,22 @@
               }
             ]
           },
-          "hours_paid_apart": true,
+          "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ads-2018-06-collazione-ccnl-dei-servizi-ambientali-10-07-2016-18-giugno-2018-pdf",
-                "title": "Collazione CCNL dei Servizi Ambientali 10.07.2016 18 giugno 2018 ",
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
                 "kind": "associazione",
-                "url": "https://www.fpcgil.it/wp-content/uploads/2018/06/Collazione-CCNL-dei-Servizi-Ambientali-10.07.2016-18-giugno-2018_.pdf",
-                "sha256": "48540f87ea427da477cdde39e0df86f074d30339378c9a79b3ee1d5c6372dcad"
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "page": "79",
-              "section": "Art. 25, comma 4",
-              "quote": "Fatto salvo quanto previsto ai sensi del precedente comma 2, qualora i dipendenti siano chiamati in servizio nel prestabilito giorno di riposo settimanale ovvero nel settimo giorno di lavoro consecutivo, gli stessi hanno diritto a recuperare detto riposo, di norma, entro i 3 giorni successivi nonché al pagamento della maggiorazione di lavoro straordinario festivo per le ore effettivamente lavorate."
+              "page": "89",
+              "section": "Art. 25 c. 6",
+              "quote": "6. Fatto salvo quanto previsto ai sensi del precedente comma 2, qualora i dipendenti siano chiamati in servizio nel prestabilito giorno di riposo settimanale, gli stessi hanno diritto a recuperare detto riposo, di norma, entro i 3 giorni successivi nonché al pagamento della maggiorazione di lavoro straordinario festivo per le ore effettivamente lavorate."
             },
-            "transformation": "Prestazione nel prestabilito giorno di riposo, con recupero del riposo: maggiorazione di straordinario festivo (65%), non 50% festivo ordinario.",
-            "extraction": {
-              "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2016-07-10",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-igiene-ambientale-utilitalia-time-supplements"
-            }
+            "transformation": "65% (art. 19 c. 3 lett. b) on the hours worked, the percentage alone: the clause gives the rest back within three days and adds 'la maggiorazione', so the hours are not paid a second time."
           }
         },
         {
@@ -7229,18 +7340,63 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-igiene-ambientale-2023",
-            "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
           },
-          "section": "Art. ferie — 22 giorni lavorativi (settimana su 5 giorni)"
+          "page": "87",
+          "section": "Art. 23 c. 3",
+          "quote": "3. Per i lavoratori che effettuano l'orario settimanale su cinque giorni, il periodo di ferie annuale sarà pari a 22 giorni lavorativi."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-03-01"
+        "transformation": ""
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "26",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "26"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "87",
+              "section": "Art. 23 c. 2",
+              "quote": "2. Per i lavoratori che effettuano l'orario settimanale su sei giorni, per ogni anno civile il periodo di ferie sarà pari a 26 giorni lavorativi."
+            },
+            "transformation": ""
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "half_or_more",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "87",
+            "section": "Art. 23 c. 8",
+            "quote": "8. In caso di inizio o cessazione del rapporto di lavoro nel corso dell'anno il lavoratore ha diritto alle ferie in proporzione ai mesi di servizio prestati. Le frazioni di mese non superiori ai quindici giorni di calendario non saranno calcolate, mentre saranno considerate come mese intero se uguali o superiori."
+          },
+          "transformation": "DECLARED READING: a fraction of exactly fifteen days is named by both halves of the sentence ('non superiori ai quindici' and 'uguali o superiori'); it counts as a whole month, the reading in favour of the worker."
         }
       }
     },
@@ -7457,7 +7613,7 @@
           "section": "art. 20, comma 4 (con commi 1, 5–6)",
           "quote": "4. Qualora una delle festività non domenicali, di cui al comma 1 del presente articolo cada di domenica, è dovuto a ciascun lavoratore, il cui riposo settimanale cada normalmente di domenica, in aggiunta al normale trattamento economico, un importo pari ad una giornata di retribuzione globale."
         },
-        "transformation": "Il comma 4 paga le festività non domenicali del comma 1 quando cadono di domenica: codici 01-01, 01-06, 04-25, 05-01, 06-02, easter_monday, 08-15, 11-01, 12-08, 12-25, 12-26 e patron (elenco ai PDF pp. 82–83). Il comma 5 estende il trattamento alla coincidenza con il riposo settimanale dei lavoratori dell'art. 25, comma 3; il comma 6 paga autonomamente easter. L'art. 21 non prevede la quota domenicale per 11-04. La giornata di retribuzione globale non specifica un divisore.",
+        "transformation": "Il comma 4 paga le festività non domenicali del comma 1 quando cadono di domenica: codici 01-01, 01-06, 04-25, 05-01, 06-02, easter_monday, 08-15, 11-01, 12-08, 12-25, 12-26 e patron (elenco ai PDF pp. 82–83). Il comma 5 estende il trattamento alla coincidenza con il riposo settimanale dei lavoratori dell'art. 25, comma 3; il comma 6 paga autonomamente easter. L'art. 21 non prevede la quota domenicale per 11-04. La giornata di retribuzione globale non specifica un divisore. La festività del 4 ottobre si aggiunge dal 2026 (L. 151/2025; art. 20, comma 3: 'eventuali modificazioni che siano disposte per Legge'). L'indennità integrativa di 50 euro resta fuori dalla quota: art. 27 (p. 92), 'computabile unicamente nel trattamento di malattia e infortunio'.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -7465,12 +7621,23 @@
           "effective_from": "2025-12-09",
           "verification_status": "unverified"
         }
-      }
+      },
+      "added_from": [
+        {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        }
+      ],
+      "excluded": [
+        "INDEMN_INT"
+      ]
     },
     "travel_allowance": {
       "daily_share": {
         "rate": "0.50",
-        "base": "pay",
+        "base": "normal",
         "divisor": "26",
         "partial_from_hours": "12",
         "partial_rate": "0.50"
@@ -7478,30 +7645,20 @@
       "outside_municipality_only": true,
       "tfr_base": "none",
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "igiene-ambientale-utilitalia-travel-source",
-            "title": "https://www.fpcgil.it/wp-content/uploads/2018/06/Collazione-CCNL-dei-Servizi-Ambientali-10.07.2016-18-giugno-2018_.pdf",
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
             "kind": "associazione",
-            "url": "https://www.fpcgil.it/wp-content/uploads/2018/06/Collazione-CCNL-dei-Servizi-Ambientali-10.07.2016-18-giugno-2018_.pdf",
-            "sha256": "48540f87ea427da477cdde39e0df86f074d30339378c9a79b3ee1d5c6372dcad"
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
           },
-          "page": "88",
-          "section": "Art. 32, lett. C), comma 4 lett. b)",
-          "quote": "in aggiunta a quanto previsto dal precedente comma 3, spetta al dipendente, oltre al rimborso delle spese effettivamente sostenute per il vitto e l’alloggio, nei limiti della normalità, un’indennità giornaliera pari al 50% della retribuzione individuale."
+          "page": "108",
+          "section": "Art. 33 c. 4 lett. b",
+          "quote": "b) trasferta di durata superiore alle 12 ore e fino a 24 ore: - in aggiunta a quanto previsto dal precedente comma 3, spetta al dipendente, oltre al rimborso delle spese effettivamente sostenute per il vitto e l'alloggio, nei limiti della normalità, un'indennità giornaliera pari al 50% della retribuzione individuale."
         },
-        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
-        "extraction": {
-          "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
-          "effective_from": "2026-02-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-05-ai-igiene-ambientale-utilitalia-travel"
-        }
+        "transformation": "Half of 1/26 of the retribuzione individuale (art. 27 c. 3: base, steps, merit, ad personam), without the EDR and the 50 euro of the integrative allowance. It enters no TFR base: art. 71 cc. 2-3 (p. 177) lists the elements and does not name it."
       }
     },
     "notice": {

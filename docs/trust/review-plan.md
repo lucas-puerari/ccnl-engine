@@ -8,7 +8,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 752 | 3004 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 570 | 423 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1285 | 4856 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 358 485 | 0 | 1287 | 4855 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
@@ -99,7 +99,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 | [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 161 320 | 🤖 AI | 0 | 0 | 137 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | 🤖 AI | 0 | 1 | 297 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | 📝 Bozza | 0 | 39 | 30 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | 📝 Bozza | 0 | 56 | 125 | aggregatore | nessuno | nessuno |
+| [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | 📝 Bozza | 0 | 58 | 124 | aggregatore | nessuno | nessuno |
 | [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | 📝 Bozza | 0 | 99 | 36 | aggregatore | nessuno | nessuno |
 | [`autoferrotranvieri-internavigatori`](../contracts/autoferrotranvieri-internavigatori.md) | 111 699 | 📝 Bozza | 0 | 138 | 115 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`poste-italiane-k700`](../contracts/poste-italiane-k700.md) | 109 180 | 📝 Bozza | 0 | 49 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |

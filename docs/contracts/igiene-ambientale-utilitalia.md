@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 50 su 526 |
+| **Clausole con risposta** | 68 su 526 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -71,7 +71,9 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi pi
 
 22 giorni di ferie all'anno, a tempo pieno.
 
-In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+- Con la settimana di 6 giorni: 26 giorni.
+
+In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 
@@ -206,7 +208,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Inquadramento degli apprendisti | Allegato 9 profilo 1 | non ancora calcolata |
     | Inquadramento degli apprendisti | Allegato 9 profilo 2 | non ancora calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 20 clausole, 8 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 20 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato (3 clausole) | Allegato 3 | non ancora calcolata |
@@ -225,9 +227,9 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Quattordicesima | Art. 31 B | calcolata |
     | Tredicesima | Art. 31 | calcolata, lettura da confermare |
     | Tredicesima | Art. 31 A | calcolata |
-    | Una tantum contrattuale | Art. 27 | non ancora calcolata |
+    | Una tantum contrattuale | Ipotesi 9 dicembre 2025, d | calcolata |
 
-??? note "Orario, straordinari e turni: 62 clausole, 19 calcolate"
+??? note "Orario, straordinari e turni: 62 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore (2 clausole) | Art. 22 | non ancora calcolata |
@@ -269,7 +271,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Straordinario | Art. 19 | calcolata, lettura da confermare |
     | Straordinario | Art. 19 comma 1 | non ancora calcolata |
     | Straordinario (6 clausole) | Art. 19 comma 3 | calcolata |
-    | Straordinario | Art. 25 | non ancora calcolata |
+    | Straordinario | Art. 25 c. 6 | calcolata |
 
 ??? note "Domeniche e festività: 17 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -277,18 +279,17 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività | Allegato 9 b 3 | non ancora calcolata |
     | Domeniche e festività | Appendice B Art. 32 | calcolata, lettura da confermare |
     | Domeniche e festività | Appendice B Art. 32 C | calcolata, lettura da confermare |
-    | Domeniche e festività (2 clausole) | Art. 19 comma 7 | calcolata, lettura da confermare |
-    | Domeniche e festività (2 clausole) | Art. 20 | calcolata, lettura da confermare |
+    | Domeniche e festività (2 clausole) | Art. 19 c. 7 | calcolata |
     | Domeniche e festività | Art. 20 | non ancora calcolata |
-    | Domeniche e festività | Art. 20 comma 6 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 20 c. 4 | calcolata |
+    | Domeniche e festività (2 clausole) | Art. 20 c. 6 | calcolata |
     | Domeniche e festività | Art. 20 commi 4-5 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 20 norma di attuazione | non ancora calcolata |
-    | Domeniche e festività | Art. 25 comma 6 | calcolata, lettura da confermare |
-    | Domeniche e festività | Art. 32 | calcolata, lettura da confermare |
-    | Domeniche e festività | Art. 32 c | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 25 c. 6 | calcolata |
+    | Domeniche e festività (2 clausole) | Art. 32 lett. c | calcolata |
     | Retribuzione festività soppresse (3 clausole) | Appendice A Art. 21 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 81 clausole, 4 calcolate"
+??? note "Ferie, permessi e congedi: 81 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze non retribuite | Art. 36 comma 3 | non ancora calcolata |
@@ -296,10 +297,10 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Ferie (2 clausole) | Appendice B Art. 21 | non ancora calcolata |
     | Ferie | Art. 17 | non ancora calcolata |
     | Ferie | Art. 21 | non ancora calcolata |
-    | Ferie (3 clausole) | Art. 23 | calcolata, lettura da confermare |
-    | Ferie | Art. 23 comma 2 | non ancora calcolata |
-    | Ferie | Art. 23 comma 3 | calcolata, lettura da confermare |
-    | Ferie | Art. 23 comma 8 | non ancora calcolata |
+    | Ferie | Art. 23 | calcolata, lettura da confermare |
+    | Ferie (2 clausole) | Art. 23 c. 2 | calcolata |
+    | Ferie (2 clausole) | Art. 23 c. 3 | calcolata |
+    | Ferie | Art. 23 c. 8 | calcolata |
     | Ferie | Art. 46 | non ancora calcolata |
     | Permessi per festività soppresse | Appendice A Art. 21 | non ancora calcolata |
     | Permessi per festività soppresse | Appendice A Art. 21 tabella | non ancora calcolata |
@@ -390,7 +391,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo di maternità | Art. 45 | calcolata |
     | Congedo di maternità | Art. 45 A comma 2 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 62 clausole, 5 calcolate"
+??? note "Indennità, trasferte e rimborsi: 62 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità aziendale speciale | Appendice A Art. 27 | non ancora calcolata |
@@ -413,10 +414,10 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di trasferta | Appendice B Art. 37 | non ancora calcolata |
     | Indennità di trasferta | Art. 12 | non ancora calcolata |
     | Indennità di trasferta | Art. 32 | non ancora calcolata |
-    | Indennità di trasferta (2 clausole) | Art. 33 | calcolata, lettura da confermare |
+    | Indennità di trasferta | Art. 33 | calcolata, lettura da confermare |
     | Indennità di trasferta | Art. 33 | non ancora calcolata |
-    | Indennità di trasferta | Art. 33 comma 4 b | calcolata, lettura da confermare |
-    | Indennità di trasferta | Art. 33 comma 5 | non ancora calcolata |
+    | Indennità di trasferta (2 clausole) | Art. 33 c. 4 b | calcolata |
+    | Indennità di trasferta | Art. 33 c. 5 | calcolata |
     | Indennità di trasporto | Art. 17 trasporto lunga percorrenza comma 6 | non ancora calcolata |
     | Indennità integrativa | Art. 32 | calcolata, lettura da confermare |
     | Indennità integrativa mensile | Art. 32 d | calcolata, lettura da confermare |

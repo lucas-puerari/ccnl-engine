@@ -16,6 +16,11 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+from tests.knowledge.italian_payroll_engine.igiene_cases import (
+    HIRED_2014,
+    payslip,
+    worker,
+)
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
 _AGREEMENT = "igiene-ambientale-utilitalia"
@@ -74,3 +79,21 @@ def test_fixed_term_injury_stops_at_expiry() -> None:
     assert decision.inputs["last_day"] == expiry.isoformat()
     assert decision.inputs["indemnity"] == Decimal("65.64")
     assert decision.inputs["integration"] == Decimal("18.96")
+
+
+@pytest.mark.parametrize(
+    ("week", "hired", "days"),
+    [
+        (6, HIRED_2014, 26),
+        (5, HIRED_2014, 22),
+        (None, HIRED_2014, 22),
+        (6, date(2026, 9, 16), 26),
+        (5, date(2026, 9, 17), 0),
+    ],
+    ids=["six_days", "five_days", "unstated", "from_the_16th", "from_the_17th"],
+)
+def test_the_days_of_leave(week: int | None, hired: date, days: int) -> None:
+    """Art. 23 cc. 2, 3 and 8, p. 87: 26 or 22 days, fifteen days make a month."""
+    employment = worker(hired=hired, full_time_week_days=week)
+    (leave,) = payslip(9, employment).leave_balances
+    assert round(leave.accrued * 12, 6) == days

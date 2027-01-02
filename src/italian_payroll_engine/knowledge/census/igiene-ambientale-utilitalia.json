@@ -173,14 +173,17 @@
       "variant": "five_day",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 23"
+        "section": "Art. 23 c. 3"
       },
       "discriminant": "five_day",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules.default_annual_days",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[five_days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[unstated]"
+      ],
+      "remediation": "Recheck the days if art. 23 changes; the unstated week is the one of five days."
     },
     {
       "id": "annual_leave_five_day_week_22",
@@ -188,14 +191,17 @@
       "variant": "five_day_week_22",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 23 comma 3"
+        "section": "Art. 23 c. 3"
       },
       "discriminant": "five_day_week_22",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules.default_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules.default_annual_days is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/annual_leave_five_day_week_22 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[five_days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[unstated]"
+      ],
+      "remediation": "Recheck the days if art. 23 changes; the unstated week is the one of five days."
     },
     {
       "id": "annual_leave_illness_interrupt",
@@ -248,14 +254,17 @@
       "variant": "proportional_months",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 23 comma 8"
+        "section": "Art. 23 c. 8"
       },
       "discriminant": "proportional_months",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 23 comma 8); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for annual_leave_proportional_months. Prorate leave on hire or exit, count fractions of at least 15 calendar days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[from_the_16th]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[from_the_17th]"
+      ],
+      "remediation": "DECLARED READING: exactly fifteen days, named by both halves of the sentence, make a whole month."
     },
     {
       "id": "annual_leave_six_day",
@@ -263,14 +272,17 @@
       "variant": "six_day",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 23"
+        "section": "Art. 23 c. 2"
       },
       "discriminant": "six_day",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[from_the_16th]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[six_days]"
+      ],
+      "remediation": "State Employment.full_time_week_days 6: without it the run takes the five-day week."
     },
     {
       "id": "annual_leave_six_day_week_26",
@@ -278,14 +290,17 @@
       "variant": "six_day_week_26",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 23 comma 2"
+        "section": "Art. 23 c. 2"
       },
       "discriminant": "six_day_week_26",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 23 comma 2); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for annual_leave_six_day_week_26. Credit 26 paid working days annually for six-day workweek."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[from_the_16th]",
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_the_days_of_leave[six_days]"
+      ],
+      "remediation": "State Employment.full_time_week_days 6: without it the run takes the five-day week."
     },
     {
       "id": "apprentice_classification_administration_finance_level_five",
@@ -3130,14 +3145,28 @@
       "variant": "arrears_2025",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 27"
+        "section": "Ipotesi 9 dicembre 2025, d"
       },
       "discriminant": "arrears_2025",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 27); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.una_tantum",
       "calculation": "one_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for one_off_arrears_2025. Implement and test one_off/arrears_2025: Art. 27, PDF p. 95; review applicable amount, eligibility, timing and source."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_it_enters_no_severance",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_no_payment[another_month]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_no_payment[hired_in_late_june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_sixths_of_the_covered_months[fifteen_days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_sixths_of_the_covered_months[fourteen_days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_sixths_of_the_covered_months[half_time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_sixths_of_the_covered_months[two_unpaid_months]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_two_equal_payments[C1-51.65-june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_two_equal_payments[C1-51.65-march]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_two_equal_payments[D2-33.97-june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_two_equal_payments[D2-33.97-march]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_two_equal_payments[Q-88.41-june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_one_off_text.py::test_two_equal_payments[Q-88.41-march]"
+      ],
+      "remediation": "State Employment.una_tantum_reduced_months: the months without pay from the employer and the share of a part time; the run asks for it. DECLARED: for a leaver between the signature and June 2026 the later payment falls in the last payslip, from the joint note recalled at p. 95, known only through the circular."
     },
     {
       "id": "overtime_festive_night",
@@ -3369,14 +3398,16 @@
       "variant": "weekly_rest",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 25"
+        "section": "Art. 25 c. 6"
       },
       "discriminant": "weekly_rest",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 25); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for overtime_weekly_rest. Pay festive overtime premium and compensatory day for work on weekly rest."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_work_on_the_weekly_rest_given_back"
+      ],
+      "remediation": "The 65% alone on the hours of a rest given back within three days; a rest not given back is festive overtime (OvertimeEvent, 165%)."
     },
     {
       "id": "overtime_weekly_threshold",
@@ -5875,14 +5906,16 @@
       "variant": "day_50_percent",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 19 comma 7"
+        "section": "Art. 19 c. 7"
       },
       "discriminant": "day_50_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sunday_holiday_day_50_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_night_work_within_the_normal_hours[festive_day]"
+      ],
+      "remediation": "Recheck the linked text and collected scenario if the agreement changes."
     },
     {
       "id": "sunday_holiday_easter",
@@ -5890,14 +5923,16 @@
       "variant": "easter",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 20"
+        "section": "Art. 20 c. 6"
       },
       "discriminant": "easter",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_a_holiday_on_a_sunday[easter]"
+      ],
+      "remediation": "A day of 1/26 of the global pay without the integrative allowance (art. 27, p. 92); 4 October from 2026 (L. 151/2025, art. 20 c. 3)."
     },
     {
       "id": "sunday_holiday_easter_extra_day",
@@ -5905,14 +5940,16 @@
       "variant": "easter_extra_day",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 20 comma 6"
+        "section": "Art. 20 c. 6"
       },
       "discriminant": "easter_extra_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sunday_holidays is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sunday_holiday_easter_extra_day asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_a_holiday_on_a_sunday[easter]"
+      ],
+      "remediation": "A day of 1/26 of the global pay without the integrative allowance (art. 27, p. 92); 4 October from 2026 (L. 151/2025, art. 20 c. 3)."
     },
     {
       "id": "sunday_holiday_funeral_festive_45_percent",
@@ -5950,14 +5987,16 @@
       "variant": "night_75_percent",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 19 comma 7"
+        "section": "Art. 19 c. 7"
       },
       "discriminant": "night_75_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sunday_holiday_night_75_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_night_work_within_the_normal_hours[festive_night]"
+      ],
+      "remediation": "Recheck the linked text and collected scenario if the agreement changes."
     },
     {
       "id": "sunday_holiday_ordinary_sunday_7_euro",
@@ -5965,14 +6004,17 @@
       "variant": "ordinary_sunday_7_euro",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32 c"
+        "section": "Art. 32 lett. c"
       },
       "discriminant": "ordinary_sunday_7_euro",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sunday_holiday_ordinary_sunday_7_euro asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_an_ordinary_sunday[4]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_an_ordinary_sunday[7]"
+      ],
+      "remediation": "7.00 for the day, absorbed by the festive premium of the same day: state one or the other event."
     },
     {
       "id": "sunday_holiday_rest_day_work_compensation",
@@ -5980,14 +6022,16 @@
       "variant": "rest_day_work_compensation",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 25 comma 6"
+        "section": "Art. 25 c. 6"
       },
       "discriminant": "rest_day_work_compensation",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/sunday_holiday_rest_day_work_compensation asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_work_on_the_weekly_rest_given_back"
+      ],
+      "remediation": "The 65% alone on the hours of a rest given back within three days; a rest not given back is festive overtime (OvertimeEvent, 165%)."
     },
     {
       "id": "sunday_holiday_sixth_day_legacy",
@@ -6010,14 +6054,18 @@
       "variant": "sunday_overlap",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 20"
+        "section": "Art. 20 c. 4"
       },
       "discriminant": "sunday_overlap",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_a_holiday_on_a_sunday[all_saints]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_a_holiday_on_a_sunday[fourth_october]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_a_holiday_on_a_sunday[none]"
+      ],
+      "remediation": "A day of 1/26 of the global pay without the integrative allowance (art. 27, p. 92); 4 October from 2026 (L. 151/2025, art. 20 c. 3)."
     },
     {
       "id": "sunday_holiday_sunday_shift",
@@ -6025,14 +6073,17 @@
       "variant": "sunday_shift",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 32"
+        "section": "Art. 32 lett. c"
       },
       "discriminant": "sunday_shift",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sunday_holidays",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_an_ordinary_sunday[4]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_igiene_hours_text.py::test_an_ordinary_sunday[7]"
+      ],
+      "remediation": "7.00 for the day, absorbed by the festive premium of the same day: state one or the other event."
     },
     {
       "id": "supplementary_health_fasda_8450_quarter_2023",
@@ -7232,14 +7283,17 @@
       "variant": "overnight",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 33"
+        "section": "Art. 33 c. 4 b"
       },
       "discriminant": "overnight",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.travel_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.travel_allowance.daily_share",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[above_twelve]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[whole_day]"
+      ],
+      "remediation": "One TravelAllowanceEvent for each cycle of 24 hours; board and lodging are refunded on the receipts the caller states."
     },
     {
       "id": "travel_allowance_own_vehicle",
@@ -7277,14 +7331,17 @@
       "variant": "repeated_24_hour_cycles",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 33 comma 5"
+        "section": "Art. 33 c. 5"
       },
       "discriminant": "repeated_24_hour_cycles",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 33 comma 5); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.travel_allowance.daily_share",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for travel_allowance_repeated_24_hour_cycles. Count additional 50 percent daily wage for each >12-hour subsequent travel cycle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[long_second]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[short_second]"
+      ],
+      "remediation": "One TravelAllowanceEvent for each cycle of 24 hours; board and lodging are refunded on the receipts the caller states."
     },
     {
       "id": "travel_allowance_subsistence",
@@ -7307,14 +7364,18 @@
       "variant": "trip_over_12_hours",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 33 comma 4 b"
+        "section": "Art. 33 c. 4 b"
       },
       "discriminant": "trip_over_12_hours",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.travel_allowance.daily_share",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.travel_allowance.daily_share is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/travel_allowance_trip_over_12_hours asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[above_twelve]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[twelve]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_igiene_travel_text.py::test_half_a_day_for_each_cycle[whole_day]"
+      ],
+      "remediation": "One TravelAllowanceEvent for each cycle of 24 hours; board and lodging are refunded on the receipts the caller states."
     },
     {
       "id": "unemployment_supplement_naspi_initial_amount",

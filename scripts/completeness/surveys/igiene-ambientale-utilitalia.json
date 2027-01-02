@@ -151,10 +151,10 @@
     {
       "id": "annual_leave",
       "variant": "five_day",
-      "clause": "Art. 23",
+      "clause": "Art. 23 c. 3",
       "text": 0,
       "page": 87,
-      "quote": "pari a 22 giorni lavorativi",
+      "quote": "3. Per i lavoratori che effettuano l'orario settimanale su cinque giorni, il periodo di ferie annuale sarà pari a 22 giorni lavorativi.",
       "requirement_ids": [
         "annual_leave_five_day"
       ]
@@ -162,10 +162,10 @@
     {
       "id": "annual_leave",
       "variant": "five_day_week_22",
-      "clause": "Art. 23 comma 3",
-      "text": 2,
-      "page": 90,
-      "quote": "il periodo di ferie",
+      "clause": "Art. 23 c. 3",
+      "text": 0,
+      "page": 87,
+      "quote": "3. Per i lavoratori che effettuano l'orario settimanale su cinque giorni, il periodo di ferie annuale sarà pari a 22 giorni lavorativi.",
       "requirement_ids": [
         "annual_leave_five_day_week_22"
       ]
@@ -206,10 +206,10 @@
     {
       "id": "annual_leave",
       "variant": "proportional_months",
-      "clause": "Art. 23 comma 8",
-      "text": 2,
-      "page": 90,
-      "quote": "le ferie in proporzione ai mesi di servizio prestati.",
+      "clause": "Art. 23 c. 8",
+      "text": 0,
+      "page": 87,
+      "quote": "8. In caso di inizio o cessazione del rapporto di lavoro nel corso dell'anno il lavoratore ha diritto alle ferie in proporzione ai mesi di servizio prestati. Le frazioni di mese non superiori ai quindici giorni di calendario non saranno calcolate, mentre saranno considerate come mese intero se uguali o superiori.",
       "requirement_ids": [
         "annual_leave_proportional_months"
       ]
@@ -217,10 +217,10 @@
     {
       "id": "annual_leave",
       "variant": "six_day",
-      "clause": "Art. 23",
+      "clause": "Art. 23 c. 2",
       "text": 0,
       "page": 87,
-      "quote": "pari a 26 giorni lavorativi",
+      "quote": "2. Per i lavoratori che effettuano l'orario settimanale su sei giorni, per ogni anno civile il periodo di ferie sarà pari a 26 giorni lavorativi.",
       "requirement_ids": [
         "annual_leave_six_day"
       ]
@@ -228,10 +228,10 @@
     {
       "id": "annual_leave",
       "variant": "six_day_week_26",
-      "clause": "Art. 23 comma 2",
-      "text": 2,
-      "page": 90,
-      "quote": "riodo di ferie sarà pari a 26 giorni lavorativi.",
+      "clause": "Art. 23 c. 2",
+      "text": 0,
+      "page": 87,
+      "quote": "2. Per i lavoratori che effettuano l'orario settimanale su sei giorni, per ogni anno civile il periodo di ferie sarà pari a 26 giorni lavorativi.",
       "requirement_ids": [
         "annual_leave_six_day_week_26"
       ]
@@ -2230,10 +2230,10 @@
     {
       "id": "one_off",
       "variant": "arrears_2025",
-      "clause": "Art. 27",
+      "clause": "Ipotesi 9 dicembre 2025, d",
       "text": 0,
       "page": 95,
-      "quote": "100,00 euro lordi sul",
+      "quote": "L'importo viene corrisposto ai lavoratori aventi diritto in misura proporzionale ai mesi di servizio prestati nel periodo 1º gennaio-30 giugno 2025",
       "requirement_ids": [
         "one_off_arrears_2025"
       ]
@@ -2384,10 +2384,10 @@
     {
       "id": "overtime",
       "variant": "weekly_rest",
-      "clause": "Art. 25",
+      "clause": "Art. 25 c. 6",
       "text": 0,
       "page": 89,
-      "quote": "pagamento della maggiorazione di lavoro\nstraordinario festivo",
+      "quote": "gli stessi hanno diritto a recuperare detto riposo, di norma, entro i 3 giorni successivi nonché al pagamento della maggiorazione di lavoro straordinario festivo per le ore effettivamente lavorate.",
       "requirement_ids": [
         "overtime_weekly_rest"
       ]
@@ -4210,10 +4210,10 @@
     {
       "id": "sunday_holiday",
       "variant": "day_50_percent",
-      "clause": "Art. 19 comma 7",
-      "text": 2,
-      "page": 84,
-      "quote": "festivo diurno: 50%;",
+      "clause": "Art. 19 c. 7",
+      "text": 0,
+      "page": 81,
+      "quote": "- festivo diurno: 50%",
       "requirement_ids": [
         "sunday_holiday_day_50_percent"
       ]
@@ -4221,10 +4221,10 @@
     {
       "id": "sunday_holiday",
       "variant": "easter",
-      "clause": "Art. 20",
+      "clause": "Art. 20 c. 6",
       "text": 0,
       "page": 83,
-      "quote": "Nella giornata di Pasqua verrà corrisposto",
+      "quote": "6. Nella giornata di Pasqua verrà corrisposto ai lavoratori, in aggiunta alla normale retribuzione, un importo pari ad una giornata di retribuzione globale.",
       "requirement_ids": [
         "sunday_holiday_easter"
       ]
@@ -4232,10 +4232,10 @@
     {
       "id": "sunday_holiday",
       "variant": "easter_extra_day",
-      "clause": "Art. 20 comma 6",
-      "text": 2,
-      "page": 86,
-      "quote": "un importo pari ad una giornata di retribuzione globale.",
+      "clause": "Art. 20 c. 6",
+      "text": 0,
+      "page": 83,
+      "quote": "6. Nella giornata di Pasqua verrà corrisposto ai lavoratori, in aggiunta alla normale retribuzione, un importo pari ad una giornata di retribuzione globale.",
       "requirement_ids": [
         "sunday_holiday_easter_extra_day"
       ]
@@ -4265,10 +4265,10 @@
     {
       "id": "sunday_holiday",
       "variant": "night_75_percent",
-      "clause": "Art. 19 comma 7",
-      "text": 2,
-      "page": 84,
-      "quote": "festivo notturno: 75%.",
+      "clause": "Art. 19 c. 7",
+      "text": 0,
+      "page": 81,
+      "quote": "- festivo notturno: 75%.",
       "requirement_ids": [
         "sunday_holiday_night_75_percent"
       ]
@@ -4276,10 +4276,10 @@
     {
       "id": "sunday_holiday",
       "variant": "ordinary_sunday_7_euro",
-      "clause": "Art. 32 c",
-      "text": 2,
-      "page": 101,
-      "quote": "un’indennità pari a euro 7,00.",
+      "clause": "Art. 32 lett. c",
+      "text": 0,
+      "page": 102,
+      "quote": "2. Tale indennità verrà corrisposta per ogni giorno domenicale di effettivo svolgimento della mansione",
       "requirement_ids": [
         "sunday_holiday_ordinary_sunday_7_euro"
       ]
@@ -4287,10 +4287,10 @@
     {
       "id": "sunday_holiday",
       "variant": "rest_day_work_compensation",
-      "clause": "Art. 25 comma 6",
-      "text": 2,
-      "page": 91,
-      "quote": "al pagamento della maggiorazione di lavoro straordinario festivo per le ore effettivamente lavorate.",
+      "clause": "Art. 25 c. 6",
+      "text": 0,
+      "page": 89,
+      "quote": "gli stessi hanno diritto a recuperare detto riposo, di norma, entro i 3 giorni successivi nonché al pagamento della maggiorazione di lavoro straordinario festivo per le ore effettivamente lavorate.",
       "requirement_ids": [
         "sunday_holiday_rest_day_work_compensation"
       ]
@@ -4309,10 +4309,10 @@
     {
       "id": "sunday_holiday",
       "variant": "sunday_overlap",
-      "clause": "Art. 20",
+      "clause": "Art. 20 c. 4",
       "text": 0,
       "page": 83,
-      "quote": "un importo pari ad una giornata di retribuzione",
+      "quote": "4. Qualora una delle festività non domenicali, di cui al comma 1 del presente articolo cada di domenica, è dovuto a ciascun lavoratore, il cui riposo settimanale cada normalmente di domenica, in aggiunta al normale trattamento economico, un importo pari ad una giornata di retribuzione globale.",
       "requirement_ids": [
         "sunday_holiday_sunday_overlap"
       ]
@@ -4320,10 +4320,10 @@
     {
       "id": "sunday_holiday",
       "variant": "sunday_shift",
-      "clause": "Art. 32",
+      "clause": "Art. 32 lett. c",
       "text": 0,
       "page": 102,
-      "quote": "euro 7,00",
+      "quote": "2. Tale indennità verrà corrisposta per ogni giorno domenicale di effettivo svolgimento della mansione",
       "requirement_ids": [
         "sunday_holiday_sunday_shift"
       ]
@@ -5134,10 +5134,10 @@
     {
       "id": "travel_allowance",
       "variant": "overnight",
-      "clause": "Art. 33",
+      "clause": "Art. 33 c. 4 b",
       "text": 0,
       "page": 108,
-      "quote": "pari al 50% della retribuzione individuale",
+      "quote": "spetta al dipendente, oltre al rimborso delle spese effettivamente sostenute per il vitto e l'alloggio, nei limiti della normalità, un'indennità giornaliera pari al 50% della retribuzione individuale.",
       "requirement_ids": [
         "travel_allowance_overnight"
       ]
@@ -5167,10 +5167,10 @@
     {
       "id": "travel_allowance",
       "variant": "repeated_24_hour_cycles",
-      "clause": "Art. 33 comma 5",
-      "text": 2,
-      "page": 107,
-      "quote": "ogni ciclo successivo al primo abbia anch’esso una durata superiore alle 12 ore",
+      "clause": "Art. 33 c. 5",
+      "text": 0,
+      "page": 108,
+      "quote": "5. In caso di trasferte caratterizzate da più di un ciclo consecutivo di 24 ore, il diritto a ulteriori quote dell'indennità giornaliera di cui al comma 4, lettera b)",
       "requirement_ids": [
         "travel_allowance_repeated_24_hour_cycles"
       ]
@@ -5189,10 +5189,10 @@
     {
       "id": "travel_allowance",
       "variant": "trip_over_12_hours",
-      "clause": "Art. 33 comma 4 b",
-      "text": 2,
-      "page": 106,
-      "quote": "un’indennità giornaliera pari al 50% della retribuzione individuale.",
+      "clause": "Art. 33 c. 4 b",
+      "text": 0,
+      "page": 108,
+      "quote": "spetta al dipendente, oltre al rimborso delle spese effettivamente sostenute per il vitto e l'alloggio, nei limiti della normalità, un'indennità giornaliera pari al 50% della retribuzione individuale.",
       "requirement_ids": [
         "travel_allowance_trip_over_12_hours"
       ]
