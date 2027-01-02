@@ -806,11 +806,11 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SCOPE: tecnologi a tempo indeterminato of the universities, a profile from 1.3.2026 (CCNL 2025-2027 Tabella B2): six posizioni stipendiali (0-5, 6-11, 12-17, 18-23, 24-30, 31 and more years) as seniority steps. No overtime table. Their pay is 'interamente disciplinato dal presente contratto' and 'si compone delle seguenti voci: a) stipendio tabellare di cui all'allegata Tabella A; b) premi correlati alla performance organizzativa ed individuale' (contratto of 24 February 2026, PDF p. 4-5, https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf, sha256 9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c): there is no fixed allowance; the performance premiums depend on local resources and are a caller event."
+        "text": "SCOPE: tecnologi a tempo indeterminato of the universities, profile effective 25 February 2026 (sequence art. 1(3), day after signing); Table A applies until the 1 March 2026 pay update (CCNL 2025-2027 Tabelle B1/B2): six posizioni stipendiali (0-5, 6-11, 12-17, 18-23, 24-30, 31 and more years) as seniority steps. No overtime table. Their pay is 'interamente disciplinato dal presente contratto' and 'si compone delle seguenti voci: a) stipendio tabellare di cui all'allegata Tabella A; b) premi correlati alla performance organizzativa ed individuale' (contratto of 24 February 2026, PDF p. 4-5, https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf, sha256 9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c): there is no fixed allowance; the performance premiums depend on local resources and are a caller event."
       },
       {
         "kind": "info",
-        "text": "SHARED RULES CHECKED: the university staff's leave (CCNL 18.1.2024 art. 95, PDF p. 113: 'La durata delle ferie è di 32 giorni lavorativi', 30 for the first three years, on six working days) and sickness (CCNL Università 16.10.2008 art. 35, PDF p. 28-29, recalled by the 2024 text: 18 months over the three years, 'per i primi 9 mesi di assenza' full pay, 3 months at 90%, 6 months at 50%, further 18 months unpaid in grave cases) are the same as the scuola rules the file uses (https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf sha256 11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d; https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf sha256 53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f). The five-day week (28 days, 26 for new hires) and the 4 days of festività soppresse are not modelled apart."
+        "text": "SHARED UNIVERSITY RULES: sequence art. 2 applies the university legal regime. CCNL 18.1.2024 art. 95(2–5), PDF p. 113: 32 days (30 for new hires) on six days; 28 (26 for new hires) on five, both modelled. The four days of festività soppresse are not modelled separately. For sickness, CCNL Università 16.10.2008 art. 35, PDF pp. 28–29: 18 months over three years, 9 months at 100%, 3 at 90%, and 6 at 50%; a further 18 months in serious cases are unpaid."
       },
       {
         "kind": "info",
@@ -853,6 +853,10 @@
       {
         "kind": "info",
         "text": "Sequence art. 7(2), PDF p. 7: an absorbable IndividualElement for the reserved competition loses not only future tabular increases but also newly payable salary positions after the grant; the caller states both the personal difference and recognised seniority. The element never becomes negative."
+      },
+      {
+        "kind": "info",
+        "text": "PUBLIC COVERAGE: CTPS and no public life-insurance charge are retained modelling assumptions; the technologists sequence does not specify those enrolments."
       }
     ]
   },
@@ -862,7 +866,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "75751c25213fe49dafce86b4940b25381d745836734672ecf098122a023b0770",
+    "source_hash": "ccc632232895b8f9ae3c513cf9282236e839c913350e4d378a1b6a690aa4f2e4",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
