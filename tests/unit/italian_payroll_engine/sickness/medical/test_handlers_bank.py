@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.event.handlers import FringeThreshold
 from italian_payroll_engine.events import MedicalVisitEvent
@@ -182,3 +182,49 @@ def test_an_empty_bank_blocks_even_with_the_hours_used_unstated() -> None:
         CalculationStatus.INCOMPLETE,
         True,
     )
+
+
+@pytest.mark.parametrize(
+    ("started", "term"),
+    [
+        pytest.param(None, FixedTerm(term_ends_on=date(2026, 8, 1)), id="no-hire"),
+        pytest.param(date(2026, 1, 1), FixedTerm(), id="no-end"),
+    ],
+)
+def test_an_undated_term_keeps_the_annual_bank_with_a_notice(
+    started: date | None, term: FixedTerm
+) -> None:
+    """Without the agreed dates the 18 annual hours stand and nothing blocks."""
+    event = MedicalVisitEvent(_DAY, hours=Decimal(2), used_hours=Decimal(0))
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id="sanita-aran",
+        level_code="PROFESSIONISTI",
+        employer=EmployerProfile(headcount=Headcount(20)),
+        weekly_hours=WeeklyHours(Decimal(36)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+        events=(event,),
+    )
+    ctx = replace(
+        _context_for_request(request), fixed_term_leave=TermLeaveDates(started, term)
+    )
+
+    effect = handle_medical_visit(event, ctx)
+
+    (notice,) = effect.issues
+    assert notice.code == "medical_visit_term_unstated"
+    assert notice.message == (
+        "State EmploymentPeriod.started_on and FixedTerm.term_ends_on or "
+        "planned_months: the visit hours of a fixed term depend on them; "
+        "the whole annual leave bank is used"
+    )
+    assert (notice.status, notice.capability, notice.cause, notice.blocks) == (
+        CalculationStatus.PROVISIONAL,
+        "sickness",
+        IssueCause.CONDITION,
+        False,
+    )
+    (decision,) = effect.decisions
+    assert decision.inputs["hours_limit"] == 18
+    assert decision.rule.endswith("medical_visit_hours_limit")
