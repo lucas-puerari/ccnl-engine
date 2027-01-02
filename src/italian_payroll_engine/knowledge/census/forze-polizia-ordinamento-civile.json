@@ -276,11 +276,13 @@
         "section": "Art. 9"
       },
       "discriminant": "meal_2022",
-      "rule": "No operative bundle value/reader for mission_allowance_meal_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.documented_refunds.mission_meal",
       "calculation": "mission_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 9 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_approved_expenses_are_refunded[two-meals]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 9 c. 1 b (p. 38): one meal up to 30.55 from eight hours, two up to 61.10 over twelve. The employer checks the receipt and the limit and states the approved amount: the engine does not cap it."
     },
     {
       "id": "mission_allowance_travel_2009",
@@ -306,11 +308,22 @@
         "section": "Art. 9"
       },
       "discriminant": "travel_2022",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.travel_allowance.bands[0].italy.periods (engine: catalog/loaders → variable_pay/travel/rules)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.bands",
       "calculation": "mission_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for mission_allowance_travel_2022 matching Art. 9 and verify all quoted amounts, eligibility, timing and interactions. "
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[a-whole-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[eight-at-forty-percent]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[four]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[fraction-dropped]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[half-hour-is-a-whole-one]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[last-whole-rate]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[rounded-to-twenty-four]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[twelve]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[under-four-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_the_hours_past_whole_days_are_an_event_of_their_own"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 9 c. 1 a (p. 38): 24.00 for 24 hours, 1.00 an hour under eight hours; from eight hours 40%, 0.40 an hour and 9.60 a day, with the meals refunded (D.P.R. 147/1990 art. 8 c. 3, D.P.R. 359/1996 art. 6, D.P.R. 51/2009 art. 13 c. 8). Stated by the caller with daily_amount: the whole daily measure of art. 8 c. 7 (service needs written in the order prevent meals or lodging), night missions under four hours, the flat 110.00 and free board or lodging (L. 836/1973 art. 9). The hours past whole days are a second event."
     },
     {
       "id": "mountain_rescue_allowance_specialist_2022",
@@ -336,11 +349,13 @@
         "section": "Art. 14"
       },
       "discriminant": "shift_2022",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[0..1].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for night_work_shift_2022 matching Art. 14 and verify all quoted amounts, eligibility, timing and interactions. "
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_presence_allowances[night]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 14 c. 1 a (p. 41): 4.30 for each hour of a turn between 22 and 6."
     },
     {
       "id": "operational_allowance_aviation_marine_2009",
@@ -719,11 +734,14 @@
         "section": "Art. 23"
       },
       "discriminant": "housing_2022",
-      "rule": "No operative bundle value/reader for relocation_allowance_housing_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.documented_refunds",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 23 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_approved_expenses_are_refunded[rent]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_approved_expenses_are_refunded[storage]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 23 c. 1 (p. 43): rent up to 775.00 a month and storage up to 1,000.00 a month, three months each, or spread over six months (c. 2). The employer checks the limits and the exempt part and states the approved amount: the engine does not cap it."
     },
     {
       "id": "risk_allowance_diver",
@@ -971,11 +989,14 @@
         "section": "Art. 14"
       },
       "discriminant": "festive_shift_2022",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[0..1].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_1]",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for sunday_holiday_festive_shift_2022 matching Art. 14 and verify all quoted amounts, eligibility, timing and interactions. "
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_presence_allowances[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_presence_allowances[main-holiday]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 14 c. 1 b (p. 41): 14.00 a day. On Christmas, 26 December, 1 January, Easter, Easter Monday, 1 May, 2 June and 15 August 40.00 in place of it (D.P.R. 164/2002 art. 12 c. 2, D.P.R. 254/1999 art. 12 c. 2): the caller names the service super_holiday."
     },
     {
       "id": "sunday_holiday_recalled_2009",
@@ -986,11 +1007,13 @@
         "section": "Art. 15"
       },
       "discriminant": "recalled_2009",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[2].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_REST_DAY_2]",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for sunday_holiday_recalled_2009 matching Art. 15 and verify all quoted amounts, eligibility, timing and interactions. Check that the bundle’s €12 rest-day amount actually matches the 2009 clause and its current amendments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_presence_allowances[rest-day]"
+      ],
+      "remediation": "D.P.R. 51/2009 art. 15 (p. 19), amount of D.P.R. 57/2022 art. 10 (p. 39): 12.00 for the ordinary service of a recalled rest day or midweek holiday; the day is still recovered, which the employer keeps in its attendance records."
     },
     {
       "id": "territory_allowance_patrol",

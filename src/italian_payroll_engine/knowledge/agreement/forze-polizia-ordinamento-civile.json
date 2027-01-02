@@ -10160,7 +10160,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "7109de0c32991feb6cb3bd6d4510381490ef5a6d84c625ab2d0a75786f9a6db0",
+    "source_hash": "0e8a4f54a84d17d6c320c80c14c8fb731dec5e3d1ad9fd6eb542d8a0f0e15b46",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -19310,6 +19310,62 @@
               "review_id": "2026-12-07-ai-forze-polizia-ordinamento-civile-completeness"
             }
           }
+        },
+        {
+          "code": "U_SUPER_HOLIDAY",
+          "description": "Servizio a Natale, 26 dicembre, Capodanno, Pasqua, lunedì di Pasqua, 1 maggio, 2 giugno e Ferragosto: compenso giornaliero in luogo dell'indennità festiva.",
+          "work": "holiday",
+          "service": "super_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "40.00"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "per_shift": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-164-2002-art-12",
+                "title": "D.P.R. 18 giugno 2002 n. 164, art. 12 (Normattiva)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2002-06-18;164~art12",
+                "sha256": "f8c3623da69d8ac1309382b0411ed78504d70f7873b99fd949800c0858019ea5"
+              },
+              "section": "Art. 12(2)",
+              "quote": "è rideterminato nella misura lorda di euro 40,00"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2022-01-01"
+            },
+            "transformation": "40.00 euro a day in force from 1 January 2002, in place of the 14.00 of the other holidays: the caller names the service super_holiday.",
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "dpr-254-1999-art-12",
+                    "title": "D.P.R. 16 marzo 1999 n. 254, art. 12 (Normattiva)",
+                    "kind": "dpr",
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1999-03-16;254~art12",
+                    "sha256": "a781c6d01facf487dd4b953e945d74fab0227a4dbc7f45561da45cfde5f03259"
+                  },
+                  "section": "Art. 12(2)",
+                  "quote": "in luogo dell'indennità festiva di cui al comma 2 del Predetto articolo"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -19503,14 +19559,287 @@
     "travel_allowance": {
       "bands": [
         {
-          "hours_from": "24",
+          "hours_from": "4",
+          "hours_until": "4.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "4.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "4.5",
+          "hours_until": "5.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "5.5",
+          "hours_until": "6.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "6.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "6.5",
+          "hours_until": "7.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "7.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "7.5",
+          "hours_until": "8",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "8.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "8",
+          "hours_until": "8.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "3.20"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "8.5",
+          "hours_until": "9.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "3.60"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "9.5",
+          "hours_until": "10.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "4.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "10.5",
+          "hours_until": "11.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "4.40"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "11.5",
+          "hours_until": "12.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "4.80"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "12.5",
+          "hours_until": "13.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "5.20"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "13.5",
+          "hours_until": "14.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "5.60"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "14.5",
+          "hours_until": "15.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "6.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "15.5",
+          "hours_until": "16.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "6.40"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "16.5",
+          "hours_until": "17.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "6.80"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "17.5",
+          "hours_until": "18.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "7.20"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "18.5",
+          "hours_until": "19.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "7.60"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "19.5",
+          "hours_until": "20.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "8.00"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "20.5",
+          "hours_until": "21.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "8.40"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "21.5",
+          "hours_until": "22.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "8.80"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "22.5",
+          "hours_until": "23.5",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "9.20"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "23.5",
           "hours_until": null,
           "italy": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
                 "valid_until": null,
-                "value": "24.00"
+                "value": "9.60"
               }
             ]
           }
@@ -19520,29 +19849,161 @@
       "tfr_base": "none",
       "outside_municipality_only": false,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "dpr-57-2022-gu",
-            "title": "DPR 20 aprile 2022, n. 57 (GU S.O. 21 del 31/05/2022)",
+            "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+            "title": "D.P.R. 20 aprile 2022 n. 57, GU n. 126 del 31 maggio 2022, supplemento ordinario 21/L",
             "kind": "legge",
             "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
-            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03"
+            "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03",
+            "published_on": "2022-05-31"
           },
           "page": "38",
-          "section": "Art. 9, comma 1, lett. a",
-          "quote": "l’indennità di missione prevista dall’articolo 1, primo comma, della legge 18 dicembre 1973, n. 836, per il personale di cui all’articolo 1 del presente decreto è rideterminata in euro 24,00;"
+          "section": "Art. 9(1)(a)",
+          "quote": "è rideterminata in euro 24,00;"
         },
-        "transformation": "24,00 euro for every 24 hours of the mission (L. 836/1973 art. 1: 'per ogni 24 ore'), from 2022; earlier amounts are a declared missing gap.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
-          "effective_from": "2022-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-05-ai-forze-polizia-ordinamento-civile-travel"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T00:00:00Z",
+          "verification_status": "unverified",
+          "effective_from": "2022-01-01"
+        },
+        "transformation": "24.00 euro for 24 hours, 1.00 an hour (L. 836/1973 art. 3). Fractions under 30 minutes are dropped, the others are a whole hour; nothing for a day mission under four hours. From eight hours the meals, and the lodging over twelve hours, are refunded and the hourly and daily measures are paid at 40%: 0.40 an hour, 9.60 for 24 hours; the whole measure cannot be chosen instead. A mission of several days is one event for its whole days and one for the hours left. The whole daily measure of D.P.R. 147/1990 art. 8 c. 7, night missions under four hours and the flat 110.00 euro are stated by the caller (daily_amount).",
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legge-836-1973-art-3",
+                "title": "L. 18 dicembre 1973 n. 836, art. 3 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1973-12-18;836~art3",
+                "sha256": "4d20d602108686b810eef23e8de0d8c1bc5cc2524fd645d2ed9325838e1ee515"
+              },
+              "section": "Art. 3",
+              "quote": "l'indennità di trasferta spetta in ragione di un ventiquattresimo della diaria intera per ogni ora di missione"
+            }
+          },
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-147-1990-art-8",
+                "title": "D.P.R. 5 giugno 1990 n. 147, art. 8 (Normattiva)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1990-06-05;147~art8",
+                "sha256": "038a06710b4b482a284aacc620e14db1501569069398f0770139fd02b4dfb399"
+              },
+              "section": "Art. 8(3)",
+              "quote": "Non è ammessa in ogni caso opzione per l'indennità di trasferta in misure, orarie o giornaliere, intere."
+            }
+          },
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "dpr-359-1996-art-6",
+                "title": "D.P.R. 10 maggio 1996 n. 359, art. 6 (Normattiva)",
+                "kind": "dpr",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1996-05-10;359~art6",
+                "sha256": "4b68c41dc813015ee6094178aed80ab21aac2f53a368e5a2922acac7c33593b6"
+              },
+              "section": "Art. 6(1)",
+              "quote": "sono rideterminate entrambe nella misura del 40 per cento"
+            }
+          },
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+                "title": "D.P.R. 16 aprile 2009 n. 51, GU n. 119 del 25 maggio 2009, supplemento ordinario 77/L",
+                "kind": "legge",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2009/05/25/119/so/77/sg/pdf",
+                "sha256": "778e13a8366ebc22c47690cb1caf9abb7ba09ef0d00488c2a40861fdfaf8e658",
+                "published_on": "2009-05-25"
+              },
+              "page": "17",
+              "section": "Art. 13(8)",
+              "quote": "ferma restando la misura del 40 per cento della diaria di trasferta"
+            }
+          }
+        ]
+      },
+      "documented_refunds": {
+        "mission_meal": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+              "title": "D.P.R. 20 aprile 2022 n. 57, GU n. 126 del 31 maggio 2022, supplemento ordinario 21/L",
+              "kind": "legge",
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+              "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03",
+              "published_on": "2022-05-31"
+            },
+            "page": "38",
+            "section": "Art. 9(1)(b)",
+            "quote": "nel limite di euro 30,55 per un pasto e di complessivi euro 61,10 per due pasti"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-01-01"
+          },
+          "transformation": "One meal from eight hours, two over twelve. The employer checks the receipt and the limit: the engine does not cap the amount."
+        },
+        "transfer_rent": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+              "title": "D.P.R. 20 aprile 2022 n. 57, GU n. 126 del 31 maggio 2022, supplemento ordinario 21/L",
+              "kind": "legge",
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+              "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03",
+              "published_on": "2022-05-31"
+            },
+            "page": "43",
+            "section": "Art. 23(1)(a)",
+            "quote": "del canone dell'alloggio per un importo massimo di euro 775,00 mensili"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-01-01"
+          },
+          "transformation": "Transfer by authority, up to three months, lease or receipted invoice. The employer checks the limit: the engine does not cap the amount."
+        },
+        "transfer_storage": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "gu-2022-05-31-126-so-21-dpr-57-2022",
+              "title": "D.P.R. 20 aprile 2022 n. 57, GU n. 126 del 31 maggio 2022, supplemento ordinario 21/L",
+              "kind": "legge",
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2022/05/31/126/so/21/sg/pdf",
+              "sha256": "fca529b223d710a51d410f2a2f9617753d58bfc149e9b66ec06c9896ad27af03",
+              "published_on": "2022-05-31"
+            },
+            "page": "43",
+            "section": "Art. 23(1)(b)",
+            "quote": "nel limite di euro 1.000,00 mensili e per un periodo non superiore a tre mesi"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-01-01"
+          },
+          "transformation": "Storage of the furniture while the lodging is not available. The employer checks the limit: the engine does not cap the amount."
         }
       }
     },

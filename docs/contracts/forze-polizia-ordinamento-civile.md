@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 13 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 23 su 67 |
+| **Clausole con risposta** | 29 su 67 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -105,7 +105,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Orario, straordinari e turni: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro notturno | Art. 14 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 14 | calcolata |
     | Straordinario | Art. 6 | calcolata |
     | Straordinario | Art. 6(1) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
     | Straordinario | Art. 6(2) [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | calcolata |
@@ -115,8 +115,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 ??? note "Domeniche e festività: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Domeniche e festività | Art. 14 | calcolata, lettura da confermare |
-    | Domeniche e festività | Art. 15 | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 14 | calcolata |
+    | Domeniche e festività | Art. 15 | calcolata |
 
 ??? note "Ferie, permessi e congedi: 7 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -145,7 +145,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo parentale | Art. 8 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
     | Rimborso spese per asilo nido | Art. 20 | non ancora calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 29 clausole, 2 calcolate"
+??? note "Indennità, trasferte e rimborsi: 29 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità artificieri | Art. 20 | non ancora calcolata |
@@ -154,8 +154,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di comando | Art. 15 | non ancora calcolata |
     | Indennità di controllo del territorio | Art. 16 | calcolata |
     | Indennità di missione | Art. 13 | non ancora calcolata |
-    | Indennità di missione | Art. 9 | calcolata, lettura da confermare |
-    | Indennità di missione | Art. 9 | non ancora calcolata |
+    | Indennità di missione (2 clausole) | Art. 9 | calcolata |
     | Indennità di pattuglia | Art. 9 | non ancora calcolata |
     | Indennità di rischio | Art. 10 | non ancora calcolata |
     | Indennità di rischio | Art. 11 | non ancora calcolata |
@@ -166,7 +165,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di specializzazione | Art. 13 | non ancora calcolata |
     | Indennità di specializzazione | Art. 16 | non ancora calcolata |
     | Indennità di trasferimento | Art. 14 | non ancora calcolata |
-    | Indennità di trasferimento | Art. 23 | non ancora calcolata |
+    | Indennità di trasferimento | Art. 23 | calcolata |
     | Indennità istruttori di paracadutismo | Art. 15 | non ancora calcolata |
     | Indennità operativa | Art. 11 | non ancora calcolata |
     | Indennità operativa | Art. 8 | non ancora calcolata |
