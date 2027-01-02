@@ -7,6 +7,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.inputs import EmploymentPeriod, HigherDuties, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
@@ -16,9 +17,9 @@ pytestmark = pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("start", "replacement", "expected"),
     [
-        (date(2026, 3, 1), False, "57.11"),
-        (date(2026, 2, 9), True, "57.11"),
-        (date(2026, 3, 1), True, "18.17"),
+        (date(2026, 3, 1), False, "122.81"),
+        (date(2026, 2, 9), True, "122.81"),
+        (date(2026, 3, 1), True, "39.08"),
         (date(2026, 3, 12), True, "0.00"),
     ],
     ids=[
@@ -31,9 +32,12 @@ pytestmark = pytest.mark.census("alimentari-federalimentare")
 def test_general_food_duty_difference(
     start: date, replacement: bool, expected: str
 ) -> None:
-    """Higher TEM 1,853.19 less actual 1,796.08 including 65.70 IAR is 57.11.
+    """Higher TEM 1,853.19 less own TEM 1,730.38 is 122.81, the own IAR aside.
 
-    In a 31-day March, the level difference begins on day 21 for replacement.
+    Art. 27 compares the "retribuzione di fatto", which Art. 31 (p. 85) defines
+    without the IAR; Art. 51 lett. D (p. 118) has the IAR bear on the 13th, the
+    14th and the TFR alone.  In March the difference begins on day 21 for a
+    replacement: 7 of the 22 working days, 39.08.
     """
     result = commercio_run(
         ccnl_id="alimentari-federalimentare",
@@ -66,14 +70,14 @@ def test_general_food_passage_after_one_and_a_half_months() -> None:
 @pytest.mark.parametrize(
     ("role", "start", "amount"),
     [
-        ("sugar_industry", 1, "60.20"),
-        ("oil_industry", 1, "18.17"),
+        ("sugar_industry", 1, "125.90"),
+        ("oil_industry", 1, "39.08"),
         ("oil_industry", 12, "0.00"),
     ],
     ids=["sugar-from-day-one", "oil-from-day-21", "oil-wait"],
 )
 def test_section_replacement_pay(role: str, start: int, amount: str) -> None:
-    """The sugar fixed production gap is EUR 33.90 minus EUR 30.81."""
+    """The sugar fixed production gap is EUR 33.90 minus EUR 30.81, over 122.81."""
     result = commercio_run(
         ccnl_id="alimentari-federalimentare",
         level_code="6",
@@ -86,3 +90,24 @@ def test_section_replacement_pay(role: str, start: int, amount: str) -> None:
         i.amount for i in result.pay_items if "HIGHER_DUTIES" in i.item_id
     ) == Decimal(amount)
     assert not any(i.code == "higher_duties_passage_reached" for i in result.issues)
+
+
+@pytest.mark.parametrize("premium", [True, False], ids=["agreement", "art-51-bis"])
+def test_the_difference_from_3a_to_level_2(premium: bool) -> None:
+    """Art. 27, p. 74: (1,987.80 + 530.51) - (1,746.84 + 525.83) = 245.64.
+
+    The EDR is the same at both levels.  The element of Art. 51 bis (31.76),
+    paid without a company agreement, has "riflesso alcuno sugli istituti
+    contrattuali" (p. 119) and lowers the difference no more than the IAR.
+    """
+    result = commercio_run(
+        ccnl_id="alimentari-federalimentare",
+        level_code="3A",
+        category=WorkerCategory.IMPIEGATO,
+        employer=EmployerProfile(headcount=Headcount(50), second_level_premium=premium),
+        employment_period=EmploymentPeriod(date(2026, 1, 1), None),
+        higher_duties=(HigherDuties("2", date(2026, 3, 1), None, False),),
+    )
+    assert sum(
+        i.amount for i in result.pay_items if "HIGHER_DUTIES" in i.item_id
+    ) == Decimal("245.64")

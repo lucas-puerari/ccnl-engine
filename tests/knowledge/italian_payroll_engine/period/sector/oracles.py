@@ -1212,8 +1212,9 @@ _ALIMENTARI_FOURTEENTH = _twelfths(_ALIMENTARI_ITEMS, 6)
 #: giornaliera della retribuzione di fatto [...] sulla base di 1/26 della
 #: retribuzione mensile fissa" (Art. 34, p. 94), paid with November.
 #: 4 November, celebrated on the same Sunday, takes the same quota (Art. 30,
-#: p. 77): two quotas.
-_ALIMENTARI_SUNDAY_HOLIDAY = _cents(_ALIMENTARI / 26 * 2)
+#: p. 77): two quotas.  The IAR "incide esclusivamente su tredicesima,
+#: quattordicesima e T.F.R." (Art. 51 lett. D, p. 118): it is out of the quota.
+_ALIMENTARI_SUNDAY_HOLIDAY = _cents((_ALIMENTARI - _ALIMENTARI_ITEMS[2]) / 26 * 2)
 
 
 def _alimentari_year() -> tuple[Pay, ...]:

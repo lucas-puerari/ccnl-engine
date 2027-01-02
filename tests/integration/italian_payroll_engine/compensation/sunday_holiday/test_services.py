@@ -175,8 +175,9 @@ def _posted(result: PeriodResult, account: str) -> Decimal:
         (("concia-unic", "A"), Decimal("2973.75") - Decimal("25.82"), 25, 1),
         (_CONCIA, Decimal("2052.32"), 25, 1),
         # Art. 34: 1/26 of the retribuzione mensile fissa; 4 November takes
-        # the same quota (art. 30), on the same Sunday.
-        (_ALIMENTARI, Decimal("2184.22"), 26, 2),
+        # the same quota (art. 30), on the same Sunday; the IAR of 85.41 bears
+        # on the extra months and the TFR alone (art. 51 lett. D).
+        (_ALIMENTARI, Decimal("2184.22") - Decimal("85.41"), 26, 2),
     ],
     ids=["concia-unic-quadro", "concia-unic", "alimentari-federalimentare"],
 )

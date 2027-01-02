@@ -1197,7 +1197,7 @@
           },
           "role": "stagionale_campagna",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -1207,22 +1207,21 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "120",
-              "section": "Art. 51 ter - Premio di campagna (conserve vegetali)",
-              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 6 61,99"
+              "page": "120, 152",
+              "section": "Art. 51 ter - Premio di campagna (conserve vegetali); Art. 73 lett. A",
+              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 6 61,99 [Art. 73] La retribuzione annua da prendere a base per la determinazione della quota [...] è quella composta esclusivamente dalle somme erogate a specifico titolo di"
             },
-            "transformation": "61.99 EUR a month for level 6, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level.",
+            "transformation": "61.99 EUR a month for level 6, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level. The closed list of Art. 73 does not name it, so its monthly payments are out of the TFR base; its share of the 13th and the 14th stays in, as the list names both.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T15:47:45Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T15:47:45Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-01-ai-campaign-premium"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANCATA_CONTRATTAZIONE",
@@ -1634,7 +1633,7 @@
           },
           "role": "stagionale_campagna",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -1644,22 +1643,21 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "120",
-              "section": "Art. 51 ter - Premio di campagna (conserve vegetali)",
-              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 5 68,19"
+              "page": "120, 152",
+              "section": "Art. 51 ter - Premio di campagna (conserve vegetali); Art. 73 lett. A",
+              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 5 68,19 [Art. 73] La retribuzione annua da prendere a base per la determinazione della quota [...] è quella composta esclusivamente dalle somme erogate a specifico titolo di"
             },
-            "transformation": "68.19 EUR a month for level 5, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level.",
+            "transformation": "68.19 EUR a month for level 5, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level. The closed list of Art. 73 does not name it, so its monthly payments are out of the TFR base; its share of the 13th and the 14th stays in, as the list names both.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T15:47:45Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T15:47:45Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-01-ai-campaign-premium"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANCATA_CONTRATTAZIONE",
@@ -2071,7 +2069,7 @@
           },
           "role": "stagionale_campagna",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -2081,22 +2079,21 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "120",
-              "section": "Art. 51 ter - Premio di campagna (conserve vegetali)",
-              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 4 74,38"
+              "page": "120, 152",
+              "section": "Art. 51 ter - Premio di campagna (conserve vegetali); Art. 73 lett. A",
+              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 4 74,38 [Art. 73] La retribuzione annua da prendere a base per la determinazione della quota [...] è quella composta esclusivamente dalle somme erogate a specifico titolo di"
             },
-            "transformation": "74.38 EUR a month for level 4, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level.",
+            "transformation": "74.38 EUR a month for level 4, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level. The closed list of Art. 73 does not name it, so its monthly payments are out of the TFR base; its share of the 13th and the 14th stays in, as the list names both.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T15:47:45Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T15:47:45Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-01-ai-campaign-premium"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANCATA_CONTRATTAZIONE",
@@ -2467,7 +2464,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -2477,21 +2474,22 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "118",
-              "section": "Art. 51 lett. D - I.A.R., columns 'Nuovo I.A.R. dal 1/12/2023' and 'Nuovo I.A.R. dal 1/09/2027'",
-              "quote": "3         130       33,22           62,63            52,19           85,41          10,44           95,85"
+              "page": "118, 167",
+              "section": "Art. 51 lett. D; Protocollo viaggiatori o piazzisti, Art. 5",
+              "quote": "3         130       33,22           62,63            52,19           85,41          10,44           95,85 [Protocollo VV.PP. Art. 5] La 14° mensilità del viaggiatore o piazzista sarà computata sul minimo tabellare, l’indennità di contingenza e sugli aumenti biennali di anzianità"
             },
-            "transformation": "IAR of the level from 1 December 2023 and from 1 September 2027 as printed in the table; the tranches of 55 and 11 euro are set on parameter 137 and reparametrised.",
+            "transformation": "IAR of the level from 1 December 2023 and from 1 September 2027 as printed in the table; the tranches of 55 and 11 euro are set on parameter 137 and reparametrised. The fourteenth of a viaggiatore o piazzista (I category at level 2, II at level 3) leaves the IAR out.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-13T07:32:46Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:32:46Z",
-              "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "verification_status": "unverified"
             }
+          },
+          "role_months_per_year": {
+            "sales_representative": 13,
+            "travelling_salesperson": 13
           }
         },
         {
@@ -2508,7 +2506,7 @@
           },
           "role": "stagionale_campagna",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -2518,22 +2516,21 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "120",
-              "section": "Art. 51 ter - Premio di campagna (conserve vegetali)",
-              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 3 80,58"
+              "page": "120, 152",
+              "section": "Art. 51 ter - Premio di campagna (conserve vegetali); Art. 73 lett. A",
+              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 3 80,58 [Art. 73] La retribuzione annua da prendere a base per la determinazione della quota [...] è quella composta esclusivamente dalle somme erogate a specifico titolo di"
             },
-            "transformation": "80.58 EUR a month for level 3, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level.",
+            "transformation": "80.58 EUR a month for level 3, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level. The closed list of Art. 73 does not name it, so its monthly payments are out of the TFR base; its share of the 13th and the 14th stays in, as the list names both.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T15:47:45Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T15:47:45Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-01-ai-campaign-premium"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANCATA_CONTRATTAZIONE",
@@ -2945,7 +2942,7 @@
           },
           "role": "stagionale_campagna",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -2955,22 +2952,21 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "120",
-              "section": "Art. 51 ter - Premio di campagna (conserve vegetali)",
-              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 3A 89,88"
+              "page": "120, 152",
+              "section": "Art. 51 ter - Premio di campagna (conserve vegetali); Art. 73 lett. A",
+              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 3A 89,88 [Art. 73] La retribuzione annua da prendere a base per la determinazione della quota [...] è quella composta esclusivamente dalle somme erogate a specifico titolo di"
             },
-            "transformation": "89.88 EUR a month for level 3A, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level.",
+            "transformation": "89.88 EUR a month for level 3A, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level. The closed list of Art. 73 does not name it, so its monthly payments are out of the TFR base; its share of the 13th and the 14th stays in, as the list names both.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T15:47:45Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T15:47:45Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-01-ai-campaign-premium"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANCATA_CONTRATTAZIONE",
@@ -3341,7 +3337,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -3351,21 +3347,22 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "118",
-              "section": "Art. 51 lett. D - I.A.R., columns 'Nuovo I.A.R. dal 1/12/2023' and 'Nuovo I.A.R. dal 1/09/2027'",
-              "quote": "2         165       42,16           79,49            66,24          108,40          13,25          121,65"
+              "page": "118, 167",
+              "section": "Art. 51 lett. D; Protocollo viaggiatori o piazzisti, Art. 5",
+              "quote": "2         165       42,16           79,49            66,24          108,40          13,25          121,65 [Protocollo VV.PP. Art. 5] La 14° mensilità del viaggiatore o piazzista sarà computata sul minimo tabellare, l’indennità di contingenza e sugli aumenti biennali di anzianità"
             },
-            "transformation": "IAR of the level from 1 December 2023 and from 1 September 2027 as printed in the table; the tranches of 55 and 11 euro are set on parameter 137 and reparametrised.",
+            "transformation": "IAR of the level from 1 December 2023 and from 1 September 2027 as printed in the table; the tranches of 55 and 11 euro are set on parameter 137 and reparametrised. The fourteenth of a viaggiatore o piazzista (I category at level 2, II at level 3) leaves the IAR out.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-13T07:32:46Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:32:46Z",
-              "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "verification_status": "unverified"
             }
+          },
+          "role_months_per_year": {
+            "sales_representative": 13,
+            "travelling_salesperson": 13
           }
         },
         {
@@ -3382,7 +3379,7 @@
           },
           "role": "stagionale_campagna",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -3392,22 +3389,21 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "120",
-              "section": "Art. 51 ter - Premio di campagna (conserve vegetali)",
-              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 2 102,28"
+              "page": "120, 152",
+              "section": "Art. 51 ter - Premio di campagna (conserve vegetali); Art. 73 lett. A",
+              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 2 102,28 [Art. 73] La retribuzione annua da prendere a base per la determinazione della quota [...] è quella composta esclusivamente dalle somme erogate a specifico titolo di"
             },
-            "transformation": "102.28 EUR a month for level 2, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level.",
+            "transformation": "102.28 EUR a month for level 2, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level. The closed list of Art. 73 does not name it, so its monthly payments are out of the TFR base; its share of the 13th and the 14th stays in, as the list names both.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T15:47:45Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T15:47:45Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-01-ai-campaign-premium"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANCATA_CONTRATTAZIONE",
@@ -3819,7 +3815,7 @@
           },
           "role": "stagionale_campagna",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -3829,22 +3825,21 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "120",
-              "section": "Art. 51 ter - Premio di campagna (conserve vegetali)",
-              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 1 123,97"
+              "page": "120, 152",
+              "section": "Art. 51 ter - Premio di campagna (conserve vegetali); Art. 73 lett. A",
+              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 1 123,97 [Art. 73] La retribuzione annua da prendere a base per la determinazione della quota [...] è quella composta esclusivamente dalle somme erogate a specifico titolo di"
             },
-            "transformation": "123.97 EUR a month for level 1, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level.",
+            "transformation": "123.97 EUR a month for level 1, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level. The closed list of Art. 73 does not name it, so its monthly payments are out of the TFR base; its share of the 13th and the 14th stays in, as the list names both.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T15:47:45Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T15:47:45Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-01-ai-campaign-premium"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANCATA_CONTRATTAZIONE",
@@ -4256,7 +4251,7 @@
           },
           "role": "quadro",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -4266,22 +4261,21 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "64",
-              "section": "Art. 23 - Quadri, Indennita di funzione",
-              "quote": "Ai Quadri viene riconosciuta una indennità di funzione nella misura di euro 100,00 mensili"
+              "page": "64, 152",
+              "section": "Art. 23 - Quadri, Indennita di funzione; Art. 73 lett. A",
+              "quote": "Ai Quadri viene riconosciuta una indennità di funzione nella misura di euro 100,00 mensili [Art. 73] La retribuzione annua da prendere a base per la determinazione della quota [...] è quella composta esclusivamente dalle somme erogate a specifico titolo di"
             },
-            "transformation": "Indennità di funzione of the Quadri, EUR 100.00 a month (Art. 23), paid with the role 'quadro'.",
+            "transformation": "Indennità di funzione of the Quadri, EUR 100.00 a month (Art. 23), paid with the role 'quadro'. The closed list of Art. 73 does not name it, so its monthly payments are out of the TFR base; its share of the 13th and the 14th stays in, as the list names both.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-13T07:32:46Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-13T07:32:46Z",
-              "verification_status": "verified",
-              "review_id": "2026-10-13-ai-production"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "PREMIO_CAMPAGNA",
@@ -4297,7 +4291,7 @@
           },
           "role": "stagionale_campagna",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -4307,22 +4301,21 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "120",
-              "section": "Art. 51 ter - Premio di campagna (conserve vegetali)",
-              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 1S 142,57"
+              "page": "120, 152",
+              "section": "Art. 51 ter - Premio di campagna (conserve vegetali); Art. 73 lett. A",
+              "quote": "viene corrisposto – salvo che la contrattazione aziendale di secondo livello o specifici accordi di settore sottoscritti dalle Parti stipulanti interessate (Anicav, Unionfood e OO.SS.) non dispongono diversamente – un premio di campagna per i soli lavoratori stagionali addetti ai processi di lavorazione e trasformazione del pomodoro e piselli freschi. L’importo mensile di tale premio è riportato nella seguente tabella: [...] 1S 142,57 [Art. 73] La retribuzione annua da prendere a base per la determinazione della quota [...] è quella composta esclusivamente dalle somme erogate a specifico titolo di"
             },
-            "transformation": "142.57 EUR a month for level 1S, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level.",
+            "transformation": "142.57 EUR a month for level 1S, paid with the role 'stagionale_campagna' (a seasonal worker on the processing of tomatoes and fresh peas). Where company or sector bargaining is exercised the premium flows into the variable premium and the caller leaves the role out. The clause sets no other condition: the monthly amount is paid like the other allowances of the level. The closed list of Art. 73 does not name it, so its monthly payments are out of the TFR base; its share of the 13th and the 14th stays in, as the list names both.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T15:47:45Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T15:47:45Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-01-ai-campaign-premium"
+              "verification_status": "unverified"
             }
-          }
+          },
+          "tfr_relevant": false,
+          "extra_months_in_tfr": true
         },
         {
           "code": "MANCATA_CONTRATTAZIONE",
@@ -4638,7 +4631,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "d48363c4e206d2243a22e61523f50dbf53cd8b3d221b87ad9c7eaf15bf784170",
+    "source_hash": "7a3f2e60673f8e404623d7bf5893633cfbc09cd51e5713dbf54282926feb329f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5829,7 +5822,7 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": null,
-                "value": "0.40"
+                "value": "0.55"
               }
             ]
           },
@@ -5843,7 +5836,7 @@
             "operaio"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -5853,20 +5846,164 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "87-90",
-              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria dei distillatori, column Operai",
-              "quote": "Industria dei distillatori [...] 10) Lavoro oltre le 40 ore settimanali notturno 40%"
+              "page": "85, 89",
+              "section": "Art. 31 - Maggiorazioni",
+              "quote": "Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore. [tabella] 10) Lavoro oltre le 40 ore settimanali notturno 40% [riga 6] Lavoro notturno (dalle 22 alle 6) non compreso in turni 55%"
             },
-            "transformation": "Base: the retribuzione mensile di fatto (minimo, ex contingenza, scatti, superminimo) divided by 173 (Art. 31); the premiums do not cumulate. Rate of the Operai column of the table 'Industria dei distillatori' for the sub-sector code 'distillatori'; the intermedi, a category the engine does not hold, are not modelled.",
+            "transformation": "DECLARED READING, the one in the worker's favour: 55% of the night work out of the shifts absorbs the 40% of row 10, since both rows describe the same hours and the greater premium absorbs the lesser.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-01T17:28:20Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-01T17:28:20Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-01-ai-overtime-subsectors"
+              "verification_status": "unverified"
+            }
+          },
+          "shift_workers": false
+        },
+        {
+          "code": "OT_NOTTURNO_DISTILLATORI_OPERAI_TURNI",
+          "description": "Straordinario notturno dei turnisti, distillatori, operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "distillatori"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "85, 89",
+              "section": "Art. 31 - Maggiorazioni",
+              "quote": "Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore. [tabella] 7) Lavoro oltre le 40 ore settimanali feriali a turni 60% 60%"
+            },
+            "transformation": "Row 7, 60% of the overtime of a weekday of the workers on shifts, absorbs every lower night row for a turnista (in_periodic_shift).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_DISTILLATORI_IMPIEGATI_TURNI",
+          "description": "Straordinario notturno dei turnisti, distillatori, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "distillatori"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "shift_workers": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "85, 89",
+              "section": "Art. 31 - Maggiorazioni",
+              "quote": "Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore. [tabella] 7) Lavoro oltre le 40 ore settimanali feriali a turni 60% 60%"
+            },
+            "transformation": "Row 7, 60% of the overtime of a weekday of the workers on shifts, absorbs every lower night row for a turnista (in_periodic_shift).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_DISTILLATORI_IMPIEGATI",
+          "description": "Straordinario notturno, distillatori, impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "distillatori"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "shift_workers": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "85, 89",
+              "section": "Art. 31 - Maggiorazioni",
+              "quote": "Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore. [tabella] 6) Lavoro notturno (dalle 22 alle 6) non compreso in turni 55% 50%"
+            },
+            "transformation": "Row 10 prints no night overtime rate for the impiegati: the hour keeps the 50% of the night work of row 6, which absorbs the 45% of row 1.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
             }
           }
         },
@@ -6225,6 +6362,56 @@
           }
         },
         {
+          "code": "OT_NOTTURNO_BIRRA_MALTO_IMPIEGATI_TURNISTI",
+          "description": "Straordinario feriale notturno, Industria della birra e del malto, Impiegati, turnisti",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "birra_malto"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "89",
+              "section": "Art. 31 - Maggiorazioni, birra e malto, righe 6 e 9",
+              "quote": "9) Lavoro oltre le 40 ore settimanali dei turnisti in aggiunta al lavoro notturno di 8 ore iniziato alle 22 - 100%"
+            },
+            "transformation": "Row 9, 100%, pays only the overtime a turnista adds to a night shift of 8 hours, stated with a ShiftWorkEvent of the night; any other night overtime of a turnista is row 6, 65%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2023-12-01",
+              "verification_status": "unverified"
+            }
+          },
+          "shift_workers": true,
+          "after_night_shift": "8"
+        },
+        {
           "code": "OT_NOTTURNO_BIRRA_MALTO_IMPIEGATI",
           "description": "Straordinario feriale notturno, Industria della birra e del malto, Impiegati",
           "kind": "percentage",
@@ -6273,8 +6460,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-01-ai-overtime-subsectors"
             }
-          },
-          "shift_workers": false
+          }
         },
         {
           "code": "OT_FESTIVO_BIRRA_MALTO_IMPIEGATI",
@@ -9089,58 +9275,6 @@
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
           }
-        },
-        {
-          "code": "OT_NOTTURNO_BIRRA_MALTO_IMPIEGATI_TURNISTI",
-          "description": "Straordinario feriale notturno, Industria della birra e del malto, Impiegati, turnisti",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2023-12-01",
-                "valid_until": null,
-                "value": "1.00"
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "night"
-          ],
-          "subsectors": [
-            "birra_malto"
-          ],
-          "categories": [
-            "impiegato",
-            "quadro"
-          ],
-          "provenance": {
-            "status": "verified",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-industria-alimentare-2024-03-01",
-                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
-                "kind": "associazione",
-                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-                "published_on": "2024-03-01",
-                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
-              },
-              "page": "87-90",
-              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria della birra e del malto, column Impiegati",
-              "quote": "Industria della birra e del malto [...] 9) Lavoro oltre le 40 ore settimanali dei turnisti in aggiunta al lavoro notturno di 8 ore iniziato alle 22 - 100%"
-            },
-            "transformation": "Night overtime of a turnista (OvertimeEvent.in_periodic_shift) after a night shift, Impiegati column: 100%; the others keep the 65% of row 6. Base: the retribuzione mensile di fatto divided by 173.",
-            "extraction": {
-              "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T00:00:00Z",
-              "effective_from": "2023-12-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
-            }
-          },
-          "shift_workers": true
         },
         {
           "code": "OT_DIURNO_DISTILLATORI_OPERAI_TURNI",
@@ -14857,7 +14991,7 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": null,
-                "value": "0.45"
+                "value": "0.50"
               }
             ]
           },
@@ -14869,7 +15003,7 @@
             "operaio"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -14879,20 +15013,17 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria conserve vegetali, Operai",
-              "quote": "Lavoro notturno festivo 45%",
-              "page": "90"
+              "page": "85, 90",
+              "section": "Art. 31 - Maggiorazioni",
+              "quote": "Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore. [tabella] 10) Lavoro notturno festivo 45% [riga 4] Lavoro eseguito nelle festività nazionali 50%"
             },
-            "transformation": "45% of the hourly retribuzione mensile di fatto over 173, table 'conserve vegetali, Operai'; the tables of the other sub-sectors have no row of ordinary night holiday work.",
+            "transformation": "DECLARED READING, the one in the worker's favour: 50% of the day holiday work absorbs the 45% of row 10, since both rows describe the same hours and the greater premium absorbs the lesser.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-02T16:41:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verification_status": "verified",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-02T16:41:58Z",
-              "review_id": "2026-11-02-ai-night-holiday"
+              "verification_status": "unverified"
             }
           }
         },
@@ -14905,7 +15036,7 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": null,
-                "value": "0.45"
+                "value": "0.50"
               }
             ]
           },
@@ -14918,7 +15049,7 @@
             "quadro"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -14928,20 +15059,17 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria conserve vegetali, Intermedi e Impiegati",
-              "quote": "Lavoro notturno festivo 45%",
-              "page": "90"
+              "page": "85, 90",
+              "section": "Art. 31 - Maggiorazioni",
+              "quote": "Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore. [tabella] 10) Lavoro notturno festivo 45% [riga 4] Lavoro eseguito nelle festività nazionali 50%"
             },
-            "transformation": "45% of the hourly retribuzione mensile di fatto over 173, table 'conserve vegetali, Intermedi e Impiegati'; the tables of the other sub-sectors have no row of ordinary night holiday work.",
+            "transformation": "DECLARED READING, the one in the worker's favour: 50% of the day holiday work absorbs the 45% of row 10, since both rows describe the same hours and the greater premium absorbs the lesser.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-02T16:41:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verification_status": "verified",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-02T16:41:58Z",
-              "review_id": "2026-11-02-ai-night-holiday"
+              "verification_status": "unverified"
             }
           }
         },
@@ -14954,7 +15082,7 @@
               {
                 "valid_from": "2023-12-01",
                 "valid_until": null,
-                "value": "0.50"
+                "value": "0.65"
               }
             ]
           },
@@ -14963,7 +15091,7 @@
             "avicoli"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -14973,20 +15101,17 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria macellazione e lavorazione delle specie avicole",
-              "quote": "Lavoro notturno festivo 50%",
-              "page": "92"
+              "page": "85, 92",
+              "section": "Art. 31 - Maggiorazioni",
+              "quote": "Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore. [tabella] 11) Lavoro notturno festivo 50% [riga 4] Lavoro eseguito nelle festività 65%"
             },
-            "transformation": "50% of the hourly retribuzione mensile di fatto over 173, table 'macellazione e lavorazione delle specie avicole'; the tables of the other sub-sectors have no row of ordinary night holiday work.",
+            "transformation": "DECLARED READING, the one in the worker's favour: 65% of the day holiday work absorbs the 50% of row 11, since both rows describe the same hours and the greater premium absorbs the lesser.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-02T16:41:58Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
-              "verification_status": "verified",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-02T16:41:58Z",
-              "review_id": "2026-11-02-ai-night-holiday"
+              "verification_status": "unverified"
             }
           }
         },
@@ -15722,7 +15847,7 @@
       ],
       "divisor": "26",
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-industria-alimentare-2024-03-01",
@@ -15732,23 +15857,24 @@
             "published_on": "2024-03-01",
             "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
           },
-          "page": "77, 94",
-          "section": "Art. 34 - Giorni festivi - Festività infrasettimanali e nazionali; Art. 30 - Orario di lavoro",
-          "quote": "Nel solo caso in cui una delle giornate festive sopra indicate cada di domenica ai lavoratori è dovuto, in aggiunta al normale trattamento economico, un importo pari ad una quota giornaliera della retribuzione di fatto. Il predetto importo sarà determinato sulla base di 1/26 della retribuzione mensile fissa. [Art. 30] Per quanto riguarda la festività del 4 novembre il lavoratore beneficerà del trattamento economico previsto per le festività che coincidono con la domenica."
+          "page": "77, 94, 118, 119",
+          "section": "Art. 34 - Giorni festivi - Festività infrasettimanali e nazionali; Art. 30 - Orario di lavoro; Art. 51 lett. D; Art. 51 bis",
+          "quote": "Nel solo caso in cui una delle giornate festive sopra indicate cada di domenica ai lavoratori è dovuto, in aggiunta al normale trattamento economico, un importo pari ad una quota giornaliera della retribuzione di fatto. Il predetto importo sarà determinato sulla base di 1/26 della retribuzione mensile fissa. [Art. 30] Per quanto riguarda la festività del 4 novembre il lavoratore beneficerà del trattamento economico previsto per le festività che coincidono con la domenica. [Art. 51 lett. D] Tale voce retributiva non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione che incide esclusivamente su tredicesima, quattordicesima e T.F.R. [Art. 51 bis] Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali e/o di legge"
         },
-        "transformation": "The festività of points b) (25 April, 1 May, 2 June), c) (1 and 6 January, Easter Monday, 15 August, 1 November, 8 and 25 and 26 December) and d) (the Santo Patrono) of art. 34 on a Sunday: the fixed monthly pay of the chain (minimo, contingenza, EDR, IAR, scatti, individual elements) over 26. The patron saint day of the production unit, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. 4 November (art. 30), celebrated on the first Sunday of November (L. 54/1977 art. 1 c. 2), takes the same quota with November.",
-        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the 2024 list: its Sunday stays open. The local associations may agree by January another day for a patron on a Sunday or on another festività: that day is the one to state.",
+        "transformation": "The festività of points b) (25 April, 1 May, 2 June), c) (1 and 6 January, Easter Monday, 15 August, 1 November, 8 and 25 and 26 December) and d) (the Santo Patrono) of art. 34 on a Sunday: the fixed monthly pay of the chain (minimo, contingenza, EDR, scatti, individual elements, without the IAR, which bears on the 13th, the 14th and the TFR alone, and without the element of Art. 51 bis, which bears on no institute) over 26. The patron saint day of the production unit, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. 4 November (art. 30), celebrated on the first Sunday of November (L. 54/1977 art. 1 c. 2), takes the same quota with November.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T04:54:00Z",
+          "extraction_timestamp": "2027-01-02T14:00:00Z",
           "effective_from": "2024-03-01",
-          "verification_status": "verified",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T04:54:00Z",
-          "review_id": "2026-12-23-ai-patron-saint-holiday"
-        }
-      }
+          "verification_status": "unverified"
+        },
+        "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the 2024 list: its Sunday stays open. The local associations may agree by January another day for a patron on a Sunday or on another festività: that day is the one to state."
+      },
+      "excluded": [
+        "IAR",
+        "MANCATA_CONTRATTAZIONE"
+      ]
     },
     "insured_absence": {
       "maternity": {
@@ -16407,6 +16533,192 @@
           "bands": [
             {
               "levels": [
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 48,
+              "months": 2,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 3,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "months": 1,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "days": 15,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 48,
+              "months": 1,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "days": 15,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "days": 15,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 22,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 48,
+              "days": 15,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "days": 7,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 15,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
                 "1S",
                 "1"
               ],
@@ -16414,7 +16726,11 @@
                 "dismissal"
               ],
               "up_to_months": 48,
-              "months": 2
+              "months": 2,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16425,7 +16741,11 @@
                 "dismissal"
               ],
               "up_to_months": null,
-              "months": 3
+              "months": 3,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16436,7 +16756,11 @@
                 "resignation"
               ],
               "up_to_months": 48,
-              "months": 1
+              "months": 1,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16448,7 +16772,11 @@
               ],
               "up_to_months": null,
               "months": 1,
-              "days": 15
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16458,7 +16786,11 @@
                 "dismissal"
               ],
               "up_to_months": 48,
-              "months": 1
+              "months": 1,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16469,7 +16801,11 @@
               ],
               "up_to_months": null,
               "months": 1,
-              "days": 15
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16479,7 +16815,11 @@
                 "resignation"
               ],
               "up_to_months": 48,
-              "days": 15
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16489,7 +16829,11 @@
                 "resignation"
               ],
               "up_to_months": null,
-              "days": 22
+              "days": 22,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16503,7 +16847,11 @@
                 "dismissal"
               ],
               "up_to_months": 48,
-              "days": 15
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16517,7 +16865,11 @@
                 "dismissal"
               ],
               "up_to_months": null,
-              "months": 1
+              "months": 1,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16531,7 +16883,11 @@
                 "resignation"
               ],
               "up_to_months": 48,
-              "days": 7
+              "days": 7,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             },
             {
               "levels": [
@@ -16545,7 +16901,11 @@
                 "resignation"
               ],
               "up_to_months": null,
-              "days": 15
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
             }
           ],
           "starts": "first_or_sixteenth",
@@ -16560,19 +16920,18 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "151",
-              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni",
-              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti."
+              "page": "150, 151",
+              "section": "Art. 72 III; Nota a verbale avicoli",
+              "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [III. Operai] Il licenziamento dell’operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana [Avicoli] I termini di preavviso per il caso di licenziamento di lavoratori che abbiano superato il periodo di prova, sono stabiliti come segue"
             },
-            "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days.",
+            "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days. The note changes the length of the notice only: the notice of an operaio runs from any day, as the general Art. 72 III says.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6.2-sol",
-              "extraction_timestamp": "2026-12-31T04:32:03+00:00",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
               "effective_from": "2023-12-01",
               "verification_status": "unverified"
-            },
-            "note": "Art. 21, source p. 50: «con un periodo di preavviso di 15 giorni»; «Il periodo di preavviso può essere sostituito dalla corrispondente indennità.» Only at training end, with apprentice pay maintained during notice."
+            }
           },
           "apprentice_end_days": 15
         }
@@ -16614,21 +16973,26 @@
             "published_on": "2024-03-01",
             "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
           },
-          "page": "74,116",
-          "section": "Art. 27 and Art. 51 A",
-          "quote": "percepita e quella minima del predetto livello superiore."
+          "page": "74, 85, 118, 119",
+          "section": "Art. 27; Art. 31; Art. 51 lett. D; Art. 51 bis",
+          "quote": "dovrà essere corrisposto un compenso di importo pari alla differenza fra la retribuzione di fatto percepita e quella minima del predetto livello superiore. [Art. 31] la retribuzione mensile di fatto (e cioè minimo tabellare, ex indennità di contingenza, eventuali scatti di anzianità, eventuale superminimo, eventuale aumento individuale) [Art. 51 lett. D] incide esclusivamente su tredicesima, quattordicesima e T.F.R. [Art. 51 bis] Gli importi suddetti non hanno riflesso alcuno sugli istituti contrattuali"
         },
-        "transformation": "Art. 27 is the general rule. The sugar and oil sections have their own rules, selected by the declared role sugar_industry or oil_industry. A replacement of a worker who keeps the post is paid from day 21; an assignment that does not say so is an ordinary one, paid from day one. The higher minimum is the tabular minimum, the contingency allowance and the EDR (Art. 51 A). A month and a half is one calendar month plus fifteen days; the run gives notice when the time at one level reaches the threshold, and the caller records the promotion.",
+        "transformation": "Art. 27 is the general rule. The sugar and oil sections have their own rules, selected by the declared role sugar_industry or oil_industry. A replacement of a worker who keeps the post is paid from day 21; an assignment that does not say so is an ordinary one, paid from day one. The higher minimum is the tabular minimum, the contingency allowance and the EDR (Art. 51 A). A month and a half is one calendar month plus fifteen days; the run gives notice when the time at one level reaches the threshold, and the caller records the promotion. DECLARED READING: the IAR and the element of Art. 51 bis are left out of the actual pay compared, since the higher minimum does not hold them either, Art. 31 defines the retribuzione di fatto without them and Arts. 51 and 51 bis keep them off every other institute; counting them on one side alone would take the worker's own IAR off the compensation.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:00:00Z",
+          "effective_from": "2023-12-01",
           "verification_status": "unverified"
         }
       },
       "excluded_roles": [
         "sugar_industry",
         "oil_industry"
+      ],
+      "left_out": [
+        "IAR",
+        "MANCATA_CONTRATTAZIONE"
       ]
     },
     "higher_duties_by_role": {
@@ -16639,6 +17003,8 @@
         ],
         "exclude_seniority": true,
         "left_out": [
+          "IAR",
+          "MANCATA_CONTRATTAZIONE",
           "sugar_production_premium"
         ],
         "monthly_premium_by_level": {
@@ -16689,7 +17055,7 @@
             "extraction_timestamp": "2026-12-31T10:40:28Z",
             "verification_status": "unverified"
           },
-          "transformation": "Price every day of higher duties including replacement. Use the general minimum components and exclude earned seniority and any separately declared sugar_production_premium from actual pay. Add the positive difference of the fixed level premiums where the annex prints both rates; the positive premium difference is not absorbed by excess actual pay, a worker-favourable reading. The own-level premium itself is not created by this rule. Declare the section for ordinary higher duties with fixed premium eligibility; separate team replacement pay, shift weeks with at least three higher-duty days, and seasonal campaign premium eligibility are not inferred. Protected replacement does not count towards passage; record the actual promotion if the absence becomes permanent."
+          "transformation": "Price every day of higher duties including replacement. Use the general minimum components and exclude earned seniority and any separately declared sugar_production_premium from actual pay. Add the positive difference of the fixed level premiums where the annex prints both rates; the positive premium difference is not absorbed by excess actual pay, a worker-favourable reading. The own-level premium itself is not created by this rule. Declare the section for ordinary higher duties with fixed premium eligibility; separate team replacement pay, shift weeks with at least three higher-duty days, and seasonal campaign premium eligibility are not inferred. Protected replacement does not count towards passage; record the actual promotion if the absence becomes permanent. The IAR and the element of Art. 51 bis are no part of the actual pay compared: they bear on the 13th, the 14th and the TFR alone (Art. 51 lett. D, p. 118) and on no institute (Art. 51 bis, p. 119), and the higher minimum does not hold them."
         }
       },
       "oil_industry": {
@@ -16736,8 +17102,12 @@
             "extraction_timestamp": "2026-12-31T10:40:28Z",
             "verification_status": "unverified"
           },
-          "transformation": "Pay the positive general wage gap to the higher minimum, from calendar day 21 for a protected replacement, with no passage credit. Use the section's destination limits for passage notices on ordinary duties. The text links ordinary compensation to passage; retain wage entitlement from day one by the worker-favourable general-rule reading rather than delaying ordinary pay until recognition. No separate fixed oil premium is stated in this clause."
-        }
+          "transformation": "Pay the positive general wage gap to the higher minimum, from calendar day 21 for a protected replacement, with no passage credit. Use the section's destination limits for passage notices on ordinary duties. The text links ordinary compensation to passage; retain wage entitlement from day one by the worker-favourable general-rule reading rather than delaying ordinary pay until recognition. No separate fixed oil premium is stated in this clause. The IAR and the element of Art. 51 bis are no part of the actual pay compared: they bear on the 13th, the 14th and the TFR alone (Art. 51 lett. D, p. 118) and on no institute (Art. 51 bis, p. 119), and the higher minimum does not hold them."
+        },
+        "left_out": [
+          "IAR",
+          "MANCATA_CONTRATTAZIONE"
+        ]
       }
     },
     "union_dues": {
