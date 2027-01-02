@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from italian_payroll_engine.event.facade import (
     AbsenceEvent,
@@ -42,6 +42,20 @@ _BONUS_KINDS: dict[str, str] = {
     "contract_renewal": "contract_renewal_earning",
     "commission": "commission_earning",
     "family_allowance": "family_allowance_earning",
+    "bilateral_income_support": "bilateral_income_support_earning",
+}
+
+_BonusItemKind = Literal[
+    "commission_earning",
+    "family_allowance_earning",
+    "bilateral_income_support_earning",
+]
+
+#: The bonus kinds the pay item tells apart from a bonus.
+_BONUS_ITEM_KINDS: dict[str, _BonusItemKind] = {
+    "commission": "commission_earning",
+    "family_allowance": "family_allowance_earning",
+    "bilateral_income_support": "bilateral_income_support_earning",
 }
 
 
@@ -153,11 +167,7 @@ def _standard_event_item(
             payment_date=payment_date,
             quantity=Decimal(1),
             amount=gross,
-            kind="commission_earning"
-            if event.kind == "commission"
-            else "family_allowance_earning"
-            if event.kind == "family_allowance"
-            else "bonus_earning",
+            kind=_BONUS_ITEM_KINDS.get(event.kind, "bonus_earning"),
         )
         return bonus, _BONUS_KINDS.get(event.kind, "bonus_earning")
     return _work_time_item(event, gross, evt_id, cp, payment_date)

@@ -45,8 +45,12 @@ def plan_unpaid_days(
         facts = plan.facts_by_run.get(run.run_id)
         if facts is None or not facts.events:
             continue
-        events = facts.events if ccnl is None else with_named_leaves(facts.events, ccnl)
         worker = plan.employment_for(run, plan.payment_for(run).payment_date)
+        events = (
+            facts.events
+            if ccnl is None
+            else with_named_leaves(facts.events, ccnl, worker.level_code)
+        )
         unpaid |= unpaid_days(events, ccnl, worker)
         unknown |= unknown_accrual_days(events, ccnl, worker)
     return unpaid, unknown

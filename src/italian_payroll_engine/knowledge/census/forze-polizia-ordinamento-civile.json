@@ -94,6 +94,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_stipend_is_a_twelfth_of_the_table[COMM_CAPO-2026-2576.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_stipend_is_a_twelfth_of_the_table[VICE_ISP-2026-2135.30]",
         "tests/unit/italian_payroll_engine/compensation/element/test_police_ranks_2025.py::test_agent_stipend_by_year[day2-1801.53]"
       ],
       "remediation": "Exact collected CCNL-specific case: AGENTE 2026: €1801.53/month. Other ranks/conditions require separate coverage."
@@ -111,6 +113,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_stipend_is_a_twelfth_of_the_table[COMM_CAPO-2027-2602.52]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_stipend_is_a_twelfth_of_the_table[VICE_ISP-2027-2157.24]",
         "tests/unit/italian_payroll_engine/compensation/element/test_police_ranks_2025.py::test_agent_stipend_by_year[day3-1820.04]"
       ],
       "remediation": "Exact collected CCNL-specific case: AGENTE 2027: €1820.04/month. Other ranks/conditions require separate coverage."
@@ -467,6 +471,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_three_hours_of_overtime_at_the_amount_of_the_rank[2026-night-50.82]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_three_hours_of_overtime_at_the_amount_of_the_rank[2026-night_holiday-58.65]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_three_hours_of_overtime_at_the_amount_of_the_rank[2026-weekday-44.94]",
         "tests/unit/italian_payroll_engine/working_time/overtime/test_police_overtime.py::test_the_amount_of_the_qualifica_is_paid_per_hour[AGENTE-day2-holiday-14.30]"
       ],
       "remediation": "Exact collected CCNL-specific case: AGENTE 2026 festivo €14.30/hour. Other ranks/conditions require separate coverage."
@@ -484,6 +491,9 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_three_hours_of_overtime_at_the_amount_of_the_rank[2027-holiday-51.33]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_three_hours_of_overtime_at_the_amount_of_the_rank[2027-night_holiday-59.22]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_three_hours_of_overtime_at_the_amount_of_the_rank[2027-weekday-45.39]",
         "tests/unit/italian_payroll_engine/working_time/overtime/test_police_overtime.py::test_the_amount_of_the_qualifica_is_paid_per_hour[AGENTE-day4-night_holiday-16.67]"
       ],
       "remediation": "Exact collected CCNL-specific case: AGENTE 2027 notturno festivo €16.67/hour. Other ranks/conditions require separate coverage."
@@ -771,6 +781,8 @@
       "calculation": "seniority_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_functional_allowance_of_the_month[coordinator_four_years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_functional_allowance_of_the_month[coordinator_under_four]",
         "tests/unit/italian_payroll_engine/compensation/element/test_police_ranks_2025.py::test_coordinator_increment_after_four_years[started2-246.82]"
       ],
       "remediation": "Exact collected CCNL-specific case: coordinatore, four-year threshold: €12/year = €1/month. Other ranks/conditions require separate coverage."
@@ -788,6 +800,12 @@
       "calculation": "seniority_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_functional_allowance_of_the_month[agent_17]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_functional_allowance_of_the_month[agent_27]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_functional_allowance_of_the_month[agent_32]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_functional_allowance_of_the_month[inspector_17]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_functional_allowance_of_the_month[inspector_27]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_functional_allowance_of_the_month[inspector_32]",
         "tests/unit/italian_payroll_engine/compensation/element/test_police_functional_allowance.py::test_agent_functional_allowance_bands[204-allowance1-monthly_total1]",
         "tests/unit/italian_payroll_engine/compensation/element/test_police_functional_allowance.py::test_agent_functional_allowance_bands[324-allowance2-monthly_total2]",
         "tests/unit/italian_payroll_engine/compensation/element/test_police_functional_allowance.py::test_agent_functional_allowance_bands[384-allowance3-monthly_total3]"
@@ -1009,7 +1027,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/working_time/test_police_shift.py::test_the_allowance_of_the_territory_control_shifts[roles0-night-4-40.00]",
-        "tests/integration/italian_payroll_engine/working_time/test_police_shift.py::test_the_allowance_of_the_territory_control_shifts[roles1-day-3-15.00]"
+        "tests/integration/italian_payroll_engine/working_time/test_police_shift.py::test_the_allowance_of_the_territory_control_shifts[roles1-day-3-15.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_allowance_of_the_territory_control_shifts[evening]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_decrees_text.py::test_the_allowance_of_the_territory_control_shifts[night]"
       ],
       "remediation": "Exact collected CCNL-specific case: 4 territory-control night shifts at €10 each. Other ranks/conditions require separate coverage."
     },

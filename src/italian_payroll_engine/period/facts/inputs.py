@@ -173,6 +173,8 @@ class PeriodFacts:
             An omitted code is unknown, not ordinary attendance.
         annual_attendance: Certified worked and protected day counts for the
             annual award in its due pay month. ``None`` means unknown.
+        agile_work_days: Employer-confirmed dates worked in formal agile
+            mode, not any day worked away from the usual site.
         weekly_rest_days: Days of weekly rest of the month, for a worker whose
             rest rotates: a holiday is compared with them, not with
             ``Employment.weekly_rest_day``.  Empty states no day of rest;
@@ -242,6 +244,7 @@ class PeriodFacts:
     annual_attendance: AnnualAttendance | None = None
     holidays_as_permit: tuple[str, ...] = ()
     weekly_rest_days: frozenset[date] | None = None
+    agile_work_days: tuple[date, ...] = ()
     events: tuple[WorkEvent, ...] = ()
     regione: str | None = None
     comune_belfiore: str | None = None
@@ -388,6 +391,13 @@ class PeriodFacts:
             for day in days:
                 require_date(day, path, feature=feature)
             object.__setattr__(self, "weekly_rest_days", frozenset(days))
+        agile_days = tuple_of(
+            self.agile_work_days,
+            "PeriodFacts.agile_work_days",
+            items_of_type(date, feature=feature),
+            feature=feature,
+        )
+        object.__setattr__(self, "agile_work_days", agile_days)
         events = tuple_of(
             self.events,
             "PeriodFacts.events",

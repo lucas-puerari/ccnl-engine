@@ -38,18 +38,16 @@ def test_locally_funded_welfare_benefit() -> None:
     )
 
 
-def test_workplace_injury_preserves_fundamental_not_accessory_pay() -> None:
-    """2008 art. 39(1) PDF p. 30 cites art. 35(8)(a) PDF p. 28.
+def test_workplace_injury_preserves_tabellare_and_ateneo() -> None:
+    """2008 arts. 39(1), 35(15) pp. 29-30; 2000 art. 34(8)(a) pp. 51-52.
 
-    Collaboratore tabellare is EUR 23,399.88 / 12 = 1,949.99 (B2 PDF
-    p. 22); Ateneo is accessory under art. 83 PDF p. 60: EUR 182.26.
-    The injury day itself retains normal pay; March 3-20 loses Ateneo:
-    Full virtual pay of 2,132.25 x .80 x .025 gives 42.65 in both runs.
-    Paid gross with injury is 2,022.89 - 42.65 = 1,980.24.
-    18 x EUR 182.26 / 30 = EUR 109.36. No separate INAIL advance is
-    payable for this state employee.
+    The pensionable fixed Ateneo is kept: €1,949.99 + €182.26 = €2,132.25.
+    The 18 days after the injury retain their €109.36 Ateneo share.
+    €2,132.25 * .80 * .025 = €42.65 in both runs, leaving €2,089.60.
+    No separate INAIL advance is payable for this state employee.
     """
     ordinary = _run()
     injured = _run(WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 20)))
     assert ordinary.period_gross == Decimal("2089.60")
-    assert injured.period_gross - injured.unpaid_absence_deduction == Decimal("1980.24")
+    assert injured.period_gross - injured.unpaid_absence_deduction == Decimal("2089.60")
+    assert not any(i.kind == "work_injury_item" for i in injured.pay_items)

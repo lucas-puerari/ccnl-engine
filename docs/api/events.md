@@ -30,6 +30,7 @@ Per il reintegro, questo evento liquida le mensilità documentate, al netto dell
 ::: italian_payroll_engine.events.LeaveBucket
 
 ::: italian_payroll_engine.events.LeaveTakenEvent
+::: italian_payroll_engine.events.FerieDonation
 ::: italian_payroll_engine.events.FlexibilityWeekEvent
 ::: italian_payroll_engine.events.MaternityLeaveEvent
 

@@ -23,7 +23,7 @@ Usa questa pagina quando un importo del cedolino non torna e vuoi trovare la reg
 | IRPEF | `irpef/services.py` `withhold_irpef`, poi `irpef/computation/services.py` `compute_tax` | Scaglioni (`irpef/rules.py`), detrazione art. 13 (`irpef/deduction/rules.py`), IRPEF netta (`irpef/net/rules.py`), crediti (`tax_credit/`) |
 | Addizionali | `surtax/rules.py` `run_surtax` | Tabelle in `surtax/stage/rules.py`, conguaglio e acconto in `surtax/conguaglio/rules.py` |
 | Netto | `withholding/cap/services.py` `run_net` | Registrazioni contabili scritte da `period/posting/services.py` |
-| Costo del datore di lavoro | `period/result/services.py` `assemble_result` | Contributi del datore di lavoro (incluso il premio INAIL), TFR, fondi e altre voci a suo carico nelle registrazioni |
+| Costo del datore di lavoro | `period/result/services.py` `assemble_result` | Contributi del datore di lavoro (incluso il premio INAIL), TFR, fondi e altre voci a suo carico nelle registrazioni, meno gli anticipi recuperati da un istituto (`period/result/rules.py` `recovered_advances`) |
 
 ## Leggi una decisione { #reading-a-decision }
 

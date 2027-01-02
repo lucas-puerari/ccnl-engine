@@ -22,7 +22,7 @@ class Unstated:
 
 
 def reject_underived(
-    field: str,
+    field: str | None,
     feature: str,
     day: date,
     reason: str | Unstated,
@@ -31,7 +31,7 @@ def reject_underived(
     """Reject an event value the caller left out and the engine cannot derive.
 
     Args:
-        field: The value left out.
+        field: The value left out, or ``None`` if only a rule is missing.
         feature: The feature that needs it.
         day: Day of the event.
         reason: Why the engine does not derive it.
@@ -47,6 +47,10 @@ def reject_underived(
         remedy = f"Pass {reason.field}, or {field}."
         raise InvalidInputError(
             msg, field=reason.field, feature=feature, remediation=remedy
+        )
+    if field is None:
+        raise MissingRuleError(
+            reason, as_of=day, feature=feature, remediation=alternative
         )
     msg = f"{reason}, and {field} is not stated"
     raise MissingRuleError(

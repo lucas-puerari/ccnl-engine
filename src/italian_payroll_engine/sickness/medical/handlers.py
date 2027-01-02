@@ -11,6 +11,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.errors import MissingRequiredFactError
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.sickness.handlers import _handle_sickness_episode
 from italian_payroll_engine.sickness.medical.services import (
@@ -99,6 +100,32 @@ def visit_bank(
     )
 
 
+def _stated_bank(
+    clause: SicknessRules, share: Decimal, dates: TermLeaveDates | None, day: date
+) -> tuple[Decimal, str, SourceLocation, list[CalculationIssue]]:
+    """Keep the full annual bank, and ask for the term, when it is undated.
+
+    Returns:
+        The limit, rule path, source and a nonblocking notice on missing dates.
+    """
+    try:
+        return *visit_bank(clause, share, dates, day), []
+    except MissingRequiredFactError:
+        notice = CalculationIssue(
+            code="medical_visit_term_unstated",
+            message=(
+                "State EmploymentPeriod.started_on and FixedTerm.term_ends_on or "
+                "planned_months: the visit hours of a fixed term depend on them; "
+                "the whole annual leave bank is used"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            capability="sickness",
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+        return *visit_bank(clause, share, None, day), [notice]
+
+
 def handle_medical_visit(
     event: MedicalVisitEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
@@ -136,10 +163,10 @@ def handle_medical_visit(
     assert rules is not None
     counts = counts_appointments(ctx.sickness)
     share = rules.worker.hours_share if counts else Decimal(1)
-    limit, path, source = visit_bank(
+    limit, path, source, undated = _stated_bank(
         clause, share, ctx.fixed_term_leave, event.event_date
     )
-    issues = _limit_issues(event, limit, source.section or "the clause")
+    issues = undated + _limit_issues(event, limit, source.section or "the clause")
     if any(issue.blocks for issue in issues):
         return EventEffect(issues=issues)
     daily = event.hours is None

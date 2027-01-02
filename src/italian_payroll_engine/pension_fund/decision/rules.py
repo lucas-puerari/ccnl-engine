@@ -1,15 +1,22 @@
-"""The elements a contractual-minimum fund base counts beside the minimum."""
+"""Selection of contractual-minimum pay and voluntary cash contributions."""
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
+
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.pension_fund.inputs import PENSION_FEATURE
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.fund.models import EmployerFund
+    from italian_payroll_engine.pension_fund.inputs import PaidAbsenceCashShares
+    from italian_payroll_engine.pension_fund.rules import PensionFundTerms
+    from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["minimum_extra"]
+__all__ = ["carry_cash", "cash_rule", "minimum_extra", "suspend_cash"]
 
 _ZERO = Decimal(0)
 
@@ -32,3 +39,55 @@ def minimum_extra(chain: MonthlyPayChain, fund: EmployerFund) -> Decimal:
         if allowance.code in named or (fund.minimum_individual and allowance.individual)
     )
     return extra + (chain.seniority if fund.minimum_seniority else _ZERO)
+
+
+def suspend_cash(terms: PensionFundTerms) -> PensionFundTerms:
+    """Stop voluntary cash shares without changing membership or TFR.
+
+    Returns:
+        The terms with both voluntary rates and the fixed share set to zero.
+
+    Raises:
+        InvalidInputError: When the fund has no documented suspension.
+    """
+    if terms.fund.cash_suspension is None:
+        msg = f"fund {terms.fund.code} does not record cash contribution suspension"
+        raise InvalidInputError(msg, feature=PENSION_FEATURE)
+    return replace(
+        terms,
+        employer_rate=_ZERO,
+        employee_rate=_ZERO,
+        enrolled_monthly=_ZERO,
+        cash_suspended=True,
+    )
+
+
+def carry_cash(
+    terms: PensionFundTerms, shares: PaidAbsenceCashShares, *, regular: bool
+) -> PensionFundTerms:
+    """Use confirmed prior-month shares once in the regular payroll.
+
+    Returns:
+        The terms with the confirmed shares replacing regular cash amounts.
+
+    Raises:
+        InvalidInputError: When the fund has no documented carry or the
+            run is not regular.
+    """
+    if not regular or terms.fund.paid_absence_carry is None:
+        msg = "paid absence carry needs a regular run and a documented fund rule"
+        raise InvalidInputError(msg, feature=PENSION_FEATURE)
+    return replace(terms, enrolled_monthly=_ZERO, carried_shares=shares)
+
+
+def cash_rule(terms: PensionFundTerms) -> tuple[str, RuleProvenance | None]:
+    """Identify the cash treatment selected for the member's decision.
+
+    Returns:
+        A reason and the provenance of the applied rule.
+    """
+    if terms.cash_suspended:
+        return "cash_contributions_suspended", terms.fund.cash_suspension
+    if terms.carried_shares is not None:
+        return "paid_absence_cash_carried", terms.fund.paid_absence_carry
+    return "enrolled", terms.rate_period.provenance or terms.fund.provenance

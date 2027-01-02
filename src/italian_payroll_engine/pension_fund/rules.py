@@ -15,7 +15,7 @@ Rules, D.Lgs. 252/2005 unless stated:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -44,6 +44,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.validity.rules import ValidityPeriod
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.pension_fund.inputs import (
+        PaidAbsenceCashShares,
         PensionFundEnrolment,
     )
     from italian_payroll_engine.pension_fund.models import ComplementaryPensionRules
@@ -93,6 +94,8 @@ class PensionFundTerms:
             ``conventional_base`` and ``enrolled_monthly``; one otherwise.
         fee: The enrolment fee the run charges, or its unknown day.
         service_unknown: Whether the fund asks for a service not stated.
+        cash_suspended: Whether the fund suspended the voluntary cash shares.
+        carried_shares: Previous regular cash shares due during a paid absence.
     """
 
     fund: EmployerFund
@@ -116,6 +119,8 @@ class PensionFundTerms:
     paid_share: Decimal = Decimal(1)
     fee: EnrolmentFeeDue = NO_FEE
     service_unknown: bool = False
+    cash_suspended: bool = False
+    carried_shares: PaidAbsenceCashShares | None = None
 
 
 @dataclass(frozen=True)
@@ -254,9 +259,15 @@ def contribute(
         Employer, employee and solidarity contributions and the part
         deducted within the cap left.
     """
-    employer = money(base * terms.employer_rate) + contractual
-    employee_base = base if employee_base is None else employee_base
-    employee = money(employee_base * terms.employee_rate) + employee_fixed
+    carry = terms.carried_shares
+    if carry is None:
+        employer_share = money(base * terms.employer_rate)
+        employee_base = base if employee_base is None else employee_base
+        employee_share = money(employee_base * terms.employee_rate)
+    else:
+        employer_share, employee_share = money(carry.employer), money(carry.employee)
+    employer = employer_share + contractual
+    employee = employee_share + employee_fixed
     return _contribution(
         terms, terms.rules, base, (employer, employee, contractual), deducted_ytd
     )
@@ -315,5 +326,5 @@ def upcoming_adjustment(
     Returns:
         The employer part less the part deductible within the cap left.
     """
-    upcoming = contribute(terms, upcoming_base, deducted)
+    upcoming = contribute(replace(terms, carried_shares=None), upcoming_base, deducted)
     return upcoming.taxable_adjustment

@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 180 su 194 |
+| **Clausole con risposta** | 195 su 198 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -69,10 +69,10 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 40 clausole, 21 calcolate"
+??? note "Paga base: 42 clausole, 26 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Arretrati dopo la reintegrazione | Art. 28(4) (PDF p. 43) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Arretrati dopo la reintegrazione | Art. 28(4) (PDF p. 43) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Compenso per attività aggiuntive | Art. 104 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Compenso per attività aggiuntive | Art. 130 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Compenso per attività aggiuntive | Art. 132 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
@@ -84,14 +84,16 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Art. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Minimo tabellare | Art. 113 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare | Art. 12 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Art. 12 c. 1 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
     | Minimo tabellare | Art. 26 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare | Art. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Minimo tabellare | Art. 4 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
     | Minimo tabellare | Art. 58 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Minimo tabellare | Art. 61 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Minimo tabellare | Art. 71 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
-    | Minimo tabellare | Art. 76 (PDF p. 69) | non ancora calcolata |
-    | Minimo tabellare | Art. 76, PDF p. 69 | non ancora calcolata |
+    | Minimo tabellare | Art. 76 (PDF p. 69) | calcolata |
+    | Minimo tabellare | Art. 76, PDF p. 69 | calcolata |
+    | Minimo tabellare | L. 197/2022 art. 1 c. 330 | calcolata |
     | Minimo tabellare (2 clausole) | Tabella A1 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella A1 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella A1 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
@@ -110,7 +112,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Progressione di anzianità | Art. 79 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Scatti di anzianità | Art. 51 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 12 clausole, 11 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 13 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio contrattuale | Art. 30 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -121,18 +123,19 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Tredicesima | Art. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Tredicesima | Art. 62 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Tredicesima (2 clausole) | Art. 80 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
-    | Tredicesima | Art. 80(5) (PDF p. 74) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non ancora calcolata |
+    | Tredicesima | Art. 80(5) (PDF p. 74) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Una tantum contrattuale | Art. 16 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
     | Una tantum contrattuale | Art. 7 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
+    | Una tantum contrattuale | Art. 75 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Orario, straordinari e turni: 19 clausole, 18 calcolate"
+??? note "Orario, straordinari e turni: 19 clausole, 19 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Lavoro notturno | Art. 80 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Lavoro notturno | Tabella E1.8 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Orario di lavoro | Art. 55 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Straordinario | Art. 107 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
-    | Straordinario | Art. 14(3) (PDF p. 25) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Straordinario | Art. 14(3) (PDF p. 25) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Straordinario | Art. 43 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Straordinario | Art. 43 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Straordinario | Art. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -155,7 +158,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Festività retribuite | Art. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Festività retribuite | Art. 60 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 32 clausole, 21 calcolate"
+??? note "Ferie, permessi e congedi: 32 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 16(4) (PDF p. 27) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
@@ -186,7 +189,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Permessi retribuiti (2 clausole) | Art. 124 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Permessi retribuiti per formazione | Art. 36 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Permessi retribuiti per studio | Art. 37 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
-    | Permessi retribuiti per studio | Art. 37 c. 5 (p. 60) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Permessi retribuiti per studio | Art. 37 c. 5 (p. 60) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
 ??? note "Malattia e infortunio: 12 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -211,12 +214,12 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Permessi legge 104 | Art. 15 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Permessi legge 104 | Art. 68 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 45 clausole, 33 calcolate"
+??? note "Indennità, trasferte e rimborsi: 45 clausole, 35 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità ATA | Art. 73 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Indennità ATA | Art. 74 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
-    | Indennità ATA | Tabella E1.4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Indennità ATA | Art. 74 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Indennità ATA | Tabella E1.4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Indennità di bilinguismo | Art. 80 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Indennità di bilinguismo (2 clausole) | Tabella E1.7 bis [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Indennità di direzione DSGA | Tabella 9 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
@@ -253,26 +256,26 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Rimborso spese | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Vitto e alloggio (2 clausole) | Art. 21 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
 
-??? note "Fondi, previdenza e welfare: 7 clausole, 2 calcolate"
+??? note "Fondi, previdenza e welfare: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Fondo pensione | Art. 11(2), PDF p. 481 | calcolata |
     | Fondo pensione | Art. 11(2), PDF p. 481 | non ancora calcolata |
-    | Fondo pensione | Art. 11(3), PDF p. 481 | non ancora calcolata |
-    | Fondo pensione | Art. 13(3), PDF p. 482 | non ancora calcolata |
-    | Fondo pensione | Art. 14(1), PDF p. 482 | non ancora calcolata |
-    | Fondo pensione | Art. 14(3), PDF p. 482 | non ancora calcolata |
+    | Fondo pensione | Art. 11(3), PDF p. 481 | calcolata |
+    | Fondo pensione | Art. 13(3), PDF p. 482 | calcolata |
+    | Fondo pensione | Art. 14(1), PDF p. 482 | calcolata |
+    | Fondo pensione | Art. 14(3), PDF p. 482 | calcolata |
     | Fondo pensione | Art. 16, PDF p. 484 | calcolata, lettura da confermare |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assemblea sindacale retribuita | Art. 31 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 73 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
-    | Sospensione disciplinare | Art. 26(2) (PDF p. 40) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
+    | Sospensione disciplinare | Art. 26(2) (PDF p. 40) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Trattenuta disciplinare | Art. 93 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
 
-??? note "Fine del rapporto e TFR: 8 clausole, 6 calcolate"
+??? note "Fine del rapporto e TFR: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Cessazione del rapporto | Art. 5 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | non cambia la busta paga |
@@ -283,6 +286,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattamento di fine rapporto | Art. 56 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 82 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 83 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
+    | Trattamento di fine rapporto | §3 | calcolata |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 156.

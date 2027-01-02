@@ -34,7 +34,7 @@ __all__ = ["RESULT_SCHEMA_VERSION", "result_to_json"]
 
 #: Version of the JSON form of a result: bumped when a field of a result
 #: type is renamed, removed or changes meaning.
-RESULT_SCHEMA_VERSION = 1
+RESULT_SCHEMA_VERSION = 2
 
 _ASSESSMENT = (
     "is_payable",

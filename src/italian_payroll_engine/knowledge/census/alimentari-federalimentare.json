@@ -1643,10 +1643,12 @@
       "calculation": "src/italian_payroll_engine/compensation/loyalty/rules.py#loyalty_premium; src/italian_payroll_engine/compensation/loyalty/termination/services.py",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[impiegato-expected1]",
+        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[operaio-expected0]",
         "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[impiegato-expected0]",
         "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[operaio-expected1]",
-        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[operaio-expected0]",
-        "tests/integration/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[impiegato-expected1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_sugar_anniversary_text.py::test_the_award_in_the_month_of_the_anniversary[impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sugar_anniversary_text.py::test_the_award_in_the_month_of_the_anniversary[operaio]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },

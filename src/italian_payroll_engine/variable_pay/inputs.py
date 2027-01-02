@@ -62,6 +62,8 @@ class BonusEvent:
             family benefit, not taxable salary. ``"bonus"`` (the default)
             applies ordinary IRPEF. ``"bilateral_income_support"`` pays an
             award approved by a bilateral fund and passed through payroll.
+            The last two are not a cost of the employer, which recovers them,
+            but for the family allowance of a public administration.
         agreement_signed_on: Signing date of the CCNL renewal a
             ``"contract_renewal"`` increment is paid under.  The renewal
             substitute tax applies only to renewals signed within the window
