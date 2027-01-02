@@ -71,7 +71,7 @@ Con una base INPS dichiarata contano:
 - per l’operaio i feriali, incluso il sabato della settimana corta, ma non domeniche e festività nazionali;
 - per impiegati e lavoratori dello spettacolo tutti i giorni tranne le festività di domenica.
 
-Per l’INPS conta la domenica anche se il riposo cade altrove.
+L’INPS guarda la domenica, anche se il riposo cade altrove.
 
 Senza base dichiarata il motore usa i giorni pagabili del CCNL. Tra le festività nazionali conta il 4 ottobre dal 2026.
 
