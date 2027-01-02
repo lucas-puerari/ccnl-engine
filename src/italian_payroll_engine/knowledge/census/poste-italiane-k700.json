@@ -1947,11 +1947,16 @@
         "section": "Art. 40"
       },
       "discriminant": "e_to_b_hourly_day",
-      "rule": "ccnl/poste-italiane-k700:travel_allowance",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay E-B travel 0.96 day, 1.41 night, 27.46/day; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[c-eight-hours]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[c-four-hours]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[c-three-days]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[c-whole-day]"
+      ],
+      "remediation": "Night hours at 1.41 need the night hours of the trip on the event; until then the caller states such a day in daily_amount."
     },
     {
       "id": "travel_allowance_f_hourly_day",
@@ -1962,11 +1967,14 @@
         "section": "Art. 40"
       },
       "discriminant": "f_hourly_day",
-      "rule": "ccnl/poste-italiane-k700:travel_allowance",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay level F travel 0.71 day, 1.05 night, 20.26/day; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.by_level.F",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[f-eight-hours]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[f-three-days]"
+      ],
+      "remediation": "Night hours at 1.05 need the night hours of the trip on the event; until then the caller states such a day in daily_amount."
     },
     {
       "id": "travel_allowance_long_domestic_flat",
@@ -1977,11 +1985,14 @@
         "section": "Art. 40"
       },
       "discriminant": "long_domestic_flat",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands;work_rules.travel_allowance.mission_days_from",
-      "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands;work_rules.travel_allowance.mission_days_from holds relevant values; collect an exact poste-italiane-k700 test for travel_allowance_long_domestic_flat asserting the source value and eligibility, and implement any missing condition."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.bands",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_a_day_the_caller_states[long_trip]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[c-three-days]"
+      ],
+      "remediation": "The 70.00 are the choice of the worker for one trip: the caller states them in daily_amount, and the ordinary allowance is paid otherwise."
     },
     {
       "id": "travel_allowance_quadri_four_ten_hours",
@@ -2007,11 +2018,15 @@
         "section": "Art. 40"
       },
       "discriminant": "quadri_ten_hours",
-      "rule": "ccnl/poste-italiane-k700:travel_allowance",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay A 2% of minimo+contingenza per travel >=10 h, 4% foreign; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.by_level.A1",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[a1-ten-hours]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[a1-three-days]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_allowance_of_a_trip[a2-abroad]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "travel_allowance_seventh_day_uplift",
@@ -2052,11 +2067,13 @@
         "section": "Art. 40 C"
       },
       "discriminant": "lodging",
-      "rule": "ccnl/poste-italiane-k700:travel_reimbursement",
-      "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reimburse documented lodging up to 125 or 150 exceptional; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.documented_refunds.lodging",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_a_documented_expense[lodging]"
+      ],
+      "remediation": "The caller states the approved amount within the limits of letter C."
     },
     {
       "id": "travel_reimbursement_lunch_dinner",
@@ -2067,11 +2084,13 @@
         "section": "Art. 40 C"
       },
       "discriminant": "lunch_dinner",
-      "rule": "ccnl/poste-italiane-k700:travel_reimbursement",
-      "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reimburse documented meals 20 lunch, 35 dinner or 40 without lunch including ticket; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.documented_refunds.meals",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_a_documented_expense[meals]"
+      ],
+      "remediation": "The caller states the approved amount within the limits of letter C."
     },
     {
       "id": "travel_reimbursement_own_vehicle",
@@ -2082,11 +2101,13 @@
         "section": "Art. 40 C"
       },
       "discriminant": "own_vehicle",
-      "rule": "ccnl/poste-italiane-k700:travel_reimbursement",
-      "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reimburse car 0.40, electric 0.23, hybrid 0.40, two-wheeler 0.15 per km; collect test."
+      "rule": "src/italian_payroll_engine/variable_pay/travel/handlers.py",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_the_mileage_of_an_own_car"
+      ],
+      "remediation": "The caller states the kilometres and the amount: 0.40 a km, 0.23 for an electric car, 0.15 on two wheels."
     },
     {
       "id": "travel_reimbursement_travelling_hotel",
@@ -2097,11 +2118,13 @@
         "section": "Art. 75 IV"
       },
       "discriminant": "travelling_hotel",
-      "rule": "ccnl/poste-italiane-k700:travel_reimbursement",
-      "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement travel_reimbursement/travelling_hotel per Art. 75 IV, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.travel_allowance.documented_refunds.travelling_staff_hotel",
+      "calculation": "src/italian_payroll_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_poste_travel_text.py::test_a_documented_expense[travelling_staff_hotel]"
+      ],
+      "remediation": "The caller states the approved amount within the limits of letter C."
     },
     {
       "id": "union_dues_delegated_one_percent",

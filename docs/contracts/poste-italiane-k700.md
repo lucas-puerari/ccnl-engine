@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 8 su 156 |
+| **Clausole con risposta** | 16 su 156 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -194,18 +194,18 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo parentale | Art. 43 IX B.1 | non ancora calcolata |
     | Congedo parentale | Art. 43 IX B.2 | non ancora calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 19 clausole, 1 calcolata"
+??? note "Indennità, trasferte e rimborsi: 19 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di trasferta | Art. 40 | calcolata, lettura da confermare |
-    | Indennità di trasferta (5 clausole) | Art. 40 | non ancora calcolata |
+    | Indennità di trasferta (4 clausole) | Art. 40 | calcolata |
+    | Indennità di trasferta (2 clausole) | Art. 40 | non ancora calcolata |
     | Indennità di trasferta | Art. 75 I | non ancora calcolata |
     | Indennità per servizio tossicodipendenze | Art. 45 V | non ancora calcolata |
     | Rimborso per trasferimento (5 clausole) | Art. 38 | non ancora calcolata |
     | Rimborso per trasferimento | Art. 38 B Dichiarazione a verbale | non ancora calcolata |
     | Rimborso per trasferimento | Art. 39 III | non ancora calcolata |
-    | Rimborso spese di viaggio (3 clausole) | Art. 40 C | non ancora calcolata |
-    | Rimborso spese di viaggio | Art. 75 IV | non ancora calcolata |
+    | Rimborso spese di viaggio (3 clausole) | Art. 40 C | calcolata |
+    | Rimborso spese di viaggio | Art. 75 IV | calcolata |
 
 ??? note "Part-time e contratti a termine: 6 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

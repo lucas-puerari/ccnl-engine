@@ -2745,7 +2745,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "b117cbb0d5cb02e98196ab94b1f8fbb3e707887613268f72583b6b120e2dedfb",
+    "source_hash": "f77b5684ec733e5d0e34bcdc3ab551a47be6a4b4eae9a10cad156c0bced8ad0d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3995,47 +3995,919 @@
     "travel_allowance": {
       "bands": [
         {
-          "hours_from": "0",
-          "hours_until": null,
+          "hours_from": "4",
+          "hours_until": "5",
           "italy": {
             "periods": [
               {
                 "valid_from": "2024-07-23",
                 "valid_until": null,
-                "value": "70.00"
+                "value": "3.84"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "5",
+          "hours_until": "6",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "4.80"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "6",
+          "hours_until": "7",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "5.76"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "7",
+          "hours_until": "8",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "6.72"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "8",
+          "hours_until": "9",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "7.68"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "9",
+          "hours_until": "10",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "8.64"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "10",
+          "hours_until": "11",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "9.60"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "11",
+          "hours_until": "12",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "10.56"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "12",
+          "hours_until": "13",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "11.52"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "13",
+          "hours_until": "14",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "12.48"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "14",
+          "hours_until": "15",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "13.44"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "15",
+          "hours_until": "16",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "14.40"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "16",
+          "hours_until": "17",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "15.36"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "17",
+          "hours_until": "18",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "16.32"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "18",
+          "hours_until": "19",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "17.28"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "19",
+          "hours_until": "20",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "18.24"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "20",
+          "hours_until": "21",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "19.20"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "21",
+          "hours_until": "22",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "20.16"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "22",
+          "hours_until": "23",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "21.12"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "23",
+          "hours_until": "24",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "22.08"
+              }
+            ]
+          }
+        },
+        {
+          "hours_from": "24",
+          "italy": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "27.46"
               }
             ]
           }
         }
       ],
-      "mission_days_from": 11,
       "outside_municipality_only": true,
       "tfr_base": "none",
+      "documented_refunds": {
+        "meals": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "108",
+            "section": "Art. 40 C c. I",
+            "quote": "20 euro per il pranzo"
+          },
+          "transformation": "Up to 20 for lunch and 35 for dinner, 40 for dinner without a lunch, meal ticket included; the caller states the approved amount."
+        },
+        "lodging": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "108",
+            "section": "Art. 40 C c. II",
+            "quote": "entro l'importo massimo di 125 euro a notte"
+          },
+          "transformation": "Up to 125 a night, 150 when nothing else is free; the caller states the approved amount."
+        },
+        "travel": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "106",
+            "section": "Art. 40",
+            "quote": "sono rimborsabili le spese di viaggio debitamente documentate"
+          },
+          "transformation": "The documented cost, inside the municipality too."
+        },
+        "travelling_staff_hotel": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "146",
+            "section": "Art. 75 IV",
+            "quote": "il rimborso della spesa sostenuta"
+          },
+          "transformation": "The documented hotel of the travelling staff."
+        }
+      },
+      "by_level": {
+        "F": {
+          "bands": [
+            {
+              "hours_from": "4",
+              "hours_until": "5",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "2.84"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "5",
+              "hours_until": "6",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "3.55"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "6",
+              "hours_until": "7",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "4.26"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "7",
+              "hours_until": "8",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "4.97"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "8",
+              "hours_until": "9",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "5.68"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "9",
+              "hours_until": "10",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "6.39"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "10",
+              "hours_until": "11",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "7.10"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "11",
+              "hours_until": "12",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "7.81"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "12",
+              "hours_until": "13",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "8.52"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "13",
+              "hours_until": "14",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "9.23"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "14",
+              "hours_until": "15",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "9.94"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "15",
+              "hours_until": "16",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "10.65"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "16",
+              "hours_until": "17",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "11.36"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "17",
+              "hours_until": "18",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "12.07"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "18",
+              "hours_until": "19",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "12.78"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "19",
+              "hours_until": "20",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "13.49"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "20",
+              "hours_until": "21",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "14.20"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "21",
+              "hours_until": "22",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "14.91"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "22",
+              "hours_until": "23",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "15.62"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "23",
+              "hours_until": "24",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "16.33"
+                  }
+                ]
+              }
+            },
+            {
+              "hours_from": "24",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2024-07-23",
+                    "valid_until": null,
+                    "value": "20.26"
+                  }
+                ]
+              }
+            }
+          ],
+          "outside_municipality_only": true,
+          "tfr_base": "none",
+          "documented_refunds": {
+            "meals": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "108",
+                "section": "Art. 40 C c. I",
+                "quote": "20 euro per il pranzo"
+              },
+              "transformation": "Up to 20 for lunch and 35 for dinner, 40 for dinner without a lunch, meal ticket included; the caller states the approved amount."
+            },
+            "lodging": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "108",
+                "section": "Art. 40 C c. II",
+                "quote": "entro l'importo massimo di 125 euro a notte"
+              },
+              "transformation": "Up to 125 a night, 150 when nothing else is free; the caller states the approved amount."
+            },
+            "travel": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "106",
+                "section": "Art. 40",
+                "quote": "sono rimborsabili le spese di viaggio debitamente documentate"
+              },
+              "transformation": "The documented cost, inside the municipality too."
+            },
+            "travelling_staff_hotel": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "146",
+                "section": "Art. 75 IV",
+                "quote": "il rimborso della spesa sostenuta"
+              },
+              "transformation": "The documented hotel of the travelling staff."
+            }
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "107",
+              "section": "Art. 40 A c. IV",
+              "quote": "Per complessivi 20,26 euro giornalieri"
+            },
+            "transformation": "0.71 for each whole hour of the day away from four hours on, 20.26 for a day of 24 hours; fewer than four hours pay nothing (c. II). Hours are priced at the daytime rate: the 1.05 of a night hour and the 95% from the seventh day trip of a month (c. IV) are not added, and the caller states the day in daily_amount when they are due. DECLARED READING: a part of an hour is not paid, since the text prices hours. A trip of more than ten days with overnight stays may be paid 70.00 a day in place of this and of the refunds, if the worker chooses it (p. 109): the caller states it in daily_amount."
+          }
+        },
+        "A1": {
+          "daily_share": {
+            "rate": "0.02",
+            "base": "minimum",
+            "divisor": "1",
+            "included": [
+              "CONTINGENZA"
+            ],
+            "abroad_rate": "0.04",
+            "partial_from_hours": "9.99",
+            "partial_rate": "0.02",
+            "abroad_rate_overrides": true
+          },
+          "outside_municipality_only": true,
+          "tfr_base": "none",
+          "documented_refunds": {
+            "meals": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "108",
+                "section": "Art. 40 C c. I",
+                "quote": "20 euro per il pranzo"
+              },
+              "transformation": "Up to 20 for lunch and 35 for dinner, 40 for dinner without a lunch, meal ticket included; the caller states the approved amount."
+            },
+            "lodging": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "108",
+                "section": "Art. 40 C c. II",
+                "quote": "entro l'importo massimo di 125 euro a notte"
+              },
+              "transformation": "Up to 125 a night, 150 when nothing else is free; the caller states the approved amount."
+            },
+            "travel": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "106",
+                "section": "Art. 40",
+                "quote": "sono rimborsabili le spese di viaggio debitamente documentate"
+              },
+              "transformation": "The documented cost, inside the municipality too."
+            },
+            "travelling_staff_hotel": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "146",
+                "section": "Art. 75 IV",
+                "quote": "il rimborso della spesa sostenuta"
+              },
+              "transformation": "The documented hotel of the travelling staff."
+            }
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "108",
+              "section": "Art. 40 B c. II",
+              "quote": "pari al 2% del minimo tabellare mensile e"
+            },
+            "transformation": "2% of minimo and contingenza a month for each day of a trip of ten hours or more (4% abroad, c. IV), outside the TFR (c. VI). The field asks for more than a number of hours: 9.99 is ten or more. A trip of four to ten hours is paid 1.32 an hour, 1.97 at night (c. III): not encoded, the caller states it in daily_amount."
+          }
+        },
+        "A2": {
+          "daily_share": {
+            "rate": "0.02",
+            "base": "minimum",
+            "divisor": "1",
+            "included": [
+              "CONTINGENZA"
+            ],
+            "abroad_rate": "0.04",
+            "partial_from_hours": "9.99",
+            "partial_rate": "0.02",
+            "abroad_rate_overrides": true
+          },
+          "outside_municipality_only": true,
+          "tfr_base": "none",
+          "documented_refunds": {
+            "meals": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "108",
+                "section": "Art. 40 C c. I",
+                "quote": "20 euro per il pranzo"
+              },
+              "transformation": "Up to 20 for lunch and 35 for dinner, 40 for dinner without a lunch, meal ticket included; the caller states the approved amount."
+            },
+            "lodging": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "108",
+                "section": "Art. 40 C c. II",
+                "quote": "entro l'importo massimo di 125 euro a notte"
+              },
+              "transformation": "Up to 125 a night, 150 when nothing else is free; the caller states the approved amount."
+            },
+            "travel": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "106",
+                "section": "Art. 40",
+                "quote": "sono rimborsabili le spese di viaggio debitamente documentate"
+              },
+              "transformation": "The documented cost, inside the municipality too."
+            },
+            "travelling_staff_hotel": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                  "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                  "kind": "associazione",
+                  "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                  "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+                },
+                "page": "146",
+                "section": "Art. 75 IV",
+                "quote": "il rimborso della spesa sostenuta"
+              },
+              "transformation": "The documented hotel of the travelling staff."
+            }
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "108",
+              "section": "Art. 40 B c. II",
+              "quote": "pari al 2% del minimo tabellare mensile e"
+            },
+            "transformation": "2% of minimo and contingenza a month for each day of a trip of ten hours or more (4% abroad, c. IV), outside the TFR (c. VI). The field asks for more than a number of hours: 9.99 is ten or more. A trip of four to ten hours is paid 1.32 an hour, 1.97 at night (c. III): not encoded, the caller states it in daily_amount."
+          }
+        }
+      },
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "poste-italiane-k700-travel-source",
-            "title": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
             "kind": "associazione",
             "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
             "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
           },
-          "page": "106",
-          "section": "Art. 40 A c. I",
-          "quote": "I. Il personale, preventivamente autorizzato, inviato in trasferta fuori della località ove è ubicata la sede di lavoro di provenienza, avrà diritto, oltre al rimborso delle spese di viaggio, di vitto e di alloggio documentate di cui alla successiva lettera C), alla indennità di trasferta in misura proporzionale all’assenza del posto di lavoro, ivi compreso il tempo trascorso in viaggio, nelle misure indicate al successivo comma IV."
+          "page": "107",
+          "section": "Art. 40 A c. IV",
+          "quote": "Per complessivi 27,46 euro giornalieri"
         },
-        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
-        "extraction": {
-          "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
-          "effective_from": "2024-07-23",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-05-ai-poste-italiane-k700-travel"
-        }
+        "transformation": "0.96 for each whole hour of the day away from four hours on, 27.46 for a day of 24 hours; fewer than four hours pay nothing (c. II). Hours are priced at the daytime rate: the 1.41 of a night hour and the 95% from the seventh day trip of a month (c. IV) are not added, and the caller states the day in daily_amount when they are due. DECLARED READING: a part of an hour is not paid, since the text prices hours. A trip of more than ten days with overnight stays may be paid 70.00 a day in place of this and of the refunds, if the worker chooses it (p. 109): the caller states it in daily_amount."
       }
     },
     "insured_absence": {
