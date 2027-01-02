@@ -2261,7 +2261,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "7f5f841ff8641e33e6d126629ed66eb22c241864d5c4958fa751241c5ca13752",
+    "source_hash": "918f21810bb9dcedaabbc52c409d3e2cc09e8007ec94b5f5f32a7063fa4daa97",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3322,7 +3322,8 @@
           "integration_rate": "0"
         }
       ],
-      "disabled_comporto_days": 455
+      "disabled_comporto_days": 455,
+      "after_probation": true
     },
     "sunday_holidays": {
       "holidays": [
@@ -3602,6 +3603,96 @@
             "review_id": "2026-12-23-ai-panificazione-artigianato-confartigianato-injury-top-up"
           }
         }
+      }
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "max_duration_days": 365,
+        "carenza_min_days": 6,
+        "net_basis": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "49",
+            "section": "Art. 20",
+            "quote": "L’integrazione economica a carico del datore di lavoro è dovuta esclu-\nsivamente per i casi di sospensione del periodo di prova a seguito di in-\nfortunio sul lavoro e malattie professionali"
+          },
+          "transformation": "DECLARED READING, in favour of the worker: the clause takes away the integration of an allowance, and INPS pays none to the impiegati and quadri of an artisan firm. Their pay of art. 46 is kept in the probation too, since art. 2110 c.c. and R.D.L. 1825/1924 art. 6 owe them a pay in the illness (whether within the probation is not settled here). The other measures are those of the operai.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        },
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 24,
+            "comporto_days": 365
+          }
+        ],
+        "day_bands": [
+          {
+            "day_from": 181,
+            "integration_rate": "0"
+          }
+        ],
+        "disabled_comporto_days": 455
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "max_duration_days": 365,
+        "carenza_min_days": 6,
+        "net_basis": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "panificazione-artigianato-src-5c0aa439",
+              "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+              "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+            },
+            "page": "49",
+            "section": "Art. 20",
+            "quote": "L’integrazione economica a carico del datore di lavoro è dovuta esclu-\nsivamente per i casi di sospensione del periodo di prova a seguito di in-\nfortunio sul lavoro e malattie professionali"
+          },
+          "transformation": "DECLARED READING, in favour of the worker: the clause takes away the integration of an allowance, and INPS pays none to the impiegati and quadri of an artisan firm. Their pay of art. 46 is kept in the probation too, since art. 2110 c.c. and R.D.L. 1825/1924 art. 6 owe them a pay in the illness (whether within the probation is not settled here). The other measures are those of the operai.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-06-06",
+            "verification_status": "unverified"
+          }
+        },
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 24,
+            "comporto_days": 365
+          }
+        ],
+        "day_bands": [
+          {
+            "day_from": 181,
+            "integration_rate": "0"
+          }
+        ],
+        "disabled_comporto_days": 455
       }
     }
   },

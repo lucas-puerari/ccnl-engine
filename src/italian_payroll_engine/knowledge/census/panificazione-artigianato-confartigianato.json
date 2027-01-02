@@ -262,6 +262,25 @@
       "remediation": "Recheck the net treatment on day 180 and the end of employer integration on day 181, before job protection ends."
     },
     {
+      "id": "sickness_probation",
+      "institute": "sickness",
+      "variant": "probation",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 20 (PDF p. 49)"
+      },
+      "discriminant": "probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.sickness_rules.after_probation",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_an_illness_in_the_probation[impiegato-in-probation]",
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_an_illness_in_the_probation[operaio-after-it]",
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_an_illness_in_the_probation[operaio-in-probation]"
+      ],
+      "remediation": "The INPS allowance of the operai stays due. Confirm with a lawyer the pay of an impiegato ill in the probation: no INPS allowance, the contract integrates nothing, R.D.L. 1825/1924 art. 6 may owe the first month whole and two at half; the whole pay is kept meanwhile."
+    },
+    {
       "id": "sickness_retention",
       "institute": "sickness",
       "variant": "retention",

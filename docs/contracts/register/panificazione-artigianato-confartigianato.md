@@ -10,7 +10,7 @@
 | **Lavoratori** | 116.360 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 16 su 18 |
+| **Clausole con risposta** | 17 su 19 |
 
 [← Scheda del contratto](../panificazione-artigianato-confartigianato.md)
 

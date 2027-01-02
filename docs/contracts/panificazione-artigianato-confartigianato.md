@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 16 su 18 |
+| **Clausole con risposta** | 17 su 19 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -97,11 +97,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 22 (PDF p. 62) | calcolata |
     | Permessi retribuiti | Art. 28 (PDF p. 69) | calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 6 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 46 | calcolata |
     | Infortunio sul lavoro | Art. 46 | non ancora calcolata |
+    | Malattia | Art. 20 (PDF p. 49) | calcolata |
     | Malattia (5 clausole) | Art. 46 | calcolata |
 
 ??? note "Fondi, previdenza e welfare: 4 clausole, 4 calcolate"

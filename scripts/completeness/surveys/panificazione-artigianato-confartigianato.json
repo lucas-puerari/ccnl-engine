@@ -166,6 +166,17 @@
     },
     {
       "id": "sickness",
+      "variant": "probation",
+      "clause": "Art. 20",
+      "text": 1,
+      "page": 49,
+      "quote": "L’integrazione economica a carico del datore di lavoro è dovuta esclu-\nsivamente per i casi di sospensione del periodo di prova a seguito di in-\nfortunio sul lavoro e malattie professionali",
+      "requirement_ids": [
+        "sickness_probation"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "retention",
       "clause": "Art. 46",
       "page": 59,
