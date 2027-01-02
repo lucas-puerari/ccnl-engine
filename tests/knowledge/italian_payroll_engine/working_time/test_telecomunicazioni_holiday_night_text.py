@@ -32,7 +32,7 @@ from italian_payroll_engine.events import (
     ShiftKind,
     ShiftWorkEvent,
 )
-from italian_payroll_engine.inputs import IndividualElement
+from italian_payroll_engine.inputs import IndividualElement, Weekday
 from tests.knowledge.italian_payroll_engine.telecomunicazioni_cases import (
     events_pay,
     run_tlc,
@@ -91,6 +91,7 @@ def test_rotating_sundays_and_named_holidays(
     for month, day, kind, expected in (
         (4, _SUNDAY, _K.SUNDAY, "0.00"),
         (4, _SUNDAY, _K.NIGHT_SUNDAY, night),
+        (4, _SUNDAY, _K.NIGHT_HOLIDAY_SHIFT_COMPENSATORY_REST, night),
         (
             11,
             date(2026, 11, 1),
@@ -99,7 +100,13 @@ def test_rotating_sundays_and_named_holidays(
         ),
     ):
         event = HolidayWorkEvent(day, hours=Decimal(8), kind=kind)
-        result = run_tlc(month, level=level, employer=employer, events=(event,))
+        result = run_tlc(
+            month,
+            level=level,
+            employer=employer,
+            employment={"weekly_rest_day": Weekday.MONDAY},
+            events=(event,),
+        )
         assert events_pay(result) == [expected]
 
 

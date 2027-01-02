@@ -202,6 +202,8 @@ class SupplementBand(BaseModel):
         periodic_shift_rate: Rate of the rotating-shift hours the band
             excludes (Edilizia ANCE art. 54); ``None`` pays them nothing.
         sunday_rate: Rate of an event of a Sunday (Chimica art. 3 D 17).
+        ordinary_sunday_rate: Rate on a non-holiday Sunday when the weekly
+            rest is on another day (Asstel arts. 29-30).
         holiday_rate: Rate of an event of a national holiday, or of the patron
             saint day of the employer, on another weekday (Funzioni locali art.
             25 c. 5 d: "turno festivo infrasettimanale [...] 100%").
@@ -266,6 +268,7 @@ class SupplementBand(BaseModel):
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
     sunday_rate: Decimal | None = Field(default=None, ge=0, le=2)
+    ordinary_sunday_rate: Decimal | None = Field(default=None, ge=0, le=2)
     holiday_rate: Decimal | None = Field(default=None, ge=0, le=2)
     eve_rate: Decimal | None = Field(default=None, ge=0, le=2)
     no_premium_days: tuple[str, ...] = ()

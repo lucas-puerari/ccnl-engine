@@ -2915,7 +2915,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_rotating_sundays_and_named_holidays[C1-None-13.52-45.06]",
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_holiday_night_text.py::test_rotating_sundays_and_named_holidays[CRM-C1-crm_bpo-13.17-43.90]"
       ],
-      "remediation": "No daytime premium; rotating ordinary night 15% (Art. 30 c. 12, p. 83). State night_sunday for a rotating Sunday night, not the festive kind."
+      "remediation": "No daytime premium; rotating ordinary night 15% (Art. 30 c. 12, p. 83). The festive night with rest kind also takes 15% when the weekly rest is elsewhere and the Sunday is not a named holiday."
     },
     {
       "id": "sunday_holiday_substitute_rest_day",
