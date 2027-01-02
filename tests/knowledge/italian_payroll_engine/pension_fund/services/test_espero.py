@@ -77,7 +77,7 @@ def _entry(result: PeriodResult, account: str) -> Decimal:
 def test_one_percent_each_with_the_tfr_notional(
     slug: str, level: str, fund: str, each: str, solidarity: str
 ) -> None:
-    """1% + 1% of the TFR base, no TFR paid to the fund."""
+    """1% + 1% of the named pay (Espero) or the TFR base, no TFR paid to the fund."""
     result = _january(slug, level, fund)
     assert _entry(result, "pension_fund_employer") == Decimal(each)
     assert _entry(result, "pension_fund_employee") == Decimal(each)

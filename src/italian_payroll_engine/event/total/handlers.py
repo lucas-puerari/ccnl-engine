@@ -12,6 +12,7 @@ from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
 from italian_payroll_engine.event.total.policies import EVENT_FEATURES
 from italian_payroll_engine.pay_item.services import _ZERO
 from italian_payroll_engine.sickness.models import SicknessHistory
+from italian_payroll_engine.variable_pay.arrears.inputs import ArrearsEvent
 from italian_payroll_engine.working_time.inputs import OvertimeEvent
 from italian_payroll_engine.working_time.tfr.rules import TfrShare, tfr_notices
 from italian_payroll_engine.working_time.types import OvertimeKind
@@ -101,7 +102,9 @@ class _EventTotals:
     not that an insurer does not when the leave misses a fact;
     ``end_inps_base`` is the part of ``inps_base`` paid beside the month;
     ``tfr_advances`` the advances on the TFR the run paid;
-    ``paid_supplementary_hours`` the supplementary hours paid in the run.
+    ``paid_supplementary_hours`` the supplementary hours paid in the run;
+    ``tfr_lost`` and ``tfr_arrears`` what the absences take off ``tfr_base``
+    and what the arrears add to it.
     """
 
     inps_base: Decimal
@@ -134,6 +137,8 @@ class _EventTotals:
     tfr_advances: tuple[TfrAdvancePaid, ...] = ()
     end_inps_base: Decimal = _ZERO
     paid_supplementary_hours: Decimal = _ZERO
+    tfr_lost: Decimal = _ZERO
+    tfr_arrears: Decimal = _ZERO
 
 
 @dataclass
@@ -182,6 +187,8 @@ class _EventAccumulator:
     covers: list[DayCover] = field(default_factory=list)
     work_tfr: TfrShare = field(default_factory=TfrShare)
     paid_supplementary_hours: Decimal = _ZERO
+    tfr_lost: Decimal = _ZERO
+    tfr_arrears: Decimal = _ZERO
 
     def add(self, event: WorkEvent, result: EventEffect) -> None:
         """Add the effect of one event handler to the running totals."""
@@ -198,11 +205,7 @@ class _EventAccumulator:
         if feature is not None and _has_effect(result):
             self.executed.add(feature)
         self.inps += result.inps_delta
-        self.tfr, self.tfr_only_lost = (
-            self.tfr + result.tfr_delta,
-            self.tfr_only_lost + result.tfr_only_lost,
-        )
-        self.work_tfr += result.work_tfr
+        self._add_tfr(event, result)
         self.irpef += result.irpef_delta
         self.figurative_pay += result.figurative_pay
         self.separate_irpef += result.separate_irpef_delta
@@ -235,6 +238,16 @@ class _EventAccumulator:
         self._add_substitute_pay(result)
         self.sick_days.update(result.sick_days)
         self.covers.extend(_known_cover(result))
+
+    def _add_tfr(self, event: WorkEvent, result: EventEffect) -> None:
+        """Accumulate the TFR pay, arrears and absences also on their own."""
+        self.tfr += result.tfr_delta
+        self.tfr_only_lost += result.tfr_only_lost
+        self.work_tfr += result.work_tfr
+        if isinstance(event, ArrearsEvent):
+            self.tfr_arrears += result.tfr_delta
+        else:
+            self.tfr_lost -= min(result.tfr_delta, _ZERO)
 
     def _add_substitute_pay(self, result: EventEffect) -> None:
         """Accumulate the amounts assessed by uncapped substitute regimes."""
@@ -284,6 +297,8 @@ class _EventAccumulator:
                 self.sickness.episodes if self.sickness_changed else None
             ),
             limitations=frozenset(self.limitations),
+            tfr_lost=self.tfr_lost,
+            tfr_arrears=self.tfr_arrears,
             paid_sick_gap=self.paid_sick_gap,
             insurer_ratei=self.insurer_ratei,
             insurer_ferie=self.insurer_ferie,

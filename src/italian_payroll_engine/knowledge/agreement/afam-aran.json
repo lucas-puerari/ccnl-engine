@@ -4534,8 +4534,9 @@
           "RPR_15",
           "RPR_28"
         ],
+        "minimum_events": true,
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "fondo-espero-scheda-destinatari-2026",
@@ -4548,16 +4549,13 @@
             "section": "Destinatari; tabella DIPENDENTI PUBBLICI (D.Lgs. 124/1993)",
             "quote": "a) i dipendenti statali della scuola (compresi i dipendenti dell'AFAM) [...] DIPENDENTI PUBBLICI D.Lgs. 124/1993) [...] Assunti dopo il 31-dic-2000 ovvero a tempo determinato 100% 1% 1%"
           },
-          "transformation": "For the cash shares, the founding agreement art. 11(2) names posizione stipendiale, IIS and thirteenth; the fund sheet p. 3 n. 4 adds retribuzione professionale (read to include AFAM RPD and RPR). Seniority bands are part of the tabellare and IIS is conglobated. CIA is not named. Public TFR allocated to the fund remains notional.",
+          "transformation": "For the cash shares, the founding agreement art. 11(2) names posizione stipendiale, IIS and thirteenth; the fund sheet p. 3 n. 4 adds retribuzione professionale (read to include AFAM RPD and RPR). Seniority bands are part of the tabellare and IIS is conglobated. CIA is not named. Public TFR allocated to the fund remains notional. Absences take their share off the named pay, arrears and the thirteenth settled with the last pay add to it.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-14T00:00:00Z",
             "effective_from": "2026-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-14T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-14-ai-afam-espero"
+            "verification_status": "unverified"
           }
         },
         "enrolment_fee": {
@@ -6475,7 +6473,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "5302c1307b3b0686cda6befcb3a49fda5ae0f0763235f049b91ac5d83456c52c",
+    "source_hash": "82cf39548b575f6222f2202f6a47f80875158c1c910a15bd9d5dd4e34b45e07a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

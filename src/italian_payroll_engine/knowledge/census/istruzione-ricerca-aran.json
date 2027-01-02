@@ -2156,11 +2156,16 @@
         "section": "March 2001 Espero agreement Art. 11(2) (PDF p. 481)"
       },
       "discriminant": "espero_base_per_component",
-      "rule": "Eventuali voci ulteriori, utili al fine del trattamento di fine rapporto, saranno definite tra le parti,",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#parameters.employer_funds[ESPERO].minimum_allowances",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "March 2001 agreement Art. 11(2), PDF p. 481, lists position pay, IIS and thirteenth; the current Espero information sheet note 4 adds RPD. The existing cash contribution still uses the broader TFR base and only has rates dated from 2026. A separate component base with actual event and thirteenth settlement attribution and the correct tax projection remains unimplemented; do not treat CIA, DSGA, positions or the separate EP as signed Espero cash bases."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_cash_shares_count_only_the_named_pay[ata]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_cash_shares_count_only_the_named_pay[dsga]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_cash_shares_count_only_the_named_pay[exit]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_school_espero_suspension_text.py::test_cash_shares_count_only_the_named_pay[three-unpaid-days]"
+      ],
+      "remediation": "March 2001 agreement Art. 11(2), PDF p. 481, lists position pay, IIS and thirteenth; note 4 of the fund sheet adds RPD. The cash shares count only these, the thirteenth settled with the last pay included; CIA (EUR 88.80), the DSGA allowance, the ATA positions and individual elements stay in the TFR base alone. DECLARED READING: an unpaid absence takes the same share off the named pay as off the whole TFR pay, and during a criminal-case suspension too (up to EUR 0.45 a month for each side)."
     },
     {
       "id": "pension_fund_espero_cash_minimum",
@@ -2177,7 +2182,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/pension_fund/services/test_espero.py::test_one_percent_each_with_the_tfr_notional[istruzione-ricerca-aran-espero]"
       ],
-      "remediation": "Pay one percent each on the covered ordinary pay for a contributing member; the later public fund schedule confirms both rates. Keep notional public TFR out of cash transfers. The rate match does not establish a match for every remuneration base."
+      "remediation": "Pay one percent each on the covered ordinary pay for a contributing member; the later public fund schedule confirms both rates. Keep notional public TFR out of cash transfers. The pay it applies to is in pension_fund_espero_base_per_component."
     },
     {
       "id": "pension_fund_espero_exit_transfer",

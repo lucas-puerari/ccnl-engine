@@ -44,3 +44,27 @@ def test_espero_cash_uses_named_pay_elements(
         assert [e.amount for e in result.ledger_entries if e.account == account] == [
             Decimal(each)
         ]
+
+
+@pytest.mark.parametrize(
+    ("level", "each"), [("OPERATORE", "19.05"), ("DOCENTE_PRIMA_FASCIA", "33.86")]
+)
+def test_espero_counts_the_thirteenth_settled_with_the_last_pay(
+    level: str, each: str
+) -> None:
+    """2001 accord art. 11(2) p. 481 names the thirteenth, whenever it is paid.
+
+    Exit on 31 March after three months: three twelfths of the table pay.
+    Operator: 1,523.83 + 380.96 = 1,904.79, 1% is 19.05.  Teacher: 2,523.41
+    + 231.28 RPD + 630.85 = 3,385.54, 1% is 33.86.
+    """
+    result = commercio_run(
+        ccnl_id="afam-aran",
+        level_code=level,
+        employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 3, 31)),
+        pension_fund=PensionFundEnrolment("ESPERO", Decimal("0.01"), tfr_to_fund=True),
+    )
+    for account in ("pension_fund_employer", "pension_fund_employee"):
+        assert [e.amount for e in result.ledger_entries if e.account == account] == [
+            Decimal(each)
+        ]

@@ -11,7 +11,7 @@ from italian_payroll_engine.agreement.validity.rules import TimeSeries, Validity
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.pension_fund.decision.rules import minimum_extra
+from italian_payroll_engine.pension_fund.decision.rules import minimum_extra, paid_named
 
 
 def _allowance(code: str, *, individual: bool = False) -> Allowance:
@@ -60,3 +60,25 @@ def test_each_flag_adds_its_elements(update: dict[str, object], extra: str) -> N
     fund = _PRIAMO.model_copy(update=update)
 
     assert minimum_extra(_CHAIN, fund) == Decimal(extra)
+
+
+@pytest.mark.parametrize(
+    ("tfr_pay", "lost", "arrears", "left"),
+    [
+        ("1100", "0", "0", "1000"),
+        ("1100", "275", "0", "750"),
+        ("1100", "1100", "100", "100"),
+        ("1100", "1200", "0", "0"),
+        ("1100", "0", "-90", "910"),
+        ("0", "0", "0", "0"),
+        ("1", "0", "0", "1000"),
+    ],
+    ids=["whole", "quarter", "arrears", "beyond", "recovered", "no-pay", "one-euro"],
+)
+def test_the_named_pay_loses_the_share_the_absences_take(
+    tfr_pay: str, lost: str, arrears: str, left: str
+) -> None:
+    """EUR 1,000 named of 1,100: a quarter lost leaves 750; arrears come whole."""
+    assert paid_named(
+        Decimal(1000), Decimal(tfr_pay), Decimal(lost), Decimal(arrears)
+    ) == Decimal(left)
