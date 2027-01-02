@@ -1409,6 +1409,17 @@
     },
     {
       "id": "sickness",
+      "variant": "disability_66_days_out_of_comporto",
+      "clause": "Art. 36 c. 10 bis",
+      "text": 0,
+      "page": 96,
+      "quote": "non saranno conteggiati ai fini del calcolo del periodo di conservazione del posto",
+      "requirement_ids": [
+        "sickness_disability_66_days_out_of_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "fixed_term_quarter",
       "clause": "Art. 16 c. 8",
       "text": 0,

@@ -2180,6 +2180,21 @@
       "remediation": "Recheck art. 36 c. 10 at the next renewal"
     },
     {
+      "id": "sickness_disability_66_days_out_of_comporto",
+      "institute": "sickness",
+      "variant": "disability_66_days_out_of_comporto",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 36 c. 10 bis"
+      },
+      "discriminant": "disability_66_days_out_of_comporto",
+      "rule": "ccnl/telecomunicazioni-asstel:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Engine work: a fact on the episode for the certified illness of a worker disabled at 66% or more, whose days are out of the 365 of the kept job. SicknessEpisode.intensive_support_disability_illness is of another condition of the law (art. 3 c. 3 L. 104/1992). The clause speaks of the kept job only and moves no pay in the first 365 days."
+    },
+    {
       "id": "sickness_fixed_term_quarter",
       "institute": "sickness",
       "variant": "fixed_term_quarter",

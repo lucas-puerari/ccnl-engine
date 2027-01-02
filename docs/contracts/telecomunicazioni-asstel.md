@@ -8,7 +8,7 @@
 | **Codice CNEL** | K411 |
 | **Ultimo rinnovo** | 11 novembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 170 su 182 |
+| **Clausole con risposta** | 170 su 183 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -203,7 +203,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti per studio | Art. 33 | calcolata |
     | Permessi retribuiti per studio (2 clausole) | Art. 34 | calcolata |
 
-??? note "Malattia e infortunio: 11 clausole, 8 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per cure degli invalidi | Art. 39 | non cambia la busta paga |
@@ -212,6 +212,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia (6 clausole) | Art. 36 | calcolata |
     | Malattia | Art. 36 | non cambia la busta paga |
     | Malattia | Art. 36 c. 10 | calcolata |
+    | Malattia | Art. 36 c. 10 bis | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
