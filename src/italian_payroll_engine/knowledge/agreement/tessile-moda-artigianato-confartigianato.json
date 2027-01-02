@@ -12274,7 +12274,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "c2659d2058402e67f681bda8f942ea0c3b5521a998b1adb5d90811b0a78aaa5c",
+    "source_hash": "e4820cecc86209fc3daf11eeb6ac11e02cd9e0878ba7eb21e3e5e1d3bdd0603e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15084,6 +15084,40 @@
               "comporto_days": 365
             }
           ],
+          "disability_extension": {
+            "valid_from": "2024-07-16",
+            "bands": [
+              {
+                "seniority_months_from": 0,
+                "extra_days": 90
+              }
+            ],
+            "rate": "0",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "119",
+                "section": "Art. 98, nota a verbale",
+                "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+              },
+              "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T18:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -15508,6 +15542,40 @@
                 "comporto_days": 365
               }
             ],
+            "disability_extension": {
+              "valid_from": "2024-07-16",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "extra_days": 90
+                }
+              ],
+              "rate": "0",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "119",
+                  "section": "Art. 98, nota a verbale",
+                  "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+                },
+                "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            },
             "provenance": {
               "status": "derived",
               "location": {
@@ -15572,6 +15640,40 @@
                 "comporto_days": 365
               }
             ],
+            "disability_extension": {
+              "valid_from": "2024-07-16",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "extra_days": 90
+                }
+              ],
+              "rate": "0",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "119",
+                  "section": "Art. 98, nota a verbale",
+                  "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+                },
+                "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            },
             "provenance": {
               "status": "derived",
               "location": {
@@ -16551,6 +16653,40 @@
               "comporto_days": 365
             }
           ],
+          "disability_extension": {
+            "valid_from": "2024-07-16",
+            "bands": [
+              {
+                "seniority_months_from": 0,
+                "extra_days": 90
+              }
+            ],
+            "rate": "0",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "119",
+                "section": "Art. 98, nota a verbale",
+                "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+              },
+              "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T18:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -16975,6 +17111,40 @@
                 "comporto_days": 365
               }
             ],
+            "disability_extension": {
+              "valid_from": "2024-07-16",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "extra_days": 90
+                }
+              ],
+              "rate": "0",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "119",
+                  "section": "Art. 98, nota a verbale",
+                  "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+                },
+                "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            },
             "provenance": {
               "status": "derived",
               "location": {
@@ -17039,6 +17209,40 @@
                 "comporto_days": 365
               }
             ],
+            "disability_extension": {
+              "valid_from": "2024-07-16",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "extra_days": 90
+                }
+              ],
+              "rate": "0",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "119",
+                  "section": "Art. 98, nota a verbale",
+                  "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+                },
+                "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            },
             "provenance": {
               "status": "derived",
               "location": {
@@ -18018,6 +18222,40 @@
               "comporto_days": 365
             }
           ],
+          "disability_extension": {
+            "valid_from": "2024-07-16",
+            "bands": [
+              {
+                "seniority_months_from": 0,
+                "extra_days": 90
+              }
+            ],
+            "rate": "0",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "119",
+                "section": "Art. 98, nota a verbale",
+                "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+              },
+              "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T18:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -18091,7 +18329,41 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "disability": {
+                "valid_from": "2024-07-16",
+                "bands": [
+                  {
+                    "seniority_months_from": 0,
+                    "extra_days": 90
+                  }
+                ],
+                "rate": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                      "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                      "kind": "associazione",
+                      "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                      "published_on": "2024-07-16",
+                      "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                    },
+                    "page": "119",
+                    "section": "Art. 98, nota a verbale",
+                    "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+                  },
+                  "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T18:00:00Z",
+                    "effective_from": "2024-07-16",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
             },
             "provenance": {
               "status": "verified",
@@ -18165,7 +18437,41 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "disability": {
+                "valid_from": "2024-07-16",
+                "bands": [
+                  {
+                    "seniority_months_from": 0,
+                    "extra_days": 90
+                  }
+                ],
+                "rate": "0",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                      "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                      "kind": "associazione",
+                      "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                      "published_on": "2024-07-16",
+                      "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                    },
+                    "page": "119",
+                    "section": "Art. 98, nota a verbale",
+                    "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+                  },
+                  "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T18:00:00Z",
+                    "effective_from": "2024-07-16",
+                    "verification_status": "unverified"
+                  }
+                }
+              }
             },
             "provenance": {
               "status": "verified",
@@ -19009,6 +19315,40 @@
               "comporto_days": 365
             }
           ],
+          "disability_extension": {
+            "valid_from": "2024-07-16",
+            "bands": [
+              {
+                "seniority_months_from": 0,
+                "extra_days": 90
+              }
+            ],
+            "rate": "0",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "119",
+                "section": "Art. 98, nota a verbale",
+                "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+              },
+              "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T18:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
           "provenance": {
             "status": "derived",
             "location": {
@@ -19421,6 +19761,40 @@
                 "comporto_days": 365
               }
             ],
+            "disability_extension": {
+              "valid_from": "2024-07-16",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "extra_days": 90
+                }
+              ],
+              "rate": "0",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "119",
+                  "section": "Art. 98, nota a verbale",
+                  "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+                },
+                "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            },
             "provenance": {
               "status": "derived",
               "location": {
@@ -19485,6 +19859,40 @@
                 "comporto_days": 365
               }
             ],
+            "disability_extension": {
+              "valid_from": "2024-07-16",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "extra_days": 90
+                }
+              ],
+              "rate": "0",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                    "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                    "kind": "associazione",
+                    "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                    "published_on": "2024-07-16",
+                    "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                  },
+                  "page": "119",
+                  "section": "Art. 98, nota a verbale",
+                  "quote": "Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+                },
+                "transformation": "Art. 98 (Area Chimica/Ceramica), closing nota a verbale: 90 days beyond the nine months up to five years of service (274 + 90 = 364) and the twelve beyond (365 + 90 = 455), for one illness and for several over 24 months. The worker is the one with the role certified_disability.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T18:00:00Z",
+                  "effective_from": "2024-07-16",
+                  "verification_status": "unverified"
+                }
+              }
+            },
             "provenance": {
               "status": "derived",
               "location": {

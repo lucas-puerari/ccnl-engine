@@ -42,6 +42,7 @@ from italian_payroll_engine.sickness.cumulation.year.vertical.rules import (
     vertical_beyond,
 )
 from italian_payroll_engine.sickness.day.episode_extension.rules import (
+    disability_days,
     disability_limit,
     disability_window,
     serious_limit,
@@ -211,9 +212,8 @@ class YearTreatment:
         extended = serious_window(
             window, self.episode.serious_illness, self.rules.serious_comporto_days
         )
-        return disability_window(
-            extended, self.worker.disabled, self.rules.disabled_comporto_days
-        )
+        days = None if extended is None else self._disabled(extended.comporto_days)
+        return disability_window(extended, self.worker.disabled, days)
 
     @cached_property
     def band(self) -> ComportoBand | None:
@@ -248,9 +248,17 @@ class YearTreatment:
         ordinary = serious_limit(
             ordinary, self.episode.serious_illness, self.rules.serious_comporto_days
         )
-        return disability_limit(
-            ordinary, self.worker.disabled, self.rules.disabled_comporto_days
-        )
+        days = self._disabled(ordinary)
+        return disability_limit(ordinary, self.worker.disabled, days)
+
+    def _disabled(self, ordinary: int) -> int | None:
+        """Return the comporto of a certified disabled worker, if the CCNL has one.
+
+        Returns:
+            That of :func:`disability_days` at the seniority of the illness.
+        """
+        first = self.episode.started_on
+        return disability_days(self.rules, self._months, first, ordinary)
 
     def limit_of(self, band: ComportoBand) -> int:
         """Select the documented diagnosis-specific limit, if provided.

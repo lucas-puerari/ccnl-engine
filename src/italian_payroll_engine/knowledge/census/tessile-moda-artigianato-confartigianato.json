@@ -606,9 +606,28 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_gaps_text.py::test_certified_disability_retention"
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_gaps_text.py::test_certified_disability_retention",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_ceramic_clerks_have_the_ninety_days[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_ceramic_clerks_have_the_ninety_days[quadro]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_indemnity_goes_on_while_the_job_is_kept",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles2-365-ceramica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles2-365-chimica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles2-365-concia]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles2-365-vetro]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles3-455-ceramica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles3-455-chimica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles3-455-concia]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2018-roles3-455-vetro]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles0-274-ceramica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles0-274-chimica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles0-274-concia]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles0-274-vetro]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles1-364-ceramica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles1-364-chimica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles1-364-concia]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_disability_text.py::test_the_job_is_kept_ninety_days_more[2024-roles1-364-vetro]"
       ],
-      "remediation": "Compare with Art. 97 at the next renewal."
+      "remediation": "Arts. 97 and 98: 90 more days for a disability certified under L. 68/1999, in every sector: 455 in the Area Tessile/Moda, 364 or 455 (five years of service) in the chimica, the vetro, the concia and the ceramica. Another model still has to read p. 119."
     },
     {
       "id": "sickness_clerical_tiers",

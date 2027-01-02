@@ -124,7 +124,9 @@ class SicknessRules(BaseModel):
         full_from_first_day_until: Last day the retroactive full pay covers.
         disabled_comporto_days: Comporto of a certified disabled worker.
         disability_extension: Episode-specific certified disability protection
-            and employer-paid limit; absent for contracts without the clause.
+            and employer-paid limit, or without ``protected_days`` the days added
+            to each comporto of a certified disabled worker, in place of
+            ``disabled_comporto_days``; absent for contracts without the clause.
         carenza_min_days: The carenza is paid only when the sickness lasts more
             than this many calendar days (FIPE art. 190), ``None`` always.
         carenza_first_day_min_days: The first waiting day is paid only when
