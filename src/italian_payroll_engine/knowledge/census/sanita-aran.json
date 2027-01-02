@@ -943,6 +943,26 @@
       "remediation": "Recheck art. 45 c. 7 (PDF p. 68). The caller states the hours as overtime, or as banked, or nothing when a rest was taken instead."
     },
     {
+      "id": "overtime_function_absorption_historical",
+      "institute": "overtime",
+      "variant": "function_absorption_historical",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 32 c. 6"
+      },
+      "discriminant": "function_absorption_historical",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.role_overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[historical]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[last-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[new-signature]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_overtime_bands_at_the_signature[start]"
+      ],
+      "remediation": "PDF p. 52: high and medium assignments in the Professionisti area absorb ordinary overtime through 27 October 2025, regardless of award value. State the multiplier of a certified standby call-out (Art. 31 c. 7). The dated tariffs are tested directly; historical public payslips are not supported."
+    },
+    {
       "id": "overtime_function_absorption_over_5000",
       "institute": "overtime",
       "variant": "function_absorption_over_5000",
@@ -960,7 +980,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[certified-standby-call]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_hours_pay_between_the_two_signatures"
       ],
-      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately. Until 27 October 2025 every high and medium assignment absorbed it (2022 signature, Art. 32 c. 6, p. 52): the medium one is not dated here, and no public payslip before 2026 is computed."
+      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately. See the historical absorption row for dates before 28 October 2025."
     },
     {
       "id": "overtime_hourly_base_without_personal_elements",

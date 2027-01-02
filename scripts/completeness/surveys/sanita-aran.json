@@ -1921,6 +1921,17 @@
     },
     {
       "id": "overtime",
+      "variant": "function_absorption_historical",
+      "text": 1,
+      "page": 52,
+      "clause": "Art. 32 c. 6",
+      "quote": "L'indennità relativa agli incarichi di funzione di complessità media ed elevata\nassorbe il compenso per il lavoro straordinario",
+      "requirement_ids": [
+        "overtime_function_absorption_historical"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "function_absorption_over_5000",
       "text": 0,
       "page": 34,
