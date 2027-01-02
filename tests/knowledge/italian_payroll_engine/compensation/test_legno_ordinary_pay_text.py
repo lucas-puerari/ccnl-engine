@@ -30,6 +30,8 @@ from italian_payroll_engine.events import (
 from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
     WeeklyHours,
     WorkerCategory,
 )
@@ -135,30 +137,37 @@ def test_the_thirteenth_by_twelfths(hired: date, paid: str) -> None:
     assert _part(result, *_MINIMUM) == Decimal(paid)
 
 
-def test_the_thirteenth_of_an_apprentice() -> None:
-    """A whole year: as much as the pay of December, the step included."""
-    hired = date(2024, 3, 1)
-    terms = {
-        "contract_type": Apprentice(
-            months_elapsed=33, hired_on_unemployment_benefit=False
-        ),
-        "employment_period": EmploymentPeriod(hired),
-    }
-    thirteenth = month(
+@pytest.mark.parametrize(
+    "hired",
+    [
+        pytest.param(date(2024, 3, 1), id="same-firm"),
+        pytest.param(date(2026, 1, 1), id="two-years-in-another-firm"),
+    ],
+)
+@pytest.mark.parametrize("thirteenth", [False, True])
+def test_the_step_of_an_apprentice(hired: date, *, thirteenth: bool) -> None:
+    """AE4, third period: the midpoint and the step of AE3, its level.
+
+    (2,161.48 + 2,257.04) / 2 = 2,209.26 and 8.80, in December and in the 13th.
+    The apprenticeship with another firm counts whole (2016, p. 31: "deve essere
+    computato per intero nella nuova azienda").
+    """
+    result = month(
         "AE4",
         (2026, 12),
-        hired=hired,
         category=_IMPIEGATO,
-        run=PayrollRun.thirteenth(2026, 12),
-        employment=terms,
+        run=PayrollRun.thirteenth(2026, 12) if thirteenth else None,
+        employment={
+            "contract_type": Apprentice(33, hired_on_unemployment_benefit=False),
+            "employment_period": EmploymentPeriod(hired),
+            "seniority": SeniorityFact(
+                33, date(2026, 12, 1), SenioritySource.EMPLOYER_RECORDS
+            ),
+        },
     )
-    december = month(
-        "AE4", (2026, 12), hired=hired, category=_IMPIEGATO, employment=terms
-    )
-    whole = (*_MINIMUM, "seniority")
 
-    assert _part(thirteenth, *whole) == _part(december, *whole)
-    assert _part(december, "seniority") > 0
+    assert _part(result, *_MINIMUM) == Decimal("2209.26")
+    assert _part(result, "seniority") == Decimal("8.80")
 
 
 @pytest.mark.parametrize(

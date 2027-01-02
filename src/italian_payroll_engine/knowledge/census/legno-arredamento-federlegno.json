@@ -172,7 +172,7 @@
       "calculation": "apprentice_notice_at_current_level",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Not proved. 2016 text, PDF p. 32: notice of the category the apprentice has when the employment ends. Run a dismissal with its cause stated at a level below the destination (14 days at AE3 against 21 at AS1) and write the test."
+      "remediation": "Engine work needed. 2016 text, PDF p. 32: 'il periodo di preavviso e la relativa indennità sostitutiva della categoria di appartenenza al momento della risoluzione'. The engine takes the days of the destination: 21 in place of 14 for AS1 in the second year, 1,639.12 euro in place of 1,092.75. Missing: a switch that reads the notice table at the level of the period."
     },
     {
       "id": "apprentice_prior_service_seniority_2016",
@@ -187,7 +187,10 @@
       "calculation": "src/italian_payroll_engine: seniority_increments",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_thirteenth_of_an_apprentice"
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[False-same-firm]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[False-two-years-in-another-firm]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[True-same-firm]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[True-two-years-in-another-firm]"
       ],
       "remediation": "The apprenticeship counts for the steps, at the amount of the level of the period. Earlier service with the same duties within 12 months: the caller states it in the seniority and in months_elapsed."
     },
@@ -1199,7 +1202,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[18%]",
         "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[20%]"
       ],
-      "remediation": "The 2020 shares and limits took the place of those of 2010 and 2016. State the flexible hours of the year before the event. DECLARED READING of the base, which the article does not name: minimum and contingenza, as overtime. The 112 hours a year are a limit the caller respects."
+      "remediation": "The bands and percentages of 2016 stay in the text of 2020. State the flexible hours of the year before the event. DECLARED READING of the base, which the article does not name: minimum and contingenza, as overtime. The hours never given back are the open row flex_unrecovered_overtime_trueup_2020."
     },
     {
       "id": "flexible_hours_annual_80h",
@@ -1210,16 +1213,11 @@
         "section": "Art. 19"
       },
       "discriminant": "annual_80h",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/italian_payroll_engine: overtime_bands",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[14%]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[16%]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[18%]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[20%]"
-      ],
-      "remediation": "The 2020 shares and limits took the place of those of 2010 and 2016. State the flexible hours of the year before the event. DECLARED READING of the base, which the article does not name: minimum and contingenza, as overtime. The 112 hours a year are a limit the caller respects."
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Superseded by the text of 2020, art. 19 (PDF p. 25): '1° livello: sino a 45 ore annuali', '4° livello: da 97 a 112 ore annuali', at 14, 16, 18 and 20%: the row flex_hour_tiers_14_16_18_20_2020."
     },
     {
       "id": "flexible_hours_over_45_week_10pct",
@@ -1230,16 +1228,11 @@
         "section": "Art. 19"
       },
       "discriminant": "over_45_week_10pct",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/italian_payroll_engine: overtime_bands",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[14%]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[16%]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[18%]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_legno_agreed_hours_text.py::test_flexible_weeks[20%]"
-      ],
-      "remediation": "The 2020 shares and limits took the place of those of 2010 and 2016. State the flexible hours of the year before the event. DECLARED READING of the base, which the article does not name: minimum and contingenza, as overtime. The 112 hours a year are a limit the caller respects."
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Superseded by the text of 2020, art. 19 (PDF p. 25): '1° livello: sino a 45 ore annuali', '4° livello: da 97 a 112 ore annuali', at 14, 16, 18 and 20%: the row flex_hour_tiers_14_16_18_20_2020."
     },
     {
       "id": "former_holiday_fourth_november_absorbed",
@@ -2025,14 +2018,11 @@
         "section": "Art. 33"
       },
       "discriminant": "father_birth_day",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.paternity",
-      "calculation": "src/italian_payroll_engine: paternity",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[0-0]",
-        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[2-179.49]"
-      ],
-      "remediation": "Ten days of the law (D.Lgs. 151/2001 art. 27-bis), which took the place of the 7 days of 2020 and of the day of 2010, and two of the firm from 3 September 2026 when the worker proves the circumstances."
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Superseded by the renewal of 2026, art. 33 F (PDF p. 33): 'saranno riconosciuti al padre [...] 10 giorni di congedo di paternità retribuito, a cui potranno essere aggiunti con le stesse modalità, ulteriori 2 giorni': the row paternity_leave_ten_days_plus_two."
     },
     {
       "id": "paid_parental_leave_prenatal_visits",
@@ -2344,14 +2334,11 @@
         "section": "Art. 33"
       },
       "discriminant": "Seven paid days after birth/adoption plus two for documented exceptional circumstances.",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.paternity",
-      "calculation": "src/italian_payroll_engine: paternity",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[0-0]",
-        "tests/knowledge/italian_payroll_engine/absence/test_legno_leaves_text.py::test_two_more_days_of_paternity[2-179.49]"
-      ],
-      "remediation": "Ten days of the law (D.Lgs. 151/2001 art. 27-bis), which took the place of the 7 days of 2020 and of the day of 2010, and two of the firm from 3 September 2026 when the worker proves the circumstances."
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Superseded by the renewal of 2026, art. 33 F (PDF p. 33): 'saranno riconosciuti al padre [...] 10 giorni di congedo di paternità retribuito, a cui potranno essere aggiunti con le stesse modalità, ulteriori 2 giorni': the row paternity_leave_ten_days_plus_two."
     },
     {
       "id": "paternity_leave_ten_days_plus_two",
@@ -2675,7 +2662,10 @@
       "calculation": "src/italian_payroll_engine: seniority_increments",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_thirteenth_of_an_apprentice"
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[False-same-firm]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[False-two-years-in-another-firm]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[True-same-firm]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[True-two-years-in-another-firm]"
       ],
       "remediation": "The apprenticeship counts for the steps, at the amount of the level of the period. Earlier service with the same duties within 12 months: the caller states it in the seniority and in months_elapsed."
     },
@@ -3599,11 +3589,14 @@
         "section": "Art. 103"
       },
       "discriminant": "impiegati_previous_operaio_half",
-      "rule": "ccnl/legno-arredamento-federlegno:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work needed. 2010 arts. 85 and 103 (PDF pp. 121 and 132): half of the earlier service as operaio counts for the notice. Up to half a month more, 1,166.70 euro at AS2. Until then state the seniority with that half added; missing: the months as operaio as a fact of the notice."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[always-impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[four-years-operaio]"
+      ],
+      "remediation": "State SeniorityFact.operaio_months, zero for none: without it the notice of an impiegato stops. An intermedio has the role intermedio. DECLARED READING: the service of a quadro counts whole, the articles do not name them."
     },
     {
       "id": "termination_notice_impiegati_seniority_levels",
@@ -3664,11 +3657,14 @@
         "section": "Art. 85"
       },
       "discriminant": "intermediate_prior_operaio_half",
-      "rule": "ccnl/legno-arredamento-federlegno:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work needed. 2010 arts. 85 and 103 (PDF pp. 121 and 132): half of the earlier service as operaio counts for the notice. Up to half a month more, 1,166.70 euro at AS2. Until then state the seniority with that half added; missing: the months as operaio as a fact of the notice."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.notice",
+      "calculation": "src/italian_payroll_engine: notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[always-impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_half_of_the_service_as_operaio[four-years-operaio]"
+      ],
+      "remediation": "State SeniorityFact.operaio_months, zero for none: without it the notice of an impiegato stops. An intermedio has the role intermedio. DECLARED READING: the service of a quadro counts whole, the articles do not name them."
     },
     {
       "id": "termination_notice_operai_7_14_21_calendar_days",
@@ -3836,7 +3832,10 @@
       "calculation": "src/italian_payroll_engine: additional_months",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_thirteenth_of_an_apprentice"
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[False-same-firm]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[False-two-years-in-another-firm]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[True-same-firm]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_ordinary_pay_text.py::test_the_step_of_an_apprentice[True-two-years-in-another-firm]"
       ],
       "remediation": "The pay of the apprentice in December."
     },
@@ -3907,7 +3906,8 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-alone]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-family]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-lodged]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-lodged]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[transfer]"
       ],
       "remediation": "State the category. 'mensilità di normale retribuzione' holds the merit increases and no 13th month. Quadri as impiegati."
     },
@@ -3926,7 +3926,8 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-alone]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-family]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-lodged]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-lodged]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[transfer]"
       ],
       "remediation": "The clause of the intermedi is word for word that of the impiegati: the engine has no category for them, state impiegato for the transfer."
     },
@@ -3945,7 +3946,8 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-alone]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-family]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-lodged]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[clerk-lodged]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[transfer]"
       ],
       "remediation": "The clause of the intermedi is word for word that of the impiegati: the engine has no category for them, state impiegato for the transfer."
     },
@@ -3963,7 +3965,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[operaio-alone]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[operaio-family]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_a_transfer[operaio-family]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[transfer]"
       ],
       "remediation": "State the category: the allowance depends on it. The rent the firm repays for at most three months is a cost the firm states."
     },
@@ -3996,6 +3999,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_no_trasferta_up_to_24_hours",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[trasferta]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[operaio-second-month]",
@@ -4016,6 +4020,7 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[trasferta]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk]"
       ],
@@ -4034,6 +4039,7 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[trasferta]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk]"
       ],
@@ -4052,6 +4058,7 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[trasferta]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[clerk]"
       ],
@@ -4071,6 +4078,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_no_trasferta_up_to_24_hours",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_the_guarantee_element_stays_out[trasferta]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[operaio-second-month]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_legno_transfer_text.py::test_three_days_of_trasferta[operaio]"
       ],

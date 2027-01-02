@@ -1360,7 +1360,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-arredamento-federlegno",
       "ruleset_version": "2026.2",
-      "source_hash": "491493402448414a6b952192c5185ae19d8680b451dde0a3a9eaa132fa516216",
+      "source_hash": "6c9deb3e52266e4864463e863cdecd6d9bd8631bdef28ed48cf61c3977b95b78",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/legno-arredamento-federlegno.json.gz"
@@ -3998,7 +3998,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "797c4f4b5ad5de2485d00ff6c664ad7f4822a03f048e1cb632b8d09f17d61b69",
+      "source_hash": "029494d01c97e4bff5c55d1f0acb6d754e28028177d639eb0010ef7571302bf7",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/legno-arredamento-federlegno.json.gz",

@@ -113,3 +113,31 @@ def test_no_trasferta_up_to_24_hours() -> None:
     )
 
     assert sum(events_paid(month("AS1", (2026, 9), event))) == 0
+
+
+@pytest.mark.parametrize(
+    ("relocation", "amount"),
+    [
+        pytest.param(False, "80.76", id="trasferta"),
+        pytest.param(True, "2333.39", id="transfer"),
+    ],
+)
+def test_the_guarantee_element_stays_out(relocation: bool, amount: str) -> None:
+    """Text of 2020, art. 39.2 (p. 45): "omnicomprensivi di tutti gli istituti".
+
+    The firm without a second-level agreement pays 25.00 a month and the same
+    amounts of the two tests above.
+    """
+    event = TravelAllowanceEvent(
+        date(2026, 9, 9),
+        days=1 if relocation else 3,
+        outside_municipality=True,
+        meals_lodging="none",
+        mission_hours=None if relocation else Decimal(72),
+        relocation=relocation,
+        dependants=2 if relocation else 0,
+    )
+    clerk = WorkerCategory.IMPIEGATO
+    result = month("AS2", (2026, 9), event, category=clerk, second_level=False)
+
+    assert events_paid(result) == [Decimal(amount)]

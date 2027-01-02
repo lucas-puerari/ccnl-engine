@@ -10,7 +10,9 @@ when hired by the 15th); from January 2027 39.00 at AS1: 1,728.95 + 39.00.
 CCNL 2010 art. 23 (p. 68): a holiday on a Sunday pays 1/26 of the month,
 AS1 2,257.04 / 26 = 86.81.  Notice: operai 7, 14 and 21 "gg. di calendario"
 (art. 82, p. 119), intermedi (art. 99, pp. 128-129), impiegati (art. 116,
-p. 139).
+p. 139).  Arts. 85 (p. 121) and 103 (p. 132): after a passage "l'anzianità di
+servizio maturata come operaio sarà computata, agli effetti del preavviso, per il
+50%".
 """
 
 from __future__ import annotations
@@ -121,8 +123,10 @@ def test_the_sunday_holiday_is_a_twenty_sixth(month: int) -> None:
     assert paid == [Decimal("86.81")]
 
 
-def _resigns(level: str, category: WorkerCategory | None, hired: int) -> Leaver:
-    return Leaver(_LEGNO, level, date(hired, 3, 1), category)
+def _resigns(
+    level: str, category: WorkerCategory | None, hired: int, former: int = 0
+) -> Leaver:
+    return Leaver(_LEGNO, level, date(hired, 3, 1), category, operaio_months=former)
 
 
 def _withheld(leaver: Leaver) -> tuple[Decimal | None, str, Decimal]:
@@ -183,3 +187,21 @@ def test_the_months_of_the_impiegati(
 def test_the_months_of_the_intermedi(level: str, hired: int, months: str) -> None:
     """The two columns of art. 99 by 2, 5 and 15 years."""
     assert _withheld(_resigns(level, None, hired))[2] == Decimal(months)
+
+
+@pytest.mark.parametrize(
+    ("former", "months", "amount"),
+    [
+        pytest.param(0, "2.5", "6450.41", id="always-impiegato"),
+        pytest.param(48, "2", "5160.33", id="four-years-operaio"),
+    ],
+)
+def test_half_of_the_service_as_operaio(former: int, months: str, amount: str) -> None:
+    """Art. 103, AS2 hired in March 2015, 139 months.
+
+    With 48 as operaio 139 - 24 = 115, under ten years.  (2,333.39 + 5 x 9.66)
+    x 13 / 12 = 2,580.16 a month: x 2.5 = 6,450.41, x 2 = 5,160.33.
+    """
+    paid, _, length = _withheld(_resigns("AS2", _IMPIEGATO, 2015, former))
+
+    assert (length, paid) == (Decimal(months), Decimal(amount))

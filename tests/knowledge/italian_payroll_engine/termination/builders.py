@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import MappingProxyType
@@ -48,7 +49,8 @@ __all__ = ["Leaver", "apprentice_until", "decision", "length", "terminate", "tfr
 class Leaver(NamedTuple):
     """The worker who leaves: CCNL, level, category, first day, roles and firm.
 
-    ``province`` pays 80 hours of the month, for a CCNL paid by the hour.
+    ``province`` pays 80 hours of the month, for a CCNL paid by the hour;
+    ``operaio_months`` are those before a passage to impiegato.
     """
 
     ccnl_id: str
@@ -61,6 +63,7 @@ class Leaver(NamedTuple):
     legacy_section: bool | None = None
     province: str | None = None
     options: Mapping[str, str] = MappingProxyType({})
+    operaio_months: int | None = None
 
 
 def apprentice_until(training_end: date) -> Apprentice:
@@ -119,8 +122,11 @@ def terminate(
                     naspi_case=naspi_case,
                 ),
                 full_time_week_days=5,
-                seniority=SeniorityFact.since(
-                    worker.hired_on, SenioritySource.EMPLOYER_RECORDS
+                seniority=replace(
+                    SeniorityFact.since(
+                        worker.hired_on, SenioritySource.EMPLOYER_RECORDS
+                    ),
+                    operaio_months=worker.operaio_months,
                 ),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,

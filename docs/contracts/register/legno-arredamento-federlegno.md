@@ -281,7 +281,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     ADDITIONAL MONTHS: 13 mensilità (tredicesima). Source: CNEL F051 PDF, field 'Numero mensilità: 13'.
     
-    CONTINGENZA: 12 salary bands for 16 level codes. Levels AE4 and AS1 share the same base pay and contingenza (band 4). Levels AC1 and AS2 share the same base pay and contingenza (band 5); AS2 has a different seniority increment from AC1. Levels AC2, AC3 and AS4 share the same base pay and contingenza (band 7). All contingenza values from CNEL F051 PDF.
+    CONTINGENZA: 12 salary bands for 16 level codes. Levels AE4 and AS1 share the same base pay and contingenza (band 4). Levels AC1 and AS2 share the same base pay and contingenza (band 5) and the seniority increment. Levels AC2, AC3 and AS4 share the same base pay and contingenza (band 7). All contingenza values from CNEL F051 PDF.
     
     MANAGEMENT FUNCTION ALLOWANCE AD3: EUR 25.82/month, not included in the minimum pay table, modelled as a fixed_allowance for level AD3.
     
@@ -297,7 +297,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     HOURLY DIVISOR 174 (40h x 52 / 12 = 173.33, rounded up as used by the sector): no published hourly table in accessible primary sources; independent secondary sources converge on 174 (previdenza-professionisti.it). Daily coefficient 26 confirmed by the CNEL F051 PDF.
     
-    SENIORITY: biennial cadence (24 months), maximum 5 increments; amounts from previdenza-professionisti.it (2025, unchanged since 2009). AS2 (9.66) and AC1 (10.76) have different increment amounts despite sharing the same base pay. valid_from 2023-07-01 assumed equal to the first tranche; the 2023 renewal did not modify seniority increments.
+    SENIORITY: biennial cadence (24 months), maximum 5 increments; amounts of 1 January 2009 (CCNL of 2010, PDF p. 90) and of 1 January 2027 (ipotesi of 3 September 2026, PDF p. 35). AS2 and AC1 have the same increment, 9.66 and then 11.59. valid_from 2023-07-01 is the first tranche of the data; the 2023 renewal did not modify the increments.
     
 
 ## Prove { #prove }
