@@ -116,3 +116,66 @@ def test_categories_need_a_top_up() -> None:
     """Without a rate there is nothing to keep to a category."""
     with pytest.raises(ValidationError, match="maternity top-up require its rate"):
         _treatment(integration_rate=None, integration_months=None)
+
+
+def _limited(**changes: object) -> InsuredAbsenceRules:
+    limit: dict[str, object] = {
+        "integration_categories": (),
+        "longest_absence_after_birth": 7,
+    }
+    return _treatment(**(limit | changes))
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, None])
+def test_a_long_absence_after_the_birth_leaves_the_law_alone(
+    category: WorkerCategory | None,
+) -> None:
+    """Tessile-moda artigianato art. 65: no rate, length or limit; nothing asked."""
+    treatment = _limited(net_basis=True)
+    rules, asked = top_up_of_category(
+        treatment, category, _LEAVE, _LEAVE, long_absence=True
+    )
+    assert rules is not None
+    assert asked == ()
+    assert rules == MaternityRules(
+        net_basis=True, holiday=rules.holiday, provenance=rules.provenance
+    )
+
+
+@pytest.mark.parametrize("long_absence", [False, None])
+def test_an_absence_within_the_limit_keeps_the_top_up(
+    *, long_absence: bool | None
+) -> None:
+    """The same rules when it is not longer, and when nothing is said."""
+    treatment = _limited()
+    assert top_up_of_category(
+        treatment, None, _LEAVE, _LEAVE, long_absence=long_absence
+    ) == (treatment.maternity, ())
+
+
+def test_a_ccnl_without_a_limit_ignores_the_absence() -> None:
+    """Its top-up is due however long the worker stays away."""
+    treatment = _treatment()
+    found = top_up_of_category(
+        treatment, WorkerCategory.IMPIEGATO, _LEAVE, _LEAVE, long_absence=True
+    )
+    assert found == (treatment.maternity, ())
+
+
+def test_no_treatment_has_no_rules() -> None:
+    """A CCNL without insured absences, or without the maternity among them."""
+    bare = _treatment().model_copy(update={"maternity": None})
+    for treatment in (None, bare):
+        assert top_up_of_category(
+            treatment, None, _LEAVE, _LEAVE, long_absence=True
+        ) == (None, ())
+
+
+def test_the_limit_needs_a_top_up() -> None:
+    """One month is a limit, none is not, and neither stands without a rate."""
+    assert _limited(longest_absence_after_birth=1).maternity is not None
+    with pytest.raises(ValidationError, match="greater than or equal to 1"):
+        _limited(longest_absence_after_birth=0)
+    message = "the longest absence of a maternity top-up requires its rate"
+    with pytest.raises(ValidationError, match=message):
+        _limited(integration_rate=None)

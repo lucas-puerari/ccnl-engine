@@ -195,3 +195,28 @@ def test_wage_year_lower_bound_and_diagnosis_normalization() -> None:
     )
     assert event.contractual_wage_by_year == stated
     assert event.serious_illness_kind is SeriousIllnessKind.ONCOLOGICAL
+
+
+def test_the_long_absence_is_a_bool_when_stated() -> None:
+    """Unstated, longer or not: a number is refused, with the field named."""
+    leave = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 7, 31))
+    assert leave.long_absence_after_birth is None
+    for stated in (True, False):
+        assert replace(leave, long_absence_after_birth=stated) != leave
+    changes: dict[str, Any] = {"long_absence_after_birth": 0}
+    with pytest.raises(InvalidInputError) as rejected:
+        replace(leave, **changes)
+    field = "MaternityLeaveEvent.long_absence_after_birth"
+    assert (rejected.value.field, rejected.value.feature) == (field, "maternity_leave")
+    assert str(rejected.value).startswith(f"{field} must be a bool")
+
+
+def test_a_leave_may_start_on_its_own_first_day() -> None:
+    """Not after it: the day the top-up is counted from cannot follow."""
+    day = date(2026, 3, 2)
+    assert MaternityLeaveEvent(day, day, first_day_of_leave=day) is not None
+    with pytest.raises(InvalidInputError) as rejected:
+        MaternityLeaveEvent(day, day, first_day_of_leave=date(2026, 3, 3))
+    field = "MaternityLeaveEvent.first_day_of_leave"
+    assert (rejected.value.field, rejected.value.feature) == (field, "maternity_leave")
+    assert str(rejected.value) == f"{field} must not follow started_on"
