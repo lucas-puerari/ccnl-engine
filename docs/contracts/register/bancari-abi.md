@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 2023-11-23 |
 | **Lavoratori** | 291.295 |
 | **Versione delle regole** | `2026.2` |
-| **Verifica** | 📝 Bozza |
+| **Verifica** | 🤖 AI |
 | **Clausole con risposta** | 296 su 296 |
 
 [← Scheda del contratto](../bancari-abi.md)
@@ -45,14 +45,14 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
 | **Provenienza delle regole** | 422 verified / 36 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
-| **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
+| **Verifica** | 🤖 AI | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
 
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2023-11-23 |
-| **Ultimo controllo** | 2026-12-28 |
+| **Ultimo controllo** | 2027-01-01 |
 | **Ultimo aumento noto** | 2026-03-01 |
 
 ## Storia dei controlli
@@ -269,6 +269,8 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2027-01-01 | claude-sonnet-5-6 (ai) | corrected |
+| 2027-01-01 | claude-sonnet-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-10-14: claude-opus-5-5"
     **Ambito:** P1 audit: stipendio of the nine levels in the four tranches, scatti, number of monthly payments and term, against the renewal of 23 November 2023.
@@ -1365,6 +1367,20 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.
     - 1/360 della retribuzione annua per ogni giornata. EUR 126.62 / 30 = EUR 4.220666...; floor EUR 1.69; four of 7.5 hours EUR 2.25.
+
+??? note "Controllo 2027-01-01: claude-sonnet-5-6"
+    **Ambito:** What another model compared with the signed coordinated text of 14 July 2025 on 1 January 2027, with our values in view as statements to be tried. The list is of the names of the statements, fixed before each reading. Entry written on 2 January 2027.
+
+    - 382 statements: 295 match, 44 are readings the file declares, 32 disagree, 11 could not be found in the texts at hand (INPS circulars, old laws and agreements of 1994 and 1995).
+    - Eleven pay errors were confirmed on the text and corrected: the fifth former holiday of 4 November, the pay of unused former holidays of quadri and 3A4, the unused leave of a vertical part time, the half-holiday past five hours for every shift worker, the notice of a resignation for illness or invalidity, the death indemnity of quadri, the day-shift allowance paid to quadri, the standby of quadri in the TFR, the absorption of the guarantee of a promoted quadro, the underground allowance in the thirteenth, and the Saturday allowance outside tourist branches.
+    - Not followed: the reader let the seniority steps of every quadro promoted to the third or fourth level start again; art. 94 c. 2 keeps the earlier cohort apart, so the file limits the restart to later hires and declares the reading.
+
+??? note "Controllo 2027-01-01: claude-sonnet-5-6"
+    **Ambito:** The clauses changed after the whole reading, read again from the start in two rounds of 35 and 30 statements against the signed coordinated text of 14 July 2025 on 1 January 2027. The list is of the names of the statements, fixed before each round. Entry written on 2 January 2027.
+
+    - First round: 23 match, 9 declared, 3 disagree. Corrected after it: the vertical part time of quadri, the rest day of day guards, the night turn of up to two hours and the Saturday allowance of quadri beside the shift.
+    - Second round: 21 match, 5 declared, 3 disagree, 1 not found (the ABI notice of 21 December 2026). Corrected after it, and not read again: the days abroad count among the five mission days of the month.
+    - The other two remarks of the second round were already computed: the daily allowances kept by the former level three of the second area, and the comparison of the fund benefit with the general wage guarantee.
 
 ## Minimi con descrizione
 

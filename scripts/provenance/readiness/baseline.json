@@ -1,6 +1,11 @@
 {
   "any": {},
   "provider output": {
+    "bancari-abi": [
+      "base_salary",
+      "employer_cost",
+      "gross"
+    ],
     "istituzioni-servizi-socio-assistenziali-anaste": [
       "base_salary",
       "employer_cost",

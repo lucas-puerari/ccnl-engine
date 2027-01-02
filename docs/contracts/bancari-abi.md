@@ -1,15 +1,12 @@
 # CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)
 
-!!! warning "Bozza"
-    Gli importi non hanno ancora superato un secondo controllo.
-
 | Lavoratori | 291.295 |
 |---|---|
 | **Codice CNEL** | J241 |
 | **Ultimo rinnovo** | 23 novembre 2023 |
-| **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
+| **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 296 su 296 |
-| **Ultimo controllo** | 28 dicembre 2026 |
+| **Ultimo controllo** | 1° gennaio 2027 |
 
 ## Minimo per livello
 

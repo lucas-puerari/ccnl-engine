@@ -1,11 +1,11 @@
 <!-- auto-generated -- run: uv run python scripts/documentation/coverage_matrix/generate.py -->
-<!-- generated: 2027-01-01 -->
+<!-- generated: 2027-01-02 -->
 
 # Registro tecnico
 
 Per chi sviluppa o controlla i dati. Se cerchi il tuo contratto, parti da [Elenco dei contratti](../index.md).
 
-**137 file: 0 verificati da una persona, 42 verificati da AI, 95 in bozza.** Comprendono i contratti pubblici ARAN e un decreto del Presidente della Repubblica (DPR 53/2025[^2]). Una bozza serve solo per simulare: la modalità `operational` non la paga (vedi [le modalità](../../trust/reading-a-result.md#simulation-and-operational-modes)). Da Python li cerchi con `search_ccnls()`.
+**137 file: 0 verificati da una persona, 43 verificati da AI, 94 in bozza.** Comprendono i contratti pubblici ARAN e un decreto del Presidente della Repubblica (DPR 53/2025[^2]). Una bozza serve solo per simulare: la modalità `operational` non la paga (vedi [le modalità](../../trust/reading-a-result.md#simulation-and-operational-modes)). Da Python li cerchi con `search_ccnls()`.
 
 ## Quattro aspetti separati
 
@@ -63,7 +63,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 26 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | 366.342 | 2025 | ✅ | — | 60 / 10 / 0 / 0 | 302 su 302 | 🤖 |
 | 27 | F012 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | edilizia | 366.342 | 2025 | ✅ | — | 103 / 22 / 0 / 0 | 89 su 89 | 🤖 |
 | 28 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | 317.554 | 2026 | ✅ | — | 60 / 35 / 0 / 0 | 151 su 151 | 🤖 |
-| 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291.295 | 2023 | ⏳ | base_salary (dal 01/01/2027) | 422 / 36 / 0 / 0 | 296 su 296 | 📝 |
+| 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291.295 | 2023 | ⏳ | base_salary (dal 01/01/2027) | 422 / 36 / 0 / 0 | 296 su 296 | 🤖 |
 | 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215.950 | 2025 | ⏳ | base_salary (dal 01/07/2027) | 429 / 3 / 0 / 0 | 157 su 157 | 🤖 |
 | 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210.296 | 2024 | ✅ | — | 290 / 11 / 0 / 0 | 65 su 330 | 📝 |
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195.873 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 110 / 11 / 0 / 0 | 153 su 153 | 🤖 |
