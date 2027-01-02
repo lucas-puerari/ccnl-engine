@@ -337,6 +337,23 @@
       "remediation": "Engine work: the levels below are walked by pay across groups A and B. Duties of A2, first and second half of the contract: 1,764.01 and 1,779.52 in the engine; 1,671.42 (A4) and 1,764.01 (A3) inside group A."
     },
     {
+      "id": "flexibility_food_saturday",
+      "institute": "flexibility",
+      "variant": "food_saturday",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 25 (PDF p. 66)"
+      },
+      "discriminant": "food_saturday",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.subsector_rules.alimentazione.time_supplements.overtime_bands",
+      "calculation": "flexibility",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_flexible_hours_use_the_tabellare[saturday]"
+      ],
+      "remediation": "Food crafts: 10% of the tabellare for Saturday as on weekdays; Sunday is excluded (p. 67). Level 4, eight hours: 8.05. Pending the review record, state the tabellare hourly rate and multiplier 0.10; a stated rate alone does not bypass the premium-base check."
+    },
+    {
       "id": "flexibility_ten_percent",
       "institute": "flexibility",
       "variant": "ten_percent",
@@ -583,8 +600,10 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.subsector_rules.alimentazione.time_supplements",
       "calculation": "overtime",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "The rates are in the data. The engine uses no hourly base until a second reader marks hourly_base_provenance as verified (art. 24 p. 63, art. 31 p. 71). Until then a food craft run with overtime, night, holiday, part-time or flexible hours, travel hours, an absence or a permit by AbsenceEvent stops and asks for the hourly rate; the plain month, the maternity and the ROL are paid. Level 4, May 2026, by hand: two hours of overtime 26.18, a night of eight 24.16, a worked holiday of eight 32.22 on top of its hours."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_two_hours_of_overtime_at_a_stated_hour"
+      ],
+      "remediation": "The engine cannot derive the hourly base until the second reading is recorded in hourly_base_provenance (Arts. 24/31, pp. 63/71). Until then state an hourly rate for overtime and the premium amount for ordinary supplements. Art. 24 uses the highest premium only; report overlapping hours once. The overtime bank and cross-event checks are not modelled. Level 4, two daytime overtime hours: 26.18."
     },
     {
       "id": "paid_leave_abolished_holidays",
@@ -637,12 +656,14 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_short_notice_for_a_food_part_timer[added]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_short_notice_for_a_food_part_timer[moved]",
         "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_the_hours_of_a_part_timer[added-short-notice]",
         "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_the_hours_of_a_part_timer[added]",
         "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_the_hours_of_a_part_timer[moved-short-notice]",
         "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_the_hours_of_a_part_timer[moved]"
       ],
-      "remediation": "10% with five days of notice, 15% with two; hours moved take the premium alone, hours added the hour too. In the food crafts the run asks for the hourly rate until overtime_food_crafts is read a second time."
+      "remediation": "10% with at least five working days of notice; 15% for less notice but no fewer than two days, for particular organisational and production needs. Moved hours take only the premium; added hours also take the hour. The one-day exception is a separate 3% entitlement (p. 87); do not use the 15% rate for it. In food crafts state the hourly rate pending the review record."
     },
     {
       "id": "part_time_supplementary_past_85_percent",
@@ -657,11 +678,12 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_supplementary_hours_of_the_standard_food_week",
         "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_supplementary_hours_past_85_percent_of_the_week[across-34]",
         "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_supplementary_hours_past_85_percent_of_the_week[past-34]",
         "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_supplementary_hours_past_85_percent_of_the_week[within-34]"
       ],
-      "remediation": "Past 34 hours in the week, with OvertimeEvent.weekly_hours_before; without that fact the run pays the 10% and names it. In the food crafts the run asks for the hourly rate until overtime_food_crafts is read a second time."
+      "remediation": "The model uses a fixed 40-hour reference, so the 20% starts past 34 hours. OvertimeEvent.weekly_hours_before is required; otherwise the run pays 10% and names the missing fact. In food crafts supply the hourly rate. The 36-hour third-shift variant is tracked separately."
     },
     {
       "id": "part_time_supplementary_ten_percent",
@@ -678,7 +700,22 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_artigianato_overtime_text.py::test_the_hours_of_a_part_timer[supplementary]"
       ],
-      "remediation": "Up to 85% of the full-time week, 34 hours; the hours past it are in part_time_supplementary_past_85_percent. In the food crafts the run asks for the hourly rate until overtime_food_crafts is read a second time."
+      "remediation": "Up to 85% of the full-time week, 34 hours of the standard 40-hour week. The third-shift food-crafts threshold should be 30.6 hours, but the model does not read the employment or event week. In food crafts supply the hourly rate until the review is recorded."
+    },
+    {
+      "id": "part_time_supplementary_third_shift",
+      "institute": "part_time",
+      "variant": "supplementary_third_shift",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 37 (PDF p. 84)"
+      },
+      "discriminant": "supplementary_third_shift",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.subsector_rules.alimentazione.time_supplements.supplementary_excess",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine work: use the actual full-time week for the weekly threshold. Art. 22 p. 62 sets 36 hours for the third shift, so 20% applies past 30.6 hours, not 34. Level 4, the 3.4 hours from 30.6 to 34 pay 41.08 instead of 37.66. Neither the stated employment week nor the event shift changes the fixed threshold; the caller must calculate and split the hours and supply multipliers until supported."
     },
     {
       "id": "part_time_three_percent_clauses",
@@ -692,8 +729,11 @@
       "rule": "una maggiorazione del 3% della retri-\nbuzione oraria",
       "calculation": "part_time",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine work: a third kind of moved or added hours at 3% for clauses signed for weekends, Christmas, Easter and the summer or winter leave. B2, four hours moved: 1.23 in place of 4.11."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_short_notice_for_a_food_part_timer[added-one-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_short_notice_for_a_food_part_timer[moved-one-day]"
+      ],
+      "remediation": "Engine work: a separate 3% kind for one-day notice in contracts for weekends, Christmas, Easter and summer or winter holidays. For food crafts use the caller override: OvertimeEvent.multiplier 0.03 for moved hours or 1.03 for added hours and state hourly_rate. Eight level-4 hours: 2.42 premium, not the 12.08 short-notice premium. B2, four hours moved: 1.23 in place of 4.11."
     },
     {
       "id": "pension_fund_fonte",
@@ -747,11 +787,13 @@
         "section": "Art. 26 (PDF p. 68)"
       },
       "discriminant": "rest_day_moved_without_notice",
-      "rule": "avrà diritto\nad una maggiorazione pari a quella per il lavoro festivo",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.subsector_rules.alimentazione.time_supplements.supplement_bands",
       "calculation": "paid_leave",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine work: 40% on ordinary hours of a rest day moved with less than 24 hours of notice, food crafts only. Level 4, eight hours: 32.22."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_ordinary_premiums_need_a_caller_amount[rest-day]"
+      ],
+      "remediation": "Art. 26 p. 68: «avrà diritto ad una maggiorazione pari a quella per il lavoro festivo». Report worked ordinary hours on the actual weekly rest day as HolidayWorkEvent kind rest_day (including when the compensatory rest day is moved with less than 24 hours of notice), not as a Sunday with rest elsewhere. Eight level-4 hours: 32.22 premium; state supplement_amount pending the hourly-base review record. The caller determines notice eligibility and whether ordinary pay is due separately."
     },
     {
       "id": "seasonal_allowance_apprentices",
@@ -788,6 +830,40 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_pay_of_the_level[6]"
       ],
       "remediation": "Steps frozen ad personam on 1 July 1993 (p. 81) are a payslip fact the caller states."
+    },
+    {
+      "id": "shift_work_food_continuous_night",
+      "institute": "shift_work",
+      "variant": "food_continuous_night",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 24 (PDF p. 63)"
+      },
+      "discriminant": "food_continuous_night",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.subsector_rules.alimentazione.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_ordinary_premiums_need_a_caller_amount[continuous-night-shift]"
+      ],
+      "remediation": "Report continuous-cycle night shifts as ShiftWorkEvent kind night; do not also claim the ordinary night premium. Level 4, eight hours: 24.16. State supplement_amount pending the hourly-base review record."
+    },
+    {
+      "id": "shift_work_food_day_without_meal_break",
+      "institute": "shift_work",
+      "variant": "food_day_without_meal_break",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 27 (PDF p. 69)"
+      },
+      "discriminant": "food_day_without_meal_break",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.subsector_rules.alimentazione.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_ordinary_premiums_need_a_caller_amount[day-shift-without-meal-break]"
+      ],
+      "remediation": "Use ShiftWorkEvent kind day for production work 06:00 to 22:00, rotating or not, only for eight consecutive hours without a meal break. The caller checks those conditions and offsets existing company pay as required by Art. 27. Level 4: 5.24 for eight hours. State supplement_amount pending the hourly-base review record."
     },
     {
       "id": "sickness_certified_disability",

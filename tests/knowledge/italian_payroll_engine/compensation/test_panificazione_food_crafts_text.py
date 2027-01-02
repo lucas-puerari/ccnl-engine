@@ -16,6 +16,7 @@ Signed text of 6 June 2024, Part I, PDF pages of the FLAI print.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
@@ -23,10 +24,19 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
-from italian_payroll_engine.events import NoticeIndemnityEvent, OvertimeEvent
+from italian_payroll_engine.events import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    NoticeIndemnityEvent,
+    OvertimeEvent,
+    OvertimeKind,
+    ShiftKind,
+    ShiftWorkEvent,
+)
 from italian_payroll_engine.inputs import (
     Apprentice,
     IndividualElement,
+    WeeklyHours,
     WorkerCategory,
 )
 from tests.knowledge.italian_payroll_engine.employment.builders import amounts
@@ -41,6 +51,11 @@ pytestmark = pytest.mark.census("panificazione-artigianato-confartigianato")
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _FOOD = "alimentazione"
 _LAST = date(2026, 5, 31)
+_MAY = date(2026, 5, 1)
+_SATURDAY = date(2026, 5, 9)
+_EIGHT = Decimal(8)
+_LEVEL_FOUR_HOUR = Decimal("1741.84") / 173
+_EVENT_ITEM = "2026-05-regular_evt0"
 
 
 def _may(
@@ -175,6 +190,150 @@ def test_two_hours_of_overtime_at_a_stated_hour() -> None:
     assert amounts(_may("4", stated), "2026-05-regular_evt0") == [Decimal("26.97")]
     with pytest.raises(MissingRuleError, match="no verified hourly base"):
         _may("4", OvertimeEvent(day, hours))
+
+
+@pytest.mark.parametrize(
+    ("event", "premium"),
+    [
+        pytest.param(
+            HolidayWorkEvent(_SATURDAY, hours=_EIGHT, kind=HolidayWorkKind.REST_DAY),
+            "32.22",
+            id="rest-day",
+        ),
+        pytest.param(
+            ShiftWorkEvent(_SATURDAY, hours=_EIGHT, kind=ShiftKind.NIGHT),
+            "24.16",
+            id="continuous-night-shift",
+        ),
+        pytest.param(
+            ShiftWorkEvent(_SATURDAY, hours=_EIGHT, kind=ShiftKind.DAY),
+            "5.24",
+            id="day-shift-without-meal-break",
+        ),
+    ],
+)
+def test_ordinary_premiums_need_a_caller_amount(
+    event: HolidayWorkEvent | ShiftWorkEvent, premium: str
+) -> None:
+    """FLAI Arts. 24/26 (pp. 63, 68): 'lavoro compiuto nei giorni festivi 40%'.
+
+    'lavoro a turni in ciclo continuo notturno 30%' (Art. 24, p. 63).
+    Art. 27 (pp. 68-69): 'prestazioni non avvicendate ma sempre di 8 ore
+    consecutive', also 6.50%, without the meal break. The caller screens
+    eligibility. 8 x 1741.84 / 173 x 40%, 30% or 6.50% gives the premium.
+
+    Returns:
+        None.
+    """  # noqa: DOC202
+    # The band resolves; these event types accept the amount, not the hourly rate.
+    with pytest.raises(MissingRuleError, match="no verified hourly base"):
+        _may("4", event, hired=_MAY)
+    stated = replace(event, supplement_amount=Decimal(premium))
+    assert amounts(_may("4", stated, hired=_MAY), _EVENT_ITEM) == [Decimal(premium)]
+
+
+@pytest.mark.parametrize(
+    ("day", "kind"),
+    [
+        pytest.param(date(2026, 5, 8), OvertimeKind.MULTIWEEK, id="weekday"),
+        pytest.param(_SATURDAY, OvertimeKind.MULTIWEEK_SATURDAY, id="saturday"),
+    ],
+)
+def test_flexible_hours_use_the_tabellare(day: date, kind: OvertimeKind) -> None:
+    """FLAI Art. 25 (pp. 66-67): '10% da calcolarsi sulla retribuzione tabellare'.
+
+    'La presente normativa esclude le prestazioni domenicali'. Eight eligible
+    hours on Friday or Saturday: 8 x 1741.84 / 173 x 10% = 8.05, premium only.
+
+    Returns:
+        None.
+    """  # noqa: DOC202
+    event = OvertimeEvent(day, _EIGHT, hourly_rate=_LEVEL_FOUR_HOUR, kind=kind)
+    # The band still needs its own table base, even with an explicit hourly rate.
+    with pytest.raises(MissingRuleError, match="no verified hourly base"):
+        _may("4", event, hired=_MAY)
+    stated = replace(event, multiplier=Decimal("0.10"))
+    assert amounts(_may("4", stated, hired=_MAY), _EVENT_ITEM) == [Decimal("8.05")]
+
+
+@pytest.mark.parametrize(
+    ("kind", "multiplier", "pay"),
+    [
+        pytest.param(
+            OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE, None, "12.08", id="moved"
+        ),
+        pytest.param(
+            OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE, None, "92.63", id="added"
+        ),
+        pytest.param(
+            OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE,
+            "0.03",
+            "2.42",
+            id="moved-one-day",
+        ),
+        pytest.param(
+            OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE,
+            "1.03",
+            "82.96",
+            id="added-one-day",
+        ),
+    ],
+)
+def test_short_notice_for_a_food_part_timer(
+    kind: OvertimeKind, multiplier: str | None, pay: str
+) -> None:
+    """FLAI Art. 37 (pp. 86-87): 'comunque non inferiore a 2 giorni'.
+
+    The qualifying short notice pays 15%; designated one-day exceptions pay
+    'una maggiorazione del 3%'. Eight hours at 1741.84 / 173: multiply by
+    .15 or .03 for moves, by 1.15 or 1.03 for increases. The exception has
+    no separate kind: caller states the multiplier.
+
+    Returns:
+        None.
+    """  # noqa: DOC202
+    event = OvertimeEvent(
+        _SATURDAY,
+        _EIGHT,
+        hourly_rate=_LEVEL_FOUR_HOUR,
+        kind=kind,
+        multiplier=None if multiplier is None else Decimal(multiplier),
+    )
+    result = _may(
+        "4",
+        event,
+        hired=_MAY,
+        weekly_hours=WeeklyHours(Decimal(24)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    assert amounts(result, _EVENT_ITEM) == [Decimal(pay)]
+
+
+def test_supplementary_hours_of_the_standard_food_week() -> None:
+    """FLAI Art. 37 (pp. 84-85): "85% dell'orario a tempo pieno settimanale".
+
+    Art. 22 (p. 62): '8 ore giornaliere e/o 40 settimanali'. 3.4 hours after
+    34 take 20%: 3.4 x 1741.84 / 173 x 1.20 = 41.08. The separate 36-hour
+    third-shift week is not modelled by the fixed weekly threshold.
+
+    Returns:
+        None.
+    """  # noqa: DOC202
+    event = OvertimeEvent(
+        _SATURDAY,
+        Decimal("3.4"),
+        hourly_rate=_LEVEL_FOUR_HOUR,
+        kind=OvertimeKind.SUPPLEMENTARY,
+        weekly_hours_before=Decimal(34),
+    )
+    result = _may(
+        "4",
+        event,
+        hired=_MAY,
+        weekly_hours=WeeklyHours(Decimal(30)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    assert amounts(result, _EVENT_ITEM) == [Decimal("41.08")]
 
 
 def test_a_food_level_needs_the_sub_sector() -> None:

@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 48 su 63 |
+| **Clausole con risposta** | 48 su 67 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -120,12 +120,14 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Una tantum | Art. 32 (PDF p. 72) | calcolata |
 
-??? note "Orario, straordinari e turni: 5 clausole, 4 calcolate"
+??? note "Orario, straordinari e turni: 8 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 24 (PDF p. 64) | calcolata, lettura da confermare |
-    | Flessibilità oraria | Art. 25 (PDF p. 66) | calcolata, lettura da confermare |
+    | Flessibilità oraria (2 clausole) | Art. 25 (PDF p. 66) | calcolata, lettura da confermare |
     | Flessibilità oraria | Art. 25 bis (PDF p. 67) | calcolata, lettura da confermare |
+    | Lavoro a turni | Art. 24 (PDF p. 63) | calcolata, lettura da confermare |
+    | Lavoro a turni | Art. 27 (PDF p. 69) | calcolata, lettura da confermare |
     | Orario di lavoro | Art. 22 (PDF p. 62) | non cambia la busta paga |
     | Straordinario | Art. 24 (PDF p. 63) | calcolata, lettura da confermare |
 
@@ -172,11 +174,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità territoriale | Art. 4 (PDF p. 15) | calcolata, lettura da confermare |
     | Trasferta | Art. 41 (PDF p. 95) | calcolata |
 
-??? note "Part-time e contratti a termine: 5 clausole, 5 calcolate"
+??? note "Part-time e contratti a termine: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di disponibilità | Art. 59 bis (PDF p. 123) | calcolata, lettura da confermare |
     | Part-time | Art. 37 (PDF p. 84) | calcolata |
+    | Part-time | Art. 37 (PDF p. 84) | calcolata, lettura da confermare |
     | Part-time | Art. 37 (PDF p. 85) | calcolata |
     | Part-time | Art. 37 (PDF p. 86) | calcolata |
     | Part-time | Art. 37 (PDF p. 87) | calcolata, lettura da confermare |

@@ -247,6 +247,17 @@
     },
     {
       "id": "flexibility",
+      "variant": "food_saturday",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 66,
+      "quote": "razione del 10% da calcolarsi sulla retribuzione tabellare",
+      "requirement_ids": [
+        "flexibility_food_saturday"
+      ]
+    },
+    {
+      "id": "flexibility",
       "variant": "ten_percent",
       "clause": "Art. 25",
       "text": 1,
@@ -438,7 +449,7 @@
       "clause": "Art. 37",
       "text": 1,
       "page": 86,
-      "quote": "- 10% della retribuzione oraria, comprensiva dell’incidenza su tutti gli",
+      "quote": "comunque non inferiore a 2 giorni, in presenza di par-\nticolari esigenze organizzative e produttive",
       "requirement_ids": [
         "part_time_elastic_clauses"
       ]
@@ -467,11 +478,22 @@
     },
     {
       "id": "part_time",
+      "variant": "supplementary_third_shift",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 84,
+      "quote": "Il lavoro supplementare è ammesso fino al raggiungimento del 85%\ndell’orario a tempo pieno settimanale di cui all’articolo 22.",
+      "requirement_ids": [
+        "part_time_supplementary_third_shift"
+      ]
+    },
+    {
+      "id": "part_time",
       "variant": "three_percent_clauses",
       "clause": "Art. 37",
       "text": 1,
       "page": 87,
-      "quote": "una maggiorazione del 3% della retri-\nbuzione oraria",
+      "quote": "la variazione in aumento della stessa con un preavviso di 1 giorno. Per\nle predette prestazioni è prevista una maggiorazione del 3% della retri-\nbuzione oraria",
       "requirement_ids": [
         "part_time_three_percent_clauses"
       ]
@@ -507,6 +529,28 @@
       "quote": "1° S   € 33,57",
       "requirement_ids": [
         "seniority_food_crafts"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "food_continuous_night",
+      "clause": "Art. 24",
+      "text": 1,
+      "page": 63,
+      "quote": "lavoro a turni in ciclo continuo notturno        30%",
+      "requirement_ids": [
+        "shift_work_food_continuous_night"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "food_day_without_meal_break",
+      "clause": "Art. 27",
+      "text": 1,
+      "page": 69,
+      "quote": "stazioni non avvicendate ma sempre di 8 ore consecutive, sarà corrispo-\nsta una maggiorazione del 6,50% sulla retribuzione.",
+      "requirement_ids": [
+        "shift_work_food_day_without_meal_break"
       ]
     },
     {

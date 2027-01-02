@@ -10,7 +10,7 @@
 | **Lavoratori** | 116.360 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 48 su 63 |
+| **Clausole con risposta** | 48 su 67 |
 
 [← Scheda del contratto](../panificazione-artigianato-confartigianato.md)
 
@@ -45,7 +45,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 11 verified / 142 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 11 verified / 144 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -246,7 +246,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     OVERTIME (art. 24 bis, PDF p. 38): the premiums of the overtime (30%), the night (50%), the holiday (20%) and the Sunday (30%) add up to 55% at most. The 75% of the Sunday of the staff that makes, packs, delivers or sells bread is paid alone and takes the role 'addetto_pane'. SUNDAY: the ordinary hours take 75% (bread) or 30%, 55% at night. A Sunday night shift is stated as HolidayWorkEvent night_sunday, not as a night shift. Sunday work and overtime on the rest day need Employment.roles, an empty set for the others.
     
-    FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I. Nor are the food firms that are not artisan, up to 15 employees (Part II, pp. 244-248): their levels 1 to 6 have the same codes as the food crafts and another pay. The hourly base of the food crafts waits for a second reading: until then a run with worked or missed hours asks for the hourly rate. In Veneto they are paid the ERT of the CCRL (art. 24 of 26 January 2026).
+    FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I. Nor are the food firms that are not artisan, up to 15 employees (Part II, pp. 244-248): their levels 1 to 6 have the same codes as the food crafts and another pay. Until the hourly-base review is recorded, state the hourly rate for overtime and the premium amount for ordinary supplements. For Art. 25 flex hours the caller must also state the multiplier (0.10 on the stated tabellare hour); Sunday is excluded. For Art. 37 p. 87 one-day exceptions state the multiplier (0.03 for moves, 1.03 for added hours). For Art. 37 pp. 84-85 the stored 85% threshold uses the standard 40-hour week (34 hours); the engine does not read the 36-hour third-shift week (Art. 22 p. 62), so calculate the 30.6-hour threshold outside the band. In Veneto they are paid the ERT of the CCRL (art. 24 of 26 January 2026).
     
     RELIEF BAKERS (art. 21 quinquies, p. 61): the role 'turnista_panettiere' on levels A1 to A4 (the operai bakers) is paid the hours worked at the retribuzione tabellare plus 37%, which stands for the thirteenth, the indennità speciale, the holidays, the leave and the TFR. DECLARED READING: the 37% is on the tabellare alone, since the indennità speciale is among the sums it stands for; and it is on the hour of the nights, the overtime and the holidays too.
     

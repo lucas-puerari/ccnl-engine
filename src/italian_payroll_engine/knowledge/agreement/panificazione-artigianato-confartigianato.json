@@ -154,7 +154,7 @@
       },
       {
         "kind": "info",
-        "text": "FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I. Nor are the food firms that are not artisan, up to 15 employees (Part II, pp. 244-248): their levels 1 to 6 have the same codes as the food crafts and another pay. The hourly base of the food crafts waits for a second reading: until then a run with worked or missed hours asks for the hourly rate. In Veneto they are paid the ERT of the CCRL (art. 24 of 26 January 2026)."
+        "text": "FOOD CRAFTS: levels 1S to 6 are of the settore alimentare (EmployerProfile.subsector alimentazione), with their tables (pp. 73-75), scatti (art. 34, p. 80), maggiorazioni (art. 24, p. 63), notice (art. 56, p. 106), apprentices (art. 58, pp. 112-113) and indennità di funzione (art. 65, p. 130). Levels A1S to B4 are of the bakeries, the main sector: a run that states no sub-sector is a bakery. The overtime bank of art. 24 (p. 64) is not computed. The restaurants of Part II (arts. 1-43, pp. 245-273) are not in this file: do not compute them with the rules of Part I. Nor are the food firms that are not artisan, up to 15 employees (Part II, pp. 244-248): their levels 1 to 6 have the same codes as the food crafts and another pay. Until the hourly-base review is recorded, state the hourly rate for overtime and the premium amount for ordinary supplements. For Art. 25 flex hours the caller must also state the multiplier (0.10 on the stated tabellare hour); Sunday is excluded. For Art. 37 p. 87 one-day exceptions state the multiplier (0.03 for moves, 1.03 for added hours). For Art. 37 pp. 84-85 the stored 85% threshold uses the standard 40-hour week (34 hours); the engine does not read the 36-hour third-shift week (Art. 22 p. 62), so calculate the 30.6-hour threshold outside the band. In Veneto they are paid the ERT of the CCRL (art. 24 of 26 January 2026)."
       },
       {
         "kind": "info",
@@ -6132,7 +6132,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "0bf04e67fdaee9e896783e1ac111b957194d3a6ff2ab56dfd236bcbb96ff2f80",
+    "source_hash": "02c939283e7ec1744c7e97977280abf97808751d7a776a4ea3a9ee7f5f974ed6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8401,7 +8401,7 @@
             },
             {
               "code": "OT_SUPPLEMENTARE",
-              "description": "Part time: lavoro supplementare fino all'85% del tempo pieno, 34 ore nella settimana",
+              "description": "Part-time supplementary work up to 85% of the full-time week: 34 hours for the standard 40-hour week; 30.6 for the 36-hour third-shift week (caller calculation required for the latter).",
               "kind": "percentage",
               "rate": {
                 "periods": [
@@ -8479,7 +8479,7 @@
             },
             {
               "code": "OT_ELASTICA_COLLOCAZIONE_BREVE",
-              "description": "Part time: ore spostate, meno di cinque giorni di preavviso",
+              "description": "Part-time hours moved with less than five working days but at least two days of notice for particular organisational and production needs (15%). Do not use this rate for the one-day exception for weekend, Christmas, Easter or summer or winter holiday contracts (3%).",
               "kind": "percentage",
               "rate": {
                 "periods": [
@@ -8505,7 +8505,7 @@
                   },
                   "page": "86",
                   "section": "Art. 37",
-                  "quote": "15% della retribuzione oraria"
+                  "quote": "comunque non inferiore a 2 giorni, in presenza di par-\nticolari esigenze organizzative e produttive"
                 },
                 "extraction": {
                   "method": "ai",
@@ -8513,7 +8513,8 @@
                   "extraction_timestamp": "2027-01-02T00:00:00Z",
                   "effective_from": "2024-06-06",
                   "verification_status": "unverified"
-                }
+                },
+                "transformation": "Art. 37 p. 87 separately provides «un preavviso di 1 giorno» and «una maggiorazione del 3%» for the contracts listed at the end of p. 86."
               }
             },
             {
@@ -8557,7 +8558,7 @@
             },
             {
               "code": "OT_ELASTICA_AUMENTO_BREVE",
-              "description": "Part time: ore aggiunte, meno di cinque giorni di preavviso",
+              "description": "Part-time hours added with less than five working days but at least two days of notice for particular organisational and production needs (15%). Do not use this rate for the one-day exception for weekend, Christmas, Easter or summer or winter holiday contracts (3%).",
               "kind": "percentage",
               "rate": {
                 "periods": [
@@ -8583,7 +8584,7 @@
                   },
                   "page": "86",
                   "section": "Art. 37",
-                  "quote": "15% della retribuzione oraria"
+                  "quote": "comunque non inferiore a 2 giorni, in presenza di par-\nticolari esigenze organizzative e produttive"
                 },
                 "extraction": {
                   "method": "ai",
@@ -8591,12 +8592,13 @@
                   "extraction_timestamp": "2027-01-02T00:00:00Z",
                   "effective_from": "2024-06-06",
                   "verification_status": "unverified"
-                }
+                },
+                "transformation": "Art. 37 p. 87 separately provides «un preavviso di 1 giorno» and «una maggiorazione del 3%» for the contracts listed at the end of p. 86."
               }
             },
             {
               "code": "OT_FLESSIBILITA",
-              "description": "Ore oltre l'orario contrattuale in flessibilita, compensate con riposi",
+              "description": "Hours above the contractual week under the flexible schedule, offset by compensatory rest. Includes Saturday, excludes Sunday, and is not cumulative with Art. 24 premiums.",
               "kind": "percentage",
               "rate": {
                 "periods": [
@@ -8608,7 +8610,8 @@
                 ]
               },
               "applies_to_kinds": [
-                "plurisettimanale"
+                "plurisettimanale",
+                "plurisettimanale_sabato"
               ],
               "provenance": {
                 "status": "derived",
@@ -8630,7 +8633,8 @@
                   "extraction_timestamp": "2027-01-02T00:00:00Z",
                   "effective_from": "2024-06-06",
                   "verification_status": "unverified"
-                }
+                },
+                "transformation": "Art. 25 p. 67 «esclude le prestazioni domenicali»; Saturday is not excluded."
               },
               "premium_base": "minimo_tabellare"
             }
@@ -8823,7 +8827,7 @@
             },
             {
               "code": "AL_TURNO_DIURNO",
-              "description": "Addetti alla produzione, otto ore consecutive tra le 6 e le 22 senza mezz'ora per il pasto",
+              "description": "Report production work between 06:00 and 22:00 only when it is eight consecutive hours without a meal break, rotating or not. Do not report shifts with a meal break.",
               "work": "day_shift",
               "rate": {
                 "periods": [
@@ -8847,7 +8851,7 @@
                   },
                   "page": "69",
                   "section": "Art. 27",
-                  "quote": "una maggiorazione del 6,50% sulla retribuzione"
+                  "quote": "di mezz’ora per la consumazione del pasto, effettuano tra le ore 6 e le\nore 22 lavoro tanto in turni avvicendati di 8 consecutive, quanto in pre-\nstazioni non avvicendate ma sempre di 8 ore consecutive, sarà corrispo-\nsta una maggiorazione del 6,50% sulla retribuzione."
                 },
                 "extraction": {
                   "method": "ai",
@@ -8856,6 +8860,68 @@
                   "effective_from": "2024-06-06",
                   "verification_status": "unverified"
                 }
+              }
+            },
+            {
+              "code": "AL_RIPOSO_COMPENSATIVO",
+              "description": "Ordinary hours on the actual weekly rest day (including compensatory rest), not Sunday work with rest elsewhere. Includes work on the compensatory rest day moved with less than 24 hours of notice.",
+              "work": "rest_day",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.40"
+                  }
+                ]
+              },
+              "hours_paid_apart": null,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "lavoro compiuto nei giorni festivi 40%"
+                },
+                "transformation": "Art. 24 p. 63 includes «nei giorni di riposo compensativo» in festive work. Art. 26 p. 68 gives «una maggiorazione pari a quella per il lavoro festivo» if the compensatory rest day is moved with less than 24 hours of notice. Neither clause settles whether the ordinary hours are separately payable."
+              }
+            },
+            {
+              "code": "AL_TURNO_NOTTURNO",
+              "description": "Ordinary night shift in a continuous cycle, 22:00 to 06:00. Do not report the same hours again as ordinary night work.",
+              "work": "night_shift",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2021-12-01",
+                    "valid_until": null,
+                    "value": "0.30"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "panificazione-artigianato-src-5c0aa439",
+                    "title": "CCNL area alimentazione-panificazione artigianato 2024 (FLAI)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+                    "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+                  },
+                  "page": "63",
+                  "section": "Art. 24",
+                  "quote": "lavoro a turni in ciclo continuo notturno 30%"
+                },
+                "transformation": "Use the highest applicable Art. 24 premium, not a second night premium on the same hours."
               }
             }
           ],
@@ -8933,7 +8999,7 @@
                 "section": "Art. 37",
                 "quote": "Il lavoro supplementare è ammesso fino al raggiungimento del 85%\ndell’orario a tempo pieno settimanale di cui all’articolo 22"
               },
-              "transformation": "85% of 40 hours: 34 hours in the week.",
+              "transformation": "85% of 40 is 34 hours. Art. 22 p. 62: «l’orario per il 3° turno è di\n36 ore settimanali a parità di retribuzione», so the third-shift threshold is 30.6 hours. The engine can use only the fixed 40-hour reference, not the worker or event week.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",

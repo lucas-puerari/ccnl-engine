@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from unittest.mock import patch
 
 import pytest
 
@@ -17,13 +18,17 @@ from italian_payroll_engine.agreement.validity.rules import TimeSeries, Validity
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.event.facade import OvertimeEvent, OvertimeKind
+from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.overtime.hourly.rules import hourly_paid
 from italian_payroll_engine.working_time.overtime.policies import (
     CCNLOvertimeBands,
     resolve_overtime_rate,
 )
+from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _SUPERMINIMO = Allowance(
@@ -98,6 +103,50 @@ def test_a_stated_share_of_the_hour_is_the_premium_alone(
     )
 
     assert decision.amount == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("day", "kind"),
+    [(8, OvertimeKind.MULTIWEEK), (9, OvertimeKind.MULTIWEEK_SATURDAY)],
+    ids=["friday", "saturday"],
+)
+def test_food_craft_flex_hours_only_pay_a_tabellare_premium(
+    day: int, kind: OvertimeKind
+) -> None:
+    """Art. 25 (FLAI pp. 66-67): 8 x 10% x 1741.84 / 173 = 8.05.
+
+    Returns:
+        None.
+    """  # noqa: DOC202
+    ccnl, _ = with_subsector(
+        load_ccnl("panificazione-artigianato-confartigianato"),
+        "alimentazione",
+        WorkerCategory.OPERAIO,
+        level_code="4",
+    )
+    monthly, divisor = Decimal("1741.84"), Decimal(173)
+    method = HourlyBaseMethod.MINIMO_TABELLARE
+    base = HourlyBase(
+        monthly / divisor, monthly, divisor, method, (("base_salary", monthly),)
+    )
+    event = OvertimeEvent(
+        date(2026, 5, day), Decimal(8), hourly_rate=Decimal(12), kind=kind
+    )
+    rate = resolve_overtime_rate(event, CCNLOvertimeBands.of(ccnl, 2026, "4"))
+    with patch.object(HourlyTerms, "base", return_value=base) as get_base:
+        paid, _ = hourly_paid(event, rate, HourlyTerms(ccnl=ccnl, level_code="4"))
+
+    get_base.assert_called_once_with(
+        event.event_date,
+        "OvertimeEvent.hourly_rate",
+        "overtime",
+        method,
+        supplement=True,
+    )
+    assert paid.multiplier is not None
+    assert (event.hours * Decimal(12) * paid.multiplier).quantize(
+        Decimal("0.01")
+    ) == Decimal("8.05")
 
 
 @pytest.mark.parametrize(
