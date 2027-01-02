@@ -292,3 +292,21 @@ def test_an_unpaid_day_past_the_cap_has_nothing_without_company_months() -> None
     assert hourly_top_up(
         leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
     ) == (Decimal("80.00"), Decimal(1))
+
+
+def test_a_day_inps_pays_is_not_of_the_company_months() -> None:
+    """Past the cap, with both days of the company left: only the unpaid one."""
+    rule = ParentalTopUp.model_validate({
+        "rate": "0.8",
+        "max_days": 1,
+        "company_months": {"rate": "0.3", "max_days": 2},
+        "provenance": {"status": "missing"},
+    })
+    days = HourlyDays({
+        date(2026, 3, 2): ((Fraction(1), Decimal("0.3")),),
+        date(2026, 3, 3): ((Fraction(1), Decimal(0)),),
+    })
+    leave = replace(_leave("4", "4"), topped_up_days_before=Decimal(1))
+    assert hourly_top_up(
+        leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
+    ) == (Decimal("24.00"), Decimal(1))
