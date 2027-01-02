@@ -109,7 +109,7 @@ def test_espero_shares_in_illness_and_while_suspended(
       stop, art. 14(3) p. 9: nothing on either side.
     """
     first, last = date(2026, 3, 1), date(2026, 3, 30)
-    events: tuple[WorkEvent, ...] = {
+    events: dict[str | None, tuple[WorkEvent, ...]] = {
         "illness": (SicknessEpisode("illness", first, last),),
         "unpaid": (
             AbsenceEvent(
@@ -121,10 +121,10 @@ def test_espero_shares_in_illness_and_while_suspended(
             ),
         ),
         None: (),
-    }[event]
+    }
     shares = None if carried is None else Decimal(carried)
     result = commercio_run(
-        *events,
+        *events[event],
         ccnl_id="afam-aran",
         level_code="DOCENTE_PRIMA_FASCIA",
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
