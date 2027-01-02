@@ -128,7 +128,8 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             ``None`` means unknown and empty means no cash-desk assignment.
         qualifying_presence_days: Certified day quantities by allowance code;
             an omitted code is unknown.
-        annual_attendance: Certified days for an annual attendance award.
+        annual_attendance: Certified days for an annual attendance award, in its
+            month or in the last run.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
         commission: Averages of commissions; as ``agreed_diaria_*``, ``home_work``,

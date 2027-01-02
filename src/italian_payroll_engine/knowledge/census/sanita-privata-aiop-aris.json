@@ -968,9 +968,14 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_the_july_award_uses_the_previous_july_to_june[target]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_attendance_is_requested_in_july_but_not_in_june",
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[horizontal]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[vertical]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_july_award_uses_the_work_pattern[vertical]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_a_leaver_takes_the_award_with_the_last_pay[target]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_a_leaver_takes_the_award_with_the_last_pay[end-of-april]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_a_leaver_takes_the_award_with_the_last_pay[july]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_a_leaver_without_stated_days_gets_a_notice[june]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_a_leaver_without_stated_days_gets_a_notice[july]"
       ],
-      "remediation": "Pay the national award in July using the preceding July-June cycle; request certified counts only for the due pay run. Declared Arts. 22 and 65 reading: keep day thresholds at full-time counts for horizontal part time, scaling EUR 450 and EUR 15 by hours. For vertical full days scale both day thresholds and the target award by contracted days; keep the full EUR 15 per day. Round thresholds separately to the nearest whole day, halves up (258/267 at 50% become 129/134). For a mixed pattern also apply the average hours fraction per attended day."
+      "remediation": "Pay the national award in July using the preceding July-June cycle; request certified counts only for the due pay run. Declared Arts. 22 and 65 reading: keep day thresholds at full-time counts for horizontal part time, scaling EUR 450 and EUR 15 by hours. For vertical full days scale both day thresholds and the target award by contracted days; keep the full EUR 15 per day. Round thresholds separately to the nearest whole day, halves up (258/267 at 50% become 129/134). For a mixed pattern also apply the average hours fraction per attended day. A leaver takes the award with the last pay, for the award year running at the exit or, in July, for the year just ended, without twelfths (declared reading); without the days of presence the run gives a notice and no amount."
     },
     {
       "id": "bonus_pdr_company",
@@ -988,7 +993,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_a_declared_local_award_uses_its_own_tax_and_tfr_terms[included]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_award_text.py::test_a_declared_local_award_uses_its_own_tax_and_tfr_terms[excluded]"
       ],
-      "remediation": "Use the locally awarded amount with its declared TFR treatment and qualifying tax regime, separate from the national attendance award."
+      "remediation": "Use the locally awarded amount with its declared TFR treatment and qualifying tax regime, separate from the national attendance award. Without a stated treatment it stays out of the TFR base: Art. 73 names the incentive of Art. 65 only."
     },
     {
       "id": "bonus_pdr_part_time_presence_award",
@@ -2997,7 +3002,7 @@
         "section": "Art. 73"
       },
       "discriminant": "included_pay_components",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.standby_rules.in_tfr_base;levels[*].fixed_allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.supplement_tfr;work_rules.standby_rules.in_tfr_base;parameters.daily_presence_allowances;levels[*].fixed_allowances",
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
@@ -3005,9 +3010,17 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_legacy_pay_text.py::test_fundamental_pay_separates_earned_and_deferred_components",
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-d-care]",
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[coadjutor]",
-        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_notice_text.py::test_notice_at_withdrawal_from_completed_apprenticeship"
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_notice_text.py::test_notice_at_withdrawal_from_completed_apprenticeship",
+        "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_closed_list_text.py::test_pay_the_list_does_not_name_stays_out[overtime]",
+        "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_closed_list_text.py::test_pay_the_list_does_not_name_stays_out[regular-night]",
+        "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_closed_list_text.py::test_pay_the_list_does_not_name_stays_out[sunday-turn]",
+        "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_closed_list_text.py::test_pay_the_list_does_not_name_stays_out[on-call]",
+        "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_closed_list_text.py::test_allowances_the_list_does_not_name_stay_out[radiation_risk]",
+        "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_closed_list_text.py::test_allowances_the_list_does_not_name_stay_out[healthcare_coordinator]",
+        "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_closed_list_text.py::test_named_items_enter",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[home-upper]"
       ],
-      "remediation": "Include contractual incentive, eligible allowances, personal pay, thirteenth and notice in TFR. Pre-July 2020 EADR requires historical payroll data."
+      "remediation": "Art. 73 p. 99 is a closed list: include the contractual incentive, the allowances of Arts. 63 and 64, higher duties, protected coordination, personal pay, thirteenth and notice; leave out overtime, night, holiday and Sunday pay, on-call and the allowances of Art. 61. Pre-July 2020 EADR requires historical payroll data."
     },
     {
       "id": "termination_tfr_pre_1982_impiegati",
@@ -3072,13 +3085,14 @@
         "section": "Art. 66"
       },
       "discriminant": "annual_components",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.additional_months;levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.additional_months;parameters.thirteenth_payment_day;levels[*].base_salary",
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_thirteenth_combines_tabellare_and_frozen_ria"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_thirteenth_combines_tabellare_and_frozen_ria",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_the_thirteenth_is_paid_on_16_december"
       ],
-      "remediation": "Price the December extra month at the contractual minimum plus the recorded RIA; keep unrelated personal pay out."
+      "remediation": "Price the December extra month at the contractual minimum plus the recorded RIA; keep unrelated personal pay out. A year plan pays it on 16 December."
     },
     {
       "id": "travel_allowance_employer_training",

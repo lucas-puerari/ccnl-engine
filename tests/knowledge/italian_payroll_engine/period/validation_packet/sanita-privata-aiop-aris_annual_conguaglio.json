@@ -8,7 +8,7 @@
   "provenance": {
     "source": "Snapshot computed by italian-payroll-engine with synthetic inputs; awaiting payroll provider output.",
     "obtained_on": "2027-01-02",
-    "independence": "None: engine output. Same amounts as March, proved there by the hand worksheet. The year before them is engine output only.",
+    "independence": "None: engine output. The pay and the contributions are those of March, proved there by the hand worksheet; the tax closes the year, 0.07 below that of March. The year before it is engine output only.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "Kept in the repository under its licence."
   },
@@ -81,7 +81,7 @@
     },
     {
       "output": "tax",
-      "value": "74.02",
+      "value": "73.95",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -89,7 +89,7 @@
     },
     {
       "output": "net",
-      "value": "1553.58",
+      "value": "1553.65",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -114,7 +114,7 @@
   ],
   "limits": [
     {
-      "limit": "No balance of the tax appears in this run: the replay posts the thirteenth after it on the same day, and the balance is in the packet extra_month. Paid on the contract's date, the thirteenth would come first and the balance would fall here.",
+      "limit": "The run is paid after the thirteenth of 16 December and holds the balance of the year's tax, 0.07 in favour of the worker.",
       "text_evidence": "CCNL of 8 October 2020, art. 66 p. 96: 'da corrispondersi alla data del 16 dicembre di ogni anno'."
     },
     {
@@ -135,7 +135,7 @@
     "date": "2027-01-02",
     "owner": "maintainer",
     "review_by": "2027-07-03",
-    "rewritten_because": "first values of the scenarios, read against the clauses after the hand worksheet of March"
+    "rewritten_because": "The agreement data now pay the thirteenth on 16 December (art. 66 p. 96), before the pay of the month: 0.07 of tax moves between the two runs, with equal totals."
   },
   "versions": {
     "engine": "0.1.0",

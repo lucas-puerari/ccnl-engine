@@ -42,7 +42,8 @@ class SupplementTfrRule(BaseModel):
         second_level_bonus: The productivity bonus of a second-level
             agreement that does not say (Logistica art. 37 c. 2: in "salvo che
             l'esclusione dal T.F.R. sia prevista dagli accordi di secondo
-            livello"); ``None`` keeps the policy of the pay item.
+            livello"), out under ``EXCLUDED`` (Sanità privata art. 73: a closed
+            list without it); ``None`` keeps the policy of the pay item.
         piecework: The piecework profit, that of the days away included
             (Chimica affini PMI art. 63: a closed list without it); ``None``
             keeps the policy of the pay item, in the base.

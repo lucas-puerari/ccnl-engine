@@ -172,7 +172,9 @@ class PeriodFacts:
             code. State zero when an applicable code has no qualifying days.
             An omitted code is unknown, not ordinary attendance.
         annual_attendance: Certified worked and protected day counts for the
-            annual award in its due pay month. ``None`` means unknown.
+            annual award in its due pay month, or for the award year running
+            at the end of the employment in its last run, where the agreement
+            pays it. ``None`` means unknown.
         weekly_rest_days: Days of weekly rest of the month, for a worker whose
             rest rotates: a holiday is compared with them, not with
             ``Employment.weekly_rest_day``.  Empty states no day of rest;

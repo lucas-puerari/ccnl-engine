@@ -305,7 +305,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "base_salary",
         "facts.annual_attendance",
         _PERIOD_REPORTED,
-        "unknown worked and protected day counts for an award in its due pay month",
+        "unknown worked and protected day counts for an award in its due pay month, "
+        "or for the award year running at the end of the employment",
     ),
     "PeriodFacts.qualifying_presence_days": requires_fact(
         "base_salary",
