@@ -67,9 +67,16 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi pi
 
 ## Ferie
 
-30 giorni di ferie all'anno, a tempo pieno.
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 8 anni | 25 |
+
+- Con la settimana di 6 giorni: all'inizio 24 giorni, dopo 8 anni 29 giorni.
+
+In casi particolari i giorni possono essere diversi.
 
 ## Scadenza del contratto
 

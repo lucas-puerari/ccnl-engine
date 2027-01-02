@@ -6,7 +6,9 @@ prestazioni straordinarie festive notturne [...] 50 %".  Art. 29 punto 2.1 lists
 the festivi without the Sundays.  The rest day not recovered is overtime (art. 28
 punto 3.1), read as festive.
 
-Level C1, March 2026: 2,057.30 / 160 = 12.8581 an hour, 51.4325 for four hours.
+Level C1, March 2026: 2,057.30 and 64.00, the lowest professional pay of the level
+(art. 74 punto 2 lett. d and art. 72, PDF p. 122): 2,121.30 / 160 = 13.2581 an
+hour, 53.0325 for four hours.
 """
 
 from __future__ import annotations
@@ -60,13 +62,13 @@ def _paid(kind: OvertimeKind) -> Decimal:
 @pytest.mark.parametrize(
     ("kind", "pay"),
     [
-        (_K.WEEKDAY, "60.69"),
-        (_K.SUNDAY, "60.69"),
-        (_K.NIGHT, "69.43"),
-        (_K.NIGHT_SUNDAY, "69.43"),
-        (_K.HOLIDAY, "69.43"),
-        (_K.REST_DAY, "69.43"),
-        (_K.NIGHT_HOLIDAY, "77.15"),
+        (_K.WEEKDAY, "62.58"),
+        (_K.SUNDAY, "62.58"),
+        (_K.NIGHT, "71.59"),
+        (_K.NIGHT_SUNDAY, "71.59"),
+        (_K.HOLIDAY, "71.59"),
+        (_K.REST_DAY, "71.59"),
+        (_K.NIGHT_HOLIDAY, "79.55"),
     ],
     ids=[
         "weekday",

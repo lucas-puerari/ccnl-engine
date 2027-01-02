@@ -113,7 +113,7 @@ orafi-argentieri-industria-federorafi 5 operaio 10 14 18.37 0.92 7.1 2.22
 panificazione-assipan IIIB operaio 3 13 66.95 3.35 7.1 8.10
 pulizia-artigianato-confartigianato 5 operaio 3 20 20.00 1.00 7.1 2.42
 scuole-materne-fism VI impiegato 3 17 31.88 1.59 7.1 3.85
-trasporto-ferroviario-agens C1 impiegato 3 13 58.50 2.93 7.1 7.08
+trasporto-ferroviario-agens C1 impiegato 3 14 63.00 3.15 5.3 6.49
 turismo-federalberghi-alberghi-minori 4 impiegato 3 19 52.77 2.64 5.3 5.44
 vigilanza-privata-federdat-gpg IV - 7 18 58.51 2.93 7.1 7.08
 vigilanza-privata-federdat-sf D - 7 22 149.29 7.46 7.1 18.06

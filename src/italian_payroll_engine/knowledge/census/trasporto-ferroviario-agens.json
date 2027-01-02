@@ -1640,7 +1640,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_only_a_stay_longer_than_twenty_days_preserves_protection[20-0.00]",
-        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_only_a_stay_longer_than_twenty_days_preserves_protection[21-311.60]"
+        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_only_a_stay_longer_than_twenty_days_preserves_protection[21-308.01]"
       ],
       "remediation": "Recheck the continuous threshold and worker-favourable continued 80% in the job-protected period on amendment."
     },
@@ -1807,7 +1807,7 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.time_supplements.supplement_bands",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event5-holiday_work-28.47]",
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[trasporto-ferroviario-agens-F1-event5-holiday_work-28.73]",
         "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_eight_hours_at_night_or_on_a_holiday[holiday]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
@@ -1870,8 +1870,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[C1-7375.55]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[C2-7261.17]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[C1-7599.55]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[C2-7485.17]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-C1-300-dismissal-3]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
@@ -1904,8 +1904,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[D1-4764.55]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[F1-3887.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[D1-4892.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[F1-3922.87]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-F1-1-dismissal-2]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
@@ -1953,8 +1953,8 @@
       "calculation": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[A-11206.25]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[Q1-14354.99]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[A-12198.01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_agens_clauses_text.py::test_the_notice_not_given_on_dismissal[Q1-15890.42]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[trasporto-ferroviario-agens-Q1-1-resignation-4]"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text."
@@ -2326,8 +2326,8 @@
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_injury_uses_the_average_or_reports_the_fallback[None-233.70-12.64-305.41]",
-        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_injury_uses_the_average_or_reports_the_fallback[history1-298.31-34.17-391.55]"
+        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_injury_uses_the_average_or_reports_the_fallback[None-231.00-12.49-301.88]",
+        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_injury_uses_the_average_or_reports_the_fallback[history1-298.31-34.92-391.62]"
       ],
       "remediation": "The caller supplies the eligible historical net-pay average. Without it, current ordinary pay is used with a notice. Independent extraction review remains open."
     }

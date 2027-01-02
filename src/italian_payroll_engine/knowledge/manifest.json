@@ -2176,7 +2176,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/trasporto-ferroviario-agens",
       "ruleset_version": "2026.2",
-      "source_hash": "d137eece9a34b3eb7d05c5290bda8600bfaabffe0379146ec330b827a8017814",
+      "source_hash": "6c40a42d630779e8327302faf4c64ae6c0ba10b6ad00daddc5317aad1b08d721",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/trasporto-ferroviario-agens.json.gz"
@@ -4958,7 +4958,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6124d97d3bc89efef51c04e72286f8a2847cee0083a35139e593859b45b92f24",
+      "source_hash": "e94678690fdc647ddcc74c9ceec09d93b11bc8a5188ef4ab454e2c83184f19de",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/trasporto-ferroviario-agens.json.gz",
