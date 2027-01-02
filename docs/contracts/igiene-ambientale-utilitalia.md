@@ -8,7 +8,7 @@
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 253 su 526 |
+| **Clausole con risposta** | 257 su 526 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -297,10 +297,10 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività (2 clausole) | Art. 32 lett. c | calcolata |
     | Retribuzione festività soppresse (3 clausole) | Appendice A Art. 21 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 81 clausole, 60 calcolate"
+??? note "Ferie, permessi e congedi: 81 clausole, 61 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assenze non retribuite | Art. 36 comma 3 | non ancora calcolata |
+    | Assenze non retribuite | Art. 28 cc. 1-2 | calcolata |
     | Cessione solidale delle ferie | Art. 46 B | non cambia la busta paga |
     | Ferie (2 clausole) | Appendice B Art. 21 | non ancora calcolata |
     | Ferie | Art. 17 | non ancora calcolata |
@@ -360,15 +360,14 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Infortunio sul lavoro | Art. 44 | calcolata |
     | Infortunio sul lavoro | Art. 44 comma 3 | calcolata |
     | Infortunio sul lavoro | Art. 44 comma 4 | calcolata |
-    | Malattia | Appendice B Art. 43 | calcolata, lettura da confermare |
     | Malattia | Appendice B Art. 43 | non ancora calcolata |
-    | Malattia | Appendice B Art. 43 G | calcolata, lettura da confermare |
     | Malattia | Appendice B Art. 43 G | non ancora calcolata |
+    | Malattia (2 clausole) | Appendice B, art. 46 lett. C c. 2 | calcolata |
     | Malattia | Art. 11 | calcolata, lettura da confermare |
     | Malattia | Art. 11 comma 16 | non ancora calcolata |
     | Malattia (2 clausole) | Art. 14 c. 14 | calcolata |
     | Malattia | Art. 43 | calcolata |
-    | Malattia (3 clausole) | Art. 43 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 43 | calcolata, lettura da confermare |
     | Malattia | Art. 43 | non ancora calcolata |
     | Malattia | Art. 43 B c. 3 | calcolata |
     | Malattia (2 clausole) | Art. 43 B c. 4 | calcolata |
@@ -378,6 +377,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Malattia | Art. 43 G c. 1 | calcolata |
     | Malattia (2 clausole) | Art. 43 G c. 1 a | calcolata |
     | Malattia | Art. 43 G c. 1 b | calcolata |
+    | Malattia | Art. 43 G c. 3 | calcolata |
     | Malattia | Art. 43 H | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"

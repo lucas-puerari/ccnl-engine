@@ -60,7 +60,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/register/dirigenza-sanitaria-medico-veterinaria-aran.md#prove) | draft | 84/117 | 33 requisiti, 35 esame | 0 | 3 |
 | [telecomunicazioni-asstel](../contracts/register/telecomunicazioni-asstel.md#prove) | draft | 22/174 | 152 requisiti, 148 esame | 0 | 3 |
 | [acconciatura-estetica-confartigianato](../contracts/register/acconciatura-estetica-confartigianato.md#prove) | ai_verified | 88/88 | 0 | 0 | 3 |
-| [igiene-ambientale-utilitalia](../contracts/register/igiene-ambientale-utilitalia.md#prove) | draft | 253/526 | 273 requisiti, 273 esame | 0 | 3 |
+| [igiene-ambientale-utilitalia](../contracts/register/igiene-ambientale-utilitalia.md#prove) | draft | 257/526 | 269 requisiti, 269 esame | 0 | 3 |
 | [panificazione-artigianato-confartigianato](../contracts/register/panificazione-artigianato-confartigianato.md#prove) | draft | 7/9 | 2 requisiti, 3 esame | 0 | 3 |
 | [legno-arredamento-federlegno](../contracts/register/legno-arredamento-federlegno.md#prove) | draft | 38/268 | 230 requisiti, 289 esame | 0 | 4 |
 | [autoferrotranvieri-internavigatori](../contracts/register/autoferrotranvieri-internavigatori.md#prove) | draft | 20/168 | 148 requisiti, 147 esame, 1 funzioni | 0 | 3 |

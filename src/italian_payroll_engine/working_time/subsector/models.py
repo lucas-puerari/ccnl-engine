@@ -33,6 +33,7 @@ from italian_payroll_engine.personal_withholding.fine.models import FineCap
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.seniority.definitions.models import PromotionRepricing
 from italian_payroll_engine.sickness.integration.models import SicknessRules
+from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
 from italian_payroll_engine.termination.notice.models import NoticeRules
 from italian_payroll_engine.variable_pay.commission.models import (
     CommissionGuarantee,
@@ -54,6 +55,9 @@ class SubsectorRules(BaseModel):
         home_work: Home worker tariffs of this sub-sector alone.
         sickness_rules: Sickness rules of the sub-sector, ``None`` to keep
             the CCNL's.
+        short_absence_deductions: Deductions on the short sickness events of
+            the sub-sector, in the CCNL's sickness rules (Servizi ambientali,
+            Appendix B p. 200: the firms of the CCNL of 6 December 2016).
         sickness_rules_by_category: Sickness rules of the workers of a
             category in the sub-sector, in place of the CCNL's by category
             (Legno-lapidei artigianato art. 49: operai and impiegati of the
@@ -137,6 +141,7 @@ class SubsectorRules(BaseModel):
     home_work: HomeWorkRules | None = None
     hardship: HardshipAllowances | None = None
     sickness_rules: SicknessRules | None = None
+    short_absence_deductions: ShortSicknessDeductions | None = None
     sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
         default_factory=dict
     )

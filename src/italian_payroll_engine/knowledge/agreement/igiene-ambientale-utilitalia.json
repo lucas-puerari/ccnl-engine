@@ -9649,7 +9649,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "source_hash": "14ecea2cdb8b2bb4bda1d1a253d54b48e3a325653cec9281c24bea5c5eb5a649",
+    "source_hash": "c6b1461a0b0c4e6c3e00d70793a76cba75df6adc10e597060d3fc826cfbc1a4b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -12246,7 +12246,43 @@
           "tfr_base": false
         }
       },
-      "ordinary_regime": {}
+      "ordinary_regime": {},
+      "assoambiente_2016_regime": {
+        "short_absence_deductions": {
+          "max_days": 6,
+          "bands": [
+            {
+              "from_event": 1,
+              "amount": "45.00"
+            },
+            {
+              "from_event": 5,
+              "amount": "40.00"
+            }
+          ],
+          "allowance": {
+            "events": 6,
+            "days": 13
+          },
+          "part_time_proportional": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "200",
+              "section": "Appendice B, art. 46 lett. C c. 2 CCNL 6-12-2016",
+              "quote": "2. Ai fini del presente articolo, in ogni anno solare, al superamento di 13 giorni calendariali di assenza, anche non continuativi, oppure dopo 6 eventi morbosi anche di durata complessiva non superiore ai predetti 13 giorni, l'azienda opererà nel modo seguente. Al superamento dei limiti di franchigia di cui al precedente capoverso, in caso di ulteriori eventi morbosi di durata da uno a sei giorni calendariali consecutivi, per ogni singolo evento l'azienda effettuerà le seguenti trattenute dalla retribuzione globale del dipendente: a) una trattenuta di 45 euro lordi per ognuno dei primi 4 eventi; b) una trattenuta di 40 euro lordi per ognuno degli eventi successivo al quarto. La misura delle predette trattenute è percentualmente riproporzionata per i lavoratori a tempo parziale in ragione della ridotta entità della prestazione lavorativa individuale."
+            },
+            "transformation": "The firms that applied the CCNL of 6 December 2016 on 1 June 2022 (art. 43 G, norma transitoria, p. 122) keep this clause from 2025 at a yearly rate of 4.7% (c. 1). Past 13 days of absence or 6 events of the year each event of one to six days loses 45 EUR, the first four of them, and 40 EUR each later one. The text has no double days for the comporto."
+          }
+        }
+      }
     },
     "tfr_base": {
       "extra_months_out": [

@@ -145,6 +145,11 @@ def own_work_rules(
         }
     if rules.sickness_rules is not None:
         update["legacy_section_sickness_rules"] = None
+    sick = rules.sickness_rules or work.sickness_rules
+    if rules.short_absence_deductions is not None and sick is not None:
+        update["sickness_rules"] = sick.model_copy(
+            update={"short_absence_deductions": rules.short_absence_deductions}
+        )
     if rules.injury_rules is not None and work.insured_absence is not None:
         update["insured_absence"] = work.insured_absence.model_copy(
             update={"injury": rules.injury_rules, "legacy_section_injury": None}

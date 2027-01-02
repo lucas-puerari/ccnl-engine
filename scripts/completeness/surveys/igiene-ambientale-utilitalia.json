@@ -3803,10 +3803,10 @@
     {
       "id": "sickness",
       "variant": "asso_short_absence_deduction",
-      "clause": "Appendice B Art. 43 G",
-      "text": 2,
-      "page": 204,
-      "quote": "una trattenuta di 45 euro lordi per ognuno dei primi 4 eventi;",
+      "clause": "Appendice B, art. 46 lett. C c. 2",
+      "text": 0,
+      "page": 200,
+      "quote": "Al superamento dei limiti di franchigia di cui al precedente capoverso, in caso di ulteriori eventi morbosi di durata da uno a sei giorni calendariali consecutivi, per ogni singolo evento l'azienda effettuerà le seguenti trattenute dalla retribuzione globale del dipendente: a) una trattenuta di 45 euro lordi per ognuno dei primi 4 eventi; b) una trattenuta di 40 euro lordi per ognuno degli eventi successivo al quarto.",
       "requirement_ids": [
         "sickness_asso_short_absence_deduction"
       ]
@@ -3836,10 +3836,10 @@
     {
       "id": "sickness",
       "variant": "assoambiente_short_events",
-      "clause": "Appendice B Art. 43",
+      "clause": "Appendice B, art. 46 lett. C c. 2",
       "text": 0,
       "page": 200,
-      "quote": "una trattenuta di 45 euro lordi",
+      "quote": "Al superamento dei limiti di franchigia di cui al precedente capoverso, in caso di ulteriori eventi morbosi di durata da uno a sei giorni calendariali consecutivi, per ogni singolo evento l'azienda effettuerà le seguenti trattenute dalla retribuzione globale del dipendente: a) una trattenuta di 45 euro lordi per ognuno dei primi 4 eventi; b) una trattenuta di 40 euro lordi per ognuno degli eventi successivo al quarto.",
       "requirement_ids": [
         "sickness_assoambiente_short_events"
       ]
@@ -4023,10 +4023,10 @@
     {
       "id": "sickness",
       "variant": "short_event_exemptions",
-      "clause": "Art. 43",
+      "clause": "Art. 43 G c. 3",
       "text": 0,
       "page": 122,
-      "quote": "non trova applicazione nel caso",
+      "quote": "3. Quanto previsto dal comma 1 del presente punto G) non trova applicazione nel caso di assenza per eventi morbosi, certi cata da medici specialisti del servizio sanitario nazionale, riferiti a: a) gravi patologie che richiedano terapie salvavita di cui alla lett. B), comma 4 con conseguente discontinuità della prestazione lavorativa; b) eventi morbosi delle lavoratrici durante il periodo di gravidanza o patologie di genere; c) assenze con ricovero ospedaliero o day hospital o ospedalizzazione domiciliare; d) assenze individuate nell'ambito di speci ci accordi locali.",
       "requirement_ids": [
         "sickness_short_event_exemptions"
       ]
@@ -5299,10 +5299,10 @@
     {
       "id": "unpaid_absence",
       "variant": "unjustified_days",
-      "clause": "Art. 36 comma 3",
-      "text": 2,
-      "page": 110,
-      "quote": "correlata trattenuta retributiva",
+      "clause": "Art. 28 cc. 1-2",
+      "text": 0,
+      "page": 97,
+      "quote": "1. La retribuzione oraria e quella giornaliera sono utili esclusivamente ai ni della corresponsione degli elementi eventuali e/o variabili della retribuzione quali indennità e maggiorazioni a carattere orario e/o giornaliero contrattualmente previste nonché ai ni delle trattenute orarie e/o giornaliere per assenze non retribuite, multe, scioperi, ecc. 2. La retribuzione oraria si determina convenzionalmente dividendo la retribuzione base parametrale o individuale o globale mensile per 169; la retribuzione giornaliera si determina convenzionalmente moltiplicando la retribuzione per 39 e dividendo il risultato per 6.",
       "requirement_ids": [
         "unpaid_absence_unjustified_days"
       ]

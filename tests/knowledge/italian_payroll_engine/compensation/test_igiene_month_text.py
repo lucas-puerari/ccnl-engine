@@ -10,6 +10,11 @@ to the amount of the table, the same in both positions of a level.  Hired on 1
 January 2014: 12 years, 144/36 less the 24 of the cycle that ends in 2027, 120/36
 of a step.
 
+Art. 28 cc. 1-2 (p. 97): the day of an unpaid absence is the month times 39 over
+169 over 6, a twenty-sixth.  The text says "base parametrale o individuale o
+globale" and does not choose: read on the retribuzione individuale, 2148.77 +
+69.73 = 2218.50, which takes less from the worker than the globale.
+
 Notes 7 and art. 44 bis c. 10 (pp. 67 and 126): an ad personam "non assorbibile"
 stays when the base of C2 rises by 23.99 on 1 October 2026.
 """
@@ -22,6 +27,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import IndividualElement, WeeklyHours
 from tests.knowledge.italian_payroll_engine.igiene_cases import payslip, worker
 
@@ -97,6 +103,14 @@ def test_a_protected_difference(absorbable: bool, after: str) -> None:
     for month, amount in ((9, "67.36"), (12, after)):
         paid, plain = payslip(month, with_it), payslip(month, without)
         assert paid.period_gross - plain.period_gross == Decimal(amount)
+
+
+def test_a_day_without_a_reason() -> None:
+    """P. 111 c. 3 and p. 97 c. 2: 2218.50 x 39 / 169 / 6 = 85.33."""
+    absent = AbsenceEvent(
+        date(2026, 9, 9), Decimal(8), no_pay_due=True, suspends_accrual=False
+    )
+    assert payslip(9, None, absent).unpaid_absence_deduction == Decimal("85.33")
 
 
 def test_half_the_hours() -> None:

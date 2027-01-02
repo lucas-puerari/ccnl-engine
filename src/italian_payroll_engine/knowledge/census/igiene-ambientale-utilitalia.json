@@ -5749,14 +5749,24 @@
       "variant": "asso_short_absence_deduction",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 43 G"
+        "section": "Appendice B, art. 46 lett. C c. 2"
       },
       "discriminant": "asso_short_absence_deduction",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.subsector_rules[assoambiente_2016_regime].short_absence_deductions",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Appendix B, art. 46 lett. C c. 2, p. 200: in a firm of the CCNL of 6 December 2016 each event of one to six days, past 13 days or six events in the year, loses 45.00 for the first four and 40.00 after. The engine applies the 35.00 and 45.00 of art. 43 G to every firm that states the deductions. Needs bands chosen by the earlier agreement of the employer."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_exempt_events_lose_nothing[appendix_b]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[after_13_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[after_14_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[eleventh]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[seven_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[seventh]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[six_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[sixth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[tenth]"
+      ],
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied, for a yearly rate of 4.7% or more, and subsector = assoambiente_2016_regime for a firm that applied the CCNL of 6 December 2016 on 1 June 2022."
     },
     {
       "id": "sickness_asso_short_absence_redistribution",
@@ -5794,14 +5804,24 @@
       "variant": "assoambiente_short_events",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Appendice B Art. 43"
+        "section": "Appendice B, art. 46 lett. C c. 2"
       },
       "discriminant": "assoambiente_short_events",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.subsector_rules[assoambiente_2016_regime].short_absence_deductions",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Appendix B, art. 46 lett. C c. 2, p. 200: in a firm of the CCNL of 6 December 2016 each event of one to six days, past 13 days or six events in the year, loses 45.00 for the first four and 40.00 after. The engine applies the 35.00 and 45.00 of art. 43 G to every firm that states the deductions. Needs bands chosen by the earlier agreement of the employer."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_exempt_events_lose_nothing[appendix_b]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[after_13_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[after_14_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[eleventh]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[seven_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[seventh]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[six_days]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[sixth]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_the_2016_agreement[tenth]"
+      ],
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied, for a yearly rate of 4.7% or more, and subsector = assoambiente_2016_regime for a firm that applied the CCNL of 6 December 2016 on 1 June 2022."
     },
     {
       "id": "sickness_brief_fifth_or_sixth_35_euro",
@@ -5826,7 +5846,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[six_days]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[sixth]"
       ],
-      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more. Not for a firm that applied the CCNL of 6 December 2016 on 1 June 2022 (p. 122): Appendix B, p. 200, has other amounts, in rows of their own."
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied, for a yearly rate of 4.7% or more, and subsector = assoambiente_2016_regime for a firm that applied the CCNL of 6 December 2016 on 1 June 2022. That firm has the amounts of Appendix B, in rows of their own."
     },
     {
       "id": "sickness_brief_ninth_plus_45_euro",
@@ -5844,7 +5864,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[five_days]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[ninth]"
       ],
-      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more. Not for a firm that applied the CCNL of 6 December 2016 on 1 June 2022 (p. 122): Appendix B, p. 200, has other amounts, in rows of their own."
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied, for a yearly rate of 4.7% or more, and subsector = assoambiente_2016_regime for a firm that applied the CCNL of 6 December 2016 on 1 June 2022. That firm has the amounts of Appendix B, in rows of their own."
     },
     {
       "id": "sickness_double_comporto_after_twelve",
@@ -6079,7 +6099,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[six_days]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[sixth]"
       ],
-      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more. Not for a firm that applied the CCNL of 6 December 2016 on 1 June 2022 (p. 122): Appendix B, p. 200, has other amounts, in rows of their own."
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied, for a yearly rate of 4.7% or more, and subsector = assoambiente_2016_regime for a firm that applied the CCNL of 6 December 2016 on 1 June 2022. That firm has the amounts of Appendix B, in rows of their own."
     },
     {
       "id": "sickness_short_event_deduction",
@@ -6104,7 +6124,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[six_days]",
         "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_short_events_of_a_year[sixth]"
       ],
-      "remediation": "State EmployerProfile.options short_sickness_deductions = applied for a firm with a rate of 4.7% or more. Not for a firm that applied the CCNL of 6 December 2016 on 1 June 2022 (p. 122): Appendix B, p. 200, has other amounts, in rows of their own."
+      "remediation": "State EmployerProfile.options short_sickness_deductions = applied, for a yearly rate of 4.7% or more, and subsector = assoambiente_2016_regime for a firm that applied the CCNL of 6 December 2016 on 1 June 2022. That firm has the amounts of Appendix B, in rows of their own."
     },
     {
       "id": "sickness_short_event_exemptions",
@@ -6112,14 +6132,17 @@
       "variant": "short_event_exemptions",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 43"
+        "section": "Art. 43 G c. 3"
       },
       "discriminant": "short_event_exemptions",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.sickness_rules.short_absence_deductions",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 43 G c. 3, p. 122: serious illness, pregnancy, hospital and the events of local agreements lose nothing. The engine cuts them: sickness.short.rules._event does not read SicknessEpisode.short_absence_exempt, so a ninth event in hospital loses 45.00. Needs one condition in the engine."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_exempt_events_are_not_counted",
+        "tests/knowledge/italian_payroll_engine/sickness/test_igiene_comporto_text.py::test_the_exempt_events_lose_nothing[art_43]"
+      ],
+      "remediation": "State short_absence_exempt, the hospital stays or serious_illness. DECLARED READING: an exempt event is not counted for the rank of the later ones either, since c. 3 takes it out of the whole c. 1."
     },
     {
       "id": "sickness_transfer_preserved_comporto",
@@ -8102,14 +8125,16 @@
       "variant": "unjustified_days",
       "source": {
         "document_id": "igiene-ambientale-consolidato-2026",
-        "section": "Art. 36 comma 3"
+        "section": "Art. 28 cc. 1-2"
       },
       "discriminant": "unjustified_days",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 36 comma 3); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "unpaid_absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 3, p. 111, names a deduction and not its base. The engine takes 2218.50 / 26 = 85.33 a day at C1, the individual pay; on the whole month (2278.83) it would be 87.65. Needs a clause or a reading on the base of the day lost before a test can close it."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_month_text.py::test_a_day_without_a_reason"
+      ],
+      "remediation": "DECLARED READING: art. 28 cc. 1-2, p. 97, takes the day for absences as the month times 39 over 169 over 6, of the retribuzione 'base parametrale o individuale o globale', without choosing. Read on the individuale: 85.33 at C1, in place of 87.65 on the month with the EDR and the 50.00. State an unpaid AbsenceEvent; the sanction is a DisciplinaryFineEvent."
     },
     {
       "id": "wage_absorption_unlawful_level_transfer",

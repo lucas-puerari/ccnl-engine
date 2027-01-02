@@ -6,7 +6,11 @@
 - Apprentices, art. 14 (p. 42): 240 days, and 80 or 200 in hospital.
 - G c. 1, in a firm with a yearly rate of 4.7% or more: an event of at most five
   days loses 35.00 from the sixth of the year (the fifth when the days of before
-  are more than 13) and 45.00 from the ninth; in proportion for part time.
+  are more than 13) and 45.00 from the ninth; in proportion for part time; none
+  for the events of c. 3, which are not counted either.
+- Appendix B (p. 200), the firms of the CCNL of 6 December 2016: past 13 days or
+  six events of the year, 45.00 for the first four events of one to six days and
+  40.00 for the later ones.
 
 C1 hired in 2014, an impiegato, so the employer pays every day: the three days of
 September are 3 x 2278.83 / 26 = 262.95.
@@ -34,17 +38,19 @@ from tests.knowledge.italian_payroll_engine.support import regular_period
 pytestmark = pytest.mark.census("igiene-ambientale-utilitalia")
 
 _PAID = {"sickness"}
+_OLD_FIRM = "assoambiente_2016_regime"
 _STAFF = worker(category=WorkerCategory.IMPIEGATO)
 
 
 def _sick(
-    number: int, first: date, days: int, *, exempt: bool = False
+    number: int, first: date, days: int, *, exempt: bool | None = None
 ) -> SicknessEpisode:
     return SicknessEpisode(
         f"event-{number}",
         first,
         first + timedelta(days - 1),
         inps_recognized=True,
+        short_absence_exempt=exempt,
     )
 
 
@@ -55,6 +61,7 @@ def _paid(
     month: int = 9,
     employment: Employment = _STAFF,
     applied: bool = True,
+    firm: str | None = None,
 ) -> Decimal:
     """Return the sick pay of a month of 2026.
 
@@ -67,7 +74,9 @@ def _paid(
         employment=employment,
         month=month,
         events=(episode,),
-        employer=EmployerProfile(headcount=Headcount(30), options=choice),
+        employer=EmployerProfile(
+            headcount=Headcount(30), options=choice, subsector=firm
+        ),
         opening_state=replace(
             zero, accrual=replace(zero.accrual, sickness_episodes=earlier)
         ),
@@ -118,6 +127,55 @@ def test_the_short_events_of_a_year(
     episode = _sick(99, date(2026, 9, 7), days)
     whole = _paid(episode, _before(*earlier), applied=False)
     assert whole - _paid(episode, _before(*earlier)) == Decimal(loss)
+
+
+@pytest.mark.parametrize("firm", [None, _OLD_FIRM], ids=["art_43", "appendix_b"])
+def test_the_exempt_events_lose_nothing(firm: str | None) -> None:
+    """P. 122 G c. 3 and p. 201: serious illness, pregnancy, hospital.
+
+    The ninth event would lose 45.00 in both firms.
+    """
+    episode = _sick(99, date(2026, 9, 7), 3, exempt=True)
+    assert _paid(episode, _before(8), firm=firm) == Decimal("262.95")
+
+
+def test_the_exempt_events_are_not_counted() -> None:
+    """P. 122 G c. 3: five events before, one exempt: the fifth, not the sixth."""
+    earlier = (*_before(4), _sick(9, date(2026, 5, 4), 1, exempt=True))
+    episode = _sick(99, date(2026, 9, 7), 3)
+    assert _paid(episode, earlier) == Decimal("262.95")
+
+
+@pytest.mark.parametrize(
+    ("earlier", "days", "loss"),
+    [
+        ((5, 1), 3, "0"),
+        ((6, 1), 3, "45.00"),
+        ((9, 1), 3, "45.00"),
+        ((10, 1), 3, "40.00"),
+        ((1, 13), 3, "0"),
+        ((1, 14), 3, "45.00"),
+        ((6, 1), 6, "45.00"),
+        ((6, 1), 7, "0"),
+    ],
+    ids=[
+        "sixth",
+        "seventh",
+        "tenth",
+        "eleventh",
+        "after_13_days",
+        "after_14_days",
+        "six_days",
+        "seven_days",
+    ],
+)
+def test_the_short_events_of_the_2016_agreement(
+    earlier: tuple[int, int], days: int, loss: str
+) -> None:
+    """P. 200, Appendix B c. 2: after six events or 13 days, four at 45.00."""
+    episode, before = _sick(99, date(2026, 9, 7), days), _before(*earlier)
+    whole = _paid(episode, before, applied=False, firm=_OLD_FIRM)
+    assert whole - _paid(episode, before, firm=_OLD_FIRM) == Decimal(loss)
 
 
 def test_a_short_event_at_half_the_hours() -> None:
