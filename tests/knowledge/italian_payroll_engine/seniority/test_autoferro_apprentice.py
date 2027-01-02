@@ -1,12 +1,11 @@
-"""Autoferrotranvieri apprentices accrue the scatti after their first 24 months.
+"""Autoferrotranvieri apprentices accrue the scatti from the day of the hire.
 
-Art. 22 c. 9 (p. 150 of the CCNL TPL testo integrato): "L'intero periodo di
+Art. 22 c. 10 of the accordo of 28 November 2015 (p. 39): "l'intero periodo di
 apprendistato professionalizzante è utile ai fini della maturazione
-dell'anzianità di servizio, con esclusione dei primi 24 mesi ai soli fini
-della maturazione degli aumenti periodici di anzianità."  The caller states
-the months that count: an apprentice hired in January 2022 has 26 of them
-by March 2026, one biennium, 21.46 at level 140; with the first 24 months
-counted too it would be two.
+dell'anzianità di servizio".  The older text left the first 24 months out.  C.
+9 (p. 38) gives an apprentice "gli istituti previsti dal presente contratto, in
+quanto applicabili" and does not name the scatti among the pay items: they are
+paid as they fall due, the reading more favourable to the worker.
 """
 
 from __future__ import annotations
@@ -60,7 +59,9 @@ def _seniority(months: int) -> Decimal:
 
 
 @pytest.mark.census("autoferrotranvieri-internavigatori")
-@pytest.mark.parametrize(("months", "amount"), [(26, "21.46"), (22, "0")])
+@pytest.mark.parametrize(
+    ("months", "amount"), [(50, "42.92"), (26, "21.46"), (22, "0")]
+)
 def test_the_apprentice_takes_the_scatti_of_the_level(months: int, amount: str) -> None:
-    """26 counting months: one biennium; 22: none yet."""
+    """Parametro 140: 21.46 for each two years from the hire."""
     assert _seniority(months) == Decimal(amount)

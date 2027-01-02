@@ -32,6 +32,7 @@ from italian_payroll_engine.working_time.supplement.models import (
     SupplementBand,
 )
 from italian_payroll_engine.working_time.tfr.models import SupplementTfr
+from italian_payroll_engine.working_time.week.default.models import DefaultWeek
 from italian_payroll_engine.working_time.week.divisor.rules import (
     WeekDivisor,
     overlapping,
@@ -108,7 +109,9 @@ class OvertimeBand(BaseModel):
     all if ``None`` (Federmeccanica art. 7); ``after_night_shift`` to that after a night
     shift of so many hours; ``role``, to an ``Employment.roles`` code, replacing the
     general band; ``occasional`` alike (not ``OvertimeEvent.non_occasional``).
-    ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri).
+    ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri);
+    ``multiweek_hour_paid`` pays the hour too of a kind otherwise in the pay of the
+    schedule (Mobilità Area AF art. 28.3.2: the hours beyond those of the month).
     ``premium_on_actual_pay``: the individual elements count in the premium of an
     ``hour_only`` CCNL too (Commercio art. 96). ``exception``: a case the clause leaves
     out and no event states (notice). ``tfr``: in the TFR base, over the CCNL's rule.
@@ -142,6 +145,7 @@ class OvertimeBand(BaseModel):
     after_night_shift: Decimal | None = Field(default=None, gt=Decimal(0))
     occasional: bool | None = None
     hour_paid: bool = True
+    multiweek_hour_paid: bool = False
     premium_on_actual_pay: bool = False
     exception: str | None = None
     tfr: SupplementTfr | None = None
@@ -178,7 +182,8 @@ class TimeSupplements(BaseModel):
     verified; otherwise the caller states it.  ``hourly_divisor_weekly_hours``, when
     set, is the full-time week of the divisor: another is not derived, unless
     ``week_divisors`` holds its divisor or ``role_week`` covers it; unset, it holds
-    for every week but those, ``normal_week`` being the contractual one.
+    for every week but those, ``normal_week`` being the contractual one and
+    ``default_week`` the one of a worker whose hours are not stated.
     ``individual_elements`` says whether the worker's individual elements
     enter the base (:class:`IndividualElementsRule`).
     ``hourly_base_excluded``, the allowances a ``gross_incl_allowances`` base
@@ -205,7 +210,7 @@ class TimeSupplements(BaseModel):
     ``overtime_exempt_quota`` is the extra premium of the overtime past the
     yearly 'quote esenti' (:class:`OvertimeExemptQuota`);
     ``supplementary_excess`` the rate of the part-time supplementary hours
-    past a share of the agreed annual hours (:class:`SupplementaryExcess`);
+    past a share of the agreed time (:class:`SupplementaryExcess`);
     ``multiweek_excess`` the points added to the multi-week premiums past some hours,
     ``annual_limits`` those of the year; ``elastic_allowance`` what replaces them.
     ``overtime_assignment_absorption`` uses a certified recurring assignment value.
@@ -218,6 +223,7 @@ class TimeSupplements(BaseModel):
     hourly_divisor_weekly_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     week_divisors: tuple[WeekDivisor, ...] = Field(default=())
     normal_week: NormalWeek | None = None
+    default_week: DefaultWeek | None = None
     role_week: RoleWeek | None = None
     role_weeks: tuple[RoleWeek, ...] = Field(default=())
     individual_elements: IndividualElementsRule | None = None

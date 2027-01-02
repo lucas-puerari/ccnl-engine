@@ -4,6 +4,10 @@ UNEBA art. 54: "In caso di coincidenza di una delle predette festività con il
 giorno di riposo settimanale non domenicale la lavoratrice ed il lavoratore
 avranno diritto all'accantonamento in <Banca Ore> [...] di un giorno di riposo
 retribuito", while on a Sunday every worker has a further day of pay.
+
+Mobilità Area AF art. 29.2.4 gives the day of rest on a Sunday too, but for the
+civil holidays the law pays; the day lost is paid when the event of the holiday
+states its hours without rest, and then there is no day to count.
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.employment.rest_day.models import RestDays
+from italian_payroll_engine.working_time.inputs import HolidayWorkEvent
 
 if TYPE_CHECKING:
     import datetime as dt
@@ -42,7 +47,8 @@ def _banked(ctx: RunContext, clause: SundayHolidayPay) -> list[dt.date]:
     """Return the listed holidays of the month on the weekly rest day.
 
     Returns:
-        The days in order; none on a Sunday, which the clause pays.
+        The days in order; on a Sunday only those a clause with
+        ``sunday_banked`` does not pay, unless an event states the rest lost.
     """
     rest = RestDays.of(ctx.request)
     period = ctx.request.period_id
@@ -57,11 +63,33 @@ def _banked(ctx: RunContext, clause: SundayHolidayPay) -> list[dt.date]:
         for code, day in dated
         if day is not None
         and day.month == period.month
-        and day.weekday() != SUNDAY
-        and rest.falls_on(day)
         and code in clause.holidays
+        and _rests(ctx, clause, rest, code, day)
         and employed(ctx, day)
     })
+
+
+def _rests(
+    ctx: RunContext, clause: SundayHolidayPay, rest: RestDays, code: str, day: dt.date
+) -> bool:
+    """Whether the holiday ``code`` on ``day`` gives a day of rest.
+
+    Returns:
+        ``True`` on a weekly rest day other than Sunday; on a Sunday, when the
+        clause banks it, does not pay it and no event states the rest lost.
+    """
+    if day.weekday() != SUNDAY:
+        return rest.falls_on(day)
+    return (
+        clause.sunday_banked
+        and code not in (clause.sunday_paid or ())
+        and not any(
+            isinstance(event, HolidayWorkEvent)
+            and event.event_date == day
+            and event.unrested_hours is not None
+            for event in ctx.request.events
+        )
+    )
 
 
 def banked_day_issue(

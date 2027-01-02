@@ -110,6 +110,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "derived when not stated; tests/integration/italian_payroll_engine/absence/"
         "insured/ratei/test_handlers.py shows it"
     ),
+    "WorkInjuryEvent.inail_recognized": (
+        "only a stated refusal produces the non-blocking injury_refused_by_inail "
+        "notice; test_distribuzione_coop_refused_injury_text.py exercises the "
+        "refused, recognized and unstated cases"
+    ),
     "WorkInjuryEvent.inail_ferie_pay": (
         "honoured by a non-blocking missing_fact notice; tests/integration/"
         "italian_payroll_engine/absence/insured/ratei/test_handlers.py shows it"
@@ -224,6 +229,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "italian_payroll_engine/working_time/overtime/supplementary/"
         "test_supplementary.py exercises the missing fact and the stated hours"
     ),
+    "OvertimeEvent.weekly_hours_before": (
+        "read only by an overtime tier or a weekly limit of the supplementary "
+        "hours; tests/unit/italian_payroll_engine/working_time/"
+        "test_yearly_pricing.py exercises the missing fact"
+    ),
     "OvertimeEvent.agreed_annual_hours": (
         "read with supplementary_hours_before; tests/integration/"
         "italian_payroll_engine/working_time/overtime/supplementary/"
@@ -250,6 +260,15 @@ _NOT_EXERCISED: dict[str, str] = {
     "ParentalLeaveEvent.prolonged": (
         "honoured by the non-blocking parental_prolongation_unstated notice past "
         "the indemnified months, not a blocker; test_prolongation shows it"
+    ),
+    **dict.fromkeys(
+        (
+            "ParentalLeaveEvent.taken_by_father",
+            "HourlyParentalLeaveEvent.taken_by_father",
+        ),
+        "honoured by the non-blocking parental_parent_unknown notice where the "
+        "father has a different top-up; test_distribuzione_coop_family_leave_text.py "
+        "checks the stated and unstated pay and the notice for both event types",
     ),
     "HourlyParentalLeaveEvent.individual_income": (
         "read only past the indemnified months; tests/integration/"
@@ -368,6 +387,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "italian_payroll_engine/leave/test_fipe_balneari_seasonal.py shows it; the "
         "notice on who pays an INPS indemnity does not block; tests/knowledge/"
         "italian_payroll_engine/sickness/test_turismo_inps_indemnity_text.py shows it"
+    ),
+    "SicknessEpisode.dependants": (
+        "the notice of the reduced days does not block, so no fact is required; "
+        "tests/knowledge/italian_payroll_engine/sickness/"
+        "test_autoferro_sickness_text.py shows it"
     ),
     "SicknessEpisode.has_dependants": (
         "the notice of a hospital stay does not block, so no fact is required; "

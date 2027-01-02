@@ -1,6 +1,6 @@
 # Imposte
 
-Nel [mese di esempio](index.md), da 1.781,68 euro di lordo (paga prima delle trattenute) si tolgono 173,86 euro di contributi (versamenti per pensione e altre tutele) e 79,97 euro di IRPEF (imposta sul reddito). Restano 1.527,85 euro di netto. L'imposta trattenuta ora non è necessariamente quella definitiva.
+Nel [mese di esempio](index.md), dal lordo (paga prima delle trattenute) di 1.781,68 euro si tolgono 173,86 euro di contributi per pensione e altre tutele e 79,97 euro di IRPEF, l'imposta sul reddito. Restano 1.527,85 euro di netto. L'imposta trattenuta ora non è necessariamente quella definitiva.
 
 ## Da quale importo si parte
 

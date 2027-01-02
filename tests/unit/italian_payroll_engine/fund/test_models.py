@@ -13,7 +13,11 @@ from italian_payroll_engine.agreement.validity.rules import (
     TimeSeries,
     ValidityPeriod,
 )
-from italian_payroll_engine.fund.models import ContractualFundContribution, EmployerFund
+from italian_payroll_engine.fund.models import (
+    ContractualFundContribution,
+    EmployerFund,
+    FundContributionBase,
+)
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
@@ -84,4 +88,34 @@ def test_fund_rate_series_names_and_values() -> None:
         ("support_contract_rate", support),
         ("erc_holder_rate", erc),
         ("enrolled_monthly", monthly),
+    )
+
+
+@pytest.mark.parametrize(
+    ("base", "universal"),
+    [
+        (FundContributionBase.TFR_BASE, None),
+        (FundContributionBase.CONTRACTUAL_MINIMUM, "0.01"),
+    ],
+    ids=["other-base", "universal-rate"],
+)
+def test_a_part_of_the_minimum_is_left_out_of_a_voluntary_minimum_alone(
+    base: FundContributionBase, universal: str | None
+) -> None:
+    """Neither another base nor a rate owed for every worker can leave it out."""
+    fields = {
+        "code": "FUND",
+        "description": "Fund",
+        "rate": _series("0.01"),
+        "contribution_base": base,
+        "universal_rate": None if universal is None else _series(universal),
+    }
+    assert EmployerFund.model_validate(fields).minimum_leaves_out == {}
+    with pytest.raises(ValidationError) as raised:
+        EmployerFund.model_validate(
+            fields | {"minimum_leaves_out": {"A": _series("5")}}
+        )
+
+    assert raised.value.errors()[0]["msg"] == (
+        "Value error, fund FUND: minimum_leaves_out is for a voluntary minimum"
     )

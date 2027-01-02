@@ -160,12 +160,12 @@
     {
       "level_code": "230",
       "as_of": "2026-08-01",
-      "expected_monthly": "2470.97"
+      "expected_monthly": "2419.32"
     },
     {
       "level_code": "250",
       "as_of": "2026-08-01",
-      "expected_monthly": "2657.09"
+      "expected_monthly": "2584.79"
     }
   ],
   "seniority_checks": [

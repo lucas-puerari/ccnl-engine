@@ -31,7 +31,9 @@ __all__ = [
     "capped",
     "discounted_daily",
     "divided_band",
+    "frozen_rises",
     "mission_discount",
+    "reduced_daily_amount",
     "tfr_part",
     "unstated_duration",
 ]
@@ -49,12 +51,12 @@ def divided_band(
     """Return a band stated as a share of the daily pay.
 
     Autoferrotranvieri art. 20 c. 11: the diaria (50% or 15%) and the
-    pernottazione (40%) "sulla quota giornaliera della retribuzione
-    normale", the pernottazione due with a diaria and a night away (c. 4).
+    pernottazione (40%, or 10% with a dormitory) "sulla quota giornaliera
+    della retribuzione normale", due with a diaria and a night away (c. 4).
 
     Returns:
-        ``share``, plus ``overnight_share`` on a day of a positive share
-        with an overnight stay away, times ``monthly`` over the divisor.
+        ``share``, plus the applicable overnight share on a day of a positive
+        share with an overnight stay away, times ``monthly`` over the divisor.
 
     Raises:
         MissingRuleError: When the CCNL pays the overnight stay and the
@@ -68,8 +70,55 @@ def divided_band(
                 "TravelAllowanceEvent.overnight"
             )
             raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
-        share += overnight if event.overnight else _ZERO
+        share += _overnight_share(event, rules) if event.overnight else _ZERO
     return money(share * monthly / (rules.bands_divisor or Decimal(1)))
+
+
+def _overnight_share(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance
+) -> Decimal:
+    """Select the share of a paid night.
+
+    Returns:
+        The dormitory rate if specified and applicable, otherwise the ordinary
+        overnight rate (zero without one).
+    """
+    dormitory = rules.dormitory_overnight_share
+    if event.company_dormitory and dormitory is not None:
+        return dormitory
+    return rules.overnight_share or _ZERO
+
+
+def reduced_daily_amount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
+) -> Decimal:
+    """Price art. 83/A on current pay and the art. 20 night on frozen pay.
+
+    Returns:
+        The combined daily amount, rounded once; zero where the CCNL has no
+        such allowance. The caller supplies eligible hours net of 01:00 to 05:00
+        when a night is paid and reports only the first period of a mission.
+    """
+    clause = rules.reduced_diaria
+    if clause is None:
+        return _ZERO
+    spans = (
+        clause.continuous
+        if event.reduced_diaria == "continuous"
+        else clause.non_continuous
+    )
+    hours = band_hours(event, rules)
+    band = next((span for span in spans if span.holds(hours)), None)
+    pay = terms.band_monthly(rules)
+    total = _ZERO
+    if band is not None:
+        with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
+            total = band_series(band, event).value_at(event.event_date) * pay
+    if event.overnight:
+        total += _overnight_share(event, rules) * (
+            pay - frozen_rises(event, rules, terms)
+        )
+    return money(total / (rules.bands_divisor or Decimal(1)))
 
 
 def capped(
@@ -233,6 +282,25 @@ def unstated_duration(
     ]
 
 
+def frozen_rises(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
+) -> Decimal:
+    """Return the rises of the monthly pay the frozen diaria leaves out.
+
+    Returns:
+        Those of the level, prorated only when the base is; zero without a
+        freeze.
+    """
+    frozen = rules.bands_frozen
+    if frozen is None or terms.level_code is None:
+        return _ZERO
+    if terms.hourly is None or (
+        rules.bands_full_time is not None and terms.full_time_pay_parts is not None
+    ):
+        return frozen.at(terms.level_code, event.event_date)
+    return frozen.at(terms.level_code, event.event_date) * terms.hourly.day_share
+
+
 def band_daily_amount(
     event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
 ) -> Decimal:
@@ -263,7 +331,7 @@ def band_daily_amount(
     with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
         daily = series.value_at(event.event_date)
     if rules.bands_divisor is not None:
-        monthly = terms.monthly("pay", rules.bands_excluded)
+        monthly = terms.band_monthly(rules) - frozen_rises(event, rules, terms)
         daily = divided_band(event, rules, daily, monthly)
     daily = mission_daily(event, rules.mission_diaria, daily)
     daily = discounted_daily(event, rules, daily)

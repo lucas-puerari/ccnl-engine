@@ -10026,7 +10026,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "713f93bd612060cadbb22cab2cca025418542fe9a350ad749fd9add9bf53d197",
+    "source_hash": "d49266a404808ada890822186c18c81365696489c12aa5c6b221c03b1b35405b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21842,7 +21842,7 @@
         },
         {
           "code": "OLIO_TURNO_NOTTURNO",
-          "description": "Night shift; the 46% of the continuous cycle on seven days is not in this band (olio e margarina)",
+          "description": "Ordinary rotating night shift (olio e margarina)",
           "work": "night_shift",
           "rate": {
             "periods": [
@@ -21872,7 +21872,7 @@
               "section": "Disposizioni specifiche industria olearia e margariniera, punto 9 (sostituisce l'art. 31)",
               "quote": "5) Lavoro effettuato in turni avvicendati: [...] b) turno notturno 34%"
             },
-            "transformation": "Night shift; the 46% of the continuous cycle on seven days is not in this band, over 175.",
+            "transformation": "Use 34% when the event does not declare the seven-day continuous rotation; the distinct service band pays 46%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -21881,6 +21881,49 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "OLIO_TURNO_NOTTURNO_CICLO_CONTINUO",
+          "description": "Night shift on three rotating shifts over all seven days (olio e margarina)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "0.46"
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "subsectors": [
+            "olio_margarina"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "269",
+              "section": "Disposizioni specifiche industria olearia e margariniera, punto 9 (sostituisce l'art. 31)",
+              "quote": "turno notturno in lavorazioni a ciclo continuo intendendosi come tali quelle che si svolgono su tre turni avvicendati nell’ intero arco settimanale di 7 giorni 46%"
+            },
+            "transformation": "Use 46% of the hourly base for a ShiftWorkEvent with service continuous_seven_day_rotation. The ordinary night rotation remains 34%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2024-09-01",
+              "verification_status": "unverified"
+            }
+          },
+          "service": "continuous_seven_day_rotation"
         },
         {
           "code": "OLIO_DOMENICA",
@@ -22526,8 +22569,9 @@
           "causes": [
             "dismissal"
           ],
-          "up_to_months": 60,
-          "months": 1
+          "up_to_months": 59,
+          "months": 1,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22536,8 +22580,9 @@
           "causes": [
             "dismissal"
           ],
-          "up_to_months": 120,
-          "days": 45
+          "up_to_months": 119,
+          "days": 45,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22557,8 +22602,9 @@
           "causes": [
             "resignation"
           ],
-          "up_to_months": 60,
-          "days": 15
+          "up_to_months": 59,
+          "days": 15,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22567,8 +22613,9 @@
           "causes": [
             "resignation"
           ],
-          "up_to_months": 120,
-          "days": 22
+          "up_to_months": 119,
+          "days": 22,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22588,8 +22635,9 @@
           "causes": [
             "dismissal"
           ],
-          "up_to_months": 60,
-          "days": 15
+          "up_to_months": 59,
+          "days": 15,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22598,8 +22646,9 @@
           "causes": [
             "dismissal"
           ],
-          "up_to_months": 120,
-          "days": 30
+          "up_to_months": 119,
+          "days": 30,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22618,8 +22667,9 @@
           "causes": [
             "resignation"
           ],
-          "up_to_months": 60,
-          "days": 7
+          "up_to_months": 59,
+          "days": 7,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22628,8 +22678,9 @@
           "causes": [
             "resignation"
           ],
-          "up_to_months": 120,
-          "days": 15
+          "up_to_months": 119,
+          "days": 15,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22654,11 +22705,11 @@
             "published_on": "2024-03-01",
             "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
           },
-          "page": "149-151, 174",
+          "page": "149-151, 174, 173",
           "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
-          "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+          "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo"
         },
-        "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules). Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+        "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules). Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3. In the sales tables, the inclusive ceilings are 59 and 119 completed months, so the longer notice applies on the fifth and tenth anniversaries.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -23463,8 +23514,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 60,
-              "months": 1
+              "up_to_months": 59,
+              "months": 1,
+              "completed_months": true
             },
             {
               "levels": [
@@ -23473,8 +23525,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 120,
-              "days": 45
+              "up_to_months": 119,
+              "days": 45,
+              "completed_months": true
             },
             {
               "levels": [
@@ -23494,8 +23547,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 60,
-              "days": 15
+              "up_to_months": 59,
+              "days": 15,
+              "completed_months": true
             },
             {
               "levels": [
@@ -23504,8 +23558,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 120,
-              "days": 22
+              "up_to_months": 119,
+              "days": 22,
+              "completed_months": true
             },
             {
               "levels": [
@@ -23525,8 +23580,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 60,
-              "days": 15
+              "up_to_months": 59,
+              "days": 15,
+              "completed_months": true
             },
             {
               "levels": [
@@ -23535,8 +23591,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 120,
-              "days": 30
+              "up_to_months": 119,
+              "days": 30,
+              "completed_months": true
             },
             {
               "levels": [
@@ -23555,8 +23612,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 60,
-              "days": 7
+              "up_to_months": 59,
+              "days": 7,
+              "completed_months": true
             },
             {
               "levels": [
@@ -23565,8 +23623,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 120,
-              "days": 15
+              "up_to_months": 119,
+              "days": 15,
+              "completed_months": true
             },
             {
               "levels": [
@@ -23591,11 +23650,11 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "150-151, 174",
+              "page": "150-151, 174, 173",
               "section": "Art. 72 - Preavviso di licenziamento e di dimissioni; Protocollo viaggiatori o piazzisti, Art. 13",
-              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo"
             },
-            "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+            "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3. In the sales tables, the inclusive ceilings are 59 and 119 completed months, so the longer notice applies on the fifth and tenth anniversaries.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -24111,8 +24170,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 60,
-              "months": 1
+              "up_to_months": 59,
+              "months": 1,
+              "completed_months": true
             },
             {
               "levels": [
@@ -24121,8 +24181,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 120,
-              "days": 45
+              "up_to_months": 119,
+              "days": 45,
+              "completed_months": true
             },
             {
               "levels": [
@@ -24142,8 +24203,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 60,
-              "days": 15
+              "up_to_months": 59,
+              "days": 15,
+              "completed_months": true
             },
             {
               "levels": [
@@ -24152,8 +24214,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 120,
-              "days": 22
+              "up_to_months": 119,
+              "days": 22,
+              "completed_months": true
             },
             {
               "levels": [
@@ -24173,8 +24236,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 60,
-              "days": 15
+              "up_to_months": 59,
+              "days": 15,
+              "completed_months": true
             },
             {
               "levels": [
@@ -24183,8 +24247,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 120,
-              "days": 30
+              "up_to_months": 119,
+              "days": 30,
+              "completed_months": true
             },
             {
               "levels": [
@@ -24203,8 +24268,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 60,
-              "days": 7
+              "up_to_months": 59,
+              "days": 7,
+              "completed_months": true
             },
             {
               "levels": [
@@ -24213,8 +24279,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 120,
-              "days": 15
+              "up_to_months": 119,
+              "days": 15,
+              "completed_months": true
             },
             {
               "levels": [
@@ -24239,11 +24306,11 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "150, 151, 174",
+              "page": "150, 151, 174, 173",
               "section": "Art. 72 III; Nota a verbale avicoli; Protocollo viaggiatori o piazzisti, Art. 13",
-              "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [III. Operai] Il licenziamento dell’operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana [Avicoli] I termini di preavviso per il caso di licenziamento di lavoratori che abbiano superato il periodo di prova, sono stabiliti come segue [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+              "quote": "I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [III. Operai] Il licenziamento dell’operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana [Avicoli] I termini di preavviso per il caso di licenziamento di lavoratori che abbiano superato il periodo di prova, sono stabiliti come segue [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo"
             },
-            "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days. The note changes the length of the notice only: the notice of an operaio runs from any day, as the general Art. 72 III says. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+            "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days. The note changes the length of the notice only: the notice of an operaio runs from any day, as the general Art. 72 III says. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3. In the sales tables, the inclusive ceilings are 59 and 119 completed months, so the longer notice applies on the fifth and tenth anniversaries.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -25096,8 +25163,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 60,
-              "months": 1
+              "up_to_months": 59,
+              "months": 1,
+              "completed_months": true
             },
             {
               "levels": [
@@ -25106,8 +25174,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 120,
-              "days": 45
+              "up_to_months": 119,
+              "days": 45,
+              "completed_months": true
             },
             {
               "levels": [
@@ -25127,8 +25196,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 60,
-              "days": 15
+              "up_to_months": 59,
+              "days": 15,
+              "completed_months": true
             },
             {
               "levels": [
@@ -25137,8 +25207,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 120,
-              "days": 22
+              "up_to_months": 119,
+              "days": 22,
+              "completed_months": true
             },
             {
               "levels": [
@@ -25158,8 +25229,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 60,
-              "days": 15
+              "up_to_months": 59,
+              "days": 15,
+              "completed_months": true
             },
             {
               "levels": [
@@ -25168,8 +25240,9 @@
               "causes": [
                 "dismissal"
               ],
-              "up_to_months": 120,
-              "days": 30
+              "up_to_months": 119,
+              "days": 30,
+              "completed_months": true
             },
             {
               "levels": [
@@ -25188,8 +25261,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 60,
-              "days": 7
+              "up_to_months": 59,
+              "days": 7,
+              "completed_months": true
             },
             {
               "levels": [
@@ -25198,8 +25272,9 @@
               "causes": [
                 "resignation"
               ],
-              "up_to_months": 120,
-              "days": 15
+              "up_to_months": 119,
+              "days": 15,
+              "completed_months": true
             },
             {
               "levels": [
@@ -25224,11 +25299,11 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "225-226, 174",
+              "page": "225-226, 174, 173",
               "section": "Disposizioni specifiche industria saccarifera, punto 22 (sostituisce l'art. 72); Protocollo viaggiatori o piazzisti, Art. 13",
-              "quote": "1° Super e 1° 90 120 150; 2° 40 60 90; 3° e 3°A 30 45 60; Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. [...] III. Operai. [...] - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. Se la disdetta del rapporto di lavoro è data dal lavoratore, i termini di cui sopra sono ridotti alla metà. I termini per la disdetta del rapporto cominceranno a decorrere: [...] - per gli operai: dal giorno della comunicazione. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+              "quote": "1° Super e 1° 90 120 150; 2° 40 60 90; 3° e 3°A 30 45 60; Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. [...] III. Operai. [...] - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti. Se la disdetta del rapporto di lavoro è data dal lavoratore, i termini di cui sopra sono ridotti alla metà. I termini per la disdetta del rapporto cominceranno a decorrere: [...] - per gli operai: dal giorno della comunicazione. [VV.PP. Art. 13] a) per i viaggiatori o piazzisti di 1° categoria, che [...] non hanno raggiunto i cinque anni di servizio: mesi 1; [...] di 2° categoria: giorni 15; b) [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] 2° categoria: giorni 30; c) [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo; [...] 2° categoria: giorni 60. Nel caso di dimissioni i termini suddetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] hanno raggiunto i cinque anni di servizio e non i dieci: giorni 45; [...] hanno raggiunto i dieci anni di servizio: mesi 2 e mezzo"
             },
-            "transformation": "The terms of the impiegati and of the intermedi are those of the general Art. 72. An operaio who resigns gives half, 6 or 10 days, and the notice of an operaio starts on the day of the act. Half of 45 days is taken as 22. No half is printed for the intermedi. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3.",
+            "transformation": "The terms of the impiegati and of the intermedi are those of the general Art. 72. An operaio who resigns gives half, 6 or 10 days, and the notice of an operaio starts on the day of the act. Half of 45 days is taken as 22. No half is printed for the intermedi. Sales staff, I category at level 2 and II at level 3: the terms of their own Art. 13; half a month is 15 days and a half day is dropped. The tables VP1 and VP2 are of no pay level: the roles sales_representative and travelling_salesperson take them at levels 2 and 3. In the sales tables, the inclusive ceilings are 59 and 119 completed months, so the longer notice applies on the fifth and tenth anniversaries.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -29308,11 +29383,11 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "286, 150",
-              "section": "Disposizioni specifiche industria olearia e margariniera, punto 27 (integra l'art. 72); Art. 72 III",
-              "quote": "1°, 2°, 3° 90 120 150 4°, 5° 40 60 90 6° 30 45 60 7°, 8°, 9°, 10° 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. II. Intermedi. [...] 5° 30 55 70 7° 15 30 45"
+              "page": "150, 261-262, 285",
+              "section": "Oil points 7(a)-(c) and 27; Art. 72 III",
+              "quote": "1°, 2°, 3° 90 120 150 4°, 5° 40 60 90 6° 30 45 60 7°, 8°, 9°, 10° 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. II. Intermedi. [...] 5° 30 55 70 7° 15 30 45 [...] è considerata utile per il 50% della sua entità agli effetti delle ferie e del preavviso"
             },
-            "transformation": "The table adapts Art. 72 to the ten oil levels. The operai keep the 12 and 20 days of Art. 72 III, which the note does not touch. Half of 45 days is taken as 22.",
+            "transformation": "The table adapts Art. 72 to the ten oil levels. The operai keep the 12 and 20 days of Art. 72 III, which the note does not touch. Half of 45 days is taken as 22. Credit 50% of former operaio service on transfer to the special or clerical classification, including a later transfer from special to clerical. Special service itself counts in full. State the former operaio months, or zero when there are none; the notice event reports missing history separately from regular wages.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -29321,7 +29396,11 @@
               "verification_status": "unverified"
             }
           },
-          "apprentice_end_days": 15
+          "apprentice_end_days": 15,
+          "prior_operaio_shares": {
+            "intermedio": "0.5",
+            "impiegato": "0.5"
+          }
         },
         "sunday_holidays": {
           "holidays": [
@@ -29351,11 +29430,11 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "272, 276",
-              "section": "Disposizioni specifiche industria olearia e margariniera, punti 12 e 16",
-              "quote": "Qualora una delle festività di cui alle lett. b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 50. [...] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. [...] Si intende per retribuzione mensile quella prevista ai punti 1) e 2)"
+              "page": "270-271, 275",
+              "section": "Oil points 11, 12 and 16",
+              "quote": "tante giornate di riposo quante sono le festività effettivamente lavorate e/o coincidenti con la domenica in luogo del trattamento economico corrispondente [...] Qualora una delle festività di cui alle lett. b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 50. [...] In sede aziendale potrà essere concordato di sostituire il trattamento anzidetto con il godimento di una giornata di riposo. [...] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. [...] Per gli operatori di vendita già denominati Viaggiatori o Piazzisti la retribuzione giornaliera è ragguagliata a 8/175 della retribuzione mensile."
             },
-            "transformation": "1/25 of the minimo, the steps, the individual elements and the contingenza. The quota is of the day workers and of the 2x5 and 2x6 shifts; for the other shift workers the caller leaves the sub-sector quota out. The EDR is not among the elements of points 1) and 2).",
+            "transformation": "For a holiday listed in Art. 34(b) or (c) on Sunday, point 12 pays day workers and 2x5 or 2x6 shifts a daily quota, with a rest day instead if agreed at the workplace. Point 11 gives qualifying semi-continuous 3x5 or 3x6 night workers rest instead for holidays worked or falling on Sunday. The engine applies 1/25 of fixed pay (including contingenza but not EDR) without resolving that eligibility or rest substitution. Point 16 sets 8/175 for eligible sales operators; SundayHolidayPay has no role-specific divisor. The existing treatment of the patron saint and 4 November is retained; point 12 does not expressly extend its special quota to those days.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -29543,12 +29622,11 @@
     },
     "higher_duties_by_role": {
       "sugar_industry": {
-        "minimum_allowances": [
-          "CONTINGENZA",
-          "EDR"
-        ],
+        "minimum_allowances": [],
         "exclude_seniority": true,
         "left_out": [
+          "CONTINGENZA",
+          "EDR",
           "IAR",
           "MANCATA_CONTRATTAZIONE",
           "sugar_production_premium"
@@ -29592,16 +29670,16 @@
               "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
               "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
             },
-            "page": "192-193,217",
+            "page": "191-192, 216",
             "section": "Sugar points 8 and 17(2)",
-            "quote": "differenza dei valori del premio di produzione fisso mensile relativo ai diversi livelli"
+            "quote": "differenza tra il minimo tabellare del livello superiore, e la retribuzione mensile di fatto percepita, esclusi gli aumenti periodici di anzianità [...] differenza dei valori del premio di produzione fisso mensile relativo ai diversi livelli"
           },
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-31T10:40:28Z",
             "verification_status": "unverified"
           },
-          "transformation": "Price every day of higher duties including replacement. Use the general minimum components and exclude earned seniority and any separately declared sugar_production_premium from actual pay. Add the positive difference of the fixed level premiums where the annex prints both rates; the positive premium difference is not absorbed by excess actual pay, a worker-favourable reading. The own-level premium itself is not created by this rule. Declare the section for ordinary higher duties with fixed premium eligibility; separate team replacement pay, shift weeks with at least three higher-duty days, and seasonal campaign premium eligibility are not inferred. Protected replacement does not count towards passage; record the actual promotion if the absence becomes permanent. The IAR and the element of Art. 51 bis are no part of the actual pay compared: they bear on the 13th, the 14th and the TFR alone (Art. 51 lett. D, p. 118) and on no institute (Art. 51 bis, p. 119), and the higher minimum does not hold them."
+          "transformation": "Price every day of higher duties including replacement. Compare tabular minima and exclude contingenza, EDR, earned seniority and any separately declared sugar_production_premium from actual pay. Individual merit remains in actual pay. Add the positive difference of the fixed level premiums where the annex prints both rates; the positive premium difference is not absorbed by excess actual pay, a worker-favourable reading. The own-level premium itself is not created by this rule. Declare the section for ordinary higher duties with fixed premium eligibility; separate team replacement pay, shift weeks with at least three higher-duty days, and seasonal campaign premium eligibility are not inferred. Protected replacement does not count towards passage; record the actual promotion if the absence becomes permanent. The IAR and the element of Art. 51 bis are no part of the actual pay compared: they bear on the 13th, the 14th and the TFR alone (Art. 51 lett. D, p. 118) and on no institute (Art. 51 bis, p. 119), and the higher minimum does not hold them."
         }
       },
       "oil_industry": {

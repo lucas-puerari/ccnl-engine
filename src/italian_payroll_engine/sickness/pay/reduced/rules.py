@@ -15,14 +15,30 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.day.rules import SickDaySegment
     from italian_payroll_engine.sickness.integration.models import SicknessRules
 
-__all__ = ["reduced_integration"]
+__all__ = ["reduced_exclusion", "reduced_integration"]
 
 _ZERO = Decimal(0)
+
+
+def reduced_exclusion(
+    segment: SickDaySegment, full_rate: Decimal, monthly: Decimal, fraction: Decimal
+) -> Decimal:
+    """Prorate a monthly exclusion from the reduced employer target only.
+
+    Returns:
+        The exclusion for the payable fraction of the month, before rounding
+        the treatment, or zero for a segment that has no reduced target.
+    """
+    rate = segment.worker_rate if segment.ccnl_rate is None else segment.ccnl_rate
+    if segment.kind is SickDayKind.INDEMNIFIED and _ZERO < rate < full_rate:
+        return monthly * fraction
+    return _ZERO
 
 
 def reduced_integration(

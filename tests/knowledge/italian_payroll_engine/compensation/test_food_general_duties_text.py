@@ -70,16 +70,20 @@ def test_general_food_passage_after_one_and_a_half_months() -> None:
 @pytest.mark.parametrize(
     ("role", "levels", "start", "amount"),
     [
-        ("sugar_industry", ("6", "5"), 1, "125.90"),
+        ("sugar_industry", ("6", "5"), 1, "123.56"),
+        ("sugar_industry", ("3", "3A"), 1, "185.30"),
         ("oil_industry", ("OL8", "OL7"), 1, "26.99"),
         ("oil_industry", ("OL8", "OL7"), 12, "0.00"),
     ],
-    ids=["sugar-from-day-one", "oil-from-day-21", "oil-wait"],
+    ids=["sugar-from-day-one", "sugar-level-3-to-3a", "oil-from-day-21", "oil-wait"],
 )
 def test_section_replacement_pay(
     role: str, levels: tuple[str, str], start: int, amount: str
 ) -> None:
-    """The sugar fixed production gap is EUR 33.90 minus EUR 30.81, over 122.81.
+    """Sugar point 8, pp. 191-192: "minimo tabellare" plus the fixed premium gap.
+
+    Point 17(2), p. 216: (1325.21 - 1204.74) + (33.90 - 30.81) = 123.56;
+    (1746.84 - 1566.16) + (44.68 - 40.06) = 185.30, with no merit pay.
 
     Oil, pp. 249 and 262, its own levels 8 and 7: 1492.72 + 517.21 - 1409.10 -
     516.00 = 84.83 from day 21 of the replacement, 7 of 22 working days: 26.99.

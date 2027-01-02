@@ -19,6 +19,7 @@ from italian_payroll_engine.absence.insured.parental.hourly.models import (
 )
 from italian_payroll_engine.absence.insured.parental.hourly.rules import hourly_top_up
 from italian_payroll_engine.absence.insured.parental.income.rules import income_check
+from italian_payroll_engine.absence.insured.parental.top_up.rules import ParentalTopUp
 from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.absence.insured.services import insured_terms
 from italian_payroll_engine.absence.models import DailyDivisorMethod
@@ -149,3 +150,48 @@ def test_hourly_parental_deduction_converts_the_hourly_quota_to_a_day() -> None:
     day = _SPAN[0]
 
     assert handlers._deduction(_leave(2), (day, day), terms, ctx) == Decimal(40)
+
+
+@pytest.mark.parametrize(
+    ("by_father", "rate", "noticed"),
+    [(True, "0.5", False), (None, "0.4", True)],
+)
+def test_hourly_parental_takes_the_top_up_of_the_parent(
+    by_father: bool | None,
+    rate: str,
+    *,
+    noticed: bool,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The rule of the father for his leave; the notice when he is not stated."""
+    terms = insured_terms(
+        test_terms_of_the_run._context(ccnl_id="autorimesse-ic35", level_code="C4")
+    )
+    source = RuleProvenance(status=ProvenanceStatus.MISSING)
+    general, father = (
+        ParentalTopUp(rate=Decimal(r), provenance=source) for r in ("0.4", "0.5")
+    )
+    rules = present(terms.rules).model_copy(
+        update={"parental": general, "parental_father": father}
+    )
+    ctx = cast(
+        "_EventHandlerCtx",
+        SimpleNamespace(
+            insured=replace(terms, employed=_SPAN, rules=rules), hourly=None
+        ),
+    )
+    top_up = Mock(return_value=(Decimal(5), Decimal(1)))
+    monkeypatch.setattr(handlers, "hourly_top_up", top_up)
+    monkeypatch.setattr(handlers, "_deduction", Mock(return_value=Decimal(100)))
+    monkeypatch.setattr(handlers, "post_lines", Mock(return_value=EventEffect()))
+
+    event = replace(_leave(2, 3), taken_by_father=by_father)
+    result = handlers._handle_hourly_parental(event, ctx)
+
+    assert top_up.call_args.args[4].rate == Decimal(rate)
+    codes = {i.code for i in result.issues}
+    assert ("parental_parent_unknown" in codes) is noticed
+
+    top_up.return_value = (Decimal(0), Decimal(0))
+    result = handlers._handle_hourly_parental(event, ctx)
+    assert "parental_parent_unknown" not in {i.code for i in result.issues}

@@ -6,7 +6,10 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
-from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
+from italian_payroll_engine.working_time.travel.band.models import (
+    FrozenPayRises,
+    TravelAllowanceBand,
+)
 
 
 @pytest.mark.parametrize(
@@ -38,3 +41,33 @@ def test_band_boundary_flags(
         italy=series,
     )
     assert band.holds(Decimal(hours)) is expected
+
+
+@pytest.mark.parametrize(
+    ("level", "day", "rises"),
+    [
+        ("175", date(2026, 7, 31), "250.00"),
+        ("175", date(2026, 8, 1), "350.00"),
+        ("140", date(2026, 8, 1), "280.00"),
+        ("139", date(2026, 7, 31), "198.57"),
+    ],
+)
+def test_the_rises_since_the_freeze(level: str, day: date, rises: str) -> None:
+    """250 x 139 / 175 = 198.5714, to the cent."""
+    rule = FrozenPayRises(
+        amount=TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    valid_from=date(2025, 3, 1),
+                    valid_until=date(2026, 8, 1),
+                    value=Decimal(250),
+                ),
+                ValidityPeriod(
+                    valid_from=date(2026, 8, 1), valid_until=None, value=Decimal(350)
+                ),
+            )
+        ),
+        parametro=Decimal(175),
+    )
+
+    assert rule.at(level, day) == Decimal(rises)

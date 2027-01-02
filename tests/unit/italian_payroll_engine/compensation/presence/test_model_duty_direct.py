@@ -42,6 +42,7 @@ def _base() -> DailyPresenceAllowance:
             {"duty_floor": Decimal("0.5"), "tabellare_divisors": {5: 22}},
             "daily duty has no ferie or tabellare divisor",
         ),
+        ({"day_kind": "ferie"}, "paid on the ferie from no date"),
     ],
 )
 def test_duty_constraints(updates: dict[str, object], message: str) -> None:

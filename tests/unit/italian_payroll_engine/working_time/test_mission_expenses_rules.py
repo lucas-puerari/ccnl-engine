@@ -21,9 +21,9 @@ from italian_payroll_engine.variable_pay.travel.handlers import (
     _daily_amount,
     _meal_refund,
 )
-from italian_payroll_engine.variable_pay.travel.inputs import _check_mission_payment
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.rules import band_daily_amount
+from italian_payroll_engine.variable_pay.travel.validators import check_mission_payment
 from italian_payroll_engine.working_time.travel.receipts.rules import meal_daily
 
 if TYPE_CHECKING:
@@ -93,7 +93,7 @@ def test_meal_cap_requires_mission_duration() -> None:
 def test_competing_mission_payments_are_rejected() -> None:
     """The special flat rate replaces actual expense reimbursements."""
     ordinary = TravelAllowanceEvent(_DAY, 1, True, "none")
-    _check_mission_payment(ordinary)
+    check_mission_payment(ordinary)
     with pytest.raises(InvalidInputError, match="not both"):
         TravelAllowanceEvent(
             _DAY,

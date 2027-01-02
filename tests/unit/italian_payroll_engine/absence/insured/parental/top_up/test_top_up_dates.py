@@ -127,6 +127,19 @@ def test_a_step_sets_its_own_cap_and_months() -> None:
     assert not own.covers(last, enhanced, standard)
 
 
+@pytest.mark.parametrize("covers", [False, True])
+def test_a_month_after_the_indemnity_takes_no_day_inps_pays(*, covers: bool) -> None:
+    """Only the days without an indemnity, whether ``covers`` is said or not."""
+    rule = _rule().model_copy(
+        update={"only_unindemnified": True, "covers_unindemnified": covers}
+    )
+    day, standard = date(2026, 4, 1), Decimal("0.3")
+
+    assert rule.covers(day, None, standard)
+    assert not rule.covers(day, standard, standard)
+    assert not rule.covers(date(2023, 12, 31), None, standard)
+
+
 @pytest.mark.parametrize(("age", "needed"), [(180, True), (181, False)])
 def test_protection_end_is_needed_through_day_180(age: int, *, needed: bool) -> None:
     """The missing protection end matters at 180 days, not one day later."""

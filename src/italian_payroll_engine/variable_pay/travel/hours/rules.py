@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_DOWN, Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.validity.rules import rule_scope
@@ -12,7 +12,11 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.errors import (
+    InvalidInputError,
+    MissingRequiredFactError,
+    MissingRuleError,
+)
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.types import present
 
@@ -24,6 +28,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "TRAVEL_HOURS_UNSTATED",
+    "hourly_service_daily",
     "travel_hours_pay",
     "travel_wage",
     "unstated_hours",
@@ -33,6 +38,47 @@ _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
 #: Notice of a trasferta whose hours of travel are not stated.
 TRAVEL_HOURS_UNSTATED = "travel_hours_unstated"
+
+
+def hourly_service_daily(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, ruleset: str
+) -> Decimal:
+    """Return the allowance of each day of a service paid by the hour away.
+
+    Mobilità Area AF art. 77.2.1: "si sommano le prestazioni mensili per
+    ciascuna delle tipologie sopra indicate, arrotondando ad ora intera la
+    frazione di ora superiore a 30 minuti".  A shorter fraction is not paid.
+
+    Returns:
+        The amount of the whole hours of the event over its days, not
+        rounded: the days together give it back to the cent.
+
+    Raises:
+        InvalidInputError: When the CCNL pays no such service.
+        MissingRequiredFactError: When the event does not state its hours.
+        MissingRuleError: When the CCNL has no amount abroad.
+    """
+    service = rules.hourly_services.get(event.hourly_service or "")
+    if service is None:
+        named = ", ".join(rules.hourly_services) or "none"
+        msg = f"the CCNL pays by the hour these services: {named}"
+        raise InvalidInputError(
+            msg, field="TravelAllowanceEvent.hourly_service", feature=_FEATURE
+        )
+    if event.mission_hours is None:
+        msg = "the CCNL pays this service by the hour: its hours are not stated"
+        raise MissingRequiredFactError(
+            msg,
+            feature=_FEATURE,
+            remediation="State TravelAllowanceEvent.mission_hours.",
+        )
+    series = service.abroad if event.abroad else service.italy
+    if series is None:
+        msg = "the CCNL states no amount of this service abroad"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    hours = event.mission_hours.to_integral_value(ROUND_HALF_DOWN)
+    with rule_scope(ruleset=ruleset, feature=_FEATURE):
+        return hours * series.value_at(event.event_date) / event.days
 
 
 def travel_hours_pay(

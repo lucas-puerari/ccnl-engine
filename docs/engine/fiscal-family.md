@@ -63,14 +63,18 @@ Dichiara le condizioni in `Dependent`: il motore non può verificarle. `None` si
 | `cohabiting` | Ascendente | La convivenza richiesta dalla lett. d. |
 | `allocation_pct` | Figlio, ascendente | Per genitori non separati legalmente ed effettivamente, la lett. c assegna il 50% ciascuno, oppure il 100% al genitore con reddito più alto previo accordo. Esistono regole per i separati; se un coniuge è fiscalmente a carico dell'altro, quest'ultimo prende tutto. La lett. d ripartisce pro quota fra gli aventi diritto. Poiché il motore non conosce separazione, accordo o reddito dell'altro genitore, non presume una quota. La detrazione del coniuge non si divide: accetta solo `None` o `100`. |
 
-Se un familiare potrebbe avere diritto in un mese ma manca una condizione, non riceve detrazioni. La decisione `required_fact_missing` indica `inputs["missing_facts"]`; per ogni campo compare l'issue `dependent_condition_unknown` (`incomplete`, `fact` uguale al nome del campo) e un blocco `missing_fact`. Una condizione ignota non blocca se il familiare non può aver diritto, per esempio figlio sotto i 21 anni per tutto l'anno o ascendente dichiarato non convivente. L'intervallo non ha default: passa `dependent_from=None` e `dependent_until=None` per gli estremi aperti.
+Se un familiare potrebbe avere diritto in un mese ma manca una condizione, non riceve detrazioni. La decisione `required_fact_missing` indica `inputs["missing_facts"]`; per ogni campo compare il problema `dependent_condition_unknown` (`incomplete`, `fact` uguale al nome del campo) e un blocco `missing_fact`.
+
+Una condizione ignota non blocca se il familiare non può aver diritto, per esempio figlio sotto i 21 anni per tutto l'anno o ascendente dichiarato non convivente. L'intervallo non ha default: passa `dependent_from=None` e `dependent_until=None` per gli estremi aperti.
 
 La decisione `family_deductions` registra reddito, mesi e importo per rapporto:
 
 | Ragione | Stato | Quando |
 |---|---|---|
 | `deductions_applied`, `no_deduction_due` | `final` | Reddito complessivo noto; oppure reddito non necessario perché nessuno ha diritto in alcun mese o il reddito di questo rapporto da solo azzera ogni detrazione. |
-| `required_fact_missing` | `provisional` | Condizione ignota, oppure familiare avente diritto e `current_year` assente o di altro anno fiscale. Nessun importo nella decisione: `inputs["simulated_amount"]` contiene la detrazione simulata sul solo reddito del rapporto, usata dall'IRPEF della busta (come per massimale IVS e anzianità). L'issue `family_income_unknown` (`incomplete`, `fact="current_year"`) produce un blocco `missing_fact`: risultato `incomplete`, non pagabile. |
+| `required_fact_missing` | `provisional` | Condizione ignota, oppure familiare avente diritto e `current_year` assente o di altro anno fiscale. Nessun importo nella decisione: `inputs["simulated_amount"]` contiene la detrazione simulata sul solo reddito del rapporto, usata dall'IRPEF della busta (come per massimale IVS e anzianità). Il problema `family_income_unknown` (`incomplete`, `fact="current_year"`) produce un blocco `missing_fact`: risultato `incomplete`, non pagabile. |
 | `estimated_income_at_conguaglio` | `provisional` | Il conguaglio usa `current_year` di qualità `estimated`: fornisci dati `declared` o `certified` per chiudere l'anno. |
 
-Il reddito mancante non diventa zero. Se il lavoratore ha solo questo reddito, usa `CurrentYearTaxFacts.employment_only(tax_year, estimated_on)`. A `TaxYearPlan.current_year` spetta sostituire i dati dei suoi anni di competenza: una busta di dicembre pagata a gennaio legge i dati dell'anno di pagamento.
+Il reddito mancante non diventa zero. Se il lavoratore ha solo questo reddito, usa `CurrentYearTaxFacts.employment_only(tax_year, estimated_on)`.
+
+Se passi `TaxYearPlan.current_year`, sostituisce i dati degli anni di competenza: anche il dicembre pagato a gennaio usa quelli dell'anno di pagamento. Fa eccezione l'imponibile INPS di altri datori, che per un anno di competenza precedente resta quello del suo piano.

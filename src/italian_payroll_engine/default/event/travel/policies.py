@@ -68,6 +68,18 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "indennità territoriale is due on the days with the overnight stay "
         "(Edilizia ANCE operai art. 21 A), is a fact the event records"
     ),
+    "TravelAllowanceEvent.hourly_service": absence_is_fact(
+        "a trasferta; a service paid by the hour away (Mobilità Area AF art. "
+        "77.2, the train crews) is a fact the event records"
+    ),
+    "TravelAllowanceEvent.company_dormitory": absence_is_fact(
+        "an overnight stay outside a company dormitory (Autoferrotranvieri art. "
+        "20 c. 11: the night in a dormitory pays 10% instead of 40%)"
+    ),
+    "TravelAllowanceEvent.reduced_diaria": absence_is_fact(
+        "an ordinary trasferta; an absence on shift of the travelling staff "
+        "(Autoferrotranvieri art. 83/A) is a fact the event records"
+    ),
     "TravelAllowanceEvent.meals": absence_is_fact(
         "read only by a CCNL that pays the trasferta by meals and lodging "
         "(Federmeccanica): there, unstated, the event without daily_amount is "
@@ -168,6 +180,11 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
     "TravelAllowanceEvent.relocation": absence_is_fact(
         "a trasferta; a transfer of the place of work is a fact the event "
         "records, taxed as art. 51 c. 7 TUIR"
+    ),
+    "TravelAllowanceEvent.relocation_scope": absence_is_fact(
+        "read only by a CCNL that pays a transfer by its distance (Mobilità Area "
+        "AF art. 78): there, unstated, the transfer without daily_amount is "
+        "rejected"
     ),
     "TravelAllowanceEvent.dependants": absence_is_fact(
         "the worker moves alone; the dependants moving along are a fact of the transfer"

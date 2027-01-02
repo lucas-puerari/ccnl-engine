@@ -60,11 +60,23 @@ Per garanzie, blocchi, decisioni e report delle funzioni leggi [`italian_payroll
 
 ::: italian_payroll_engine.TaxYearResult
 
-Per gli anni di competenza e fiscali, `assurance`, `is_payable`, `blockers` e `rulesets` valutano solo i pagamenti calcolati dalla chiamata, elencati in `coverage.assessed`. Un pagamento già chiuso nello stato iniziale, per un piano ripreso o ritentato o per dicembre dell'anno precedente pagato tardi, è garantito dal risultato della chiamata che lo ha calcolato. Se la chiamata non calcola pagamenti non valuta nulla: non è pagabile, ha prova `missing` e blocco `rule_source_weak`; in modalità `operational` anche `ruleset_not_verified`.
+Per gli anni di competenza e fiscali, `assurance`, `is_payable`, `blockers` e `rulesets` valutano solo i pagamenti calcolati dalla chiamata, elencati in `coverage.assessed`.
 
-`annual_gross`, `annual_net` e `annual_employer_cost` sommano solo `coverage.assessed`, mai i progressivi dello stato iniziale. `coverage.closed` elenca pagamenti già chiusi, `coverage.uncovered` esecuzioni non coperte dal bundle. `coverage.is_partial` è `True` se uno dei due non è vuoto o non è stato calcolato nulla: riprendendo un piano dopo maggio i totali partono da giugno.
+Un pagamento già chiuso nello stato iniziale (piano ripreso o ritentato, oppure dicembre dell'anno precedente pagato tardi) è garantito dal risultato della chiamata che lo ha calcolato.
 
-Se per il livello effettivo alla data di competenza manca la paga base nel bundle, l'anno non calcola quell'esecuzione. La copertura usa livello e anzianità del cedolino, inclusi entrambi i livelli di una promozione nel mese. L'esecuzione va in `uncovered_runs` come `UncoveredRun`: contiene `payment`, i campi del `MissingRuleError` che si avrebbe e l'eccezione in `error`. Si aggiunge il blocco `run_not_computed`, con id dell'esecuzione in `detail`. Le altre esecuzioni usano un calendario delle trattenute senza quella mancante: l'anno è parziale e non pagabile. Le esecuzioni successive e il conguaglio hanno il blocco `missing_fact opening_state`; i loro stati finali conservano l'esecuzione non calcolata in `PeriodState.uncomputed_runs`. Vedi [stato iniziale](../engine/opening-state.md). Se manca la paga base per tutte le esecuzioni dell'anno, viene sollevato il `MissingRuleError` della prima.
+Se la chiamata non calcola pagamenti non valuta nulla: non è pagabile, ha prova `missing` e blocco `rule_source_weak`; in modalità `operational` anche `ruleset_not_verified`.
+
+`annual_gross`, `annual_net` e `annual_employer_cost` sommano solo `coverage.assessed`, mai i progressivi dello stato iniziale.
+
+`coverage.closed` elenca pagamenti già chiusi, `coverage.uncovered` esecuzioni non coperte dal bundle. `coverage.is_partial` è `True` se uno dei due non è vuoto o non è stato calcolato nulla: riprendendo un piano dopo maggio i totali partono da giugno.
+
+Se per il livello effettivo alla data di competenza manca la paga base nel bundle, l'anno non calcola quell'esecuzione. La copertura usa livello e anzianità del cedolino, inclusi entrambi i livelli di una promozione nel mese.
+
+L'esecuzione va in `uncovered_runs` come `UncoveredRun`: contiene `payment`, i campi del `MissingRuleError` che si avrebbe e l'eccezione in `error`. Si aggiunge il blocco `run_not_computed`, con id dell'esecuzione in `detail`.
+
+Le altre esecuzioni usano un calendario delle trattenute senza quella mancante: l'anno è parziale e non pagabile. Le esecuzioni successive e il conguaglio hanno il blocco `missing_fact opening_state`; i loro stati finali conservano l'esecuzione non calcolata in `PeriodState.uncomputed_runs`. Vedi [stato iniziale](../engine/opening-state.md).
+
+Se manca la paga base per tutte le esecuzioni dell'anno, viene sollevato il `MissingRuleError` della prima.
 
 Se una chiave di `CompetenceYearPlan.periods` o `payment_dates` indica un'esecuzione non calcolata dall'anno (rettifica o mensilità aggiuntiva assente dal calendario, mese fuori dal rapporto), viene sollevato `InvalidInputError` con il campo, prima del calcolo. Altrimenti quei dati entrerebbero nei ratei senza che alcun cedolino applichi le relative voci paga.
 

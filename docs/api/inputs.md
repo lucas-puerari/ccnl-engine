@@ -224,7 +224,11 @@ Vedi [Stato paga: pignoramenti e cessioni del quinto](../engine/payroll-state-ne
 
 ## Formato JSON della richiesta { #json-form-of-a-request }
 
-`request_to_json` scrive in JSON un `PeriodInput`, `CompetenceYearPlan` o `TaxYearPlan`. `request_from_json` lo ricostruisce uguale passando dai costruttori: la convalida è la stessa di una richiesta Python. Ogni valore porta un tag di tipo (`{"$type": "Employment", "fields": {...}}`, `{"$enum": ...}`); i decimali sono stringhe (`{"$decimal": "1234.50"}`), le date seguono ISO 8601 (`{"$date": "2026-01-28"}`). Le mappe indicizzate per esecuzione conservano chiavi `int` o `str` (`{"$map": [[3, ...], ["2026-12-thirteenth", ...]]}`). L'involucro ha `schema_version`, incrementato quando cambia un campo. A differenza dello stato persistito, una richiesta non contiene la versione del motore o del bundle e si legge anche tra release.
+`request_to_json` scrive in JSON un `PeriodInput`, `CompetenceYearPlan` o `TaxYearPlan`. `request_from_json` lo ricostruisce uguale passando dai costruttori: la convalida è la stessa di una richiesta Python. Ogni valore porta un tag di tipo (`{"$type": "Employment", "fields": {...}}`, `{"$enum": ...}`); i decimali sono stringhe (`{"$decimal": "1234.50"}`), le date seguono ISO 8601 (`{"$date": "2026-01-28"}`).
+
+Le mappe indicizzate per esecuzione conservano chiavi `int` o `str` (`{"$map": [[3, ...], ["2026-12-thirteenth", ...]]}`).
+
+L'involucro ha `schema_version`, incrementato quando cambia un campo. A differenza dello stato persistito, una richiesta non contiene la versione del motore o del bundle e si legge anche tra release.
 
 La [richiesta di esempio nel repository](../examples/compare-case/request.json) mostra il formato. Ecco un periodo che supera il ciclo di scrittura e lettura:
 
@@ -246,6 +250,8 @@ assert request_from_json(request_to_json(request), PeriodInput) == request
 
 ::: italian_payroll_engine.inputs.request_from_json
 
-Per importare più righe usa `validate_request_json`: legge lo stesso JSON e restituisce tutti gli errori invece di fermarsi al primo. Ogni `InvalidInputError` indica il percorso del valore rifiutato dalla radice, per esempio `PeriodInput.facts.events[1].hours`; una tupla vuota significa che la richiesta è valida. Un oggetto segnala al massimo un proprio errore e solo dopo la convalida dei figli. CCNL e livello vengono controllati dall'esecuzione, non qui.
+Per importare più righe usa `validate_request_json`: legge lo stesso JSON e restituisce tutti gli errori invece di fermarsi al primo.
+
+Ogni `InvalidInputError` indica il percorso del valore rifiutato dalla radice, per esempio `PeriodInput.facts.events[1].hours`; una tupla vuota significa che la richiesta è valida. Un oggetto segnala al massimo un proprio errore e solo dopo la convalida dei figli. CCNL e livello vengono controllati dall'esecuzione, non qui.
 
 ::: italian_payroll_engine.inputs.validate_request_json

@@ -36,7 +36,7 @@ Netto: 1777.09
 ## Dal lordo alla trattenuta { #irpef-flow }
 
 1. Sottrai dal lordo imponibile i contributi INPS del lavoratore: ottieni l’imponibile IRPEF.
-2. Applica le aliquote per scaglioni (art. 11 TUIR): ottieni l’IRPEF lorda.
+2. Applica le aliquote per scaglioni (art. 11 del testo unico delle imposte sui redditi, TUIR): ottieni l’IRPEF lorda.
 3. Sottrai la detrazione da lavoro, le [detrazioni per familiari](fiscal-family.md) e l’ulteriore detrazione. Il motore tiene conto dei recuperi senza scendere sotto zero. Al conguaglio applica anche [spese e crediti dichiarati](fiscal-adjustments.md).
 
 L’IRPEF segue l’[anno fiscale del pagamento](payroll-calendar.md). Per le voci ad aliquota fissa vedi [Regimi sostitutivi](substitute-tax-regimes.md); per le imposte regionali e comunali, [Addizionali](surtax.md).
@@ -47,14 +47,18 @@ Il motore somma imponibile già pagato, quello corrente e la paga ricorrente dei
 
 | Pagamento | Trattenuta (art. 23 DPR 600/1973) |
 |---|---|
-| Ordinario | Divide gli scaglioni annui per dodici. Ripartisce le detrazioni da lavoro e l’ulteriore detrazione per giorni retribuiti del mese sui giorni retribuiti dell’anno. Per i familiari aventi diritto nel mese usa un dodicesimo. L’eccedenza sul tributo mensile non passa al mese dopo: si regola al conguaglio. |
-| Mensilità aggiuntiva o compenso analogo | Stessi scaglioni mensili, senza detrazioni. Bonus, premi ordinari e quota di premio di risultato oltre il limite si tassano a parte nello stesso cedolino, al netto dell’INPS del lavoratore all’aliquota del periodo (AdE circ. 15/E/2007 par. 2.4). Straordinari, turni, festivi, arretrati dell’anno, aumenti da rinnovo e fringe benefit seguono la paga ordinaria per la parte non esente o non tassata a parte. |
+| Ordinario | Scaglioni annui divisi per dodici. |
+| Mensilità aggiuntiva o compenso analogo | Stessi scaglioni mensili, senza detrazioni. |
 | Rettifica prima del conguaglio | Trattiene sul proprio imponibile. Non ripete le detrazioni del mese. |
 | Ultimo pagamento dell’anno | Salda l’imposta annua, anche con rimborso. Se arriva un altro pagamento, ricalcola il conguaglio. Vedi [Calendario fiscale](payroll-calendar.md#withholding-schedule-of-the-tax-year). |
 
+Nel pagamento ordinario, le detrazioni da lavoro e l’ulteriore detrazione si ripartiscono secondo i giorni retribuiti del mese su quelli dell’anno. Per i familiari aventi diritto nel mese vale un dodicesimo. La detrazione che supera l’imposta del mese non passa al mese dopo: si regola al conguaglio.
+
+Bonus, premi ordinari e la quota di premio di risultato oltre il limite si tassano come una mensilità aggiuntiva, a parte nello stesso cedolino, al netto dell’INPS del lavoratore all’aliquota del periodo (AdE circ. 15/E/2007 par. 2.4). Straordinari, turni, festivi, arretrati dell’anno, aumenti da rinnovo e fringe benefit seguono la paga ordinaria per la parte non esente o non tassata a parte.
+
 ## Giorni di detrazione e rapporti brevi
 
-Riproporziona detrazione da lavoro, ulteriore detrazione, trattamento integrativo e correttivo di 75 € ai giorni retribuiti dell’anno, al massimo 365. Usa il rapporto `giorni / 365` senza troncarlo. Tronca invece a quattro decimali i rapporti di reddito della detrazione da lavoro (art. 13 c. 6 TUIR).
+Il motore riproporziona la detrazione da lavoro, l'ulteriore detrazione, il trattamento integrativo e il correttivo di 75 € ai giorni retribuiti dell’anno, al massimo 365. Usa il rapporto `giorni / 365` senza troncarlo. Tronca invece a quattro decimali i rapporti di reddito della detrazione da lavoro (art. 13 c. 6 TUIR).
 
 In `AbsenceEvent` dichiara `no_pay_due=True` se il giorno non dà diritto a paga. Per uno sciopero usa `False`: non toglie il giorno dalla detrazione. Con `None` il motore segnala `deduction_days_unknown`. `EmploymentSpell.unpaid_days` conserva i giorni non retribuiti.
 

@@ -40,6 +40,10 @@ from italian_payroll_engine.absence.insured.parental.hourly.rules import (
 from italian_payroll_engine.absence.insured.parental.income.rules import (
     income_check,
 )
+from italian_payroll_engine.absence.insured.parental.parent.rules import (
+    parent_issues,
+    top_up_of_parent,
+)
 from italian_payroll_engine.absence.insured.parental.top_up.rules import (
     rule_for_child,
     stated_rule,
@@ -120,7 +124,7 @@ def _handle_hourly_parental(
     hours = event.hours_within(*span)
     in_span = [day for day in days.pieces if span[0] <= day <= span[1]]
     deduction = _deduction(event, span, terms, ctx)
-    rule = rule_for_child(None if terms.rules is None else terms.rules.parental, event)
+    rule = rule_for_child(top_up_of_parent(terms.rules, event.taken_by_father), event)
     stated = _stated(terms, stated_rule(rule, span[0]))
     issues: list[CalculationIssue] = [
         *([] if stated else [not_modelled(PARENTAL)]),
@@ -180,6 +184,9 @@ def _handle_hourly_parental(
                 cause=IssueCause.FACT,
             )
         )
+    issues.extend(
+        parent_issues(terms.rules, event.taken_by_father, topped_up=topped_up > 0)
+    )
     if unknown:
         issues.append(_cohort_issue())
     issue, unpublished = income_check(

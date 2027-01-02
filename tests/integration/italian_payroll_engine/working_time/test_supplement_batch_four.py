@@ -3,7 +3,7 @@
 Calzaturiero 2: 1751.40 / 169, holiday 50%.  Grafica D2: 1543.15 / 173,
 holiday 60%, day shift 6%.  Igiene ambientale D2s: 1631.26 / 169, night 33%.
 Impiegati agricoli 5: 1278.60 / 169, night 50%.  Trasporto ferroviario F1:
-1626.70 / 160, holiday 35%, night 2.50 an hour.  UNEBA 6S: 1395.94 / 164,
+1641.70 / 160, holiday 35%, night 2.50 an hour.  UNEBA 6S: 1395.94 / 164,
 night 25%.
 """
 
@@ -38,7 +38,7 @@ _SHIFT = ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.DAY)
         ("grafica-editoria-aieg", "D2", _SHIFT, "shift_work", "4.28"),
         ("igiene-ambientale-utilitalia", "D2s", _NIGHT, "night_work", "25.48"),
         ("impiegati-tecnici-agricoli", "5", _NIGHT, "night_work", "30.26"),
-        ("trasporto-ferroviario-agens", "F1", _HOLIDAY, "holiday_work", "28.47"),
+        ("trasporto-ferroviario-agens", "F1", _HOLIDAY, "holiday_work", "28.73"),
         ("trasporto-ferroviario-agens", "F1", _NIGHT, "night_work", "20.00"),
         ("uneba-uneba", "6S", _NIGHT, "night_work", "17.02"),
     ],

@@ -9,6 +9,7 @@ a transfer allowance out of the income, up to 1,549.37 a year in Italy and
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from functools import partial
 from types import SimpleNamespace
@@ -16,9 +17,14 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
-from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.errors import (
+    InvalidInputError,
+    MissingRequiredFactError,
+    MissingRuleError,
+)
 from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
@@ -312,3 +318,75 @@ def test_the_months_of_a_family_leave_no_family_to_add() -> None:
         0,
         0,
     )
+
+
+def _from_2026(amount: str) -> TimeSeries:
+    return TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 1, 1), valid_until=None, value=Decimal(amount)
+            ),
+        )
+    )
+
+
+def _by_distance(**facts: object) -> Decimal | None:
+    """Pay months of 1,000 and days of 35.00, more of both for a further transfer.
+
+    Returns:
+        The amount of the transfer.
+    """
+    diaria = _from_2026("35.00")
+    further = RelocationMonths(
+        alone=Decimal(4),
+        family=Decimal(8),
+        diaria=diaria,
+        days_alone=90,
+        days_family=120,
+    )
+    clause = RelocationMonths(
+        alone=Decimal(1),
+        family=Decimal(1),
+        by_scope={
+            "further": further,
+            "province": RelocationMonths(alone=Decimal(1), family=Decimal(2)),
+        },
+    )
+    terms = TravelTerms(None, "x", monthly_pay=Decimal(1000))
+    return _months_paid(_trip(relocation=True, **facts), clause, terms).daily_amount
+
+
+@pytest.mark.parametrize(
+    ("facts", "amount"),
+    [
+        ({"relocation_scope": "further"}, "7150.00"),
+        ({"relocation_scope": "further", "dependants": 1}, "12200.00"),
+        ({"relocation_scope": "province", "dependent_children": 1}, "2000.00"),
+    ],
+    ids=["alone", "family", "no-diaria"],
+)
+def test_a_transfer_is_paid_by_its_distance(
+    facts: dict[str, object], amount: str
+) -> None:
+    """Mobilità art. 78: 4 x 1,000 + 90 x 35.00; 8 x 1,000 + 120 x 35.00."""
+    assert _by_distance(**facts) == Decimal(amount)
+
+
+def test_a_transfer_needs_the_distance_the_clause_reads() -> None:
+    """The error names the field."""
+    with pytest.raises(MissingRequiredFactError) as error:
+        _by_distance()
+
+    assert str(error.value) == (
+        "the CCNL pays a transfer by its distance, which the event leaves out"
+    )
+    assert error.value.feature == "travel_allowance"
+    assert error.value.remediation == "State TravelAllowanceEvent.relocation_scope."
+
+
+def test_the_days_of_a_transfer_before_their_amount() -> None:
+    """A day out of the series is a missing rule of the CCNL."""
+    with pytest.raises(MissingRuleError) as error:
+        _by_distance(relocation_scope="further", event_date=date(2025, 12, 31))
+
+    assert (error.value.ruleset, error.value.feature) == ("x", "travel_allowance")

@@ -312,6 +312,25 @@ def test_ratei_add_up_across_indemnified_bands(
     assert _pay(*ratei_case).insurer_ratei == Decimal(11)
 
 
+def test_a_reduced_target_exclusion_leaves_the_other_quotas_intact() -> None:
+    """Only day five loses 10 of its 100 target before applying the 75% rate."""
+    band = SicknessSeniorityBand(
+        seniority_months_from=0, full_pay_days=4, comporto_days=20
+    )
+    ccnl = _WHOLE_PAY.model_copy(
+        update={
+            "cumulation": SicknessCumulation(
+                window_years=1, bands=(band,), reduced_integration_rate=Decimal("0.75")
+            )
+        }
+    )
+    terms = replace(_terms(ccnl), reduced_monthly_exclusion=Decimal(260))
+    pay = _pay(terms, SicknessEpisode("mixed", _MONDAY, date(2026, 3, 6)))
+
+    assert (pay.absence, pay.inps, pay.carenza) == tuple(map(Decimal, (500, 110, 300)))
+    assert pay.integration == Decimal("57.50")
+
+
 def test_cumulation_report_stops_at_the_end_of_the_paid_span() -> None:
     """Two days posted for a four-day illness count as two in the report."""
     band = SicknessSeniorityBand(

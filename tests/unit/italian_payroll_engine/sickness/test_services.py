@@ -32,6 +32,12 @@ from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness import services
 from italian_payroll_engine.sickness.event.rules import on_event_base
+from italian_payroll_engine.sickness.integration.band.models import (
+    SicknessSeniorityBand,
+)
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.owed.models import OwedSickPay
 from italian_payroll_engine.sickness.services import _method
@@ -398,6 +404,68 @@ def test_terms_retain_hourly_apprenticeship_and_notice(context: RunContext) -> N
         True,
         notice,
     )
+
+
+@pytest.mark.parametrize(("count", "rate"), [(25, Decimal(0)), (26, Decimal(1))])
+def test_terms_apply_the_inps_only_headcount_threshold(
+    context: RunContext, count: int, rate: Decimal
+) -> None:
+    """The employer's size changes the post-waiting-day rate, not carenza."""
+    ordinary = present(present(context.contract.ccnl.work_rules).sickness_rules)
+    clause = ordinary.model_copy(
+        update={
+            "inps_only_below_headcount": 26,
+            "carenza_integration_rate": Decimal("0.5"),
+            "full_pay_integration_rate": Decimal(1),
+        }
+    )
+    ctx = _with_clause(context, clause)
+    ctx = replace(
+        ctx,
+        request=replace(
+            ctx.request, employer=EmployerProfile(headcount=Headcount(count))
+        ),
+    )
+    applied = present(services.sickness_terms(ctx).rules).ccnl
+
+    assert applied.full_pay_integration_rate == rate
+    assert applied.carenza_integration_rate == Decimal("0.5")
+
+
+@pytest.mark.parametrize(
+    ("contract", "hours", "expected"),
+    [(Permanent(), 40, "16.53"), (Permanent(), 20, "8.265"), (FixedTerm(), 20, "0")],
+)
+def test_reduced_exclusion_scales_with_contracted_hours_for_permanent_staff(
+    context: RunContext, contract: Permanent | FixedTerm, hours: int, expected: str
+) -> None:
+    """The selected rule sizes only the reduced permanent worker target."""
+    ordinary = present(present(context.contract.ccnl.work_rules).sickness_rules)
+    clause = ordinary.model_copy(
+        update={
+            "cumulation": SicknessCumulation(
+                window_years=1,
+                reduced_monthly_exclusion=Decimal("16.53"),
+                reduced_integration_rate=Decimal("0.5"),
+                bands=(
+                    SicknessSeniorityBand(
+                        seniority_months_from=0, full_pay_days=180, comporto_days=540
+                    ),
+                ),
+            ),
+        }
+    )
+    ctx = _with_clause(context, clause)
+    request = replace(
+        ctx.request,
+        contract_type=contract,
+        weekly_hours=WeeklyHours(Decimal(hours)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+
+    assert services.sickness_terms(
+        replace(ctx, request=request)
+    ).reduced_monthly_exclusion == Decimal(expected)
 
 
 def test_terms_without_work_rules_have_no_sickness_rules(context: RunContext) -> None:

@@ -64,8 +64,13 @@ Indica sempre `payment_date` in `PeriodInput`. La data attribuisce l'anno fiscal
 | Giugno 2028 | 2028 | Cassa |
 
 - La cassa allargata vale solo per i cedolini dell'anno precedente. Dicembre 2025 pagato il 10 gennaio 2027 appartiene al 2027.
-- Pagare prima del primo giorno del mese di competenza causa `InvalidInputError`. Non c'è un limite massimo per la data. Un cedolino pagato in ritardo non va in tassazione separata: per gli arretrati di anni precedenti (art. 17 TUIR) usa `ArrearsEvent`, vedi [Arretrati da rinnovo](work-rules-arrears.md#renewal-arrears).
-- IRPEF e addizionali seguono l’anno fiscale; INPS segue l’anno di competenza. Il bundle include 2026 e 2027, ma le tabelle 2027 ripetono provvisoriamente il 2026. Non usare per pagare risultati con `provisional_ruleset` o `provisional_inps_ruleset`, anche se il cedolino è di dicembre 2026. Un anno fiscale non disponibile causa `UnsupportedTaxYearError`.
-- Se la voce richiede una regola CCNL non disponibile alla data, il motore solleva `MissingRuleError`. Leggi `ruleset`, `feature`, `as_of`, `gap_kind` e `remediation`. La lacuna non blocca un cedolino che non richiede quella voce.
-- Se è impostato, `opening_state.tax_year` deve corrispondere all'anno fiscale attribuito. Dicembre 2026 pagato il 13 gennaio 2027 non chiude nello stato 2026: causa `InvalidInputError`. Apri il nuovo anno con `PayrollEngine.close_tax_year()` sullo stato finale dell'ultimo cedolino dell'anno precedente. Il metodo azzera lo stato fiscale di cassa e conserva gli obblighi, come un recupero rateale, e i cedolini di competenza già chiusi. Vedi [Cambio d’anno](payroll-state-next-year.md).
-- `opening_state` conserva la storia del rapporto. Lo stato zero è un dato valido solo per il primo cedolino se indichi la data di assunzione. Devi dichiarare anche l'imponibile INPS degli altri rapporti del lavoratore: senza questi dati il cedolino non è pagabile. Leggi [i saldi iniziali importati](opening-state.md).
+- Pagare prima del primo giorno del mese di competenza causa `InvalidInputError`. Non c'è un limite massimo.
+- Un cedolino pagato in ritardo non va in tassazione separata. Per gli arretrati di anni precedenti (art. 17 TUIR) usa `ArrearsEvent`, vedi [Arretrati da rinnovo](work-rules-arrears.md#renewal-arrears).
+- IRPEF e addizionali seguono l’anno fiscale; INPS segue l’anno di competenza.
+- Il motore include i dati 2026 e 2027, ma le tabelle 2027 ripetono provvisoriamente il 2026. Non pagare risultati con `provisional_ruleset` o `provisional_inps_ruleset`, anche se il cedolino è di dicembre 2026.
+- Un anno fiscale non disponibile causa `UnsupportedTaxYearError`.
+- Se una voce richiede una regola CCNL non disponibile alla data, il motore solleva `MissingRuleError`. Leggi `ruleset`, `feature`, `as_of`, `gap_kind` e `remediation`. La regola mancante non blocca un cedolino che non richiede quella voce.
+- Se è impostato, `opening_state.tax_year` deve corrispondere all'anno fiscale attribuito. Dicembre 2026 pagato il 13 gennaio 2027 non può chiudere lo stato 2026: causa `InvalidInputError`.
+- Apri il nuovo anno con `PayrollEngine.close_tax_year()` sullo stato finale dell'ultimo cedolino dell'anno precedente. Il metodo azzera lo stato fiscale di cassa. Conserva invece gli obblighi, come un recupero rateale, e i cedolini di competenza già chiusi. Vedi [Cambio d’anno](payroll-state-next-year.md).
+- `opening_state` conserva la storia del rapporto. Lo stato zero è un dato valido solo per il primo cedolino se indichi la data di assunzione.
+- Devi dichiarare anche l'imponibile INPS degli altri rapporti del lavoratore. Senza questi dati il cedolino non è pagabile. Leggi [i saldi iniziali importati](opening-state.md).

@@ -76,4 +76,6 @@ Ogni rateo pagato ha una decisione `base_salary` con motivo `extra_month_ratei_c
 
 Molti CCNL maturano la quattordicesima dal 1 luglio al 30 giugno e la pagano a inizio luglio. Il cedolino è quello di giugno, indipendentemente dal giorno di pagamento: quello di luglio conterebbe un mese in più ed è rifiutato. Per pagarla con lo stipendio di luglio, sposta solo la data di pagamento, per esempio con `payment_dates={"2026-06-fourteenth": date(2026, 7, 27)}`. La base di norma è quella di giugno. Se la clausola non indica il giorno e paghi da luglio, usa la paga vigente a luglio, aumenti inclusi. Se passi `extra_month_accrual`, dichiari tu i mesi di maturazione. Se il CCNL non indica il periodo, `CalendarOverride` con `PAYMENT_MONTH` può spostare cedolino e finestra.
 
+Se il CCNL paga la mensilità aggiuntiva come la paga di un altro mese (`extra_month_pay`; Distribuzione cooperativa: tredicesima sulla paga di novembre), uno scatto, un livello o le mansioni superiori che iniziano dopo quel mese non entrano nell'importo.
+
 Per le medie di turno e le altre indennità, vedi [Medie nelle mensilità aggiuntive](extra-month-averages.md).

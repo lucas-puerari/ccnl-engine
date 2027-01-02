@@ -55,3 +55,19 @@ def test_role_selection_and_hourly_divisor_share() -> None:
     assert hourly_ratio(forty, forty) == 1
     assert hourly_ratio(None, forty) == 1
     assert hourly_ratio(twenty, None) == 1
+
+
+def test_the_supplements_are_priced_on_rates_alone() -> None:
+    """A pay by the hour with no selected rate has no such hour."""
+    spec = load_ccnl("turismo-federalberghi-alberghi-minori").parameters.hourly_pay
+    assert spec is not None
+    bare = spec.model_dump() | {
+        "rates": (),
+        "every_worker": True,
+        "subsector_rise": None,
+    }
+    assert HourlyPay.model_validate(bare).rates == ()
+    with pytest.raises(
+        ValueError, match="Value error, the supplements need rates to be priced on"
+    ):
+        HourlyPay.model_validate(bare | {"rates_price_supplements": True})

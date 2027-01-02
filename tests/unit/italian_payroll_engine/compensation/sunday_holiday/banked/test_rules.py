@@ -7,6 +7,7 @@ January a Thursday and a Tuesday, 1 November a Sunday.
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
@@ -20,6 +21,7 @@ from italian_payroll_engine.compensation.sunday_holiday.banked.rules import (
 from italian_payroll_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
+from italian_payroll_engine.events import HolidayWorkEvent
 from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
@@ -29,6 +31,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
+_SUNDAY = date(2026, 11, 1)
 _LISTED = ("05-01", "11-01", "12-25", "easter_monday", "patron")
 
 
@@ -46,12 +49,14 @@ def _ctx(
     patron: str | None = None,
     period: EmploymentPeriod | None = None,
     dates: frozenset[date] | None = None,
+    events: tuple[object, ...] = (),
 ) -> RunContext:
     request = SimpleNamespace(
         period_id=SimpleNamespace(year=2026, month=month),
         weekly_rest_day=rest,
         weekly_rest_days=dates,
         employment_period=period,
+        events=events,
         employer=SimpleNamespace(patron_saint_day=patron, options={}),
     )
     parameters = SimpleNamespace(employer_options={})
@@ -148,3 +153,40 @@ def test_nothing_without_the_clause_or_the_job() -> None:
     assert banked_day_issue(ctx, None, "sunday") is None
     assert banked_day_issue(ctx, _clause(banked=False), "sunday") is None
     assert banked_day_issue(later, _clause(), "sunday") is None
+
+
+@pytest.mark.parametrize(
+    ("paid", "events", "banked"),
+    [
+        ((), (), True),
+        (None, (), True),
+        (("11-01",), (), False),
+        ((), (HolidayWorkEvent(_SUNDAY, unrested_hours=Decimal(8)),), False),
+        ((), (HolidayWorkEvent(_SUNDAY, hours=Decimal(8)),), True),
+        (
+            (),
+            (HolidayWorkEvent(date(2026, 11, 2), unrested_hours=Decimal(8)),),
+            True,
+        ),
+        ((), (object(),), True),
+    ],
+    ids=[
+        "banked",
+        "no-list",
+        "paid-by-law",
+        "rest-lost",
+        "worked",
+        "another-day",
+        "another-event",
+    ],
+)
+def test_a_sunday_the_clause_banks(
+    paid: tuple[str, ...] | None, events: tuple[object, ...], banked: bool
+) -> None:
+    """Mobilità art. 29.2.4, 1 November 2026: a rest, but for a day paid or lost."""
+    clause = _clause().model_copy(update={"sunday_banked": True, "sunday_paid": paid})
+    ctx = _ctx(11, Weekday.SUNDAY, events=events)
+
+    issue = banked_day_issue(ctx, clause, "sunday")
+
+    assert (issue is not None) is banked

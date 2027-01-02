@@ -10,7 +10,12 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import SicknessEpisode
-from italian_payroll_engine.inputs import Apprentice, WorkerCategory
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    WorkerCategory,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
@@ -86,3 +91,57 @@ def test_confirmed_apprentice_net_cap() -> None:
         },
     )
     assert result.period_gross == Decimal("1850.04")
+
+
+@pytest.mark.parametrize(
+    ("category", "probation_until", "inps", "paid"),
+    [
+        pytest.param(
+            WorkerCategory.OPERAIO,
+            date(2026, 6, 15),
+            ["259.29"],
+            [],
+            id="operaio-in-probation",
+        ),
+        pytest.param(
+            WorkerCategory.OPERAIO,
+            date(2026, 5, 3),
+            ["259.29"],
+            ["232.26", "222.25"],
+            id="operaio-after-it",
+        ),
+        pytest.param(
+            WorkerCategory.IMPIEGATO,
+            date(2026, 6, 15),
+            [],
+            ["518.58", "222.25"],
+            id="impiegato-in-probation",
+        ),
+    ],
+)
+def test_an_illness_in_the_probation(
+    category: WorkerCategory, probation_until: date, inps: list[str], paid: list[str]
+) -> None:
+    """Art. 20, FLAI print p. 49: no integration for an illness in the probation.
+
+    A2, 1,926.17 / 26 = 74.0835 a day, ill from 4 to 14 May 2026: three waiting
+    days, 222.25, and seven insured ones, 518.58.  INPS owes half of them, 259.29,
+    in the probation too; after it the firm adds 518.58 less 259.29 / 0.9056.
+    INPS insures no impiegato of an artisan firm: declared reading, the pay stays.
+    """
+    result = run(
+        "regular",
+        5,
+        ccnl=_AGREEMENT,
+        period=EmploymentPeriod(date(2026, 4, 1), probation_until=probation_until),
+        hired=date(2026, 4, 1),
+        employment={"level_code": "A2", "category": category},
+        events=(SicknessEpisode("s", date(2026, 5, 4), date(2026, 5, 14)),),
+    )
+    parts = [
+        amounts(result, f"2026-05-regular_evt0_{part}")
+        for part in ("inps", "intg", "crnz")
+    ]
+
+    assert parts[0] == [Decimal(a) for a in inps]
+    assert [a for part in parts[1:] for a in part if a] == [Decimal(a) for a in paid]
