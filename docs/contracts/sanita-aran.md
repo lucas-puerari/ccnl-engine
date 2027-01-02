@@ -8,7 +8,7 @@
 | **Codice CNEL** | S205 |
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 171 su 180 |
+| **Clausole con risposta** | 173 su 180 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -71,7 +71,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 30 clausole, 16 calcolate"
+??? note "Paga base: 30 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo aumenti contrattuali | Art. 2 | non cambia la busta paga |
@@ -96,7 +96,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Minimo tabellare | Art. 61 c. 1 | non ancora calcolata |
     | Minimo tabellare | Art. 61-62 | calcolata |
     | Minimo tabellare | Art. 68 c. 7 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
-    | Minimo tabellare | Art. 69 c. 4 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | non ancora calcolata |
+    | Minimo tabellare | Art. 69 c. 4 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
     | Minimo tabellare | Art. 93-94 | calcolata |
     | Minimo tabellare | Art. 99 | non cambia la busta paga |
     | Minimo tabellare | Tabella 2a | calcolata |
@@ -111,7 +111,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Scatti di anzianità | Art. 4 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Scatti di anzianità | Tabella E | non cambia la busta paga |
 
-??? note "Tredicesima, quattordicesima e premi: 9 clausole, 4 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 9 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 17 c. 2 d [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
@@ -120,7 +120,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Premio di risultato | Art. 72 c. 4 | non cambia la busta paga |
     | Premio di risultato | Art. 82 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
     | Tredicesima | Art. 25 c. 8 | calcolata |
-    | Tredicesima | Art. 44 c. 2 | non ancora calcolata |
+    | Tredicesima | Art. 44 c. 2 | calcolata |
     | Tredicesima | Art. 60 c. 4 | calcolata |
     | Tredicesima | Art. 98 c. 2 | non ancora calcolata |
 

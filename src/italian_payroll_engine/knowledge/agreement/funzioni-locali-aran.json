@@ -200,6 +200,58 @@
         }
       }
     ],
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "preserve_parental": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-funzioni-locali-2019-2021",
+            "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+            "published_on": "2022-11-16",
+            "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+          },
+          "page": "96",
+          "section": "Art. 75(9)",
+          "quote": "il rateo della tredicesima mensilità, relativo ai medesimi periodi, è ridotto\nnella stessa proporzione della riduzione del trattamento economico."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2022-11-17"
+        },
+        "transformation": "Sickness paid at 90% or 50% reduces the rateo of its days as the pay. Declared reading for the criminal precautionary suspension: the period is paid by an indemnity, so its rateo is reduced to the share of the indemnity and not cancelled as in a period without any pay. No rateo for the days without pay (c. 7). Parental leave is left out: CCNL 23 February 2026 art. 35(2-bis) (PDF p. 49) for the leave of cc. 2 and 3, CCNL 28 October 2026 art. 29(2-bis) (p. 37) for all its periods, both after D.Lgs. 151/2001 art. 34 c. 5."
+      }
+    },
+    "thirteenth_disciplinary_exit": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-funzioni-locali-2019-2021",
+          "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+          "kind": "amministrazione",
+          "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+          "published_on": "2022-11-16",
+          "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+        },
+        "page": "96",
+        "section": "Art. 75(7)",
+        "quote": "non sono dovuti al personale cessato dal\nservizio per motivi disciplinari."
+      },
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+        "verification_status": "unverified",
+        "effective_from": "2022-11-17"
+      },
+      "transformation": "Forfeit the unpaid ratei of the year only on a stated disciplinary dismissal; a resignation is paid. Ratei already paid are not recovered."
+    },
     "accrual_rule": {
       "comparison": "service_days_365",
       "provenance": {
@@ -448,6 +500,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -715,6 +768,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -756,6 +810,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -798,6 +853,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1066,6 +1122,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1107,6 +1164,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1149,6 +1207,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1191,6 +1250,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1547,6 +1607,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1588,6 +1649,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1630,6 +1692,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1672,6 +1735,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2223,6 +2287,10 @@
           },
           "transformation": "Treat approved short leave as paid while recovery is possible. At expiry of the following two months, post one AbsenceEvent of the certified unrecovered hours, without suspending accrual. The employer tracks the original approval, recovery and annual 36-hour cap. Do not book the original time off as unpaid or record the recovered time as overtime."
         }
+      },
+      {
+        "kind": "info",
+        "text": "CODES OF THE INDIVIDUAL ELEMENTS. State differenziale, differenziale_coordinamento, assegno_personale_non_riassorbibile (art. 29 c. 4 CCNL 22.1.2004) and assegno_personale_riassorbibile (art. 15 c. 3 CCNL 16.11.2022): they enter the hour of overtime and of ordinary night, holiday and rest day work (CCNL 16.11.2022 art. 74 c. 2 lett. b), pp. 94-95). ria, posizione_eq, posizione_eq_ente_utilizzatore and maggiorazione_posizione_eq enter the shift supplements and a short strike with them (lett. c)). A suspension for a criminal case halves the tabellare and the two differentials. An element with another code enters none of them but the strike."
       }
     ]
   },
@@ -2232,7 +2300,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "bd74b20773562ca816216cb314ffa7902e1874ec9a6956984b2cc6c96cf419af",
+    "source_hash": "5cc99015caa3aa83ee6ec599349f805c3d8f2e788e7434b10b9c90048e668257",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2548,6 +2616,16 @@
               }
             ]
           },
+          "individual_codes": [
+            "differenziale",
+            "differenziale_coordinamento",
+            "assegno_personale_non_riassorbibile",
+            "assegno_personale_riassorbibile",
+            "ria",
+            "posizione_eq",
+            "posizione_eq_ente_utilizzatore",
+            "maggiorazione_posizione_eq"
+          ],
           "hours_paid_apart": false,
           "provenance": {
             "status": "derived",
@@ -2750,6 +2828,16 @@
               }
             ]
           },
+          "individual_codes": [
+            "differenziale",
+            "differenziale_coordinamento",
+            "assegno_personale_non_riassorbibile",
+            "assegno_personale_riassorbibile",
+            "ria",
+            "posizione_eq",
+            "posizione_eq_ente_utilizzatore",
+            "maggiorazione_posizione_eq"
+          ],
           "hours_paid_apart": false,
           "provenance": {
             "status": "derived",
@@ -2792,6 +2880,16 @@
               }
             ]
           },
+          "individual_codes": [
+            "differenziale",
+            "differenziale_coordinamento",
+            "assegno_personale_non_riassorbibile",
+            "assegno_personale_riassorbibile",
+            "ria",
+            "posizione_eq",
+            "posizione_eq_ente_utilizzatore",
+            "maggiorazione_posizione_eq"
+          ],
           "hours_paid_apart": false,
           "provenance": {
             "status": "derived",
@@ -2835,9 +2933,19 @@
               }
             ]
           },
+          "individual_codes": [
+            "differenziale",
+            "differenziale_coordinamento",
+            "assegno_personale_non_riassorbibile",
+            "assegno_personale_riassorbibile",
+            "ria",
+            "posizione_eq",
+            "posizione_eq_ente_utilizzatore",
+            "maggiorazione_posizione_eq"
+          ],
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "w-aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
@@ -2856,10 +2964,7 @@
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-15T00:00:00Z",
               "effective_from": "2022-11-16",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-funzioni-locali-aran-time-supplements"
+              "verification_status": "unverified"
             }
           }
         }
@@ -2889,6 +2994,38 @@
           "verified_at": "2026-11-15T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-funzioni-locali-aran-time-supplements"
+        }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "codes": [
+          "differenziale",
+          "differenziale_coordinamento",
+          "assegno_personale_non_riassorbibile",
+          "assegno_personale_riassorbibile"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-locali-2019-2021",
+              "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "94",
+            "section": "Art. 74(2)(b)",
+            "quote": "retribuzione base mensile che è costituita dal valore della retribuzione mensile di cui\nalla lettera a), dai differenziali stipendiali, dagli assegni personali non riassorbibili di\ncui all’art.29, comma 4, del CCNL del 22.01.2004, nonché dagli altri assegni personali\nriassorbibili di cui all’art. 15, comma 3 (Progressioni tra le Aree)."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "The base of the overtime (art. 32(4), PDF p. 43) and of the ordinary night, holiday and rest day work (CCNL 23 February 2026 art. 26(1) and (5), p. 37) is closed. RIA and position pay are of lett. c): they enter the shift supplements (art. 25(5), p. 36), whose bands name their codes, the short strike (art. 83(1), p. 103) and the supplementary hours."
         }
       },
       "supplementary_excess": {
@@ -2993,8 +3130,9 @@
         {
           "reason": "strike",
           "hourly_base": true,
+          "individual_pay": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-funzioni-locali-2019-2021",
@@ -3012,11 +3150,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T21:09:41Z",
-              "verification_status": "verified",
-              "effective_from": "2022-11-17",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T21:09:41Z",
-              "review_id": "2026-12-24-ai-funzioni-locali-aran-absence-base"
+              "verification_status": "unverified",
+              "effective_from": "2022-11-17"
             },
             "transformation": "An AbsenceEvent of reason strike divides the pay of art. 74 c. 2 lett. c) (p. 95), which leaves the indennità di comparto to lett. d). The article is on strikes shorter than a day; a strike of a day takes the same pay over 26, our reading."
           }
@@ -4439,7 +4574,36 @@
         },
         "transformation": "Art. 50(1), PDF p. 66 removes ordinary pay, but the distinct payment in c. 7 remains. Halve tabellare, not the compartment allowance or the full RIA. State eligible family benefits separately. Use the contractual 26 divisor for part of a month and one monthly quota for its entirety. Do not treat this payment as the later compensating settlement under c. 8."
       },
-      "use_working_day_quota": true
+      "use_working_day_quota": true,
+      "table_elements": {
+        "codes": [
+          "differenziale",
+          "differenziale_coordinamento"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-locali-2019-2021",
+              "title": "CCNL Comparto Funzioni Locali 2019-2021, 16 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "94",
+            "section": "Art. 73(1)(a)",
+            "quote": "stipendio, che si compone di:\n- stipendio tabellare corrispondente all’area di inquadramento;\n- differenziale stipendiale"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "Art. 50(7) of the CCNL of 23 February 2026 halves the stipendio, and the stipendio holds the differenziali. The compartment, police and education allowances are of letter c) and are not owed."
+        }
+      }
     }
   },
   "verification": {
@@ -4788,5 +4952,30 @@
       }
     ],
     "review_due": "2027-01-31"
-  }
+  },
+  "reinstatement_backpay": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "ccnl-funzioni-locali-2022-2024",
+        "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
+        "kind": "amministrazione",
+        "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+        "published_on": "2026-02-23",
+        "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+      },
+      "page": "67",
+      "section": "Art. 50(8)",
+      "quote": "verrà\nconguagliato con quanto dovuto al dipendente se fosse rimasto in servizio, escluse le\nindennità o i compensi connessi alla presenza in servizio, o a prestazioni di carattere\nstraordinario."
+    },
+    "extraction": {
+      "method": "ai",
+      "model": "claude-opus-5-6",
+      "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+      "verification_status": "unverified",
+      "effective_from": "2026-02-24"
+    },
+    "transformation": "A suspension ended by an acquittal is settled month by month at the tables in force in each: the pay the worker would have had, the compartment, police and education allowances of the roles held and the individual elements included, less the indemnity received (already_paid). Left out: overtime, shifts and the allowances of the school months, due for the months worked with the children. The sanctions applied later (second sentence) are stated as unpaid days. The thirteenth of the restored months is not priced: state it as arrears."
+  },
+  "reinstatement_individual_pay": true
 }

@@ -652,11 +652,15 @@
         "section": "2022-2024 Art. 50(8), PDF p. 67"
       },
       "discriminant": "acquittal_reconciliation",
-      "rule": "Not computed. Art. 50(8-9), PDF p. 67: what was owed in service, less the allowance paid, without pay tied to presence or overtime.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/reinstatement_backpay",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Until the engine settles it, the difference can be stated as ArrearsEvent. Istruttore, one whole month of 2026: 2,051.69 - 1,009.82 = 1,041.87. Engine: the months suspended and the amounts paid, kept in the state, less any later sanction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_local_authorities[instructor]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_local_authorities[personal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_local_authorities[police]"
+      ],
+      "remediation": "State ReinstatementBackpayEvent with the allowance received (already_paid): an Istruttore gets 1,041.87 a month of 2026. Each month is restored with the allowances of the roles held and the individual elements; overtime, shifts and the school-month allowances are left out. A sanction applied later (Art. 50(8), second sentence, and (9)) is stated as unpaid days. The thirteenth of the restored months is not priced: state it as ArrearsEvent."
     },
     {
       "id": "disciplinary_suspension_fines",
@@ -689,10 +693,13 @@
       "calculation": "absence",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_suspension_text.py::test_eligible_ria_and_family_allowance_are_not_halved",
         "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_suspension_text.py::test_precautionary_suspension_replaces_normal_pay[month]",
-        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_suspension_text.py::test_eligible_ria_and_family_allowance_are_not_halved"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[local-differential]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[local-personal-allowance]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_a_suspended_march_costs_half_a_rateo[local-authorities]"
       ],
-      "remediation": "Replace a fully suspended month with half tabellare; retain declared RIA and any eligible family benefit at their full amounts. Not computed yet: half of the differentials, which are salary too (2019-2021 Art. 73(1)(a), p. 94), 28.85 a month for one of an Istruttore, and the smaller thirteenth of Art. 75(9), p. 96. The compartment allowance is not owed: it is not salary, and is reduced or suspended as the tabellare is (CCNL of 22 January 2004 Art. 33(3), p. 19)."
+      "remediation": "Replace a fully suspended month with half of the salary: tabellare and differentials (2019-2021 Art. 73(1)(a), p. 94), codes differenziale and differenziale_coordinamento. The declared RIA and any family benefit are whole; the compartment, police and education allowances and the personal allowances are not due. The thirteenth is reduced as the pay (Art. 75(9), p. 96)."
     },
     {
       "id": "disciplinary_suspension_no_pay",
@@ -853,7 +860,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_role_allowances_text.py::test_role_allowance_is_paid_every_month[police-l65]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_electoral_overtime_of_a_position_holder"
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_hour_of_a_worker_with_personal_pay[position]"
       ],
       "remediation": "State only the hours of Art. 17(1)(c-e), with OvertimeEvent.hourly_rate = tabellare and differentials x 13/12 / 156, without the position pay, which absorbs any other overtime of the holder."
     },
@@ -1250,11 +1257,16 @@
         "section": "Art. 32(4)"
       },
       "discriminant": "hourly_basis",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor: the tabellare with its thirteenth share over 156, without the compartment, police and education allowances",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/individual_elements: tabellare with its thirteenth share and the elements of letter b) over 156, without the compartment, police and education allowances",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Right for a worker without individual elements: 14.03 in March 2026. With them the engine stops and asks for OvertimeEvent.hourly_rate: (tabellare + differentials + personal allowances of Art. 74(2)(b), p. 94) x 13/12 / 156, without RIA and position pay. Engine: a list of element codes for the overtime hour."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_hour_of_a_worker_with_personal_pay[grade]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_hour_of_a_worker_with_personal_pay[personal-allowance]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_hour_of_a_worker_with_personal_pay[position]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_hour_of_a_worker_with_personal_pay[ria]"
+      ],
+      "remediation": "State the elements with their codes: differenziale, differenziale_coordinamento, assegno_personale_non_riassorbibile and assegno_personale_riassorbibile enter the hour (Art. 74(2)(b), pp. 94-95); ria, posizione_eq and any other code do not."
     },
     {
       "id": "overtime_midweek_holiday",
@@ -2036,9 +2048,12 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_is_paid_for_the_days_worked_up_to_eighteen_months[nine-tenths]",
         "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_is_paid_for_the_days_worked_up_to_eighteen_months[past-the-days-worked]",
         "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_preserves_first_two_months_within_the_paid_period[full-pay-floor]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_preserves_first_two_months_within_the_paid_period[term-expiry]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_preserves_first_two_months_within_the_paid_period[term-expiry]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[ordinary-local-authorities]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[service-local-authorities]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[therapy-local-authorities]"
       ],
-      "remediation": "State the days worked in the twelve months before the illness: they set the paid period, never above the eighteen months of Art. 36(1). Scale the pay bands to it, keep the first two calendar months at full rate and stop at the term."
+      "remediation": "State the days worked in the twelve months before the illness: they set the paid period, never above the eighteen months of Art. 36(1). Scale the pay bands to it, keep the first two calendar months at full rate and stop at the term. A therapy of Art. 29 and a cause of service of Art. 30 are paid whole as for the permanent staff."
     },
     {
       "id": "sickness_lifesaving",
@@ -2203,10 +2218,13 @@
       "calculation": "",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[differenziale]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[posizione_eq]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_short_strike_takes_off_the_individual_pay_too[ria]",
         "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[a-day]",
         "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_a_strike_leaves_the_comparto_allowance[two-hours]"
       ],
-      "remediation": "Recheck CCNL 16.11.2022 art. 83 c. 1 (PDF p. 103)."
+      "remediation": "Recheck CCNL 16.11.2022 art. 83 c. 1 (PDF p. 103): the hour holds every individual element, as letter c) of Art. 74(2)."
     },
     {
       "id": "sunday_holiday_midweek_shift",
@@ -2475,6 +2493,24 @@
       "remediation": "Recheck the linked 365ths test when the text changes; paid and reduced-pay absence qualification still needs separate evidence."
     },
     {
+      "id": "thirteenth_month_disciplinary_exit",
+      "institute": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 75(7)"
+      },
+      "discriminant": "disciplinary_exit",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/thirteenth_disciplinary_exit",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_a_disciplinary_dismissal_takes_the_ratei_of_local_staff_alone[local-authorities-none]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_a_disciplinary_dismissal_takes_the_ratei_of_local_staff_alone[local-authorities-other-dismissal]"
+      ],
+      "remediation": "State EmploymentPeriod.disciplinary_dismissal: an exit on 31 March 2026 pays 497.99 of thirteenth, nothing after a dismissal for discipline. Ratei already paid are not recovered."
+    },
+    {
       "id": "thirteenth_month_eq_position",
       "institute": "thirteenth_month",
       "variant": "eq_position",
@@ -2515,11 +2551,17 @@
         "section": "Art. 75(9)"
       },
       "discriminant": "reduced_absence",
-      "rule": "Not computed. Art. 75(9), PDF p. 96: the daily share is cut as the pay is; c. 7: none for the days without pay. Parental leave keeps it whole: 2022-2024 Art. 35(2-bis), PDF p. 49, for the leave of cc. 2 and 3, and 2025-2027 Art. 29(2-bis), PDF p. 37, for «tutti i periodi di congedo parentale».",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/thirteenth_reduced_pay: Art. 75(9), p. 96: the daily share is cut as the pay is; c. 7: none for the days without pay. Parental leave keeps it whole: 2022-2024 Art. 35(2-bis), p. 49, and 2025-2027 Art. 29(2-bis), p. 37",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Set parameters.thirteenth_reduced_pay for this agreement when the shared public sector rule covers 90% and 50% sickness, the suspension and the parental leave exception. A month at 50% costs 2,019.63 x 31/365 x 0.5 = 85.76."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_a_suspended_march_costs_half_a_rateo[local-authorities]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_parental_leave_cuts_no_rateo[funzioni-locali-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[100-None-funzioni-locali-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[300-0.9-funzioni-locali-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[450-0.5-funzioni-locali-aran]"
+      ],
+      "remediation": "A month at 50% costs 2,019.63 x 31/365 x 0.5 = 85.77. DECLARED READING: the criminal suspension, paid by an indemnity, reduces the rateo and does not cancel it. State PeriodFacts.thirteenth_reduced_ratei for months the state does not hold."
     },
     {
       "id": "travel_between_offices_work_time",

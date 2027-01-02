@@ -10,7 +10,7 @@
 | **Lavoratori** | 382.820 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 157 su 169 |
+| **Clausole con risposta** | 161 su 170 |
 
 [← Scheda del contratto](../funzioni-locali-aran.md)
 
@@ -43,7 +43,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 20 verified / 40 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 19 verified / 41 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -240,6 +240,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     CCNL 2019-2021 Art. 47(7), PDF p. 59: Split the authorised absence at the accepted interruption and submit sickness or service injury for the affected dates, without overlapping unpaid hours.
     
     Deduct only short-leave hours which the employer certifies remain unrecovered at the contractual deadline.
+    
+    CODES OF THE INDIVIDUAL ELEMENTS. State differenziale, differenziale_coordinamento, assegno_personale_non_riassorbibile (art. 29 c. 4 CCNL 22.1.2004) and assegno_personale_riassorbibile (art. 15 c. 3 CCNL 16.11.2022): they enter the hour of overtime and of ordinary night, holiday and rest day work (CCNL 16.11.2022 art. 74 c. 2 lett. b), pp. 94-95). ria, posizione_eq, posizione_eq_ente_utilizzatore and maggiorazione_posizione_eq enter the shift supplements and a short strike with them (lett. c)). A suspension for a criminal case halves the tabellare and the two differentials. An element with another code enters none of them but the strike.
     
     SALARY TABLES: 1.4.2023-31.12.2023 CCNL 16.11.2022 Tabella G (new classification in force from 1.4.2023); from 1.1.2024 and 1.1.2026 CCNL 23.2.2026 Tabella B. Monthly = annual / 12. The anticipation increments of 2022-2023 and the old categories before 1.4.2023 are not modelled.
     

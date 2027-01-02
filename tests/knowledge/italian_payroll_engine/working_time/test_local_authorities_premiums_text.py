@@ -15,7 +15,6 @@ import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     HolidayWorkEvent,
     OvertimeEvent,
@@ -51,6 +50,27 @@ def _pay(
         month=event.event_date.month,
         weekly_hours=WeeklyHours(Decimal(18)) if part_time else None,
         full_time_weekly_hours=WeeklyHours(Decimal(36)) if part_time else None,
+    )
+    return sum((i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0))
+
+
+def _personal(
+    event: HolidayWorkEvent | ShiftWorkEvent | OvertimeEvent,
+    code: str,
+    monthly: str,
+    level: str = "ISTRUTTORI",
+) -> Decimal:
+    """Pay one event of a worker with one individual element.
+
+    Returns:
+        The added gross pay of the event.
+    """
+    result = commercio_run(
+        event,
+        ccnl_id="funzioni-locali-aran",
+        level_code=level,
+        month=event.event_date.month,
+        individual_elements=(IndividualElement(code, Decimal(monthly)),),
     )
     return sum((i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0))
 
@@ -243,56 +263,58 @@ def test_working_time_beyond_the_week_is_overtime(hours: str, amount: str) -> No
     assert _pay(event) == Decimal(amount)
 
 
-def test_electoral_overtime_of_a_position_holder() -> None:
-    """2022-2024 Art. 17(1)(c), p. 27: ten hours beside the position pay.
-
-    The hour of 2019-2021 Art. 74(2)(b) leaves the position pay out:
-    2,192.02 x 13/12/156 = 15.2224, x 1.15 x 10 = 175.06.
-    """
-    result = commercio_run(
-        OvertimeEvent(
-            _MARCH,
-            hours=Decimal(10),
-            kind=OvertimeKind.WEEKDAY,
-            hourly_rate=Decimal("15.2224"),
+@pytest.mark.parametrize(
+    ("level", "code", "monthly", "paid"),
+    [
+        pytest.param("FUNZIONARI_EQ", "posizione_eq", "1000", "175.06", id="position"),
+        pytest.param("ISTRUTTORI", "differenziale", "57.69", "165.90", id="grade"),
+        pytest.param(
+            "ISTRUTTORI",
+            "assegno_personale_riassorbibile",
+            "57.69",
+            "165.90",
+            id="personal-allowance",
         ),
-        ccnl_id="funzioni-locali-aran",
-        level_code="FUNZIONARI_EQ",
-        individual_elements=(IndividualElement("posizione_eq", Decimal(1000)),),
-    )
-    paid = [i.amount for i in result.pay_items if "_evt0" in i.item_id]
-    assert sum(paid) == Decimal("175.06")
+        pytest.param("ISTRUTTORI", "ria", "40", "161.29", id="ria"),
+    ],
+)
+def test_overtime_hour_of_a_worker_with_personal_pay(
+    level: str, code: str, monthly: str, paid: str
+) -> None:
+    """Arts. 32(4), p. 43, and 74(2)(b), pp. 94-95: ten hours at 1.15.
 
-
-def test_overtime_hour_of_a_worker_with_a_differential() -> None:
-    """Art. 74(2)(b), p. 94: the salary includes the differential.
-
-    (2,019.63 + 57.69) x 13/12/156 = 14.4258, x 1.15 x 10 = 165.90.
+    Differentials and personal allowances are in the hour: (2,019.63 + 57.69)
+    x 13/12/156 x 11.5 = 165.90. RIA and position pay are of letter c), out of
+    it: 2,019.63 gives 161.29. A position holder is paid overtime for the
+    elections (2022-2024 art. 17(1)(c), p. 27): 2,192.02 gives 175.06.
     """
-    result = commercio_run(
-        OvertimeEvent(
-            _MARCH,
-            hours=Decimal(10),
-            kind=OvertimeKind.WEEKDAY,
-            hourly_rate=Decimal("14.4258"),
-        ),
-        ccnl_id="funzioni-locali-aran",
-        level_code="ISTRUTTORI",
-        individual_elements=(IndividualElement("differenziale", Decimal("57.69")),),
-    )
-    paid = [i.amount for i in result.pay_items if "_evt0" in i.item_id]
-    assert sum(paid) == Decimal("165.90")
+    assert _personal(
+        OvertimeEvent(_MARCH, hours=Decimal(10), kind=OvertimeKind.WEEKDAY),
+        code,
+        monthly,
+        level,
+    ) == Decimal(paid)
 
 
-def test_overtime_asks_for_the_hour_of_a_worker_with_personal_pay() -> None:
-    """Art. 74(2)(b), p. 94: a differential is in the hour, the RIA is not.
+@pytest.mark.parametrize("code", ["differenziale", "ria", "posizione_eq"])
+def test_shift_hour_holds_the_whole_individual_pay(code: str) -> None:
+    """Art. 25(5), p. 36, on letter c) of art. 74(2), p. 95, with 100.00 a month.
 
-    The engine does not tell them apart, so it does not guess the hour.
+    Eight hours by day: 2,119.63 / 156 x 10% x 8 = 10.87, not 10.36.
     """
-    with pytest.raises(MissingRuleError, match="hourly_rate"):
-        commercio_run(
-            OvertimeEvent(_MARCH, hours=Decimal(10), kind=OvertimeKind.WEEKDAY),
-            ccnl_id="funzioni-locali-aran",
-            level_code="ISTRUTTORI",
-            individual_elements=(IndividualElement("ria", Decimal(40)),),
-        )
+    shift = ShiftWorkEvent(_MARCH, hours=Decimal(8), kind=ShiftKind.DAY)
+    assert _personal(shift, code, "100") == Decimal("10.87")
+
+
+@pytest.mark.parametrize(
+    ("code", "paid"), [("differenziale", "21.74"), ("ria", "20.71")]
+)
+def test_ordinary_holiday_hour_leaves_the_ria_out(code: str, paid: str) -> None:
+    """Art. 26(1), p. 37, on letter b), with 100.00 a month: eight hours at 20%.
+
+    2,119.63 / 156 x 20% x 8 = 21.74; without the element 20.71.
+    """
+    work = HolidayWorkEvent(
+        _EASTER_MONDAY, hours=Decimal(8), kind=HolidayWorkKind.HOLIDAY
+    )
+    assert _personal(work, code, "100") == Decimal(paid)

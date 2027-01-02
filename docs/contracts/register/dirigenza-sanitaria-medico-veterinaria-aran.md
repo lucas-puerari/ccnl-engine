@@ -10,7 +10,7 @@
 | **Lavoratori** | 133.021 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 104 su 117 |
+| **Clausole con risposta** | 105 su 117 |
 
 [← Scheda del contratto](../dirigenza-sanitaria-medico-veterinaria-aran.md)
 

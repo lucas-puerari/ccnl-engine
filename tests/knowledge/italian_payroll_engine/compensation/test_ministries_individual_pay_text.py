@@ -14,6 +14,7 @@ import pytest
 
 from italian_payroll_engine import PayrollRun
 from italian_payroll_engine.events import (
+    AbsenceEvent,
     BonusEvent,
     DisciplinaryFineEvent,
     OvertimeEvent,
@@ -151,6 +152,49 @@ def test_shift_hour_takes_the_differentials_alone(code: str, amount: str) -> Non
     )
     (item,) = [i for i in result.pay_items if i.item_id.endswith("_evt0")]
     assert item.amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("code", "amount"),
+    [
+        pytest.param("differenziale_stipendiale_2022", "154.50", id="differential"),
+        pytest.param("ria", "146.51", id="ria"),
+        pytest.param("indennita_posizione_organizzativa", "146.51", id="position"),
+    ],
+)
+def test_overtime_hour_takes_the_differentials_alone(code: str, amount: str) -> None:
+    """c84769 art. 25(4), p. 31, on c209278 art. 29(2)(a), p. 46: ten hours.
+
+    1,834.56 x 13/12 / 156 x 1.15 x 10 = 146.51; with a differential of
+    100.00 it is 1,934.56 x 13/12 / 156 x 1.15 x 10 = 154.50.
+    """
+    result = commercio_run(
+        OvertimeEvent(_DAY, Decimal(10), kind=OvertimeKind.WEEKDAY),
+        ccnl_id=_CCNL,
+        level_code="ASSISTENTI",
+        individual_elements=_element(code, "100.00"),
+    )
+    (item,) = [i for i in result.pay_items if i.item_id.endswith("_evt0")]
+    assert item.amount == Decimal(amount)
+
+
+@pytest.mark.parametrize("code", ["differenziale_stipendiale", "ria"])
+def test_short_strike_takes_off_the_individual_pay(code: str) -> None:
+    """c84769 art. 81(1), p. 93: two hours, 1,934.56 / 156 x 2 = 24.80."""
+    strike = AbsenceEvent(
+        _DAY,
+        Decimal(2),
+        no_pay_due=False,
+        suspends_accrual=False,
+        reason="strike",
+    )
+    result = commercio_run(
+        strike,
+        ccnl_id=_CCNL,
+        level_code="ASSISTENTI",
+        individual_elements=_element(code, "100.00"),
+    )
+    assert _of_kind(result, "absence_deduction") == Decimal("24.80")
 
 
 def test_fine_cap_counts_the_differential() -> None:

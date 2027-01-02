@@ -220,6 +220,34 @@
         }
       }
     ],
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "preserve_parental": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-c84769",
+            "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+            "kind": "amministrazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+            "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+            "published_on": "2018-02-12"
+          },
+          "page": "87",
+          "section": "Art. 72(8)",
+          "quote": "il\nrateo della tredicesima mensilità, relativo ai medesimi periodi, è ridotto nella stessa\nproporzione della riduzione del trattamento economico, fatte salve le specifiche\ndiscipline previste da disposizioni legislative e contrattuali vigenti."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2018-02-13"
+        },
+        "transformation": "Sickness paid at 90% or 50% reduces the rateo of its days as the pay. Declared reading for the criminal precautionary suspension: the period is paid by an indemnity, so its rateo is reduced to the share of the indemnity and not cancelled as in a period without any pay. No rateo for the periods without pay (c. 6). Parental leave is left out: D.Lgs. 151/2001 art. 34 c. 5, which the clause leaves untouched. The joint declaration 2 of the CCNL of 6 August 2026 (PDF p. 37) says the same."
+      }
+    },
     "accrual_rule": {
       "comparison": "days_365",
       "provenance": {
@@ -450,6 +478,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -573,6 +602,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -697,6 +727,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -822,6 +853,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -985,6 +1017,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1084,6 +1117,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1183,6 +1217,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1282,6 +1317,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1381,6 +1417,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1480,6 +1517,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1579,6 +1617,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1678,6 +1717,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1777,6 +1817,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1876,6 +1917,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -1975,6 +2017,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2074,6 +2117,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2173,6 +2217,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2272,6 +2317,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2371,6 +2417,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2470,6 +2517,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2546,6 +2594,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2622,6 +2671,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2698,6 +2748,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2797,6 +2848,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2840,6 +2892,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2883,6 +2936,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2926,6 +2980,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -2969,6 +3024,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -3017,6 +3073,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -3065,6 +3122,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -3312,6 +3370,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3435,6 +3494,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3559,6 +3619,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3684,6 +3745,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3847,6 +3909,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -3946,6 +4009,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4045,6 +4109,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4144,6 +4209,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4243,6 +4309,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4342,6 +4409,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4441,6 +4509,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4540,6 +4609,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4639,6 +4709,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4738,6 +4809,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4837,6 +4909,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -4936,6 +5009,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5035,6 +5109,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5134,6 +5209,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5233,6 +5309,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5332,6 +5409,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5408,6 +5486,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5484,6 +5563,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5560,6 +5640,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5659,6 +5740,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5702,6 +5784,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5745,6 +5828,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5788,6 +5872,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5831,6 +5916,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5879,6 +5965,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -5927,6 +6014,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -6174,6 +6262,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6297,6 +6386,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6421,6 +6511,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6546,6 +6637,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6709,6 +6801,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -6808,6 +6901,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -6907,6 +7001,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7006,6 +7101,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7105,6 +7201,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7204,6 +7301,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7303,6 +7401,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7402,6 +7501,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7501,6 +7601,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7600,6 +7701,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7699,6 +7801,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7798,6 +7901,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7897,6 +8001,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -7996,6 +8101,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8095,6 +8201,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8194,6 +8301,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8270,6 +8378,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8346,6 +8455,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8422,6 +8532,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8521,6 +8632,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8564,6 +8676,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8607,6 +8720,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8650,6 +8764,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8693,6 +8808,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8741,6 +8857,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -8789,6 +8906,7 @@
           "uncommon_role": true,
           "role_group": "administration_allowance",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -9036,6 +9154,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -9159,6 +9278,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -9283,6 +9403,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -9408,6 +9529,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -9679,6 +9801,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -9802,6 +9925,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -9926,6 +10050,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -10051,6 +10176,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -10304,6 +10430,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -10427,6 +10554,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -10551,6 +10679,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -10676,6 +10805,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -10929,6 +11059,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -11052,6 +11183,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -11176,6 +11308,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -11301,6 +11434,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -11554,6 +11688,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -11677,6 +11812,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -11801,6 +11937,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -11926,6 +12063,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -12179,6 +12317,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -12302,6 +12441,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -12426,6 +12566,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -12551,6 +12692,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -12805,6 +12947,7 @@
           "excluded_roles": [],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -12928,6 +13071,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -13052,6 +13196,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -13177,6 +13322,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -13285,6 +13431,7 @@
             ]
           },
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "accessory_pay": true,
           "provenance": {
@@ -13363,7 +13510,7 @@
       },
       {
         "kind": "info",
-        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; until one is stated a notice names them with their amounts, whatever the other roles. A visit of art. 23 (c246097, p. 32) is a MedicalVisitEvent: without hours it is a whole day, paid without the accessory pay. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of shifts and of night and holiday work. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39). OPEN: overtime counts every individual element, while the text counts the differentials alone (c209278 art. 29(2)(a), p. 46): 100.00 a month of seniority, personal or position pay add 7.99 to ten hours at 15%. State OvertimeEvent.hourly_rate for a worker who has them."
+        "text": "WHAT THE CALLER STATES. One body role (administration_*, entity_* or qualification_agid) in Employment.roles pays the administration or entity allowance; until one is stated a notice names them with their amounts, whatever the other roles. A visit of art. 23 (c246097, p. 32) is a MedicalVisitEvent: without hours it is a whole day, paid without the accessory pay. Salary differentials go in Employment.individual_elements with the codes differenziale_stipendiale and, for the conversion of 2022, differenziale_stipendiale_2022: only these two enter the hour of overtime, shifts, night and holiday work, and the half of the salary of a suspension; a short strike takes off every element. The codes retribuzione_di_posizione, indennita_posizione_organizzativa and indennita_specifiche_responsabilita stop in the first ten days of a sickness (c209278 art. 24(10)(a), p. 39)."
       }
     ]
   },
@@ -13373,7 +13520,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "da9652f9b848538f233a3efab0a5c8e74f8edf5ccf3e3dddf6f600804d12541b",
+    "source_hash": "eedc91022e74b12b00a299ae3a45015f44f7e6c4b8657cbec6f226dc32ba68ce",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -13675,11 +13822,7 @@
               "effective_from": "2018-02-12",
               "verification_status": "unverified"
             }
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "U_HOLIDAY_1",
@@ -13717,11 +13860,7 @@
               "effective_from": "2018-02-12",
               "verification_status": "unverified"
             }
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "U_NIGHT_HOLIDAY_2",
@@ -13759,11 +13898,7 @@
               "effective_from": "2018-02-12",
               "verification_status": "unverified"
             }
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "U_REST_DAY_3",
@@ -13801,11 +13936,7 @@
               "effective_from": "2018-02-12",
               "verification_status": "unverified"
             }
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "U_DAY_SHIFT_4",
@@ -13873,11 +14004,7 @@
               "effective_from": "2026-08-06",
               "verification_status": "unverified"
             }
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "U_NIGHT_SHIFT_5",
@@ -13945,11 +14072,7 @@
               "effective_from": "2026-08-06",
               "verification_status": "unverified"
             }
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "U_NIGHT_HOLIDAY_SHIFT_6",
@@ -14017,11 +14140,7 @@
               "effective_from": "2026-08-06",
               "verification_status": "unverified"
             }
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "ROTATING_HOLIDAY",
@@ -14117,11 +14236,7 @@
               "effective_from": "2026-08-06"
             },
             "transformation": "Day shift on a holiday other than a midweek public holiday."
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "MIDWEEK_HOLIDAY_DAY",
@@ -14217,11 +14332,7 @@
               "effective_from": "2026-08-06"
             },
             "transformation": "Day shift on a midweek public holiday."
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "MIDWEEK_HOLIDAY_NIGHT",
@@ -14317,11 +14428,7 @@
               "effective_from": "2026-08-06"
             },
             "transformation": "Night shift on a midweek public holiday; use 100% instead of 50%."
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         },
         {
           "code": "MIDWEEK_HOLIDAY_NIGHT_SHIFT",
@@ -14417,11 +14524,7 @@
               "effective_from": "2026-08-06"
             },
             "transformation": "Night shift on a midweek public holiday stated as holiday work; use 100% instead of 50%."
-          },
-          "individual_codes": [
-            "differenziale_stipendiale",
-            "differenziale_stipendiale_2022"
-          ]
+          }
         }
       ],
       "hourly_base_yearly_payments": 13,
@@ -14492,6 +14595,10 @@
       ],
       "individual_elements": {
         "in_hourly_base": "included",
+        "codes": [
+          "differenziale_stipendiale",
+          "differenziale_stipendiale_2022"
+        ],
         "provenance": {
           "status": "derived",
           "location": {
@@ -14507,7 +14614,7 @@
             "section": "Art. 29(2)(a)",
             "quote": "retribuzione base mensile: è costituita dal valore economico mensile dello stipendio\ntabellare e dei differenziali stipendiali in godimento"
           },
-          "transformation": "The salary differentials the caller states as individual elements enter the hour of overtime and of unpaid hours. Shift, night and holiday supplements name the two codes of a differential and take no other element. Overtime cannot name codes: individual seniority pay and personal or position allowances (lett. b) would enter too, so the caller states the hourly rate of a worker who has them.",
+          "transformation": "The base of the overtime (CCNL 12 February 2018 art. 25) and of the shift, night and holiday supplements is closed: the tabellare and the differenziali. RIA, personal allowances (lett. b) and position allowances stay out of it; they are in the hour of a short strike, whose clause names lett. b) (CCNL 2018 art. 81(1), p. 93), in an unpaid absence and in the supplementary hours. Declared reading: the four hours of a fine are of the same base, the lower and so the one more favourable to the worker.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -14702,6 +14809,7 @@
         {
           "reason": "strike",
           "hourly_base": true,
+          "individual_pay": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -14992,6 +15100,35 @@
             "verification_status": "unverified"
           }
         }
+      },
+      "prior_year_allowance": {
+        "divisor": "312",
+        "minimum": "5",
+        "valid_from": "2027-01-01",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-centrali-2025-2027",
+              "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+              "published_on": "2026-08-06",
+              "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+            },
+            "page": "29",
+            "section": "Art. 21(1-bis)",
+            "quote": "calcolata come segue: indennità di turno percepite\nnell’anno solare diviso per 12 e diviso per 26."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2027-01-01"
+          },
+          "transformation": "12 x 26 = 312. 'corrisposta solo nel caso in cui il valore calcolato ai sensi del periodo precedente risulti almeno pari ad euro 5,00'. The total holds the shift allowances of art. 28 alone, received in the calendar year before the leave. In force on 1 January 2027 (c. 16, PDF p. 31). Paid for each day of ferie taken, out of the TFR as the allowances it is measured on."
+        }
       }
     },
     "sickness_rules": {
@@ -15046,7 +15183,39 @@
             "transformation": "State medically certified qualifying treatment and adverse-effect dates in excluded_comporto_days. These days do not consume ordinary sickness limits and pay in full. Earlier text: c209278 art. 25."
           }
         },
-        "medical_visit_hours_per_day": "6"
+        "medical_visit_hours_per_day": "6",
+        "fixed_term_paid_period": {
+          "reference_days": 540,
+          "minimum_days": 30,
+          "maximum_days": 540,
+          "full_under_months": 2,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-centrali-2025-2027",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+                "published_on": "2026-08-06",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+              },
+              "page": "44",
+              "section": "Art. 30(1)(b1)-(b4)",
+              "quote": "In ogni caso, nei primi due mesi di\nassenza è corrisposto il trattamento economico in misura intera;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2026-08-07"
+            },
+            "transformation": "The paid days are those worked in the twelve months before the illness, thirty at least (D.L. 463/1983 art. 5), within the eighteen months of art. 24(1) of the CCNL of 27 January 2025 and not the 180 days of the law. Bands of 9, 3 and 6 months in proportion to the paid days (b3); the first two months whole; the job is kept for the length of the contract, within the same eighteen months (b1), and nothing is paid after it (b4). Same wording as the local authorities agreement."
+          },
+          "initial_full_pay_floor": true,
+          "term_caps_protection": true
+        }
       },
       "provenance": {
         "status": "derived",
@@ -15826,6 +15995,35 @@
     "criminal_suspension": {
       "table_share": "0.50",
       "seniority_whole": true,
+      "table_elements": {
+        "codes": [
+          "differenziale_stipendiale",
+          "differenziale_stipendiale_2022"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-c151362",
+              "title": "CCNL Comparto Funzioni Centrali 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151362",
+              "sha256": "806854389059cd9e14cc7782c4079daf7813f203b7d09f2a0d6379bd4446ee24",
+              "published_on": "2022-05-09"
+            },
+            "page": "60, 62",
+            "section": "Arts. 44(1)(a) and 48(1)",
+            "quote": "- differenziale stipendiale, secondo la nuova disciplina di cui agli artt. 14 (Progressione\neconomica all’interno dell’area) e 52 (Trattamento economico nell’ambito del nuovo\nsistema di classificazione professionale) a cui si applicano i medesimi effetti previsti\nall’art. 48 (Effetti dei nuovi stipendi);"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "The stipendio holds the differenziali, with the effects of art. 48, and art. 48(1) names the indemnity of the suspension of art. 64(7) of the CCNL of 12 February 2018 among them."
+        }
+      },
       "provenance": {
         "status": "derived",
         "location": {
@@ -16420,5 +16618,30 @@
     "readiness": "draft",
     "owner": "maintainer",
     "review_due": "2027-12-31"
-  }
+  },
+  "reinstatement_backpay": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "cnel-c84769",
+        "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+        "kind": "amministrazione",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+        "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+        "published_on": "2018-02-12"
+      },
+      "page": "80",
+      "section": "Art. 65(4)",
+      "quote": "Il\ndipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel\nperiodo di licenziamento, tenendo conto anche dell’eventuale periodo di sospensione\nantecedente escluse le indennità comunque legate alla presenza in servizio ovvero\nalla prestazione di lavoro straordinario."
+    },
+    "extraction": {
+      "method": "ai",
+      "model": "claude-opus-5-6",
+      "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+      "verification_status": "unverified",
+      "effective_from": "2018-02-13"
+    },
+    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the administration or entity allowance and the bilingual allowance of the roles held, and the individual elements stated, less what was already paid (already_paid). None of them is measured on the presence: they are monthly and fixed. Art. 64(8) (PDF p. 79) settles a suspension ended by an acquittal in the same way, less the indemnity of c. 7. The thirteenth of the restored months is not priced: state it as arrears."
+  },
+  "reinstatement_individual_pay": true
 }

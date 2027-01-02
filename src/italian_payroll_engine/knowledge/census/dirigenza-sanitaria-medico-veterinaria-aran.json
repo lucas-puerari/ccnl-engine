@@ -347,11 +347,13 @@
         "section": "Art. 51 c. 7"
       },
       "discriminant": "criminal_alimentary",
-      "rule": "No executable bundle field for Art. 51 c. 7 (disciplinary_suspension_criminal_alimentary); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#/work_rules/criminal_suspension",
       "calculation": "src/italian_payroll_engine: disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Define the suspended worker’s alimentary payment from half the specified salary base plus the components expressly retained."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[physician]"
+      ],
+      "remediation": "2019-2021 art. 51 c. 7, p. 86: half of the tabellare, 1,923.30 a month in 2026, and the whole RIA (AbsenceEvent.ria_monthly); position, specificity and exclusivity pay are not due."
     },
     {
       "id": "disciplinary_suspension_no_pay",
@@ -1899,9 +1901,14 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[False-dirigenza-sanitaria-medico-veterinaria-aran]",
-        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[True-dirigenza-sanitaria-medico-veterinaria-aran]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[True-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_a_suspended_march_costs_half_a_rateo[physician]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_parental_leave_cuts_no_rateo[dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[100-None-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[300-0.9-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[450-0.5-dirigenza-sanitaria-medico-veterinaria-aran]"
       ],
-      "remediation": "Use actual service days at exit and exclude the one unpaid day, reducing the fraction from 31/365 to 30/365."
+      "remediation": "Use actual service days at exit and exclude the one unpaid day, reducing the fraction from 31/365 to 30/365. A period of reduced pay cuts the rateo as the pay (c. 6), parental leave does not; DECLARED READING: the criminal suspension reduces it and does not cancel it."
     },
     {
       "id": "thirteenth_month_ordinary",

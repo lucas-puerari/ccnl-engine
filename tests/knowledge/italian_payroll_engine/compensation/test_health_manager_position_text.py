@@ -25,6 +25,7 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _MEDICAL = "dirigenza-sanitaria-medico-veterinaria-aran"
 _HEALTH = "dirigenza-sanitaria-area-sanita-aran"
@@ -373,3 +374,36 @@ def test_substitution_of_the_head_of_a_structure(
     level = load_ccnl(agreement).level_by_code("DIRIGENTE")
     (rate,) = (a.monthly for a in level.fixed_allowances if a.code == code)
     assert rate.value_at(date(2024, 1, 31)) == Decimal(before)
+
+
+@pytest.mark.parametrize(
+    "agreement",
+    [
+        pytest.param(name, marks=pytest.mark.census(name))
+        for name in (_MEDICAL, _HEALTH)
+    ],
+)
+@pytest.mark.parametrize(
+    ("roles", "missing"),
+    [
+        ({"ufficiale_polizia_giudiziaria"}, True),
+        ({"ufficiale_polizia_giudiziaria", "incarico_professionale"}, False),
+        ({"rapporto_non_esclusivo", "incarico_ss"}, False),
+    ],
+    ids=["no-post", "post", "non-exclusive-post"],
+)
+def test_a_manager_without_a_post_is_pointed_out(
+    agreement: str, roles: set[str], *, missing: bool
+) -> None:
+    """2019-2021 art. 22 c. 2, p. 35: every manager is given a post after probation.
+
+    "A tutti i dirigenti, anche neo-assunti, dopo il periodo di prova, deve essere
+    conferito un incarico dirigenziale." Roles that name none leave 522.92 or more
+    a month out: the run says so and is not stopped.
+    """
+    result = commercio_run(
+        ccnl_id=agreement, level_code="DIRIGENTE", roles=frozenset(roles)
+    )
+    found = [i for i in result.issues if "incarico_professionale" in i.message]
+    assert bool(found) is missing
+    assert not any(i.blocks for i in found)

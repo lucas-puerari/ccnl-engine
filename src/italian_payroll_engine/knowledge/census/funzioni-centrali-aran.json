@@ -387,11 +387,17 @@
         "section": "Art. 21(1-bis)"
       },
       "discriminant": "shift_allowance",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/prior_year_allowance: art. 21(1-bis), PDF p. 29, from 1 January 2027: over 12 and over 26, from EUR 5.00 a day",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. c246097 art. 21(1-bis), p. 29, from 2027: shift allowances of the year before / 12 / 26 for each leave day, nothing under 5.00 a day. It needs the shift allowances of the past year and a rule for the leave day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_leave_allowance_text.py::test_each_day_of_ferie_carries_a_share[exactly-five-euro]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_leave_allowance_text.py::test_each_day_of_ferie_carries_a_share[five-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_leave_allowance_text.py::test_each_day_of_ferie_carries_a_share[one-cent-less]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_leave_allowance_text.py::test_each_day_of_ferie_carries_a_share[one-day]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_leave_allowance_text.py::test_the_clause_starts_in_2027_and_asks_for_the_total"
+      ],
+      "remediation": "State PeriodFacts.prior_year_work_allowances, the gross shift allowances of art. 28 received in the calendar year before, zero for none. Unstated, a run with ferie pays no share and gives the notice prior_year_work_allowances_unknown."
     },
     {
       "id": "annual_leave_six_day",
@@ -799,11 +805,14 @@
         "section": "Art. 64(8)"
       },
       "discriminant": "acquittal_backpay",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/reinstatement_backpay",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. c84769 art. 64(8), p. 79: the difference between the pay due and the indemnity received. Same limit as the reinstatement back pay: allowances chosen by a role and individual elements are left out."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_ministries[after-indemnity]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_ministries[personal]"
+      ],
+      "remediation": "c84769 art. 64(8), p. 79: the same event, with the indemnity received as already_paid: 2,696.60 - 1,114.00 = 1,582.60 a month for a Funzionario of the Revenue Agency."
     },
     {
       "id": "disciplinary_deduction_criminal_half_pay",
@@ -818,9 +827,11 @@
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_custodial_suspension_replaces_pay_with_half_tabellare_and_benefits"
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_custodial_suspension_replaces_pay_with_half_tabellare_and_benefits",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[ministries-differential]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[ministries-position]"
       ],
-      "remediation": "Pay half the table salary and add full acquired RIA and any stated family benefit."
+      "remediation": "Pay half of the tabellare and of the differentials (c151362 arts. 44 and 48, pp. 60 and 62), codes differenziale_stipendiale and differenziale_stipendiale_2022, and add the full RIA and any stated family benefit. Position pay and the administration allowance are not due."
     },
     {
       "id": "disciplinary_deduction_criminal_suspension",
@@ -882,11 +893,14 @@
         "section": "Art. 65(4)"
       },
       "discriminant": "reinstatement_backpay",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/reinstatement_backpay",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. c84769 art. 65(4), p. 80: \"tutti gli assegni\" of the dismissal period, without presence pay. The back pay rule leaves out allowances chosen by a role and individual elements, so it would miss the administration allowance and the differentials: 468.61 a month for a Funzionario of the Revenue Agency."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_ministries[personal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_ministries[whole]"
+      ],
+      "remediation": "State ReinstatementBackpayEvent: each month is restored with the administration, entity or bilingual allowance of the roles held and the individual elements, without shifts and overtime. The thirteenth of the restored months is not priced: state it as ArrearsEvent."
     },
     {
       "id": "disciplinary_deduction_suspension_six_months",
@@ -1972,14 +1986,17 @@
       "discriminant": "monthly_definition",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/individual_elements",
       "calculation": "salary_base",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_differential_enters_the_overtime_and_shift_hour",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_fine_cap_counts_the_differential",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-funzionari]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-funzionari]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-funzionari]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_overtime_hour_takes_the_differentials_alone[differential]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_overtime_hour_takes_the_differentials_alone[position]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_overtime_hour_takes_the_differentials_alone[ria]"
       ],
-      "remediation": "Partly computed: the differentials enter the hour of overtime, shifts and the fine cap. Still open: overtime also counts individual seniority pay, personal and position allowances, which c209278 art. 29(2)(a), p. 46, leaves out. The overtime bands need the list of codes the supplement bands have; until then the caller states the hourly rate."
+      "remediation": "The hour of overtime, shifts, night and holiday work and the fine cap hold the tabellare and the elements differenziale_stipendiale and differenziale_stipendiale_2022 alone (c209278 art. 29(2)(a), p. 46)."
     },
     {
       "id": "salary_base_monthly_individual",
@@ -1996,9 +2013,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[month-ria]",
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-ria]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_shift_hour_takes_the_differentials_alone[ria]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_shift_hour_takes_the_differentials_alone[ria]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_short_strike_takes_off_the_individual_pay[ria]"
       ],
-      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. Shifts leave it out of the hour; overtime counts it, against c209278 art. 29(2)(a), p. 46 (see salary_base_monthly_definition)."
+      "remediation": "The caller states the acquired individual seniority pay (RIA) as a continuing element paid thirteen times. It is out of the hour of overtime and shifts, and in that of a short strike (c84769 art. 81(1), p. 93)."
     },
     {
       "id": "salary_differential_area",
@@ -2303,11 +2321,20 @@
         "section": "Art. 30(1)(b)"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation/fixed_term_paid_period",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow scaled tiers with an unconditional full first two months within the paid period; the current short-certificate rule does not do that."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_bands_follow_the_days_worked[first-two-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_bands_follow_the_days_worked[from-the-fourth-of-july]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_bands_follow_the_days_worked[half]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_bands_follow_the_days_worked[past-the-days-worked]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_ministries_bands_follow_the_days_worked[whole]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[ordinary-ministries]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[service-ministries]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[therapy-ministries]"
+      ],
+      "remediation": "State the days worked in the twelve months before the illness: they set the paid period, never above eighteen months. The bands are in proportion to it, the first two months are whole and nothing is paid after the term. Therapies (c246097 art. 27, p. 38) and causes of service (c84769 art. 39, p. 45) are paid whole."
     },
     {
       "id": "sickness_life_saving",
@@ -2442,9 +2469,11 @@
       "calculation": "strike_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[strike-of-two-hours]"
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_centrali_absence_text.py::test_an_unpaid_absence_and_a_strike[strike-of-two-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_short_strike_takes_off_the_individual_pay[differenziale_stipendiale]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_short_strike_takes_off_the_individual_pay[ria]"
       ],
-      "remediation": "Recheck CCNL 12.2.2018 art. 81 c. 1 (PDF p. 93). The caller states at least one hour."
+      "remediation": "Recheck CCNL 12.2.2018 art. 81 c. 1 (PDF p. 93): the hour holds every individual element. The caller states at least one hour."
     },
     {
       "id": "study_leave_hours_150",
@@ -2704,6 +2733,28 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_ministries_individual_pay_text.py::test_individual_pay_is_paid_thirteen_times[thirteenth-position]"
       ],
       "remediation": "c151362 arts. 16(6), p. 24, and 45(3), p. 61: the administration sets 11,000 to 29,000 a year, thirteenth included; the caller states a thirteenth of it as retribuzione_di_posizione."
+    },
+    {
+      "id": "thirteenth_month_reduced_pay",
+      "institute": "thirteenth_month",
+      "variant": "reduced_pay",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 72(6) and (8)"
+      },
+      "discriminant": "reduced_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/thirteenth_reduced_pay",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_a_disciplinary_dismissal_takes_the_ratei_of_local_staff_alone[ministries]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_a_suspended_march_costs_half_a_rateo[ministries]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_parental_leave_cuts_no_rateo[funzioni-centrali-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[100-None-funzioni-centrali-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[300-0.9-funzioni-centrali-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[450-0.5-funzioni-centrali-aran]"
+      ],
+      "remediation": "c84769, p. 87: the rateo of a period of reduced pay is cut as the pay, none is due for a period without pay. Parental leave keeps it whole (D.Lgs. 151/2001 art. 34 c. 5; c246097 joint declaration 2, p. 37). DECLARED READING: the criminal suspension, paid by an indemnity, reduces it. No clause takes it away after a dismissal for discipline."
     },
     {
       "id": "thirteenth_month_salary_increase",

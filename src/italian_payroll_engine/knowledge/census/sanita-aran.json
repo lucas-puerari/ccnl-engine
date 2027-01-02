@@ -268,11 +268,17 @@
         "section": "Art. 69 c. 4"
       },
       "discriminant": "criminal_reinstatement",
-      "rule": "ccnl/sanita-aran:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#/reinstatement_backpay",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reconstruct the normal pay over the reinstated period without presence or overtime supplements."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[after-indemnity]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[judicial-police]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[nurse]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[personal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_public_reinstatement_text.py::test_public_health[radiological-risk]"
+      ],
+      "remediation": "PDF p. 83: state ReinstatementBackpayEvent with what was paid in the suspension (already_paid). Each month is restored with the allowances of the roles held, the differenziali and the RIA; shifts, overtime and the radiological risk allowance are left out. DECLARED READING: the judicial police allowance, fixed and annual, is restored. The thirteenth of the restored months is not priced: state it as ArrearsEvent."
     },
     {
       "id": "base_salary_criminal_suspension",
@@ -287,11 +293,13 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[health-area]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[health-research]",
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_criminal_suspension_text.py::test_criminal_suspension_preserves_half_tabular_ria_and_family_allowance[full-month]",
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_criminal_suspension_text.py::test_criminal_suspension_preserves_half_tabular_ria_and_family_allowance[two-payable-days]",
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_criminal_suspension_text.py::test_suspension_reduces_march_rateo_without_cancelling_it"
       ],
-      "remediation": "PDF p. 81: retain half the tabular plus actual RIA, not DEP; use 26 for certified payable days in a partial month and state any family award separately."
+      "remediation": "PDF p. 82: half of the tabellare and the whole RIA. The differenziali (dep) are left out in the ordinary areas and counted for COLLABORATORE_RICERCA_SANITARIA, whose CCNL calls them increases of the tabellare (art. 4 c. 1, p. 7). Use 26 for certified payable days in a partial month and state any family award separately."
     },
     {
       "id": "base_salary_daily_divisor",
@@ -2339,12 +2347,15 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[ordinary-public-health]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[service-public-health]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_sickness_text.py::test_therapy_and_service_cause_keep_the_whole_pay[therapy-public-health]",
         "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[scaled-bands]",
         "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[term-end]",
         "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[two-months]",
         "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_the_seventh_month_of_a_long_fixed_term_is_paid"
       ],
-      "remediation": "PDF p. 74: scale all three tiers by contract length, pay short eligible periods in full and stop no later than contract expiry. DECLARED READING: the paid days are those worked in the twelve months before, within the 18 months of Art. 40, with no limit of 180."
+      "remediation": "PDF p. 74: scale all three tiers by contract length, pay short eligible periods in full and stop no later than contract expiry. DECLARED READING: the paid days are those worked in the twelve months before, within the 18 months of Art. 40, with no limit of 180. A therapy of Art. 41 (p. 61) and a cause of service of Art. 42 (p. 62) are paid whole as for the permanent staff."
     },
     {
       "id": "sickness_lifesaving_therapy",
@@ -2751,11 +2762,16 @@
         "section": "Art. 44 c. 2"
       },
       "discriminant": "parental_leave_kept_whole",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#parameters.thirteenth_reduced_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#/parameters/thirteenth_reduced_pay",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF pp. 64 and 88 (Art. 60 c. 6): no day of parental leave reduces the thirteenth. Today the reduced-pay rule cuts the days after the first thirty: 36.24 for a month at 80% and 126.83 for one at 30%, on a thirteenth of 2,174.27. Set thirteenth_reduced_pay.preserve_parental, a field of the public rules not yet on main."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_parental_leave_cuts_no_rateo[sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[100-None-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[300-0.9-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[450-0.5-sanita-aran]"
+      ],
+      "remediation": "PDF pp. 64 and 88 (Art. 60 c. 6): no day of parental leave reduces the thirteenth; before, a month at 80% cost 36.24 and one at 30% 126.83 on 2,174.27. Sickness at 90% or 50% and the criminal suspension reduce the rateo as the pay."
     },
     {
       "id": "thirteenth_month_pensioned_renewal_arrears",

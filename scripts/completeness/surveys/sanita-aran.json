@@ -1605,7 +1605,7 @@
       "variant": "criminal_suspension",
       "clause": "Art. 68 c. 7",
       "text": 3,
-      "page": 81,
+      "page": 82,
       "quote": "pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti.",
       "requirement_ids": [
         "base_salary_criminal_suspension"
@@ -1627,7 +1627,7 @@
       "variant": "criminal_reinstatement",
       "clause": "Art. 69 c. 4",
       "text": 3,
-      "page": 82,
+      "page": 83,
       "quote": "Il dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
       "requirement_ids": [
         "base_salary_criminal_reinstatement"

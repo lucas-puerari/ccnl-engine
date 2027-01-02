@@ -239,6 +239,25 @@
       "remediation": "D.P.R. 737/1981 art. 4: five thirtieths of the monthly stipend and of the other fixed and continuing allowances, the pensionable allowance included (agente 2026: 2,419.05 x 5/30 = 403.18), not the general cap of four hours."
     },
     {
+      "id": "disciplinary_suspension_criminal_alimentary",
+      "institute": "disciplinary_suspension",
+      "variant": "criminal_alimentary",
+      "source": {
+        "document_id": "dpr-3-1957-art82",
+        "section": "D.P.R. 3/1957 art. 82"
+      },
+      "discriminant": "criminal_alimentary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#/work_rules/criminal_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_half_of_the_stipend_and_of_the_pensionable_allowance[agente]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_half_of_the_stipend_and_of_the_pensionable_allowance[with-family-allowance]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_half_of_the_stipend_and_of_the_pensionable_allowance[without-the-functional-one]"
+      ],
+      "remediation": "Half of the stipend and of the pensionable allowance (L. 34/1984 art. 3), 1,209.53 for an agente in 2026. DECLARED READING: the text says 'non superiore alla metà', the whole half is paid, as art. 6 of D.P.R. 737/1981 fixes for the disciplinary suspension. State family allowances as BonusEvent and ria_monthly zero."
+    },
+    {
       "id": "extraordinary_leave_attendance",
       "institute": "extraordinary_leave",
       "variant": "attendance",
@@ -1183,6 +1202,24 @@
       "remediation": "Exact collected CCNL-specific case: 4 territory-control night shifts at €10 each. Other ranks/conditions require separate coverage."
     },
     {
+      "id": "thirteenth_month_disciplinary_exit",
+      "institute": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "source": {
+        "document_id": "dlcps-263-1946-art7",
+        "section": "D.Lgs.C.P.S. 263/1946 art. 7"
+      },
+      "discriminant": "disciplinary_exit",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#/parameters/thirteenth_disciplinary_exit",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_dismissal_for_discipline_takes_the_ratei[no]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_dismissal_for_discipline_takes_the_ratei[yes]"
+      ],
+      "remediation": "State EmploymentPeriod.disciplinary_dismissal: an agente who leaves on 31 March 2026 has 604.76 of thirteenth, nothing after a dismissal for discipline."
+    },
+    {
       "id": "thirteenth_month_general",
       "institute": "thirteenth_month",
       "variant": "general",
@@ -1198,6 +1235,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_thirteenth_month_holds_the_pensionable_allowance"
       ],
       "remediation": "D.P.R. 226/2026 art. 3 c. 1 (p. 30) and D.P.R. 53/2025 art. 3 c. 1 (p. 46): the stipend in the thirteenth, with the pensionable allowance (L. 34/1984 art. 3) and the functional seniority allowance. The other allowances of the decrees are not in it."
+    },
+    {
+      "id": "thirteenth_month_reduced_pay",
+      "institute": "thirteenth_month",
+      "variant": "reduced_pay",
+      "source": {
+        "document_id": "dlcps-263-1946-art7",
+        "section": "D.Lgs.C.P.S. 263/1946 art. 7"
+      },
+      "discriminant": "reduced_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#/parameters/thirteenth_reduced_pay",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_suspension_text.py::test_a_month_at_half_pay_costs_half_a_rateo"
+      ],
+      "remediation": "The rateo of a period of reduced pay is cut as the pay: 100.79 for a month at half pay of an agente. Parental leave keeps it whole (D.Lgs. 151/2001 art. 34 c. 5). DECLARED READING: the suspension paid by the assegno alimentare reduces it and does not cancel it."
     },
     {
       "id": "violence_leave_general_2022",

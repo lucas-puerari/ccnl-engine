@@ -1018,9 +1018,12 @@
       "calculation": "position_pay",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_a_manager_without_a_post_is_pointed_out[no-post-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_a_manager_without_a_post_is_pointed_out[non-exclusive-post-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_a_manager_without_a_post_is_pointed_out[post-dirigenza-sanitaria-area-sanita-aran]",
         "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_no_position_or_guarantee_without_appointment"
       ],
-      "remediation": "Do not submit an appointment role until the appointment is signed; neither fixed position nor the guarantee is due without it."
+      "remediation": "Do not submit an appointment role until the appointment is signed; neither fixed position nor the guarantee is due without it. Roles that name no post give a notice that does not stop the run: every manager is given one after probation (art. 22 c. 2, p. 35)."
     },
     {
       "id": "precautionary_suspension_criminal_half_base",
@@ -1031,11 +1034,13 @@
         "section": "Art. 51(7)"
       },
       "discriminant": "criminal_half_base",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:precautionary_suspension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#/work_rules/criminal_suspension",
       "calculation": "precautionary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep the half-pay criminal precautionary entitlement distinct from unpaid disciplinary suspension and from any later restoration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_suspended_salary_text.py::test_the_salary_is_halved_and_the_ria_is_whole[health-manager]"
+      ],
+      "remediation": "2019-2021 art. 51 c. 7, p. 86: half of the tabellare, 1,923.30 a month in 2026, and the whole RIA (AbsenceEvent.ria_monthly); position, specificity and exclusivity pay are not due."
     },
     {
       "id": "precautionary_suspension_disciplinary_full_pay",
@@ -1555,9 +1560,14 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[False-dirigenza-sanitaria-area-sanita-aran]",
-        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[True-dirigenza-sanitaria-area-sanita-aran]"
+        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[True-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_a_suspended_march_costs_half_a_rateo[health-manager]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_parental_leave_cuts_no_rateo[dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[100-None-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[300-0.9-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_public_reduced_thirteenth_text.py::test_the_rateo_of_a_sick_day_follows_its_pay[450-0.5-dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Exclude one certified unpaid calendar day from the March thirteenth accrual, leaving thirty 365ths."
+      "remediation": "Exclude one certified unpaid calendar day from the March thirteenth accrual, leaving thirty 365ths. A period of reduced pay cuts the rateo as the pay (c. 6), parental leave does not; DECLARED READING: the criminal suspension reduces it and does not cancel it."
     },
     {
       "id": "travel_reimbursement_advance",

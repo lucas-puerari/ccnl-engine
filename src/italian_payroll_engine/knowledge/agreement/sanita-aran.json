@@ -216,6 +216,7 @@
     ],
     "thirteenth_reduced_pay": {
       "enabled": true,
+      "preserve_parental": true,
       "provenance": {
         "status": "derived",
         "location": {
@@ -231,7 +232,7 @@
           "section": "Art. 60 c. 6",
           "quote": "è ridotto nella stessa proporzione della riduzione del trattamento economico"
         },
-        "transformation": "Apply the reduced-pay rate to the accrual of its period, not to the full annual thirteenth. For a named criminal suspension paid as an indemnity, retain a reduced rateo instead of treating it as total loss of pay under c. 5. The ordinary half rate preserves EUR 90.59 in a suspended month on a EUR 2,174.27 thirteenth. State previously lost monthly ratei for periods or individual shares not reconstructed in the paying run.",
+        "transformation": "Apply the reduced-pay rate to the accrual of its period, not to the full annual thirteenth. For a named criminal suspension paid as an indemnity, retain a reduced rateo instead of treating it as total loss of pay under c. 5. The ordinary half rate preserves EUR 90.59 in a suspended month on a EUR 2,174.27 thirteenth. State previously lost monthly ratei for periods or individual shares not reconstructed in the paying run. No day of parental leave reduces the thirteenth: art. 44 c. 2 (PDF p. 64) says so of all its periods, and c. 6 leaves the law untouched (D.Lgs. 151/2001 art. 34 c. 5).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -366,8 +367,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -385,11 +387,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -407,8 +406,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -426,11 +426,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "The table sets one amount for the whole area and names no profile. DECLARED READING, the one more favourable to the worker: 'ove attribuita' (art. 99 c. 3 lett. c, p. 141) and 'ove spettante' (art. 92 c. 1, p. 136) mean the areas of the table, against those it leaves out, not some workers of an area. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -449,8 +446,9 @@
           },
           "role": "coadiutore_amministrativo",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -468,11 +466,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "402.83 a year over 12, for the role coadiutore_amministrativo; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -491,8 +486,9 @@
           },
           "role": "operatore_tecnico",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -510,11 +506,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "402.83 a year over 12, for the role operatore_tecnico; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -533,8 +526,9 @@
           },
           "role": "operatore_tecnico_addetto_assistenza",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -552,11 +546,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "402.83 a year over 12, for the role operatore_tecnico_addetto_assistenza; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -575,8 +566,9 @@
           },
           "role": "ausiliario_specializzato",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -594,11 +586,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "278.89 a year over 12, for the role ausiliario_specializzato; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -663,9 +652,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -683,11 +673,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -710,6 +697,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
@@ -801,6 +789,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
@@ -894,6 +883,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -988,6 +978,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -1166,6 +1157,7 @@
           "role": "reorganization_without_assignment",
           "uncommon_role": true,
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "monthly": {
             "periods": [
               {
@@ -1253,6 +1245,7 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1302,6 +1295,7 @@
           },
           "role": "puericultrice",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1432,6 +1426,7 @@
           },
           "role": "oss",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1565,6 +1560,7 @@
           },
           "role": "massaggiatore",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1616,8 +1612,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -1635,11 +1632,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -1657,8 +1651,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1676,11 +1671,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "The table sets one amount for the whole area and names no profile. DECLARED READING, the one more favourable to the worker: 'ove attribuita' (art. 99 c. 3 lett. c, p. 141) and 'ove spettante' (art. 92 c. 1, p. 136) mean the areas of the table, against those it leaves out, not some workers of an area. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -1699,8 +1691,9 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1718,11 +1711,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "764.36 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -1741,8 +1731,9 @@
           },
           "role": "puericultrice",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1760,11 +1751,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "640.41 a year over 12, for the role puericultrice; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -1783,8 +1771,9 @@
           },
           "role": "massaggiatore",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1802,11 +1791,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "516.46 a year over 12, for the role massaggiatore; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -1824,7 +1810,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1842,16 +1828,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "700 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_base",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -1866,7 +1850,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1884,16 +1868,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1500 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_medio",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -1908,7 +1890,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -1926,16 +1908,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "2000 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_elevato",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_RISCHIO_RADIOLOGICO",
@@ -1997,9 +1977,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -2017,11 +1998,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -2044,6 +2022,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
@@ -2135,6 +2114,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
@@ -2228,6 +2208,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -2322,6 +2303,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -2500,6 +2482,7 @@
           "role": "reorganization_without_assignment",
           "uncommon_role": true,
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "monthly": {
             "periods": [
               {
@@ -2587,6 +2570,7 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2636,6 +2620,7 @@
           },
           "role": "puericultrice",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2766,6 +2751,7 @@
           },
           "role": "oss_senior",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2899,6 +2885,7 @@
           },
           "role": "massaggiatore_senior",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3032,6 +3019,7 @@
           },
           "role": "assistente_infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3083,8 +3071,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -3102,11 +3091,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -3124,8 +3110,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3143,11 +3130,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "The table sets one amount for the whole area and names no profile. DECLARED READING, the one more favourable to the worker: 'ove attribuita' (art. 99 c. 3 lett. c, p. 141) and 'ove spettante' (art. 92 c. 1, p. 136) mean the areas of the table, against those it leaves out, not some workers of an area. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -3166,8 +3150,9 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3185,11 +3170,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "764.36 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -3208,8 +3190,9 @@
           },
           "role": "puericultrice",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3227,11 +3210,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "640.41 a year over 12, for the role puericultrice; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -3250,8 +3230,9 @@
           },
           "role": "massaggiatore_senior",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3269,11 +3250,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "516.46 a year over 12, for the role massaggiatore_senior; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -3292,8 +3270,9 @@
           },
           "role": "operatore_tecnico_coordinatore",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3311,11 +3290,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "483.40 a year over 12, for the role operatore_tecnico_coordinatore; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -3333,7 +3309,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3351,16 +3327,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "930 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_base",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -3375,7 +3349,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3393,16 +3367,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1800 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_medio",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -3417,7 +3389,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3435,16 +3407,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "3000 a year over 13 payments. Art. 33 c. 3 (p. 53) pays it 'nei valori annui lordi da corrispondersi per tredici mensilità'; the CCNL 27.10.2025 keeps these assignments (art. 22 c. 2, p. 30) and does not replace the values. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_elevato",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_RISCHIO_RADIOLOGICO",
@@ -3506,9 +3476,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -3526,11 +3497,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -3553,6 +3521,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
@@ -3644,6 +3613,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
@@ -3737,6 +3707,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -3831,6 +3802,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -4027,6 +3999,7 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4157,6 +4130,7 @@
           },
           "role": "professionista_tutela_malato",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4290,6 +4264,7 @@
           },
           "role": "tecnico_radiologia",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4423,6 +4398,7 @@
           },
           "role": "assistente_sanitario",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4556,6 +4532,7 @@
           },
           "role": "fisioterapista",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4689,6 +4666,7 @@
           },
           "role": "ostetrica",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4740,8 +4718,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -4759,11 +4738,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -4785,7 +4761,7 @@
             "incarico_elevato"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2022-2024-aran",
@@ -4803,15 +4779,13 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1000 a year over 13 payments. Due to every worker of the area without a medium or high assignment, with no selection: art. 22 c. 1 lett. a (p. 30) 'per il personale neoassunto [...] e per il personale non destinatario di un incarico di media o elevata complessità, è attribuito un incarico di funzione professionale di complessità base'. From 1 January 2023 at the same amount: arts. 31 c. 1 lett. a, 32 c. 8 and 38 c. 2 CCNL 2.11.2022 (pp. 48, 52, 57), which end the older assignments that day. It takes the place of the former qualification allowance of category D, which Tabella K no longer gives to this area; the indennità professionale specifica stays beside it, both listed in art. 92 c. 1 (p. 136). The company agreement may raise it by up to 50%: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -4826,7 +4800,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2022-2024-aran",
@@ -4844,16 +4818,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "4000 a year over 13 payments. The fixed part (parte fissa); the variable part, up to 9,500 a year in all, is set by each Azienda: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_medio",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_FUNZIONE",
@@ -4868,7 +4840,7 @@
             ]
           },
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2022-2024-aran",
@@ -4886,16 +4858,14 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "9501 a year over 13 payments. The fixed part (parte fissa); the variable part, up to 13,500 a year in all, is set by each Azienda: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
           "role": "incarico_elevato",
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_PROFESSIONALE_SPECIFICA",
@@ -4911,8 +4881,9 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -4930,11 +4901,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -4953,8 +4921,9 @@
           },
           "role": "ostetrica",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -4972,11 +4941,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role ostetrica; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -4995,8 +4961,9 @@
           },
           "role": "assistente_sanitario",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5014,11 +4981,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role assistente_sanitario; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -5037,8 +5001,9 @@
           },
           "role": "tecnico_radiologia",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5056,11 +5021,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1239.50 a year over 12, for the role tecnico_radiologia; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           }
@@ -5128,9 +5090,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5148,11 +5111,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -5177,6 +5137,7 @@
           ],
           "uncommon_role": true,
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5219,6 +5180,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
@@ -5310,6 +5272,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
@@ -5403,6 +5366,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -5497,6 +5461,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -5692,8 +5657,9 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "rgs-sanita-ivc-2025",
@@ -5711,11 +5677,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
             },
             "transformation": "Owed before any 2025-2027 renewal. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date; CCNL 27.10.2025 art. 2 c. 6 (p. 7): 'continua ad essere corrisposta'. The table is already on the salaries of 1 January 2024 (Tabella 2a) from April 2025. Thirteen payments, as art. 61 c. 1 (p. 89) says of the advance of 2023: 'per tredici mensilità'. The definitive renewal absorbs it."
           }
@@ -5736,7 +5699,7 @@
             "senza_incarico_di_posizione"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5754,15 +5717,13 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "10000 a year over 13 payments. Due to the whole area: art. 27 c. 1 (p. 40) 'L’incarico di posizione è conferito a tutto il personale [...] inquadrato nell’area del personale ad elevata qualificazione', and cc. 7, 10 and 11 (pp. 41-42) keep the fixed part after a negative review, a revocation or a reorganisation. C. 6 gives it to the newly hired 'dopo il superamento del periodo di prova': the role senza_incarico_di_posizione leaves it out until then. It absorbs the overtime (c. 9), the coordination allowance and that of art. 86 c. 5 CCNL 21.5.2018 (c. 7), not the indennità professionale specifica (art. 93 c. 1, p. 137). The variable part, up to 20,000 a year in all, is set by each Azienda: an individual element of the caller. In the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction)."
           },
-          "months_per_year": 13
+          "months_per_year": 13,
+          "reinstatement_relevant": true
         },
         {
           "code": "IND_PROFESSIONALE_SPECIFICA",
@@ -5778,8 +5739,9 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5797,11 +5759,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role infermiere; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
           }
@@ -5820,8 +5779,9 @@
           },
           "role": "ostetrica",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5839,11 +5799,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role ostetrica; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
           }
@@ -5862,8 +5819,9 @@
           },
           "role": "assistente_sanitario",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5881,11 +5839,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "433.82 a year over 12, for the role assistente_sanitario; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
           }
@@ -5904,8 +5859,9 @@
           },
           "role": "tecnico_radiologia",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5923,11 +5879,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "1239.50 a year over 12, for the role tecnico_radiologia; out of the tredicesima (art. 60 c. 2 CCNL 27.10.2025, p. 88: 'con esclusione dell’indennità professionale specifica'); in the TFR base: INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction). Note (2) of the table: 'Per i profili dell'Area del personale di elevata qualificazione i valori annui sono i medesimi del corrispondente profilo dell'Area dei professionisti della salute e dei funzionari'."
           }
@@ -5956,6 +5909,7 @@
           },
           "role": "infermiere",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6086,6 +6040,7 @@
           },
           "role": "professionista_tutela_malato",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6219,6 +6174,7 @@
           },
           "role": "tecnico_radiologia",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6352,6 +6308,7 @@
           },
           "role": "assistente_sanitario",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6485,6 +6442,7 @@
           },
           "role": "fisioterapista",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6618,6 +6576,7 @@
           },
           "role": "ostetrica",
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6709,9 +6668,10 @@
           "role": "polizia_giudiziaria",
           "uncommon_role": true,
           "months_per_year": 12,
+          "reinstatement_relevant": true,
           "tfr_relevant": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -6729,11 +6689,8 @@
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-24T18:53:24Z",
-              "verification_status": "verified",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T18:53:24Z",
-              "review_id": "2026-12-24-ai-sanita-aran-fixed-pay"
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
             },
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
@@ -6756,6 +6713,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_c1",
           "also_roles": [],
           "excluded_roles": [],
@@ -6847,6 +6805,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b2",
           "also_roles": [],
           "excluded_roles": [
@@ -6940,6 +6899,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_b1",
           "also_roles": [],
           "excluded_roles": [
@@ -7034,6 +6994,7 @@
               }
             ]
           },
+          "reinstatement_relevant": true,
           "role": "bilingual_regional_a2",
           "also_roles": [],
           "excluded_roles": [
@@ -7185,6 +7146,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7228,6 +7190,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7267,6 +7230,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7306,6 +7270,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7355,6 +7320,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7504,6 +7470,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7548,6 +7515,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7587,6 +7555,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7626,6 +7595,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7665,6 +7635,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7714,6 +7685,7 @@
             ]
           },
           "months_per_year": 13,
+          "reinstatement_relevant": true,
           "provenance": {
             "status": "derived",
             "location": {
@@ -7864,7 +7836,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "de8aa100a836965a6430fbb2f98c53e0b8d5e77ff76a883df76be87f66a9135b",
+    "source_hash": "b5c42893362e140ed76d7003f539c6e87ca5c593bb81290a45244d82a4a569c9",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -10769,6 +10741,37 @@
       "table_share": "0.5",
       "seniority_whole": false,
       "use_working_day_quota": true,
+      "table_elements": {
+        "codes": [
+          "dep"
+        ],
+        "level_codes": [
+          "COLLABORATORE_RICERCA_SANITARIA"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+              "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+              "published_on": "2024-02-21",
+              "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+            },
+            "page": "7",
+            "section": "Art. 4 c. 1",
+            "quote": "“differenziali economici di\nprofessionalità” da intendersi come incrementi stabili dello stipendio tabellare."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "For the research support staff the differenziali are part of the stipendio tabellare the indemnity halves. In the ordinary areas art. 19 c. 1 of the CCNL of 2 November 2022 calls them an increase of the trattamento economico: they stay out there."
+        }
+      },
       "provenance": {
         "status": "derived",
         "location": {
@@ -10780,7 +10783,7 @@
             "published_on": "2018-05-21",
             "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
           },
-          "page": "81",
+          "page": "82",
           "section": "Art. 68 c. 7",
           "quote": "pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
         },
@@ -12153,5 +12156,30 @@
       }
     ],
     "review_due": "2027-01-31"
-  }
+  },
+  "reinstatement_backpay": {
+    "status": "derived",
+    "location": {
+      "source_document": {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+        "kind": "amministrazione",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+        "published_on": "2018-05-21",
+        "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
+      },
+      "page": "83",
+      "section": "Art. 69 c. 4",
+      "quote": "Il dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati\ncorrisposti nel periodo di licenziamento, tenendo conto anche dell’eventuale periodo\ndi sospensione antecedente escluse le indennità comunque legate alla presenza in\nservizio ovvero alla prestazione di lavoro straordinario."
+    },
+    "extraction": {
+      "method": "ai",
+      "model": "claude-opus-5-6",
+      "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+      "verification_status": "unverified",
+      "effective_from": "2018-05-22"
+    },
+    "transformation": "Each month from the suspension to the return is restored at the tables in force in it, with the allowances of the roles held and the individual elements stated (differenziali, RIA, variable part of an assignment), less what was already paid (already_paid: the indemnity of art. 68 c. 7). Left out as tied to the presence: the radiological risk allowance, due 'per tutta la durata del periodo di esposizione' (art. 109 c. 1 CCNL 2 November 2022, PDF p. 152), the shifts and the overtime. Declared reading: the judicial police allowance is restored, 'fissa ed annua' for a qualification (art. 111 c. 1, p. 153). Art. 68 c. 8 (p. 82) settles a suspension ended by an acquittal in the same way. The thirteenth of the restored months is not priced: state it as arrears."
+  },
+  "reinstatement_individual_pay": true
 }

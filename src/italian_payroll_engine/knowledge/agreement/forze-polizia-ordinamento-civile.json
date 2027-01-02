@@ -180,6 +180,42 @@
         },
         "note": "The DPR 24 March 2025 n. 53 and the earlier agreements of the comparto do not regulate the fraction of a month of the tredicesima: the statute on the State staff applies."
       }
+    },
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "preserve_parental": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "dlcps-263-1946-art7",
+            "title": "D.Lgs.C.P.S. 25 ottobre 1946, n. 263, art. 7 (tredicesima mensilità dei personali statali), testo vigente",
+            "kind": "legge",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-25;263~art7",
+            "published_on": "1946-10-25",
+            "sha256": "18895e3af27ee38b65a2e852383b4c810d837db120c4aa21b6c1e5678dd1e472"
+          },
+          "section": "Art. 7, comma 3",
+          "quote": "il relativo rateo della gratificazione è ridotto nella stessa proporzione della riduzione di dette competenze"
+        },
+        "transformation": "Reduce the rateo of a period of half pay as the pay: aspettativa for illness after twelve months and the assegno alimentare. Declared reading for the suspension: a period paid by the assegno is one of reduced pay, not one without pay. Parental leave is left out: D.Lgs. 151/2001 art. 34 c. 5."
+      }
+    },
+    "thirteenth_disciplinary_exit": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "dlcps-263-1946-art7",
+          "title": "D.Lgs.C.P.S. 25 ottobre 1946, n. 263, art. 7 (tredicesima mensilità dei personali statali), testo vigente",
+          "kind": "legge",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-25;263~art7",
+          "published_on": "1946-10-25",
+          "sha256": "18895e3af27ee38b65a2e852383b4c810d837db120c4aa21b6c1e5678dd1e472"
+        },
+        "section": "Art. 7, comma 3; L. 656/1964 art. 10",
+        "quote": "non è dovuta al personale di ruolo e non di ruolo cessato dal servizio per motivi disciplinari"
+      },
+      "transformation": "Unpaid ratei are forfeited only on a stated disciplinary dismissal (destituzione); a resignation is paid, L. 656/1964 art. 10 having removed that exclusion. Ratei already paid are not recovered."
     }
   },
   "levels": [
@@ -23751,7 +23787,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "36862cb2586b812b3dbb1e55d6b7ab33d39c48648582875663c3f98759867ded",
+    "source_hash": "127103f910441493687acc927aba61cef1121b364384dd32e80e0a75ddecb15d",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -36644,7 +36680,59 @@
           }
         }
       }
-    ]
+    ],
+    "criminal_suspension": {
+      "table_share": "0.5",
+      "seniority_whole": false,
+      "table_elements": {
+        "codes": [
+          "INDENNITA_PENSIONABILE"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "legge-34-1984-art-3",
+              "title": "L. 20 marzo 1984 n. 34, art. 3 (Normattiva)",
+              "kind": "legge",
+              "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1984-03-20;34~art3",
+              "sha256": "30b0b92b822b2de83e58a646af9c99893a76aac9d19222ed99bfab7d2a84d0c0"
+            },
+            "section": "Art. 3",
+            "quote": "L'indennità mensile pensionabile va corrisposta anche sulla tredicesima mensilità ed è valutabile [...] nonché agli effetti dell'assegno alimentare."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "The pensionable allowance counts for the assegno alimentare: agente in 2026 (1,801.53 + 617.52) / 2 = 1,209.53. The text names no seniority allowance, so the assegno funzionale stays out."
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "dpr-3-1957-art82",
+            "title": "D.P.R. 10 gennaio 1957 n. 3, art. 82 (Assegno alimentare)",
+            "kind": "dpr",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1957-01-10;3~art82",
+            "published_on": "1957-01-25",
+            "sha256": "e1da9805856e31166f41c42554298efc1a4046e5cd53288512a66b54f3d9ef43"
+          },
+          "section": "Art. 82; D.P.R. 737/1981 arts. 6, 9 and 31",
+          "quote": "un assegno alimentare in misura non superiore alla metà dello stipendio, oltre gli assegni per carichi di famiglia"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+          "verification_status": "unverified"
+        },
+        "transformation": "Art. 92 of the D.P.R. 3/1957 gives art. 82 to who is suspended for a criminal case, and art. 31 of the D.P.R. 737/1981 sends the police to it. Declared reading, in favour of the worker: the whole half, the measure art. 6 of the D.P.R. 737/1981 fixes for the disciplinary suspension of the police, 'importo pari alla metà dello stipendio e degli altri eventuali emolumenti valutabili a tal fine'. Family allowances are stated apart."
+      }
+    }
   },
   "verification": {
     "readiness": "draft",

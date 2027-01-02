@@ -184,6 +184,33 @@
         }
       }
     ],
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "preserve_parental": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-sanita-2019-2021",
+            "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024 (ARAN)",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          "page": "101",
+          "section": "Art. 67 c. 6",
+          "quote": "rateo della tredicesima mensilità, relativo ai medesimi periodi, è ridotto nella stessa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2024-01-24"
+        },
+        "transformation": "Sickness paid at 90% or 50% reduces the rateo of its days as the pay. Declared reading for the criminal precautionary suspension: the period is paid by an indemnity, so its rateo is reduced to the share of the indemnity and not cancelled as in a period without any pay. No rateo for the periods without pay (c. 5). Parental leave is left out: D.Lgs. 151/2001 art. 34 c. 5, which the clause leaves untouched."
+      }
+    },
     "accrual_rule": {
       "comparison": "service_days_365",
       "provenance": {
@@ -798,7 +825,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_SC_CHIRURGICA_NON_ESCLUSIVO",
@@ -906,7 +934,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_SC_MEDICA",
@@ -1014,7 +1043,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_SC_MEDICA_NON_ESCLUSIVO",
@@ -1122,7 +1152,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_SC_TERRITORIO",
@@ -1230,7 +1261,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_SC_TERRITORIO_NON_ESCLUSIVO",
@@ -1338,7 +1370,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_SS_DIPARTIMENTALE",
@@ -1446,7 +1479,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_SS_DIPARTIMENTALE_NON_ESCLUSIVO",
@@ -1554,7 +1588,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_SS",
@@ -1662,7 +1697,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_SS_NON_ESCLUSIVO",
@@ -1770,7 +1806,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_ALTISSIMA_DIPARTIMENTALE",
@@ -1855,7 +1892,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_ALTISSIMA_DIPARTIMENTALE_NON_ESCLUSIVO",
@@ -1940,7 +1978,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_ALTISSIMA",
@@ -2025,7 +2064,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_ALTISSIMA_NON_ESCLUSIVO",
@@ -2110,7 +2150,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_ALTA_SPECIALIZZAZIONE",
@@ -2195,7 +2236,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_ALTA_SPECIALIZZAZIONE_NON_ESCLUSIVO",
@@ -2280,7 +2322,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_PROFESSIONALE",
@@ -2365,7 +2408,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_PROFESSIONALE_NON_ESCLUSIVO",
@@ -2450,7 +2494,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_PROFESSIONALE_INIZIALE",
@@ -2535,7 +2580,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "POSIZIONE_FISSA_PROFESSIONALE_INIZIALE_NON_ESCLUSIVO",
@@ -2620,7 +2666,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "The parte fissa of the incarico (role incarico_*), annual over 13 monthly payments (c. 1: \"per tredici mensilità\"); 65% for the rapporto non esclusivo (role rapporto_non_esclusivo, c. 9), 55% before 2024 (CCNL 23.1.2024 art. 69 c. 9). The 2022-2023 values are those of art. 69 c. 3 CCNL 23.1.2024 (PDF p. 103). The variable part is graded by the azienda (c. 6) and is not modelled. In the TFR base: see the coverage note TFR BASE."
-          }
+          },
+          "role_group": "management_post"
         },
         {
           "code": "ESCLUSIVITA_STRUTTURA_COMPLESSA",
@@ -5447,7 +5494,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "4ea30d11a2339aec2aadab5eb0de23ec84dbbe89fef557ec31c033e2f92d4c5e",
+    "source_hash": "41f7f07eb0f644977ac5fc3c1f654978eeb0a8bbb41ae9c1fbcb73a734a478b5",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -7879,7 +7926,35 @@
           "transformation": "The employer states the fine it has set, from 200 to 500 euro. DECLARED READING: the range takes the place of the four hours of base pay of art. 7 L. 300/1970, because the clause sets the amount itself and D.Lgs. 165/2001 art. 55 c. 2 leaves the sanctions of public staff to the collective agreement. A fine over 500 is withheld up to 500; one under 200 is withheld as stated, with a notice."
         }
       }
-    ]
+    ],
+    "criminal_suspension": {
+      "table_share": "0.5",
+      "seniority_whole": true,
+      "use_working_day_quota": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-sanita-2019-2021",
+            "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024 (ARAN)",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          "page": "86",
+          "section": "Art. 51 c. 7",
+          "quote": "un’indennità alimentare pari al 50% dello stipendio tabellare, nonché la\nretribuzione individuale di anzianità."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:22:00+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2024-01-24"
+        },
+        "transformation": "Half of the tabellare and the whole RIA, which the caller states; no position, specificity or exclusivity pay, which the clause does not name. Part of a month by the 26 days of art. 59 c. 3."
+      }
+    }
   },
   "verification": {
     "reviews": [

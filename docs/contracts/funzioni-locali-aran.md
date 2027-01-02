@@ -8,7 +8,7 @@
 | **Codice CNEL** | S105 |
 | **Ultimo rinnovo** | 28 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 157 su 169 |
+| **Clausole con risposta** | 161 su 170 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -114,7 +114,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Retribuzione di posizione EQ | Art. 19(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Retribuzione di posizione EQ | Art. 21(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 10 clausole, 8 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 11 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 48(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
@@ -126,7 +126,8 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Tredicesima | Art. 75(3) | calcolata |
     | Tredicesima | Art. 75(5) | calcolata |
     | Tredicesima | Art. 75(6) | non ancora calcolata |
-    | Tredicesima | Art. 75(9) | non ancora calcolata |
+    | Tredicesima | Art. 75(7) | calcolata |
+    | Tredicesima | Art. 75(9) | calcolata |
 
 ??? note "Orario, straordinari e turni: 19 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -141,7 +142,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Reperibilità | Art. 59(2)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Straordinario | Art. 26(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Straordinario | Art. 26(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Straordinario | Art. 32(4) | calcolata, lettura da confermare |
+    | Straordinario | Art. 32(4) | calcolata |
     | Straordinario (3 clausole) | Art. 32(5) | calcolata |
     | Straordinario | Art. 32(5), PDF p. 43; art. 30(5), PDF p. 42 | calcolata |
     | Straordinario | Art. 33(1) | non ancora calcolata |
@@ -262,7 +263,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Contributi alla previdenza complementare | Art. 98(1)(a) | non ancora calcolata |
     | Welfare aziendale | Art. 45(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 10 clausole, 8 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 10 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assemblea sindacale retribuita | Art. 11(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
@@ -273,7 +274,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Sospensione disciplinare | 2019-2021 Art. 72(3), PDF p. 89 | calcolata |
     | Sospensione disciplinare | 2022-2024 Art. 50(1), (7), PDF pp. 66-67 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Sospensione disciplinare | 2022-2024 Art. 50(7), PDF p. 67 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Sospensione disciplinare | 2022-2024 Art. 50(8), PDF p. 67 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Sospensione disciplinare | 2022-2024 Art. 50(8), PDF p. 67 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Trattenuta per sciopero | Art. 83(1) | calcolata |
 
 ??? note "Fine del rapporto e TFR: 11 clausole, 10 calcolate"

@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 13 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 59 su 67 |
+| **Clausole con risposta** | 62 su 70 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -106,10 +106,11 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Indennità di anzianità | Art. 5 | calcolata |
     | Indennità di anzianità | Art. 8 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 1 clausola, 1 calcolata"
+??? note "Tredicesima, quattordicesima e premi: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Tredicesima | Art. 3(1) | calcolata |
+    | Tredicesima (2 clausole) | D.Lgs.C.P.S. 263/1946 art. 7 | calcolata |
 
 ??? note "Orario, straordinari e turni: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -191,10 +192,11 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     |---|---|---|
     | Buoni pasto | Art. 7 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 4 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1981-10-25;737~art4) | calcolata |
+    | Sospensione disciplinare | D.P.R. 3/1957 art. 82 | calcolata |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 156.
