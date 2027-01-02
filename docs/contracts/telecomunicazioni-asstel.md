@@ -8,7 +8,7 @@
 | **Codice CNEL** | K411 |
 | **Ultimo rinnovo** | 11 novembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 187 su 209 |
+| **Clausole con risposta** | 187 su 212 |
 | **Ultimo controllo** | 2 gennaio 2027 |
 
 ## Minimo per livello
@@ -218,11 +218,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti per studio (2 clausole) | Art. 34 | calcolata |
     | Permessi retribuiti per studio | Art. 34 c. 5 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 14 clausole, 9 calcolate"
+??? note "Malattia e infortunio: 16 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per cure degli invalidi | Art. 39 | non cambia la busta paga |
     | Infortunio sul lavoro | Art. 37 | calcolata |
+    | Infortunio sul lavoro (2 clausole) | Artt. 36 c. 10 e 37 c. 3 | non ancora calcolata |
     | Malattia | Art. 16 c. 8 | calcolata |
     | Malattia (6 clausole) | Art. 36 | calcolata |
     | Malattia | Art. 36 | non cambia la busta paga |
@@ -251,9 +252,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Rimborso spese di viaggio | Art. 44 | non cambia la busta paga |
     | Spese di telelavoro | Art. 22 comma 11 | non cambia la busta paga |
 
-??? note "Part-time e contratti a termine: 6 clausole, 6 calcolate"
+??? note "Part-time e contratti a termine: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Part-time | Art. 18 c. 8 | non ancora calcolata |
     | Part-time | Art. 18 comma 5 | calcolata |
     | Part-time | Art. 18 comma 7 | calcolata |
     | Part-time (2 clausole) | Art. 18 comma 8 | calcolata |

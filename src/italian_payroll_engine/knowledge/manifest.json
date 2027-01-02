@@ -4838,7 +4838,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1f5222063b857cbe8ec333bf1bb028e22fc155e65d9255129bb2fe9536cd7b4d",
+      "source_hash": "e343e9ced30c600af3d38fb9168da4068dc425240d21b17ed623497ff52a0106",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/telecomunicazioni-asstel.json.gz",

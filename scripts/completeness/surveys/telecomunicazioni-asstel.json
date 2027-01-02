@@ -1395,6 +1395,17 @@
     },
     {
       "id": "part_time",
+      "variant": "supplemental_daily_half",
+      "clause": "Art. 18 c. 8",
+      "text": 0,
+      "page": 30,
+      "quote": "50% dell’orario giornaliero ed annuo stabilito per ciascun lavoratore",
+      "requirement_ids": [
+        "part_time_supplemental_daily_half"
+      ]
+    },
+    {
+      "id": "part_time",
       "variant": "supplemental_over_half",
       "clause": "Art. 18 c. 8",
       "text": 0,
@@ -2304,6 +2315,28 @@
       "quote": "1. Ferma restando la disciplina legale dell’orario di lavoro e le relative deroghe ed eccezioni, ai soli",
       "requirement_ids": [
         "working_hours_weekly_40"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "interrupted_extension",
+      "clause": "Arts. 36 c. 10 and 37 c. 3",
+      "text": 0,
+      "page": 96,
+      "quote": "interrotta da un’unica ripresa del lavoro per un periodo non superiore a due mesi",
+      "requirement_ids": [
+        "workplace_injury_interrupted_extension"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "lifesaving_extension",
+      "clause": "Arts. 36 c. 10 and 37 c. 3",
+      "text": 0,
+      "page": 96,
+      "quote": "un ulteriore periodo di conservazione del posto di lavoro pari a 120 giorni di calendario, al 50% della retribuzione",
+      "requirement_ids": [
+        "workplace_injury_lifesaving_extension"
       ]
     },
     {

@@ -2183,6 +2183,21 @@
       "remediation": "Recheck art. 18 c. 5 at the next renewal"
     },
     {
+      "id": "part_time_supplemental_daily_half",
+      "institute": "part_time",
+      "variant": "supplemental_daily_half",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 18 c. 8"
+      },
+      "discriminant": "supplemental_daily_half",
+      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 18 c. 8, p. 30: Apply the 24% rate to excess not already captured by the monthly test when the daily threshold is reached first. At C1 the difference is EUR 0.46 per supplementary hour. Caller splits and states multiplier 1.24; a daily measure is not encoded."
+    },
+    {
       "id": "part_time_supplemental_over_half",
       "institute": "part_time",
       "variant": "supplemental_over_half",
@@ -3619,6 +3634,36 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_the_pay_follows_the_hours"
       ],
       "remediation": "The caller states the week of a part-time worker"
+    },
+    {
+      "id": "workplace_injury_interrupted_extension",
+      "institute": "workplace_injury",
+      "variant": "interrupted_extension",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Arts. 36 c. 10 and 37 c. 3"
+      },
+      "discriminant": "interrupted_extension",
+      "rule": "ccnl/telecomunicazioni-asstel:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Arts. 36 c. 10 and 37 c. 3, p. 96: A single return of at most two months need not break the continuity test. Separately stated injury spells are not linked. The extension target is EUR 38.24/day at January C1 before direct INAIL."
+    },
+    {
+      "id": "workplace_injury_lifesaving_extension",
+      "institute": "workplace_injury",
+      "variant": "lifesaving_extension",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Arts. 36 c. 10 and 37 c. 3"
+      },
+      "discriminant": "lifesaving_extension",
+      "rule": "ccnl/telecomunicazioni-asstel:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Arts. 36 c. 10 and 37 c. 3, p. 96: Certified life-saving therapy may add 120 days at half pay after the applicable protection limit, within the clinical or insured endpoint, less direct INAIL. January C1 target EUR 38.24/day before INAIL; not modelled for injury."
     },
     {
       "id": "workplace_injury_sick_pay_schedule",
