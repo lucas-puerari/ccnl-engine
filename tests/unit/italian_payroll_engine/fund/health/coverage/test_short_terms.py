@@ -130,6 +130,21 @@ def test_the_category_the_level_and_the_day_decide_together(
 
 
 @pytest.mark.parametrize(
+    ("day", "owed"),
+    [(date(2026, 3, 1), True), (date(2025, 3, 1), False)],
+    ids=["six-months-of-2026", "the-whole-2025"],
+)
+def test_the_year_of_the_run_counts_the_months_of_the_term(
+    day: date, *, owed: bool
+) -> None:
+    """January 2025 to June 2026: short of nine months in the second year only."""
+    fund = _fund(fixed_term_months_in_year=True)
+    request = _request()
+    request.employment_period.__dict__["started_on"] = date(2025, 1, 1)
+    assert owes_element_alone(fund, request, _O, "3", day) is owed
+
+
+@pytest.mark.parametrize(
     "fields",
     [{"alternative": None}, {"alternative_in_pay": True}],
     ids=["no-element", "element-in-the-pay"],
