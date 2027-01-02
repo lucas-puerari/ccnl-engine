@@ -1123,7 +1123,8 @@
       "calculation": "20%; March 2026 OPERATORI_ESPERTI 1796.60/156*8*20%=18.43",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-night]"
+        "tests/integration/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_supplements_text.py::test_eight_hours[night]"
       ],
       "remediation": "Use the ordinary 20% night band only outside a certified rotation and price the festive-night case separately."
     },
@@ -1864,7 +1865,8 @@
       "calculation": "10%; March 2026 OPERATORI_ESPERTI 1796.60/156*8*10%=9.21",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-shift]"
+        "tests/integration/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-shift]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_supplements_text.py::test_eight_hours[day-shift]"
       ],
       "remediation": "Apply the 10% shift amount only to actual rostered daytime service."
     },
@@ -2366,6 +2368,7 @@
       "calculation": "service_days_365 is used by src/italian_payroll_engine/extra_month/qualification/services.py and extra_month/models.py: 45 service days produce 45*12/365 accrued monthly portions in December 2026.",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_part_year_thirteenth_is_paid_at_the_exit_rate",
         "tests/unit/italian_payroll_engine/extra_month/test_day_based_clauses.py::test_hire_in_november_accrues_by_days[funzioni-locali-aran-accrued2]"
       ],
       "remediation": "Recheck the linked 365ths test when the text changes; paid and reduced-pay absence qualification still needs separate evidence."
