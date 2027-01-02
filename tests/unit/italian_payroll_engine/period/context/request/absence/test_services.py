@@ -123,15 +123,6 @@ def test_pattern_weights_hours_by_the_scheduled_shift() -> None:
     )
 
 
-def test_a_span_off_the_schedule_uses_calendar_days() -> None:
-    """An event entirely on rest dates still states real missed hours."""
-    saturday, sunday = date(2026, 3, 14), date(2026, 3, 15)
-    event = AbsenceEvent(saturday, Decimal(2), end_date=sunday)
-    assert _clip(event, saturday, week=5) == (
-        AbsenceEvent(saturday, Decimal(1), end_date=saturday),
-    )
-
-
 def test_no_scheduled_hours_survive_the_end() -> None:
     """Saturday and Sunday precede all scheduled hours of the range."""
     event = AbsenceEvent(date(2026, 3, 14), Decimal(8), end_date=_END)
@@ -149,10 +140,10 @@ def test_without_an_absence_rule_the_default_week_is_six_days() -> None:
 @pytest.mark.parametrize(
     ("week", "hours", "days", "kept_hours", "kept_days"),
     [
-        # Twenty-sixths of a five-day week: four of eight Mondays to Fridays.
-        (None, 40, 8, 20, 4),
-        # A stated week of six days counts the Saturday: five of nine.
-        (6, 54, 9, 30, 5),
+        # Twenty-seconds: three of eight Mondays to Fridays.
+        (None, 40, 8, 15, 3),
+        # A stated week of six days counts the Saturday: four of nine.
+        (6, 54, 9, 24, 4),
     ],
 )
 def test_the_divisor_of_the_contract_and_of_the_week_picks_the_days(
@@ -161,15 +152,16 @@ def test_the_divisor_of_the_contract_and_of_the_week_picks_the_days(
     """A contract on twenty-seconds counts Mondays to Fridays."""
     event = AbsenceEvent(_FIRST, Decimal(hours), end_date=_LAST, working_days=days)
     level = load_ccnl("logistica-trasporto-confetra").levels[0].code
+    saturday = date(2026, 3, 14)
     assert _clip(
         event,
-        _END,
+        saturday,
         week=week,
         ccnl_id="logistica-trasporto-confetra",
         level=level,
     ) == (
         AbsenceEvent(
-            _FIRST, Decimal(kept_hours), end_date=_END, working_days=kept_days
+            _FIRST, Decimal(kept_hours), end_date=saturday, working_days=kept_days
         ),
     )
 
@@ -190,11 +182,32 @@ def test_half_a_day_rounds_up() -> None:
     )
 
 
-def test_a_span_off_the_schedule_shares_hours_by_date() -> None:
-    """Two of four unscheduled dates precede the end: half of the hours."""
-    mondays = WorkPattern(weekday_hours=tuple(map(Decimal, (8, 0, 0, 0, 0, 0, 0))))
-    tuesday, wednesday, friday = (date(2026, 3, day) for day in (10, 11, 13))
-    event = AbsenceEvent(tuesday, Decimal(8), end_date=friday)
-    assert _clip(event, wednesday, pattern=mondays) == (
-        AbsenceEvent(tuesday, Decimal(4), end_date=wednesday),
+@pytest.mark.parametrize(
+    ("first", "end", "last", "pattern", "week", "hours", "kept"),
+    [
+        # Saturday and Sunday of a five-day week: one date of two.
+        (14, 14, 15, None, 5, 2, 1),
+        # Tuesday to Friday of a Monday pattern: two dates of four.
+        (10, 11, 13, (8, 0, 0, 0, 0, 0, 0), None, 8, 4),
+    ],
+)
+def test_a_span_off_the_schedule_shares_hours_by_date(
+    first: int,
+    end: int,
+    last: int,
+    pattern: tuple[int, ...] | None,
+    week: int | None,
+    hours: int,
+    kept: int,
+) -> None:
+    """An event entirely on unscheduled dates still states real missed hours."""
+    start, ended, reported = (date(2026, 3, day) for day in (first, end, last))
+    event = AbsenceEvent(start, Decimal(hours), end_date=reported)
+    shifts = (
+        None
+        if pattern is None
+        else WorkPattern(weekday_hours=tuple(map(Decimal, pattern)))
+    )
+    assert _clip(event, ended, week=week, pattern=shifts) == (
+        AbsenceEvent(start, Decimal(kept), end_date=ended),
     )
