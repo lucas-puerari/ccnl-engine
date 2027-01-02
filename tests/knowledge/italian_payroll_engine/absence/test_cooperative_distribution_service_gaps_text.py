@@ -60,3 +60,13 @@ def test_hourly_deduction() -> None:
         events=(AbsenceEvent(date(2026, 3, 10), Decimal(1)),),
     )
     assert result.unpaid_absence_deduction == Decimal("10.69")
+
+
+def test_a_day_of_unjustified_absence() -> None:
+    """Art. 207 (p. 107): a day of pay, 1764.02/26 = 67.85."""
+    result = regular_period(
+        ccnl_id=_AGREEMENT,
+        month=3,
+        events=(AbsenceEvent(date(2026, 3, 10), Decimal("7.6"), working_days=1),),
+    )
+    assert result.unpaid_absence_deduction == Decimal("67.85")

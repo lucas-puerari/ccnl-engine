@@ -3706,7 +3706,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "a3e7175070ffd0d216cdac4404c007442892769f8e703db68d2bbb6136f0c794",
+    "source_hash": "52f8632b644045ebf5fab85ca6021393fc483be61601bf5a866bfe887bbed5b5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5359,6 +5359,119 @@
           "note": "Not computed: an indemnity INAIL refuses or reduces, and 180 days summed over the injuries of a year. The loan of the INAIL indemnity after day 180 (art. 166 cc. 2-5) is not pay."
         },
         "net_basis": true
+      },
+      "parental": {
+        "rate": "0.3",
+        "max_days": 30,
+        "covers_unindemnified": true,
+        "of_monthly_pay": true,
+        "valid_from": "2024-03-29",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "67",
+            "section": "Il primo anno con il tuo bambino",
+            "quote": "un ulteriore mese di astensione facoltativa per maternità, in aggiunta a quella già usufruita, retribuita dal datore di lavoro con una indennità pari al 30% della mensilità lorda."
+          },
+          "transformation": "The clause read as written."
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "net_basis": true,
+        "integration_whole_leave": true,
+        "holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "10-04"
+          ],
+          "includes_patron_saint": true,
+          "includes_sundays": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+                "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+                "published_on": "2024-04-02",
+                "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+              },
+              "page": "68",
+              "section": "Art. 173 c. 4",
+              "quote": "Per le festività cadenti nel periodo di assenza obbligatoria o puerperio, la lavoratrice ha diritto ad una indennità integrativa di quella a carico dell'INPS, da corrispondersi a carico dell'impresa cooperativa in modo da raggiungere complessivamente l'intera quota giornaliera della retribuzione di fatto di cui all'art. 184."
+            },
+            "transformation": "The holidays of art. 131 (closed list, patron saint included)."
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "64",
+            "section": "Art. 169 c. 9",
+            "quote": "l'indennità di cui al comma precedente verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile netta cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto"
+          },
+          "transformation": "The clause read as written."
+        }
+      },
+      "paternity": {
+        "employer_days": 10,
+        "effective_from": "2024-03-29",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "67",
+            "section": "Art. 172",
+            "quote": "sono concessi al padre lavoratore ulteriori dieci giorni usufruibili in modo continuativo o frazionato, in occasione della nascita del figlio con un'indennità giornaliera pari al 100 per cento della retribuzione a carico del datore di lavoro."
+          },
+          "transformation": "The clause read as written."
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+              "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+              "published_on": "2024-04-02",
+              "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+            },
+            "page": "21",
+            "section": "Congedo per donne vittime di violenza, c. 6",
+            "quote": "il congedo di cui al comma 1 sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità pari al 100 % della retribuzione corrente."
+          },
+          "transformation": "The clause read as written."
+        }
       }
     },
     "supplement_tfr": {

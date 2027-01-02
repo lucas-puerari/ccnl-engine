@@ -1,0 +1,124 @@
+"""Distribuzione cooperativa, renewal of 29 March 2024 (CNEL 183889): family.
+
+Art. 169 c. 9, p. 64: maternity reaches "il 100% della retribuzione mensile
+netta [...] salvo che l'indennità economica dell'INPS non raggiunga un importo
+superiore"; art. 173 c. 4, p. 68: the holidays inside it reach the whole daily
+pay; "Il primo anno con il tuo bambino", p. 67: one more month of the mother at
+"30% della mensilità lorda"; art. 172, p. 67: ten more days of the father at
+100%; p. 21: 90 more days of the women victims of violence at 100%.
+
+Level 4: 1,764.02 a month, 67.8469 a day.  The INPS base holds the twelfths of
+the 13th and the 14th: 1,764.02 x 14 / 12 / 30 = 68.6008 a day.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import (
+    GenderViolenceLeaveEvent,
+    MaternityLeaveEvent,
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+    PaternityLeaveEvent,
+)
+from tests.knowledge.italian_payroll_engine.distribuzione_coop_cases import (
+    CCNL,
+    amount,
+    items,
+    run,
+)
+
+pytestmark = pytest.mark.census(CCNL)
+
+_MATERNITY = MaternityLeaveEvent(date(2026, 2, 1), date(2026, 7, 1))
+#: Ten working days, 2 to 13 March 2026.
+_TEN = tuple(
+    day
+    for day in (date(2026, 3, 2) + timedelta(days=n) for n in range(12))
+    if day.weekday() < 5
+)
+
+
+def _parental(shared_days: int) -> ParentalLeaveEvent:
+    return ParentalLeaveEvent(
+        started_on=date(2026, 4, 1),
+        ended_on=date(2026, 4, 30),
+        child_born_on=date(2025, 8, 1),
+        taken=ParentalLeaveTaken(
+            own_days=90, enhanced_days=90, shared_days=shared_days
+        ),
+        topped_up_days_before=0,
+    )
+
+
+def test_an_indemnity_above_the_net_pay_gets_no_top_up() -> None:
+    """March: INPS 68.6008 x 31 x 80% = 1,701.30, more than the net 1,517.33."""
+    result = run(3, _MATERNITY)
+
+    assert amount(result, "_evt0_inps") == Decimal("1701.30")
+    assert not items(result, "_intg")
+    assert result.period_net > run(3).period_net
+
+
+def test_a_holiday_in_maternity_reaches_the_daily_pay() -> None:
+    """2 June 2026: 67.85 less the 54.88 of INPS, 68.6008 x 80%: 12.97."""
+    assert amount(run(6, _MATERNITY), "_evt0_intg") == Decimal("12.97")
+
+
+@pytest.mark.parametrize("leave", ["maternity", "parental"])
+def test_the_fourteenth_stays_whole_after_a_leave(leave: str) -> None:
+    """Art. 169 c. 6 and art. 170, pp. 63 and 65: the 14th of June is 1,764.02."""
+    events = {
+        "maternity": (2, _MATERNITY),
+        "parental": (
+            3,
+            ParentalLeaveEvent(
+                started_on=date(2026, 3, 1),
+                ended_on=date(2026, 3, 31),
+                child_born_on=date(2025, 8, 1),
+                taken=ParentalLeaveTaken(own_days=0, enhanced_days=0, shared_days=0),
+            ),
+        ),
+    }
+    first, event = events[leave]
+    state = None
+    for month in range(1, 6):
+        inside = month >= first if leave == "maternity" else month == first
+        state = run(month, *((event,) if inside else ()), opening=state).closing_state
+
+    fourteenth = run(6, payroll=PayrollRun.fourteenth(2026, 6), opening=state)
+
+    assert fourteenth.period_gross == Decimal("1764.02")
+
+
+@pytest.mark.parametrize(
+    ("shared_days", "item", "pay"),
+    [(60, "_evt0_inps", "617.41"), (90, "_evt0_intg", "529.21")],
+    ids=["paid-by-inps", "the-extra-month"],
+)
+def test_the_extra_month_of_the_mother(shared_days: int, item: str, pay: str) -> None:
+    """After the nine months INPS pays (68.6008 x 30 x 30%): 1,764.02 x 30%.
+
+    DECLARED READING: the first 30 days without an INPS indemnity are the
+    extra month; the caller checks that the leave was taken without a break.
+    """
+    assert amount(run(4, _parental(shared_days)), item) == Decimal(pay)
+
+
+@pytest.mark.parametrize("leave", ["father", "violence"])
+def test_ten_days_at_the_whole_pay(leave: str) -> None:
+    """67.8469 x 10 = 678.47 on the employer, and the net of a worked month."""
+    event = (
+        PaternityLeaveEvent(_TEN, days_taken_before=10)
+        if leave == "father"
+        else GenderViolenceLeaveEvent(_TEN, days_taken_before=Decimal(90))
+    )
+    result = run(3, event)
+
+    assert amount(result, "_evt0_own") == Decimal("678.47")
+    assert result.period_net == run(3).period_net
