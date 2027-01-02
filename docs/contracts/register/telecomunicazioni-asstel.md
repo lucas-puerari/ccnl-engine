@@ -42,7 +42,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 3 verified / 180 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 4 verified / 179 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-11-11 |
-| **Ultimo controllo** | 2026-12-31 |
+| **Ultimo controllo** | 2027-01-02 |
 | **Ultimo aumento noto** | 2028-12-01 |
 
 ## Storia dei controlli
@@ -75,6 +75,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
+| 2027-01-02 | claude-sonnet-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -175,6 +176,14 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
 
     - art. 40 c. 3: monthly pay divided by 26 for the day.
+
+??? note "Controllo 2027-01-02: claude-sonnet-5-6"
+    **Ambito:** Hour, overtime, night, holiday and rest day premiums of the general part and of the CRM/BPO special part, overtime bank share, hourly divisor and seniority amounts, read on the text from the start before opening the data, then line by line on the final file.
+
+    - First pass: wrong rates of the holiday hours with compensatory rest, no 20% for the night with rest, no 15% for the hours moved, no individual elements in the base, a seniority step of the first level that art. 41 does not have. All corrected before the second pass.
+    - Second pass, 73 lines: 66 match. Not in the checked list: CRM/BPO flexible hours (15% on the hours left after the second four months is not computed) and CRM/BPO supplementary hours (18% past 25% of the week is not computed), both declared; five explanatory texts, corrected after the reading with no value changed and not read again.
+    - Declared readings, not confirmed by the words of the text: the EDR in the base of the premiums (art. 30 does not list it) and the Sunday of a shift worker whose rest falls on another day (art. 28 c. 5 against art. 29 c. 2).
+    - The coordinated text is unsigned; the engine was not run.
 
 ## Minimi con descrizione
 
