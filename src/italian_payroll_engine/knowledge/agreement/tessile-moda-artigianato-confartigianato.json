@@ -9908,7 +9908,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "6cfdac1f0d9d63250e222b49f58f417c064f4893c923465c04148dfee2fab126",
+    "source_hash": "03649c83d19a134e2f6777ff3c15d7703a362cc3adbb558414626c6df7243b84",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11350,7 +11350,7 @@
           "quote": "Per il Settore Tessile, Abbigliamento, Calzaturiero: - l'80% della retribuzione normale di fatto dal 1° al 7° giorno d'assenza. Tale trattamento non verrà corrisposto nei primi 3 giorni d'assenza per malattia di durata inferiore a 8 giorni di calendario; - il 100% della retribuzione normale di fatto netta dall'8° al 180° giorno d'assenza. Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario. [...] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi."
         },
         "transformation": "Art. 109: 80% of gross for the reduced band, no waiting pay for episodes shorter than eight calendar days, and full net from day 8 to 180. Read the retroactive full-pay clause in the worker’s favour: a certified episode over 21 days earns full net from day 1 through day 180. Art. 97 provides 12 months of retention over a 21-month window.",
-        "note": "Art. 97 sums several illnesses over a window: 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months, review of 2026-11-28 and the SICKNESS WINDOW note); the pay bands of arts. 109 and 118 name no window across episodes and are counted on the episode and its relapses. The bundle holds one rule: the impiegati, intermedi and quadri of Art. 118 (the whole pay for 3 months and half for 3 more up to 10 years of seniority, 4 and 6 above; Occhialeria 100% for days 1-180) and the operai of Pulitintolavanderia (80% days 1-8, 100% net days 9-180) and Occhialeria (80% days 1-20, 100% net days 21-180, from day 1 past 28 days) are paid as the operai of Tessile, Abbigliamento, Calzaturiero. The 12 more months of an oncological illness or grave infermità in 24 months and the 90 more days of a disability certified under L. 68/1999. Art. 97 repeats the 12-month retention with both 21- and 24-month lookbacks. Keep 21 months, the worker-favourable reading because it counts fewer prior absences. Add the certified-disability 90-day extension (455 days in the existing day-count convention).",
+        "note": "Art. 97 sums several illnesses over a window: 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (comporto_windows: 365 days over 21 months); the pay bands of arts. 109 and 118 name no window across episodes and are counted on the episode and its relapses. This rule is the one of the operai of Tessile, Abbigliamento, Calzaturiero; those of Pulitintolavanderia and Occhialeria have their own (subsector_rules) and the impiegati, intermedi and quadri the one of art. 118 (sickness_rules_by_category). The 12 more months of an oncological illness or grave infermità in 24 months and the 90 more days of a disability certified under L. 68/1999 are of art. 97. Art. 97 repeats the 12-month retention with both 21- and 24-month lookbacks: 21 months are kept, the worker-favourable reading because it counts fewer prior absences.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -11858,6 +11858,165 @@
               }
             }
           }
+        },
+        "sickness_rules": {
+          "carenza_integration_rate": "0.8",
+          "full_pay_integration_rate": "1",
+          "carenza_min_days": 7,
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 21,
+              "integration_rate": "0.8",
+              "gross_basis": true
+            },
+            {
+              "day_from": 21,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "day_until": null,
+              "integration_rate": "0"
+            }
+          ],
+          "net_basis": true,
+          "max_duration_days": 365,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 21,
+              "comporto_days": 365
+            }
+          ],
+          "full_from_first_day_over": 28,
+          "full_from_first_day_until": 180,
+          "disabled_comporto_days": 455,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "116, 127",
+              "section": "Art. 109, Settore Occhialeria (operai); Art. 97",
+              "quote": "Per il Settore Occhialeria: - l'80% della retribuzione normale di fatto dal 1° al 20° giorno d'assenza. Tale trattamento non verrà corrisposto nei primi 3 giorni d'assenza per malattia di durata inferiore a 8 giorni di calendario; - il 100% della retribuzione normale di fatto netta dal 21° al 180° giorno d'assenza. Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 28 giorni di calendario. [...] [p. 116] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi. L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie. [...] Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+            },
+            "transformation": "Operai and their apprentices: 80% of the gross pay to day 20, no waiting day under 8 calendar days, 100% of the net pay from day 21 to 180, from the first day when the illness lasts over 28 days. The job is kept 365 days over 21 months, the same as the operai of the base rule (art. 97, which also prints 24 months: 21 is the worker-favourable reading), 455 with a disability certified under L. 68/1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        "sickness_rules_by_category": {
+          "impiegato": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 181,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 181,
+                "day_until": null,
+                "integration_rate": "0"
+              }
+            ],
+            "max_duration_days": 365,
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 21,
+                "comporto_days": 365
+              }
+            ],
+            "disabled_comporto_days": 455,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "116, 132",
+                "section": "Art. 118, Settore Occhialeria (impiegati, intermedi e quadri); Art. 97",
+                "quote": "Le imprese artigiane garantiranno in caso di malattia o infortunio i seguenti trattamenti economici: - Malattia: dal 1° al 180° giorno il 100% della retribuzione [...] [p. 116] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi. L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie. [...] Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+              },
+              "transformation": "Impiegati, intermedi and quadri of the occhialeria: the whole gross pay from the first to the 180th day, then nothing. The quadri are in the same part of the text (Parte Quadri Impiegati Intermedi). The job is kept 365 days over 21 months, the same as the operai of the base rule (art. 97, which also prints 24 months: 21 is the worker-favourable reading), 455 with a disability certified under L. 68/1999.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          "quadro": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 181,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 181,
+                "day_until": null,
+                "integration_rate": "0"
+              }
+            ],
+            "max_duration_days": 365,
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 21,
+                "comporto_days": 365
+              }
+            ],
+            "disabled_comporto_days": 455,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "116, 132",
+                "section": "Art. 118, Settore Occhialeria (impiegati, intermedi e quadri); Art. 97",
+                "quote": "Le imprese artigiane garantiranno in caso di malattia o infortunio i seguenti trattamenti economici: - Malattia: dal 1° al 180° giorno il 100% della retribuzione [...] [p. 116] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi. L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie. [...] Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+              },
+              "transformation": "Impiegati, intermedi and quadri of the occhialeria: the whole gross pay from the first to the 180th day, then nothing. The quadri are in the same part of the text (Parte Quadri Impiegati Intermedi). The job is kept 365 days over 21 months, the same as the operai of the base rule (art. 97, which also prints 24 months: 21 is the worker-favourable reading), 455 with a disability certified under L. 68/1999.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          }
         }
       },
       "chimica": {
@@ -12283,6 +12442,136 @@
               }
             }
           }
+        },
+        "sickness_rules_by_category": {
+          "impiegato": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "carenza_min_days": 6,
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 181,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 181,
+                "day_until": null,
+                "integration_rate": "0"
+              }
+            ],
+            "net_basis": true,
+            "comporto_bands": [
+              {
+                "seniority_months_from": 0,
+                "comporto_days": 274
+              },
+              {
+                "seniority_months_from": 60,
+                "comporto_days": 365
+              }
+            ],
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 24,
+                "comporto_days": 274
+              },
+              {
+                "seniority_months_from": 60,
+                "window_months": 24,
+                "comporto_days": 365
+              }
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "116-117",
+                "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+                "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1° giorno e fino al 180° giorno; in caso di malattia di durata inferiore o pari a 6 giorni viene riconosciuta al lavoratore un'integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4° giorno e fino al 180°."
+              },
+              "transformation": "The rule of every worker of the sector, stated for the category because the base rule by category is the one of art. 118, of the Area Tessile/Moda alone. Settore Chimica, Gomma Plastica, Vetro: the whole net pay from the first day when the illness lasts more than 6 days, from the fourth when it does not, to the 180th. For every worker: the text makes no exception for the impiegati. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          "quadro": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "carenza_min_days": 6,
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 181,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 181,
+                "day_until": null,
+                "integration_rate": "0"
+              }
+            ],
+            "net_basis": true,
+            "comporto_bands": [
+              {
+                "seniority_months_from": 0,
+                "comporto_days": 274
+              },
+              {
+                "seniority_months_from": 60,
+                "comporto_days": 365
+              }
+            ],
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 24,
+                "comporto_days": 274
+              },
+              {
+                "seniority_months_from": 60,
+                "window_months": 24,
+                "comporto_days": 365
+              }
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "116-117",
+                "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+                "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1° giorno e fino al 180° giorno; in caso di malattia di durata inferiore o pari a 6 giorni viene riconosciuta al lavoratore un'integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4° giorno e fino al 180°."
+              },
+              "transformation": "The rule of every worker of the sector, stated for the category because the base rule by category is the one of art. 118, of the Area Tessile/Moda alone. Settore Chimica, Gomma Plastica, Vetro: the whole net pay from the first day when the illness lasts more than 6 days, from the fourth when it does not, to the 180th. For every worker: the text makes no exception for the impiegati. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          }
         }
       },
       "vetro": {
@@ -12705,6 +12994,136 @@
                 "verified_at": "2026-12-23T18:08:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+              }
+            }
+          }
+        },
+        "sickness_rules_by_category": {
+          "impiegato": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "carenza_min_days": 6,
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 181,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 181,
+                "day_until": null,
+                "integration_rate": "0"
+              }
+            ],
+            "net_basis": true,
+            "comporto_bands": [
+              {
+                "seniority_months_from": 0,
+                "comporto_days": 274
+              },
+              {
+                "seniority_months_from": 60,
+                "comporto_days": 365
+              }
+            ],
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 24,
+                "comporto_days": 274
+              },
+              {
+                "seniority_months_from": 60,
+                "window_months": 24,
+                "comporto_days": 365
+              }
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "116-117",
+                "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+                "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1° giorno e fino al 180° giorno; in caso di malattia di durata inferiore o pari a 6 giorni viene riconosciuta al lavoratore un'integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4° giorno e fino al 180°."
+              },
+              "transformation": "The rule of every worker of the sector, stated for the category because the base rule by category is the one of art. 118, of the Area Tessile/Moda alone. Settore Chimica, Gomma Plastica, Vetro: the whole net pay from the first day when the illness lasts more than 6 days, from the fourth when it does not, to the 180th. For every worker: the text makes no exception for the impiegati. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          "quadro": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "carenza_min_days": 6,
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 181,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 181,
+                "day_until": null,
+                "integration_rate": "0"
+              }
+            ],
+            "net_basis": true,
+            "comporto_bands": [
+              {
+                "seniority_months_from": 0,
+                "comporto_days": 274
+              },
+              {
+                "seniority_months_from": 60,
+                "comporto_days": 365
+              }
+            ],
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 24,
+                "comporto_days": 274
+              },
+              {
+                "seniority_months_from": 60,
+                "window_months": 24,
+                "comporto_days": 365
+              }
+            ],
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                  "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                  "kind": "associazione",
+                  "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                  "published_on": "2024-07-16",
+                  "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+                },
+                "page": "116-117",
+                "section": "Art. 98 - Trattamento in caso di malattia ed infortunio per l'Area Chimica/Ceramica",
+                "quote": "calcolato sulla normale retribuzione di fatto al netto delle ritenute a carico del lavoratore, tale da fargli conseguire complessivamente i seguenti importi: in caso di malattia o infortunio non sul lavoro superiore a 6 giorni, le aziende garantiranno ai lavoratori un'integrazione economica fino al raggiungimento del 100% a partire dal 1° giorno e fino al 180° giorno; in caso di malattia di durata inferiore o pari a 6 giorni viene riconosciuta al lavoratore un'integrazione economica a carico dell'azienda fino al raggiungimento del 100% della retribuzione a partire dal 4° giorno e fino al 180°."
+              },
+              "transformation": "The rule of every worker of the sector, stated for the category because the base rule by category is the one of art. 118, of the Area Tessile/Moda alone. Settore Chimica, Gomma Plastica, Vetro: the whole net pay from the first day when the illness lasts more than 6 days, from the fourth when it does not, to the 180th. For every worker: the text makes no exception for the impiegati. The job is kept 9 months up to 5 years of service, 12 beyond (274 and 365 days), for one illness and for several over 24 months. Not modelled, no pay depends on it: the hospital stay that lengthens the job by 30 days at most. The probation is not left out: \"non in prova\" is in the sentence on the job, not in the one on the pay; on the other reading a worker in the probation has the INPS indemnity alone.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2027-01-02T00:00:00Z",
+                "effective_from": "2024-07-16",
+                "verification_status": "unverified"
               }
             }
           }
@@ -13238,6 +13657,67 @@
             }
           }
         }
+      },
+      "pulitintolavanderie": {
+        "sickness_rules": {
+          "carenza_integration_rate": "0.8",
+          "full_pay_integration_rate": "1",
+          "carenza_min_days": 7,
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 9,
+              "integration_rate": "0.8",
+              "gross_basis": true
+            },
+            {
+              "day_from": 9,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "day_until": null,
+              "integration_rate": "0"
+            }
+          ],
+          "net_basis": true,
+          "max_duration_days": 365,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 21,
+              "comporto_days": 365
+            }
+          ],
+          "full_from_first_day_over": 21,
+          "full_from_first_day_until": 180,
+          "disabled_comporto_days": 455,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "116, 127",
+              "section": "Art. 109, Settore Pulitintolavanderia (operai); Art. 97",
+              "quote": "Per il Settore Pulitintolavanderia: - l'80% della retribuzione normale di fatto dal 1° al 8° giorno d'assenza. Tale trattamento non verrà corrisposto nei primi 3 giorni d'assenza per malattia di durata inferiore a 8 giorni di calendario; - il 100% della retribuzione normale di fatto netta dal 9° al 180° giorno d'assenza. Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario. [...] [p. 116] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi. L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie. [...] Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+            },
+            "transformation": "Operai and their apprentices: 80% of the gross pay to day 8, no waiting day under 8 calendar days, 100% of the net pay from day 9 to 180, from the first day when the illness lasts over 21 days. The job is kept 365 days over 21 months, the same as the operai of the base rule (art. 97, which also prints 24 months: 21 is the worker-favourable reading), 455 with a disability certified under L. 68/1999.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T00:00:00Z",
+              "effective_from": "2024-07-16",
+              "verification_status": "unverified"
+            }
+          }
+        }
       }
     },
     "notice": {
@@ -13515,6 +13995,144 @@
             "verified_at": "2026-12-23T18:08:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-tessile-moda-artigianato-confartigianato-work-injury-pay"
+          }
+        }
+      }
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 90,
+              "comporto_days": 365,
+              "window_months": 21,
+              "full_pay_months": 3,
+              "comporto_months": 12,
+              "treatment_months": 6,
+              "steps": [
+                {
+                  "day_from": 91,
+                  "day_until": 181,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 120,
+              "full_pay_days": 120,
+              "comporto_days": 365,
+              "window_months": 21,
+              "full_pay_months": 4,
+              "comporto_months": 12,
+              "treatment_months": 10,
+              "steps": [
+                {
+                  "day_from": 121,
+                  "day_until": 301,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ],
+          "disabled_comporto_increase": "0.2459"
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "116, 132",
+            "section": "Art. 118, Settore Tessile, Abbigliamento, Calzaturiero e Settore Pulitintolavanderia (impiegati, intermedi e quadri); Art. 97",
+            "quote": "In caso di malattia il lavoratore avente una anzianità fino a 10 anni ha diritto alla corresponsione della intera retribuzione di fatto per i primi tre mesi e della metà per i successivi 3 mesi. Il lavoratore avente una anzianità superiore ai 10 anni ha diritto alla corresponsione della intera retribuzione di fatto per i primi 4 mesi e della metà per i successivi 6 mesi. [...] [p. 116] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi. L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie. [...] Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+          },
+          "transformation": "Impiegati, intermedi and quadri (Parte Quadri Impiegati Intermedi): the whole gross pay from the first day for three calendar months and half for three more; four and six from 120 completed months of service. DECLARED READING: the months are of each illness and its relapses, since the clause names no window across illnesses; when another illness falls in the 21 months the months are of 30 days. The job is kept 12 months, of one illness or of several in 21 months (art. 97, which also prints 24: the worker-favourable reading). The 90 more days of a disability certified under L. 68/1999 keep the job without pay: 0.2459 of the comporto, rounded up, is 90 days on 365 and on 366.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-07-16",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 90,
+              "comporto_days": 365,
+              "window_months": 21,
+              "full_pay_months": 3,
+              "comporto_months": 12,
+              "treatment_months": 6,
+              "steps": [
+                {
+                  "day_from": 91,
+                  "day_until": 181,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 120,
+              "full_pay_days": 120,
+              "comporto_days": 365,
+              "window_months": 21,
+              "full_pay_months": 4,
+              "comporto_months": 12,
+              "treatment_months": 10,
+              "steps": [
+                {
+                  "day_from": 121,
+                  "day_until": 301,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ],
+          "disabled_comporto_increase": "0.2459"
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+              "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+              "kind": "associazione",
+              "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+              "published_on": "2024-07-16",
+              "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+            },
+            "page": "116, 132",
+            "section": "Art. 118, Settore Tessile, Abbigliamento, Calzaturiero e Settore Pulitintolavanderia (impiegati, intermedi e quadri); Art. 97",
+            "quote": "In caso di malattia il lavoratore avente una anzianità fino a 10 anni ha diritto alla corresponsione della intera retribuzione di fatto per i primi tre mesi e della metà per i successivi 3 mesi. Il lavoratore avente una anzianità superiore ai 10 anni ha diritto alla corresponsione della intera retribuzione di fatto per i primi 4 mesi e della metà per i successivi 6 mesi. [...] [p. 116] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi. L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie. [...] Le parti convengono che il periodo di comporto di cui al presente articolo viene elevato di ulteriori 90 giorni per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999."
+          },
+          "transformation": "Impiegati, intermedi and quadri (Parte Quadri Impiegati Intermedi): the whole gross pay from the first day for three calendar months and half for three more; four and six from 120 completed months of service. DECLARED READING: the months are of each illness and its relapses, since the clause names no window across illnesses; when another illness falls in the 21 months the months are of 30 days. The job is kept 12 months, of one illness or of several in 21 months (art. 97, which also prints 24: the worker-favourable reading). The 90 more days of a disability certified under L. 68/1999 keep the job without pay: 0.2459 of the comporto, rounded up, is 90 days on 365 and on 366.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T00:00:00Z",
+            "effective_from": "2024-07-16",
+            "verification_status": "unverified"
           }
         }
       }

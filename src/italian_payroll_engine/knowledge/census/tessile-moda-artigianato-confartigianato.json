@@ -60,11 +60,24 @@
         "section": "Art. 118"
       },
       "discriminant": "clerical_tiers",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use category and seniority tiers with calendar-month bounds; apply the longer tier strictly above ten years. Illustration: month four of a five-month illness, EUR 100 gross daily comparator, EUR 50 target rather than full net."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_clerks_keep_the_job_over_21_months",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_ten_years_of_service_bring_the_longer_scale[a-month-less]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_ten_years_of_service_bring_the_longer_scale[ten-years-on-the-first-day]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_textile_clerks_have_half_pay_after_three_months[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_textile_clerks_have_half_pay_after_three_months[quadro]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_textile_clerks_have_the_first_days_whole[None]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_textile_clerks_have_the_first_days_whole[calzaturiero]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_textile_clerks_have_the_first_days_whole[lavorazioni_a_mano]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_textile_clerks_have_the_first_days_whole[pulitintolavanderie]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_textile_clerks_have_the_first_days_whole[tessile_abbigliamento]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_the_textile_scale_does_not_reach_the_chemical_clerks[chimica]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_the_textile_scale_does_not_reach_the_chemical_clerks[vetro]"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 118, p. 132, for the impiegati, intermedi and quadri."
     },
     {
       "id": "sickness_eyewear_clerical",
@@ -75,11 +88,14 @@
         "section": "Art. 118"
       },
       "discriminant": "eyewear_clerical",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules.occhialeria",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules.occhialeria.sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bind the gross 180-day treatment separately for eyewear clerical workers. A single EUR 100 day increases from zero waiting pay to EUR 100."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_clerks_keep_the_job_over_21_months",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_eyewear_clerks_have_the_whole_pay_for_180_days"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 118, p. 132, Settore Occhialeria."
     },
     {
       "id": "sickness_eyewear_operai",
@@ -90,11 +106,14 @@
         "section": "Art. 109"
       },
       "discriminant": "eyewear_operai",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules.occhialeria",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules.occhialeria.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bind Art. 109 gross 80% through day 20 and full net thereafter; retroactive only over 28 days. On day 10 of a 20-day episode at EUR 100 comparator, target EUR 80 gross instead of full net."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_eyewear_operai_have_80_per_cent_to_the_twentieth_day",
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_eyewear_operai_have_the_first_days_whole_over_28_days"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 109, p. 127, Settore Occhialeria."
     },
     {
       "id": "sickness_laundry_sector",
@@ -105,11 +124,13 @@
         "section": "Art. 109"
       },
       "discriminant": "laundry_sector",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules.pulitintolavanderie.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bind laundry operai separately from the textile base. On day 8 of a short illness at EUR 100 gross comparator, target EUR 80 gross instead of the full-net comparator. A reliable payroll subsector input is required."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_moda_artigianato_textile_sickness_text.py::test_laundry_operai_have_80_per_cent_to_the_eighth_day"
+      ],
+      "remediation": "The rule is derived: another model still has to read art. 109, p. 127, Settore Pulitintolavanderia."
     },
     {
       "id": "sickness_serious_illness_retention",
