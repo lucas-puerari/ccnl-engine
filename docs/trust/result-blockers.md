@@ -55,9 +55,21 @@ Senza blocchi il risultato è pagabile. Il motore segnala ogni causa una volta: 
 | `incomplete` | Almeno un importo indeterminato |
 | `rejected` | Input inadatti a un risultato significativo |
 
-**Categoria ignota.** Nell’edilizia `pay_category_unknown` lascia gli importi mensili; `premium_category_unknown` lascia le ore senza premio. `seniority_category_unknown` esclude gli scatti diversi per categoria, non quelli uguali. Nell’artigianato `employer_rate_category_assumed` applica il 26,93% degli operai anziché il 24,71% di impiegati e quadri. Nelle terme `absence_holiday_category_unknown` esclude l’integrazione del patrono se la festività non è già interamente pagata. Per `frozen_increments_unknown` e `seniority_kept_from_higher_level` vedi [Scatti di anzianità](../engine/pay-components-seniority.md).
+**Categoria ignota** (operaio, impiegato, quadro).
 
-**Trattenute provvisorie.** `somma_esente_band_assumed` usa solo il reddito presso questo datore per la percentuale. Con `withholding_shortfall_unrecovered` comunica al lavoratore l’imposta non trattenuta. `personal_withholding_residual` indica la parte del pignoramento o della cessione che il motore non trattiene sul TFR alla cessazione.
+- `pay_category_unknown` (edilizia): lascia gli importi mensili.
+- `premium_category_unknown` (edilizia): lascia le ore senza premio.
+- `seniority_category_unknown`: esclude gli scatti diversi per categoria, non quelli uguali.
+- `employer_rate_category_assumed` (artigianato): applica il 26,93% degli operai, non il 24,71% di impiegati e quadri.
+- `absence_holiday_category_unknown` (terme): senza integrazione del patrono, se la festività non è già pagata per intero.
+
+Per `frozen_increments_unknown` e `seniority_kept_from_higher_level` vedi [Scatti di anzianità](../engine/pay-components-seniority.md).
+
+**Trattenute provvisorie.**
+
+- `somma_esente_band_assumed`: la percentuale della somma esente si sceglie sul solo reddito presso questo datore.
+- `withholding_shortfall_unrecovered`: comunica al lavoratore l'imposta non trattenuta.
+- `personal_withholding_residual`: la parte del pignoramento o della cessione che il motore non trattiene sul TFR alla cessazione.
 
 ### Copertura { #coverage }
 
@@ -78,12 +90,23 @@ Il [riferimento delle API](../api/index.md) indica i valori preimpostati. La map
 - `absence_is_fact`: il default è un fatto. Nessun evento o cessazione, nessuna rinuncia a un regime, disabilità certificata o condizione di genitore unico dichiarata, nessuna opzione contributiva esercitata.
 - `requires_fact`: il valore preimpostato rappresenta un fatto non dichiarato.
   - `requirement`: fatto di applicabilità nel registro (residenza, famiglia), blocco `requirement_unresolved`.
-  - `reported`: se serve, il motore segnala `missing_fact` o errore di input. Riguarda anzianità, categoria, storia contributiva, settore, attività del datore, reddito dell'anno prima e reddito dell'anno corrente con familiari a carico; data di firma del rinnovo e periodo di riferimento degli arretrati; ore soggette a contribuzione nel lavoro domestico; nascita del figlio, reddito proprio, residenza, convivenza e quota del familiare che può ottenere la detrazione dell'art. 12 TUIR; percorso di apprendistato tra più opzioni; ulteriore 1% IVS trattenuto da altri datori quando se ne importa l'imponibile e l'esecuzione regola l'1%; aliquota INAIL della posizione senza aliquota settoriale (solo costo); stato iniziale dopo la prima esecuzione di un rapporto con inizio dichiarato; imponibile INPS di altri rapporti con massimale o soglia dell'1%; fondo TFR al 31 dicembre dell'anno prima nell'esecuzione di dicembre; destinazione del TFR al Fondo Tesoreria; rivalutazioni, acconti del fondo e quote TFR importate quando il motore liquida il TFR alla cessazione; primo giorno della storia di malattia importata ed esenzione delle assenze brevi quando il CCNL conta più episodi; redditi oltre il rapporto se spetta la somma esente; tempo pieno se sono indicate ore settimanali; mansioni del livello con indennità riservata; adesione al fondo pensione salvo lavoro domestico; sospensione dei ratei per assenza; rinnovi ed esclusione NASpI del contratto a termine.
+  - `reported`: se serve, il motore segnala `missing_fact` o errore di input. Riguarda:
+    - **persona e rapporto:** anzianità, categoria, storia contributiva, settore, attività del datore; tempo pieno se sono indicate ore settimanali; mansioni del livello con indennità riservata; percorso di apprendistato tra più opzioni; rinnovi ed esclusione NASpI del contratto a termine; `Employment.weekly_hours` (senza: tempo pieno; errore nel CCNL domestico);
+    - **redditi:** reddito dell'anno prima; reddito dell'anno corrente con familiari a carico; redditi oltre il rapporto se spetta la somma esente;
+    - **familiari:** nascita del figlio, reddito proprio, residenza, convivenza e quota del familiare che può ottenere la detrazione dell'art. 12 TUIR;
+    - **contributi:** ore soggette a contribuzione nel lavoro domestico; ulteriore 1% IVS (pensione) trattenuto da altri datori, se ne importi l'imponibile e l'esecuzione regola l'1%; aliquota INAIL della posizione senza aliquota settoriale (solo costo); imponibile INPS di altri rapporti con massimale o soglia dell'1%; adesione al fondo pensione, salvo lavoro domestico;
+    - **TFR:** fondo al 31 dicembre dell'anno prima nell'esecuzione di dicembre; destinazione al Fondo Tesoreria; rivalutazioni, acconti del fondo e quote importate quando il motore liquida il TFR alla cessazione;
+    - **storia e arretrati:** stato iniziale dopo la prima esecuzione di un rapporto con inizio dichiarato; primo giorno della storia di malattia importata ed esenzione delle assenze brevi quando il CCNL conta più episodi; sospensione dei ratei per assenza; data di firma del rinnovo e periodo di riferimento degli arretrati.
   - `pending`: il default sceglie ancora un ramo senza blocco. Dichiara questi campi come obbligatori.
 
 | Campo `pending` | Effetto del default |
 |---|---|
 | `Employment.employment_period` | Mese intero e ratei pieni anche con assunzione o cessazione inframensile; dopo la prima esecuzione serve lo stato iniziale |
-| `Employment.weekly_hours` | Tempo pieno; il CCNL domestico genera errore senza questo valore |
+| `Employment.qualifying_shifts`, `Employment.weekly_shifts` | Saldo PAR (permessi) inesatto |
+| `EmployerProfile.flexibility_programme_month` | Permessi di flessibilità per anno solare, inesatti; ore residue pagate solo a fine rapporto |
+| `SeniorityFact.birth_date` | Assunto da adulto: dove gli scatti partono da un'età, conta tutto il servizio |
+| `SeniorityFact.career_months` | I mesi di servizio valgono come carriera |
+| `EmploymentPeriod.uninterrupted_service_started_on` | L'assunzione vale come inizio del servizio |
+| `ImportedRatei.weighted` | Ratei importati pagati alle ore dell'esecuzione che li paga |
 
 `Dependent.dependent_from` e `dependent_until` non hanno default: `None` indica un estremo aperto. `OpeningBalances.inps_bases`, `surtax_obligations` e `recoveries` non hanno default: l'importazione dichiara quanto stabilito dal precedente fornitore, `()` se nulla; senza imponibile INPS di un'esecuzione chiusa nell'anno di competenza c'è errore di input. Conta il contenuto dello stato iniziale: `PeriodState.zero()` dichiarato dopo l'avvio blocca come il default, e così tutte le esecuzioni che ne derivano (`PeriodState.history_known` è `False` alla chiusura). Un'esecuzione omessa in un anno per mancanza di regole retributive blocca le successive e il conguaglio dell'anno (`PeriodState.uncomputed_runs`). Vedi [stato iniziale e saldi importati](../engine/opening-state.md).
