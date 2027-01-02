@@ -205,7 +205,7 @@ def _handle_parental_leave(
     integration = top_up_integration(eligible, days.rates, daily, rules, terms.pay)
     company, company_pay = company_integration(
         _covered_days(event, days, span[1], rules, rates.indemnity_rate),
-        event.topped_up_days_before or 0,
+        event.topped_up_days_before,
         span[0],
         rules,
         terms.pay,

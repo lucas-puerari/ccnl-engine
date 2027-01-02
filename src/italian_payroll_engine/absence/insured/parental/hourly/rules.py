@@ -214,22 +214,41 @@ def hourly_top_up(
     taken = Fraction(event.topped_up_days_before or 0)
     amount = Fraction(0)
     covered = Fraction(0)
-    months = rule.company_months
+    alone = Fraction(0)
     for day, part, rate in _eligible(days, span[1], rule, standard_rate):
         limit = rule.max_days_on(day)
         used = part if limit is None else min(part, max(Fraction(0), limit - taken))
         taken += used
+        company = (
+            Fraction(0) if rate else _company_part(rule, limit, taken, part - used)
+        )
+        taken += company
         if day >= span[0]:
             amount += Fraction(rule.due(day, rate, daily, pay)) * used
             covered += used
-        if months is not None and limit is not None and not rate:
-            left = max(Fraction(0), limit + months.max_days - taken)
-            alone = min(part - used, left)
-            taken += alone
-            if day >= span[0]:
-                amount += Fraction(months.due(pay)) * alone
-                covered += alone
-    return money(_decimal(amount)), _decimal(covered)
+            alone += company
+    if rule.company_months is not None:
+        amount += Fraction(rule.company_months.due(pay)) * alone
+    return money(_decimal(amount)), _decimal(covered + alone)
+
+
+def _company_part(
+    rule: ParentalTopUp, limit: int | None, taken: Fraction, left: Fraction
+) -> Fraction:
+    """Return the part of an unpaid day the company months cover.
+
+    Args:
+        rule: The clause.
+        limit: The days of the top-up, which the company months follow.
+        taken: The days the clause paid so far.
+        left: The part of the day past the top-up.
+
+    Returns:
+        ``left`` or what remains of the months, zero without them.
+    """
+    if rule.company_months is None or limit is None:
+        return Fraction(0)
+    return min(left, max(Fraction(0), limit + rule.company_months.max_days - taken))
 
 
 def _eligible(

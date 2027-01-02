@@ -233,7 +233,7 @@ def rule_for_child(
 
 def company_integration(
     covered: list[tuple[date, Decimal | None]],
-    before: int,
+    before: int | None,
     first: date,
     rules: ParentalTopUp | None,
     pay: MonthPay,
@@ -244,7 +244,8 @@ def company_integration(
 
     Args:
         covered: The days the clause covers and the rate INPS pays on each.
-        before: The days the clause paid before the first of them.
+        before: The days the clause paid before the first of them; without it
+            no day is covered.
         first: First day of the run.
         rules: The clause, ``None`` without one.
         pay: The pay of the month.
@@ -254,7 +255,7 @@ def company_integration(
     """
     if rules is None or rules.company_months is None or rules.max_days is None:
         return 0, Decimal(0)
-    used, days, months = before, 0, rules.company_months
+    used, days, months = before or 0, 0, rules.company_months
     for day, rate in covered:
         if used < rules.max_days:
             used += 1
