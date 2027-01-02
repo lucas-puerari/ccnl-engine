@@ -63,11 +63,11 @@ from italian_payroll_engine.employment.fact.category.rules import step_category_
 from italian_payroll_engine.employment.fact.cigo.validators import cigo_activity_issue
 from italian_payroll_engine.employment.fact.cohort.rules import cohort_allowance_issue
 from italian_payroll_engine.employment.fact.entry_clause.rules import entry_clause_issue
-from italian_payroll_engine.employment.fact.fourteenth.rules import (
-    fourteenth_headcount_issue,
-)
 from italian_payroll_engine.employment.fact.ferie_allowance.rules import (
     ferie_allowance_issue,
+)
+from italian_payroll_engine.employment.fact.fourteenth.rules import (
+    fourteenth_headcount_issue,
 )
 from italian_payroll_engine.employment.fact.legacy_element.rules import (
     legacy_element_issue,
