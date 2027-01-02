@@ -57,7 +57,7 @@ class DefaultWeek(BaseModel):
         """
         if subsector in self.subsector_hours:
             return self.subsector_hours[subsector]
-        later = self.later_hire_hours
-        if later is None or self.hired_after is None or hired_on is None:
+        last = self.hired_after
+        if last is None or hired_on is None or hired_on <= last:
             return self.hours
-        return later if hired_on > self.hired_after else self.hours
+        return self.later_hire_hours or self.hours
