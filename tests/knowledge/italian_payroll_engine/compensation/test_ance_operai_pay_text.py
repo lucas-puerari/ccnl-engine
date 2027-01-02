@@ -246,3 +246,41 @@ def test_the_hours_of_a_part_time(kind: OvertimeKind, pay: str) -> None:
     result = building_payslip(_LEVEL_3, hours=80, weekly=20, events=(event,))
     paid = [i.amount for i in result.pay_items if i.item_id.endswith("_evt0")]
     assert paid == [Decimal(pay)]
+
+
+@pytest.mark.parametrize(
+    ("level", "pay"),
+    [
+        ("1", "1136.96"),
+        ("2", "1330.56"),
+        ("3", "1478.40"),
+        ("4", "1591.04"),
+        ("D2", "909.92"),
+    ],
+)
+def test_the_hours_of_the_minimo(level: str, pay: str) -> None:
+    """Annex A (p. 110): 176 hours at 6.46, 7.56, 8.40, 9.04; row c) at 5.17."""
+    items = _items(building_payslip(f"edilizia-ance {level} operaio", hours=176))
+
+    assert items["base_salary"] == Decimal(pay)
+
+
+@pytest.mark.parametrize(
+    ("hours", "share", "solidarity"),
+    [(176, "12.10", "1.21"), (100, "8.25", "0.83")],
+    ids=["month", "floor-of-120-hours"],
+)
+def test_the_sanedil_contribution(hours: int, share: str, solidarity: str) -> None:
+    """Sanedil (p. 102): 0.60% of minimo, contingenza, EDR, on 120 hours at least.
+
+    8.40, 3.00 and 0.06 an hour: 2,016.96 on 176 hours, 1,375.20 on the floor; the
+    firm pays 10% of solidarity on it.
+    """
+    items = building_payslip(_LEVEL_3, hours=hours).pay_items
+    paid = {
+        i.item_id.rsplit("_", 1)[1]: i.amount
+        for i in items
+        if i.item_id.startswith("sanedil_")
+    }
+
+    assert paid == {"er": Decimal(share), "solidarity": Decimal(solidarity)}
