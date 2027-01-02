@@ -65,7 +65,7 @@ def test_a_transfer_is_paid_a_month(
     ids=["whole-day", "partial-day", "abroad"],
 )
 def test_a_day_of_a_mission(hours: str, paid: str, *, abroad: bool) -> None:
-    """Art. 196 (p. 179): 15, 10 or 20% of a 26th of 1,686.59, a travel firm."""
+    """Art. 196 (p. 174): 15, 10 or 20% of a 26th of 1,686.59, a travel firm."""
     mission = TravelAllowanceEvent(
         date(2026, 9, 10),
         1,

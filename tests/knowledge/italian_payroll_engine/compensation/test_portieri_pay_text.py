@@ -312,7 +312,7 @@ def test_the_substitute_of_the_housing(lodging: ServiceLodging, paid: str) -> No
 
 @pytest.mark.parametrize(("level", "tfr"), [("A1", "85.80"), ("A2", "87.49")])
 def test_the_lodging_in_kind_enters_the_tfr(level: str, tfr: str) -> None:
-    """Art. 134 c. 3 (p. 67): 19.34, 1.72 and 1.72 for a porter with lodging.
+    """Art. 134 c. 3 (p. 80): 19.34, 1.72 and 1.72 for a porter with lodging.
 
     1,260.42 / 13.5 = 93.36 and 1,283.20 / 13.5 = 95.05, less 7.56, 0.50% of the
     1,511.38 INPS counts at least.

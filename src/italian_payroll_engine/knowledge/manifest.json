@@ -3798,7 +3798,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "32b3937cf32dafc2c0f1e2a992e27fdd34b35f15fcaf059552c30b5e5750c9c6",
+      "source_hash": "334424f1b1507805b1902b4bb821808096313f7da645b23cd0c264a1f584873b",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/industria-turistica-federturismo.json.gz",

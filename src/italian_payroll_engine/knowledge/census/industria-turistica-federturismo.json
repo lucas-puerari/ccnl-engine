@@ -1175,8 +1175,7 @@
         "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-industria-turistica-federturismo]",
         "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[liberation-on-saturday-industria-turistica-federturismo]",
         "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_nothing_off_the_rest_day[industria-turistica-federturismo]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_a_holiday_in_a_suspension[another-reason]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_a_holiday_in_a_suspension[fourth-of-november]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_a_holiday_in_a_suspension[another-reason]"
       ],
       "remediation": "Recheck the linked tests against art. 86 (2016 text, PDF p. 105) when the text changes"
     },

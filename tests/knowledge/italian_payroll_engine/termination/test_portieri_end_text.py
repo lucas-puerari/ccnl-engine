@@ -183,7 +183,7 @@ def test_a_new_parent_who_resigns_has_the_indemnity() -> None:
 def test_the_notice_in_lieu_of_the_other_workers(
     level: str, hired: date, due: str
 ) -> None:
-    """Arts. 135, 137 and 139 (pp. 68-70): 14, 90 or 60, and 45 calendar days.
+    """Arts. 135, 137 and 139 (pp. 80-82): 14, 90 or 60, and 45 calendar days.
 
     A day is a thirtieth of the month with its thirteenth: B5 1,264.51 and 20.76;
     C1 2,236.10, 155.00 and 46.66, or 23.33; D1 1,459.90; D3 1,458.58.

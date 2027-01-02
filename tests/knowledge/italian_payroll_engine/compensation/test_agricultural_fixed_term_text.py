@@ -153,7 +153,7 @@ def test_the_ratei_of_a_short_term(absent: tuple[date, ...], paid: str) -> None:
 
 
 def test_the_month_once_transformed() -> None:
-    """Art. 23 (C p. 26): once permanent, "la stessa disciplina" of the others.
+    """Art. 23 (C p. 27): once permanent, "la stessa disciplina" of the others.
 
     A full month of 169 hours as a fixed-term worker: 1,330.25 and 30.44% of it,
     404.93.  The same month after the transformation: 1,330.25 and no terzo
