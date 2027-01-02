@@ -40,7 +40,14 @@ Risultato:
 
 ## Base giornaliera INPS { #inps-daily-base }
 
-In `SicknessEpisode.inps_base` indica la retribuzione teorica UniEmens del mese subito precedente, i giorni lavorati o pagati, le somme ricorrenti dell’anno e, per un mese incompleto, la paga mensile piena. Il motore usa il CCNL vigente in quel mese per calcolare la quota mensile delle mensilità aggiuntive sulla paga piena. Paga e quota danno la retribuzione media globale giornaliera (RMGG), base dell’indennità INPS.
+In `SicknessEpisode.inps_base` indica, per il mese subito precedente:
+
+- la retribuzione teorica UniEmens (la denuncia mensile all’INPS);
+- i giorni lavorati o pagati;
+- le somme ricorrenti dell’anno;
+- per un mese incompleto, la paga mensile piena.
+
+Il motore usa il CCNL vigente in quel mese per calcolare la quota mensile delle mensilità aggiuntive sulla paga piena. Paga e quota danno la retribuzione media globale giornaliera (RMGG), base dell’indennità INPS.
 
 | Categoria | RMGG |
 | --- | --- |
@@ -55,9 +62,18 @@ Se la base non è utilizzabile, il motore simula l’indennità con la quota gio
 
 ## Giorni e riposo settimanale { #days-and-weekly-rest }
 
-La quota di malattia del CCNL esclude `Employment.weekly_rest_day` (domenica se non lo indichi). La domenica conta se il riposo cade altrove. Una festività sul riposo segue la regola festiva di malattia o infortunio, salvo che la quota festività la paghi già.
+La quota di malattia del CCNL esclude `Employment.weekly_rest_day` (domenica se non lo indichi). La domenica conta se il riposo cade altrove.
 
-Con una base INPS dichiarata, per l’operaio contano i feriali, incluso il sabato della settimana corta. Non contano domeniche e festività nazionali. Per impiegati e lavoratori dello spettacolo contano tutti i giorni tranne le festività di domenica. Per l’INPS conta la domenica anche se il riposo cade altrove. Senza base dichiarata il motore usa i giorni pagabili del CCNL. Tra le festività nazionali conta il 4 ottobre dal 2026.
+Una festività sul riposo segue la regola festiva di malattia o infortunio, salvo che la quota festività la paghi già.
+
+Con una base INPS dichiarata contano:
+
+- per l’operaio i feriali, incluso il sabato della settimana corta, ma non domeniche e festività nazionali;
+- per impiegati e lavoratori dello spettacolo tutti i giorni tranne le festività di domenica.
+
+Per l’INPS conta la domenica anche se il riposo cade altrove.
+
+Senza base dichiarata il motore usa i giorni pagabili del CCNL. Tra le festività nazionali conta il 4 ottobre dal 2026.
 
 Fonti: circolari INPS 134368 A.G.O. 14/1981, punto 11; 55/2024, Allegato 1, punti 7.2.1 e 7.2.2; 132/2021, punto 2.4 (spettacolo); L. 260/1949 e successive modifiche (festività).
 
