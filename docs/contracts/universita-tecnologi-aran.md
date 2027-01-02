@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 136 su 138 |
+| **Clausole con risposta** | 137 su 138 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -126,7 +126,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | Art. 109 c. 9 | calcolata |
     | Ferie | Art. 94 c. 9 | non cambia la busta paga |
     | Ferie | Art. 95 c. 1 | calcolata |
-    | Ferie | Art. 95 c. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata, lettura da confermare |
+    | Ferie | Art. 95 c. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 95 c. 14 | calcolata |
     | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | calcolata |
     | Ferie | Art. 95 c. 7 | calcolata |
