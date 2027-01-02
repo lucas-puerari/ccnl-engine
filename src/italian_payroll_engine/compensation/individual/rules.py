@@ -357,6 +357,8 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
     if contract.individual_decisions is not None:
         return contract.individual_decisions
     elements = ctx.request.individual_elements
+    if not elements:
+        return ()
     day = contract.tctx.pay
     ccnl = contract.ccnl
     priced = _ordinary_amounts(

@@ -122,14 +122,22 @@ class AbsenceReason(BaseModel):
         if not self.shares and (self.categories or self.roles):
             msg = "categories and roles are for a reason with shares"
             raise ValueError(msg)
-        if self.longest_days is not None and not (self.shares or self.suspends_accrual):
-            msg = "a maximum span requires paid leave or suspended accrual"
-            raise ValueError(msg)
+        self._check_maximum_span()
         days = [s.valid_from for s in self.shares]
         if any(b <= a for a, b in itertools.pairwise(days)):
             msg = f"paid absence shares must increase in date; got {days}"
             raise ValueError(msg)
         return self
+
+    def _check_maximum_span(self) -> None:
+        """Check that a maximum span is allowed for this reason.
+
+        Raises:
+            ValueError: When the reason neither pays nor suspends accrual.
+        """
+        if self.longest_days is not None and not (self.shares or self.suspends_accrual):
+            msg = "a maximum span requires paid leave or suspended accrual"
+            raise ValueError(msg)
 
 
 def paid_share(

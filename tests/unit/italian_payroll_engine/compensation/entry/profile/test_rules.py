@@ -107,4 +107,4 @@ def test_the_bed_band_selects_exactly_one_grade(
     result = with_entry_profile(request, _CCNL)
     assert result.level_code == grade
     assert result.category is WorkerCategory.IMPIEGATO
-    assert result.roles == roles
+    assert result.roles == frozenset(roles)
