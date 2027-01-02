@@ -2741,7 +2741,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "010c6078ae6e86bd6ee27e902f3ebb0d1fccac68e8e8bdeddf96e5210f6bf474",
+    "source_hash": "50273b2ed20437fdc62ef36c85060f83c2b5cc0b8739aaf7b21cdd27326c0d42",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5668,7 +5668,6 @@
         "01-06",
         "easter_monday",
         "08-15",
-        "11-01",
         "12-08",
         "12-25",
         "12-26",
@@ -5680,25 +5679,36 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-poste-italiane-2024-2027",
-            "title": "CCNL Poste Italiane 2024–2027 (UIL Poste)",
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
             "kind": "associazione",
             "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
             "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
           },
-          "page": "PDF p. 100 (stampata p. 99)",
-          "section": "art. 37, comma V",
-          "quote": "V. Qualora le festività di cui al comma I coincidano con la domenica ovvero, per i soli lavoratori turnisti, in altro giorno della settimana fissato come riposo settimanale, fermo restando quanto previsto al comma successivo, al lavoratore spetta, oltre alla normale retribuzione mensile, un ulteriore trattamento economico pari ad 1/26 della retribuzione base mensile. Ove le stesse festività coincidano con la domenica e questa, per il personale turnista, sia considerata giorno lavorativo, non spetta al personale medesimo l’erogazione del trattamento economico di cui al presente comma, fermi restando quelli diversi previsti dal presente CCNL"
+          "page": "100",
+          "section": "Art. 37 c. I, V, VI, VII, VIII",
+          "quote": "limitatamente alla prima festività dell’anno cadente di"
         },
-        "transformation": "L'art. 37 comma V paga 1/26 della retribuzione base mensile per le festività del comma I cadenti di domenica; le festività codificate sono 04-25, 05-01, 06-02, 01-01, 01-06, easter_monday, 08-15, 11-01, 12-08, 12-25, 12-26, patron; il '1/26' fissa divisor='26'; 'per i soli lavoratori turnisti, in altro giorno della settimana fissato come riposo settimanale' impone on_rest_day=true. Il 4 novembre non compare nell'elenco del comma I e rientra nel trattamento delle festività soppresse del comma IX, non in una quota aggiuntiva: «IX. In relazione al combinato disposto della legge 5 marzo 1977 n. 54 e del D.P.R. 28 dicembre 1985 n. 792, a compensazione ed in luogo delle festività civili e religiose soppresse, vengono riconosciute 4 giornate di permesso retribuito all'anno. Tali permessi sono fruiti, compatibilmente con le esigenze organizzative e produttive, nell’anno di riferimento. Ove le relative giornate non fossero fruite entro detto termine, l’Azienda provvederà ad imputare, a tale titolo, i primi giorni di ferie goduti dal lavoratore nell’anno medesimo.» (art. 37, comma IX, PDF p. 101, stampata p. 100; SHA-256 PDF: 84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437). Quindi holidays resta invariato ed ex_november_fourth=null. I commi VI-VII riguardano invece la conversione del trattamento economico delle festività del comma I cadenti di domenica in permessi; non risultano on_saturday, on_coincident_holiday, exclude_compensatory_rest_day, fourth_november_on_sunday, annual_share, week_days_divisors, excluded.",
-        "extraction": {
-          "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-14T00:00:00Z",
-          "effective_from": "2024-01-01",
-          "verification_status": "unverified"
+        "transformation": "C. V: a holiday of c. I, or the patron day, on a Sunday (for shift workers on their day of rest) pays 1/26 of the monthly pay. C. VI: from 2025 the first one of the year on a Sunday gives a day of leave, \"in nessun caso monetizzabile\", in its place: in 2026 it is 1 November, the only listed holiday on a Sunday, which is left out until 2027; in 2027 it is 25 April. DECLARED READING: 25 April, 1 May and 2 June stay paid, since L. 260/1949 art. 5 pays them on a Sunday, and the day of leave is added to the pay; 4 October is not in the closed list of c. I. C. VII: for the others the worker may choose a day of leave (holidays_as_permit). The engine does not credit the day of c. VI nor the two hours and the hour of c. VIII, none of which is ever paid. A worker whose patron day falls on an earlier Sunday of 2026 is paid that day and not 1 November: one 26th, as due. The next year whose first Sunday holiday is not one of the three of the law is 2030 (6 January): the list of that year is to be changed then."
+      },
+      "added_from": [
+        {
+          "valid_from": "2027-01-01",
+          "holidays": [
+            "11-01"
+          ]
         }
-      }
+      ],
+      "permit_on_request": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "08-15",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ]
     },
     "capability_basis": {
       "shift_work": {

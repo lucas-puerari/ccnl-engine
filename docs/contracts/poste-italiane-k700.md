@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 24 su 156 |
+| **Clausole con risposta** | 27 su 156 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -133,10 +133,10 @@ La data di scadenza non è nei dati di questa pagina.
     | Domeniche e festività | Allegato 11 | calcolata |
     | Domeniche e festività | Art. 37 Dichiarazione a verbale | non ancora calcolata |
     | Domeniche e festività | Art. 37 I | non ancora calcolata |
-    | Domeniche e festività | Art. 37 V | calcolata, lettura da confermare |
+    | Domeniche e festività | Art. 37 V | calcolata |
     | Domeniche e festività | Art. 74; Allegato 11 | calcolata |
 
-??? note "Ferie, permessi e congedi: 35 clausole, 1 calcolata"
+??? note "Ferie, permessi e congedi: 35 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 34 XV | non ancora calcolata |
@@ -166,8 +166,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 35 F II | non ancora calcolata |
     | Permessi retribuiti | Art. 36 III | non ancora calcolata |
     | Permessi retribuiti | Art. 37 IX | non ancora calcolata |
-    | Permessi retribuiti | Art. 37 VI | non ancora calcolata |
-    | Permessi retribuiti | Art. 37 VII-VIII | non ancora calcolata |
+    | Permessi retribuiti | Art. 37 VI | calcolata |
+    | Permessi retribuiti | Art. 37 VII-VIII | calcolata |
     | Permessi retribuiti | Art. 38 A XIII | non ancora calcolata |
     | Permessi retribuiti | Art. 42 II-III | non ancora calcolata |
     | Permessi retribuiti | Art. 44 | non ancora calcolata |

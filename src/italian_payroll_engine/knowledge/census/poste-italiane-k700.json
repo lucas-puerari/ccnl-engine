@@ -1101,11 +1101,14 @@
         "section": "Art. 37 VI"
       },
       "discriminant": "first_sunday_holiday",
-      "rule": "ccnl/poste-italiane-k700:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Replace first Sunday holiday 1/26 pay with one paid day plus two paid hours, expiring year-end; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays.added_from",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_sunday_holidays_text.py::test_the_holidays_on_a_sunday[april-2027]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_sunday_holidays_text.py::test_the_holidays_on_a_sunday[november-2026]"
+      ],
+      "remediation": "The day of leave and the two hours of c. VIII are not credited in the leave balances. Set the list of 2030, when the first one is 6 January."
     },
     {
       "id": "paid_leave_military_recall",
@@ -1146,11 +1149,14 @@
         "section": "Art. 37 VII-VIII"
       },
       "discriminant": "other_sunday_holidays",
-      "rule": "ccnl/poste-italiane-k700:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow elective days for other coinciding holidays with one extra hour, and extra hour for patron coincidence; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays.permit_on_request",
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_sunday_holidays_text.py::test_a_holiday_of_the_law_is_not_swapped",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_sunday_holidays_text.py::test_a_later_holiday_taken_as_leave"
+      ],
+      "remediation": "The hour of c. VIII is not credited in the leave balances."
     },
     {
       "id": "paid_leave_pre_2003_pir",
@@ -1687,10 +1693,14 @@
       },
       "discriminant": "coincident_holiday_one_26th",
       "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays",
-      "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sunday_holidays holds relevant values; collect an exact poste-italiane-k700 test for sunday_holiday_coincident_holiday_one_26th asserting the source value and eligibility, and implement any missing condition."
+      "calculation": "src/italian_payroll_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_sunday_holidays_text.py::test_a_holiday_on_the_rest_day_of_a_shift_worker",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_sunday_holidays_text.py::test_the_holidays_on_a_sunday[august-2027]",
+        "tests/knowledge/italian_payroll_engine/absence/test_poste_sunday_holidays_text.py::test_the_holidays_on_a_sunday[december-2027]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_festive_special_turnist",

@@ -10,7 +10,7 @@
 | **Lavoratori** | 109.180 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 24 su 156 |
+| **Clausole con risposta** | 27 su 156 |
 
 [← Scheda del contratto](../poste-italiane-k700.md)
 
