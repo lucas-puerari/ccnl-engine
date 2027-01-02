@@ -69,3 +69,23 @@ def test_unhealthy_work() -> None:
     event = HardshipWorkEvent(_DAY, Decimal(20), ("lavori_nocivi_pericolosi",))
 
     assert events_paid(month("AS1", (2026, 9), event)) == [Decimal("25.82")]
+
+
+def test_half_the_week_is_half_the_pay() -> None:
+    """CCNL of 2010, art. 29 (p. 73), "principi di proporzionalità".
+
+    20 hours of 40 at AS1 with five steps, each element to the cent: 864.48 +
+    258.88 + 5.17 + 22.73 = 1,151.26.
+    """
+    half, whole = (WeeklyHours(Decimal(h)) for h in (20, 40))
+    result = month(
+        "AS1",
+        (2026, 9),
+        hired=date(2015, 1, 1),
+        employment={"weekly_hours": half, "full_time_weekly_hours": whole},
+    )
+    pay = ("base_salary", "allowance_", "seniority")
+
+    assert sum(
+        i.amount for i in result.pay_items if i.item_id.startswith(pay)
+    ) == Decimal("1151.26")

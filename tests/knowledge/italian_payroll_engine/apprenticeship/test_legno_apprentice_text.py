@@ -52,3 +52,29 @@ def test_the_apprentice_by_destination_and_month(
     )
 
     assert result.period_gross == Decimal(gross)
+
+
+@pytest.mark.parametrize(
+    ("months", "paid"),
+    [(0, "1241.37"), (12, "1354.23"), (24, "1467.07"), (36, "1579.93")],
+    ids=["55%", "60%", "65%", "70%"],
+)
+def test_an_apprentice_for_a_school_diploma(months: int, paid: str) -> None:
+    """CCNL of 2016, p. 40: 55, 60, 65 and 70% of the pay of the level, by year.
+
+    AS1 in September 2026, each element to the cent: 1,728.95, 517.76 and 10.33
+    give 950.92 + 284.77 + 5.68 = 1,241.37 at 55%.
+    """
+    school = Apprentice(
+        months_elapsed=months,
+        hired_on_unemployment_benefit=False,
+        track="qualifica_diploma",
+    )
+    result = month("AS1", (2026, 9), employment={"contract_type": school})
+    found = [
+        i.amount
+        for i in result.pay_items
+        if i.item_id.startswith(("base_salary", "allowance_"))
+    ]
+
+    assert sum(found, Decimal(0)) == Decimal(paid)

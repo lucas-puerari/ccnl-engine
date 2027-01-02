@@ -46,11 +46,13 @@ def month(
     category: WorkerCategory | None = WorkerCategory.OPERAIO,
     employment: dict[str, Any] | None = None,
     opening: PeriodState | None = None,
+    run: PayrollRun | None = None,
 ) -> PeriodResult:
     """Return the payslip of ``when`` (year, month) for a worker of ``level``.
 
     The firm has a second-level agreement unless ``second_level`` says
     otherwise, so the guarantee element of art. 39 stays out of the pay.
+    ``run`` is another run paid in the month, the tredicesima of December.
 
     Returns:
         The engine result of the month.
@@ -68,7 +70,7 @@ def month(
     }
     return ENGINE.calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(year=year, month=number),
+            run=run or PayrollRun.regular(year=year, month=number),
             payment_date=date(year, number, 27),
             employment=Employment(ccnl_id=LEGNO, level_code=level, **facts),
             employer=replace(employer, second_level_premium=second_level),

@@ -1369,7 +1369,55 @@
           "verification_status": "unverified"
         }
       }
-    }
+    },
+    "health_funds": [
+      {
+        "code": "altea",
+        "description": "Fondo ALTEA (art. 57 bis), iscritti",
+        "opt_in_from": "2018-01-01",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": "2027-01-01",
+                "value": "15"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": null,
+                "value": "18"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.10",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "legno-ipotesi-2026-09-03",
+              "title": "CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf",
+              "published_on": "2026-09-03",
+              "sha256": "3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68"
+            },
+            "page": "39",
+            "section": "Art. 57 bis Assistenza sanitaria integrativa",
+            "quote": "A decorrere dal primo gennaio 2018 la contribuzione sarà pari a 15 euro per 12 mensilità. A decorrere dal primo gennaio 2027 la contribuzione sarà pari a 18 euro per 12 mensilità."
+          },
+          "transformation": "Paid by the firm for the workers who chose the fund (fund_opt_ins 'altea'), 12 months a year; with the 10% solidarity contribution of the law.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T16:00:00Z",
+            "effective_from": "2018-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -8037,6 +8085,75 @@
           "verification_status": "unverified"
         }
       }
+    },
+    {
+      "type": "percentage",
+      "name": "qualifica_diploma",
+      "destination_levels": [
+        "AE1",
+        "AE2",
+        "AE3",
+        "AE4",
+        "AS1",
+        "AC1",
+        "AS2",
+        "AS3",
+        "AC2",
+        "AC3",
+        "AS4",
+        "AC4",
+        "AC5",
+        "AD1",
+        "AD2",
+        "AD3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.55"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.60"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.65"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.70"
+        }
+      ],
+      "programme": "first_level",
+      "named_only": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "legno-industria-2016",
+            "title": "CCNL Legno industria, signed 13 December 2016",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Arredo-Industria-2016.pdf",
+            "sha256": "7208f8f6d2dd59c2d32956a3a58f28e26e1ba6e51c341a313ba82ad78c63a8ff"
+          },
+          "page": "40",
+          "section": "Regolamentazione dell'apprendistato per la qualifica e il diploma professionale, inquadramento e retribuzione",
+          "quote": "il 55% della retribuzione di [...] il 60% della retribuzione di [...] il 65% della retribuzione di [...] il 70% della retribuzione di"
+        },
+        "transformation": "First-level apprentices (D.Lgs. 81/2015 art. 43): 55%, 60%, 65% and 70% of the pay of the level, by year of the contract. Hours in the school institution are unpaid and hours of training in the firm are paid at 10%: the caller states them as absences.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T16:00:00Z",
+          "effective_from": "2016-12-13",
+          "verification_status": "unverified"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -8045,7 +8162,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "0f39d6397344624d64ca99f9a1113a7acaf0a43801cf443c5d29cb98495ea6c1",
+    "source_hash": "b091e95777c957d5e8ef2756ce01f6dd67b9fae916901a0c038dfa44e2dcdf17",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9109,7 +9226,629 @@
             "verification_status": "unverified"
           }
         }
-      }
+      },
+      "week_divisors": [
+        {
+          "weekly_hours": 41,
+          "divisor": "178.35",
+          "pay_share": "1.025",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 42,
+          "divisor": "182.70",
+          "pay_share": "1.05",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 43,
+          "divisor": "187.05",
+          "pay_share": "1.075",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 44,
+          "divisor": "191.40",
+          "pay_share": "1.1",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 45,
+          "divisor": "195.75",
+          "pay_share": "1.125",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 46,
+          "divisor": "200.10",
+          "pay_share": "1.15",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 47,
+          "divisor": "204.45",
+          "pay_share": "1.175",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 48,
+          "divisor": "208.80",
+          "pay_share": "1.2",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 49,
+          "divisor": "213.15",
+          "pay_share": "1.225",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 50,
+          "divisor": "217.50",
+          "pay_share": "1.25",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 51,
+          "divisor": "221.85",
+          "pay_share": "1.275",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 52,
+          "divisor": "226.20",
+          "pay_share": "1.3",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 53,
+          "divisor": "230.55",
+          "pay_share": "1.325",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 54,
+          "divisor": "234.90",
+          "pay_share": "1.35",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 55,
+          "divisor": "239.25",
+          "pay_share": "1.375",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 56,
+          "divisor": "243.60",
+          "pay_share": "1.4",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 57,
+          "divisor": "247.95",
+          "pay_share": "1.425",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 58,
+          "divisor": "252.30",
+          "pay_share": "1.45",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 59,
+          "divisor": "256.65",
+          "pay_share": "1.475",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "weekly_hours": 60,
+          "divisor": "261.00",
+          "pay_share": "1.5",
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "page": "67",
+              "section": "Art. 22 Lavori discontinui o di semplice attesa o custodia",
+              "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui più di 40 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare prevista per la corrispondente categoria di operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per l’orario settimanale medio concordato, moltiplicato per 4,35)."
+            },
+            "transformation": "A discontinuous worker on a normal week beyond 40 hours (Employment.full_time_weekly_hours): minimum and contingenza over 174, times the weekly hours and 4.35, so h / 40 of the 40-hour pay and 4.35 x h hours a month. Up to 50 hours, 60 for the worker lodged at the plant. The EDR follows the same share (2.58 a month at 50 hours), on which the clause is silent: declared reading. Whole weekly hours alone.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T16:00:00Z",
+              "effective_from": "2010-05-12",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     "piecework": {
       "minimum": {
@@ -9528,7 +10267,7 @@
                 "section": "Art. 76 C, operai (art. 95 for intermedi)",
                 "quote": "alla scadenza del periodo di comporto come sopra individuato, verranno riconosciuti ulteriori 45 giorni di calendario di conservazione del posto per il cui trattamento economico si rimanda la disciplina già prevista alla precedente lettera B)"
               },
-              "transformation": "From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The pay is that of letter B): 50% after day 180. The illness is certified to the firm before the ordinary period ends.",
+              "transformation": "From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The pay is that of letter B): 50% after day 180. The illness is certified to the firm before the ordinary period ends. A worker a medical check does not find at home loses the pay of the first 10 days and half of that of the next ones (CCNL of 2010, art. 48, PDF pp. 95-96).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -9566,7 +10305,11 @@
               }
             },
             "disabled_comporto_days": 440,
-            "serious_comporto_days": 440
+            "serious_comporto_days": 440,
+            "owed": {
+              "missed_check_days": 10,
+              "missed_check_share": "0.5"
+            }
           }
         }
       ]
@@ -10485,7 +11228,7 @@
                   "section": "Art. 111, impiegati e quadri",
                   "quote": "alla scadenza del periodo di comporto come sopra individuato, verranno riconosciuti ulteriori 45 giorni di calendario di conservazione del posto"
                 },
-                "transformation": "From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The article sets no pay for them: DECLARED READING, the half pay its general rule gives for the months after the sixth.",
+                "transformation": "From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The article sets no pay for them: DECLARED READING, the half pay its general rule gives for the months after the sixth. A worker a medical check does not find at home loses the pay of the first 10 days and half of that of the next ones (CCNL of 2010, art. 48, PDF pp. 95-96).",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -10493,6 +11236,10 @@
                   "effective_from": "2026-09-03",
                   "verification_status": "unverified"
                 }
+              },
+              "owed": {
+                "missed_check_days": 10,
+                "missed_check_share": "0.5"
               }
             }
           }
@@ -10641,7 +11388,7 @@
                   "section": "Art. 111, impiegati e quadri",
                   "quote": "alla scadenza del periodo di comporto come sopra individuato, verranno riconosciuti ulteriori 45 giorni di calendario di conservazione del posto"
                 },
-                "transformation": "From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The article sets no pay for them: DECLARED READING, the half pay its general rule gives for the months after the sixth.",
+                "transformation": "From 3 September 2026 the workers with a certified disability (L. 68/1999, L. 104/1992, D.Lgs. 62/2024) and those with cancer, leukaemia, a declared immune deficiency or a transplant of a main organ have 45 more days: 395 + 45 = 440. The article sets no pay for them: DECLARED READING, the half pay its general rule gives for the months after the sixth. A worker a medical check does not find at home loses the pay of the first 10 days and half of that of the next ones (CCNL of 2010, art. 48, PDF pp. 95-96).",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -10649,6 +11396,10 @@
                   "effective_from": "2026-09-03",
                   "verification_status": "unverified"
                 }
+              },
+              "owed": {
+                "missed_check_days": 10,
+                "missed_check_share": "0.5"
               }
             }
           }
