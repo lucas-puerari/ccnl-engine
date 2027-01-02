@@ -209,7 +209,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Compenso per secondo autista | Art. 27 comma 7 | non ancora calcolata |
     | Indennità di turno | CCNL 1981 punto 5 | non ancora calcolata |
-    | Lavoro notturno | CCNL 1980 art. 11 | calcolata |
+    | Lavoro notturno | Testo unico, art. 17 (nota dal 1 gennaio 1984) | calcolata |
     | Orario flessibile | Art. 20 comma 20 | non ancora calcolata |
     | Reperibilità | CCNL 2000 art. 9 | non ancora calcolata |
     | Straordinario | Art. 20 comma 7 | non ancora calcolata |

@@ -1149,8 +1149,8 @@
       "institute": "night_work",
       "variant": "shift_and_nonshift",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "CCNL 1980 art. 11"
+        "document_id": "cnel-735",
+        "section": "Testo unico, art. 17 (nota dal 1 gennaio 1984)"
       },
       "discriminant": "shift_and_nonshift",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.time_supplements",
@@ -1161,7 +1161,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_premiums_of_art_11[night-in-shifts]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_premiums_of_art_11[night-outside-shifts]"
       ],
-      "remediation": "Recheck against signed source on renewal."
+      "remediation": "Recheck the 20%/30% rates under the note effective 1 January 1984, not the original 1980 rates."
     },
     {
       "id": "nursing_breaks_first_year",

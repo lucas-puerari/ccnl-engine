@@ -44,7 +44,7 @@
       "variant": "termination_accrual",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General art. 87"
+        "section": "Parte generale, art. 87"
       },
       "discriminant": "termination_accrual",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.accrual_rule",
@@ -916,7 +916,7 @@
       "variant": "comporto_multiple_240_days",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General art. 125; SF art. 30"
+        "section": "Parte generale, art. 125; SF art. 30"
       },
       "discriminant": "comporto_multiple_240_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules.max_duration_days",
@@ -931,7 +931,7 @@
       "variant": "paid_180_days",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General art. 124; SF art. 30"
+        "section": "Parte generale, art. 124; SF art. 30"
       },
       "discriminant": "paid_180_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules",
@@ -950,7 +950,7 @@
       "variant": "same_illness_300_days",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General art. 125; SF art. 30"
+        "section": "Parte generale, art. 125; SF art. 30"
       },
       "discriminant": "same_illness_300_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#coverage.notes[6] (limitation only; work_rules.sickness_rules.max_duration_days=240)",

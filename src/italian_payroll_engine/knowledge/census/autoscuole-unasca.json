@@ -1223,9 +1223,10 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_autoscuole_notice_text.py::test_the_quadro_notice_is_halved_on_resignation_under_the_declared_reading[resignation]",
         "tests/unit/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[3-resignation-impiegato-1]"
       ],
-      "remediation": "Recheck the cited collected test against the signed clause on renewal."
+      "remediation": "Recheck the declared reading: art. 32 c. 3 names only impiegati; extend halving to quadri by L. 190/1985 art. 2 c. 3 unless otherwise provided."
     },
     {
       "id": "termination_notice_operai_resignation",
@@ -1274,9 +1275,10 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_autoscuole_notice_text.py::test_the_quadro_notice_is_halved_on_resignation_under_the_declared_reading[dismissal]",
         "tests/unit/italian_payroll_engine/termination/notice/test_autoscuole.py::test_the_months_of_art_32[Q-dismissal-quadro-4]"
       ],
-      "remediation": "Recheck the cited collected test against the signed clause on renewal."
+      "remediation": "Recheck the express four-month notice for a quadro dismissed under art. 32 c. 1."
     },
     {
       "id": "termination_tfr_annual_basis",

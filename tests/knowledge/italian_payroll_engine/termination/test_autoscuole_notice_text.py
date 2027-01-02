@@ -34,3 +34,27 @@ def test_the_death_of_the_worker_owes_the_notice() -> None:
     )
     result = terminate(worker, date(2026, 6, 10), TerminationCause.DEATH)
     assert decision(result, "notice_indemnity_due").amount == Decimal("3634.96")
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(
+    ("cause", "reason", "amount"),
+    [
+        (TerminationCause.DISMISSAL, "notice_indemnity_due", "9642.08"),
+        (TerminationCause.RESIGNATION, "notice_withheld_from_worker", "4821.04"),
+    ],
+    ids=["dismissal", "resignation"],
+)
+def test_the_quadro_notice_is_halved_on_resignation_under_the_declared_reading(
+    cause: TerminationCause, reason: str, amount: str
+) -> None:
+    """Art. 32 c. 3 names impiegati only; L. 190/1985 art. 2 c. 3 extends it.
+
+    June 2026: 1,577.20 + 452.81 + 10.33 + 25.82 = 2,066.16;
+    x 14 / 12 gives 2,410.52 per month, for four or two months.
+    """
+    worker = Leaver("autoscuole-unasca", "Q", date(2026, 1, 1), WorkerCategory.QUADRO)
+
+    assert decision(terminate(worker, date(2026, 6, 16), cause), reason).amount == (
+        Decimal(amount)
+    )

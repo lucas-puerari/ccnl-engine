@@ -1548,7 +1548,7 @@
       "variant": "coincident_sunday",
       "source": {
         "document_id": "cnel-b101-148617",
-        "section": "Art. 38-39"
+        "section": "Artt. 38 e 50"
       },
       "discriminant": "coincident_sunday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",

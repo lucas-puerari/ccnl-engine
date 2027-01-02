@@ -254,7 +254,7 @@
       "variant": "professionalizzante_24",
       "source": {
         "document_id": "242519",
-        "section": "Allegato 10, art. 2"
+        "section": "Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178)"
       },
       "discriminant": "professionalizzante_24",
       "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
@@ -275,7 +275,7 @@
       "variant": "professionalizzante_30",
       "source": {
         "document_id": "242519",
-        "section": "Allegato 10, art. 2"
+        "section": "Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178)"
       },
       "discriminant": "professionalizzante_30",
       "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
@@ -296,7 +296,7 @@
       "variant": "professionalizzante_36",
       "source": {
         "document_id": "242519",
-        "section": "Allegato 10, art. 2"
+        "section": "Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178)"
       },
       "discriminant": "professionalizzante_36",
       "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
@@ -407,7 +407,7 @@
       "variant": "divisore_173",
       "source": {
         "document_id": "242519",
-        "section": "Art. 1"
+        "section": "Titolo IV, art. 3"
       },
       "discriminant": "divisore_173",
       "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.hourly_divisor",

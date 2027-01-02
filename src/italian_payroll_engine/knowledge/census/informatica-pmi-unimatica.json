@@ -1631,7 +1631,7 @@
       "scenarios": [
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[first-month]"
       ],
-      "remediation": "Recheck 30% of a day of pay, a 26th of the month (a reading: the clause gives no divisor). The caller states only a trip of 150 km or more outside the comune of the firm."
+      "remediation": "Recheck 30% of the daily pay, read as 7.8 hours over 169 (not a 26th; art. 47 does not set the divisor). The caller states a qualifying trip outside the comune."
     },
     {
       "id": "travel_allowance_habitual",
