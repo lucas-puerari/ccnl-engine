@@ -21,7 +21,7 @@ I test verificano che il motore applichi le regole modellate. Non dimostrano che
 
 ## Correttezza delle fonti { #layer-2-source-correctness }
 
-Una tabella vecchia resta scorretta, anche se il software la applica senza errori. Solo i contratti collettivi (CCNL) hanno un livello di verifica. Fisco, INPS e addizionali registrano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->43<!-- /trust:readiness-ai --> CCNL verificati con AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> con controllo umano e <!-- trust:rules-verified -->11071<!-- /trust:rules-verified --> regole pagabili verificate.
+Una tabella vecchia resta scorretta, anche se il software la applica senza errori. Solo i contratti collettivi (CCNL) hanno un livello di verifica. Fisco, INPS e addizionali registrano la [provenienza](provenance.md) per singola regola. Il bundle contiene <!-- trust:readiness-ai -->44<!-- /trust:readiness-ai --> CCNL verificati con AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> con controllo umano e <!-- trust:rules-verified -->11029<!-- /trust:rules-verified --> regole pagabili verificate.
 
 ## Completezza del caso { #layer-3-case-completeness }
 
@@ -45,8 +45,8 @@ La completezza dice quante clausole lette sono chiuse ([rapporto](completeness.m
 
 | Livello | `readiness` | Requisiti | CCNL |
 |---|---|---|---:|
-| 📝 Bozza | `draft` | Valori letti dal testo, ognuno con la propria fonte | <!-- trust:readiness-draft -->94<!-- /trust:readiness-draft --> |
-| 🤖 Verificato dall'AI | `ai_verified` | Modello completo, revisione AI separata dall'estrazione sul testo firmato, almeno un cedolino confrontato con un risultato non prodotto dal motore | <!-- trust:readiness-ai -->43<!-- /trust:readiness-ai --> |
+| 📝 Bozza | `draft` | Valori letti dal testo, ognuno con la propria fonte | <!-- trust:readiness-draft -->93<!-- /trust:readiness-draft --> |
+| 🤖 Verificato dall'AI | `ai_verified` | Modello completo, revisione AI separata dall'estrazione sul testo firmato, almeno un cedolino confrontato con un risultato non prodotto dal motore | <!-- trust:readiness-ai -->44<!-- /trust:readiness-ai --> |
 | 🧑 Verificato da una persona | `human_verified` | Gli stessi controlli e un nuovo controllo degli stessi valori da parte di una persona | <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> |
 
 Il bundle comprende <!-- trust:ccnl-total -->137<!-- /trust:ccnl-total --> CCNL. Le [pagine dei contratti](../contracts/index.md) mostrano i livelli e le clausole. La CI applica i [criteri di promozione](../contributing/quality-and-review.md#promotion-criteria).
