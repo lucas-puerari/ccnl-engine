@@ -11,6 +11,8 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from italian_payroll_engine.inputs import (
     EarnedIncrements,
     SeniorityFact,
@@ -18,8 +20,11 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.seniority.cadence.models import CadenceChange
 from italian_payroll_engine.seniority.models import SeniorityIncrements
 from italian_payroll_engine.seniority.repricing.rules import (
+    earned_increment_span,
     earned_seniority,
     maxed_bonus,
     promoted_seniority,
@@ -402,3 +407,63 @@ def test_a_worker_at_the_category_maximum_gets_nothing_more() -> None:
     assert _earned(
         rules, "L1", EarnedIncrements(0, Decimal(0)), 200, 300, category=_IMPIEGATO
     ) == Decimal("0.00")
+
+
+@pytest.mark.parametrize(
+    ("stated", "then_months", "now_months", "span"),
+    [
+        (1, 48, 96, (2, 2)),
+        (4, 48, 96, (2, 1)),
+        (5, 48, 96, (2, 0)),
+        (1, 96, 48, (4, 0)),
+    ],
+    ids=["two-more", "one-slot-left", "no-slot-left", "service-went-back"],
+)
+def test_the_steps_after_the_award_stay_within_the_free_slots(
+    stated: int, then_months: int, now_months: int, span: tuple[int, int]
+) -> None:
+    """Every 24 months one step, five at most: 48 months are 2 and 96 are 4."""
+    earned = EarnedIncrements(stated, Decimal(0))
+    assert (
+        earned_increment_span(
+            _rules(), "L1", earned, then_months, now_months, worker_category=None
+        )
+        == span
+    )
+
+
+def test_the_span_reads_the_category_maximum() -> None:
+    """A category maximum of 3 caps 96 months and leaves one slot after two."""
+    rules = _rules(maximum_count_by_category={_IMPIEGATO: 3})
+    earned = EarnedIncrements(2, Decimal(0))
+    assert earned_increment_span(
+        rules, "L1", earned, 48, 96, worker_category=_IMPIEGATO
+    ) == (2, 1)
+
+
+@pytest.mark.parametrize(
+    ("at_change", "span"), [(23, (3, 1)), (None, (2, 1))], ids=["across", "after"]
+)
+def test_the_span_counts_across_a_cadence_change(
+    at_change: int | None, span: tuple[int, int]
+) -> None:
+    """The step under way keeps 12 months, then 36: 60 months are 3, 96 are 4."""
+    change = CadenceChange(
+        previous_cadence_months=12,
+        changed_on=date(2020, 1, 1),
+        provenance=RuleProvenance.model_validate(TEST_PROV),
+    )
+    rules = _rules(cadence_months=36, cadence_change=change)
+    earned = EarnedIncrements(0, Decimal(0))
+    assert (
+        earned_increment_span(
+            rules,
+            "L1",
+            earned,
+            72,
+            108,
+            worker_category=None,
+            months_at_change=at_change,
+        )
+        == span
+    )

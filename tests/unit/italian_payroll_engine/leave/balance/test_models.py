@@ -85,6 +85,10 @@ def test_invalid_balance_is_rejected(kwargs: dict[str, object], field: str) -> N
         ({"balances": None}, "LeaveAccount.balances"),
         ({"balances": (None,)}, "LeaveAccount.balances[0]"),
         ({"insurer_ferie": Decimal(-1)}, "LeaveAccount.insurer_ferie"),
+        (
+            {"weekly_absent_days": ("2026-03-30",)},
+            "LeaveAccount.weekly_absent_days",
+        ),
     ],
 )
 def test_invalid_account_is_rejected(kwargs: dict[str, object], field: str) -> None:

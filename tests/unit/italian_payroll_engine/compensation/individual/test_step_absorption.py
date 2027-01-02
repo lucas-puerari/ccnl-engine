@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -25,9 +26,18 @@ from italian_payroll_engine.compensation.individual.rules import (
 from italian_payroll_engine.compensation.individual.step.rules import step_increase
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    SeniorityPromotion,
+    WorkerCategory,
+)
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.period.context.services import RunContext
 
 _GRANTED = date(2026, 6, 1)
@@ -255,3 +265,118 @@ def test_other_pay_and_other_grades_follow_the_ordinary_absorption(
     rise = grade.base_salary.value_at(day) - grade.base_salary.value_at(granted)
     assert rise > 0
     assert _amount_on(ccnl, element, grade, day, None) == (Decimal(1000) - rise, None)
+
+
+_FEB = date(2026, 2, 1)
+_MAR = date(2026, 3, 1)
+
+
+def _abi() -> CCNL:
+    """Return the ABI agreement with no step for operai.
+
+    Returns:
+        The agreement; a category then shows whether it was passed on.
+    """
+    ccnl = load_ccnl("bancari-abi")
+    increments = ccnl.parameters.seniority_increments.model_copy(
+        update={"maximum_count_by_category": {WorkerCategory.OPERAIO: 0}}
+    )
+    parameters = ccnl.parameters.model_copy(update={"seniority_increments": increments})
+    return ccnl.model_copy(update={"parameters": parameters})
+
+
+# Nominated in 2022: the restarted clock matures 109.61 in March 2026, while
+# the service alone (73 months in February) matures nothing.
+_RESTARTED = SeniorityFact(
+    73,
+    _FEB,
+    SenioritySource.PAYSLIP,
+    promotion=SeniorityPromotion(date(2022, 3, 15), "QD2"),
+)
+_QD3_REQUEST = PeriodCalculationRequest(
+    employer=EmployerProfile(headcount=Headcount(20)),
+    period_id=PeriodId(2026, 3),
+    payment_date=date(2026, 3, 27),
+    ccnl_id="bancari-abi",
+    level_code="QD3",
+    employment_period=EmploymentPeriod(date(2020, 1, 1)),
+    seniority=_RESTARTED,
+)
+
+
+@pytest.mark.parametrize("absorbable", [True, False])
+@pytest.mark.parametrize(
+    ("monthly", "paid"), [("100", "50.46"), ("10", "0")], ids=["reduced", "floored"]
+)
+def test_a_steps_only_element_loses_the_new_step_and_no_renewal(
+    monthly: str, paid: str, *, absorbable: bool
+) -> None:
+    """The 48th month pays 49.54 in March, whatever the minimum does."""
+    ccnl = load_ccnl("bancari-abi")
+    element = IndividualElement(
+        "own", Decimal(monthly), absorbable=absorbable, as_of=_FEB, steps_only=True
+    )
+    fact = SeniorityFact(47, _FEB, SenioritySource.PAYSLIP)
+    assert _amount_on(ccnl, element, ccnl.level_by_code("3A4"), _MAR, fact) == (
+        Decimal(paid),
+        None,
+    )
+
+
+@pytest.mark.parametrize(
+    ("category", "paid"), [(None, "90.39"), (WorkerCategory.OPERAIO, "200")]
+)
+def test_steps_only_pay_reads_the_request_clock_and_category(
+    category: WorkerCategory | None, paid: str
+) -> None:
+    """The nomination clock takes 109.61 off 200, except where no step is due."""
+    ccnl = _abi()
+    element = IndividualElement("own", Decimal(200), as_of=_FEB, steps_only=True)
+    amount, _ = _amount_on(
+        ccnl,
+        element,
+        ccnl.level_by_code("QD3"),
+        _MAR,
+        _RESTARTED,
+        request=_QD3_REQUEST,
+        category=category,
+    )
+    assert amount == Decimal(paid)
+    changed = with_individual_elements(
+        ccnl,
+        "QD3",
+        (element,),
+        _MAR,
+        _RESTARTED,
+        request=_QD3_REQUEST,
+        category=category,
+    )
+    line = changed.level_by_code("QD3").fixed_allowances[-1]
+    assert line.monthly.value_at(_MAR) == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("category", "paid"), [(None, "44.17"), (WorkerCategory.OPERAIO, "97.93")]
+)
+def test_the_decision_of_a_guarantee_reads_the_request_and_category(
+    category: WorkerCategory | None, paid: str
+) -> None:
+    """100 less the 2.07 rise of the difference and, on that clock, 53.76."""
+    ccnl = _abi()
+    element = IndividualElement(
+        "ex_intesa_2007", Decimal(100), absorbable=True, as_of=_FEB
+    )
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=replace(_QD3_REQUEST, individual_elements=(element,)),
+            worker_category=category,
+            contract=SimpleNamespace(
+                ccnl=ccnl,
+                level=ccnl.level_by_code("QD3"),
+                tctx=SimpleNamespace(pay=_MAR),
+            ),
+        ),
+    )
+    (decision,) = individual_element_decisions(ctx)
+    assert decision.amount == Decimal(paid)

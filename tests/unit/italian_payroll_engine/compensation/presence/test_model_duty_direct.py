@@ -72,3 +72,27 @@ def test_a_daily_rate_uses_the_duty_divisor() -> None:
         code="duty", description="Duty", rate=rate, daily_divisor=3
     )
     assert allowance.daily_amount(day, Decimal(1000), None) == Decimal(3)
+
+
+@pytest.mark.parametrize(
+    ("role", "excluded", "roles", "eligible"),
+    [
+        (None, ("cashier", "driver"), frozenset({"driver"}), False),
+        (None, ("cashier", "driver"), frozenset({"clerk"}), True),
+        (None, "cashier", frozenset({"cashier"}), False),
+        (None, "cashier", frozenset({"clerk"}), True),
+        ("guard", None, frozenset({"clerk"}), False),
+        ("guard", None, frozenset({"guard"}), True),
+        ("guard", ("driver",), frozenset({"guard", "driver"}), False),
+    ],
+)
+def test_a_role_qualifies_unless_one_of_the_excluded_ones_is_held(
+    role: str | None,
+    excluded: str | tuple[str, ...] | None,
+    roles: frozenset[str],
+    *,
+    eligible: bool,
+) -> None:
+    """A cash or driving duty takes the worker out of the daily rate."""
+    rule = _base().model_copy(update={"role": role, "excluded_role": excluded})
+    assert rule.applies(roles) is eligible

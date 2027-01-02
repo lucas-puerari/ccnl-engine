@@ -10,17 +10,28 @@ import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.individual.step import rules as step_rules
 from italian_payroll_engine.compensation.individual.step.rules import (
+    _pay_dates,
+    _payable_span,
     _relative_steps,
     paid_step_increase,
     relative_reduction,
 )
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.inputs import (
+    Apprentice,
     EarnedIncrements,
     EmploymentPeriod,
+    FixedTerm,
     Permanent,
     SeniorityPromotion,
+    WorkerCategory,
 )
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.cadence.models import CadenceChange
+from italian_payroll_engine.seniority.definitions.models import SeniorityTier
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
@@ -28,7 +39,6 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.individual.step.models import (
         RelativeAbsorption,
     )
-    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _RULES = "italian_payroll_engine.compensation.individual.step.rules."
 
@@ -202,3 +212,274 @@ def test_a_renewal_cannot_revalue_an_already_absorbed_step() -> None:
     assert paid_step_increase(
         ccnl, "3A4", fact, feb, apr, request=None, category=None
     ) == Decimal("49.54")
+
+
+_FEB = date(2026, 2, 1)
+_MAR = date(2026, 3, 1)
+
+
+def _abi(**increments: object) -> "CCNL":
+    """Return the ABI agreement with the given increment rules replaced.
+
+    Returns:
+        The agreement; its first step is due after 48 months, then every 36.
+    """
+    ccnl = load_ccnl("bancari-abi")
+    rules = ccnl.parameters.seniority_increments.model_copy(update=increments)
+    parameters = ccnl.parameters.model_copy(update={"seniority_increments": rules})
+    return ccnl.model_copy(update={"parameters": parameters})
+
+
+def _series(amount: str) -> TimeSeries:
+    return TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2000, 1, 1), valid_until=None, value=Decimal(amount)
+            ),
+        )
+    )
+
+
+def _request(
+    fact: SeniorityFact,
+    contract: Permanent | FixedTerm | Apprentice | None = None,
+) -> PeriodCalculationRequest:
+    return PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id="bancari-abi",
+        level_code="3A4",
+        employment_period=EmploymentPeriod(date(2018, 1, 1)),
+        seniority=fact,
+        contract_type=Permanent() if contract is None else contract,
+    )
+
+
+def _fact(
+    months: int,
+    as_of: date = _FEB,
+    *,
+    earned: EarnedIncrements | None = None,
+    promotion: SeniorityPromotion | None = None,
+    step_months_adjustment: int | None = None,
+) -> SeniorityFact:
+    return SeniorityFact(
+        months,
+        as_of,
+        SenioritySource.PAYSLIP,
+        earned=earned,
+        promotion=promotion,
+        step_months_adjustment=step_months_adjustment,
+    )
+
+
+@pytest.mark.parametrize(
+    ("contract", "permanent_only", "span"),
+    [
+        (Permanent(), True, (0, 1)),
+        (FixedTerm(), False, (0, 1)),
+        (FixedTerm(), True, (0, 0)),
+        (Apprentice(12), False, (0, 0)),
+    ],
+    ids=["permanent", "term-paid", "term-excluded", "apprentice"],
+)
+def test_no_step_is_payable_to_apprentices_or_excluded_terms(
+    contract: Permanent | FixedTerm | Apprentice,
+    *,
+    permanent_only: bool,
+    span: tuple[int, int],
+) -> None:
+    """The 48th month in March pays one step, unless the contract excludes it."""
+    ccnl = _abi(permanent_only=permanent_only)
+    fact = _fact(47)
+    assert (
+        _payable_span(ccnl, "3A4", fact, _MAR, _request(fact, contract), None) == span
+    )
+
+
+def test_nothing_is_payable_before_the_recognised_service_starts() -> None:
+    """A service recognised from March has no step on the February pay date."""
+    fact = SeniorityFact.since(_MAR, SenioritySource.EMPLOYER_RECORDS)
+    assert _payable_span(_abi(), "3A4", fact, _FEB, _request(fact), None) == (0, 0)
+
+
+@pytest.mark.parametrize(
+    ("adjustment", "on", "span"),
+    [(None, _MAR, (0, 1)), (-6, _MAR, (0, 0)), (1, _FEB, (0, 1))],
+    ids=["ordinary", "delayed", "advanced"],
+)
+def test_the_request_clock_carries_the_step_adjustment(
+    adjustment: int | None, on: date, span: tuple[int, int]
+) -> None:
+    """With 47 months in February, one month either way moves the first step."""
+    fact = _fact(47, step_months_adjustment=adjustment)
+    assert _payable_span(_abi(), "3A4", fact, on, _request(fact), None) == span
+
+
+@pytest.mark.parametrize(
+    ("months", "with_request", "span"),
+    [(47, True, (0, 1)), (47, False, (0, 1)), (48, True, (1, 0))],
+)
+def test_a_stated_award_counts_only_the_steps_matured_after_it(
+    months: int, *, with_request: bool, span: tuple[int, int]
+) -> None:
+    """A step already matured on the fact date is part of the stated award."""
+    fact = _fact(months, earned=EarnedIncrements(3, Decimal(150)))
+    request = _request(fact) if with_request else None
+    assert _payable_span(_abi(), "3A4", fact, _MAR, request, None) == span
+
+
+@pytest.mark.parametrize(
+    ("stated", "with_request"), [(True, True), (True, False), (False, True)]
+)
+def test_the_category_maximum_limits_the_payable_steps(
+    *, stated: bool, with_request: bool
+) -> None:
+    """A category with no increment earns none on either clock."""
+    ccnl = _abi(maximum_count_by_category={WorkerCategory.OPERAIO: 0})
+    earned = EarnedIncrements(0, Decimal(0)) if stated else None
+    fact = _fact(47, earned=earned)
+    request = _request(fact) if with_request else None
+    assert _payable_span(ccnl, "3A4", fact, _MAR, request, None) == (0, 1)
+    assert _payable_span(ccnl, "3A4", fact, _MAR, request, WorkerCategory.OPERAIO) == (
+        0,
+        0,
+    )
+
+
+@pytest.mark.parametrize(
+    ("earned", "on", "span"),
+    [
+        (None, date(2026, 1, 1), (0, 3)),
+        (EarnedIncrements(1, Decimal(50)), date(2029, 1, 1), (3, 1)),
+    ],
+    ids=["whole-clock", "stated-award"],
+)
+def test_the_request_clock_counts_across_a_cadence_change(
+    earned: EarnedIncrements | None, on: date, span: tuple[int, int]
+) -> None:
+    """Service from 2018: the step under way in 2019 keeps 24 months, then 36."""
+    provenance = load_ccnl("bancari-abi").parameters.seniority_increments.provenance
+    assert provenance is not None
+    change = CadenceChange(
+        previous_cadence_months=24,
+        changed_on=date(2020, 1, 1),
+        provenance=provenance,
+    )
+    fact = _fact(96, date(2026, 1, 1), earned=earned)
+    ccnl = _abi(cadence_change=change, freezes=())
+    assert _payable_span(ccnl, "3A4", fact, on, _request(fact), None) == span
+
+
+def test_two_steps_are_priced_at_the_month_each_is_first_paid() -> None:
+    """49.54 in March 2026 and 60.00 in March 2029: the table moved in between."""
+    series = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2023, 7, 1),
+                valid_until=date(2027, 1, 1),
+                value=Decimal("49.54"),
+            ),
+            ValidityPeriod(
+                valid_from=date(2027, 1, 1), valid_until=None, value=Decimal(60)
+            ),
+        )
+    )
+    ccnl = _abi(amount_by_level={"3A4": series})
+    assert paid_step_increase(
+        ccnl, "3A4", _fact(47), _FEB, date(2029, 4, 1), request=None, category=None
+    ) == Decimal("109.54")
+
+
+@pytest.mark.parametrize("with_request", [True, False])
+def test_steps_are_priced_on_their_own_slot_of_the_schedule(
+    *, with_request: bool
+) -> None:
+    """One 10-euro step is in the award; the next two slots are worth 100 each."""
+    tiers = (
+        SeniorityTier(
+            cadence_months=36, maximum_count=1, amount_by_level={"3A4": _series("10")}
+        ),
+        SeniorityTier(
+            cadence_months=36, maximum_count=5, amount_by_level={"3A4": _series("100")}
+        ),
+    )
+    ccnl = _abi(tiers=tiers, amount_by_level={}, freezes=())
+    fact = _fact(36, earned=EarnedIncrements(1, Decimal(10)))
+    assert paid_step_increase(
+        ccnl,
+        "3A4",
+        fact,
+        _FEB,
+        date(2032, 3, 1),
+        request=_request(fact) if with_request else None,
+        category=None,
+    ) == Decimal(200)
+
+
+def test_the_paid_step_uses_the_category_rate_and_maximum() -> None:
+    """The category step is 30.00; a category with no steps absorbs nothing."""
+    priced = _abi(
+        amount_by_level_by_category={WorkerCategory.OPERAIO: {"3A4": _series("30")}}
+    )
+    none_paid = _abi(maximum_count_by_category={WorkerCategory.OPERAIO: 0})
+    fact = _fact(47)
+    for ccnl, expected in ((priced, Decimal(30)), (none_paid, Decimal(0))):
+        assert (
+            paid_step_increase(
+                ccnl,
+                "3A4",
+                fact,
+                _FEB,
+                _MAR,
+                request=_request(fact),
+                category=WorkerCategory.OPERAIO,
+            )
+            == expected
+        )
+
+
+@pytest.mark.parametrize(
+    ("category", "expected"), [(None, "55.83"), (WorkerCategory.OPERAIO, "2.07")]
+)
+def test_relative_reduction_reads_the_request_clock_and_category(
+    category: WorkerCategory | None, expected: str
+) -> None:
+    """The restarted clock matures a 53.76 step that the service alone misses."""
+    ccnl = _abi(maximum_count_by_category={WorkerCategory.OPERAIO: 0})
+    clause = ccnl.parameters.relative_individual_absorption
+    assert clause is not None
+    fact = _fact(73, promotion=SeniorityPromotion(date(2022, 3, 15), "QD2"))
+    assert relative_reduction(
+        ccnl, clause, fact, _FEB, _MAR, request=_request(fact), category=category
+    ) == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("granted", "day", "dates"),
+    [
+        (date(2026, 1, 15), date(2026, 3, 20), [_FEB, date(2026, 3, 20)]),
+        (date(2025, 11, 30), _FEB, [date(2025, 12, 1), date(2026, 1, 1), _FEB]),
+        (_FEB, date(2026, 2, 20), [date(2026, 2, 20)]),
+    ],
+    ids=["mid-month", "across-the-year", "same-month"],
+)
+def test_the_step_pay_dates_are_the_first_of_each_month_then_the_run(
+    granted: date, day: date, dates: list[date]
+) -> None:
+    """The month of the stated balance is not a new pay date."""
+    assert list(_pay_dates(granted, day)) == dates
+
+
+def test_a_walk_that_stops_short_keeps_only_the_steps_it_saw(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Artificial: the real walk ends on the run, where the latest step is held."""
+    monkeypatch.setattr(step_rules, "_pay_dates", lambda *_: iter((_FEB,)))
+    assert (
+        paid_step_increase(
+            _abi(), "3A4", _fact(47), _FEB, _MAR, request=None, category=None
+        )
+        == 0
+    )

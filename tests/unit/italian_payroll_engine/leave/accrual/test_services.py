@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -16,6 +17,7 @@ from italian_payroll_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.change.rules import MonthSegment
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
@@ -29,16 +31,20 @@ from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPatte
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.employment.rota.inputs import Rota
+from italian_payroll_engine.events import LeaveTakenEvent
 from italian_payroll_engine.leave.accrual.patron.rules import PatronDay
 from italian_payroll_engine.leave.accrual.services import (
     _idle_days,
     _scheduled_hours,
     _week_hours,
+    _weekly_work,
     accrual_facts,
     vertical_week_ratio,
 )
+from italian_payroll_engine.leave.balance.models import LeaveAccount
 from italian_payroll_engine.leave.hours.models import PeriodHours
 from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
@@ -76,6 +82,7 @@ class _RequestFacts(TypedDict, total=False):
     roles: frozenset[str]
     rota: Rota
     seniority: SeniorityFact
+    opening_state: PeriodState
 
 
 def _request(
@@ -626,3 +633,156 @@ def test_patron_permits_require_service_on_the_holiday(
         )
     )
     assert facts.patron == PatronDay(patron_day)
+
+
+_APRIL = date(2026, 4, 1)
+_MONDAYS = WorkPattern(weekday_hours=(_D(8), *(_D(0),) * 6))
+
+
+def _weekly(
+    month: date, absent: tuple[date, ...] = (), **facts: Unpack[_RequestFacts]
+) -> tuple[int, tuple[date, ...]]:
+    """Count the weeks worked of an ABI run, with dates an earlier run recorded.
+
+    Returns:
+        The weeks worked and the dates carried to the next run.
+    """
+    zero = PeriodState.zero()
+    opening = replace(
+        zero,
+        accrual=replace(zero.accrual, leave=LeaveAccount(weekly_absent_days=absent)),
+    )
+    facts["opening_state"] = opening
+    request = _request(month, "bancari-abi", "3A4", **facts)
+    idle = _idle_days(request)
+    return _weekly_work(_context(request), _weekly_rules(), idle)
+
+
+def test_without_a_weekly_credit_no_week_is_counted() -> None:
+    """Commercio has no credit by the week, and carries no date."""
+    ctx = _context(_request())
+    assert _weekly_work(ctx, _RULES, frozenset()) == (0, ())
+
+
+@pytest.mark.parametrize(
+    ("events", "carried", "expected"),
+    [
+        ((), (), (4, ())),
+        (
+            (AbsenceEvent(date(2026, 4, 30), _D(8), suspends_accrual=True),),
+            (),
+            (4, (date(2026, 4, 30),)),
+        ),
+        (
+            (),
+            (
+                date(2026, 3, 30),
+                date(2026, 3, 31),
+                *(date(2026, 4, d) for d in (1, 2, 3)),
+            ),
+            (3, ()),
+        ),
+        ((), (date(2026, 4, 26), date(2026, 4, 27)), (4, (date(2026, 4, 27),))),
+    ],
+    ids=["whole-month", "last-day-absent", "carried-week", "open-week-only"],
+)
+def test_april_closes_four_weeks_and_leaves_the_fifth_open(
+    events: tuple[WorkEvent, ...],
+    carried: tuple[date, ...],
+    expected: tuple[int, tuple[date, ...]],
+) -> None:
+    """The week of 27 April closes in May, so its absences are handed over."""
+    assert _weekly(_APRIL, carried, events=events) == expected
+
+
+def test_a_month_ending_on_sunday_hands_over_no_date() -> None:
+    """31 May 2026 is a Sunday: every week of the month is closed."""
+    assert _weekly(date(2026, 5, 1), (date(2026, 5, 31),)) == (5, ())
+
+
+def _weekly_without_tables(
+    month: date,
+    pattern: WorkPattern | None = None,
+    events: tuple[WorkEvent, ...] = (),
+) -> tuple[int, tuple[date, ...]]:
+    """Count the weeks of a month before the first ABI salary table.
+
+    Returns:
+        The weeks worked and the dates carried to the next run.
+    """
+    ccnl = load_ccnl("bancari-abi")
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(
+                weekly_hours=None,
+                full_time_weekly_hours=None,
+                full_time_week_days=None,
+                work_pattern=pattern,
+                employment_period=None,
+                events=events,
+            ),
+            contract=SimpleNamespace(
+                ccnl=ccnl,
+                level=ccnl.level_by_code("3A4"),
+                tctx=SimpleNamespace(competence=month),
+            ),
+            repo=bundled_repository(),
+            opening=PeriodState.zero(),
+        ),
+    )
+    return _weekly_work(ctx, _weekly_rules(), frozenset())
+
+
+def test_holidays_of_the_previous_year_reach_the_first_week_of_january() -> None:
+    """26 December 2022 was a holiday: a Monday worker misses that week."""
+    assert _weekly_without_tables(date(2023, 1, 1), _MONDAYS) == (4, ())
+
+
+def test_leave_from_new_years_eve_skips_the_holiday_of_the_next_year() -> None:
+    """Two days of ferie from 31 December 2025 are the 31st and 2 January."""
+    leave = LeaveTakenEvent(date(2025, 12, 31), LeaveBucket.FERIE, _D(2))
+    assert _weekly_without_tables(date(2025, 12, 1), events=(leave,))[1] == (
+        date(2025, 12, 31),
+        date(2026, 1, 2),
+    )
+
+
+@pytest.mark.parametrize(
+    ("period", "pattern", "weeks"),
+    [
+        (EmploymentPeriod(date(2026, 4, 20)), None, 1),
+        (EmploymentPeriod(date(2025, 1, 1), ended_on=date(2026, 4, 28)), None, 5),
+        (
+            None,
+            WorkPattern(weekday_hours=(*(_D(0),) * 6, _D(8))),
+            4,
+        ),
+        (None, WorkPattern(months=frozenset({3})), 1),
+    ],
+    ids=["hired", "leaver", "sunday-worker", "idle-april"],
+)
+def test_weeks_follow_the_employment_and_the_pattern(
+    period: EmploymentPeriod | None, pattern: WorkPattern | None, weeks: int
+) -> None:
+    """An April leaver takes the open week; idle April keeps only 30-31 March."""
+    facts: _RequestFacts = {"work_pattern": pattern}
+    if period is not None:
+        facts["employment_period"] = period
+    assert _weekly(_APRIL, **facts)[0] == weeks
+
+
+@pytest.mark.parametrize(
+    ("facts", "day"),
+    [
+        ({}, "7.4"),
+        ({"weekly_hours": WeeklyHours(_D(20))}, "4"),
+        ({"full_time_weekly_hours": WeeklyHours(_D(40))}, "8"),
+        ({"work_pattern": WorkPattern(weekday_hours=(_D(6),) * 5 + (_D(0),) * 2)}, "6"),
+    ],
+    ids=["common-day", "part-time", "stated-full-time", "stated-days"],
+)
+def test_the_scheduled_day_of_an_abi_run(facts: _RequestFacts, day: str) -> None:
+    """The agreement states a 7.4-hour day, used only when no hours are stated."""
+    ctx = _context(_request(_APRIL, "bancari-abi", "3A4", **facts))
+    assert _scheduled_hours(ctx) == (_D(day),) * 5 + (_D(0),) * 2
