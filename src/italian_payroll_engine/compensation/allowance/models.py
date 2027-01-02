@@ -109,8 +109,9 @@ class Allowance(BaseModel):
     roles a run leaves it out with a notice, and is not blocked for the others.
     ``role_group`` names the allowances every worker of the level has one of,
     chosen by the role (Funzioni Centrali: the indennità di amministrazione of
-    the body): the notice stays until a role of the group is stated, whatever
-    the other roles.
+    the body): a notice stays until a role of the group is stated, whatever
+    the other roles. Without ``uncommon_role`` unstated roles still block the run
+    (Area Sanita: the post every manager holds after the probation).
 
     ``apprentices=False`` leaves the allowance out of an apprenticeship entirely,
     unlike ``apprenticeship_pct_relevant`` which only controls percentage scaling.
@@ -291,8 +292,8 @@ class Allowance(BaseModel):
 
     @model_validator(mode="after")
     def _check_role_group(self) -> Self:
-        if self.role_group is not None and not (self.role and self.uncommon_role):
-            msg = f"allowance {self.code}: role_group needs an uncommon_role"
+        if self.role_group is not None and not self.role:
+            msg = f"allowance {self.code}: role_group needs a role"
             raise ValueError(msg)
         return self
 

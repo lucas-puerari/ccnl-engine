@@ -227,6 +227,25 @@ def _unanswered(allowance: Allowance, ctx: RunContext) -> bool:
     )
 
 
+def _noticed(allowance: Allowance, ctx: RunContext) -> bool:
+    """Return whether a notice names the role of ``allowance``.
+
+    Returns:
+        ``True`` for an uncommon role, and for one of a ``role_group`` when the
+        roles are stated, :func:`roles_issue` asking for them otherwise, unless
+        they already exclude the allowance or leave out one it also needs.
+    """
+    if allowance.uncommon_role:
+        return True
+    held = ctx.request.roles
+    return (
+        allowance.role_group is not None
+        and held is not None
+        and held.issuperset(allowance.also_roles)
+        and held.isdisjoint(allowance.excluded_roles)
+    )
+
+
 def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the notice of the allowances of roles few workers hold.
 
@@ -242,7 +261,7 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
     uncommon = [
         a
         for a in level.fixed_allowances
-        if a.uncommon_role
+        if _noticed(a, ctx)
         and a.role is not None
         and _unanswered(a, ctx)
         and a.monthly.applies_on(day)

@@ -522,3 +522,38 @@ def test_an_allowance_without_a_group_needs_only_some_answer() -> None:
         "and the roles are not stated: it is not paid; state the role in "
         "Employment.roles, or an empty set for none"
     )
+
+
+_POST = _body("post", 30).model_copy(update={"uncommon_role": False})
+_POSTS = (
+    _POST.model_copy(update={"excluded_roles": ("private",)}),
+    _POST.model_copy(update={"code": "REDUCED", "also_roles": ("private",)}),
+)
+
+
+@pytest.mark.parametrize(
+    ("roles", "named"),
+    [
+        (frozenset[str](), "the role post (POST, 30 a month), at"),
+        (frozenset({"private"}), "the role post (REDUCED, 30 a month), at"),
+    ],
+    ids=["ordinary", "private"],
+)
+def test_a_group_every_worker_belongs_to_names_the_open_allowance(
+    roles: frozenset[str], named: str
+) -> None:
+    """A role already stated tells which of two amounts the post would pay."""
+    message = _notice_of(roles, *_POSTS)
+    assert message is not None
+    assert named in message
+
+
+@pytest.mark.parametrize("roles", [None, frozenset({"post"})])
+def test_a_group_without_uncommon_roles_leaves_unstated_roles_to_the_block(
+    roles: frozenset[str] | None,
+) -> None:
+    """Without any role the run is blocked; with the post nothing is missing."""
+    assert _notice_of(roles, *_POSTS) is None
+    agreement = _metal_agreement(fixed=_POSTS)
+    ctx = _context(repository=_SingleAgreementRepository(agreement), roles=roles)
+    assert (roles_issue(ctx) is None) is (roles is not None)
