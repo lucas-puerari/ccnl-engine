@@ -155,6 +155,17 @@ def test_days_of_work_stay_whole_in_a_vertical_part_time() -> None:
         _whole_days(9, vertical=False)
 
 
+def test_a_part_time_is_horizontal_unless_stated() -> None:
+    """Two days of work granted whole count half hours when nothing else is said."""
+    rules = load_ccnl("telecomunicazioni-asstel").work_rules
+    assert rules is not None
+    assert rules.study_permits is not None
+    allowance = rules.study_permits.exam_preparation
+    assert allowance is not None
+    assert allowance.vertical_whole
+    assert allowance.hours_for(Decimal("0.5")) == 8
+
+
 def test_hours_in_proportion_are_so_in_a_vertical_part_time() -> None:
     """A clause of hours counts the hours, whatever the days."""
     rules = load_ccnl("commercio-confcommercio").work_rules
