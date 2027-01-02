@@ -6,6 +6,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.agreement.validity.rules import rule_scope
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -14,6 +15,8 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.variable_pay.travel.agreed.rules import agreed_clause
+from italian_payroll_engine.working_time.travel.mission.rules import mission_daily
+from italian_payroll_engine.working_time.travel.rules import band_hours, band_series
 
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
@@ -21,6 +24,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = [
+    "band_daily_amount",
     "capped",
     "discounted_daily",
     "divided_band",
@@ -224,3 +228,38 @@ def unstated_duration(
             blocks=False,
         )
     ]
+
+
+def band_daily_amount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
+) -> Decimal:
+    """Resolve the duration band and the applicable mission discount.
+
+    Returns:
+        The discounted daily amount, or zero below the first band.
+
+    Raises:
+        MissingRuleError: When the exact mission duration is unpriced.
+    """
+    hours = band_hours(event, rules)
+    band = rules.band_of(hours)
+    if (
+        band is None
+        and rules.mission_duration
+        and any(
+            span.hours_from_exclusive and hours == span.hours_from
+            for span in rules.bands
+        )
+    ):
+        msg = "the CCNL does not state an allowance at this exact mission duration"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    if band is None:
+        return _ZERO
+    series = band_series(band, event)
+    with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
+        daily = series.value_at(event.event_date)
+    if rules.bands_divisor is not None:
+        monthly = terms.monthly("pay", rules.bands_excluded)
+        daily = divided_band(event, rules, daily, monthly)
+    daily = mission_daily(event, rules.mission_diaria, daily)
+    return discounted_daily(event, rules, daily)
