@@ -10,7 +10,7 @@
 | **Lavoratori** | 33.077 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 16 su 99 |
+| **Clausole con risposta** | 16 su 100 |
 
 [← Scheda del contratto](../autorimesse-ic35.md)
 

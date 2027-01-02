@@ -61,8 +61,13 @@ class AbsenceEvent:
             CCNL; otherwise the run is rejected.  A month without any work or
             pay needs none (``no_pay_due``).  An amount stated here is never
             limited: above the pay of the run it is rejected.
-        end_date: Last day of the absence range.  ``None`` for single-day
-            absences where ``event_date`` is both start and end.
+        end_date: Last day of the absence range. ``None`` for single-day
+            absences where ``event_date`` is both start and end. If the range
+            straddles the end of employment, only its employed part counts:
+            spread the hours over the work schedule (or the contractual
+            payable days when unstated) and the working days over the
+            contractual payable days. An absence starting after employment
+            ended is invalid.
             When set must be >= ``event_date``.
         suspends_accrual: ``True`` when the absence suspends the
             employment, so its calendar days do not accrue tredicesima and

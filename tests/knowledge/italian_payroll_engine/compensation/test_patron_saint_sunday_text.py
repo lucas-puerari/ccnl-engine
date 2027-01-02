@@ -5,7 +5,7 @@ and pay a holiday that falls on a Sunday one day more; those whose signed text
 also lists 4 October (San Francesco, a holiday again from 2026 by L. 151/2025)
 pay it in October 2026, since the 4th is a Sunday.  20 September 2026, a
 Sunday, stands for the patron saint day.  The fixed monthly pay of an
-impiegato without increments, over the divisor of the clause:
+impiegato, over the divisor of the clause:
 
 - Telecomunicazioni, C1: 1,988.73 / 26 = 76.49.
 - Gas e acqua art. 29, level 5: (2,494.19 + 10.33) / 21.9737 = 113.98, the
@@ -33,8 +33,9 @@ impiegato without increments, over the divisor of the clause:
 - Turismo Confesercenti, level 4: 1,695.69 / 26 = 65.22.
 - Industria turistica Federturismo, C1: 1,808.30 / 26 = 69.55.
 - Pubblici esercizi FIPE, both files, level 4: 1,692.69 / 26 = 65.10.
-- Farmacie municipalizzate art. 13 cc. 5-6, level 1: 2,109.97 / 26 = 81.15,
-  and 2,229.97 / 26 = 85.77 from the tranche of October 2026; the holidays are
+- Farmacie municipalizzate art. 13 cc. 5-6, level 1: the January 2026 step is
+  12/24 x 25.31 = 12.66. (2,109.97 + 12.66) / 26 = 81.64, and
+  (2,229.97 + 12.66) / 26 = 86.26 from October; the holidays are
   "quelli stabiliti dalla legge", 4 October among them.
 - Consorzi agrari art. 24, level 3: (1,574.42 + 530.19) / 26 = 80.95; the
   clause sends to art. 2 of L. 260/1949, where L. 151/2025 puts 4 October.
@@ -93,7 +94,7 @@ _QUOTAS = {
     "industria-turistica-federturismo": ("C1", "69.55"),
     "pubblici-esercizi-fipe-angem": ("4", "65.10"),
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": ("4", "65.10"),
-    "farmacie-municipalizzate-assofarm": ("1", "81.15"),
+    "farmacie-municipalizzate-assofarm": ("1", "81.64"),
     "consorzi-agrari-assocap": ("3", "80.95"),
 }
 _PATRON = [pytest.param(s, marks=pytest.mark.census(s), id=s) for s in _QUOTAS]
@@ -117,7 +118,7 @@ _OCTOBER = [
 ]
 
 #: The quota of October where a tranche starts that month.
-_FROM_OCTOBER = {"farmacie-municipalizzate-assofarm": "85.77"}
+_FROM_OCTOBER = {"farmacie-municipalizzate-assofarm": "86.26"}
 
 
 def _run(ccnl_id: str, month: int, patron: str | None) -> PeriodResult:

@@ -110,6 +110,17 @@ def _clocks(
     return months, steps
 
 
+@pytest.mark.parametrize(("day", "steps"), [(1, 24), (15, 24), (16, 23)])
+def test_first_fortnight_changes_only_the_step_clock(day: int, steps: int) -> None:
+    """The fifteenth matures a step, without advancing ordinary service."""
+    hired = date(2024, 3, day)
+    rules = _abi(step_start=StepStart(default="half_month"))
+    assert _clocks(rules, _request(_fact(0, hired), hired=hired)) == (
+        24 if day == 1 else 23,
+        steps,
+    )
+
+
 @pytest.mark.parametrize(
     ("fact", "clocks"),
     [
@@ -494,13 +505,13 @@ def test_an_advance_of_the_fourteenth_counts_the_service_from_the_hire() -> None
 
 @pytest.mark.parametrize(
     ("fact", "clocks"),
-    [(_fact(60), (12, 12)), (None, (None, None))],
+    [(_fact(60), (12, 0)), (None, (None, None))],
     ids=["converted", "unknown"],
 )
 def test_converted_increments_keep_the_service_of_the_request(
     fact: SeniorityFact | None, clocks: tuple[int | None, int | None]
 ) -> None:
-    """Previambiente: 60 months in February 2026 were 12 in February 2022."""
+    """Previambiente: 12 months served by the election but none awarded yet."""
     enrolment = PensionFundEnrolment(
         "PREVIAMBIENTE",
         Decimal("0.013"),

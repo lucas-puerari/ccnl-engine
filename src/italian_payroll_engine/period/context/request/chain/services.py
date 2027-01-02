@@ -123,6 +123,7 @@ def _category_chain(
             increment_months=increment_months,
             fact=request.seniority,
             award_clock=award,
+            ended_on=getattr(request.employment_period, "ended_on", None),
             level_started_on=step_started_on(
                 contract.ccnl,
                 contract.ccnl.level_by_code(request.level_code),

@@ -47,6 +47,9 @@ from italian_payroll_engine.period.context.agreement.category.services import (
 )
 from italian_payroll_engine.period.context.agreement.services import load_contract
 from italian_payroll_engine.period.context.outcome.services import with_outcomes
+from italian_payroll_engine.period.context.request.absence.services import (
+    with_employed_absences,
+)
 from italian_payroll_engine.period.context.request.chain.services import (
     base_chain,
     ratei_chain,
@@ -82,6 +85,7 @@ from italian_payroll_engine.withholding.plan.services import (
 if TYPE_CHECKING:
     from datetime import date
 
+    from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.pay_item.policies import PolicyResolver
     from italian_payroll_engine.period.context.agreement.services import RunContract
     from italian_payroll_engine.period.ports import KnowledgeRepository
@@ -172,6 +176,30 @@ def _with_equalisation(
     return request, contract
 
 
+def _with_absences(
+    request: PeriodCalculationRequest,
+    contract: RunContract,
+    category: WorkerCategory | None,
+) -> PeriodCalculationRequest:
+    """Normalize the worker's schedule and absences before pricing them.
+
+    Returns:
+        The request with the contractual week and the eligible absences.
+    """
+    request = with_employed_absences(
+        with_contract_full_time(request, contract), contract.ccnl
+    )
+    return replace(
+        request,
+        events=within_their_clause(
+            with_named_leaves(request.events, contract.ccnl),
+            contract.ccnl,
+            category,
+            request.held_roles,
+        ),
+    )
+
+
 def build_context(
     request: PeriodCalculationRequest,
     repo: KnowledgeRepository,
@@ -203,15 +231,7 @@ def build_pay_context(
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category
     )
-    request = replace(
-        with_contract_full_time(request, contract),
-        events=within_their_clause(
-            with_named_leaves(request.events, contract.ccnl),
-            contract.ccnl,
-            worker_category,
-            request.held_roles,
-        ),
-    )
+    request = _with_absences(request, contract, worker_category)
     competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     request, contract, completed = _completed_request(request, contract)
     chain, apprenticeship = net_capped(

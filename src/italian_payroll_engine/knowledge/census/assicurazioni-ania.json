@@ -1580,11 +1580,13 @@
         "section": "Art. 119"
       },
       "discriminant": "cohort_step_date",
-      "rule": "ccnl/assicurazioni-ania:seniority",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#parameters.seniority_increments.hire_month_rounding_from",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement the 1st/16th hiring-day anchor (and applicable cohort exceptions); the bundle only stores increment cadence and amounts, not this anchor."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_ania_art_119[15-3001.64]"
+      ],
+      "remediation": "Office classes 2/A and 2/B only. Obtain in-force schedules for hires before 15 June 1980; the separately cited First CISL table is not a contractual timing source. Sales and contact-centre ladders need their own tables."
     },
     {
       "id": "seniority_contact_center_step_dates",

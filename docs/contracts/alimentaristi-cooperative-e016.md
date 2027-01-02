@@ -96,12 +96,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Saccarifero 28 | non ancora calcolata |
     | Retribuzione per interruzione del lavoro | Art. 33 | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 4 clausole, 1 calcolata"
+??? note "Scatti e premi di anzianità: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Art. 46 | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 46 | non ancora calcolata |
-    | Scatti di anzianità | Saccarifero 17 | non ancora calcolata |
+    | Scatti di anzianità | Saccarifero 17 (sostituisce Art. 46) | calcolata, lettura da confermare |
     | Scatti di anzianità | Saccarifero 27 | non ancora calcolata |
 
 ??? note "Inquadramento e apprendistato: 6 clausole, 1 calcolata"

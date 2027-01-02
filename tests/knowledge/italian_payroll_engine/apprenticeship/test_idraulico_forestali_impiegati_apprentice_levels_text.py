@@ -5,8 +5,8 @@ then the destination.  A quadro is a clerk "nell'ambito del predetto livello",
 the 6th, with an allowance (art. 36, p. 69).  To level 2 the table has 20
 months and only level 1 is below.
 
-March 2026: level 1 1,325.73, 2 1,433.46, 4 1,618.07, 5 1,759.46, 6 2,018.65,
-allowance of the quadri 103.00.
+March 2026: level 1 1,325.73, 2 1,433.46, 4 1,617.94 (1,527.57 + 90.37),
+5 1,759.46, 6 2,018.65, allowance of the quadri 103.00.
 """
 
 from __future__ import annotations
@@ -34,10 +34,10 @@ from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
     [
         ("I2", 19, "1325.73"),
         ("I2", 20, "1433.46"),
-        ("I6", 11, "1618.07"),
+        ("I6", 11, "1617.94"),
         ("I6", 12, "1759.46"),
         ("I6", 24, "2018.65"),
-        ("I6Q", 11, "1618.07"),
+        ("I6Q", 11, "1617.94"),
         ("I6Q", 12, "1759.46"),
         ("I6Q", 24, "2121.65"),
     ],

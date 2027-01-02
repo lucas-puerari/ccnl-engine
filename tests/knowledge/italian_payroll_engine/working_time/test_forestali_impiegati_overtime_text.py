@@ -4,7 +4,8 @@ CCNL of 2021, PDF p. 71: "lavoro straordinario 30%; lavoro notturno 50%; [...]
 lavoro straordinario festivo 60%; lavoro festivo notturno 65%".  Art. 11: "tutte
 le domeniche" are holidays.  The base is the pay of art. 39 c. 3.
 
-Level I4, March 2026: 1,618.07 / 169 = 9.5744 an hour, 38.2975 for four hours.
+Level I4, March 2026: 1,617.94 / 169 = 9.5736 an hour, 38.2944 for four hours.
+Multiply the unrounded four-hour amount by 1.30, 1.50, 1.60 or 1.65.
 """
 
 from __future__ import annotations
@@ -66,11 +67,11 @@ def _paid(kind: OvertimeKind, superminimo: Decimal = Decimal(0)) -> Decimal:
 @pytest.mark.parametrize(
     ("kind", "pay"),
     [
-        (_K.WEEKDAY, "49.79"),
-        (_K.SUNDAY, "61.28"),
-        (_K.NIGHT, "57.45"),
-        (_K.HOLIDAY, "61.28"),
-        (_K.REST_DAY, "61.28"),
+        (_K.WEEKDAY, "49.78"),
+        (_K.SUNDAY, "61.27"),
+        (_K.NIGHT, "57.44"),
+        (_K.HOLIDAY, "61.27"),
+        (_K.REST_DAY, "61.27"),
         (_K.NIGHT_HOLIDAY, "63.19"),
         (_K.NIGHT_SUNDAY, "63.19"),
     ],
@@ -91,4 +92,4 @@ def test_overtime_by_kind_of_day(kind: OvertimeKind, pay: str) -> None:
 
 def test_a_superminimo_is_out_of_the_hour() -> None:
     """Art. 39 c. 3 does not list it."""
-    assert _paid(_K.WEEKDAY, Decimal(100)) == Decimal("49.79")
+    assert _paid(_K.WEEKDAY, Decimal(100)) == Decimal("49.78")

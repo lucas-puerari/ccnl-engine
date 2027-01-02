@@ -101,7 +101,7 @@
       },
       {
         "kind": "info",
-        "text": "LEAVE (CCNL 2025, EBNAIP): ferie 26 working days on a week counted as six (Art. 122, p. 79), twelfths per month of service at termination (Art. 125); 56 hours of reduction and 32 of ex festività a year on both the 5- and 6-day week, a twelfth per whole month of service (Art. 105, pp. 70-71); not taken within the year paid with the December pay or, by agreement, taken by 30 June and the rest paid with the June pay (EmployerProfile.permit_carryover); daily quota 1/26 and hourly 1/168 (Artt. 160-161, p. 96), used for the leave left at termination.",
+        "text": "LEAVE (CCNL 2025, EBNAIP): ferie 26 working days on a week counted as six (Art. 122, p. 79), twelfths per month of service at termination (Art. 125); 56 hours of reduction and 32 of ex festività a year on both the 5- and 6-day week, a twelfth per whole month of service (Art. 105, pp. 70-71); unused permits are paid in December unless both parties agree to carry them (EmployerProfile.permit_carryover=True); then the rest is paid with June payroll; daily quota 1/26 and hourly 1/168 (Artt. 160-161, p. 96), used for the leave left at termination.",
         "capability": "leave"
       },
       {
@@ -2626,7 +2626,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
-    "source_hash": "38c890eb2d06b44c4eb41affe8c933a646b9c25d20ae8c53becff8b108e572c8"
+    "source_hash": "2f230552a209328e031c6683e0d94e133695cfce2b8410c52fb7c7e6676f0f35"
   },
   "work_rules": {
     "sickness_rules": {
@@ -3042,6 +3042,7 @@
       },
       "permit_deadline": {
         "carry_until_month": 6,
+        "carry_by_agreement": true,
         "buckets": [
           "ex_festivita",
           "rol"

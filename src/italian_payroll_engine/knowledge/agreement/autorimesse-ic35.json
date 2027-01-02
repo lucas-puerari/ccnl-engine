@@ -306,7 +306,10 @@
           "effective_from": "2020-01-01"
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "step_start": {
+        "default": 15
+      }
     },
     "meal_benefit_daily": {
       "periods": [
@@ -4441,7 +4444,7 @@
     "effective_from": "2025-12-09",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
-    "source_hash": "ea52bc6850282145e6a0a75c9ebdf5da2a3885c5cbca5e748702ad4b76a93728",
+    "source_hash": "b44466b37e086ba7ed1d1052a8878b21892ac7f1d6bef360d9ebd2715c123ab9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -10,7 +10,7 @@
 | **Lavoratori** | 27.029 |
 | **Versione delle regole** | `2024.1` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 12 su 127 |
+| **Clausole con risposta** | 12 su 128 |
 
 [← Scheda del contratto](../impianti-sportivi-sport.md)
 

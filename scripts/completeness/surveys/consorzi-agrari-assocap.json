@@ -764,6 +764,17 @@
       ]
     },
     {
+      "id": "seniority",
+      "variant": "first_fortnight",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 34,
+      "quote": "dal 16 dello stesso mese di scadenza",
+      "requirement_ids": [
+        "seniority_first_fortnight"
+      ]
+    },
+    {
       "id": "seniority_bonus",
       "variant": "pre_1997_cohort",
       "clause": "Art. 43 cc. 1–2",

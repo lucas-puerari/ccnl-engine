@@ -1729,14 +1729,16 @@
       "variant": "sugar_category",
       "source": {
         "document_id": "flai-cooperative-2020-12-02",
-        "section": "Saccarifero 17"
+        "section": "Saccarifero 17 (sostituisce Art. 46)"
       },
       "discriminant": "sugar_category",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
-      "calculation": "src/italian_payroll_engine: seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for seniority/sugar_category (Saccarifero 17); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#parameters.seniority_increments_by_subsector.saccarifero.step_start",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_step_dates_text.py::test_only_sugar_uses_annex_decorrenza[operaio-15-14.71-cooperative]"
+      ],
+      "remediation": "Confirm the calendar-day convention for the exact-day amount and review worker-category coverage. The separate Decorrenza heading is not limited to the preceding 1980 cohort. Cited E016 web edition could not be matched to the sentence; use the signed FLAI text."
     },
     {
       "id": "seniority_sugar_twenty_five_year_gratuity",

@@ -3519,8 +3519,8 @@
       "variant": "former_2016_july_triennia",
       "clause": "Art. 30 nota a verbale",
       "text": 2,
-      "page": 99,
-      "quote": "1° luglio 2023; 1° luglio 2026; 1° luglio 2029",
+      "page": 100,
+      "quote": "Per le sole aziende che applicavano il CCNL 6 dicembre 2016 [...] o che abbiano adottato il verbale di accordo di armonizzazione del 22 ottobre 2018, lett. B) punto 2 [...] 1º luglio 2023; 1º luglio 2026; 1º luglio 2029",
       "requirement_ids": [
         "seniority_former_2016_july_triennia"
       ]
@@ -3556,6 +3556,17 @@
       "quote": "opera la ricongiunzione dell’anzianità",
       "requirement_ids": [
         "seniority_intercompany_transfer"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "january_triennia",
+      "clause": "Art. 30 cc. 1–3 and n. 24",
+      "text": 0,
+      "page": 98,
+      "quote": "in servizio al 1º gennaio di ogni triennio",
+      "requirement_ids": [
+        "seniority_january_triennia"
       ]
     },
     {

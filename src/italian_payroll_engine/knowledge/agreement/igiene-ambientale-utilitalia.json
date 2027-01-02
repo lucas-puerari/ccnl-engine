@@ -71,6 +71,11 @@
     "notes": [
       {
         "kind": "source",
+        "capability": "seniority",
+        "text": "LEGACY JULY AWARDS (Art. 30 nota a verbale, testo consolidato, PDF p. 100, printed p. 99): 'Per le sole aziende che applicavano il CCNL 6 dicembre 2016 alla data della sottoscrizione dell’accordo di rinnovo 18 maggio 2022 o che abbiano adottato il verbale di accordo di armonizzazione del 22 ottobre 2018, lett. B) punto 2'. For these employers state EmployerProfile.legacy_section_applicable=True. The first cycle boundary is 1 July 2023, then 1 July 2026 and 1 July 2029, with service in thirty-sixths. False or unstated retains the ordinary January cycle. The notice-period subsector for the 10 July 2016 CCNL is not this criterion."
+      },
+      {
+        "kind": "source",
         "capability": "base_salary",
         "text": "JANUARY 2026 (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): the 16-level classification (Q, A1, A2s, A2, B1s, B1, B2s, B2, C1s, C1, C2s, C2, D1s, D1, D2s, D2) takes effect on 1 February 2026; until then the old levels (Q, 8, 7A, 7B ... 1A, 1B, J) are paid the base parametrale 'nei valori vigenti al 1º luglio 2025' (p. 94). The TABELLA NUOVI PARAMETRI E CONFLUENZE (pp. 70-71, 96) maps each old level onto one new level, so January 2026 is modelled under the new codes with the 01-07-2025 value of the old level each one comes from; the seniority increments of art. 30, the conversion amounts of art. 65 lett. A bis, the EDR, the indennità integrativa, the divisor 169 (art. 28) and the fourteenth month (art. 31) are those of the old levels in January too. Both 1B and J flow into D2: D2 takes the 1B value (1.355,01), by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); a level-J worker of January 2026 is paid the D2 (1B) minimum, 128,47 above the J minimum of 1.226,54, which no code of the file holds."
       },
@@ -347,7 +352,16 @@
           "effective_from": "2020-01-01"
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "effective_from": "next_january",
+      "january_cycle": {
+        "anchor_year": 2006
+      },
+      "legacy_cycle": {
+        "anchor_year": 2023,
+        "anchor_month": 7
+      },
+      "permanent_only": true
     },
     "employer_funds": [
       {
@@ -6200,7 +6214,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "source_hash": "880cd8dfefc91ea095f8db5e9799f95a8b4a155f5632abff09554e11db9b518e",
+    "source_hash": "4d8fe9968e866cc950e50920a0aea7f08d53ae905d70acc430ccbd06d2f0d6ad",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

@@ -811,6 +811,9 @@
             }
           }
         ]
+      },
+      "step_start": {
+        "default": "half_month"
       }
     },
     "accrual_rule": {
@@ -2903,7 +2906,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "3624f4978049ef0a3aec79b6b8eeff7d9cc307686c7a1009a7c6315409279170",
+    "source_hash": "16e64220c611bc4cf4a22953340996cb2c164c9571f8a915fbe4719585968077",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
