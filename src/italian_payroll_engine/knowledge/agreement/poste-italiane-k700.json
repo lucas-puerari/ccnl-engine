@@ -1091,6 +1091,378 @@
         },
         "transformation": "The 14th paid in March is the monthly pay in force on 31 December of the year before, and the twelfths are those of that calendar year: January to December. A worker who leaves in January or February is also owed the whole 14th of the year before, as a run of its own."
       }
+    },
+    "daily_presence_allowances": [
+      {
+        "code": "PORTALETTERE",
+        "description": "Indennità portalettere, art. 72",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-23",
+              "valid_until": null,
+              "value": "0.58"
+            }
+          ]
+        },
+        "role": "portalettere",
+        "uncommon_role": true,
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "144",
+            "section": "Art. 72",
+            "quote": "lorda giornaliera di 0,58 euro"
+          },
+          "transformation": "For each day of effective service; listed in art. 78 for the TFR."
+        }
+      },
+      {
+        "code": "CASSA",
+        "description": "Indennità di cassa, art. 76 I",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-23",
+              "valid_until": null,
+              "value": "3.43"
+            }
+          ]
+        },
+        "role": "sportello_cassa",
+        "uncommon_role": true,
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "147",
+            "section": "Art. 76 I",
+            "quote": "L'indennità di cassa nella misura lorda giornaliera di 3,43 euro spetta"
+          },
+          "transformation": "For each day of effective service, one worker for each counter and shift, no quadri; listed in art. 78 for the TFR. From 1 July 2025 the front-end operators have it inside the indennità di relazione."
+        },
+        "eligible_levels": [
+          "F",
+          "E",
+          "D",
+          "C",
+          "B"
+        ],
+        "exclusive_group": "cassa"
+      },
+      {
+        "code": "CASSA_RECAPITO",
+        "description": "Indennità di cassa ridotta, art. 76 II",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-23",
+              "valid_until": null,
+              "value": "2.058"
+            }
+          ]
+        },
+        "role": "recapito_valori",
+        "uncommon_role": true,
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "147",
+            "section": "Art. 76 II",
+            "quote": "nella misura ridotta del 40%"
+          },
+          "transformation": "3.43 less 40% is 2.058 a day."
+        },
+        "eligible_levels": [
+          "F",
+          "E",
+          "D",
+          "C",
+          "B"
+        ],
+        "exclusive_group": "cassa"
+      },
+      {
+        "code": "MONOPERATORE",
+        "description": "Indennità monoperatore, art. 73",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-23",
+              "valid_until": null,
+              "value": "2.00"
+            }
+          ]
+        },
+        "role": "monoperatore",
+        "uncommon_role": true,
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "144",
+            "section": "Art. 73",
+            "quote": "nella misura lorda di 2,00 euro"
+          },
+          "transformation": "For each whole day served there; not listed in art. 78, so out of the TFR."
+        }
+      },
+      {
+        "code": "SOTTOBORDO",
+        "description": "Indennità sottobordo, art. 75 V",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-23",
+              "valid_until": null,
+              "value": "6.20"
+            }
+          ]
+        },
+        "role": "sottobordo_aeroportuale",
+        "uncommon_role": true,
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+              "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "146",
+            "section": "Art. 75 V",
+            "quote": "di 6,20 euro"
+          },
+          "transformation": "For a day of at least two hours beside the aircraft. DECLARED READING: in the TFR, as one of the services of art. 75 that art. 78 lists as \"indennità per servizi viaggianti\"."
+        }
+      },
+      {
+        "code": "RELAZIONE_OFE_CASSA",
+        "description": "Indennità di relazione, operatore di front end: parte della cassa",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": null,
+              "value": "3.43"
+            }
+          ]
+        },
+        "role": "operatore_front_end",
+        "uncommon_role": true,
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "poste-relazione-2024-12-03",
+              "title": "Accordo indennita di relazione, 3 December 2024",
+              "kind": "associazione",
+              "url": "https://www.slp-cisl.it/wp-content/allegati/Verbale%20di%20Accordo%203%20dicembre%202024_Indennit%C3%A0%20di%20Relazione.pdf",
+              "sha256": "8dc912f483d8c6380f83251f1333748d46fee070ebd24d7a14e0385166040559",
+              "published_on": "2024-12-03"
+            },
+            "page": "1",
+            "section": "Art. 77 CCNL",
+            "quote": "ricomprenderà l'Indennità di Cassa di cui all'art. 76 del vigente CCNL"
+          },
+          "transformation": "DECLARED READING: 3.43 of the 5.50 is the cash allowance of art. 76, which art. 78 counts in the TFR. Signed on 3 December 2024 by the company, SLP-CISL, CONFSAL, FAILP-CISAL and FNC UGL, under art. 77 of the agreement (p. 147), which leaves the amount to the parties; the lines of SLC-CGIL and UILposte are blank on the scan. For the days worked for more than half the hours due."
+        },
+        "exclusive_group": "cassa"
+      },
+      {
+        "code": "RELAZIONE_OFE",
+        "description": "Indennità di relazione, operatore di front end: parte oltre la cassa",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": null,
+              "value": "2.07"
+            }
+          ]
+        },
+        "role": "operatore_front_end",
+        "uncommon_role": true,
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "poste-relazione-2024-12-03",
+              "title": "Accordo indennita di relazione, 3 December 2024",
+              "kind": "associazione",
+              "url": "https://www.slp-cisl.it/wp-content/allegati/Verbale%20di%20Accordo%203%20dicembre%202024_Indennit%C3%A0%20di%20Relazione.pdf",
+              "sha256": "8dc912f483d8c6380f83251f1333748d46fee070ebd24d7a14e0385166040559",
+              "published_on": "2024-12-03"
+            },
+            "page": "1",
+            "section": "Art. 77 CCNL",
+            "quote": "giornaliera lorda pari a 5,50 € per il personale OFE"
+          },
+          "transformation": "5.50 less the 3.43 of the cash allowance; art. 78 does not list the indennità di relazione. Signed on 3 December 2024 by the company, SLP-CISL, CONFSAL, FAILP-CISAL and FNC UGL, under art. 77 of the agreement (p. 147), which leaves the amount to the parties; the lines of SLC-CGIL and UILposte are blank on the scan. For the days worked for more than half the hours due."
+        }
+      },
+      {
+        "code": "RELAZIONE_SCF_SCB",
+        "description": "Indennità di relazione, consulente finanziario e business",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": null,
+              "value": "6.00"
+            }
+          ]
+        },
+        "role": "consulente_finanziario_business",
+        "uncommon_role": true,
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "poste-relazione-2024-12-03",
+              "title": "Accordo indennita di relazione, 3 December 2024",
+              "kind": "associazione",
+              "url": "https://www.slp-cisl.it/wp-content/allegati/Verbale%20di%20Accordo%203%20dicembre%202024_Indennit%C3%A0%20di%20Relazione.pdf",
+              "sha256": "8dc912f483d8c6380f83251f1333748d46fee070ebd24d7a14e0385166040559",
+              "published_on": "2024-12-03"
+            },
+            "page": "1",
+            "section": "Art. 77 CCNL",
+            "quote": "a 6,00 € per il personale SCF e SCB"
+          },
+          "transformation": "Not listed in art. 78, so out of the TFR. Signed on 3 December 2024 by the company, SLP-CISL, CONFSAL, FAILP-CISAL and FNC UGL, under art. 77 of the agreement (p. 147), which leaves the amount to the parties; the lines of SLC-CGIL and UILposte are blank on the scan. For the days worked for more than half the hours due."
+        }
+      },
+      {
+        "code": "RELAZIONE_SCM",
+        "description": "Indennità di relazione, consulente mobile",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": null,
+              "value": "9.00"
+            }
+          ]
+        },
+        "role": "consulente_mobile",
+        "uncommon_role": true,
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "poste-relazione-2024-12-03",
+              "title": "Accordo indennita di relazione, 3 December 2024",
+              "kind": "associazione",
+              "url": "https://www.slp-cisl.it/wp-content/allegati/Verbale%20di%20Accordo%203%20dicembre%202024_Indennit%C3%A0%20di%20Relazione.pdf",
+              "sha256": "8dc912f483d8c6380f83251f1333748d46fee070ebd24d7a14e0385166040559",
+              "published_on": "2024-12-03"
+            },
+            "page": "1",
+            "section": "Art. 77 CCNL",
+            "quote": "9,00 € per il personale SCM"
+          },
+          "transformation": "Not listed in art. 78, so out of the TFR. Signed on 3 December 2024 by the company, SLP-CISL, CONFSAL, FAILP-CISAL and FNC UGL, under art. 77 of the agreement (p. 147), which leaves the amount to the parties; the lines of SLC-CGIL and UILposte are blank on the scan. For the days worked for more than half the hours due."
+        }
+      }
+    ],
+    "task_allowances": {
+      "valid_from": "2024-07-23",
+      "tasks": [
+        {
+          "code": "servizi_viaggianti_ore",
+          "description": "Servizi viaggianti, restante personale",
+          "prices": [
+            {
+              "levels": [
+                "F",
+                "E",
+                "D",
+                "C",
+                "B"
+              ],
+              "each": "2.30"
+            }
+          ],
+          "extra_months": false,
+          "part_time_proportionable": false,
+          "absence_relevant": false,
+          "tfr_relevant": true
+        },
+        {
+          "code": "servizi_viaggianti_ore_capoturno",
+          "description": "Servizi viaggianti, capoturno",
+          "prices": [
+            {
+              "levels": [
+                "F",
+                "E",
+                "D",
+                "C",
+                "B"
+              ],
+              "each": "2.42"
+            }
+          ],
+          "extra_months": false,
+          "part_time_proportionable": false,
+          "absence_relevant": false,
+          "tfr_relevant": true
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+            "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+            "kind": "associazione",
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          },
+          "page": "146",
+          "section": "Art. 75 I",
+          "quote": "a) capoturno 2,42 euro b) restante personale 2,30 euro"
+        },
+        "transformation": "Whole hours; half an hour or more counts as one. Listed in art. 78."
+      }
     }
   },
   "apprenticeship": [
@@ -2727,6 +3099,39 @@
             },
             "transformation": "Over twelve months, less the amount of the staff. In the TFR: art. 78 lists the \"indennità di funzione Quadri\" without a distinction between staff and produzione."
           }
+        },
+        {
+          "code": "IND_POSIZIONE",
+          "description": "Indennità di posizione, art. 71",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-07-23",
+                "valid_until": null,
+                "value": "250.00"
+              }
+            ]
+          },
+          "role": "posizione_complessa",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "s-www-uilposte-it-wp-content-uploads-2025-01-ccnl-posteitaliane-uilposte2024-pdf",
+                "title": "CCNL Poste Italiane, staff who are not managers, 23 July 2024",
+                "kind": "associazione",
+                "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+                "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+              },
+              "page": "143",
+              "section": "Art. 71",
+              "quote": "specifica indennità per un importo annuo lordo di 3000 euro"
+            },
+            "transformation": "3,000 over 12. Not listed in arts. 67, 68 and 78: out of the 13th, the 14th and the TFR."
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false
         }
       ],
       "provenance": {
@@ -2754,7 +3159,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "9f06b91ed6f2532f466c8f880a9f7266318b68dc7a7bb05f78f8d2ae589ee093",
+    "source_hash": "ac5094831f22527f61ad01e618851e7646bde68003e62cbd05ca032d96f44529",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

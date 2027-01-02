@@ -508,11 +508,13 @@
         "section": "Art. 75 V"
       },
       "discriminant": "airport_ramp",
-      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowances/airport_ramp per Art. 75 V, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine: daily_presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[ramp]"
+      ],
+      "remediation": "The caller states the role and the days of effective service."
     },
     {
       "id": "fixed_allowances_cash_counter",
@@ -523,11 +525,14 @@
         "section": "Art. 76"
       },
       "discriminant": "cash_counter",
-      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowances/cash_counter per Art. 76, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine: daily_presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[counter]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[front-end]"
+      ],
+      "remediation": "The caller states the role and the days of effective service. One worker for each counter and shift."
     },
     {
       "id": "fixed_allowances_cash_delivery_reduced",
@@ -538,11 +543,13 @@
         "section": "Art. 76 II"
       },
       "discriminant": "cash_delivery_reduced",
-      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowances/cash_delivery_reduced per Art. 76 II, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine: daily_presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[counter-delivery]"
+      ],
+      "remediation": "The caller states the role and the days of effective service."
     },
     {
       "id": "fixed_allowances_cash_profiles",
@@ -553,11 +560,13 @@
         "section": "Allegato 12"
       },
       "discriminant": "cash_profiles",
-      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowances/cash_profiles under Allegato 12 (eligibility and payroll impact), add bundle values and an engine path, and collect a poste-italiane-k700 clause-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine: daily_presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[counter]"
+      ],
+      "remediation": "The caller states the role and the days of effective service."
     },
     {
       "id": "fixed_allowances_funzione_a1_produzione",
@@ -636,11 +645,13 @@
         "section": "Art. 73"
       },
       "discriminant": "monoperatore",
-      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowances/monoperatore per Art. 73, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine: daily_presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[single-operator]"
+      ],
+      "remediation": "The caller states the role and the days of effective service."
     },
     {
       "id": "fixed_allowances_portalettere",
@@ -651,11 +662,13 @@
         "section": "Art. 72"
       },
       "discriminant": "portalettere",
-      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowances/portalettere per Art. 72, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine: daily_presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[postman]"
+      ],
+      "remediation": "The caller states the role and the days of effective service."
     },
     {
       "id": "fixed_allowances_position_a1",
@@ -666,11 +679,32 @@
         "section": "Art. 71"
       },
       "discriminant": "position_a1",
-      "rule": "ccnl/poste-italiane-k700:fixed_allowances",
-      "calculation": "fixed_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowances/position_a1 per Art. 71, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels[code=A1].fixed_allowances",
+      "calculation": "src/italian_payroll_engine: fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_the_position_allowance_of_an_a1"
+      ],
+      "remediation": "The caller states the role."
+    },
+    {
+      "id": "fixed_allowances_relation",
+      "institute": "fixed_allowances",
+      "variant": "relation",
+      "source": {
+        "document_id": "poste-relazione-2024-12-03",
+        "section": "Art. 77"
+      },
+      "discriminant": "relation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.daily_presence_allowances",
+      "calculation": "src/italian_payroll_engine: daily_presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[consultant]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[front-end]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_twenty_days_of_an_allowance[mobile-consultant]"
+      ],
+      "remediation": "The caller states the role and the days of effective service."
     },
     {
       "id": "fourteenth_month_march_and_proration",
@@ -2104,11 +2138,14 @@
         "section": "Art. 75 I"
       },
       "discriminant": "travelling_staff",
-      "rule": "ccnl/poste-italiane-k700:travel_allowance",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement travel_allowance/travelling_staff per Art. 75 I, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#parameters.task_allowances",
+      "calculation": "src/italian_payroll_engine: task_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_a_hundred_hours_of_a_travelling_service[shift-leader]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_poste_allowances_text.py::test_a_hundred_hours_of_a_travelling_service[staff]"
+      ],
+      "remediation": "The caller states the hours, half an hour or more counting as one."
     },
     {
       "id": "travel_reimbursement_lodging",

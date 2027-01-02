@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 34 su 156 |
+| **Clausole con risposta** | 43 su 157 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -74,18 +74,19 @@ La data di scadenza non è nei dati di questa pagina.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 21 clausole, 9 calcolate"
+??? note "Paga base: 22 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per formazione | Art. 59 | non ancora calcolata |
-    | Elementi retributivi fissi | Allegato 12 | non ancora calcolata |
+    | Elementi retributivi fissi | Allegato 12 | calcolata |
     | Elementi retributivi fissi (4 clausole) | Art. 21 VIII | calcolata |
-    | Elementi retributivi fissi | Art. 71 | non ancora calcolata |
-    | Elementi retributivi fissi | Art. 72 | non ancora calcolata |
-    | Elementi retributivi fissi | Art. 73 | non ancora calcolata |
-    | Elementi retributivi fissi | Art. 75 V | non ancora calcolata |
-    | Elementi retributivi fissi | Art. 76 | non ancora calcolata |
-    | Elementi retributivi fissi | Art. 76 II | non ancora calcolata |
+    | Elementi retributivi fissi | Art. 71 | calcolata |
+    | Elementi retributivi fissi | Art. 72 | calcolata |
+    | Elementi retributivi fissi | Art. 73 | calcolata |
+    | Elementi retributivi fissi | Art. 75 V | calcolata |
+    | Elementi retributivi fissi | Art. 76 | calcolata |
+    | Elementi retributivi fissi | Art. 76 II | calcolata |
+    | Elementi retributivi fissi | Art. 77 | calcolata |
     | Minimo tabellare (2 clausole) | Allegato 9 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 19 VIII | non ancora calcolata |
     | Minimo tabellare | Art. 20 | non ancora calcolata |
@@ -199,12 +200,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo parentale | Art. 43 IX B.1 | non ancora calcolata |
     | Congedo parentale | Art. 43 IX B.2 | non ancora calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 19 clausole, 8 calcolate"
+??? note "Indennità, trasferte e rimborsi: 19 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di trasferta (4 clausole) | Art. 40 | calcolata |
     | Indennità di trasferta (2 clausole) | Art. 40 | non ancora calcolata |
-    | Indennità di trasferta | Art. 75 I | non ancora calcolata |
+    | Indennità di trasferta | Art. 75 I | calcolata |
     | Indennità per servizio tossicodipendenze | Art. 45 V | non ancora calcolata |
     | Rimborso per trasferimento (5 clausole) | Art. 38 | non ancora calcolata |
     | Rimborso per trasferimento | Art. 38 B Dichiarazione a verbale | non ancora calcolata |
