@@ -1229,7 +1229,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[home-lower]"
       ],
-      "remediation": "Use the initial category A or initial B bracket, including later economic positions in that lineage; declare only actual home service. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
+      "remediation": "Use the initial category A or initial B bracket, including later economic positions in that lineage; declare only actual home service. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days. Declared reading favourable to the worker: in the TFR base, as p. 92 makes it part of the 'nozione di retribuzione', though art. 73 p. 99 does not name it; out of the thirteenth (art. 66), of the daily and hourly pay (art. 58), of ferie (art. 32) and, left open, of the notice indemnity (art. 72)."
     },
     {
       "id": "home_care_allowance_b2_to_ds_5_16",
@@ -1249,7 +1249,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[horizontal]",
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_rotation_ward_and_home_pay_per_actual_day[vertical]"
       ],
-      "remediation": "Use initial B2 or categories C, D or DS for actual qualifying home service; declare fractions for occasional visits and keep other allowances. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days."
+      "remediation": "Use initial B2 or categories C, D or DS for actual qualifying home service; declare fractions for occasional visits and keep other allowances. Art. 22 explicitly pays shift and presence allowances in full for a full vertical day. Declared reading: daily rotation, qualifying ward and home-care allowances follow hours per attended day; count only qualifying days, without a second reduction for fewer days. Declared reading favourable to the worker: in the TFR base, as p. 92 makes it part of the 'nozione di retribuzione', though art. 73 p. 99 does not name it; out of the thirteenth (art. 66), of the daily and hourly pay (art. 58), of ferie (art. 32) and, left open, of the notice indemnity (art. 72)."
     },
     {
       "id": "hour_bank_deposit_premium",
@@ -1339,7 +1339,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[horizontal]",
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[vertical]"
       ],
-      "remediation": "For a 6-hour turn, EUR 21.69 / 12 × 6 × 1.10 = EUR 11.9295 before rounding. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day the result is EUR 5.96, rounded only at the end."
+      "remediation": "For a 6-hour turn, EUR 21.69 / 12 × 6 × 1.10 = EUR 11.9295 before rounding. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day the result is EUR 5.96, rounded only at the end. Declared reading, which replaces the one of 2026-12-07: on-call pay is out of the TFR base. 'Indennità specifiche' and 'indennità professionali' in the list of art. 73 p. 99 are the exact titles of art. 63 (p. 93) and art. 64 (p. 94), while on-call is art. 60 (p. 89), 'Pronta disponibilità', which the list does not name."
     },
     {
       "id": "on_call_twelve_hours_21_69",
@@ -1358,7 +1358,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[horizontal]",
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_presence_part_time_text.py::test_standby_turn_uses_the_worked_day_hours_share[vertical]"
       ],
-      "remediation": "EUR 21.69 per 12-hour standby turn. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 10.85."
+      "remediation": "EUR 21.69 per 12-hour standby turn. Art. 22 uses the hours share per attended day for each turn: horizontal part time prorates; full vertical days keep the rate whole. At half hours per attended day: EUR 10.85. Declared reading, which replaces the one of 2026-12-07: on-call pay is out of the TFR base. 'Indennità specifiche' and 'indennità professionali' in the list of art. 73 p. 99 are the exact titles of art. 63 (p. 93) and art. 64 (p. 94), while on-call is art. 60 (p. 89), 'Pronta disponibilità', which the list does not name."
     },
     {
       "id": "overtime_holiday_night_50_percent",
@@ -3020,7 +3020,7 @@
         "tests/knowledge/italian_payroll_engine/severance/test_private_hospital_closed_list_text.py::test_named_items_enter",
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_ward_text.py::test_only_qualifying_days_at_the_correct_rate[home-upper]"
       ],
-      "remediation": "Art. 73 p. 99 is a closed list: include the contractual incentive, the allowances of Arts. 63 and 64, higher duties, protected coordination, personal pay, thirteenth and notice; leave out overtime, night, holiday and Sunday pay, on-call and the allowances of Art. 61. Pre-July 2020 EADR requires historical payroll data."
+      "remediation": "Art. 73 p. 99 is a closed list: include the contractual incentive, the allowances of Arts. 63 and 64, higher duties, protected coordination, personal pay, thirteenth and notice; leave out overtime, night, holiday and Sunday pay, on-call and the allowances of Art. 61, except home care (letter c, point 5), which p. 92 makes part of the 'nozione di retribuzione'. 'Indennità specifiche' and 'indennità professionali' are the titles of Arts. 63 and 64; the exclusion of on-call (Art. 60) replaces the reading of 2026-12-07. Pre-July 2020 EADR requires historical payroll data."
     },
     {
       "id": "termination_tfr_pre_1982_impiegati",
