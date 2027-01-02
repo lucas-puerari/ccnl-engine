@@ -161,7 +161,5 @@ def test_the_thirteenth_absorbs_only_what_it_pays(
         )
     )
 
-    paid = sum(
-        i.amount for i in result.pay_items if "IND_FUNZIONE_QUADRI" in i.item_id
-    )
+    paid = sum(i.amount for i in result.pay_items if "IND_FUNZIONE_QUADRI" in i.item_id)
     assert paid == Decimal(allowance)

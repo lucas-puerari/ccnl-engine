@@ -21,9 +21,9 @@ Testo unico of 25 September 2025 (PDF 99d743d09249):
 Level 3, June 2026: 1,916.84 of minimo and 30.00 of EPA over 168 are
 11.588333 an hour (the EDR of 2021 is out).  Ten hours are 115.8833: 23.18 at
 20%, 19.70 at 17%, 28.97 at 25%, 150.65 paid at 130%.  Six hours are 69.53:
-13.91 at 20%, 24.34 at 35%, 27.81 at 40%, Eight night hours of
-a Sunday with compensatory rest at 50% (art. 12 c. 4) are 46.35.  Four hours of port night are
-46.3533: 11.59 at 25%, 6.95 at 15%, 9.27 at 20%.
+13.91 at 20%, 24.34 at 35%, 27.81 at 40%. Eight night hours of
+a Sunday with compensatory rest at 50% (art. 12 c. 4) are 46.35.  Four hours
+of port night are 46.3533: 11.59 at 25%, 6.95 at 15%, 9.27 at 20%.
 """
 
 from __future__ import annotations

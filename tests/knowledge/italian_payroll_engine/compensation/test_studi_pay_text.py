@@ -369,9 +369,7 @@ def test_a_year_of_two_schedules() -> None:
     ],
     ids=["two-below", "one-below", "own-level"],
 )
-def test_the_entry_pay_climbs_to_the_level(
-    hired: date, month: int, gross: str
-) -> None:
+def test_the_entry_pay_climbs_to_the_level(hired: date, month: int, gross: str) -> None:
     """The over 50 or long-term unemployed hired with the entry pay."""
     result = _run(
         month=month,

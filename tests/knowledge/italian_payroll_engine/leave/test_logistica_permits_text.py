@@ -224,9 +224,7 @@ def test_the_study_permits_leave_the_pay_whole(
     [("permits", [Decimal("120.33")]), ("holiday", [])],
     ids=["replaced", "kept"],
 )
-def test_the_ten_hours_in_place_of_the_patron(
-    choice: str, paid: list[Decimal]
-) -> None:
+def test_the_ten_hours_in_place_of_the_patron(choice: str, paid: list[Decimal]) -> None:
     """The run of the end pays the hours matured on 19 September."""
     hired = date(2025, 1, 2)
     result = ENGINE.calculate_period(

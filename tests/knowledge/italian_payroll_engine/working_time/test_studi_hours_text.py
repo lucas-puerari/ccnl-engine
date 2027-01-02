@@ -144,9 +144,7 @@ def test_the_hours_not_taken_are_paid_by_the_sixth_month(
     """Art. 92: nothing in May, 17.76 more with the June pay."""
     owed = LeaveBalance(LeaveBucket.FLESSIBILITA, 2025, Decimal(18), Decimal(0))
     zero = PeriodState.zero()
-    opening = replace(
-        zero, accrual=replace(zero.accrual, leave=LeaveAccount((owed,)))
-    )
+    opening = replace(zero, accrual=replace(zero.accrual, leave=LeaveAccount((owed,))))
     employer = EmployerProfile(
         headcount=Headcount(10),
         flexibility_programme_month=1,

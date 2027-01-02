@@ -62,9 +62,7 @@ def _march(*events: DisciplinaryFineEvent) -> PeriodResult:
     [("20.00", "20.00"), ("50.00", "29.11")],
     ids=["within-three-hours", "above-three-hours"],
 )
-def test_a_fine_takes_up_to_three_hours_from_the_net(
-    fine: str, withheld: str
-) -> None:
+def test_a_fine_takes_up_to_three_hours_from_the_net(fine: str, withheld: str) -> None:
     """The gross stays 1,681.94 and the net loses what is withheld."""
     fined = _march(DisciplinaryFineEvent(date(2026, 3, 10), Decimal(fine)))
     plain = _march()
