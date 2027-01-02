@@ -63,6 +63,29 @@ def test_a_long_illness(since: date, serious: bool, top_up: str) -> None:
 
 
 @pytest.mark.parametrize(
+    ("dependants", "top_up", "asked"),
+    [(None, "1023.06", True), (2, "1023.06", False), (3, "1364.08", False)],
+)
+def test_two_thirds_with_more_than_two_dependants(
+    dependants: int | None, top_up: str, *, asked: bool
+) -> None:
+    """All. 3 art. 1 c. 7 (p. 70): half, "due terzi [...] se [...] superano le due".
+
+    The ninth month: 2,046.12 / 2 = 1,023.06 and x 2 / 3 = 1,364.08.  The
+    clause names five items and not the mensa (16.53), which the run keeps in:
+    8.27 and 11.02 in favour of the worker, declared.
+    """
+    episode = SicknessEpisode("s", date(2026, 1, 1), _END, dependants=dependants)
+    result = run(episode)
+    notices = [
+        i.blocks for i in result.issues if i.code == "sickness_dependants_unstated"
+    ]
+
+    assert paid(result, "_evt0_intg") == [Decimal(top_up)]
+    assert notices == ([False] if asked else [])
+
+
+@pytest.mark.parametrize(
     ("category", "amounts"),
     [
         (WorkerCategory.OPERAIO, ["2046.12", "1023.01", "236.09", "787.02"]),

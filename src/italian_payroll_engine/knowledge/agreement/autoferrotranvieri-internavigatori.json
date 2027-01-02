@@ -141,7 +141,7 @@
       },
       {
         "kind": "source",
-        "text": "TRASFERTA: art. 20 of the CCNL 23 luglio 1976 (ASSTRA companies, ex Federtrasporti) pays shares of the quota giornaliera of the retribuzione normale (monthly pay over 30): diaria parziale 15% and intera 50% past 7 and 12 hours away in the road services, 4 and 7 in rail (EmployerProfile.subsector 'ferrovie'), 5 and 8 in inland navigation ('navigazione'), plus the pernottazione 40% on a night away. Art. 20/B (ANAV companies, ex ANAC, subsector 'anav') pays 13.27, 26.55 or 39.82 past 7, 14 or 21 hours to the travelling staff, 39.82 a day past 21 hours of mission to the impiegati. An employer stating no sub-sector is priced with the ASSTRA road rule, the general one and the higher, with a notice that does not block the payment (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The diaria ridotta of art. 21, the concorso pasti and the pernottamento indemnity of art. 20/B c. 2 are separate allowances the caller states. FROZEN AMOUNTS, not modelled: the rises since 28 November 2015 do not reach the trasferta. Accordo 2015 art. 30 lett. A, p. 49: 'nello stesso periodo di vigenza restano congelati gli importi attualmente riconosciuti a titolo di trasferta' (worded for the term of that agreement); the list of what each rise moves leaves it out: 2015 art. 39, p. 59: 'sono soggetti a rivalutazione esclusivamente i seguenti istituti nazionali: lavoro straordinario, festivo e notturno, diaria ridotta e TFR', accordo 10 May 2022 art. 3, p. 2, the same list, and intesa 11 December 2024 point 1, p. 2, the list without the diaria ridotta, every other amount 'in cifra fissa'. The engine takes the shares of today's pay: at parametro 175 from August 2026 a whole diaria is 32.76 EUR, 26.93 due. The share must be taken of the pay less the rises since 2015 (350 EUR at 175 from August 2026), a deduction the engine cannot state yet."
+        "text": "TRASFERTA: art. 20 of the CCNL 23 luglio 1976 (ASSTRA companies, ex Federtrasporti) pays shares of the quota giornaliera of the retribuzione normale (monthly pay over 30): diaria parziale 15% and intera 50% past 7 and 12 hours away in the road services, 4 and 7 in rail (EmployerProfile.subsector 'ferrovie'), 5 and 8 in inland navigation ('navigazione'), plus the pernottazione 40% on a night away. Art. 20/B (ANAV companies, ex ANAC, subsector 'anav') pays 13.27, 26.55 or 39.82 past 7, 14 or 21 hours to the travelling staff, 39.82 a day past 21 hours of mission to the impiegati. An employer stating no sub-sector is priced with the ASSTRA road rule, the general one and the higher, with a notice that does not block the payment (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The diaria ridotta of art. 21, the concorso pasti and the pernottamento indemnity of art. 20/B c. 2 are separate allowances the caller states. FROZEN AMOUNTS (bands_frozen): the rises since 28 November 2015 do not reach the trasferta. Accordo 2015 art. 30 lett. A, p. 49: 'nello stesso periodo di vigenza restano congelati gli importi attualmente riconosciuti a titolo di trasferta' (worded for the term of that agreement); the list of what each rise moves leaves it out: 2015 art. 39, p. 59: 'sono soggetti a rivalutazione esclusivamente i seguenti istituti nazionali: lavoro straordinario, festivo e notturno, diaria ridotta e TFR', accordo 10 May 2022 art. 3, p. 2, the same list, and intesa 11 December 2024 point 1, p. 2, the list without the diaria ridotta, every other amount 'in cifra fissa'. The shares are so taken of today's pay less the rises of 100 EUR (2015), 90 (2022), 60 (March 2025) and 100 (August 2026) at parametro 175, in proportion for the others: at 175 from August 2026 a whole diaria is 26.93 EUR without scatti, 32.76 on today's pay. DECLARED READING: the freeze is taken to go on after the term of the 2015 agreement, because the later lists repeat it."
       },
       {
         "kind": "source",
@@ -1201,7 +1201,7 @@
             }
           ]
         },
-        "day_kind": "eligible",
+        "day_kind": "ferie",
         "ferie_from": "2022-07-01",
         "tfr_relevant": false,
         "provenance": {
@@ -12503,7 +12503,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "4ca9524c6b4461fc22ca8f227de65e035e5eb3e7a0c47761aaa550252e703523",
+    "source_hash": "e6acd460e35d6637a8fe942cebbd8f19ae73bb0c06717d45af71a75b02a0e91c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13797,9 +13797,31 @@
         "TRATT_INTEGRATIVO",
         "TRATT_INTEGRATIVO_50"
       ],
+      "bands_frozen": {
+        "amount": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "190.00"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "250.00"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "350.00"
+            }
+          ]
+        },
+        "parametro": "175"
+      },
       "overnight_share": "0.40",
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
@@ -13813,16 +13835,13 @@
           "section": "CCNL 23 luglio 1976, art. 20 c. 3, 4 and 11 - Indennità di trasferta (Federtrasporti, now ASSTRA)",
           "quote": "3. La indennità di diaria è corrisposta come segue: a) nelle ferrovie: per intero quando l’assenza dalla residenza supera le 7 ore; in misura parziale se l’assenza supera le 4 ore, ma non le 7; b) nelle linee di navigazione interna: per intero quando l’assenza dalla residenza supera le 8 ore; in misura parziale se l’assenza supera le 5 ore, ma non le 8; c) in tutti gli altri servizi: per intero quando l’assenza dalla residenza supera le 12 ore; in misura parziale se l’assenza supera le 7 ore, ma non le 12. [...] 11. L’indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale: – trasferta (diaria e pernottazione): 90% – diaria interna: 50% – diaria parziale: 15% – pernottazione senza dormitorio: 40% – pernottazione con dormitorio: 10%"
         },
-        "transformation": "Every service but rail and inland navigation (c. 3 c): diaria parziale 15% past 7 hours away, diaria intera 50% past 12, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The EDR 2024 is not in that quota: 'non rientra nella retribuzione normale' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4; bands_excluded EDR_2024). The 1976 text of the clause is in the CNEL deposit of the Testo unico (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735, sha256 d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae, art. 20 c. 11: 'L'indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale').",
+        "transformation": "Every service but rail and inland navigation (c. 3 c): diaria parziale 15% past 7 hours away, diaria intera 50% past 12, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The EDR 2024 is not in that quota: 'non rientra nella retribuzione normale' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4; bands_excluded EDR_2024). The 1976 text of the clause is in the CNEL deposit of the Testo unico (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735, sha256 d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae, art. 20 c. 11: 'L'indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale'). The pay is the one before the rises since 28 November 2015 (bands_frozen, 350 EUR at parametro 175 from August 2026, in proportion for the others): 2015 art. 30 lett. A, p. 49: 'restano congelati gli importi attualmente riconosciuti a titolo di trasferta', and the lists of 2015 art. 39, p. 59 (100 EUR), 2022 art. 3, p. 2 (90 EUR) and 2024 point 1, p. 2 (60 and 100 EUR), which leave the trasferta out (CNEL deposits 1567, 151623 and 215430).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-10T18:19:34Z",
-          "verification_status": "verified",
-          "effective_from": "2024-12-11",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-10T18:19:34Z",
-          "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
+          "verification_status": "unverified",
+          "effective_from": "2024-12-11"
         }
       },
       "by_subsector": {
@@ -13866,9 +13885,31 @@
             "TRATT_INTEGRATIVO",
             "TRATT_INTEGRATIVO_50"
           ],
+          "bands_frozen": {
+            "amount": {
+              "periods": [
+                {
+                  "valid_from": "2024-12-11",
+                  "valid_until": "2025-03-01",
+                  "value": "190.00"
+                },
+                {
+                  "valid_from": "2025-03-01",
+                  "valid_until": "2026-08-01",
+                  "value": "250.00"
+                },
+                {
+                  "valid_from": "2026-08-01",
+                  "valid_until": null,
+                  "value": "350.00"
+                }
+              ]
+            },
+            "parametro": "175"
+          },
           "overnight_share": "0.40",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
@@ -13882,16 +13923,13 @@
               "section": "CCNL 23 luglio 1976, art. 20 c. 3, 4 and 11 - Indennità di trasferta (Federtrasporti, now ASSTRA)",
               "quote": "3. La indennità di diaria è corrisposta come segue: a) nelle ferrovie: per intero quando l’assenza dalla residenza supera le 7 ore; in misura parziale se l’assenza supera le 4 ore, ma non le 7; b) nelle linee di navigazione interna: per intero quando l’assenza dalla residenza supera le 8 ore; in misura parziale se l’assenza supera le 5 ore, ma non le 8; c) in tutti gli altri servizi: per intero quando l’assenza dalla residenza supera le 12 ore; in misura parziale se l’assenza supera le 7 ore, ma non le 12. [...] 11. L’indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale: – trasferta (diaria e pernottazione): 90% – diaria interna: 50% – diaria parziale: 15% – pernottazione senza dormitorio: 40% – pernottazione con dormitorio: 10%"
             },
-            "transformation": "Rail (c. 3 a): diaria parziale 15% past 4 hours away, diaria intera 50% past 7, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The EDR 2024 is not in that quota: 'non rientra nella retribuzione normale' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4; bands_excluded EDR_2024). The 1976 text of the clause is in the CNEL deposit of the Testo unico (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735, sha256 d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae, art. 20 c. 11: 'L'indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale').",
+            "transformation": "Rail (c. 3 a): diaria parziale 15% past 4 hours away, diaria intera 50% past 7, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The EDR 2024 is not in that quota: 'non rientra nella retribuzione normale' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4; bands_excluded EDR_2024). The 1976 text of the clause is in the CNEL deposit of the Testo unico (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735, sha256 d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae, art. 20 c. 11: 'L'indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale'). The pay is the one before the rises since 28 November 2015 (bands_frozen, 350 EUR at parametro 175 from August 2026, in proportion for the others): 2015 art. 30 lett. A, p. 49: 'restano congelati gli importi attualmente riconosciuti a titolo di trasferta', and the lists of 2015 art. 39, p. 59 (100 EUR), 2022 art. 3, p. 2 (90 EUR) and 2024 point 1, p. 2 (60 and 100 EUR), which leave the trasferta out (CNEL deposits 1567, 151623 and 215430).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-10T18:19:34Z",
-              "verification_status": "verified",
-              "effective_from": "2024-12-11",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T18:19:34Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
+              "verification_status": "unverified",
+              "effective_from": "2024-12-11"
             }
           }
         },
@@ -13935,9 +13973,31 @@
             "TRATT_INTEGRATIVO",
             "TRATT_INTEGRATIVO_50"
           ],
+          "bands_frozen": {
+            "amount": {
+              "periods": [
+                {
+                  "valid_from": "2024-12-11",
+                  "valid_until": "2025-03-01",
+                  "value": "190.00"
+                },
+                {
+                  "valid_from": "2025-03-01",
+                  "valid_until": "2026-08-01",
+                  "value": "250.00"
+                },
+                {
+                  "valid_from": "2026-08-01",
+                  "valid_until": null,
+                  "value": "350.00"
+                }
+              ]
+            },
+            "parametro": "175"
+          },
           "overnight_share": "0.40",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
@@ -13951,16 +14011,13 @@
               "section": "CCNL 23 luglio 1976, art. 20 c. 3, 4 and 11 - Indennità di trasferta (Federtrasporti, now ASSTRA)",
               "quote": "3. La indennità di diaria è corrisposta come segue: a) nelle ferrovie: per intero quando l’assenza dalla residenza supera le 7 ore; in misura parziale se l’assenza supera le 4 ore, ma non le 7; b) nelle linee di navigazione interna: per intero quando l’assenza dalla residenza supera le 8 ore; in misura parziale se l’assenza supera le 5 ore, ma non le 8; c) in tutti gli altri servizi: per intero quando l’assenza dalla residenza supera le 12 ore; in misura parziale se l’assenza supera le 7 ore, ma non le 12. [...] 11. L’indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale: – trasferta (diaria e pernottazione): 90% – diaria interna: 50% – diaria parziale: 15% – pernottazione senza dormitorio: 40% – pernottazione con dormitorio: 10%"
             },
-            "transformation": "Inland navigation (c. 3 b): diaria parziale 15% past 5 hours away, diaria intera 50% past 8, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The EDR 2024 is not in that quota: 'non rientra nella retribuzione normale' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4; bands_excluded EDR_2024). The 1976 text of the clause is in the CNEL deposit of the Testo unico (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735, sha256 d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae, art. 20 c. 11: 'L'indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale').",
+            "transformation": "Inland navigation (c. 3 b): diaria parziale 15% past 5 hours away, diaria intera 50% past 8, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The EDR 2024 is not in that quota: 'non rientra nella retribuzione normale' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4; bands_excluded EDR_2024). The 1976 text of the clause is in the CNEL deposit of the Testo unico (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735, sha256 d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae, art. 20 c. 11: 'L'indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale'). The pay is the one before the rises since 28 November 2015 (bands_frozen, 350 EUR at parametro 175 from August 2026, in proportion for the others): 2015 art. 30 lett. A, p. 49: 'restano congelati gli importi attualmente riconosciuti a titolo di trasferta', and the lists of 2015 art. 39, p. 59 (100 EUR), 2022 art. 3, p. 2 (90 EUR) and 2024 point 1, p. 2 (60 and 100 EUR), which leave the trasferta out (CNEL deposits 1567, 151623 and 215430).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-10T18:19:34Z",
-              "verification_status": "verified",
-              "effective_from": "2024-12-11",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T18:19:34Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
+              "verification_status": "unverified",
+              "effective_from": "2024-12-11"
             }
           }
         },
@@ -15555,6 +15612,10 @@
           "window_years": 4,
           "reset_after_days": null,
           "reduced_integration_rate": "0.50",
+          "dependants_rate": {
+            "more_than": 2,
+            "rate": "0.666666666667"
+          },
           "bands": [
             {
               "seniority_months_from": 0,
@@ -15596,7 +15657,7 @@
             "effective_from": "2005-01-01"
           },
           "transformation": "Art. 1 p. 3: the sick days of the 42 consecutive months that end on the day are summed; the job is kept 18 months of them (540 days, the months of 30 days of the ANAV text, where six months are '3 giorni [...] +177 giorni'), one illness alike. P. 5: the first 6 months of the comporto (180 days, the 3 carenza days included) are paid the whole INPS base; p. 7 and art. 4: the later days half of the reference pay. Stored as a cumulation of one band over a 42-month window: 180 days at 100%, 50% up to 540. P. 4: a serious illness is kept 30 months, 18 (540 days) paid in full and 12 unpaid. 'Al lavoratore con contratto a tempo indeterminato': the permanent staff alone.",
-          "note": "Not modelled: from month 7 the worker with more than two dependants has two thirds, not half, and the base is tabellare, contingenza, scatti, TDR and ad personam alone (art. 4, p. 70); the loss of the top-up after a missed visit (art. 3 c. 3); the health leave of 12 months (art. 4 c. 1)."
+          "note": "From month 7 a worker with more than two dependants has two thirds, not half (SicknessEpisode.dependants; All. 3 art. 1 c. 7, p. 70: 'un trattamento pari alla metà della retribuzione di riferimento, se solo o con una o due persone a carico, e a due terzi della predetta retribuzione se le persone a carico superano le due'); unstated, half with a notice. Not modelled: from month 7 the base is tabellare, contingenza, scatti, TDR and ad personam alone (art. 4, p. 70); the loss of the top-up after a missed visit (art. 3 c. 3); the health leave of 12 months (art. 4 c. 1)."
         }
       },
       "impiegato": {
@@ -15606,6 +15667,10 @@
           "window_years": 4,
           "reset_after_days": null,
           "reduced_integration_rate": "0.50",
+          "dependants_rate": {
+            "more_than": 2,
+            "rate": "0.666666666667"
+          },
           "bands": [
             {
               "seniority_months_from": 0,
@@ -15663,7 +15728,7 @@
             "effective_from": "2005-01-01"
           },
           "transformation": "Art. 1 p. 3: the sick days of the 42 consecutive months that end on the day are summed; the job is kept 18 months of them (540 days, the months of 30 days of the ANAV text, where six months are '3 giorni [...] +177 giorni'), one illness alike. P. 5: the first 6 months of the comporto (180 days, the 3 carenza days included) are paid the whole INPS base; p. 7 and art. 4: the later days half of the reference pay. Stored as a cumulation of one band over a 42-month window: 180 days at 100%, 50% up to 540. P. 4: a serious illness is kept 30 months, 18 (540 days) paid in full and 12 unpaid. 'Al lavoratore con contratto a tempo indeterminato': the permanent staff alone.",
-          "note": "Not modelled: from month 7 the worker with more than two dependants has two thirds, not half, and the base is tabellare, contingenza, scatti, TDR and ad personam alone (art. 4, p. 70); the loss of the top-up after a missed visit (art. 3 c. 3); the health leave of 12 months (art. 4 c. 1).",
+          "note": "From month 7 a worker with more than two dependants has two thirds, not half (SicknessEpisode.dependants; All. 3 art. 1 c. 7, p. 70: 'un trattamento pari alla metà della retribuzione di riferimento, se solo o con una o due persone a carico, e a due terzi della predetta retribuzione se le persone a carico superano le due'); unstated, half with a notice. Not modelled: from month 7 the base is tabellare, contingenza, scatti, TDR and ad personam alone (art. 4, p. 70); the loss of the top-up after a missed visit (art. 3 c. 3); the health leave of 12 months (art. 4 c. 1).",
           "corroboration": [
             {
               "status": "derived",
@@ -15698,6 +15763,10 @@
           "window_years": 4,
           "reset_after_days": null,
           "reduced_integration_rate": "0.50",
+          "dependants_rate": {
+            "more_than": 2,
+            "rate": "0.666666666667"
+          },
           "bands": [
             {
               "seniority_months_from": 0,
@@ -15755,7 +15824,7 @@
             "effective_from": "2005-01-01"
           },
           "transformation": "Art. 1 p. 3: the sick days of the 42 consecutive months that end on the day are summed; the job is kept 18 months of them (540 days, the months of 30 days of the ANAV text, where six months are '3 giorni [...] +177 giorni'), one illness alike. P. 5: the first 6 months of the comporto (180 days, the 3 carenza days included) are paid the whole INPS base; p. 7 and art. 4: the later days half of the reference pay. Stored as a cumulation of one band over a 42-month window: 180 days at 100%, 50% up to 540. P. 4: a serious illness is kept 30 months, 18 (540 days) paid in full and 12 unpaid. 'Al lavoratore con contratto a tempo indeterminato': the permanent staff alone.",
-          "note": "Not modelled: from month 7 the worker with more than two dependants has two thirds, not half, and the base is tabellare, contingenza, scatti, TDR and ad personam alone (art. 4, p. 70); the loss of the top-up after a missed visit (art. 3 c. 3); the health leave of 12 months (art. 4 c. 1).",
+          "note": "From month 7 a worker with more than two dependants has two thirds, not half (SicknessEpisode.dependants; All. 3 art. 1 c. 7, p. 70: 'un trattamento pari alla metà della retribuzione di riferimento, se solo o con una o due persone a carico, e a due terzi della predetta retribuzione se le persone a carico superano le due'); unstated, half with a notice. Not modelled: from month 7 the base is tabellare, contingenza, scatti, TDR and ad personam alone (art. 4, p. 70); the loss of the top-up after a missed visit (art. 3 c. 3); the health leave of 12 months (art. 4 c. 1).",
           "corroboration": [
             {
               "status": "derived",

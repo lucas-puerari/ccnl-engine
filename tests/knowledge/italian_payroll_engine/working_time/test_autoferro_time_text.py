@@ -138,18 +138,23 @@ def _trip(**facts: object) -> TravelAllowanceEvent:
 @pytest.mark.parametrize(
     ("subsector", "hours", "night", "amount"),
     [
-        # shares of 1,597.65 / 30: 15%, 50%, 90% (50 and the night's 40)
-        (None, 10, False, "7.99"),
-        (None, 13, True, "47.93"),
-        ("ferrovie", 8, False, "26.63"),
-        ("navigazione", 9, True, "47.93"),
+        # shares of 1,397.65 / 30: 15%, 50%, 90% (50 and the night's 40)
+        (None, 10, False, "6.99"),
+        (None, 13, True, "41.93"),
+        ("ferrovie", 8, False, "23.29"),
+        ("navigazione", 9, True, "41.93"),
     ],
     ids=["road-partial", "road-whole-night", "rail-whole", "lake-whole-night"],
 )
 def test_the_diaria_of_the_day(
     subsector: str | None, hours: int, *, night: bool, amount: str
 ) -> None:
-    """Art. 20: the hours past which the diaria is partial or whole."""
+    """Art. 20: the hours past which the diaria is partial or whole.
+
+    The amounts are frozen (2015 art. 30 A, p. 49): 1,597.65 leaves out the
+    rises of 100 (2015), 90 (2022) and 60 euro (March 2025) at parametro 175,
+    250 x 140 / 175 = 200.00.
+    """
     event = _trip(hours_away=Decimal(hours), overnight=night)
     result = _run(event, subsector=subsector)
 

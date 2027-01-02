@@ -18,6 +18,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import PayrollRun
+from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.inputs import (
     HigherDuties,
     SeniorityFact,
@@ -114,3 +115,31 @@ def test_the_whole_apprenticeship_counts_for_who_is_kept_on(
     )
 
     assert paid(result, "seniority") == [Decimal(scatti)]
+
+
+@pytest.mark.parametrize(
+    ("hours", "night", "amount"),
+    [(None, False, "28.27"), (None, True, "50.88"), ("19.5", False, "14.13")],
+    ids=["day", "night", "half-time"],
+)
+def test_the_diaria_of_the_pay_before_2015(
+    hours: str | None, *, night: bool, amount: str
+) -> None:
+    """Parametro 175, August 2026: 350 euro of rises since the freeze.
+
+    2,046.12 - 350.00 = 1,696.12; / 30 x 50% = 28.27 and x 90% = 50.88.  Half
+    time: 982.79 + 40.28 - 175.00 = 848.07, / 30 x 50% = 14.13.
+    """
+    week = None if hours is None else WeeklyHours(Decimal(hours))
+    trip = TravelAllowanceEvent(
+        date(2026, 9, 10),
+        days=1,
+        outside_municipality=True,
+        meals_lodging="none",
+        hours_away=Decimal(13),
+        overnight=night,
+    )
+    full = None if week is None else WeeklyHours(Decimal(39))
+    result = run(trip, weekly_hours=week, full_time_weekly_hours=full)
+
+    assert paid(result, "_evt0") == [Decimal(amount)]

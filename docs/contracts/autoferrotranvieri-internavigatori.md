@@ -8,7 +8,7 @@
 | **Codice CNEL** | I022 |
 | **Ultimo rinnovo** | 11 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 129 su 171 |
+| **Clausole con risposta** | 131 su 171 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -257,7 +257,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi sindacali retribuiti | Art. 8 comma 7 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 9 comma 4.4 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 23 clausole, 15 calcolate"
+??? note "Malattia e infortunio: 23 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | All. 3 art. 2 comma 3 | calcolata |
@@ -268,12 +268,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Infortunio sul lavoro | Allegato A art. 8 | calcolata |
     | Malattia | All. 3 art. 1 c. 4, pp. 68-69 | calcolata |
     | Malattia | All. 3 art. 1 cc. 5-6, pp. 68-69 | calcolata |
-    | Malattia | All. 3 art. 1 comma 7 | non ancora calcolata |
+    | Malattia | All. 3 art. 1 comma 7 | calcolata, lettura da confermare |
     | Malattia | All. 3 art. 3 comma 3 | non ancora calcolata |
     | Malattia | All. 3 art. 4 comma 1 | non ancora calcolata |
     | Malattia | All. 3 clausole di salvaguardia | non cambia la busta paga |
     | Malattia | All. 4 art. 1 c. 4, pp. 77-78 | calcolata |
-    | Malattia | All. 4 art. 1 comma 5 | non ancora calcolata |
+    | Malattia | All. 4 art. 1 comma 5 | calcolata, lettura da confermare |
     | Malattia | All. 4 art. 3 c. 5, p. 79 | calcolata |
     | Malattia | All. 4 art. 4 comma 2 | non ancora calcolata |
     | Malattia | All. 4, addendum art. 1, p. 81 | calcolata |
@@ -293,15 +293,15 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi per cura dei figli | art. 33 c. 2, p. 52 | calcolata |
     | Riposi per allattamento | Allegato A art. 10 | non cambia la busta paga |
 
-??? note "Indennità, trasferte e rimborsi: 21 clausole, 7 calcolate"
+??? note "Indennità, trasferte e rimborsi: 21 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di funzione | Accordo 1987 art. 5 | calcolata |
     | Indennità di funzione | CCNL 1989 punto 6 | calcolata |
     | Indennità di funzione | CCNL 2000 art. 2 punto 8 | calcolata |
     | Indennità di presenza | CCNL 1981 punto 4 | non cambia la busta paga |
-    | Indennità di trasferta | Art. 20 comma 11 | non ancora calcolata |
-    | Indennità di trasferta | Art. 20 comma 3 | calcolata, lettura da confermare |
+    | Indennità di trasferta | Art. 20 comma 11 | calcolata |
+    | Indennità di trasferta | Art. 20 comma 3 | calcolata |
     | Indennità di trasferta (2 clausole) | Art. 20/B | calcolata |
     | Indennità di trasferta (2 clausole) | Art. 20/B | non ancora calcolata |
     | Indennità di trasferta | Art. 30 lettera B | non cambia la busta paga |

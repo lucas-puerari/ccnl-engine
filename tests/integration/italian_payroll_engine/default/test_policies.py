@@ -365,6 +365,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "notice on who pays an INPS indemnity does not block; tests/knowledge/"
         "italian_payroll_engine/sickness/test_turismo_inps_indemnity_text.py shows it"
     ),
+    "SicknessEpisode.dependants": (
+        "the notice of the reduced days does not block, so no fact is required; "
+        "tests/knowledge/italian_payroll_engine/sickness/"
+        "test_autoferro_sickness_text.py shows it"
+    ),
     "SicknessEpisode.has_dependants": (
         "the notice of a hospital stay does not block, so no fact is required; "
         "tests/knowledge/italian_payroll_engine/sickness/"

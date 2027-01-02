@@ -94,10 +94,11 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_autoferro_leave_text.py::test_a_month_without_leave_asks_no_days",
         "tests/knowledge/italian_payroll_engine/leave/test_autoferro_leave_text.py::test_the_allowance_of_the_days_of_leave[abolished-holidays]",
         "tests/knowledge/italian_payroll_engine/leave/test_autoferro_leave_text.py::test_the_allowance_of_the_days_of_leave[ferie]"
       ],
-      "remediation": "8.00 EUR a day of leave since 1 July 2022. In a month without leave state PeriodFacts.allowance_eligible_days = 0, or the run asks for it: engine work, an allowance paid on the leave alone needs no count of days. An employer with its own agreement on leave pay leaves it out."
+      "remediation": "8.00 EUR a day of leave since 1 July 2022, read from the leave events: a month without leave asks nothing. An employer with its own agreement on leave pay leaves it out."
     },
     {
       "id": "annual_leave_higher_parameter_202",
@@ -159,11 +160,17 @@
         "section": "Art. 29 comma 2"
       },
       "discriminant": "unused_abolished_day",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:annual_leave",
-      "calculation": "annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.leave_rules.permits",
+      "calculation": "src/italian_payroll_engine",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 29 c. 2, p. 48: a day not used in the year is paid 'una quota giornaliera di retribuzione contrattuale', a thirtieth of the month: 68.20 EUR at parametro 175 with three scatti from August 2026. At the exit the engine pays the days of 19 March, Ascension and Corpus Domini, but it counts 29 June in place of 4 November: leave/accrual/services.py builds AccrualFacts.festivities without LeavePermit.abolished_days, which this file states. An exit from 29 June to 3 November has one day too many, one in November one day short. The payment at the end of each year of the days not used is the caller's."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_autoferro_leave_text.py::test_an_abolished_holiday_not_used[19-march]",
+        "tests/knowledge/italian_payroll_engine/leave/test_autoferro_leave_text.py::test_an_abolished_holiday_not_used[4-november]",
+        "tests/knowledge/italian_payroll_engine/leave/test_autoferro_leave_text.py::test_an_abolished_holiday_not_used[ascension]",
+        "tests/knowledge/italian_payroll_engine/leave/test_autoferro_leave_text.py::test_an_abolished_holiday_not_used[corpus-domini]",
+        "tests/knowledge/italian_payroll_engine/leave/test_autoferro_leave_text.py::test_an_abolished_holiday_not_used[no-holiday]"
+      ],
+      "remediation": "Art. 29 c. 2, p. 48: a day not used in the year is paid 'una quota giornaliera di retribuzione contrattuale', a thirtieth of the month: 68.20 EUR at parametro 175 with three scatti from August 2026. At the exit the engine pays it, for 19 March, Ascension, Corpus Domini and 4 November. Missing: the payment at the end of each year of the days not used, which the employer states."
     },
     {
       "id": "attendance_allowance_per_day",
@@ -1972,11 +1979,16 @@
         "section": "All. 4 art. 1 comma 5"
       },
       "discriminant": "anav_after_six_months",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "All. 4 art. 1 c. 5, p. 78: half the pay from month 7 to 18, at 'due terzi della predetta retribuzione se le persone a carico superano le due'. Engine work: a second rate by the number of dependants (more than two, a yes or no), on tabellare, contingenza, scatti, TDR and ad personam alone. In the ninth month at parametro 175 without scatti 1,299.36 EUR are due and 982.79 paid: 316.57 EUR a month short. With up to two dependants 8.27 EUR too much, half of the mensa."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.sickness_rules_by_category",
+      "calculation": "src/italian_payroll_engine",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_long_illness[month-9]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[2-1023.06-False]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[3-1364.08-False]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[None-1023.06-True]"
+      ],
+      "remediation": "All. 4 art. 1 c. 5, p. 78: half the pay from month 7 to 18, two thirds with more than two dependants (SicknessEpisode.dependants; unstated, half with a notice). Missing: a base of named elements. The clause names tabellare, contingenza, scatti, TDR and ad personam; the run keeps the mensa (16.53 EUR) and, for a quadro, the function allowance in: 8.27 EUR a month too much at half, 11.02 at two thirds."
     },
     {
       "id": "sickness_anav_health_leave",
@@ -1991,7 +2003,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "All. 4 art. 4 c. 2, p. 80: after the comporto twelve months of health leave at half, at 'due terzi della predetta retribuzione se le persone a carico superano le due'. Engine work: a second rate by the number of dependants (more than two, a yes or no), on tabellare, contingenza, scatti, TDR and ad personam alone. In the ninth month at parametro 175 without scatti 1,299.36 EUR are due and 982.79 paid: 316.57 EUR a month short. With up to two dependants 8.27 EUR too much, half of the mensa. The leave itself has no event."
+      "remediation": "All. 4 art. 4 c. 2, p. 80: twelve months of health leave at half the pay, two thirds with more than two dependants. Engine work: an event of the health leave, with the rate of months 7 to 18 of sickness: 974.52 EUR a month at parametro 175 without scatti, 1,299.36 with more than two dependants."
     },
     {
       "id": "sickness_anav_no_cumulation",
@@ -2145,7 +2157,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "All. 3 art. 4 c. 1, p. 70: after the comporto twelve months of health leave at half, at 'due terzi della predetta retribuzione se le persone a carico superano le due'. Engine work: a second rate by the number of dependants (more than two, a yes or no), on tabellare, contingenza, scatti, TDR and ad personam alone. In the ninth month at parametro 175 without scatti 1,299.36 EUR are due and 982.79 paid: 316.57 EUR a month short. With up to two dependants 8.27 EUR too much, half of the mensa. The leave itself has no event."
+      "remediation": "All. 3 art. 4 c. 1, p. 70: twelve months of health leave at half the pay, two thirds with more than two dependants. Engine work: an event of the health leave, with the rate of months 7 to 18 of sickness: 974.52 EUR a month at parametro 175 without scatti, 1,299.36 with more than two dependants."
     },
     {
       "id": "sickness_non_rd148_transition",
@@ -2174,11 +2186,16 @@
         "section": "All. 3 art. 1 comma 7"
       },
       "discriminant": "permanent_after_six_months",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "All. 3 art. 1 c. 7, p. 70: half the pay from month 7 to 18, at 'due terzi della predetta retribuzione se le persone a carico superano le due'. Engine work: a second rate by the number of dependants (more than two, a yes or no), on tabellare, contingenza, scatti, TDR and ad personam alone. In the ninth month at parametro 175 without scatti 1,299.36 EUR are due and 982.79 paid: 316.57 EUR a month short. With up to two dependants 8.27 EUR too much, half of the mensa."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.sickness_rules_by_category",
+      "calculation": "src/italian_payroll_engine",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_long_illness[month-9]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[2-1023.06-False]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[3-1364.08-False]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[None-1023.06-True]"
+      ],
+      "remediation": "All. 3 art. 1 c. 7, p. 70: half the pay from month 7 to 18, two thirds with more than two dependants (SicknessEpisode.dependants; unstated, half with a notice). Missing: a base of named elements. The clause names tabellare, contingenza, scatti, TDR and ad personam; the run keeps the mensa (16.53 EUR) and, for a quadro, the function allowance in: 8.27 EUR a month too much at half, 11.02 at two thirds."
     },
     {
       "id": "sickness_permanent_first_six_months",
@@ -2728,11 +2745,28 @@
         "section": "Art. 20 comma 11"
       },
       "discriminant": "percent_bands",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:travel_allowance",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The shares are of the pay frozen at 28 November 2015: 2015 art. 30 lett. A, p. 49, 'restano congelati gli importi attualmente riconosciuti a titolo di trasferta' (worded for the term of that agreement), and the lists of what the rises move, without the trasferta: 2015 art. 39, p. 59, 2022 art. 3, p. 2, 2024 point 1, p. 2. Engine work: a dated amount by level taken off the base of TravelAllowance.bands (350 EUR at 175 from August 2026, in proportion for the others). At parametro 175 a whole diaria is 32.76 EUR and 26.93 are due, with the night 58.97 and 48.47: 5.83 and 10.50 EUR a day too much. The night with a company dormitory is 10%, not 40%: the event does not say who gives the bed."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.travel_allowance",
+      "calculation": "src/italian_payroll_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-10-False-0.15]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-10-True-0.55]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-12-False-0.15]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-13-False-0.50]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-13-True-0.90]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[ferrovie-5-False-0.15]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[ferrovie-8-False-0.50]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[navigazione-6-False-0.15]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[navigazione-9-True-0.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[half-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[lake-whole-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[rail-whole]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-partial]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-whole-night]"
+      ],
+      "remediation": "15, 50 and 90% of a thirtieth of the pay before the rises since 28 November 2015, which the lists of 2015 (art. 39, p. 59), 2022 (art. 3, p. 2) and 2024 (point 1, p. 2) leave out of the trasferta; that the freeze goes on after the term of 2015 is a declared reading. A night with a company dormitory has 10%, not 40%: the event does not say who gives the bed."
     },
     {
       "id": "travel_allowance_rail_lake_road",
@@ -2745,15 +2779,26 @@
       "discriminant": "rail_lake_road",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.travel_allowance",
       "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-10-False-0.15]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-10-True-0.55]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-12-False-0.15]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-13-False-0.50]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[None-13-True-0.90]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[ferrovie-5-False-0.15]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[ferrovie-8-False-0.50]",
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[navigazione-6-False-0.15]",
         "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[navigazione-9-True-0.90]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[half-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[lake-whole-night]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[rail-whole]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-partial]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-whole-night]"
       ],
-      "remediation": "Hours and shares are right, the base is too high: see travel_allowance_percent_bands, 5.83 EUR a day at parametro 175."
+      "remediation": "State EmployerProfile.subsector (ferrovie, navigazione): without it the road hours are used, with a notice."
     },
     {
       "id": "uniform_cost_share_anac",
