@@ -8,7 +8,7 @@
 | **Codice CNEL** | S005 |
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 69 su 169 |
+| **Clausole con risposta** | 82 su 169 |
 | **Ultimo controllo** | 25 dicembre 2026 |
 
 ## Minimo per livello
@@ -181,10 +181,10 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Permessi retribuiti | Art. 33(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Permessi retribuiti | Art. 34(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 17 clausole, 8 calcolate"
+??? note "Malattia e infortunio: 17 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 39 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 39 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Infortunio sul lavoro | Art. 39 c. 5 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Infortunio sul lavoro | Art. 39(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Malattia | Art. 24(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
@@ -211,29 +211,29 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo parentale | Art. 26(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Congedo per malattia del figlio | Art. 26(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 32 clausole, 5 calcolate"
+??? note "Indennità, trasferte e rimborsi: 32 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Incentivo alla mobilità | Art. 33(2)(h) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
     | Incentivo alla mobilità | Art. 51(10) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
-    | Indennità di amministrazione | Art. 51(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Indennità di amministrazione | Art. 56(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Indennità di amministrazione | Art. 57(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Indennità di amministrazione | Art. 59(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
+    | Indennità di amministrazione | Art. 51(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
+    | Indennità di amministrazione | Art. 56(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
+    | Indennità di amministrazione | Art. 57(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
+    | Indennità di amministrazione | Art. 59(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
     | Indennità di amministrazione | Art. 90(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
-    | Indennità di amministrazione | Art. 91(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
-    | Indennità di amministrazione | Tabella E [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Indennità di amministrazione | Tabella G - Agenzie fiscali [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Indennità di amministrazione | Tabella G - CNEL [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Indennità di amministrazione | Tabella G - Ministeri [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
+    | Indennità di amministrazione | Art. 91(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
+    | Indennità di amministrazione | Tabella E [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
+    | Indennità di amministrazione | Tabella G - Agenzie fiscali [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
+    | Indennità di amministrazione | Tabella G - CNEL [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
+    | Indennità di amministrazione | Tabella G - Ministeri [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
     | Indennità di bilinguismo | Art. 42 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
     | Indennità di bilinguismo | Art. 57 [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
     | Indennità di bilinguismo | Art. 58 [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
     | Indennità di bilinguismo | Tabella 6 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
     | Indennità di bilinguismo | Tabella 8 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
     | Indennità di bilinguismo | Tabella I [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata, lettura da confermare |
-    | Indennità di ente | Art. 58(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Indennità di ente | Tabella G - Enti pubblici [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
+    | Indennità di ente | Art. 58(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
+    | Indennità di ente | Tabella G - Enti pubblici [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
     | Indennità di posizione | Art. 17(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Indennità di posizione | Art. 17(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Indennità di posizione | Art. 57(2)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
@@ -281,7 +281,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Trattenuta per sciopero | Art. 81(1) | calcolata |
     | Trattenute sindacali | Art. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
 
-??? note "Fine del rapporto e TFR: 11 clausole, 10 calcolate"
+??? note "Fine del rapporto e TFR: 11 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 12(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
@@ -289,7 +289,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Preavviso | Art. 28(1)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
     | Preavviso | Art. 28(1)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
     | Preavviso | Art. 28(8) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
-    | Preavviso | Art. 28(9) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
+    | Preavviso | Art. 28(9) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
     | Preavviso | Art. 29(11) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
     | Preavviso | Art. 30(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Preavviso | Art. 54(10) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |

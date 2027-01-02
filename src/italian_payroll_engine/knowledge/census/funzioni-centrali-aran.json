@@ -11,11 +11,16 @@
         "section": "Art. 51(1)"
       },
       "discriminant": "agency_ministry",
-      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "administration_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement agency/ministry allowance using dated table E and applicable residual table G."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[labour_inspectorate]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[medicines_agency]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[seized_assets_agency]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[youth_agency]"
+      ],
+      "remediation": "c151362 art. 51(2), p. 66: the agency for seized assets takes the amounts of the Ministry of Justice. From 2023 the law gives the labour inspectorate, the medicines agency and the youth agency the amounts of a Ministry (Gazzetta Ufficiale n. 31 of 2025, PDF pp. 26-29); their amounts before 2023 were not found."
     },
     {
       "id": "administration_allowance_agid_qualification",
@@ -26,11 +31,13 @@
         "section": "Art. 91(1)"
       },
       "discriminant": "agid_qualification",
-      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_QUALIFICAZIONE_PROFESSIONALE]",
       "calculation": "administration_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "AGID prior qualification and individual allowance preserved; prior source needed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[agid]"
+      ],
+      "remediation": "c224108 art. 4(2), p. 6, and Table III, p. 11: new amounts from 1 November 2024. The personal allowance and the difference from the old band are individual elements the caller states."
     },
     {
       "id": "administration_allowance_cnel",
@@ -41,11 +48,13 @@
         "section": "Art. 59(1)"
       },
       "discriminant": "cnel",
-      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "administration_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute CNEL administration allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[cnel]"
+      ],
+      "remediation": "c151362 art. 59(1), p. 72, and Table G, p. 103: 446.49, 513.40 and 619.18 a month from 1 November 2022."
     },
     {
       "id": "administration_allowance_cnel_2022",
@@ -56,11 +65,13 @@
         "section": "Tabella G - CNEL"
       },
       "discriminant": "cnel_2022",
-      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "administration_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay CNEL monthly converted area allowances."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[cnel]"
+      ],
+      "remediation": "c151362 art. 59(1), p. 72, and Table G, p. 103: 446.49, 513.40 and 619.18 a month from 1 November 2022."
     },
     {
       "id": "administration_allowance_defence_interior_transport",
@@ -71,11 +82,15 @@
         "section": "Tabella E"
       },
       "discriminant": "defence_interior_transport",
-      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "administration_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add ministry-specific allowance increments by inherited position and year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_ministry_amounts_by_year[administration_defence-amounts1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_ministry_amounts_by_year[administration_infrastructure-amounts2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_ministry_amounts_by_year[administration_interior-amounts0]"
+      ],
+      "remediation": "c151362 Table E raises the amounts of Defence, Interior and Infrastructure: the increases are inside the surveyed amounts of November 2022."
     },
     {
       "id": "administration_allowance_enac_professional_aeronautical",
@@ -90,7 +105,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "ENAC pre-existing professional, aeronautical, entity and blind-switchboard allowances preserved; prior source values required."
+      "remediation": "The entity allowance of ENAC, ANSFISA and ANSV is paid from 1 October 2025 (sequence of 16 June 2025, Table 2). Still open: the professional, aeronautical and switchboard allowances kept by c84769 art. 90(1)(b)-(g), p. 101, whose amounts are in the ENAC agreement of 19 December 2001, arts. 61 and 65, not found."
     },
     {
       "id": "administration_allowance_fiscal_2022",
@@ -101,11 +116,14 @@
         "section": "Tabella G - Agenzie fiscali"
       },
       "discriminant": "fiscal_2022",
-      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "administration_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay converted monthly agency rates: Entrate 677.38/Dogane 468.61 functionaries and other areas."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[customs]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[revenue]"
+      ],
+      "remediation": "c151362 Table G, p. 102: the first printed column is DOGANE-MONOPOLI (421.75, 477.59, 677.38), the second ENTRATE (277.06, 317.95, 468.61), read on the page image."
     },
     {
       "id": "administration_allowance_fiscal_agencies",
@@ -116,11 +134,15 @@
         "section": "Art. 57(1)(a)"
       },
       "discriminant": "fiscal_agencies",
-      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "administration_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute preserved agency administration allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[customs]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[revenue]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_only_two_departments_pay_it_with_the_thirteenth[twelve-payments]"
+      ],
+      "remediation": "c151362 art. 57(1)(a), p. 70: the agencies keep the allowance at the amounts of Table G, twelve payments a year."
     },
     {
       "id": "administration_allowance_ministries",
@@ -131,11 +153,30 @@
         "section": "Art. 56(1)(a)"
       },
       "discriminant": "ministries",
-      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "administration_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute preserved ministry administration allowance for each legacy administration/level."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[agriculture]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[culture]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[defence]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[economy]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[education]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[enterprises]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[environment]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[foreign_affairs]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[health]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[infrastructure]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[interior]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[justice]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[labour]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[penitentiary-juvenile]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[tourism]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[university]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_only_two_departments_pay_it_with_the_thirteenth[thirteen-payments]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_unstated_body_is_named_with_its_amount"
+      ],
+      "remediation": "The caller names the body in Employment.roles; unstated, the payslip names the allowance and its amount. D.P.C.M. 27 December 2024, Table 2 (Gazzetta Ufficiale n. 31 of 7 February 2025, PDF p. 29), annual amounts over twelve payments, thirteen for two departments of the Ministry of Justice. Not found: amounts of the old pay bands before 1 November 2022, AICS, Corte dei conti, Consiglio di Stato and Avvocatura dello Stato."
     },
     {
       "id": "administration_allowance_ministry_conversion_2022",
@@ -146,11 +187,17 @@
         "section": "Tabella G - Ministeri"
       },
       "discriminant": "ministry_conversion_2022",
-      "rule": "ccnl/funzioni-centrali-aran:administration_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "administration_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reconstruct converted monthly ministry allowance from prior employer amount and area adjustments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_ministry_amounts_by_year[administration_agriculture-amounts3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_ministry_amounts_by_year[administration_defence-amounts1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_ministry_amounts_by_year[administration_infrastructure-amounts2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_ministry_amounts_by_year[administration_interior-amounts0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_ministry_amounts_by_year[administration_justice-amounts4]"
+      ],
+      "remediation": "One amount per area from 1 November 2022, in the survey by ARAN, the Civil Service Department and the State Accounting Office; 2023 and 2024 from Tables 1 and 2 of the D.P.C.M. of 27 December 2024. The part above the first band is a personal differential the caller states (c151362 art. 52(4), p. 67)."
     },
     {
       "id": "annual_leave_donated_days",
@@ -810,11 +857,13 @@
         "section": "Tabella G - Enti pubblici"
       },
       "discriminant": "epne_2022",
-      "rule": "ccnl/funzioni-centrali-aran:entity_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_ENTE]",
       "calculation": "entity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EPNE allowance 146.06,127.06,87.59 for three areas."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[public-body]"
+      ],
+      "remediation": "c151362 art. 58(1)(a), p. 71, and Table G, p. 102: 87.59, 127.06 and 146.06 a month from 1 November 2022."
     },
     {
       "id": "entity_allowance_non_economic",
@@ -825,11 +874,13 @@
         "section": "Art. 58(1)(a)"
       },
       "discriminant": "non_economic",
-      "rule": "ccnl/funzioni-centrali-aran:entity_allowance (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_ENTE]",
       "calculation": "entity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute entity allowances for non-economic entities."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_each_body_pays_its_monthly_amount[public-body]"
+      ],
+      "remediation": "c151362 art. 58(1)(a), p. 71, and Table G, p. 102: 87.59, 127.06 and 146.06 a month from 1 November 2022."
     },
     {
       "id": "ep_position_appointed",
@@ -2336,11 +2387,13 @@
         "section": "Art. 28(9)"
       },
       "discriminant": "indemnity_basis",
-      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add hospital-eligible fixed and recurring accessory pay to the indemnity basis; only the table and thirteenth reading were exercised."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_notice_indemnity_counts_the_allowance"
+      ],
+      "remediation": "c209278 art. 28(9), p. 45: fixed pay with its thirteenth share plus the fixed accessory pay due in hospital. DECLARED READING: the administration and entity allowances are such pay."
     },
     {
       "id": "termination_notice_over_10_years",
@@ -2745,11 +2798,14 @@
         "section": "Art. 39 c. 2"
       },
       "discriminant": "eligible_accessories",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.injury",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/0..2/fixed_allowances[IND_AMMINISTRAZIONE]",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Classify fixed and recurring accessories for the injury basis and test hospital, convalescence and otherwise excluded attendance items."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_first_ten_sickness_days_lose_the_allowance[hospital]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_administration_allowance_text.py::test_injury_keeps_the_allowance"
+      ],
+      "remediation": "c84769 art. 39(2), p. 45: whole pay from the first day of an injury, the fixed accessory pay included. Pay tied to attendance is left out because the caller states only the hours worked."
     },
     {
       "id": "workplace_injury_full_pay",

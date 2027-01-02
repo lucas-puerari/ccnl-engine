@@ -103,6 +103,11 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
         date(2025, 4, 1),
     ): 1,
     ("sanita-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 7,
+    # No table found before these days: the allowance of INL, AIFA and the youth
+    # agency, then of AGID, then of ENAC, ANSFISA and ANSV (with the inspectors).
+    ("funzioni-centrali-aran", _MISSING, date(2023, 1, 1)): 9,
+    ("funzioni-centrali-aran", _MISSING, date(2024, 11, 1)): 3,
+    ("funzioni-centrali-aran", _MISSING, date(2025, 10, 1)): 4,
     # Art. 4 B c. 7: the IVC at 50% from July 2025 (16 levels).
     ("federcasa", _NOT_APPLICABLE, date(2025, 7, 1)): 16,
 }

@@ -51,13 +51,14 @@ def test_dismissal_notice_by_service(hire: date, duration: int, amount: str) -> 
     ("level", "amount"),
     [
         pytest.param("PII4", "15297.71", id="professional"),
-        pytest.param("ISPETTORE_SPECIALISTA", "12013.69", id="inspector"),
+        pytest.param("ISPETTORE_SPECIALISTA", "12833.53", id="inspector"),
     ],
 )
 def test_notice_of_the_agency_levels(level: str, amount: str) -> None:
     """c209278 art. 28(1)(c) p. 44: four months "in tutti i casi", no level left out.
 
-    c246097 Table 4 p. 67 over 12: 3530.24 and 2772.39, each x 13/12 x 4.
+    c246097 Table 4 p. 67 over 12: 3530.24 x 13/12 x 4 = 15297.71; the inspector
+    adds the entity allowance of 204.96: (2772.39 x 13/12 + 204.96) x 4 = 12833.53.
     """
     end = date(2026, 3, 10)
     result = commercio_run(
