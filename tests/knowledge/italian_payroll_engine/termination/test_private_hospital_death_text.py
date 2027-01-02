@@ -10,6 +10,7 @@ import pytest
 from italian_payroll_engine.events import AbsenceEvent, TerminationTFREvent
 from italian_payroll_engine.inputs import EmploymentPeriod, TerminationCause
 from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
@@ -52,6 +53,31 @@ def test_death_balance_is_separate_from_wages_and_tfr() -> None:
     assert death.extra_months == resignation.extra_months
     assert death.closing_state.termination.death_month_balance_paid_by is not None
     assert death.progressives.tfr_accrued == resignation.progressives.tfr_accrued
+
+
+def test_balance_is_due_after_the_payslip_of_the_month() -> None:
+    """March was paid to the day 16, 804.87; the heirs still get 804.86."""
+    hired, ends = date(2020, 1, 1), date(2026, 3, 16)
+    march = commercio_run(
+        ccnl_id="sanita-privata-aiop-aris",
+        level_code="A1",
+        roles=frozenset({"radiation_risk"}),
+        employment_period=EmploymentPeriod(hired, ends),
+    )
+    death = commercio_run(
+        TerminationTFREvent(
+            ends, amount=Decimal(1000), separate_tax_rate=Decimal("0.20")
+        ),
+        ccnl_id="sanita-privata-aiop-aris",
+        level_code="A1",
+        roles=frozenset({"radiation_risk"}),
+        run=PayrollRun(run_kind=RunKind.TERMINATION, month=3, year=2026),
+        opening=march.closing_state,
+        employment_period=EmploymentPeriod(hired, ends, TerminationCause.DEATH),
+    )
+    assert [
+        i.amount for i in death.pay_items if i.kind == "death_month_balance_item"
+    ] == [Decimal("804.86")]
 
 
 def test_balance_preserves_same_month_hire_and_unpaid_absence() -> None:

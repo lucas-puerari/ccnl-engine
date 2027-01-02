@@ -8,11 +8,11 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.calendar.payment.models import PaymentId
 from italian_payroll_engine.employment.period.inputs import (
     EmploymentPeriod,
     TerminationCause,
 )
-from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.step.input.death.services import (
@@ -22,29 +22,20 @@ from italian_payroll_engine.run.models import PayrollRun, RunKind
 from tests.unit.italian_payroll_engine.working_time.category.builders import context
 
 
-@pytest.mark.parametrize(
-    "wages_posted",
-    [
-        False,
-        pytest.param(
-            True,
-            marks=pytest.mark.xfail(
-                strict=True,
-                raises=InvalidInputError,
-                reason="the quote re-runs the regular month the state has closed",
-            ),
-        ),
-    ],
-)
+@pytest.mark.parametrize("wages_posted", [False, True])
 def test_a_later_termination_run_quotes_the_same_wages(wages_posted: bool) -> None:
     """A regular run that already posted March does not zero the two quotes."""
     ctx = context("sanita-privata-aiop-aris", "A")
     end = date(2026, 3, 16)
     opening = ctx.request.opening_state
     if wages_posted:
-        posted = (PayrollRun.regular(2026, 3).identifier,)
-        accrual = replace(opening.accrual, competence_runs=posted)
-        opening = replace(opening, accrual=accrual)
+        posted = tuple(PayrollRun.regular(2026, m).identifier for m in (2, 3))
+        paid = tuple(PaymentId(r, date(2026, r.month, 27)) for r in posted)
+        opening = replace(
+            opening,
+            accrual=replace(opening.accrual, competence_runs=posted),
+            cash=replace(opening.cash, payments=paid, tax_year=2026),
+        )
     request = replace(
         ctx.request,
         opening_state=opening,
