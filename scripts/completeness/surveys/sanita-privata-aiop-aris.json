@@ -1431,7 +1431,7 @@
     {
       "id": "seniority",
       "variant": "ds1_coordinator_letter_b",
-      "clause": "Art. 52",
+      "clause": "Art. 52, DS1 letter b)",
       "text": 0,
       "page": 84,
       "quote": "un'anzianità pari a 20 anni in tale funzione e nello stesso Ente o Gruppo;",
@@ -1453,7 +1453,7 @@
     {
       "id": "seniority",
       "variant": "ds2_coordinator_letter_b",
-      "clause": "Art. 52",
+      "clause": "Art. 52, DS2 letter b)",
       "text": 0,
       "page": 85,
       "quote": "un'anzianità pari 25 anni in tale funzione e nello stesso Ente o Gruppo;",
@@ -1475,7 +1475,7 @@
     {
       "id": "seniority",
       "variant": "ds3_coordinator_letter_b",
-      "clause": "Art. 52",
+      "clause": "Art. 52, DS3 letter b)",
       "text": 0,
       "page": 85,
       "quote": "un'anzianità pari 30 anni in tale funzione e nello stesso Ente o Gruppo;",

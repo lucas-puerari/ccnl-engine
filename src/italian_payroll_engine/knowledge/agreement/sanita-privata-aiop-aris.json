@@ -4680,7 +4680,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Art. 52(b): select the highest earned position from stated D on certified time in the coordinating function within the same entity or group, effective the following month."
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
           }
         },
         {
@@ -4711,7 +4711,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Art. 52(b): select the highest earned position from stated D on certified time in the coordinating function within the same entity or group, effective the following month."
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
           }
         },
         {
@@ -4742,7 +4742,7 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             },
-            "transformation": "Art. 52(b): select the highest earned position from stated D on certified time in the coordinating function within the same entity or group, effective the following month."
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
           }
         }
       ]
@@ -5346,6 +5346,68 @@
             },
             "transformation": "Certify continuous assignment in the qualifying coordination function; a fixed coordination allowance alone is not proof of the required 24 months. Use the first following month under the general Art. 52 clause; a documented intra-month higher-grade award is separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
           }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS2",
+          "from_day": "2020-10-09",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari 25 anni in tale funzione e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
+          }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS3",
+          "from_day": "2020-10-09",
+          "after_months": 360,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari 30 anni in tale funzione e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
+          }
         }
       ]
     },
@@ -5933,6 +5995,37 @@
             },
             "transformation": "Certify continuous assignment in the qualifying coordination function; a fixed coordination allowance alone is not proof of the required 24 months. Use the first following month under the general Art. 52 clause; a documented intra-month higher-grade award is separate. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
           }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS3",
+          "from_day": "2020-10-09",
+          "after_months": 360,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari 30 anni in tale funzione e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
+          }
         }
       ]
     },
@@ -6279,6 +6372,99 @@
               "effective_from": "2020-10-09"
             },
             "transformation": "Use elapsed documented service in the listed head nurse, head midwife or course-director qualification, or qualifying Art. 62 coordination, within the same entity or group. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS1",
+          "from_day": "2020-10-09",
+          "after_months": 240,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "84",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari a 20 anni in tale funzione e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
+          }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS2",
+          "from_day": "2020-10-09",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari 25 anni in tale funzione e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
+          }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS3",
+          "from_day": "2020-10-09",
+          "after_months": 360,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari 30 anni in tale funzione e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
           }
         }
       ]
@@ -6924,6 +7110,68 @@
             },
             "transformation": "Use elapsed documented service in the listed head nurse, head midwife or course-director qualification, or qualifying Art. 62 coordination, within the same entity or group. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
           }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS2",
+          "from_day": "2020-10-09",
+          "after_months": 300,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari 25 anni in tale funzione e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
+          }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS3",
+          "from_day": "2020-10-09",
+          "after_months": 360,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari 30 anni in tale funzione e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
+          }
         }
       ]
     },
@@ -7504,6 +7752,37 @@
               "effective_from": "2020-10-09"
             },
             "transformation": "Use elapsed documented service in the listed head nurse, head midwife or course-director qualification, or qualifying Art. 62 coordination, within the same entity or group. The employer certifies qualifying career months, not total seniority. Apply from the first month after the threshold is met (Art. 52, p. 87)."
+          }
+        },
+        {
+          "role": "career_assigned_clinical_coordinator",
+          "to": "DS3",
+          "from_day": "2020-10-09",
+          "after_months": 360,
+          "credited_service": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "85",
+              "section": "Art. 52",
+              "quote": "un'anzianità pari 30 anni in tale funzione e nello stesso Ente o Gruppo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:06:26Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            },
+            "transformation": "Art. 52, letter b): count certified time in the coordinating function within the same entity or group, effective the following month. Pay the highest earned position, including any earlier passage under letter c), without downgrading."
           }
         }
       ]
@@ -9234,7 +9513,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "51139247bde103815955f9a15c1ebf2132132749848d5b90b4dab1430fd24efe",
+    "source_hash": "c252d8bdddd78a49c04ca38320e13bee377b5a08bf18a863933d0ebfce4949c2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

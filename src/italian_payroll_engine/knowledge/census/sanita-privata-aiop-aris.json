@@ -2373,9 +2373,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS1]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS1]"
       ],
-      "remediation": "Apply DS1 after twenty years in a qualifying head, director or coordination function in the same entity or group. Also apply directly from stated D for certified Art. 62 coordination (letter b), choosing the highest earned position."
+      "remediation": "Apply DS1 after twenty years in a qualifying head, director or coordination function in the same entity or group. For Art. 62 coordinators apply DS1 from the month after 20 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
     },
     {
       "id": "seniority_ds1_coordinator_letter_b",
@@ -2390,9 +2391,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS1]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS1]"
       ],
-      "remediation": "From stated D use DS1 from the month after 20 years in the certified coordinating function."
+      "remediation": "For Art. 62 coordinators apply DS1 from the month after 20 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
     },
     {
       "id": "seniority_ds2_25_years",
@@ -2408,9 +2410,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS2]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[D1-to-DS2]"
       ],
-      "remediation": "Use twenty-five qualifying years of specialist lineage or coordination at the DS2 passage. Also apply directly from stated D for certified Art. 62 coordination (letter b), choosing the highest earned position."
+      "remediation": "Use twenty-five qualifying years of specialist lineage or coordination at the DS2 passage. For Art. 62 coordinators apply DS2 from the month after 25 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
     },
     {
       "id": "seniority_ds2_coordinator_letter_b",
@@ -2425,9 +2429,11 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[D1-to-DS2]"
       ],
-      "remediation": "From stated D use DS2 from the month after 25 years in the certified coordinating function."
+      "remediation": "For Art. 62 coordinators apply DS2 from the month after 25 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
     },
     {
       "id": "seniority_ds3_30_years",
@@ -2443,9 +2449,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[DS3]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS3]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[D1-to-DS3]"
       ],
-      "remediation": "Use thirty qualifying years of the listed function for DS3, preserving the DS2 rate in the qualifying month. Also apply directly from stated D for certified Art. 62 coordination (letter b), choosing the highest earned position."
+      "remediation": "Use thirty qualifying years of the listed function for DS3, preserving the DS2 rate in the qualifying month. For Art. 62 coordinators apply DS3 from the month after 30 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
     },
     {
       "id": "seniority_ds3_coordinator_letter_b",
@@ -2460,9 +2468,11 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS3]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_an_anniversary_on_the_first_changes_the_following_month[D-direct-DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[DS-to-DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_career_text.py::test_assigned_coordinator_keeps_highest_position[D1-to-DS3]"
       ],
-      "remediation": "From stated D use DS3 from the month after 30 years in the certified coordinating function."
+      "remediation": "For Art. 62 coordinators apply DS3 from the month after 30 years in the certified function in the same entity or group, regardless of starting grade. Pay the highest position earned under letter b) or the 24-month letter c) without going below the stated grade."
     },
     {
       "id": "seniority_frozen_1993_ria",

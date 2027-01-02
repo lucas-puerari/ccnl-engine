@@ -84,6 +84,48 @@ def test_an_anniversary_on_the_first_changes_the_following_month(
     assert april.period_gross == Decimal(new)
 
 
+@pytest.mark.parametrize(
+    ("grade", "months", "before", "after"),
+    [
+        pytest.param("D1", 24, "2152.05", "2309.37", id="D1-letter-c"),
+        pytest.param("D2", 24, "2213.88", "2390.67", id="D2-letter-c"),
+        pytest.param("D3", 24, "2276.23", "2474.49", id="D3-letter-c"),
+        pytest.param("DS", 240, "2230.19", "2309.37", id="DS-to-DS1"),
+        pytest.param("DS", 300, "2309.37", "2390.67", id="DS-to-DS2"),
+        pytest.param("DS", 360, "2390.67", "2474.49", id="DS-to-DS3"),
+        pytest.param("D1", 300, "2309.37", "2390.67", id="D1-to-DS2"),
+        pytest.param("D1", 360, "2390.67", "2474.49", id="D1-to-DS3"),
+        pytest.param("D2", 240, "2390.67", "2390.67", id="D2-keeps-DS2"),
+        pytest.param("D2", 360, "2390.67", "2474.49", id="D2-to-DS3"),
+        pytest.param("D3", 300, "2474.49", "2474.49", id="D3-keeps-DS3"),
+        pytest.param("DS1", 24, "2309.37", "2309.37", id="DS1-no-demotion"),
+        pytest.param("DS1", 300, "2309.37", "2390.67", id="DS1-to-DS2"),
+        pytest.param("DS1", 360, "2390.67", "2474.49", id="DS1-to-DS3"),
+        pytest.param("DS2", 240, "2390.67", "2390.67", id="DS2-no-demotion"),
+        pytest.param("DS2", 360, "2390.67", "2474.49", id="DS2-to-DS3"),
+    ],
+)
+def test_assigned_coordinator_keeps_highest_position(
+    grade: str, months: int, before: str, after: str
+) -> None:
+    """Art. 52(b)/(c): DS1 to DS3 minima 2180.26/2261.56/2345.38 plus 129.11."""
+    credit = SeniorityFact(
+        400, _MARCH, SenioritySource.EMPLOYER_RECORDS, career_months=months
+    )
+    roles = frozenset({
+        "career_assigned_clinical_coordinator",
+        "healthcare_coordinator",
+    })
+    march = commercio_run(
+        ccnl_id=_CCNL, level_code=grade, seniority=credit, roles=roles
+    )
+    april = commercio_run(
+        ccnl_id=_CCNL, level_code=grade, seniority=credit, roles=roles, month=4
+    )
+    assert march.period_gross == Decimal(before)
+    assert april.period_gross == Decimal(after)
+
+
 def test_only_certified_oss_service_counts_after_training() -> None:
     """Art. 23 p. 31: 47 total months minus 12 training = 35, not 36.
 
