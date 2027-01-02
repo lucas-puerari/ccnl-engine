@@ -2396,9 +2396,13 @@
       "calculation": "specific_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-ds-lead]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-ds-lead]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_specific_allowance_text.py::test_nursing_coordinator_keeps_only_the_printed_ds_allowance[DS]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_specific_allowance_text.py::test_nursing_coordinator_keeps_only_the_printed_ds_allowance[DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_specific_allowance_text.py::test_nursing_coordinator_keeps_only_the_printed_ds_allowance[DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_specific_allowance_text.py::test_nursing_coordinator_keeps_only_the_printed_ds_allowance[DS3]"
       ],
-      "remediation": "Add €35.72 per regular month for nursing and midwifery leadership at DS, DS1 or DS2."
+      "remediation": "Add €35.72 per regular month for nursing and midwifery leadership at DS, DS1 or DS2. The existing D nursing and Art. 62 coordination roles together carry the allowance to DS, DS1 and DS2, once only; DS3 is not named."
     },
     {
       "id": "sunday_holiday_holiday_half_shift_8_91",

@@ -315,7 +315,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     APPRENTICESHIP (CCNL 8 October 2020, apprendistato professionalizzante, point 14, p. 31): 85% of the pay of the qualifica da conseguire, then 90%, by the length of the contract: months 1-9 and 10-12 for up to 18 months (the text does not state months 13-18, which keep 90%), 1-12 and 13-24 for up to 24 months, 1-18 and 19-36 for up to 36 months. Three tracks: set Apprentice.track. Apprentices accrue no seniority 'a nessun fine'.
     
-    Art. 63 (pp. 93–94), declared reading: apply the specific allowance table by the positions it names. The EUR 428.66 annual nursing allowance names D only, not D1–D4; the heads' rows name DS, DS1 and DS2, not DS3. The same table lists C through C4 and the older midwives' D1–D4 individually when it covers all those positions.
+    Art. 63 (pp. 93–94), declared reading: apply the specific allowance table by the positions it names. The EUR 428.66 annual nursing allowance names D only, not D1–D4; the heads' rows name DS, DS1 and DS2, not DS3. The same table lists C through C4 and the older midwives' D1–D4 individually when it covers all those positions. A D nurse with the stated Art. 62 coordination assignment retains EUR 428.66 annually on passage to DS, DS1 or DS2 without declaring a second nursing role.
     
     Declared worker-favourable Art. 64 reading (p. 94): “di Ospedale Classificato, IRCCS e Presidi” qualifies only the collaborating pharmacist. The other scientific assistants receive EUR 4,018.03 annually, or EUR 4,901.17 from five years, regardless of facility.
     

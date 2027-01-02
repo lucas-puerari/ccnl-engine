@@ -1,9 +1,11 @@
 """AIOP-ARIS Art. 63, pp. 93-94: the table enumerates the covered grades."""
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
@@ -32,3 +34,36 @@ def test_only_named_grades_receive_the_annual_428_66(
         ccnl_id="sanita-privata-aiop-aris", level_code=grade, roles=frozenset({role})
     )
     assert result.period_gross == Decimal(salary) + Decimal(specific)
+
+
+@pytest.mark.parametrize(
+    ("months", "salary", "specific"),
+    [
+        (239, "2101.08", "35.72"),
+        (240, "2180.26", "35.72"),
+        (300, "2261.56", "35.72"),
+        (360, "2345.38", "0.00"),
+    ],
+    ids=["DS", "DS1", "DS2", "DS3"],
+)
+def test_nursing_coordinator_keeps_only_the_printed_ds_allowance(
+    months: int, salary: str, specific: str
+) -> None:
+    """The existing nurse and coordinator facts are sufficient, without double pay."""
+    credit = SeniorityFact(
+        400, date(2026, 2, 28), SenioritySource.EMPLOYER_RECORDS, career_months=months
+    )
+    for care in (
+        set(),
+        {"specific_d_care"},
+        {"specific_d_care", "specific_ds_care_lead"},
+    ):
+        result = commercio_run(
+            ccnl_id="sanita-privata-aiop-aris",
+            level_code="D",
+            roles=frozenset({"career_assigned_clinical_coordinator", *care}),
+            seniority=credit,
+        )
+        assert result.period_gross == Decimal(salary) + (
+            Decimal(specific) if care else 0
+        )

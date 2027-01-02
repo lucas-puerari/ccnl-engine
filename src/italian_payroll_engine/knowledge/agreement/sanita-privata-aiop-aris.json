@@ -6054,7 +6054,7 @@
               "section": "Art. 63",
               "quote": "Posizione DS - euro 428,66"
             },
-            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period.",
+            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period. Recognise the stated nursing and coordination roles together after the grade passage; never duplicate the head allowance.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6.2-sol",
@@ -6063,7 +6063,11 @@
               "effective_from": "2020-10-09"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "alternative_roles": [
+            "specific_d_care",
+            "career_assigned_clinical_coordinator"
+          ]
         },
         {
           "code": "HEALTHCARE_COORDINATION",
@@ -6725,7 +6729,7 @@
               "section": "Art. 63",
               "quote": "Posizione DS1 - euro 428,66"
             },
-            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period.",
+            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period. Recognise the stated nursing and coordination roles together after the grade passage; never duplicate the head allowance.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6.2-sol",
@@ -6734,7 +6738,11 @@
               "effective_from": "2020-10-09"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "alternative_roles": [
+            "specific_d_care",
+            "career_assigned_clinical_coordinator"
+          ]
         },
         {
           "code": "HEALTHCARE_COORDINATION",
@@ -7333,7 +7341,7 @@
               "section": "Art. 63",
               "quote": "Posizione DS2 - euro 428,66"
             },
-            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period.",
+            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period. Recognise the stated nursing and coordination roles together after the grade passage; never duplicate the head allowance.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6.2-sol",
@@ -7342,7 +7350,11 @@
               "effective_from": "2020-10-09"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "alternative_roles": [
+            "specific_d_care",
+            "career_assigned_clinical_coordinator"
+          ]
         },
         {
           "code": "HEALTHCARE_COORDINATION",
@@ -9093,7 +9105,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 63 (pp. 93–94), declared reading: apply the specific allowance table by the positions it names. The EUR 428.66 annual nursing allowance names D only, not D1–D4; the heads' rows name DS, DS1 and DS2, not DS3. The same table lists C through C4 and the older midwives' D1–D4 individually when it covers all those positions."
+        "text": "Art. 63 (pp. 93–94), declared reading: apply the specific allowance table by the positions it names. The EUR 428.66 annual nursing allowance names D only, not D1–D4; the heads' rows name DS, DS1 and DS2, not DS3. The same table lists C through C4 and the older midwives' D1–D4 individually when it covers all those positions. A D nurse with the stated Art. 62 coordination assignment retains EUR 428.66 annually on passage to DS, DS1 or DS2 without declaring a second nursing role."
       },
       {
         "kind": "info",
@@ -9221,7 +9233,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "ce391497458eae899de4efc03a121d50434fe011eab2182252f44bdb39d06f54",
+    "source_hash": "0a6364e4669489c30699f3d8b62da6185df9fada98bbc8d2f5dd9fef10fb52ed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
