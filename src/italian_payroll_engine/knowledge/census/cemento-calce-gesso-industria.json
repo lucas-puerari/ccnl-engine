@@ -1833,6 +1833,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_cemento_notice_text.py::test_resignation_reduces_fifteen_days_to_ten",
         "tests/knowledge/italian_payroll_engine/termination/test_cemento_notice_text.py::test_the_indemnity_of_fifteen_days",
         "tests/knowledge/italian_payroll_engine/termination/test_cemento_notice_text.py::test_the_last_day_of_the_notice[low-short]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_cemento_areas[AC3-120-2-0]",
@@ -1901,11 +1902,13 @@
         "section": "Art. 76"
       },
       "discriminant": "resignations",
-      "rule": "ccnl/cemento-calce-gesso-industria:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and consuming engine path for Art. 76 (resignations; excerpt: In caso di dimissioni, i termini sopra indicati, sono ridotti di un terzo.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_cemento_notice_text.py::test_resignation_reduces_fifteen_days_to_ten"
+      ],
+      "remediation": "Art. 76 (PDF pp. 184–185): reduce each area and tenure term by one third; recheck the reduction on renewal."
     },
     {
       "id": "termination_notice_suspended_worker",

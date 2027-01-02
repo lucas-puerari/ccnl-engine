@@ -1,12 +1,13 @@
-"""Cemento art. 76, dismissal (CCNL 2025, PDF pp. 184-185).
+"""Cemento art. 76, dismissal and resignation (CCNL 2025, PDF pp. 184-185).
 
 Service up to 5 years: 15 days for the areas esecutiva and qualificata, 30
 for specialistica and concettuale, 60 for direttiva; over 5 and up to 10: 1,
 2, 3 months; over 10: 1 month and 15 days, 3, 4 months, counted from the day
-after the act is received.  Resignation, a third less, is not tested here.
+after the act is received. Resignation takes two thirds of those terms.
 
 AE1 hired in 2023: (1,217.75 + 513.24 + 10.33 + 7.70) x 13 / 12 = 1,894.77 a
-month; 15 days are half a month, 947.39.
+month; 15 days are half a month, 947.39. On resignation 10 days are a third
+of a month, 631.59.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.employment.period.inputs import TerminationCause
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
@@ -70,3 +72,15 @@ def test_the_indemnity_of_fifteen_days() -> None:
     due = decision(terminate(worker, date(2026, 3, 10)), "notice_indemnity_due")
 
     assert due.amount == Decimal("947.39")
+
+
+@pytest.mark.census("cemento-calce-gesso-industria")
+def test_resignation_reduces_fifteen_days_to_ten() -> None:
+    """The worker owes EUR 631.59 for ten days if none of the notice was worked."""
+    worker = Leaver("cemento-calce-gesso-industria", "AE1", _SHORT)
+    withheld = decision(
+        terminate(worker, date(2026, 3, 10), TerminationCause.RESIGNATION),
+        "notice_withheld_from_worker",
+    )
+    assert withheld.inputs["unworked_days"] == "10"
+    assert withheld.amount == Decimal("631.59")
