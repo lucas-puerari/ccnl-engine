@@ -3128,9 +3128,9 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_calendar_days_of_the_operai[AE1-7-461.09]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_calendar_days_of_the_operai[AE3-14-1092.75]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_calendar_days_of_the_operai[AS1-21-1711.59]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_calendar_days_of_the_operai[AE1-7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_calendar_days_of_the_operai[AE3-14]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_calendar_days_of_the_operai[AS1-21]",
         "tests/unit/italian_payroll_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AE1-operaio-14-length0]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."

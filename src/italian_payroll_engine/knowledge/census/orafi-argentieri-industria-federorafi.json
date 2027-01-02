@@ -1194,9 +1194,6 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_orafi_renewal_text.py::test_the_working_days_of_the_operai_notice[5-to-10]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_orafi_renewal_text.py::test_the_working_days_of_the_operai_notice[over-10]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_orafi_renewal_text.py::test_the_working_days_of_the_operai_notice[up-to-5]",
         "tests/unit/italian_payroll_engine/termination/notice/band/test_orafi.py::test_the_band_by_part_and_category[5-operaio-roles0-expected0]"
       ],
       "remediation": "Recheck the linked oracle if signed text changes."

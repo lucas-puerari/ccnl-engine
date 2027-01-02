@@ -1035,7 +1035,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/termination/notice/test_categories.py::test_the_category_selects_the_ladder_of_3b[operaio-514.42]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_week_of_the_operai[4a]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_week_of_the_operai[4A]",
         "tests/knowledge/italian_payroll_engine/sickness/test_tabacco_sickness_notice_travel_text.py::test_the_week_of_the_operai[5]"
       ],
       "remediation": "Recheck the one-week operai notice on source or test change."

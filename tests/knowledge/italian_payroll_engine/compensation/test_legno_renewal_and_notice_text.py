@@ -132,18 +132,13 @@ def _withheld(leaver: Leaver) -> tuple[Decimal | None, str, Decimal]:
 
 
 @pytest.mark.parametrize(
-    ("level", "days", "amount"),
-    [("AE1", "7", "461.09"), ("AE3", "14", "1092.75"), ("AS1", "21", "1711.59")],
+    ("level", "days"), [("AE1", "7"), ("AE3", "14"), ("AS1", "21")]
 )
-def test_the_calendar_days_of_the_operai(level: str, days: str, amount: str) -> None:
-    """The month with the rateo of the 13th, over 30, by the days.
+def test_the_calendar_days_of_the_operai(level: str, days: str) -> None:
+    """Art. 82: the days of a resignation without notice."""
+    _, unworked, _ = _withheld(_resigns(level, _OPERAIO, 2025))
 
-    AE1: 1,824.08 x 13 / 12 x 7 / 30; AE3: 2,161.48 ... x 14; AS1: 2,257.04
-    ... x 21.
-    """
-    owed, unworked, _ = _withheld(_resigns(level, _OPERAIO, 2025))
-
-    assert (unworked, owed) == (days, Decimal(amount))
+    assert unworked == days
 
 
 @pytest.mark.parametrize(

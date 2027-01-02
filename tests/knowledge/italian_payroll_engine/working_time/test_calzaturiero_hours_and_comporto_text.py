@@ -8,6 +8,8 @@ a 394 giorni di calendario [...] pari a 455 giorni di calendario per i
 lavoratori con disabilità certificata".
 
 Level 4, March 2026: 1,930.50 / 169 = 11.4231 an hour, 91.3846 for 8 hours.
+The 6 x 6 turns work 36 hours at the same pay (art. 30, p. 85) and divide by
+156 (art. 44, p. 96): 99.00 for 8 hours.
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ from italian_payroll_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WeeklyHours,
     WorkerCategory,
 )
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
@@ -52,6 +55,7 @@ def _run(
     event: WorkEvent, month: int = 3, roles: frozenset[str] = frozenset()
 ) -> PeriodResult:
     hired = date(2025, 1, 1)
+    week = WeeklyHours(Decimal(36)) if roles == _SIX_BY_SIX else None
     return ENGINE.calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -65,6 +69,8 @@ def _run(
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 roles=roles,
+                weekly_hours=week,
+                full_time_weekly_hours=week,
             ),
             employer=EMPLOYER,
             facts=PeriodFacts(events=(event,)),
@@ -77,7 +83,7 @@ def _run(
     [
         (NightShiftEvent(_DAY, hours=_EIGHT), frozenset(), "31.98"),
         (_NIGHT_SHIFT, frozenset(), "27.42"),
-        (_NIGHT_SHIFT, _SIX_BY_SIX, "34.73"),
+        (_NIGHT_SHIFT, _SIX_BY_SIX, "37.62"),
         (
             ShiftWorkEvent(_DAY, hours=_EIGHT, kind=ShiftKind.DAY),
             frozenset(),
@@ -94,7 +100,7 @@ def _run(
 def test_the_premium_of_the_hours_at_level_4(
     event: WorkEvent, roles: frozenset[str], pay: str
 ) -> None:
-    """The share of 91.3846, or 4 overtime hours x 11.4231 x 1.27."""
+    """The share of the 8 hours, or 4 overtime hours x 11.4231 x 1.27."""
     items = [
         i.amount for i in _run(event, roles=roles).pay_items if "_evt0" in i.item_id
     ]
