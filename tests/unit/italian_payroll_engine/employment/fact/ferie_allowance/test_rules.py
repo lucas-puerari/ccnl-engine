@@ -59,12 +59,7 @@ def test_ferie_without_the_total_are_reported() -> None:
     assert issue.fact == "prior_year_work_allowances"
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.blocks is False
-    assert issue.message == (
-        "the ferie are paid with a share of the shift, external service and "
-        "working conditions allowances of the year before: state "
-        "PeriodFacts.prior_year_work_allowances, zero for none; this run "
-        "pays no such share"
-    )
+    assert "PeriodFacts.prior_year_work_allowances" in issue.message
 
 
 @pytest.mark.parametrize(

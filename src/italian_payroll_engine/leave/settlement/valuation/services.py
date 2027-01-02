@@ -162,7 +162,7 @@ def _settlement_terms(
     chains = ctx.month_chains
     rules = terms.rules
     closing = _in_basis(chains.closing, rules)
-    monthly = _monthly_pay(ctx, closing, rules)
+    monthly = _monthly_pay(ctx, chains.closing, rules)
     kept = LeaveAccount() if account is None else account
     proportional = _in_basis(_proportional_chain(ctx), rules)
     return SettlementTerms(

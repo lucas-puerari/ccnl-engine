@@ -31,6 +31,8 @@ from italian_payroll_engine.run.types import PeriodId
         ("shift_premium_average", True),
         ("supplementary_average", True),
         ("prior_year_work_allowances", True),
+        ("annual_attendance", True),
+        ("qualifying_second_level_paid", True),
         ("thirteenth_presence_average", True),
         ("service_percentage_pay", True),
         ("home_work", True),
