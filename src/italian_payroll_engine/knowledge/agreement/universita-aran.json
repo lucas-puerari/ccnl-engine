@@ -1707,7 +1707,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "0a6bb2c5f56b2419cf42cae3c99e0c7d296f57ee77164459e886f2a62bed421c",
+    "source_hash": "b01aca9adc107681323807ffcab6c35c52c662ddee75aaa631946ae1ec1a5713",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -3251,7 +3251,60 @@
           "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
         }
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "OPERATORE",
+          "COLLABORATORE",
+          "FUNZIONARIO",
+          "ELEVATA_PROFESSIONALITA"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "34-35",
+            "section": "Art. 24 c. 1 lett. c), d)-e); Art. 25 cc. 3-4",
+            "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          },
+          "transformation": "Four hours of fixed remuneration. Use a fine-only month of 36 × 52 / 12 = 156 hours (2008 art. 25(1), and art. 63(2) for EP). This is not a verified hourly base for other deductions."
+        },
+        "derived_weekly_hours": "36"
+      },
+      {
+        "levels": [
+          "CEL"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "34-35",
+            "section": "Art. 24 c. 1 lett. c), d)-e); Art. 25 cc. 3-4",
+            "quote": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;"
+          },
+          "transformation": "Four hours of remuneration. For CEL, use the conventional 500 annual hours of the 2025 CEL sequence art. 2(3–4), printed pp. 2–3, as a declared fine-only divisor (500/12)."
+        },
+        "derived_annual_hours": "500"
+      }
+    ]
   },
   "verification": {
     "readiness": "draft",

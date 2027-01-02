@@ -77,6 +77,18 @@ def test_fine_and_disciplinary_suspension_are_caller_imposed() -> None:
     assert suspension.unpaid_absence_deduction == Decimal("355.38")
 
 
+@pytest.mark.parametrize(
+    ("stated", "withheld"), [("54.67", "54.67"), ("54.68", "54.67")]
+)
+def test_fine_stops_at_four_hours_of_pay(stated: str, withheld: str) -> None:
+    """2024 art. 24(1)(c), p. 32: €2,132.25 / 156 × 4 = €54.67."""
+    result = _run(DisciplinaryFineEvent(date(2026, 3, 10), Decimal(stated)))
+    assert _item(result, "disciplinary_fine_2026-03-regular") == Decimal(withheld)
+    assert any(i.code == "disciplinary_fine_above_cap" for i in result.issues) is (
+        stated != withheld
+    )
+
+
 def test_full_sick_pay_during_probation_and_reduced_bands() -> None:
     """Art. 20 c. 5 p. 17 and 2024 art. 94 c. 5 p. 110 pay sickness normally.
 

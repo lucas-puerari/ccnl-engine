@@ -590,9 +590,11 @@
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_and_disciplinary_suspension_are_caller_imposed"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_and_disciplinary_suspension_are_caller_imposed",
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_stops_at_four_hours_of_pay[54.67-54.67]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_stops_at_four_hours_of_pay[54.68-54.67]"
       ],
-      "remediation": "2024 pp. 32-35: the caller-imposed four-hour fine is withheld; unpaid disciplinary days reduce wages."
+      "remediation": "The authority states the fine; withhold up to four hours, using fixed pay / 156 for the ordinary 36-hour employee and a declared 500 annual hours for CEL. A derived rate is used only for the fine and accompanied by a non-blocking notice. Unpaid disciplinary days reduce wages."
     },
     {
       "id": "exam_leave_university",
