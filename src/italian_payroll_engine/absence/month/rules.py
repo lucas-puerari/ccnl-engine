@@ -68,6 +68,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.policies import stated_rules
 from italian_payroll_engine.compensation.proration.rules import payable_days
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.working_time.hourly.components.rules import in_kind
@@ -233,19 +234,22 @@ def _lost(terms: HourlyTerms) -> list[tuple[Allowance, Decimal]]:
     """Return the cash allowances a month without pay loses.
 
     Returns:
-        Those the daily quotas count and, when no holiday of the month is
-        paid by itself (``HourlyTerms.holiday_paid``), the others too, less
-        those a clause still owes (``Allowance.owed_without_pay``).
+        Those the daily quotas count (including service-prorated allowances)
+        and, when no holiday is paid by itself (``HourlyTerms.holiday_paid``),
+        the others too, less those still owed (``Allowance.owed_without_pay``).
     """
     chain = terms.pay_chain
     pairs = () if chain is None else chain.allowances
     supplements = terms.supplements
     named = None if supplements is None else supplements.hourly_base_allowances
     if named is not None:
+        rules = stated_rules(terms)
+        service = () if rules is None else rules.service_prorated_allowances
+        lost = set(named).union(service)
         return [
             (a, v)
             for a, v in pairs
-            if not a.in_kind and (a.individual or a.code in named)
+            if not a.in_kind and (a.individual or a.code in lost)
         ]
     return [
         (a, v)

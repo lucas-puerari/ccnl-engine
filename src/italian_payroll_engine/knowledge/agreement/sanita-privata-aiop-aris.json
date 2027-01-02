@@ -9234,7 +9234,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "66e8be32cfdfbbc49c282364b12a604b5f4f5f561730e476b5684de110b739ea",
+    "source_hash": "3535841fb0838c1705628974b1b730fcecde7a4102cbd2a1e36b09ec54dfb4d2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10058,7 +10058,7 @@
           "section": "Art. 58, commi 1-2",
           "quote": "La paga di una giornata lavorativa è determinata sulla base di 1/26 delle sotto elencate competenze della retribuzione: - retribuzione come da relativa posizione; - retribuzione individuale di anzianità \"ad personam\"; - assegno \"ad personam\"; - indennità per mansioni superiori. L'importo della paga oraria è determinato dividendo la paga giornaliera, come sopra calcolata, per 6, ovvero per 6,33 per coloro che effettuano l'orario di lavoro di 38 ore."
         },
-        "transformation": "Art. 58 uses only position pay, RIA, personal awards (including Table 2) and higher duties. Divide by 26 for days and by 26 x 6 or 26 x 6.33 for hours, including overtime and holiday hours and unpaid absences. Declared reading: Arts. 61–64 monthly allowances are outside the absence deduction and daily allowances require actual work. Do not use this basis for the separate thirteenth, ordinary sickness, ferie or notice rules.",
+        "transformation": "Art. 58 uses only position pay, RIA, personal awards (including Table 2) and higher duties. Divide by 26 for days and by 26 x 6 or 26 x 6.33 for hours, including overtime and holiday hours and unpaid absences. Declared reading: Arts. 61–64 monthly allowances are outside the absence deduction except the Art. 61(a) radiation allowance, which follows actual service. Deduct its share for unpaid time (all of it for a wholly unpaid month), not for paid absence. Daily allowances require actual work. Do not use this basis for the separate thirteenth, ordinary sickness, ferie or notice rules.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10267,6 +10267,9 @@
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
+      "service_prorated_allowances": [
+        "IND_RISCHIO_RADIAZIONI"
+      ],
       "provenance": {
         "status": "verified",
         "location": {

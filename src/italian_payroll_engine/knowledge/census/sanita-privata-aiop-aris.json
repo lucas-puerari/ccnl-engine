@@ -37,7 +37,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_38_hour_divisor",
         "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_closed_basis_includes_awards_and_leaves_monthly_allowances_whole"
       ],
-      "remediation": "Use the Art. 58 closed list for both quotas. Declared reading: Arts. 61–64 monthly allowances are not deducted; daily ones require actual work."
+      "remediation": "Use the Art. 58 closed list for both quotas. Apply the same unpaid-time fractions to the Art. 61(a) radiation allowance under its own actual-service clause. Declared reading: the other Arts. 61–64 monthly allowances are not deducted; daily ones require actual work."
     },
     {
       "id": "annual_leave_donated_days",
@@ -2128,9 +2128,10 @@
       "calculation": "risk_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_radiation_risk_is_a_monthly_twelfth_of_the_year"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_aiop_holiday_radiation.py::test_radiation_risk_is_a_monthly_twelfth_of_the_year",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_radiation_full_month_unpaid_but_paid_leave_preserves_it"
       ],
-      "remediation": "1239.50/year divided by 12 rounds to 103.29/month."
+      "remediation": "EUR 1,239.50/year divided by 12 rounds to EUR 103.29/month. Apply the ordinary unpaid-absence units to the allowance, deducting it entirely for a wholly unpaid month and leaving it whole for paid leave. Do not change the remaining Arts. 61–64 allowance rules or the Art. 58 hourly basis."
     },
     {
       "id": "seniority_a1_two_years",

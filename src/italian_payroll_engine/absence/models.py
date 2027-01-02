@@ -192,7 +192,10 @@ class AbsenceRules(BaseModel):
     ``base_excluded`` the pay an absence divides, when its clause names other
     elements than the overtime hour (Alimentari art. 51: "la retribuzione
     mensile"): every monthly element but the allowances listed, ``None`` for
-    the hourly base of the CCNL.
+    the hourly base of the CCNL;
+    ``service_prorated_allowances`` monthly allowances that the absence quota
+    also deducts under their own service clause, even outside the hourly
+    basis. A whole unpaid month loses their full employed-month amount.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -209,6 +212,7 @@ class AbsenceRules(BaseModel):
     part_month_less_hours: bool = False
     part_month_thirtieths: RuleProvenance | None = None
     base_excluded: tuple[str, ...] | None = None
+    service_prorated_allowances: tuple[str, ...] = ()
     unpaid_day: tuple[UnpaidDay, ...] = ()
     declared_reading: bool = False
     declared_day_provenance: RuleProvenance | None = None

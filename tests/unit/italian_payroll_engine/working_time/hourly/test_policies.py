@@ -7,13 +7,16 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.absence.inputs import AbsenceEvent
 from italian_payroll_engine.absence.month.rules import whole_month_pay
+from italian_payroll_engine.absence.policies import pay_divided, stated_rules
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.components.rules import holds_hour_only
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
@@ -144,7 +147,12 @@ def test_closed_hourly_basis_leaves_an_explicit_gross_basis_independent() -> Non
     assert closed.monthly == Decimal("1838.67")
     assert closed.rate == Decimal("1838.67") / Decimal(156)
     assert gross.monthly == Decimal("1963.96")
-    assert whole_month_pay(terms) == Decimal("1838.67")
+    absence = pay_divided(
+        AbsenceEvent(_DAY, Decimal(6)), terms, present(stated_rules(terms))
+    )
+    assert absence.monthly == Decimal("1941.96")
+    assert absence.rate == Decimal("1941.96") / Decimal(156)
+    assert whole_month_pay(terms) == Decimal("1941.96")
 
 
 def test_individual_elements_need_the_ccnl_rule() -> None:

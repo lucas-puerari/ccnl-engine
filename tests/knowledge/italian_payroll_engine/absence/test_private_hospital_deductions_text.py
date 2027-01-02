@@ -68,10 +68,10 @@ def test_unpaid_absence_uses_the_38_hour_divisor() -> None:
 
 
 def test_closed_basis_includes_awards_and_leaves_monthly_allowances_whole() -> None:
-    """D: (1953.87 + 51.60 + 100) / 26 = 80.98; one daytime OT hour = 16.20.
+    """D: (1953.87 + 51.60 + 100 + 103.29) / 26 = 84.95 lost.
 
-    Monthly radiation (103.29) and protected coordination (129.11) are
-    both still paid and neither enters the hourly or daily quota.
+    One daytime OT hour is still 16.20 on the closed Art. 58 basis.
+    Protected coordination (129.11) enters neither quota and stays whole.
     """
     result = commercio_run(
         AbsenceEvent(_DAY, Decimal(6), working_days=1),
@@ -86,8 +86,30 @@ def test_closed_basis_includes_awards_and_leaves_monthly_allowances_whole() -> N
         individual_elements=(IndividualElement("frozen_ria", Decimal(100)),),
         employment_period=EmploymentPeriod(date(1999, 1, 1)),
     )
-    assert result.unpaid_absence_deduction == Decimal("80.98")
+    assert result.unpaid_absence_deduction == Decimal("84.95")
     assert result.period_gross == Decimal("2354.07")
+
+
+def test_radiation_full_month_unpaid_but_paid_leave_preserves_it() -> None:
+    """A1: 1506.44 + 103.29 = 1609.73 lost for a whole unpaid month only."""
+    unpaid = AbsenceEvent(
+        date(2026, 3, 1),
+        Decimal(156),
+        end_date=date(2026, 3, 31),
+        working_days=26,
+        no_pay_due=True,
+    )
+    paid = AbsenceEvent(_DAY, Decimal(6), working_days=1, reason="bereavement")
+    lost, kept = (
+        commercio_run(
+            e, ccnl_id=_CCNL, level_code="A1", roles=frozenset({"radiation_risk"})
+        )
+        for e in (unpaid, paid)
+    )
+    assert lost.unpaid_absence_deduction == Decimal("1609.73")
+    assert lost.paid_gross == Decimal("0.00")
+    assert kept.unpaid_absence_deduction == Decimal("0.00")
+    assert kept.paid_gross == Decimal("1609.73")
 
 
 def test_certified_therapy_takes_the_58_quota_but_ordinary_sickness_does_not() -> None:
