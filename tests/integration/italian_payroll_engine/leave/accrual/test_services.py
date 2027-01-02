@@ -48,6 +48,8 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.leave.models import LeaveRules
+    from italian_payroll_engine.period.context.services import RunContext
 
 _D = Decimal
 _HIRED = date(2020, 1, 1)
@@ -63,6 +65,22 @@ def _month(service: MonthService | None) -> MonthService:
     return service
 
 
+def _with_weekly_credit(rules: LeaveRules) -> LeaveRules:
+    """Add the weekly credit of the ABI: only such a clause counts the weeks.
+
+    Returns:
+        The rules given, with the permit that credits the weeks worked.
+    """
+    work_rules = load_ccnl("bancari-abi").work_rules
+    assert work_rules is not None
+    assert work_rules.leave_rules is not None
+    weekly = tuple(
+        p for p in work_rules.leave_rules.permits if p.worked_week_hours is not None
+    )
+    assert weekly
+    return rules.model_copy(update={"permits": (*rules.permits, *weekly)})
+
+
 def _facts(
     monkeypatch: pytest.MonkeyPatch, *events: object, **worker: object
 ) -> AccrualFacts:
@@ -73,10 +91,9 @@ def _facts(
     """
     seen: list[AccrualFacts] = []
 
-    def record(ctx: object, rules: object) -> AccrualFacts:
-        facts = accrual_facts(ctx, rules)  # type: ignore[arg-type]
-        seen.append(facts)
-        return facts
+    def record(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
+        seen.append(accrual_facts(ctx, _with_weekly_credit(rules)))
+        return accrual_facts(ctx, rules)
 
     monkeypatch.setattr(leave_services, "accrual_facts", record)
     commercio_run(*events, **worker)  # type: ignore[arg-type]
