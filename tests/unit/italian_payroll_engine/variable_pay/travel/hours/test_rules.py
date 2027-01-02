@@ -395,6 +395,7 @@ def _service(**facts: object) -> Decimal:
     [
         ({"hourly_service": "away", "mission_hours": Decimal(30)}, "48.00"),
         ({"hourly_service": "away", "mission_hours": Decimal("30.5")}, "48.00"),
+        ({"hourly_service": "away", "mission_hours": Decimal("31.5")}, "49.60"),
         ({"hourly_service": "away", "mission_hours": Decimal("30.51")}, "49.60"),
         ({"hourly_service": "away", "mission_hours": Decimal(30), "days": 4}, "12.00"),
         (
@@ -402,7 +403,7 @@ def _service(**facts: object) -> Decimal:
             "60",
         ),
     ],
-    ids=["whole", "half-an-hour", "over-half", "by-day", "abroad"],
+    ids=["whole", "half-an-hour", "odd-half-an-hour", "over-half", "by-day", "abroad"],
 )
 def test_a_service_is_paid_by_the_whole_hour(
     facts: dict[str, object], daily: str
