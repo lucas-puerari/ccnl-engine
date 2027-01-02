@@ -8,7 +8,7 @@
 | **Codice CNEL** | S205 |
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 168 su 179 |
+| **Clausole con risposta** | 168 su 180 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -111,7 +111,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Scatti di anzianità | Art. 4 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Scatti di anzianità | Tabella E | non cambia la busta paga |
 
-??? note "Tredicesima, quattordicesima e premi: 8 clausole, 4 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 9 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 17 c. 2 d [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
@@ -120,6 +120,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Premio di risultato | Art. 72 c. 4 | non cambia la busta paga |
     | Premio di risultato | Art. 82 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
     | Tredicesima | Art. 25 c. 8 | calcolata |
+    | Tredicesima | Art. 44 c. 2 | non ancora calcolata |
     | Tredicesima | Art. 60 c. 4 | calcolata |
     | Tredicesima | Art. 98 c. 2 | non ancora calcolata |
 

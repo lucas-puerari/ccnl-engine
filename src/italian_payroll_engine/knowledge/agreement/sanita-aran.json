@@ -7828,7 +7828,7 @@
       },
       {
         "kind": "info",
-        "text": "PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (from 2024), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: an individual element."
+        "text": "PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (from 2024), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: the individual element assignment_variable, the code the first ten days of sickness leave out and the overtime threshold counts."
       },
       {
         "kind": "info",
@@ -7864,7 +7864,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "dcf2bce439c4cc1c5daaf777ce2697861823fc25d7c2537fd14772428c450504",
+    "source_hash": "09b704ebf90f3fcaafd6d5bd3ce91752993104305102300dc31f8afdec0266dd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -10393,7 +10393,7 @@
         "fixed_term_paid_period": {
           "reference_days": 540,
           "minimum_days": 30,
-          "maximum_days": 180,
+          "maximum_days": 540,
           "full_under_months": 2,
           "scale_by_contract": true,
           "provenance": {
@@ -10413,12 +10413,12 @@
             },
             "extraction": {
               "method": "ai",
-              "model": "gpt-6.2-sol",
-              "extraction_timestamp": "2026-12-31T03:28:27Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T13:45:00+00:00",
               "verification_status": "unverified",
               "effective_from": "2025-10-28"
             },
-            "transformation": "Scale the 270/90/180 day Art. 40 bands by agreed length over the ordinary 540 days, rounded up at tier boundaries. The payable days under the referenced statute are a separate ceiling. Pay the eligible period entirely at 100% if it is no longer than two calendar months, even if the certificate is longer. End protection and employer pay at the term or earlier cessation, without raising the ordinary comporto. A six-month term with 90 payable days gives 90 days at 100%, rather than 45 at 100%, 15 at 90%, and 30 at 50% if the paid period scaled the tiers: 16.5 equivalent daily quotas more, or EUR 1,096.72 before calendar exclusions at the SUPPORTO quota of EUR 1,728.16/26."
+            "transformation": "Scale the 270/90/180 day Art. 40 bands by agreed length over the ordinary 540 days, rounded up at tier boundaries. The payable days under the referenced statute are a separate ceiling. DECLARED READING: that ceiling is the days worked in the twelve months before (D.L. 463/1983 art. 5 c. 1, 30 at least by c. 3) within the 18 months of Art. 40, 540 days: the statute refers to 'i limiti massimi di durata previsti dalle vigenti disposizioni', and no text names the 180 days of the INPS indemnity, which does not insure this staff. Pay the eligible period entirely at 100% if it is no longer than two calendar months, even if the certificate is longer. End protection and employer pay at the term or earlier cessation, without raising the ordinary comporto. A six-month term with 90 payable days gives 90 days at 100%, rather than 45 at 100%, 15 at 90%, and 30 at 50% if the paid period scaled the tiers: 16.5 equivalent daily quotas more, or EUR 1,096.72 before calendar exclusions at the SUPPORTO quota of EUR 1,728.16/26."
           }
         },
         "medical_visit_hours_per_day": "6"

@@ -220,22 +220,34 @@ def test_protected_first_day_keeps_fixed_accessory(episode: SicknessEpisode) -> 
 
 
 @pytest.mark.census("sanita-aran")
-def test_the_variable_part_of_the_assignment_is_accessory() -> None:
-    """2019-2021 Art. 92 c. 1 b, PDF p. 136: "indennità di funzione di parte variabile".
+@pytest.mark.parametrize(
+    ("level", "roles", "withheld", "kept"),
+    [
+        ("PROFESSIONISTI", {"incarico_medio"}, "97.50", "92.50"),
+        ("ELEVATA_QUALIFICAZIONE", set(), "146.71", "141.71"),
+    ],
+    ids=["medium", "elevated-qualification"],
+)
+def test_the_variable_part_of_the_assignment_is_accessory(
+    level: str, roles: set[str], withheld: str, kept: str
+) -> None:
+    """2019-2021 Arts. 92 and 93 c. 1 b, PDF pp. 136-137: "di parte variabile".
 
-    A medium assignment of 4,000 / 13 = 307.69 with 130.00 a month of variable
-    part: (2,076.58 + 20.77 + 307.69 + 130.00) / 26 = 97.50, less 130 / 26 = 5.00
-    on an ordinary first day. The fixed part is fundamental pay and stays.
+    130.00 a month of variable part, 130 / 26 = 5.00 a day, is not due on an
+    ordinary first day; the fixed part is fundamental pay and stays.
+    Medium assignment: (2,076.58 + 20.77 + 307.69 + 130.00) / 26 = 97.50.
+    Elevated qualification: (2,886.21 + 28.86 + 769.23 + 130.00) / 26, the sum
+    of 111.01 + 1.11 + 29.59 + 5.00 = 146.71.
     """
     result = commercio_run(
         SicknessEpisode("ordinary", _MONDAY, _MONDAY),
         ccnl_id=_HEALTH,
-        level_code="PROFESSIONISTI",
-        roles=frozenset({"incarico_medio"}),
+        level_code=level,
+        roles=frozenset(roles),
         individual_elements=(IndividualElement("assignment_variable", Decimal(130)),),
     )
-    assert _sum(result, "absence_deduction") == Decimal("97.50")
-    assert _sum(result, "sickness_item") == Decimal("92.50")
+    assert _sum(result, "absence_deduction") == Decimal(withheld)
+    assert _sum(result, "sickness_item") == Decimal(kept)
 
 
 @pytest.mark.census("dirigenza-sanitaria-medico-veterinaria-aran")

@@ -1788,6 +1788,17 @@
       ]
     },
     {
+      "id": "thirteenth_month",
+      "variant": "parental_leave_kept_whole",
+      "clause": "Art. 44 c. 2",
+      "text": 0,
+      "page": 64,
+      "quote": "tutti i periodi di congedo parentale, anche quelli successivi ai primi trenta giorni, sono computati nell’anzianità di servizio e non comportano riduzione di ferie, riposi, tredicesima mensilità",
+      "requirement_ids": [
+        "thirteenth_month_parental_leave_kept_whole"
+      ]
+    },
+    {
       "id": "overtime",
       "variant": "time_bank_premium_following_month",
       "text": 1,

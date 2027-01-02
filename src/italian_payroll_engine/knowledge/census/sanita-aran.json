@@ -1566,7 +1566,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_fixed_part_of_the_position[on-probation]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_fixed_part_of_the_position[position]"
       ],
-      "remediation": "Recheck art. 26 cc. 5-6 (PDF p. 39). 10,000 a year of fixed part; the variable part, up to 20,000 in all, is set by the ente and the caller states it."
+      "remediation": "Recheck art. 26 cc. 5-6 (PDF p. 39). 10,000 a year of fixed part; the variable part, up to 20,000 in all, is set by the ente and the caller states it. State the variable part as the individual element assignment_variable: the first ten days of sickness leave it out."
     },
     {
       "id": "position_allowance_high_qualification_interim",
@@ -1742,7 +1742,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[collaborator]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[support-medium]"
       ],
-      "remediation": "Pay the fixed assignment in 13 installments; declare the local variable part separately."
+      "remediation": "Pay the fixed assignment in 13 installments; declare the local variable part separately. State the variable part as the individual element assignment_variable: the first ten days of sickness leave it out."
     },
     {
       "id": "position_allowance_researcher",
@@ -1760,7 +1760,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[researcher]",
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[research-junior]"
       ],
-      "remediation": "Replace the basic minimum with the selected research assignment; take any approved variable amount as input."
+      "remediation": "Replace the basic minimum with the selected research assignment; take any approved variable amount as input. State the variable part as the individual element assignment_variable: the first ten days of sickness leave it out."
     },
     {
       "id": "professional_allowance_childcare_worker",
@@ -2311,10 +2311,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[scaled-bands]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[term-end]",
         "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[two-months]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[term-end]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_the_seventh_month_of_a_long_fixed_term_is_paid"
       ],
-      "remediation": "Scale all three tiers by contract length, pay short eligible periods in full and stop no later than contract expiry."
+      "remediation": "PDF p. 74: scale all three tiers by contract length, pay short eligible periods in full and stop no later than contract expiry. DECLARED READING: the paid days are those worked in the twelve months before, within the 18 months of Art. 40, with no limit of 180."
     },
     {
       "id": "sickness_lifesaving_therapy",
@@ -2358,7 +2359,8 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-polizia_giudiziaria]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[sanita-aran-rischio_radiologico]",
         "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_relapse_shares_the_ten_days_but_a_new_illness_restarts_them",
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_the_variable_part_of_the_assignment_is_accessory"
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_the_variable_part_of_the_assignment_is_accessory[elevated-qualification]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_the_variable_part_of_the_assignment_is_accessory[medium]"
       ],
       "remediation": "PDF p. 60: 100%, 90% and 50% bands. The first ten days lose radiological, police and bilingual allowances and the variable function part (assignment_variable), never the basic nursing allowances."
     },
@@ -2709,6 +2711,21 @@
         "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_tredicesima_of_a_part_of_the_year[confirmed]"
       ],
       "remediation": "Recheck art. 60 c. 4 (PDF p. 88)."
+    },
+    {
+      "id": "thirteenth_month_parental_leave_kept_whole",
+      "institute": "thirteenth_month",
+      "variant": "parental_leave_kept_whole",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 44 c. 2"
+      },
+      "discriminant": "parental_leave_kept_whole",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#parameters.thirteenth_reduced_pay",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "PDF pp. 64 and 88 (Art. 60 c. 6): no day of parental leave reduces the thirteenth. Today the reduced-pay rule cuts the days after the first thirty: 36.24 for a month at 80% and 126.83 for one at 30%, on a thirteenth of 2,174.27. Needs the rule to leave parental leave out."
     },
     {
       "id": "thirteenth_month_pensioned_renewal_arrears",
