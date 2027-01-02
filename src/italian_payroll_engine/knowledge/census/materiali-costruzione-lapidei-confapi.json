@@ -1533,16 +1533,18 @@
       "variant": "operai_seven_days",
       "source": {
         "document_id": "ccnl-materiali-2025-09-09",
-        "section": "Art. 69"
+        "section": "Art. 69 a), p. 169"
       },
       "discriminant": "operai_seven_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_operaio_notice_is_one_forty_hour_week[dismissal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_operaio_notice_is_one_forty_hour_week[resignation]",
         "tests/unit/italian_payroll_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[5-operaio-roles0-dismissal-130-expected0]"
       ],
-      "remediation": "Recheck the linked test and clause at next renewal."
+      "remediation": "Recheck the 40-hour week and the ratei included in the hourly quota at renewal."
     },
     {
       "id": "termination_notice_quadri",

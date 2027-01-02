@@ -148,7 +148,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 69, Disciplina Lapidei. Operai 7 calendar days; intermedi (Employment.roles intermedio, asked at levels 3 to 6) by level and service, from the middle or the end of the month, halved on resignation; impiegati and quadri by level and service, for either cause. The levels hold every category, so Employment.category is asked. Service before the intermedio qualification counts 50%: state the seniority start that weighting gives. The impiegato may ask to halve a resignation notice: the engine keeps the full term.",
+        "text": "TERMINATION NOTICE: art. 69, Disciplina Lapidei. Operai one week (40 hours at the hourly quota with extra-month ratei), prorated by the unworked calendar days for partial notice; intermedi (Employment.roles intermedio, asked at levels 3 to 6) by level and service, from the middle or the end of the month, halved on resignation; impiegati and quadri by level and service, for either cause. The levels hold every category, so Employment.category is asked. Service before the intermedio qualification counts 50%: state the seniority start that weighting gives. The impiegato may ask to halve a resignation notice: the engine keeps the full term.",
         "capability": "termination_notice"
       },
       {
@@ -3944,7 +3944,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "source_hash": "16f3b10343118c38c8b4516252e6f34ecb1f674a7ce72c58a7777c2035f9ffa4"
+    "source_hash": "a92b30a35eacf9f9eb238ec9e105db91a1a0a4159b9d48da8f293fbba427a6fc"
   },
   "work_rules": {
     "insured_absence": {
@@ -5141,7 +5141,8 @@
             "dismissal",
             "resignation"
           ],
-          "days": 7
+          "days": 7,
+          "indemnity_hours": "40"
         }
       ],
       "provenance": {

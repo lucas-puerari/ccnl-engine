@@ -278,3 +278,22 @@ def test_travel_hours_include_edr_and_are_capped_per_day() -> None:
         ),
     )
     assert _paid(result, "_evt0") == [Decimal("113.70")]
+
+
+@pytest.mark.parametrize(
+    "cause", [TerminationCause.DISMISSAL, TerminationCause.RESIGNATION]
+)
+def test_operaio_notice_is_one_forty_hour_week(cause: TerminationCause) -> None:
+    """Art. 69 a) (p. 169): 40 x (2,014.85 + 10.33) / 174 x 13/12 = 504.36."""
+    resigns = cause is TerminationCause.RESIGNATION
+    result = _march(
+        "5",
+        NoticeIndemnityEvent(_END, withheld_from_worker=resigns),
+        cause=cause,
+    )
+    paid = (
+        [i.amount for i in result.pay_items if i.item_id.startswith("notice_worker")]
+        if resigns
+        else _paid(result, "_evt0")
+    )
+    assert paid == [Decimal("504.36")]
