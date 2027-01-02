@@ -2478,7 +2478,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8302d05c210335e8e53d120d6f0d76c3b26bad7d51cf351326d60afa92b1e184",
+      "source_hash": "697f018c0eb6c083544ac0ba66b801a1206072b282aee27d78902476a1cde262",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/agenti-immobiliari-fiaip.json.gz",
