@@ -50,6 +50,9 @@ from italian_payroll_engine.sickness.owed.models import OwedSickPay
 from italian_payroll_engine.sickness.pay.site_allowance.models import (
     HospitalDailyAllowance,
 )
+from italian_payroll_engine.sickness.pay.tuberculosis.models import (
+    TuberculosisAllowance,
+)
 from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
 
 _ONE = Decimal(1)
@@ -160,6 +163,8 @@ class SicknessRules(BaseModel):
             ``None`` means no upper boundary.
         site_allowance_provenance: Source of the episode-day boundaries.
         hospital_daily_allowance: Daily allowance separate from sickness integration.
+        tuberculosis_allowance: Monthly sum of a worker with tuberculosis past the
+            comporto, while the job is kept.
         no_fund_additions: Additions to indemnity where no regional fund exists.
         hospital_employer_share: Share of the gross daily pay the employer
             pays on each day of a hospital stay within the comporto: on top
@@ -246,6 +251,7 @@ class SicknessRules(BaseModel):
     site_allowance_unpaid_until: int | None = Field(default=None, ge=1)
     site_allowance_provenance: RuleProvenance | None = None
     hospital_daily_allowance: HospitalDailyAllowance | None = None
+    tuberculosis_allowance: TuberculosisAllowance | None = None
     service_cause_provenance: RuleProvenance | None = None
     serious_therapy_only: bool = False
     other_serious_comporto_days: int | None = Field(default=None, ge=1)

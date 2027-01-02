@@ -4419,7 +4419,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "e96796b294fb0ee1e7fc6564131020604ffdba4bf339fdc39c2d52b942687921",
+    "source_hash": "f895742226335b9ce669ee172cdb02d9805b3aa84d8db2f28cb39183c26bb141",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5750,6 +5750,28 @@
           "integration_rate": "1"
         }
       ],
+      "tuberculosis_allowance": {
+        "monthly": "15.49",
+        "kept_months": 18,
+        "after_discharge_months": 6,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "91-92",
+            "section": "Art. 163 c. 1 and art. 164 c. 6",
+            "quote": "Il trattamento di malattia di cui sopra è esteso anche al lavoratore affetto da Tbc nel limite massimo di 180 giorni, dopo di che avrà diritto solo ad una indennità integrativa di euro 15,49 mensili per tutto il periodo in cui si mantiene il diritto del lavoratore stesso alla conservazione del posto."
+          },
+          "transformation": "The job is kept eighteen months from the first day of the illness, or six months after the discharge from a hospital stay when that is later (art. 163 c. 1). Declared reading: a month begun or ended inside the period counts by its calendar days."
+        }
+      },
       "comporto_windows": [
         {
           "seniority_months_from": 0,
