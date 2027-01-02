@@ -455,3 +455,40 @@ def test_the_hours_of_a_union_meeting() -> None:
     result = _run(meeting)
     assert _item(result, "evt0") == Decimal("71.05")
     assert not [i for i in result.issues if i.capability == "overtime"]
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(
+    ("roles", "amount"),
+    [(frozenset(), "25.32"), (frozenset({"istruttore_guida"}), "22.87")],
+    ids=["others", "instructor"],
+)
+def test_the_night_overtime_of_the_instructor(
+    roles: frozenset[str], amount: str
+) -> None:
+    """Art. 15 (p. 17): the instructor's weekday night overtime is at 40%.
+
+    Art. 16 c. 6 gives the others 55%.  Level 2, 1388.57 / 170 = 8.168059: two
+    hours are 22.87 with 40% and 25.32 with 55%.
+    """
+    event = OvertimeEvent(date(2026, 6, 10), Decimal(2), kind=OvertimeKind.NIGHT)
+
+    result = _run(event, level="2", roles=roles, hired=date(2026, 1, 1))
+
+    assert _item(result, "evt0") == Decimal(amount)
+
+
+@pytest.mark.census("autoscuole-unasca")
+def test_the_first_four_weekly_hours_of_overtime() -> None:
+    """Art. 16 c. 6 (p. 18): 15%, 15%, 25% and 30% from the 40th hour.
+
+    Level 4, 1509.81 / 170 = 8.881235: four hours are 35.52 and the premiums
+    8.881235 x 0.85 = 7.55, 43.07.
+    """
+    event = OvertimeEvent(
+        date(2026, 6, 10), Decimal(4), weekly_hours_before=Decimal(39)
+    )
+
+    result = _run(event, hired=date(2026, 1, 1))
+
+    assert _item(result, "evt0") == Decimal("43.07")

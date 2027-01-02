@@ -235,6 +235,7 @@ class PeriodInput:
             meal_voucher_count=facts.meal_voucher_count,
             meal_voucher_cost=facts.meal_voucher_cost,
             standard_meal_cost=facts.standard_meal_cost,
+            qualifying_second_level_paid=facts.qualifying_second_level_paid,
             project_paid_ytd=facts.project_paid_ytd,
             annual_cap_salary=facts.annual_cap_salary,
             foreign_service=facts.foreign_service,

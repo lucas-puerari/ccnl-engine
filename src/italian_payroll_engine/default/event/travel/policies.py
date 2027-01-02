@@ -44,7 +44,8 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
     ),
     "TravelAllowanceEvent.mission_hours": absence_is_fact(
         "read only by a CCNL that sets the diaria by mission duration "
-        "(Studi art. 115) and without daily_amount, which then requires it"
+        "(Studi art. 115) and without daily_amount; some clauses pay with a "
+        "notice when it is unstated (Federdat GPG art. 100)"
     ),
     "TravelAllowanceEvent.habitual_travel": absence_is_fact(
         "occasional travel; travel habitual to the job is a fact of the "

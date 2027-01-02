@@ -69,10 +69,16 @@ def travel_hours_pay(
         "TravelAllowanceEvent.daily_amount",
         _FEATURE,
         rules.travel_hours_base,
+        excluded=rules.travel_hours_base_excluded,
     )
-    hours = event.travel_hours * share
+    paid_hours = event.travel_hours
+    if rules.travel_hours_daily_cap is not None:
+        paid_hours = min(paid_hours, rules.travel_hours_daily_cap)
+    hours = paid_hours * share
     if rules.travel_hours_tiers is not None:
-        hours += _whole_hours(event, rules.travel_hours_tiers) * (1 - share)
+        hours += min(paid_hours, _whole_hours(event, rules.travel_hours_tiers)) * (
+            1 - share
+        )
     return money(hours * base.rate)
 
 

@@ -10,7 +10,7 @@
 | **Lavoratori** | 19.318 |
 | **Versione delle regole** | `2026.1` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 9 su 147 |
+| **Clausole con risposta** | 10 su 147 |
 
 [← Scheda del contratto](../concia-unic.md)
 

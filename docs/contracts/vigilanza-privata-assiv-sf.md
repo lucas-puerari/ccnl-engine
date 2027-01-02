@@ -136,8 +136,8 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Ferie, permessi e congedi: 14 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Ferie | Parte generale, art. 87 | calcolata |
     | Ferie (2 clausole) | SF art. 19 | calcolata |
-    | Ferie | art. 87 | calcolata |
     | Permessi retribuiti | SF art. 16 | non ancora calcolata |
     | Permessi retribuiti | art. 129 | non ancora calcolata |
     | Permessi retribuiti | art. 132 | non ancora calcolata |
@@ -154,9 +154,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | art. 127 | calcolata, lettura da confermare |
-    | Malattia | art. 124 | calcolata |
-    | Malattia | art. 125 | calcolata, lettura da confermare |
-    | Malattia | art. 125 | non ancora calcolata |
+    | Malattia | Parte generale, art. 124; SF art. 30 | calcolata |
+    | Malattia | Parte generale, art. 125; SF art. 30 | calcolata, lettura da confermare |
+    | Malattia | Parte generale, art. 125; SF art. 30 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 8 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

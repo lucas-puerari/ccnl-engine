@@ -41,6 +41,7 @@ _TFR_DIVISOR = Decimal("13.5")
 _TFR_EXTRA_IVS_RATE = Decimal("0.0050")
 #: Art. 38 and 50 (CNEL 148617, pp. 60 and 69): 1 November 2026 falls on a
 #: Sunday, "una giornata di retribuzione", the paga mensile over 25.
+#: Art. 39 (p. 60) pays the same fraction on Easter Sunday, 5 April 2026.
 _SUNDAY_HOLIDAY_DIVISOR = Decimal(25)
 
 
@@ -54,8 +55,7 @@ class ConciaPayment:
 
     Attributes:
         gross: Gross of the payment.
-        allowances: Fixed allowances of the payment: the EDR and, in
-            November, the quota of the holiday on a Sunday.
+        allowances: EDR and, in April and November, the Sunday holiday quota.
         inps_base: INPS base, the gross to the whole euro.
         inps: Employee INPS.
         tfr_quota: Art. 2120 c.c. TFR quota.
@@ -100,7 +100,7 @@ class ConciaYear:
     Attributes:
         minimum: Minimo tabellare D2 of every 2026 payment.
         edr: Elemento distinto della retribuzione of every payment.
-        monthly_gross: Gross of each of the thirteen payments.
+        monthly_gross: Gross of a payment without a Sunday holiday quota.
         inps_base: INPS base of each payment, the gross to the whole euro.
         monthly_inps: Employee INPS of each payment.
         tfr_divisor: Art. 2120 c.c. divisor of the yearly pay.
@@ -109,8 +109,8 @@ class ConciaYear:
             INPS base (well under the IVS massimale), that L. 297/1982 art. 3
             c. 16 deducts from the quota.
         tfr_net_of_extra_ivs: The quota less ``tfr_deduction``.
-        sunday_holiday: Quota of 1 November 2026, a holiday on a Sunday.
-        november: The November payment, with ``sunday_holiday``.
+        sunday_holiday: The quota of Easter and 1 November 2026.
+        november: The payment of November (and April), with ``sunday_holiday``.
         payments: Number of payments of the tax year.
         gross: Gross of the year.
         inps: Employee INPS of the year.
@@ -157,8 +157,8 @@ def _year() -> ConciaYear:
     tfr_deduction = _cents(base * _TFR_EXTRA_IVS_RATE)
     sunday_holiday = _cents(monthly_gross / _SUNDAY_HOLIDAY_DIVISOR)
     november = _payment(monthly_gross + sunday_holiday, edr + sunday_holiday)
-    gross = monthly_gross * (_MONTHS_PAID - 1) + november.gross
-    inps = monthly_inps * (_MONTHS_PAID - 1) + november.inps
+    gross = monthly_gross * (_MONTHS_PAID - 2) + 2 * november.gross
+    inps = monthly_inps * (_MONTHS_PAID - 2) + 2 * november.inps
     taxable = gross - inps
     irpef = net_irpef(taxable)
     municipal = municipal_alghero(taxable, irpef)

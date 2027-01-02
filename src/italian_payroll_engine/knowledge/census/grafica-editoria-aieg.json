@@ -1553,7 +1553,8 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[grafica-editoria-aieg-D2-event2-shift_work-4.28]"
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[grafica-editoria-aieg-D2-event2-shift_work-4.28]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_grafica_shift_text.py::test_eight_hours_of_the_first_or_second_shift"
       ],
       "remediation": "Bundle: repo/src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.shift_bands, 0.06. Test covers this variant; revisit source and calculation on change."
     },

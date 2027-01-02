@@ -187,7 +187,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Indennità di cassa | Art. 7 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | non ancora calcolata |
     | Indennità di servizio (2 clausole) | Art. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | calcolata |
     | Indennità di servizio (3 clausole) | Art. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | non ancora calcolata |
-    | Indennità di trasferta | Art. 100 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | calcolata |
+    | Indennità di trasferta | Art. 100, p. 50 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | calcolata |
     | Rimborso spese | Art. 131 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | non ancora calcolata |
     | Rimborso spese | Art. 132 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | non ancora calcolata |
     | Rimborso spese | Art. 50 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | non ancora calcolata |

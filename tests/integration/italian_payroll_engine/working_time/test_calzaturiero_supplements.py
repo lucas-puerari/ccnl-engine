@@ -89,7 +89,7 @@ def _amount(
             ShiftWorkEvent(_DAY, hours=_EIGHT, kind=ShiftKind.NIGHT),
             _SIX_BY_SIX,
             None,
-            "31.50",
+            "34.13",
         ),
         (
             ShiftWorkEvent(_DAY, hours=_EIGHT, kind=ShiftKind.NIGHT),

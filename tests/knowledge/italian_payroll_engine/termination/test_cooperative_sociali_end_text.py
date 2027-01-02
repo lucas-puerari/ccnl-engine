@@ -158,3 +158,27 @@ def test_the_ferie_of_the_month_of_the_hiring(day: int, accrued: Decimal) -> Non
     )
 
     assert ferie == accrued
+
+
+@pytest.mark.parametrize(
+    ("level", "hired", "amount"),
+    [
+        ("A1", date(2025, 1, 1), "764.92"),
+        ("C2", date(2025, 1, 1), "1789.94"),
+        ("D2", date(2025, 1, 1), "2915.71"),
+        ("F1", date(2025, 1, 1), "7399.82"),
+        ("E2", date(2020, 1, 1), "9359.64"),
+    ],
+    ids=["A1-15-days", "C2-30-days", "D2-45-days", "F1-90-days", "E2-120-days"],
+)
+def test_the_notice_of_each_level(level: str, hired: date, amount: str) -> None:
+    """The calendar days of the table of art. 33 (p. 68), 13.5 payments a year.
+
+    Monthly pay x 13.5 / 12 x days / 30: A1 1,359.85 for 15 days, C2 1,591.06
+    for 30, D2 1,727.83 for 45, F1 2,192.54 for 90; past three years E2,
+    1,985.42 + three scatti of 31.50 = 2,079.92, for 120.
+    """
+    result = terminate(Leaver(_CCNL, level, hired), _END)
+    found = [i.amount for i in result.pay_items if i.kind == "notice_indemnity_item"]
+
+    assert found == [Decimal(amount)]

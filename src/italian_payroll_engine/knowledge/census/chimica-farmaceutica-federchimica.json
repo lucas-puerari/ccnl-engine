@@ -1094,7 +1094,9 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_chimica_night_amount.py::test_the_amount_adds_to_the_34_percent[month2-8-15.50]"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_chimica_night_amount.py::test_the_amount_adds_to_the_34_percent[month2-8-15.50]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_chimica_night_amount_text.py::test_the_night_shift_amount_of_2027[july]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_chimica_night_amount_text.py::test_the_night_shift_amount_of_2027[june]"
       ],
       "remediation": "Recheck July 2027 rate of 15.50 EUR/8h and collected text-specific scenario on renewal."
     },

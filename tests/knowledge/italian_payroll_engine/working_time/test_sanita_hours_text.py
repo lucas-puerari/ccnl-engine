@@ -46,6 +46,8 @@ from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     AbsenceEvent,
     DisciplinaryFineEvent,
+    HolidayWorkEvent,
+    NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
     ShiftKind,
@@ -84,6 +86,23 @@ def test_the_overtime_hour(kind: OvertimeKind, amount: str) -> None:
     result = run(3, OvertimeEvent(_DAY, Decimal(1), kind=kind))
 
     assert paid(result, "_evt0") == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("event", "amount"),
+    [
+        (NightShiftEvent(_DAY, hours=Decimal(8)), "32.00"),
+        (HolidayWorkEvent(date(2026, 3, 8), hours=Decimal(8)), "20.40"),
+        (ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.DAY, shifts=3), "6.21"),
+    ],
+    ids=["night", "holiday", "shift"],
+)
+def test_the_fixed_indennita_of_shifts(event: WorkEvent, amount: str) -> None:
+    """Art. 67 cc. 2-4 of 2022-2024 (p. 91).
+
+    8 hours at 4.00 at night and at 2.55 on a holiday, 3 days at 2.07.
+    """
+    assert paid(run(3, event), "_evt0") == Decimal(amount)
 
 
 def test_the_position_allowance_absorbs_the_overtime() -> None:

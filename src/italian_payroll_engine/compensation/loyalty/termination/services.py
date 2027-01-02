@@ -57,10 +57,10 @@ def _months_since(anniversary: date, ended: date) -> int:
     Returns:
         The number of whole months from the anniversary through the last day.
     """
-    months = (ended.year - anniversary.year) * 12 + ended.month - anniversary.month
-    boundary = anniversary.day
-    boundary = min(boundary, calendar.monthrange(ended.year, ended.month)[1])
-    return months - (ended.day < boundary)
+    after = ended + timedelta(days=1)
+    months = (after.year - anniversary.year) * 12 + after.month - anniversary.month
+    boundary = min(anniversary.day, calendar.monthrange(after.year, after.month)[1])
+    return months - (after.day < boundary)
 
 
 def _closes(ctx: RunContext, day: date) -> bool:

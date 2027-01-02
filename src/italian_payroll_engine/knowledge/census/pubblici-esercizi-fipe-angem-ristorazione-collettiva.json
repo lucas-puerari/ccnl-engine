@@ -32,7 +32,8 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/integration/italian_payroll_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ristorazione_collettiva_fractions_text.py::test_two_fractions_of_ten_days_make_one_rateo[ferie]"
       ],
       "remediation": "Review a contract-specific test of annual_leave:proration and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.ferie_accrual."
     },
@@ -492,6 +493,9 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[cash]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[unpaid-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_renewal_text.py::test_the_guarantee_element_of_november_2027[welfare]",
         "tests/unit/italian_payroll_engine/compensation/equalisation/test_rules.py::test_the_fipe_guarantee_premium_of_november_2027[4-140.00-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Review a contract-specific test of equalisation_element:company_2027 and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element."
@@ -1000,7 +1004,8 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/integration/italian_payroll_engine/leave/test_fipe_cumulated_fractions.py::test_two_fractions_make_one_rateo_of_ferie_and_permits[pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ristorazione_collettiva_fractions_text.py::test_two_fractions_of_ten_days_make_one_rateo[permits]"
       ],
       "remediation": "Review a contract-specific test of paid_leave:proration and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.permits."
     },
@@ -1572,7 +1577,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-pubblici-esercizi-fipe-angem-ristorazione-collettiva]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ristorazione_collettiva_shared_clauses_text.py::test_the_fourth_of_november_on_the_rest_day"
       ],
       "remediation": "Review a contract-specific test of sunday_holiday:november_fourth and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sunday_holidays."
     },

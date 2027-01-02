@@ -122,8 +122,9 @@ La data di scadenza non è nei dati di questa pagina.
     | Lavoro a turni | Art. 30 | calcolata |
     | Lavoro a turni | Art. 30 | non ancora calcolata |
     | Lavoro discontinuo (2 clausole) | Art. 81 | non ancora calcolata |
-    | Lavoro notturno (3 clausole) | Art. 34 | calcolata |
+    | Lavoro notturno (2 clausole) | Art. 34 | calcolata |
     | Lavoro notturno | Art. 77 h | non ancora calcolata |
+    | Lavoro notturno | Artt. 34 e 44 | calcolata |
     | Orario di lavoro | Art. 29 A | calcolata, lettura da confermare |
     | Recupero delle ore perse | Art. 38 | non ancora calcolata |
     | Straordinario | Art. 34 | calcolata |

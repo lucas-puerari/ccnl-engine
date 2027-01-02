@@ -199,6 +199,10 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_apprentice_of_ae4_by_period[first-period]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_apprentice_of_ae4_by_period[midpoint]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_apprentice_of_ae4_by_period[qualified]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_apprentice_of_ae4_by_period[second-period]",
         "tests/unit/italian_payroll_engine/apprenticeship/test_federlegno_midpoint.py::test_ae3_to_ae4_third_period_averages_all_tabular_components"
       ],
       "remediation": "Test verifies midpoint for AE3 to AE4 only; independently validate each destination and period length."
@@ -518,6 +522,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_39_euro_of_as1[december]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_39_euro_of_as1[january]",
         "tests/unit/italian_payroll_engine/compensation/test_legno_2026_renewal.py::test_the_39_euro_of_january_2027[AS1-1767.95]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
@@ -670,6 +676,10 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_una_tantum_on_the_december_payslip[after]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_una_tantum_on_the_december_payslip[five-months]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_una_tantum_on_the_december_payslip[four-months]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_una_tantum_on_the_december_payslip[whole-period]",
         "tests/unit/italian_payroll_engine/compensation/test_legno_2026_renewal.py::test_the_una_tantum_of_december_2026[hired4-None-100.00]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
@@ -2957,7 +2967,9 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_legno.py::test_a_holiday_on_the_sunday_pays_a_twenty_sixth[11-2026-11-01]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_legno.py::test_a_holiday_on_the_sunday_pays_a_twenty_sixth[11-2026-11-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_sunday_holiday_is_a_twenty_sixth[10]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_sunday_holiday_is_a_twenty_sixth[11]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
     },
@@ -3051,6 +3063,15 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_impiegati[AC4-impiegato-2025-1.5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_impiegati[AC5-impiegato-2012-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_impiegati[AD1-impiegato-2019-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_impiegati[AD1-impiegato-2025-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_impiegati[AE2-impiegato-2012-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_impiegati[AE3-impiegato-2019-1.5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_impiegati[AE4-impiegato-2025-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_impiegati[AS2-impiegato-2012-2.5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_impiegati[AS4-impiegato-2019-2]",
         "tests/unit/italian_payroll_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AD1-None-61-length9]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
@@ -3068,6 +3089,13 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_intermedi[AC1-2008-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_intermedi[AC1-2018-1.5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_intermedi[AC1-2023-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_intermedi[AC2-2008-2.5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_intermedi[AC2-2018-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_intermedi[AC2-2023-1.5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_months_of_the_intermedi[AC2-2025-1]",
         "tests/unit/italian_payroll_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AC2-None-25-length7]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."
@@ -3100,6 +3128,9 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_calendar_days_of_the_operai[AE1-7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_calendar_days_of_the_operai[AE3-14]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_legno_renewal_and_notice_text.py::test_the_calendar_days_of_the_operai[AS1-21]",
         "tests/unit/italian_payroll_engine/termination/notice/test_legno_arredamento.py::test_the_notice_of_the_level_and_category[AE1-operaio-14-length0]"
       ],
       "remediation": "Recheck the linked test against the cited page when the text changes."

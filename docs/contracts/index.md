@@ -45,7 +45,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | F015 | 178.173 | maggio&nbsp;2025 | 208 su 208 | 🤖&nbsp;AI |
 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | B371 | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | D014 | 157.917 | novembre&nbsp;2024 | 232 su 232 | 🤖&nbsp;AI |
-| [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | T011 | 146.397 | ottobre&nbsp;2020 | 211 su 214 | 📝&nbsp;Bozza |
+| [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | T011 | 146.397 | ottobre&nbsp;2020 | 214 su 214 | 📝&nbsp;Bozza |
 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | V751 | 143.396 | luglio&nbsp;2024 | 6 su 14 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | T141 | 134.985 | gennaio&nbsp;2025 | 192 su 192 | 🤖&nbsp;AI |
 | [DPR 53/2025 e DPR 226/2026 — Forze di Polizia ad ordinamento civile (2022-2024 e 2025-2027)](forze-polizia-ordinamento-civile.md) | N/A | 133.775 | ottobre&nbsp;2026 | 19 su 67 | 📝&nbsp;Bozza |
@@ -103,11 +103,11 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Comunicazione, Informatica e Servizi Innovativi PMI — Settore Informatico](informatica-pmi-unimatica.md) | G029 | 21.147 | aprile&nbsp;2025 | 96 su 96 | 🤖&nbsp;AI |
 | [CCNL Occhiali e Occhialeria — Industria (ANFAO)](occhiali-occhialeria-industria.md) | D271 | 20.640 | gennaio&nbsp;2026 | 9 su 61 | 📝&nbsp;Bozza |
 | [CCNL CED, ICT, Professioni Digitali e STP (Assoced-UGL)](ced-assoced.md) | H601 | 19.712 | luglio&nbsp;2025 | 21 su 101 | 📝&nbsp;Bozza |
-| [CCNL per i lavoratori dell'industria conciaria (UNIC)](concia-unic.md) | B101 | 19.318 | marzo&nbsp;2024 | 9 su 147 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori dell'industria conciaria (UNIC)](concia-unic.md) | B101 | 19.318 | marzo&nbsp;2024 | 10 su 147 | 📝&nbsp;Bozza |
 | [CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)](formazione-professionale.md) | T261 | 18.203 | marzo&nbsp;2024 | 14 su 124 | 📝&nbsp;Bozza |
 | [CCNL Laterizi e Manufatti Cementizi - Industria](laterizi-industria-f021.md) | F021 | 16.535 | ottobre&nbsp;2025 | 27 su 116 | 📝&nbsp;Bozza |
 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | E016 | 15.290 | maggio&nbsp;2024 | 9 su 164 | 📝&nbsp;Bozza |
-| [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | C021 | 14.074 | febbraio&nbsp;2026 | 12 su 100 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | C021 | 14.074 | febbraio&nbsp;2026 | 13 su 100 | 📝&nbsp;Bozza |
 | [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | I192 | 13.687 | gennaio&nbsp;2023 | 9 su 78 | 📝&nbsp;Bozza |
 | [CCNL Lavanderie Industriali (Assosistema Confindustria)](lavanderie-industriali-assosistema.md) | D0L1 | 13.251 | maggio&nbsp;2026 | 12 su 179 | 📝&nbsp;Bozza |
 | [CCNL Metalmeccanica - Cooperative](metalmeccanica-cooperative.md) | C016 | 13.145 | giugno&nbsp;2025 | 25 su 227 | 📝&nbsp;Bozza |
@@ -116,7 +116,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Materiali da Costruzione PMI — Lapidei (CONFAPI ANIEM)](materiali-costruzione-lapidei-confapi.md) | F020 | 12.342 | novembre&nbsp;2026 | 17 su 133 | 📝&nbsp;Bozza |
 | [CCNL RSA e Strutture Residenziali Socio-Assistenziali (AIOP)](rsa-aiop.md) | T091 | 11.594 | marzo&nbsp;2012 | 26 su 132 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE)](istituzioni-servizi-socio-assistenziali-anaste.md) | T131 | 10.962 | ottobre&nbsp;2026 | 99 su 99 | 🤖&nbsp;AI |
-| [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | F032 | 9.963 | maggio&nbsp;2025 | 12 su 170 | 📝&nbsp;Bozza |
+| [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | F032 | 9.963 | maggio&nbsp;2025 | 13 su 170 | 📝&nbsp;Bozza |
 | [CCNL Ortofrutticoli ed Agrumari (Import-Export)](ortofrutticoli-agrumari.md) | H341 | 9.160 | luglio&nbsp;2024 | 15 su 137 | 📝&nbsp;Bozza |
 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | IC91 | 8.548 | novembre&nbsp;2026 | 84 su 84 | 🤖&nbsp;AI |
 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | S125 | 8.222 | febbraio&nbsp;2026 | 11 su 150 | 📝&nbsp;Bozza |
@@ -125,9 +125,9 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Gruppo ANAS](anas.md) | T511 | 6.753 | dicembre&nbsp;2025 | 4 su 110 | 📝&nbsp;Bozza |
 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | G211 | 6.427 | gennaio&nbsp;2025 | 10 su 71 | 📝&nbsp;Bozza |
 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | I911 | 6.364 | maggio&nbsp;2025 | 8 su 102 | 📝&nbsp;Bozza |
-| [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | S025 | 6.169 | ottobre&nbsp;2025 | 11 su 112 | 📝&nbsp;Bozza |
+| [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | S025 | 6.169 | ottobre&nbsp;2025 | 12 su 112 | 📝&nbsp;Bozza |
 | [CCNL Dipendenti delle Farmacie Municipalizzate (ASSOFARM)](farmacie-municipalizzate-assofarm.md) | H124 | 5.401 | luglio&nbsp;2022 | 2 su 37 | 📝&nbsp;Bozza |
-| [CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)](ooss-unsic-confsal.md) | V925 | 5.272 | gennaio&nbsp;2023 | 2 su 91 | 📝&nbsp;Bozza |
+| [CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)](ooss-unsic-confsal.md) | V925 | 5.272 | gennaio&nbsp;2023 | 5 su 91 | 📝&nbsp;Bozza |
 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | I481 | 5.018 | settembre&nbsp;2024 | 8 su 90 | 📝&nbsp;Bozza |
 | [CCNL Consorzi di Bonifica (SNEBI-FLAI-FAI-FILBI)](consorzi-di-bonifica-snebi.md) | A131 | circa 4.000 | maggio&nbsp;2025 | 12 su 217 | 📝&nbsp;Bozza |
 | [CCNL Attivita Agromeccaniche (Contoterzismo) CAI Agromec-FAI-FLAI-UILA](contoterzismo-caiagromec.md) | A051 | circa 4.000 | giugno&nbsp;2024 | 7 su 59 | 📝&nbsp;Bozza |

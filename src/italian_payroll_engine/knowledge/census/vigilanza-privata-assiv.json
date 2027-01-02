@@ -15,6 +15,7 @@
       "calculation": "leave days by rota",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_ferie_rota_text.py::test_a_month_accrues_a_twelfth_of_the_rota[5+1]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[5+1-25]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
@@ -37,6 +38,7 @@
       "calculation": "leave days by rota",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_ferie_rota_text.py::test_a_month_accrues_a_twelfth_of_the_rota[5+2]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[5+2-22]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
@@ -59,6 +61,7 @@
       "calculation": "leave days by rota",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_ferie_rota_text.py::test_a_month_accrues_a_twelfth_of_the_rota[6+1+1]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_gpg_ferie_of_the_rota[6+1+1-23]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
@@ -1063,7 +1066,8 @@
       "calculation": "night shift by service",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_night_service_text.py::test_night_service_pays_each_actual_night[fixed_watch_count_room-4.18]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1085,7 +1089,8 @@
       "calculation": "night shift by service",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_night_service_text.py::test_night_service_pays_each_actual_night[road_zone_escort-5.61]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1174,6 +1179,7 @@
       "calculation": "hourly overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_rest_day_premium_text.py::test_the_premium_of_a_rest_day_and_of_a_holiday[overtime-holiday]",
         "tests/unit/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[holiday-OT_FESTIVO-1.40]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
@@ -1196,6 +1202,7 @@
       "calculation": "hourly overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_rest_day_premium_text.py::test_the_premium_of_a_rest_day_and_of_a_holiday[overtime-rest-day]",
         "tests/unit/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[rest_day-OT_RIPOSO-1.35]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
@@ -1706,9 +1713,11 @@
       "calculation": "sickness daily integration",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv]"
+        "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_assiv_net_text.py::test_the_sickness_keeps_the_normal_net[3-1439.51-1439.51]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_assiv_net_text.py::test_the_sickness_keeps_the_normal_net[4-1309.62-1313.56]"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes",
+      "remediation": "Recheck Art. 124 (PDF p. 82). DECLARED READING: the normal net is measured with the contributions of the ill month, where the top-up of the employer has no minimum base (INPS circ. 6/2026, par. 1): at level 4, below the minimum, it is 3.94 more than the month worked.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1883,7 +1892,8 @@
       "calculation": "daily rest premium",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered-GPG_RIPOSO_SETTIMANALE-16.37]"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered-GPG_RIPOSO_SETTIMANALE-16.37]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_rest_day_premium_text.py::test_the_premium_of_a_rest_day_and_of_a_holiday[recovered]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -1905,7 +1915,8 @@
       "calculation": "daily rest premium",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered_after_seven_days-GPG_RIPOSO_SETTIMANALE_OLTRE_7-21.83]"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_gpg_rest_day_daily_quota[recovered_after_seven_days-GPG_RIPOSO_SETTIMANALE_OLTRE_7-21.83]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_rest_day_premium_text.py::test_the_premium_of_a_rest_day_and_of_a_holiday[recovered-late]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
@@ -2374,7 +2385,9 @@
       "calculation": "30% of the daily normal pay for each day of the mission, outside the TFR",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_assiv.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_assiv_travel_text.py::test_each_day_of_mission_pays_thirty_percent[1-16.95]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_assiv_travel_text.py::test_each_day_of_mission_pays_thirty_percent[3-50.85]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",

@@ -120,7 +120,7 @@
       {
         "kind": "source",
         "capability": "overtime",
-        "text": "OVERTIME AND TRASFERTA (https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf, sha256 8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f): art. 19 (PDF pp. 81-82) pays the lapidei 30% on the hours beyond 40 a week, 40% on the sixth day, 50% on a festivo (Sunday, compensatory rest day, holidays; not the Sunday of who rests on another day, a working day for art. 21, PDF p. 86), 50% at night (22-6) and, the higher absorbing the lower, 50% at night on a festivo, on the hourly quota of art. 24 (174); art. 17 (p. 80) pays the hours of a flexible schedule beyond the normal week 10%, 15% from 1 July 2026. Art. 36 and its Disciplina Lapidei (pp. 116-117) pay a mission of more than 24 hours 20% of the daily pay a day, out of the pay to every effect; the daily pay is the monthly over 25 by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The daily quota of an absence is the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26)."
+        "text": "OVERTIME AND TRASFERTA (https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf, sha256 8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f): art. 19 (PDF pp. 81-82) pays the lapidei 30% on the hours beyond 40 a week, 40% on the sixth day, 50% on a festivo (Sunday, compensatory rest day, holidays; not the Sunday of who rests on another day, a working day for art. 21, PDF p. 86), 50% at night (22-6) and, the higher absorbing the lower, 50% at night on a festivo, on the hourly quota of art. 24 (174); art. 17 (p. 80) pays the hours of a flexible schedule beyond the normal week 10%, 15% from 1 July 2026. Art. 36 and its Disciplina Lapidei (pp. 116-117) pay a mission of more than 24 hours 20% of the daily pay a day, out of the pay to every effect. Ordinary travel hours are paid up to eight per day with all pay elements, including the EDR (p. 116). Laterizi clerical supplements and Cemento expense and overnight terms do not apply to the Lapidei levels; the daily pay is the monthly over 25 by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The daily quota of an absence is the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26)."
       },
       {
         "kind": "source",
@@ -148,7 +148,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 69, Disciplina Lapidei. Operai 7 calendar days; intermedi (Employment.roles intermedio, asked at levels 3 to 6) by level and service, from the middle or the end of the month, halved on resignation; impiegati and quadri by level and service, for either cause. The levels hold every category, so Employment.category is asked. Service before the intermedio qualification counts 50%: state the seniority start that weighting gives. The impiegato may ask to halve a resignation notice: the engine keeps the full term.",
+        "text": "TERMINATION NOTICE: art. 69, Disciplina Lapidei. Operai one week (40 hours at the hourly quota with extra-month ratei), prorated by the unworked calendar days for partial notice; intermedi (Employment.roles intermedio, asked at levels 3 to 6) by level and service, from the middle or the end of the month, halved on resignation; impiegati and quadri by level and service, for either cause. The levels hold every category, so Employment.category is asked. Service before the intermedio qualification counts 50%: state the seniority start that weighting gives. The impiegato may ask to halve a resignation notice: the engine keeps the full term.",
         "capability": "termination_notice"
       },
       {
@@ -3944,7 +3944,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "source_hash": "446060ab26fe3267539435f0913c0c39960d157a8754d666320d159fbd8ef7c4"
+    "source_hash": "a92b30a35eacf9f9eb238ec9e105db91a1a0a4159b9d48da8f293fbba427a6fc"
   },
   "work_rules": {
     "insured_absence": {
@@ -4707,6 +4707,8 @@
         "mission_from_hours": "24"
       },
       "travel_hours_share": "1",
+      "travel_hours_base_excluded": [],
+      "travel_hours_daily_cap": "8",
       "tfr_base": "none",
       "provenance": {
         "status": "verified",
@@ -5139,7 +5141,8 @@
             "dismissal",
             "resignation"
           ],
-          "days": 7
+          "days": 7,
+          "indemnity_hours": "40"
         }
       ],
       "provenance": {

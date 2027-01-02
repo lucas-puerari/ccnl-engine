@@ -6332,7 +6332,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "64b2271522ba6c8557ae28d6cfa82f3ea1aac10051f96e2790590bc3f6afd487",
+    "source_hash": "f86e50f5f652f600b6e2546352ebc4f24a2cbdd895a0600584137493500ec2d9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7588,7 +7588,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
         },
-        "note": "Art. 124 pays the 'normale retribuzione netta mensile' with the INPS indemnity included: the INPS share, free of contributions, is grossed up by the worker's INPS rate and the employer tops it up to the gross daily quota, IRPEF left out (maintainer decision of 2026-12-05 on the net basis of sickness pay, sickness_net_basis). The 180 paid days are counted on the episode and the relapses it continues, the comporto of 240 days over the calendar year: the text does not say over which period the 180 days are summed, and the count per episode pays more, maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
+        "note": "Art. 124 pays the 'normale retribuzione netta mensile' with the INPS indemnity included: the INPS share, free of contributions, is grossed up by the worker's INPS rate and the employer tops it up to the gross daily quota, IRPEF left out (maintainer decision of 2026-12-05 on the net basis of sickness pay, sickness_net_basis). The 180 paid days are counted on the episode and the relapses it continues, the comporto of 240 days over the calendar year: the text does not say over which period the 180 days are summed, and the count per episode pays more, maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The normal net is measured with the contributions of the ill month, where the top-up of the employer has no minimum base to respect (INPS circ. 6/2026, par. 1): at level 4, whose pay is below the daily minimum, the sickness leaves 3.94 more than the month worked."
       },
       "comporto_calendar_year": true,
       "tiers": [

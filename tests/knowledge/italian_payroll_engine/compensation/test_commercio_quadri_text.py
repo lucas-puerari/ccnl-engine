@@ -17,9 +17,14 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.inputs import WorkerCategory
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from tests.integration.italian_payroll_engine.variable_pay.travel.test_handlers import (
     _run,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
 )
 
 
@@ -41,3 +46,15 @@ def test_the_residual_notice_of_art_130_pays_the_diaria(
     (decision,) = (d for d in result.decisions if d.capability == "travel_allowance")
 
     assert decision.inputs["daily_amount"] == Decimal(daily)
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_the_function_allowance_of_a_quadro() -> None:
+    """Art. 132 (2026 text, PDF p. 169) and the signed tables: 260.76 a month.
+
+    The increases worded in art. 132 add up to 260.77; the signed tables print
+    260.76 in the "altri el." column of the quadro, and the table prevails here.
+    """
+    result = commercio_run(level_code="Q", category=WorkerCategory.QUADRO)
+
+    assert amounts(result, "allowance_IND_FUNZIONE") == [Decimal("260.76")]

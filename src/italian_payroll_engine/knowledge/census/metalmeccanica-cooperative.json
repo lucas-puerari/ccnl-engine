@@ -254,14 +254,18 @@
       "variant": "professionalizzante_24",
       "source": {
         "document_id": "242519",
-        "section": "Allegato 10, art. 2"
+        "section": "Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178)"
       },
       "discriminant": "professionalizzante_24",
       "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_metalmeccanica_cooperative_apprenticeship_durations"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_metalmeccanica_cooperative_apprenticeship_durations",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[24-D2-16-1847.87]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[24-D2-24-1945.13]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[24-D2-7-1653.36]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[24-D2-8-1750.62]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -271,14 +275,18 @@
       "variant": "professionalizzante_30",
       "source": {
         "document_id": "242519",
-        "section": "Allegato 10, art. 2"
+        "section": "Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178)"
       },
       "discriminant": "professionalizzante_30",
       "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_metalmeccanica_cooperative_apprenticeship_durations"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_metalmeccanica_cooperative_apprenticeship_durations",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[30-C3-10-1955.85]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[30-C3-20-2064.51]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[30-C3-30-2173.17]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[30-C3-9-1847.19]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -288,14 +296,18 @@
       "variant": "professionalizzante_36",
       "source": {
         "document_id": "242519",
-        "section": "Allegato 10, art. 2"
+        "section": "Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178)"
       },
       "discriminant": "professionalizzante_36",
       "rule": "ccnl/metalmeccanica-cooperative:apprenticeship",
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_metalmeccanica_cooperative_apprenticeship_durations"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_metalmeccanica_cooperative_apprenticeship_durations",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[36-C3-11-1847.19]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[36-C3-12-1955.85]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[36-C3-24-2064.51]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_apprentice_share_by_third[36-C3-36-2173.17]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -395,14 +407,15 @@
       "variant": "divisore_173",
       "source": {
         "document_id": "242519",
-        "section": "Art. 1"
+        "section": "Titolo IV, art. 3"
       },
       "discriminant": "divisore_173",
       "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json#parameters.hourly_divisor",
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadMetalmeccanicaCooperative::test_metalmeccanica_cooperative_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadMetalmeccanicaCooperative::test_metalmeccanica_cooperative_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_hour_is_a_173rd_of_the_month"
       ],
       "remediation": "Recheck the 173 hourly divisor and its collected test on renewal."
     },
@@ -1838,7 +1851,10 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadMetalmeccanicaCooperative::test_metalmeccanica_cooperative_seniority_cadence"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadMetalmeccanicaCooperative::test_metalmeccanica_cooperative_seniority_cadence",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_at_most_five_biennial_steps[five]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_at_most_five_biennial_steps[four]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_at_most_five_biennial_steps[seven-bienni-pay-five]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -2530,7 +2546,8 @@
       "calculation": "src/italian_payroll_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadMetalmeccanicaCooperative::test_metalmeccanica_cooperative_additional_months"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_3_2.py::TestLoadMetalmeccanicaCooperative::test_metalmeccanica_cooperative_additional_months",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_thirteenth_is_one_month_of_the_global_pay"
       ],
       "remediation": "Recheck 13 monthly instalments; accrual fractions require separate verification."
     },
@@ -2600,7 +2617,9 @@
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day5-2-True-51.68]",
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day6-1-False-13.40]",
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day7-1-True-38.26]",
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_forfait_of_two_days_away[shares-2025]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_forfait_of_two_days_away[whole-2025]"
       ],
       "remediation": "Add the quotas of the next verbale."
     },
@@ -2625,7 +2644,9 @@
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day5-2-True-51.68]",
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day6-1-False-13.40]",
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day7-1-True-38.26]",
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_metalcoop_quotas.py::test_the_quotas_of_meals_and_lodging[day8-0-True-24.86]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_forfait_of_two_days_away[shares-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_metalcoop_pay_clauses_text.py::test_the_forfait_of_two_days_away[whole-2026]"
       ],
       "remediation": "Add the quotas of the next verbale."
     },

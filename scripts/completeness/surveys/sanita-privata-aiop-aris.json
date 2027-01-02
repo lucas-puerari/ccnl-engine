@@ -34,7 +34,7 @@
     {
       "id": "annual_leave",
       "variant": "donated_days",
-      "clause": "Art. 33",
+      "clause": "Art. 33, gratuitous transfer of accrued leave (return on p. 44)",
       "text": 0,
       "page": 43,
       "quote": "possono cedere, a titolo gratuito e su base volontaria, le ferie da loro maturate ai sensi del precedente art. 32",
@@ -45,7 +45,7 @@
     {
       "id": "annual_leave",
       "variant": "donation_receiver_max_30",
-      "clause": "Art. 33",
+      "clause": "Art. 33, annual recipient cap and proportional return of unused leave",
       "text": 0,
       "page": 44,
       "quote": "può presentare alla Struttura richiesta di accesso alle ferie solidali in misura massima di 30 giorni annui",
@@ -2124,7 +2124,7 @@
     {
       "id": "working_hours",
       "variant": "changing_time_uniform",
-      "clause": "Art. 18(10)",
+      "clause": "Art. 18(10), required on-site changing inside recognised working time",
       "text": 0,
       "page": 21,
       "quote": "l'orario di lavoro riconosciuto ricomprende 14 minuti complessivi destinati a tali attività",
@@ -2365,6 +2365,22 @@
     }
   ],
   "exclusions": [
+    {
+      "institute": "annual_leave_donation_administration",
+      "clause": "Art. 33, request and allocation procedure",
+      "text": 0,
+      "page": 44,
+      "quote": "La Struttura, ricevuta la richiesta, rende tempestivamente nota a tutto il personale l'esigenza, garantendo l'anonimato del richiedente.",
+      "reason": "Applications, medical proof, anonymous notices and apportionment are employer procedures, not pay calculations. Payroll reads approved balances and days; it does not allocate donations."
+    },
+    {
+      "institute": "working_hours_changing_time_local_procedure",
+      "clause": "Art. 18(10), local implementation",
+      "text": 0,
+      "page": 21,
+      "quote": "Le modalità di applicazione di quanto previsto al presente comma sono definite in sede di contrattazione di secondo livello.",
+      "reason": "Local scheduling of the already recognised time does not create a separate pay item."
+    },
     {
       "institute": "scope",
       "clause": "Art. 1",

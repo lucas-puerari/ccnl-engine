@@ -2878,7 +2878,7 @@
     "effective_from": "2022-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
-    "source_hash": "8ba548e071940180febd7ddc2cdc3bc184293f5e7d6b0c569e7bac7e29632133",
+    "source_hash": "1a7d9fa61e59f84e82a1b75fff17c12a695a0ca834e95096342d60b6bb25b4b9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3775,7 +3775,8 @@
           ],
           "up_to_months": 60,
           "days": 15,
-          "working_days": true
+          "working_days": true,
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -3794,7 +3795,8 @@
           ],
           "up_to_months": 120,
           "days": 20,
-          "working_days": true
+          "working_days": true,
+          "month_working_days": "21.625"
         },
         {
           "levels": [
@@ -3812,7 +3814,8 @@
             "resignation"
           ],
           "days": 30,
-          "working_days": true
+          "working_days": true,
+          "month_working_days": "21.625"
         },
         {
           "levels": [

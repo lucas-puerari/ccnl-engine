@@ -141,3 +141,35 @@ def test_when_the_firm_owes_nothing(
     result = run(7, episode, category=category)
 
     assert _firm(result) == Decimal(firm)
+
+
+_SINCE_SEPTEMBER = SicknessEpisode(
+    "l", date(2025, 9, 1), date(2026, 3, 13), hospital_stays=()
+)
+
+
+@pytest.mark.parametrize(
+    ("hired", "earlier", "firm"),
+    [
+        (date(2025, 1, 1), (), "997.48"),
+        (date(2025, 1, 1), (_WINTER,), "665.02"),
+        (date(2025, 1, 1), (_SINCE_SEPTEMBER,), "498.74"),
+        (date(2018, 1, 1), (_WINTER,), "1022.01"),
+        (date(2018, 1, 1), (_SINCE_SEPTEMBER,), "681.37"),
+    ],
+    ids=["young-first", "young-66th", "young-131st", "senior-66th", "senior-131st"],
+)
+def test_the_bands_in_working_days(
+    hired: date, earlier: tuple[SicknessEpisode, ...], firm: str
+) -> None:
+    """Art. 45 B: 65, 65, 85 working days to six years, 85, 65, 110 past them.
+
+    An impiegato, whom the firm alone pays, ill on 6-17 July 2026 (11 working
+    days) after no illness, after 68 working days or after 136.  Under six years
+    11 x 2,267.00 / 25 = 997.48, then x 0.6667 = 665.02 and x 0.5 = 498.74.  Past
+    six, two scatti: 11 x 2,322.76 / 25 = 1,022.01, then x 0.6667 = 681.37.
+    """
+    ill = SicknessEpisode("j", date(2026, 7, 6), date(2026, 7, 17), hospital_stays=())
+    month = run(7, ill, category=IMPIEGATO, hired=hired, earlier=earlier)
+
+    assert _firm(month) == Decimal(firm)

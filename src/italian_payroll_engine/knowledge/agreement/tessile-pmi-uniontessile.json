@@ -109,7 +109,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 12 ter: the EUR 110 June element from 2020 is paid to the workers in service in June, in twelfths of the payment year and proportional to part-time hours, in a firm without a company agreement implementing art. 12 C (EmployerProfile.second_level_premium false; the employer states true only for an agreement implementing art. 12 C). A company agreement of art. 12 C paying less than EUR 110 owes 'l'integrazione sino a concorrenza dei 110 euro lorde': a rare case of at most EUR 110 a year, the employer states the difference as a BonusEvent of June.",
+        "text": "Art. 12 ter: the EUR 110 June element from 2020 is paid to the workers in service in June, in twelfths of the payment year and proportional to part-time hours, in a firm without a company agreement implementing art. 12 C. The engine offsets only the gross amount due under that agreement for the worker (PeriodFacts.qualifying_second_level_paid), pays the difference down to zero and pays the full entitlement with a notice if the amount is not supplied.",
         "capability": "base_salary"
       },
       {
@@ -766,6 +766,8 @@
     "equalisation_elements": [
       {
         "code": "indennita_sostitutiva",
+        "second_level_difference": true,
+        "second_level_paid_fact": true,
         "yearly": "110",
         "paid_from_year": 2020,
         "paid_in_month": 6,
@@ -791,7 +793,7 @@
             "section": "Art. 12 ter - Indennità sostitutiva in caso di mancata applicazione di quanto previsto dalla lettera C) dell’art. 12",
             "quote": "Nelle aziende dove non è stata data applicazione a quanto previsto dalla lettera C) dell’art. 12, con decorrenza dall'anno 2020 verrà erogato a tutti i dipendenti, in forza nel mese di erogazione, un elemento retributivo di euro 110 lorde, con la retribuzione del mese di giugno di ogni singolo anno. L'importo del suddetto elemento, che è da intendersi omnicomprensivo di ogni incidenza su tutti gli istituti legali e contrattuali, compreso il TFR, sarà corrisposto interamente ai lavoratori in forza dal 1° gennaio al 31 dicembre di ogni anno e sarà proporzionalmente ridotto in dodicesimi, considerando come mese intero la frazione di mese superiore a 15 giorni, per periodi inferiori all'anno. Sarà altresì riproporzionato per i lavoratori a tempo parziale in base al minor orario contrattuale. Con la sottoscrizione di accordi aziendali e/o vigenti che danno attuazione a quanto previsto dalla lettera C) dell’art.12, l’erogazione del presente elemento economico viene a cessare. Nell’eventualità di accordi aziendali che prevedano erogazioni di importi inferiori, a quanto previsto al primo comma, dovrà essere corrisposta l'integrazione sino a concorrenza dei 110 euro lorde."
           },
-          "transformation": "EUR 110 from 2020 with June pay for workers in service in June, in twelfths of the year of payment with month fractions exceeding 15 days and part-time proportion; excludes individual pay deductions. EmployerProfile.second_level_premium and second_level_elements gate the payment. The lower company-payment top-up and distinction between implementing and other agreements remain a limitation.",
+          "transformation": "EUR 110 from 2020 with June pay for workers in service in June, in twelfths of the year of payment with month fractions exceeding 15 days and part-time proportion; excludes individual pay deductions. Only the worker’s qualifying company pay implementing art. 12 C (PeriodFacts.qualifying_second_level_paid) offsets it. Unstated pay retains the gross entitlement with a notice.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -9236,7 +9238,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
-    "source_hash": "01bc59784abece618405302dce36ae81d7fddb7af07e496fa59c474276c45d36"
+    "source_hash": "7af5bb606a042ba2befbc8356cd88aea25e4d044a823f33f6124d8b032350477"
   },
   "work_rules": {
     "sunday_holidays": {

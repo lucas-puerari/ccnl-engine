@@ -46,15 +46,46 @@ def equalisation_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         which is asked first.
     """
     request = ctx.request
-    if request.employer.second_level_premium is None:
-        return (None, None, None, None)
     due = owed_elements(request, ctx.contract.ccnl, ctx.run_kind)
     owed = [e for e in due if served(e, request, ctx.run_kind)]
+    notices = _qualifying_pay_notice(owed, ctx)
+    if request.employer.second_level_premium is None:
+        return (None, None, None, None, *notices)
     return (
         _service(due, ctx),
         _pay_above(owed, ctx),
         _unpaid_days(owed, ctx),
         _option(owed, ctx),
+        *notices,
+    )
+
+
+def _qualifying_pay_notice(
+    owed: list[EqualisationElement], ctx: RunContext
+) -> tuple[CalculationIssue, ...]:
+    """Explain when the gross guarantee is paid without a known offset.
+
+    Returns:
+        A non-blocking notice for an entitled worker whose qualifying pay is unstated.
+    """
+    if ctx.request.qualifying_second_level_paid is not None:
+        return ()
+    if not any(element.second_level_paid_fact for element in owed):
+        return ()
+    return (
+        CalculationIssue(
+            code="equalisation_qualifying_pay_unstated",
+            capability="base_salary",
+            message=(
+                "The guarantee is paid without an offset. State the amount under "
+                "the implementing company agreement in "
+                "PeriodFacts.qualifying_second_level_paid; "
+                "state zero if none applies."
+            ),
+            fact="qualifying_second_level_paid",
+            status=CalculationStatus.PROVISIONAL,
+            blocks=False,
+        ),
     )
 
 

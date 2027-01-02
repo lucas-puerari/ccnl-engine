@@ -115,3 +115,25 @@ def test_only_whole_unmodified_weeks_can_price_scheduled_hours(
     """Calendar weeks cannot be combined with conflicting length or pay rules."""
     with pytest.raises(ValidationError, match="whole calendar weeks"):
         NoticeBand.model_validate({**_BAND.model_dump(), **fields})
+
+
+@pytest.mark.parametrize(("ended", "missing"), [(31, 7), (1, 6), (7, 0)])
+def test_a_conventional_40_hour_week_does_not_need_a_shift_pattern(
+    ended: int, missing: int
+) -> None:
+    """The nominal quota uses the full-time divisor, not the worker's 87."""
+    band = NoticeBand(levels=("1",), causes=(_D,), days=7, indemnity_hours=Decimal(40))
+    period = NoticePeriod(date(2026, 4, 1), date(2026, 4, 7), band)
+    terms = replace(
+        _TERMS,
+        work_pattern=None,
+        month_hours=Decimal(87),
+        full_time_month_hours=Decimal(174),
+        holidays=load_national_holidays(),
+    )
+    day = date(2026, 3, 31) if ended == 31 else date(2026, 4, ended)
+    assert pay_basis(period, terms, day) == (
+        Decimal(40) / 174,
+        Decimal(missing),
+        Decimal(7),
+    )

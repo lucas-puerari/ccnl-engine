@@ -98,3 +98,26 @@ def test_a_rest_moved_without_the_notice_is_a_holiday_worked() -> None:
 
     assert paid(month, "_evt0") == Decimal("51.82")
     assert paid(month, "_evt0_hours") == Decimal("103.63")
+
+
+@pytest.mark.parametrize(
+    ("day", "before", "hours", "amount"),
+    [
+        (date(2026, 4, 14), "37.5", "3", "41.45"),
+        (date(2026, 5, 12), "37.5", "3", "42.75"),
+        (date(2026, 5, 12), "46", "4", "62.18"),
+    ],
+    ids=["to-38.5-in-april", "from-37.5-in-may", "past-48"],
+)
+def test_the_weekly_tiers_of_the_overtime(
+    day: date, before: str, hours: str, amount: str
+) -> None:
+    """Art. 17 (renewal of 23 February 2026; text of 2009, p. 166), 12.9543 an hour.
+
+    To 30 April no premium up to 38.5 hours and 10% to 48: 12.9543 x (1 + 2 x
+    1.10) = 41.45.  From 1 May 10% from 37.5: 12.9543 x 3.30 = 42.75.  Past 48,
+    30%: 12.9543 x (2 x 1.10 + 2 x 1.30) = 62.18.
+    """
+    event = OvertimeEvent(day, Decimal(hours), weekly_hours_before=Decimal(before))
+
+    assert paid(run(day.month, event), "_evt0") == Decimal(amount)

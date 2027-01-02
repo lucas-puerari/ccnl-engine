@@ -50,6 +50,7 @@ class TravelTerms:
             pays a number of days a month.
         superminimi: Monthly individual elements paid in the extra months.
         level_code: Level code selecting a diaria distinct from its category.
+        rota: Contractual rota selecting the mission duration threshold.
     """
 
     rules: CcnlTravelAllowance | None
@@ -66,6 +67,7 @@ class TravelTerms:
     events: tuple[TravelAllowanceEvent, ...] = ()
     superminimi: Decimal = _ZERO
     level_code: str | None = None
+    rota: str | None = None
 
     def monthly(
         self,

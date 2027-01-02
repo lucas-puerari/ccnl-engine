@@ -3908,7 +3908,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
-    "source_hash": "c0f61a941121ad94020a03467d48c6103bc5bc974a3ceb455e72b289b9237e91",
+    "source_hash": "8d526c8a88a2277499e786781204d762436b67bcb0b85a351966b858761948bb",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -5523,7 +5523,8 @@
       "daily_share": {
         "rate": "0.3",
         "base": "pay",
-        "divisor": "21.66666666666666666666666667"
+        "divisor": "21.66666666666666666666666667",
+        "discount_before_rounding": true
       },
       "provenance": {
         "status": "verified",

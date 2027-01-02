@@ -671,7 +671,8 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day"
+        "tests/integration/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_ten_hours_of_overtime[weekday]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -688,7 +689,8 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day"
+        "tests/integration/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_overtime_and_the_sixth_day",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_ten_hours_of_overtime[sixth-day]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -873,7 +875,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/absence/insured/parental/test_handlers.py::test_lapidei_starts_in_july_and_excludes_enhanced_months",
-        "tests/integration/italian_payroll_engine/absence/insured/parental/test_handlers.py::test_lapidei_tops_up_to_the_whole_from_2027[whole]"
+        "tests/integration/italian_payroll_engine/absence/insured/parental/test_handlers.py::test_lapidei_tops_up_to_the_whole_from_2027[whole]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_ten_days_of_parental_leave"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -890,6 +893,7 @@
       "calculation": "src/italian_payroll_engine: parental_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_parental_leave_by_the_hour",
         "tests/unit/italian_payroll_engine/absence/insured/parental/hourly/test_handlers.py::test_half_day_remaining_under_collective_cap"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
@@ -1471,6 +1475,15 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_impiegato[1-high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_impiegato[1-low]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_impiegato[1-mid]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_impiegato[4-high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_impiegato[4-low]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_impiegato[4-mid]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_impiegato[7-high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_impiegato[7-low]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_impiegato[7-mid]",
         "tests/unit/italian_payroll_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[6-impiegato-roles4-resignation-30-expected4]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
@@ -1503,6 +1516,13 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_intermedio[3-high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_intermedio[3-low]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_intermedio[3-mid]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_intermedio[5-high]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_intermedio[5-low]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_intermedio[5-mid]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_notice_of_an_intermedio_who_resigns",
         "tests/unit/italian_payroll_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[3-operaio-roles1-dismissal-80-expected1]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
@@ -1513,16 +1533,18 @@
       "variant": "operai_seven_days",
       "source": {
         "document_id": "ccnl-materiali-2025-09-09",
-        "section": "Art. 69"
+        "section": "Art. 69 a), p. 169"
       },
       "discriminant": "operai_seven_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.notice.bands",
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_operaio_notice_is_one_forty_hour_week[dismissal]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_operaio_notice_is_one_forty_hour_week[resignation]",
         "tests/unit/italian_payroll_engine/termination/notice/test_materiali_confapi.py::test_the_band_by_category_role_and_cause[5-operaio-roles0-dismissal-130-expected0]"
       ],
-      "remediation": "Recheck the linked test and clause at next renewal."
+      "remediation": "Recheck the 40-hour week and the ratei included in the hourly quota at renewal."
     },
     {
       "id": "termination_notice_quadri",
@@ -1734,7 +1756,9 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours"
+        "tests/integration/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_mission_allowance[24-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_the_mission_allowance[past-24-hours]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },
@@ -1744,16 +1768,17 @@
       "variant": "hours",
       "source": {
         "document_id": "ccnl-materiali-2025-09-09",
-        "section": "Art. 36"
+        "section": "Art. 36, p. 116"
       },
       "discriminant": "hours",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance.travel_hours_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.travel_allowance",
       "calculation": "src/italian_payroll_engine: travel_pay",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_materiali_confapi_clauses_text.py::test_travel_hours_include_edr_and_are_capped_per_day",
         "tests/integration/italian_payroll_engine/working_time/test_lapidei_confapi_work_rules.py::test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours"
       ],
-      "remediation": "Recheck the linked test and clause at next renewal."
+      "remediation": "Recheck the daily cap and included pay elements at renewal."
     },
     {
       "id": "union_contributions_opt_in_one_percent",

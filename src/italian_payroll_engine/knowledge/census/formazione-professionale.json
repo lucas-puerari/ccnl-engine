@@ -60,6 +60,9 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_formazione_leave_text.py::test_the_ferie_of_a_month[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_formazione_leave_text.py::test_the_ferie_of_a_month[sixteen-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_formazione_leave_text.py::test_the_ferie_of_a_month[whole-month]",
         "tests/unit/italian_payroll_engine/leave/test_formazione_ferie.py::test_the_ferie_are_36_days_of_a_six_day_week"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 42 c.1-3 on revision."
@@ -77,6 +80,7 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_formazione_leave_text.py::test_the_ferie_of_a_month[whole-month]",
         "tests/unit/italian_payroll_engine/leave/test_formazione_ferie.py::test_the_ferie_are_36_days_of_a_six_day_week"
       ],
       "remediation": "Art. 42 c.4 plus c.3: bundle combines 32+4=36 days. Recheck signed accrual rule."
@@ -124,6 +128,9 @@
       "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_dual_share_of_the_tabellare[first-month-11]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_dual_share_of_the_tabellare[first-year-one]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_dual_share_of_the_tabellare[first-year-two]",
         "tests/unit/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_first_level[formazione-professionale-V-None-0-V-0.50]"
       ],
       "remediation": "Recheck the linked test and bundle values against Allegato 13 a.4 on revision."
@@ -269,6 +276,9 @@
       "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_dual_share_of_the_tabellare[third-entry]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_dual_share_of_the_tabellare[third-prior-above]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_dual_share_of_the_tabellare[third-prior-below]",
         "tests/unit/italian_payroll_engine/apprenticeship/dual/test_entry_floor.py::test_the_entry_rate_is_at_least_the_last_professionalising_one[prior0-rate0]"
       ],
       "remediation": "Recheck the linked test and bundle values against Allegato 13 b.3 on revision."
@@ -301,6 +311,8 @@
       "calculation": "src/italian_payroll_engine: apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_dual_share_of_the_tabellare[third-year-four]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_dual_share_of_the_tabellare[third-year-three]",
         "tests/unit/italian_payroll_engine/apprenticeship/dual/test_rules_ccnl_tracks.py::test_third_level[formazione-professionale-V-40-None-0-1]"
       ],
       "remediation": "Recheck the linked test and bundle values against Allegato 13 b.3 on revision."
@@ -1399,6 +1411,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_formazione_notice_text.py::test_a_dismissal_takes_three_months_at_any_level",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[formazione-professionale-I-1-dismissal-3]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 56 c.2 on revision."
@@ -1431,6 +1444,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_formazione_notice_text.py::test_the_notice_of_a_resignation[IV-2-4279.51]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[formazione-professionale-IV-1-resignation-2]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 56 c.2 on revision."
@@ -1448,6 +1462,8 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_formazione_notice_text.py::test_the_notice_of_a_resignation[IX-3-10474.07]",
+        "tests/knowledge/italian_payroll_engine/termination/test_formazione_notice_text.py::test_the_notice_of_a_resignation[V-3-6687.30]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[formazione-professionale-V-1-resignation-3]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 56 c.2 on revision."

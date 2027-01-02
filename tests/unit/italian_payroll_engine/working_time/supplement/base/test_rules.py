@@ -175,6 +175,31 @@ def test_a_bands_exclusion_overrides_the_contract_hourly_base() -> None:
     assert base.monthly == Decimal(1600)
 
 
+@pytest.mark.parametrize(
+    ("code", "monthly", "state"),
+    [
+        ("superminimo_ex_categoria", 1804, "included"),
+        ("other_superminimo", 1640, "not_included"),
+    ],
+)
+def test_only_the_individual_code_named_by_the_band_enters_the_base(
+    code: str, monthly: int, state: str
+) -> None:
+    """The named element adds exactly 1 per hour on the divisor of 164."""
+    ccnl = "scuole-private-agidae"
+    terms = _terms_with_allowance(ccnl, 1640, code, 164, individual=True)
+    event = NightShiftEvent(_DAY, hours=Decimal(8))
+
+    base = band_base(event, "field", "night_work", _band(ccnl, "U_NIGHT_0"), terms)
+
+    assert base is not None
+    assert (base.monthly, base.rate, base.individual) == (
+        Decimal(monthly),
+        Decimal(monthly) / 164,
+        state,
+    )
+
+
 @pytest.mark.parametrize(("actual", "monthly"), [(False, 1680), (True, 1848)])
 def test_only_the_actual_pay_band_counts_the_superminimo(
     *, actual: bool, monthly: int

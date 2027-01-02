@@ -15,16 +15,22 @@ Testo ufficiale of April 2026, PDF pages.
   taken "pagate con la maggiorazione prevista per le ore di straordinario".
 
 Level 3, 1,750.37 a month: an hour 10.29629.
+
+A programme of 2025 from January, 18 twelfths of an hour not taken, is paid in
+June 2026: 1.5 x 10.29629 x 1.15 = 17.76.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import Any
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     FlexibilityWeekEvent,
@@ -33,6 +39,7 @@ from italian_payroll_engine.events import (
     ShiftWorkEvent,
 )
 from italian_payroll_engine.inputs import IndividualElement, WeeklyHours
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.working_time.inputs import ShiftKind
 from tests.knowledge.italian_payroll_engine.employment.builders import (
@@ -126,3 +133,24 @@ def test_a_flexible_week_gives_a_permit(worked: str, permit: str) -> None:
 
     assert result.period_gross == Decimal("1750.37")
     assert bank == Decimal(permit)
+
+
+@pytest.mark.parametrize(
+    ("month", "gross"), [(5, "1750.37"), (6, "1768.13")], ids=["may", "june"]
+)
+def test_the_hours_not_taken_are_paid_by_the_sixth_month(
+    month: int, gross: str
+) -> None:
+    """Art. 92: nothing in May, 17.76 more with the June pay."""
+    owed = LeaveBalance(LeaveBucket.FLESSIBILITA, 2025, Decimal(18), Decimal(0))
+    zero = PeriodState.zero()
+    opening = replace(zero, accrual=replace(zero.accrual, leave=LeaveAccount((owed,))))
+    employer = EmployerProfile(
+        headcount=Headcount(10),
+        flexibility_programme_month=1,
+        permit_carryover=True,
+    )
+
+    result = _run(month=month, opening=opening, employer=employer)
+
+    assert result.period_gross == Decimal(gross)

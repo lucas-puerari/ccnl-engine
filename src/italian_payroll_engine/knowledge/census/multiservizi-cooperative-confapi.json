@@ -248,7 +248,9 @@
       "calculation": "src/italian_payroll_engine: compensation.presence",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_multiservizi_hardship.py::test_a_run_pays_the_hardship_days[cooperative]"
+        "tests/integration/italian_payroll_engine/compensation/test_multiservizi_hardship.py::test_a_run_pays_the_hardship_days[cooperative]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_multiservizi_hardship_text.py::test_one_day_of_difficult_work[difficult-work]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_multiservizi_hardship_text.py::test_one_day_of_difficult_work[ordinary-work]"
       ],
       "remediation": "Recheck the linked tests against articolo 24 at the next renewal. The caller states the role lavoro_disagiato and the days."
     },

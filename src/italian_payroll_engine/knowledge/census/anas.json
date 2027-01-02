@@ -469,7 +469,8 @@
       "calculation": "italian_payroll_engine:hourly_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_4_2.py::TestLoadAnas::test_t511_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_4_2.py::TestLoadAnas::test_t511_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/working_time/test_anas_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },

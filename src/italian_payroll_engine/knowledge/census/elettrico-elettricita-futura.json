@@ -3128,7 +3128,9 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_a_worker_with_the_old_age_pension_requirements_gets_eight_days[elettrico-elettricita-futura-B1-roles3-notice_indemnity_due-2026-07-15]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_a_worker_with_the_old_age_pension_requirements_gets_eight_days[elettrico-elettricita-futura-B1-roles3-notice_indemnity_due-2026-07-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_elettrico_notice_text.py::test_the_days_of_a_worker_who_can_retire[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_elettrico_notice_text.py::test_the_days_of_a_worker_who_can_retire[resignation]"
       ],
       "remediation": "Recheck eight-day pension notice against Art. 26 on renewal."
     },

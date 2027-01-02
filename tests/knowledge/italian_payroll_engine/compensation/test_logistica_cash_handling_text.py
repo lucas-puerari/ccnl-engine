@@ -156,6 +156,7 @@ def test_only_section_two_pays_it_in_the_extra_months(
     assert second.period_gross == month + _FOUR[ccnl]
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
 @pytest.mark.parametrize(
     ("level", "roles", "expected"),
     [

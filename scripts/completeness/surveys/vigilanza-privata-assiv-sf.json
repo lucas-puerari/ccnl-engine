@@ -64,7 +64,7 @@
     {
       "id": "annual_leave",
       "variant": "termination_accrual",
-      "clause": "General art. 87",
+      "clause": "Parte generale, art. 87",
       "text": 2,
       "page": 61,
       "quote": "In caso di risoluzione del rapporto di lavoro, spetteranno al lavoratore tanti dodicesimi del periodo di ferie quanti sono i mesi di effettivo servizio prestato per l’anno di competenza.",
@@ -460,7 +460,7 @@
     {
       "id": "sickness",
       "variant": "comporto_multiple_240_days",
-      "clause": "General art. 125; SF art. 30",
+      "clause": "Parte generale, art. 125; SF art. 30",
       "text": 2,
       "page": 83,
       "quote": "fino a 240 ( duecentoquaranta) giorni",
@@ -471,7 +471,7 @@
     {
       "id": "sickness",
       "variant": "paid_180_days",
-      "clause": "General art. 124; SF art. 30",
+      "clause": "Parte generale, art. 124; SF art. 30",
       "text": 2,
       "page": 83,
       "quote": "ha diritto alla normale retribuzione netta mensile di cui all’art. 105 per un periodo massimo di 180 giorni",
@@ -482,7 +482,7 @@
     {
       "id": "sickness",
       "variant": "same_illness_300_days",
-      "clause": "General art. 125; SF art. 30",
+      "clause": "Parte generale, art. 125; SF art. 30",
       "text": 2,
       "page": 84,
       "quote": "fino a 300 (trecento) giorni di malattia",

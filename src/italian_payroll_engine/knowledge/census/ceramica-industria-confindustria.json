@@ -369,7 +369,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-industria-confindustria-C1]",
-        "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-industria-confindustria-F]"
+        "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-industria-confindustria-F]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ceramica_holiday_bonus_text.py::test_july_pays_twelve_percent_of_minimo_and_ipo[C1-full]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ceramica_holiday_bonus_text.py::test_july_pays_twelve_percent_of_minimo_and_ipo[C1-half]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ceramica_holiday_bonus_text.py::test_july_pays_twelve_percent_of_minimo_and_ipo[F-full]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ceramica_holiday_bonus_text.py::test_july_pays_twelve_percent_of_minimo_and_ipo[F-half]"
       ],
       "remediation": "Recheck July 12% of minimo + IPO against Art. 44 and bundle parameters.holiday_bonus when renewed; sickness accrual requires independent test."
     },

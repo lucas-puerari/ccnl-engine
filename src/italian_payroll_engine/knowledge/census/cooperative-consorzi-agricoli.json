@@ -90,6 +90,9 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[impiegato-first]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[impiegato-second]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[impiegato-third]",
         "tests/unit/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[4-impiegato-levels0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
@@ -107,6 +110,10 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[operaio-first]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[operaio-second]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[sixth-first]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[sixth-second]",
         "tests/unit/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[6-operaio-levels5]"
       ],
       "remediation": "Check Art. 24 permanent_operai_and_level_6 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
@@ -124,6 +131,8 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[seasonal-impiegato-arrived]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[seasonal-impiegato-below]",
         "tests/unit/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[4-impiegato-levels3]"
       ],
       "remediation": "Check Art. 24 seasonal_impiegati against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
@@ -141,6 +150,8 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[seasonal-operaio-arrived]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_level_paid_to_an_apprentice[seasonal-operaio-below]",
         "tests/unit/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[5-operaio-levels0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
@@ -173,6 +184,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_eight_minimi_of_each_tranche[2025-05]",
         "tests/unit/italian_payroll_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
       ],
       "remediation": "Check All. n. 1 eight_levels_2024_2025 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
@@ -190,6 +202,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_eight_minimi_of_each_tranche[2026-05]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_eight_minimi_of_each_tranche[2027-02]",
         "tests/unit/italian_payroll_engine/compensation/test_cooperative_agricole_minimi.py::test_each_tranche_of_the_table[1-amounts0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
@@ -537,7 +551,9 @@
       "calculation": "fixed_term_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_fixed_term_operaio[constant-overtime]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_fixed_term_operaio[ordinary-hours]"
       ],
       "remediation": "Check Art. 60 terzo_elemento_agricoli_30_44 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -569,7 +585,8 @@
       "calculation": "function_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_4_2.py::TestLoadCooperativeConsorziAgricoli::test_a016_level_1_has_ind_funzione"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_4_2.py::TestLoadCooperativeConsorziAgricoli::test_a016_level_1_has_ind_funzione",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_function_allowance_of_a_first_level_quadro"
       ],
       "remediation": "Amount-specific collected test confirms the €230 bundle value; add a payroll test for quadro eligibility, 14 months and TFR treatment."
     },
@@ -1204,6 +1221,12 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[impiegato-1-33.05]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[impiegato-2-29.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[impiegato-3-26.86]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[impiegato-4-24.79]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[impiegato-6-23.76]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[impiegato-7-22.21]",
         "tests/unit/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[impiegato-3-26.86]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
@@ -1236,6 +1259,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_last_biennium[impiegato-12]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_last_biennium[impiegato-13]",
         "tests/unit/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[impiegato-12]"
       ],
       "remediation": "Check Art. 49 impiegati_twelve_biennia against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
@@ -1253,6 +1278,11 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[operaio-3-12.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[operaio-4-11.93]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[operaio-5-11.39]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[operaio-6-10.85]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_one_biennium_of_each_level[operaio-7-9.44]",
         "tests/unit/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_each_category_has_its_own_amount[operaio-3-12.20]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
@@ -1270,6 +1300,8 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_last_biennium[operaio-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_last_biennium[operaio-6]",
         "tests/unit/italian_payroll_engine/seniority/test_coop_agri_categories.py::test_operai_stop_at_five_increments[operaio-5]"
       ],
       "remediation": "Check Art. 61 operai_five_biennia against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
@@ -1858,7 +1890,8 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento"
+        "tests/integration/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento",
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_fixed_term_operaio[ordinary-hours]"
       ],
       "remediation": "The collected test checks 8.63% of the minimum and excludes terzo elemento; separate tests of overtime/integrativo are collected in the same suite."
     },
@@ -1875,6 +1908,7 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_coop_agricole_pay_text.py::test_the_fixed_term_operaio[constant-overtime]",
         "tests/unit/italian_payroll_engine/compensation/fixed_term/test_rules.py::test_a_cooperative_otd_accrues_the_tfr_on_continuous_overtime"
       ],
       "remediation": "Check Art. 66 otd_continuous_overtime against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."

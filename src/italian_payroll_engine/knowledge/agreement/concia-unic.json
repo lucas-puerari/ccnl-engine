@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "47080fc1372d2b7c7c2911802b8f76c337f3eba284a1247b9f22bfd055baa1a1",
+    "source_hash": "7a02b7dc56c1e4d4181f5821d1c6c061dee8b5ae6786a7c20e5863cb573ba666",
     "source_type": "contracting_party"
   },
   "meta": {
@@ -4276,6 +4276,7 @@
         "06-02",
         "01-01",
         "01-06",
+        "easter",
         "easter_monday",
         "08-15",
         "11-01",
@@ -4300,10 +4301,10 @@
             "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
           },
           "page": "60, 67-69",
-          "section": "Art. 38 - Riposo settimanale e giorni festivi; Art. 46; Art. 50",
+          "section": "Arts. 38 and 39 - Riposo settimanale, giorni festivi e Pasqua; Arts. 46 and 50",
           "quote": "Qualora una delle festività di cui alle lettere b) e c) cadesse di domenica, è dovuta al lavoratore una giornata di retribuzione calcolata secondo le norme di cui all'art. 50. [...] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal 1° comma dell'art. 46."
         },
-        "transformation": "The festività of letters b) (25 April, 1 May, 2 June) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the Santo Patrono, Easter Monday) of art. 38 on a Sunday: the paga mensile of art. 46 c. 1 (minimo, IPO, EDR, scatti, ERI, ILP, merit and other excesses) over 25 (art. 50); the quadri function allowance (IND_FUNZIONE, art. 46 lett. g) is an additional element and is left out. The patron saint day of the plant (letter c) point 8) is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. The 2024 renewal does not change arts. 38, 46 and 50.",
+        "transformation": "The festività of letters b) (25 April, 1 May, 2 June) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the Santo Patrono, Easter Monday) of art. 38 on a Sunday: the paga mensile of art. 46 c. 1 (minimo, IPO, EDR, scatti, ERI, ILP, merit and other excesses) over 25 (art. 50); the quadri function allowance (IND_FUNZIONE, art. 46 lett. g) is an additional element and is left out. The patron saint day of the plant (letter c) point 8) is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. Art. 39 also pays a daily quota of 1/25 at Easter: 'l’importo di una quota giornaliera della retribuzione globale di fatto pari a 1/25.' The 2024 renewal does not change these articles.",
         "note": "4 October, a holiday from 2026 (L. 151/2025), is not in the 2021 list: its Sunday stays open. A Sunday worker with a compensatory rest day is paid too; nothing is due when the holiday falls on the compensatory rest day: not told apart. 4 November is not paid: art. 41 grants 4 rest days 'in sostituzione di quanto previsto dall'accordo interconfederale 26 gennaio 1977 per le 7 ex-festività', 4 November among them.",
         "extraction": {
           "method": "ai",

@@ -56,6 +56,10 @@ class PeriodFacts:
     """Facts that hold in one payroll run.
 
     Attributes:
+        qualifying_second_level_paid: Gross amount for this worker under the
+            company agreement implementing the clause of an annual guarantee
+            (Uniontessile art. 12 C for art. 12 ter), for its reference period.
+            State zero if no such treatment applies; ``None`` leaves it unstated.
         contributable_hours: Hours worked and paid in the run that are
             subject to INPS contributions.  Required for domestic CCNLs.
         ordinary_hours_worked: Ordinary hours actually worked in the month,
@@ -249,6 +253,7 @@ class PeriodFacts:
     meal_voucher_count: int | None = None
     meal_voucher_cost: Decimal | None = None
     standard_meal_cost: Decimal | None = None
+    qualifying_second_level_paid: Decimal | None = None
     project_paid_ytd: Decimal | None = None
     annual_cap_salary: Decimal | None = None
     foreign_service: bool = False
@@ -303,6 +308,7 @@ class PeriodFacts:
             "foreign_iis_monthly",
             "meal_voucher_cost",
             "standard_meal_cost",
+            "qualifying_second_level_paid",
             "project_paid_ytd",
             "annual_cap_salary",
         ):

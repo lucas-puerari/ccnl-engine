@@ -699,7 +699,7 @@
       "clause": "Art. 47",
       "text": 0,
       "page": 73,
-      "quote": "indennità pari al 30 50% della retribuzione giornaliera, a-titole-ditimborse-spesenondocumentabili.",
+      "quote": "della retribuzione giornaliera",
       "requirement_ids": [
         "travel_allowance_day_trip"
       ]
@@ -721,7 +721,7 @@
       "clause": "Art. 47",
       "text": 0,
       "page": 73,
-      "quote": "indennità di cui sopra, dopo il primo mese, verrà corrisposta nella misura del 20 35% e, dopo il",
+      "quote": "indennità di cui sopra, dopo il primo mese, verrà corrisposta nella misura del",
       "requirement_ids": [
         "travel_allowance_long_mission"
       ]

@@ -225,7 +225,8 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/period/services/test_level_validity.py::test_last_valid_month"
+        "tests/integration/italian_payroll_engine/period/services/test_level_validity.py::test_last_valid_month",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_sf_clauses_text.py::test_level_f_before_july_2026"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },
@@ -377,7 +378,8 @@
       "calculation": "src/italian_payroll_engine: contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/fund/test_federdat_funds.py::test_paid_funds_charge_their_shares"
+        "tests/integration/italian_payroll_engine/fund/test_federdat_funds.py::test_paid_funds_charge_their_shares",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_sf_clauses_text.py::test_the_contributions_to_ebilav"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },
@@ -411,7 +413,8 @@
       "calculation": "src/italian_payroll_engine: contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/fund/test_federdat_funds.py::test_paid_funds_charge_their_shares"
+        "tests/integration/italian_payroll_engine/fund/test_federdat_funds.py::test_paid_funds_charge_their_shares",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_sf_clauses_text.py::test_the_contribution_to_the_health_fund"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },
@@ -625,7 +628,8 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_sunday_night_and_sixth_day_hours[saturday_sixth_day-5.93]"
+        "tests/integration/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_sunday_night_and_sixth_day_hours[saturday_sixth_day-5.93]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_sf_clauses_text.py::test_six_hours_with_a_premium[sixth-day]"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },
@@ -1002,6 +1006,8 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_sf_clauses_text.py::test_six_hours_with_a_premium[holiday]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_sf_clauses_text.py::test_six_hours_with_a_premium[sunday]",
         "tests/unit/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_ordinary_sunday_and_holiday_premiums"
       ],
       "remediation": "Recheck the linked test when the text changes."
@@ -1019,7 +1025,9 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_sunday_night_and_sixth_day_hours[night_sunday-29.63]"
+        "tests/integration/italian_payroll_engine/working_time/test_federdat_sf_premiums.py::test_sunday_night_and_sixth_day_hours[night_sunday-29.63]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_sf_clauses_text.py::test_six_hours_with_a_premium[holiday-night]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_sf_clauses_text.py::test_six_hours_with_a_premium[sunday-night]"
       ],
       "remediation": "Recheck the linked test when the text changes."
     },

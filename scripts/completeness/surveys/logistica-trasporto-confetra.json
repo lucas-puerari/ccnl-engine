@@ -865,10 +865,10 @@
     {
       "id": "sunday_holiday",
       "variant": "compensatory_sunday",
-      "clause": "Art. 12",
+      "clause": "Art. 12 c. 4",
       "text": 0,
       "page": 38,
-      "quote": "a) diurno: maggiorazione 20%",
+      "quote": "a) diurno: maggiorazione 20%\nb) notturno: maggiorazione 50%",
       "requirement_ids": [
         "sunday_holiday_compensatory_sunday"
       ]

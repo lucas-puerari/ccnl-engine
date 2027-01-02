@@ -214,7 +214,8 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[A-day1-2400.50-414.61]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[A-day1-2400.50-414.61]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ceramica_sanitaria_tables_text.py::test_the_minimo_of_june_2027[A]"
       ],
       "remediation": "None; the quoted pay-table cell is asserted by the collected CCNL-specific case."
     },
@@ -475,7 +476,8 @@
       "calculation": "src/italian_payroll_engine: fixed_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[D1-day3-1732.44-310.06]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadCeramicaSanitariaStoviglieriaConfindustria::test_ceramica_sanitaria_minimum_and_ipo[D1-day3-1732.44-310.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ceramica_sanitaria_tables_text.py::test_the_ipo_of_july_2026[A]"
       ],
       "remediation": "None; the quoted pay-table cell is asserted by the collected CCNL-specific case."
     },
@@ -570,7 +572,8 @@
       "calculation": "src/italian_payroll_engine: holiday_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-sanitaria-stoviglieria-confindustria-A]"
+        "tests/integration/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_july_pays_twelve_percent_of_minimo_and_ipo[ceramica-sanitaria-stoviglieria-confindustria-A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ceramica_sanitaria_tables_text.py::test_the_gratifica_feriale_of_july[A-327.81]"
       ],
       "remediation": "Recheck the linked test against Art. 44 on renewal"
     },

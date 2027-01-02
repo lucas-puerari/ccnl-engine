@@ -4,9 +4,9 @@
 non per motivi disciplinari, ha diritto a tanti dodicesimi del premio stesso
 quanti sono i mesi interi di servizio prestato dall'epoca della maturazione
 del precedente premio.'  Level 7 impiegato hired 15 April 2000, dismissed 14
-October 2026: five whole months since the April award.  The monthly pay is
-minimo 2,175.96, contingenza 535.12 and EDR 10.33, 2,721.41: x 5 / 12 =
-1,133.92.
+October 2026: six whole months including the last day. The monthly pay is
+minimo 2,175.96, contingenza 535.12 and EDR 10.33, 2,721.41: x 6 / 12 =
+1,360.71.
 """
 
 from __future__ import annotations
@@ -66,13 +66,13 @@ def _run(*, disciplinary: bool) -> PeriodResult:
 
 @pytest.mark.parametrize(
     ("disciplinary", "awards"),
-    [(False, [Decimal("1133.92")]), (True, [])],
+    [(False, [Decimal("1360.71")]), (True, [])],
     ids=["dismissal", "disciplinary"],
 )
 def test_a_dismissal_pays_the_whole_months_since_the_award(
     disciplinary: bool, awards: list[Decimal]
 ) -> None:
-    """Five twelfths of 2,721.41; nothing on a disciplinary dismissal."""
+    """Six twelfths of 2,721.41; nothing on a disciplinary dismissal."""
     result = _run(disciplinary=disciplinary)
 
     assert [

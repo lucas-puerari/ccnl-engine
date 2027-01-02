@@ -8,6 +8,10 @@ Art. 155(3), 2018 text 47f71f5f3f9e p. 138: "il compenso orario
 omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore"
 (scan, OCR corrected). Renewal table p. 44 gives 4 15.58; 5 14.85;
 6s 14.20; 6 14.03; 7 13.13 EUR per hour (scan, OCR corrected).
+
+Art. 155 c. 1: the territorial agreements add their elements to the national
+rate.  Level 4 in May 2026, six hours of one service and 1.00 of territorial
+element: 6 x (15.58 + 1.00) = 99.48.
 """
 
 from datetime import date
@@ -15,7 +19,18 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import ContributableHours, FixedTerm, NoPensionFund
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _C = load_ccnl("turismo-federalberghi")
 
@@ -61,3 +76,32 @@ def test_extra_hourly_rates_follow_2026_table() -> None:
         "6": Decimal("14.03"),
         "7": Decimal("13.13"),
     }
+
+
+@pytest.mark.census("turismo-federalberghi")
+def test_a_territorial_element_adds_to_the_extra_rate() -> None:
+    """99.48 for the six hours of level 4."""
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 5),
+            payment_date=date(2026, 5, 27),
+            employment=Employment(
+                ccnl_id="turismo-federalberghi",
+                level_code="4",
+                contract_type=FixedTerm(),
+                seniority=new_hire(2026),
+                pension_fund=NoPensionFund(),
+                roles=frozenset({"extra"}),
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(
+                ordinary_hours_worked=ContributableHours(
+                    Decimal(6), services=(Decimal(6),)
+                ),
+                hourly_pay_elements=Decimal("1.00"),
+            ),
+        )
+    )
+
+    base = [i.amount for i in result.pay_items if i.kind == "base_salary_earning"]
+    assert base == [Decimal("99.48")]

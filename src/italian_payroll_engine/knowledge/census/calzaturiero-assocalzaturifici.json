@@ -674,7 +674,8 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night]"
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_premium_of_the_hours_at_level_4[night]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -691,7 +692,8 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_shift]"
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_shift]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_premium_of_the_hours_at_level_4[night-shift]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -701,7 +703,7 @@
       "variant": "six_by_six_38_percent",
       "source": {
         "document_id": "ccnl-2024.pdf",
-        "section": "Art. 34"
+        "section": "Arts. 34 and 44"
       },
       "discriminant": "six by six 38 percent; Lavoro notturno nel regime 6 x 6         38%",
       "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.time_supplements.supplement_bands[code=U_NIGHT_SHIFT_6X6].rate — Lavoro notturno nel regime 6 x 6         38%",
@@ -709,9 +711,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6]",
-        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6_week_36]"
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[night_6x6_week_36]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_premium_of_the_hours_at_level_4[night-6x6]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_six_by_six_role_uses_156_without_stated_weekly_hours"
       ],
-      "remediation": "Recheck the linked tests against the cited clause when the text changes"
+      "remediation": "Recheck the 38% rate and role-specific divisor of 156 against arts. 34 and 44."
     },
     {
       "id": "overtime_night_45_percent",
@@ -741,8 +745,9 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[6x6_plain_then_straordinario]",
         "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[supplementare_then_straordinario]",
-        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_overtime_tiers_of_the_week[6x6_plain_then_straordinario]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_premium_of_the_hours_at_level_4[overtime]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1132,7 +1137,8 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[day_shift]"
+        "tests/integration/italian_payroll_engine/working_time/test_calzaturiero_supplements.py::test_the_supplement_of_the_hours[day_shift]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_premium_of_the_hours_at_level_4[day-shift]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -1194,6 +1200,9 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_comporto_of_a_certified_disability[disabled-day-456]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_comporto_of_a_certified_disability[disabled-to-day-455]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_calzaturiero_hours_and_comporto_text.py::test_the_comporto_of_a_certified_disability[ordinary-day-395]",
         "tests/unit/italian_payroll_engine/sickness/day/episode_extension/test_calzaturiero_short.py::test_certified_disability_extends_both_comporto_limits"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"

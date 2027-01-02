@@ -52,6 +52,7 @@ from italian_payroll_engine.working_time.hourly.components.rules import (
     counts_individual,
     individual,
     level_method,
+    named_individual,
     rateo,
     week_mismatch,
     with_hourly_rates,
@@ -223,11 +224,12 @@ class HourlyTerms:
     def base(
         self,
         day: date,
-        field: str,
+        field: str | None,
         feature: str,
         method: HourlyBaseMethod | None = None,
         *,
         excluded: tuple[str, ...] | None = None,
+        individual_codes: tuple[str, ...] | None = None,
         rateo_excluded: tuple[str, ...] = (),
         supplement: bool = False,
         overtime: bool = False,
@@ -236,13 +238,16 @@ class HourlyTerms:
 
         Args:
             day: Day of the event; the divisor in force on it applies.
-            field: Caller field the base stands in for, named in the error.
+            field: Unstated caller field the base stands in for, or ``None``
+                when the event requires the agreement's own base.
             feature: Capability of the event, named in the error.
             method: Elements of a band with its own base; ``None`` for the
                 hourly base of the CCNL.  A band on the paga base, with or
                 without the contingenza, leaves the individual elements out.
             excluded: Allowances a band leaves out of its own base; ``None``
                 for those of the CCNL.
+            individual_codes: Individual elements named by the band, replacing
+                the general rule on individual pay for this base only.
             rateo_excluded: Elements paid monthly but excluded from the rateo.
             supplement: Whether the base is that of a maggiorazione, which a
                 CCNL of :attr:`IndividualInBase.HOUR_ONLY` computes without
@@ -273,7 +278,10 @@ class HourlyTerms:
         )
         personal = individual(chain)
         state = "none"
-        if personal:
+        if individual_codes is not None:
+            selected, state = named_individual(personal, individual_codes)
+            parts_of_base += selected
+        elif personal:
             rule = supplements.individual_elements
             if rule is None or rule.provenance.status not in _SOURCED:
                 reject_underived(

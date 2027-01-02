@@ -8,7 +8,7 @@
 | **Codice CNEL** | F032 |
 | **Ultimo rinnovo** | 8 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 170 |
+| **Clausole con risposta** | 13 su 170 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -261,7 +261,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenute per danni materiali | Art. 64 | non ancora calcolata |
     | Trattenute sindacali | Art. 19 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 19 clausole, 2 calcolate"
+??? note "Fine del rapporto e TFR: 19 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 25 | non ancora calcolata |
@@ -269,9 +269,8 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 56 | non ancora calcolata |
     | Preavviso | Art. 59 | non ancora calcolata |
     | Preavviso | Art. 67 | non ancora calcolata |
-    | Preavviso | Art. 76 | calcolata |
+    | Preavviso (2 clausole) | Art. 76 | calcolata |
     | Preavviso | Art. 76 | calcolata, lettura da confermare |
-    | Preavviso | Art. 76 | non ancora calcolata |
     | Trattamento di fine rapporto (3 clausole) | Allegato 2 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Allegato 2, art. 116 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Allegato 2, art. 91 | non ancora calcolata |

@@ -2,8 +2,8 @@
 
 Level 5: minimo 1,676.02, contingenza 523.35, EDR 10.33, 2,209.70.
 Art. 65: hired 15 April 2000, dismissed 14 October 2026 not for
-disciplinary reasons, five whole months since the April award: 2,209.70 x
-5 / 12 = 920.71.  Art. 43: 1/25 of the monthly pay for 4 November with the
+disciplinary reasons, six whole months including the last day: 2,209.70 x
+6 / 12 = 1,104.85.  Art. 43: 1/25 of the monthly pay for 4 November with the
 November pay: 88.39 if in service on the fourth, zero if hired later.
 """
 
@@ -57,13 +57,13 @@ def _run(month: int, period: EmploymentPeriod, kind: RunKind) -> PeriodResult:
 
 @pytest.mark.parametrize(
     ("disciplinary", "awards"),
-    [(False, [Decimal("920.71")]), (True, [])],
+    [(False, [Decimal("1104.85")]), (True, [])],
     ids=["dismissal", "disciplinary"],
 )
 def test_a_dismissal_pays_the_twelfths_of_the_premio(
     disciplinary: bool, awards: list[Decimal]
 ) -> None:
-    """Five twelfths of 2,209.70; nothing on a disciplinary dismissal."""
+    """Six twelfths of 2,209.70; nothing on a disciplinary dismissal."""
     period = EmploymentPeriod(
         started_on=date(2000, 4, 15),
         ended_on=date(2026, 10, 14),

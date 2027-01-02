@@ -162,6 +162,8 @@ class SupplementBand(BaseModel):
             other elements for it (Edilizia ANCE art. 43: the Saturday 8% on
             the elements 1-5, 7 and 8 of art. 44, art. 54 on 1-5, 8 and 9);
             ``None`` for those of the CCNL.
+        individual_codes: Individual pay element codes that enter this base in
+            place of the general individual-pay rule (AGIDAE art. 52.1).
         hours_paid_apart: ``True`` when the CCNL also pays the hours
             themselves on top of the monthly pay ("oltre alla normale
             retribuzione, quella per le ore"), ``False`` when the monthly pay
@@ -228,6 +230,7 @@ class SupplementBand(BaseModel):
     per_day: bool = False
     day_minimum: bool = False
     base: HourlyBaseMethod | None = None
+    individual_codes: tuple[str, ...] | None = None
     base_of_premium: bool = False
     base_excluded: tuple[str, ...] | None = None
     hours_paid_apart: bool | None

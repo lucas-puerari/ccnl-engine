@@ -186,6 +186,7 @@ class LeaveRules(BaseModel):
     vertical_week_prorated: bool = False
     vertical_week_provenance: RuleProvenance | None = None
     ferie_week_days: int | None = Field(default=None, ge=5, le=6)
+    donated_ferie_annual_cap: int | None = Field(default=None, gt=0)
     first_year_disabled_minimum: tuple[Decimal, Decimal] | None = None
     hire_year: HireYearLeave | None = None
 

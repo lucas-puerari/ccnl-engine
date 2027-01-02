@@ -125,6 +125,7 @@ def travel_terms(ctx: RunContext) -> TravelTerms:
         tuple(e for e in ctx.request.events if isinstance(e, TravelAllowanceEvent)),
         superminimi(chain),
         ctx.request.level_code,
+        ctx.request.rota,
     )
 
 

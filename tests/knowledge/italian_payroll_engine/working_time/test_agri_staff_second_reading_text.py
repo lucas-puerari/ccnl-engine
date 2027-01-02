@@ -1,4 +1,10 @@
-"""Signed agricultural staff CCNL, arts. 9, 20, 21 and 31, PDF pp. 15, 27, 34."""
+"""Signed agricultural staff CCNL, arts. 9, 20, 21 and 31, PDF pp. 15, 27, 34.
+
+Art. 20 (p. 26): ordinary night work at 50% on the base of art. 31.  Level 3,
+1417.89 / 169 x 8 x 50% = 33.56.
+
+Art. 38 (p. 38): outside the comune of the workplace 15.00 a day, 25.00 abroad.
+"""
 
 from datetime import date
 from decimal import Decimal
@@ -21,9 +27,11 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
     HolidayWorkKind,
+    NightShiftEvent,
     OvertimeEvent,
 )
 
@@ -32,7 +40,7 @@ pytestmark = pytest.mark.census("impiegati-tecnici-agricoli")
 
 def run(
     level: str,
-    *events: HolidayWorkEvent | OvertimeEvent,
+    *events: HolidayWorkEvent | NightShiftEvent | OvertimeEvent | TravelAllowanceEvent,
     territorial: bool = False,
     cashier: bool = False,
     exit_day: int | None = None,
@@ -131,3 +139,37 @@ def test_probation_pays_the_entire_exit_month() -> None:
         (i.amount for i in result.pay_items if i.kind == "base_salary_earning"),
         Decimal(0),
     ) == Decimal("1217.23")
+
+
+def test_the_ordinary_night_adds_half() -> None:
+    """Eight night hours of 10 March at level 3."""
+    result = run("3", NightShiftEvent(date(2026, 3, 10), hours=Decimal(8)))
+
+    assert sum(
+        (i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0)
+    ) == Decimal("33.56")
+
+
+@pytest.mark.parametrize(
+    ("days", "abroad", "expected"),
+    [(2, False, "30.00"), (1, True, "25.00")],
+    ids=["italy", "abroad"],
+)
+def test_the_daily_allowance_of_a_trasferta(
+    days: int, abroad: bool, expected: str
+) -> None:
+    """15.00 a day in Italy, 25.00 a day abroad."""
+    trip = TravelAllowanceEvent(
+        date(2026, 3, 10),
+        days=days,
+        outside_municipality=True,
+        meals_lodging="both",
+        abroad=abroad,
+        tfr_base="none",
+    )
+
+    result = run("3", trip)
+
+    assert sum(
+        (i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0)
+    ) == Decimal(expected)

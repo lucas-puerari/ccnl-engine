@@ -206,7 +206,7 @@
     {
       "id": "apprenticeship",
       "variant": "professionalizzante_24",
-      "clause": "Allegato 10, art. 2",
+      "clause": "Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178)",
       "text": 0,
       "page": 175,
       "quote": "la durata massima sarà pari a 24 mesi.",
@@ -217,7 +217,7 @@
     {
       "id": "apprenticeship",
       "variant": "professionalizzante_30",
-      "clause": "Allegato 10, art. 2",
+      "clause": "Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178)",
       "text": 0,
       "page": 175,
       "quote": "tale durata sarà ridotta\ndi 6 mesi.",
@@ -228,7 +228,7 @@
     {
       "id": "apprenticeship",
       "variant": "professionalizzante_36",
-      "clause": "Allegato 10, art. 2",
+      "clause": "Allegato 10, art. 2 (durata) e art. 8 (percentuali, p. 178)",
       "text": 0,
       "page": 175,
       "quote": "quella massima è pari a 36\nmesi.",
@@ -305,10 +305,10 @@
     {
       "id": "base_salary",
       "variant": "divisore_173",
-      "clause": "Art. 1",
+      "clause": "Titolo IV, art. 3",
       "text": 0,
-      "page": 46,
-      "quote": "I livelli retributivi indicati sono quelli ragguagliati a mese (173 ore)",
+      "page": 106,
+      "quote": "La retribuzione oraria dei lavoratori ai fini dei vari istituti contrattuali, si determina dividendo per 173",
       "requirement_ids": [
         "base_salary_divisore_173"
       ]

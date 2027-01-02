@@ -8,7 +8,7 @@
 | **Codice CNEL** | V925 |
 | **Ultimo rinnovo** | 19 gennaio 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 2 su 91 |
+| **Clausole con risposta** | 5 su 91 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -193,17 +193,16 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenuta disciplinare | Art. 68 | non ancora calcolata |
     | Trattenuta disciplinare | Art. 69 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 11 clausole, 4 calcolate"
+??? note "Fine del rapporto e TFR: 11 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Appendice 1, disposizioni comuni, 4 | non ancora calcolata |
     | Preavviso | Appendice 1, periodo di prova | non ancora calcolata |
     | Preavviso | Art. 19, II | non ancora calcolata |
     | Preavviso | Art. 70 | non ancora calcolata |
-    | Preavviso | Art. 71 | calcolata, lettura da confermare |
-    | Preavviso (2 clausole) | Art. 71, I | calcolata |
-    | Preavviso | Art. 71, III | calcolata, lettura da confermare |
-    | Preavviso | Art. 71, V | non ancora calcolata |
+    | Preavviso (3 clausole) | Art. 71, I | calcolata |
+    | Preavviso | Art. 71, III | calcolata |
+    | Preavviso | Art. 71, V | calcolata |
     | Trattamento di fine rapporto | Art. 72 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 72, IV | non ancora calcolata |
 

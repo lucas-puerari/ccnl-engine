@@ -21,8 +21,9 @@ Testo unico of 25 September 2025 (PDF 99d743d09249):
 Level 3, June 2026: 1,916.84 of minimo and 30.00 of EPA over 168 are
 11.588333 an hour (the EDR of 2021 is out).  Ten hours are 115.8833: 23.18 at
 20%, 19.70 at 17%, 28.97 at 25%, 150.65 paid at 130%.  Six hours are 69.53:
-13.91 at 20%, 24.34 at 35%, 27.81 at 40%.  Four hours of port night are
-46.3533: 11.59 at 25%, 6.95 at 15%, 9.27 at 20%.
+13.91 at 20%, 24.34 at 35%, 27.81 at 40%. Eight night hours of
+a Sunday with compensatory rest at 50% (art. 12 c. 4) are 46.35.  Four hours
+of port night are 46.3533: 11.59 at 25%, 6.95 at 15%, 9.27 at 20%.
 """
 
 from __future__ import annotations
@@ -145,6 +146,16 @@ def test_the_sunday_of_a_six_day_week_pays_thirty_five_percent(
 
 
 @pytest.mark.census("logistica-trasporto-confetra")
+def test_six_sunday_night_hours_round_the_premium_once() -> None:
+    """Art. 12 c. 4: (1,916.84 + 30.00) x 6 x 50% / 168 = 34.765."""
+    event = HolidayWorkEvent(
+        _SUNDAY, hours=Decimal(6), kind=HolidayWorkKind.NIGHT_SUNDAY
+    )
+
+    assert _paid(event) == Decimal("34.77")
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_a_rest_moved_without_notice_pays_forty_percent() -> None:
     """Art. 10 c. 3: six hours on the day of the missed rest, 27.81."""
     event = HolidayWorkEvent(
@@ -184,3 +195,21 @@ def test_the_hours_over_504_a_quarter_pay_one_hundred_and_thirty_percent() -> No
     event = OvertimeEvent(date(2026, 6, 30), Decimal(10))
 
     assert _paid(event) == Decimal("150.65")
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
+@pytest.mark.parametrize(
+    ("kind", "hours", "amount"),
+    [
+        (HolidayWorkKind.SUNDAY, 6, "13.91"),
+        (HolidayWorkKind.NIGHT_SUNDAY, 8, "46.35"),
+    ],
+    ids=["day", "night"],
+)
+def test_the_sunday_with_compensatory_rest(
+    kind: HolidayWorkKind, hours: int, amount: str
+) -> None:
+    """Art. 12 c. 4: 20% by day and 50% by night."""
+    event = HolidayWorkEvent(_SUNDAY, hours=Decimal(hours), kind=kind)
+
+    assert _paid(event) == Decimal(amount)

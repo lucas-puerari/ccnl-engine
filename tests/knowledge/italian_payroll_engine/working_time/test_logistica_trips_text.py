@@ -8,6 +8,13 @@ giornaliero inferiore": it is "il valore giornaliero minimo irriducibile".
 Ten days at the flat trasferta of 35.02 are 350.20, all exempt (46.48 a day).
 Trips agreed at 600.00 hold 249.80 of overtime, taxable; at 300.00 the flat
 trasferta is paid, 350.20, which is 50.20 more than the trips.
+
+Art. 16 c. 1 (p. 40): 0.93 for each trasferta of 18 to 24 hours, or for a
+trasferta coinciding even in part with the night, on top of art. 62 c. 3: 23.80
+from 6 to 12 hours, 43.16 from 18 to 24.  Art. 12 cc. 2 and 4 (p. 38): the
+night runs from 22 to 6 and its maggiorazione leaves out the travelling staff;
+the others out of shifts take 25%, at level 3 eight hours of 1,946.84 / 168,
+23.18.
 """
 
 from __future__ import annotations
@@ -27,7 +34,11 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.events import TravelAllowanceEvent, WorkEvent
+from italian_payroll_engine.events import (
+    NightShiftEvent,
+    TravelAllowanceEvent,
+    WorkEvent,
+)
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -124,3 +135,46 @@ def test_the_overtime_of_the_trips_is_out_of_the_tfr() -> None:
         trip_pay=Decimal(600),
     )
     assert _base(_run(_DRIVER, event)) == _base(_run(_DRIVER))
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+@pytest.mark.parametrize(
+    ("hours", "overlap", "paid"),
+    [
+        ("10", True, "24.73"),
+        ("10", False, "23.80"),
+        ("20", None, "44.09"),
+    ],
+    ids=["night-overlap", "by-day", "18-hours"],
+)
+def test_the_night_allowance_goes_with_the_trasferta(
+    hours: str, overlap: bool | None, paid: str
+) -> None:
+    """23.80 + 0.93, 23.80 alone, 43.16 + 0.93."""
+    event = TravelAllowanceEvent(
+        date(2026, 6, 15),
+        days=1,
+        outside_municipality=True,
+        meals_lodging="none",
+        hours_away=Decimal(hours),
+        night_overlap=overlap,
+    )
+    (item,) = (i for i in _run(_DRIVER, event).pay_items if "evt0" in i.item_id)
+
+    assert item.amount == Decimal(paid)
+
+
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
+@pytest.mark.parametrize(
+    ("ccnl_id", "paid"),
+    [(_DRIVER, "0.00"), (_STAFF, "23.18")],
+    ids=["travelling", "other-staff"],
+)
+def test_the_night_maggiorazione_leaves_the_travelling_staff_out(
+    ccnl_id: str, paid: str
+) -> None:
+    """The same eight night hours of a Wednesday of June."""
+    result = _run(ccnl_id, NightShiftEvent(date(2026, 6, 10), hours=Decimal(8)))
+    (item,) = (i for i in result.pay_items if "evt0" in i.item_id)
+
+    assert item.amount == Decimal(paid)

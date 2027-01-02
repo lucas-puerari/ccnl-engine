@@ -248,6 +248,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_bonifica_pay_text.py::test_the_table_of_the_hiring_date[after]",
         "tests/unit/italian_payroll_engine/compensation/cohort/test_rules.py::test_the_hire_date_picks_the_table[hired_on2-1534.16]"
       ],
       "remediation": "Covered by the collected D100 post-2000 hire-cohort node; other levels remain untested."
@@ -280,6 +281,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_bonifica_pay_text.py::test_the_table_of_the_hiring_date[before]",
         "tests/unit/italian_payroll_engine/compensation/cohort/test_rules.py::test_the_hire_date_picks_the_table[hired_on0-1513.09]"
       ],
       "remediation": "Covered by the collected D100 pre-2000 hire-cohort node; other levels remain untested."
@@ -2679,7 +2681,8 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_bonifica_meal_day.py::test_the_day_by_the_meal_taken_away[whole-day]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_bonifica_meal_day.py::test_the_day_by_the_meal_taken_away[whole-day]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_bonifica_travel_text.py::test_the_day_by_the_meal_taken_away[whole-day]"
       ],
       "remediation": "Covered by collected whole-day test (EUR 2.00)."
     },
@@ -2696,7 +2699,8 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_bonifica_meal_day.py::test_the_day_by_the_meal_taken_away[half-day]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_bonifica_meal_day.py::test_the_day_by_the_meal_taken_away[half-day]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_bonifica_travel_text.py::test_the_day_by_the_meal_taken_away[half-day]"
       ],
       "remediation": "Covered by collected half-day test (EUR 1.50)."
     },

@@ -15,7 +15,8 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+1-25]"
+        "tests/integration/italian_payroll_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+1-25]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_ferie_of_three_months[5+1]"
       ],
       "remediation": "Recheck the linked test against Art. 89 when the text changes."
     },
@@ -32,7 +33,8 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+2-22]"
+        "tests/integration/italian_payroll_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[5+2-22]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_ferie_of_three_months[5+2]"
       ],
       "remediation": "Recheck the linked test against Art. 89 when the text changes."
     },
@@ -64,7 +66,8 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[6+1+1-23]"
+        "tests/integration/italian_payroll_engine/working_time/test_rota.py::test_a_month_accrues_a_twelfth_of_the_rota[6+1+1-23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_ferie_of_three_months[6+1+1]"
       ],
       "remediation": "Recheck the linked test against Art. 89 when the text changes."
     },
@@ -186,7 +189,14 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]"
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_minima_of_2026[I-1992.60-2086.89]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_minima_of_2026[II-1860.38-1946.09]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_minima_of_2026[III-1651.31-1723.31]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_minima_of_2026[IV-1468.88-1528.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_minima_of_2026[Q-2319.03-2434.74]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_minima_of_2026[V-1393.87-1450.44]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_the_minima_of_2026[VI-1293.87-1350.44]"
       ],
       "remediation": "Recheck the linked test against Art. 119 when the text changes."
     },
@@ -1173,7 +1183,8 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[fixed_watch_count_room-3-12.54]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_four_nights[fixed-and-control-room]"
       ],
       "remediation": "Recheck the linked test against Art. 121."
     },
@@ -1220,7 +1231,8 @@
       "calculation": "src/italian_payroll_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_federdat_gpg.py::test_each_night_pays_the_allowance_of_its_service[road_zone_escort-2-11.22]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_four_nights[road-and-escort]"
       ],
       "remediation": "Recheck the linked test against Art. 121."
     },
@@ -1372,7 +1384,8 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]"
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[vigilanza-privata-federdat-gpg-IV-event5-holiday_work-23.77]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_six_hours_on_a_holiday"
       ],
       "remediation": "Recheck the linked test against Art. 128 when the text changes."
     },
@@ -1685,16 +1698,22 @@
       "variant": "over_daily_hours",
       "source": {
         "document_id": "cnel-hv51-245848-ccnl-2026",
-        "section": "Art. 100"
+        "section": "Art. 100, p. 50"
       },
       "discriminant": "over_daily_hours",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.travel_allowance.daily_share",
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[six-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[contractual-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[over-day]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[24-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[over-24-hours]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_federdat_gpg_clauses_text.py::test_mission_must_last_longer_than_the_contractual_day[unstated]",
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_federdat_gpg.py::test_a_day_of_trasferta_pays_thirty_percent_of_the_daily_pay"
       ],
-      "remediation": "Recheck the linked test against Art. 100 when the text changes."
+      "remediation": "Recheck the contractual day by rota and the daily share at renewal."
     },
     {
       "id": "travel_expenses_mission",

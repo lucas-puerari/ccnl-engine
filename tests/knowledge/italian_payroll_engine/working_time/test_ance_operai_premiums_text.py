@@ -197,3 +197,16 @@ def test_a_day_away_with_the_night_has_no_diaria() -> None:
         _DAY, 1, outside_municipality=True, meals_lodging="both", overnight=True
     )
     assert _paid("3 operaio", event) == 0
+
+
+def test_the_overtime_past_250_hours_is_said() -> None:
+    """Art. 19 (p. 20): "nei limiti di 250 ore annuali"; the hours are paid still."""
+    event = OvertimeEvent(
+        event_date=_DAY, hours=_TEN, annual_overtime_hours_before=Decimal(245)
+    )
+    who = "edilizia-ance 3 operaio"
+    result = building_payslip(who, hours=160, events=(event,))
+    plain = building_payslip(who, hours=160)
+
+    assert "overtime_annual_limit_passed" in {i.code for i in result.issues}
+    assert result.period_gross - plain.period_gross == Decimal("153.86")

@@ -115,6 +115,12 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("meal_voucher_count", request.meal_voucher_count, int, True),
         ("meal_voucher_cost", request.meal_voucher_cost, Decimal, True),
         ("standard_meal_cost", request.standard_meal_cost, Decimal, True),
+        (
+            "qualifying_second_level_paid",
+            request.qualifying_second_level_paid,
+            Decimal,
+            True,
+        ),
         ("project_paid_ytd", request.project_paid_ytd, Decimal, True),
         ("annual_cap_salary", request.annual_cap_salary, Decimal, True),
         ("union_dues_amount", request.union_dues_amount, Decimal, True),

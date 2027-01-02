@@ -23,8 +23,9 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine import Employment
-from italian_payroll_engine.events import OvertimeEvent
-from italian_payroll_engine.inputs import NoPensionFund, Permanent
+from italian_payroll_engine.events import OvertimeEvent, ShiftKind, ShiftWorkEvent
+from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from tests.knowledge.italian_payroll_engine.portieri_cases import item, month
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
@@ -95,3 +96,38 @@ def test_without_the_hours_of_the_day_the_first_tier_is_paid(day: date) -> None:
 
     assert paid == [Decimal("34.50")]
     assert _left_out(result)
+
+
+@pytest.mark.census("portieri-fabbricati-confedilizia")
+@pytest.mark.parametrize(
+    ("level", "amount"),
+    [("A1", "73.15"), ("A2", "68.58"), ("C3", "124.57"), ("D1", "95.72")],
+    ids=["porter", "porter-with-lodging", "office", "other-worker"],
+)
+def test_the_hour_of_each_profile(level: str, amount: str) -> None:
+    """Art. 117 (p. 72): the month over 195, 208 or 173; ten hours more.
+
+    15% (arts. 53 and 72), 20% for a C3 (art. 63).
+
+    1,240.42 / 195 and / 208, 1,795.94 / 173 and 1,439.90 / 173, hired in the month.
+    """
+    hired = date(2026, 3, 1)
+
+    result = month(
+        level,
+        3,
+        OvertimeEvent(_DAY, Decimal(10)),
+        employment_period=EmploymentPeriod(hired),
+    )
+
+    assert item(result, "2026-03-regular_evt0") == Decimal(amount)
+
+
+@pytest.mark.census("portieri-fabbricati-confedilizia")
+def test_a_month_of_rotating_shifts() -> None:
+    """Art. 44 c. 9 (p. 42): 27% of the monthly salario, 0.27 x 1,240.42 = 334.91."""
+    shift = ShiftWorkEvent(_DAY, hours=Decimal(208), kind=ShiftKind.NIGHT)
+
+    result = month("A2", 3, shift)
+
+    assert item(result, "2026-03-regular_evt0") == Decimal("334.91")

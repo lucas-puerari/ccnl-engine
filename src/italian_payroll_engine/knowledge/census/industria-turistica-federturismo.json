@@ -1171,10 +1171,11 @@
       "calculation": "holiday_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-industria-turistica-federturismo]",
         "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[christmas-on-friday-rest-industria-turistica-federturismo]",
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[fourth-november-industria-turistica-federturismo]",
         "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_a_holiday_on_the_rest_day[liberation-on-saturday-industria-turistica-federturismo]",
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_nothing_off_the_rest_day[industria-turistica-federturismo]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_rest_day.py::test_the_same_clause_pays_nothing_off_the_rest_day[industria-turistica-federturismo]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_a_holiday_in_a_suspension[another-reason]"
       ],
       "remediation": "Recheck the linked tests against art. 86 (2016 text, PDF p. 105) when the text changes"
     },
@@ -1191,7 +1192,8 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[stabilimenti_balneari-16.48]"
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[stabilimenti_balneari-16.48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[stabilimenti_balneari-12-8-79.38 15.88]"
       ],
       "remediation": "Recheck the linked tests against art. 237 (2016 text, PDF p. 201) when the text changes"
     },
@@ -1208,8 +1210,9 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[alberghi_minori-16.39]",
         "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[strutture_alberghiere-16.48]",
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[alberghi_minori-16.39]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[strutture_alberghiere-12-8-79.38 15.88]"
       ],
       "remediation": "Recheck the linked tests against art. 176 (2016 text, PDF p. 159) when the text changes"
     },
@@ -1266,7 +1269,8 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[pubblici_esercizi-16.48]"
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[pubblici_esercizi-16.48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[pubblici_esercizi-12-8-79.38 15.88]"
       ],
       "remediation": "Recheck the linked tests against art. 265 (2016 text, PDF p. 225) when the text changes"
     },
@@ -1283,8 +1287,9 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[agenzie_viaggio_minori-32.39]",
         "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[imprese_viaggi_turismo-32.66]",
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[agenzie_viaggio_minori-32.39]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_the_fourth_of_november_worked_has_no_rise[imprese_viaggi_turismo-12-8-78.45 31.38]"
       ],
       "remediation": "Recheck the linked tests against art. 194 (2016 text, PDF p. 173) when the text changes"
     },
@@ -1468,7 +1473,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_night_hours_of_a_comparto[qualifica-notturna]"
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_night_hours_of_a_comparto[qualifica-notturna]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_the_night_hours[qualifica-notturna]"
       ],
       "remediation": "Recheck 12% night-qualified and 9.89 C1 scenario on change."
     },
@@ -1485,7 +1491,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_night_hours_of_a_comparto[hotel]"
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_night_hours_of_a_comparto[hotel]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_the_night_hours[hotel]"
       ],
       "remediation": "Recheck 25% hotel night and 20.60 C1 scenario on change."
     },
@@ -1502,7 +1509,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_night_hours_of_a_comparto[aria-aperta]"
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_night_hours_of_a_comparto[aria-aperta]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_the_night_hours[aria-aperta]"
       ],
       "remediation": "Recheck the 25% 00:00–06:00 band and the C1 eight-hour EUR 20.60 scenario on change."
     },
@@ -1519,7 +1527,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_night_hours_of_a_comparto[pubblici-esercizi]"
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_night_hours_of_a_comparto[pubblici-esercizi]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_the_night_hours[pubblici-esercizi]"
       ],
       "remediation": "Recheck the 25% 00:00–06:00 band and the C1 eight-hour EUR 20.60 scenario on change."
     },
@@ -2609,7 +2618,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_sunday_allowance_is_of_every_comparto[None]"
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_sunday_allowance_is_of_every_comparto[None]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_a_sunday_worked_with_the_rest_on_another_day"
       ],
       "remediation": "Recheck 10% and 8.24 C1 test on text change."
     },
@@ -2772,7 +2782,9 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[aria_aperta_minori-options3-0-15-2026-03-25]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[aria_aperta_minori-options3-0-15-2026-03-25]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federturismo_ends_text.py::test_a_seasonal_business_gives_fifteen_days[aria_aperta-995.51]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federturismo_ends_text.py::test_a_seasonal_business_gives_fifteen_days[aria_aperta_minori-991.60]"
       ],
       "remediation": "Recheck the linked tests against art. 331 (2016 text, PDF p. 253) when the text changes"
     },
@@ -2822,7 +2834,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[None-options0-2-0-2026-05-10]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[strutture_alberghiere-options1-0-15-2026-03-25]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_a_seasonal_federturismo_business_gives_fifteen_days[strutture_alberghiere-options1-0-15-2026-03-25]",
+        "tests/knowledge/italian_payroll_engine/termination/test_federturismo_ends_text.py::test_a_seasonal_business_gives_fifteen_days[strutture_alberghiere-995.51]"
       ],
       "remediation": "Of the hotels, the ports and the open air alone. Recheck the linked tests against art. 158 (2016 text, PDF p. 153) when the text changes"
     },
@@ -2991,9 +3004,12 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_federturismo_trasferta.py::test_the_imprese_di_viaggi_pay_a_share_of_the_daily_pay[whole-day]",
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_federturismo_trasferta.py::test_the_imprese_di_viaggi_pay_a_share_of_the_daily_pay[abroad]",
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_federturismo_trasferta.py::test_the_imprese_di_viaggi_pay_a_share_of_the_daily_pay[partial-day]",
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_federturismo_trasferta.py::test_the_imprese_di_viaggi_pay_a_share_of_the_daily_pay[abroad]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_federturismo_trasferta.py::test_the_imprese_di_viaggi_pay_a_share_of_the_daily_pay[whole-day]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federturismo_transfer_text.py::test_a_day_of_a_mission[abroad]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federturismo_transfer_text.py::test_a_day_of_a_mission[partial-day]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_federturismo_transfer_text.py::test_a_day_of_a_mission[whole-day]"
       ],
       "remediation": "Bundle work_rules.travel_allowance: compare 15% whole day, 10% partial/habitual, 20% abroad; collected parameter tests available."
     },
@@ -3123,7 +3139,8 @@
       "calculation": "working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[strutture_alberghiere-16.48]"
+        "tests/integration/italian_payroll_engine/working_time/tourism/test_federturismo_comparti.py::test_the_holiday_hours_of_a_comparto[strutture_alberghiere-16.48]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_federturismo_hours_text.py::test_the_individual_pay_is_in_the_hour"
       ],
       "remediation": "172 hours a month. Recheck the linked tests against arts. 70 and 109 (2016 text, PDF p. 97 and 118) when the text changes"
     },

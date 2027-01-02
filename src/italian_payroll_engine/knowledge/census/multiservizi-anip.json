@@ -286,7 +286,8 @@
       "calculation": "src/italian_payroll_engine: compensation.presence",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_multiservizi_hardship.py::test_a_run_pays_the_hardship_days[anip]"
+        "tests/integration/italian_payroll_engine/compensation/test_multiservizi_hardship.py::test_a_run_pays_the_hardship_days[anip]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anip_hardship_elastic_text.py::test_three_days_of_hardship_work"
       ],
       "remediation": "Recheck the linked tests against articolo 24 at the next renewal. The caller states the role lavoro_disagiato and the days."
     },
@@ -678,7 +679,8 @@
       "calculation": "src/italian_payroll_engine/working_time: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_multiservizi_elastic_clauses.py::test_elastic_clause_hours[elastica_collocazione-1.51-OT_CLAUSOLA_FLESSIBILE]"
+        "tests/integration/italian_payroll_engine/working_time/test_multiservizi_elastic_clauses.py::test_elastic_clause_hours[elastica_collocazione-1.51-OT_CLAUSOLA_FLESSIBILE]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_anip_hardship_elastic_text.py::test_two_moved_hours_of_a_part_time_worker"
       ],
       "remediation": "The bundle's 10% of global hourly pay and the premium-only test match the Filcams reproduction p. 50; authenticate the original CNEL deposit separately."
     },

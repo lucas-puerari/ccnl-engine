@@ -196,7 +196,7 @@
         "findings": [
           "Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:night_holiday], none.shift_work.",
           "Left out: travel: kind bands applied by hand.",
-          "Hours paid apart set: ordinary night and Sunday with compensatory rest pay the premium only (hours within the schedule); night holiday paid apart like the holiday ('seconda retribuzione'). The trasferta by distance (art. 25: 16, 28, 38, 44 euro by km) is not held by the travel model."
+          "Hours paid apart set: ordinary night and Sunday with compensatory rest pay the premium only (hours within the schedule); night holiday paid apart like the holiday ('seconda retribuzione')."
         ],
         "independence": "separate_model",
         "checked": [
@@ -2799,7 +2799,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
-    "source_hash": "b83967d92f71681e5282d5f0724b8fbca062f136cfe2273b550e24f804f6fef2",
+    "source_hash": "04c78a407606cff13c2e0b0ae297e8d339ece00448bf664f112f0463a688e494",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3516,11 +3516,11 @@
               }
             ]
           },
-          "hours_until": "5",
+          "hours_until": "15",
           "hours_until_inclusive": true
         },
         {
-          "hours_from": "5",
+          "hours_from": "15",
           "italy": {
             "periods": [
               {
@@ -3604,7 +3604,7 @@
           "section": "Art. 25 - Trasferte",
           "quote": "Il viaggio dalla sede aziendale al fondo/terreno dove si svolge l’attività lavorativa e ritorno, darà diritto ad una indennità forfettaria di trasferta, per ogni giornata di prestazione effettiva, non inferiore alle seguenti misure:"
         },
-        "transformation": "Scanned PDF: quote from the OCR of the page. A daily allowance by the kilometres of the trip (TravelAllowanceEvent.distance_km): up to 5 km 16.00, 6 to 30 km 28.00, 31 to 50 km 38.00, over 50 km 44.00, for each day of effective work; in metropolitan areas the distance runs from the firm's seat. The CCNL states no TFR rule: the event states tfr_base.",
+        "transformation": "The CAI copy (p. 36) confirms the table on signed PDF p. 26. A daily allowance by the kilometres of the trip (TravelAllowanceEvent.distance_km): up to 15 km 16.00, 16 to 30 km 28.00, 31 to 50 km 38.00, over 50 km 44.00, for each day of effective work; in metropolitan areas the distance runs from the firm's seat. The CCNL states no TFR rule: the event states tfr_base.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

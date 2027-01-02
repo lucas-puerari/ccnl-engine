@@ -176,3 +176,44 @@ def test_the_percentages_of_a_half_time() -> None:
     paid = {i.item_id.split("_2026")[0]: i.amount for i in result.pay_items}
     assert paid["riposi_annui"] == Decimal("49.66")
     assert paid["cassa_edile"] == Decimal("185.59")
+
+
+@pytest.mark.parametrize(
+    ("province", "conditions", "shares"),
+    [
+        (
+            "IT-NA",
+            ("scavo_cimiteri", "martelli_pneumatici"),
+            {"scavo_cimiteri": "8.22"},
+        ),
+        (
+            "IT-NA",
+            ("martelli_pneumatici", "pioggia_neve"),
+            {"martelli_pneumatici": "5.13", "pioggia_neve": "4.11"},
+        ),
+        (
+            "IT-GE",
+            ("scavo_cimiteri", "pioggia_neve"),
+            {"scavo_cimiteri": "15.50", "pioggia_neve": "4.56"},
+        ),
+    ],
+    ids=["the-higher-absorbs", "the-rain-adds", "situazione-extra"],
+)
+def test_the_percentages_of_hardship(
+    province: str, conditions: tuple[str, ...], shares: dict[str, str]
+) -> None:
+    """Art. 20 (p. 21): 5% and 8%, rain 4% on top; Genova 17% and 5%.
+
+    Eight hours at 11.397225, and 1.439 more of territorial allowance in Napoli.
+    """
+    event = HardshipWorkEvent(_DAY, _EIGHT, conditions)
+    items = building_payslip(
+        "edilizia-ance 3 operaio", hours=176, province=province, events=(event,)
+    ).pay_items
+    prefix = "2026-03-regular_evt0_"
+
+    assert {
+        i.item_id.removeprefix(prefix): i.amount
+        for i in items
+        if i.item_id.startswith(prefix)
+    } == {code: Decimal(amount) for code, amount in shares.items()}

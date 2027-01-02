@@ -173,10 +173,10 @@
     {
       "id": "base_salary",
       "variant": "hourly_divisor_174",
-      "clause": "Art. 5",
+      "clause": "Art. 10",
       "text": 2,
-      "page": 13,
-      "quote": "ragguagliati a mese (174 ore) e sono uguali per tutti i lavoratori,",
+      "page": 21,
+      "quote": "Le quote orarie degli elementi mensilizzati della retribuzione si ottengono dividendo gli elementi stessi per 174.",
       "requirement_ids": [
         "base_salary_hourly_divisor_174"
       ]

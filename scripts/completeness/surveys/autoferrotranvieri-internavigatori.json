@@ -36,6 +36,12 @@
       "sha256": "0b4f185c2af7247f7550f75a13a8ccb257e4d475d0c16cc2ae8a57271e408ef4",
       "version": "CCNL 23 luglio 1976, Title VIII",
       "signed_on": "1976-07-23"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+      "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae",
+      "version": "Testo unico 23 luglio 1976 aggiornato al 1989, deposito CNEL 735",
+      "signed_on": "1976-07-23"
     }
   ],
   "institutes": [
@@ -834,10 +840,10 @@
     {
       "id": "night_work",
       "variant": "shift_and_nonshift",
-      "clause": "CCNL 1980 art. 11",
-      "text": 1,
-      "page": 29,
-      "quote": "sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno",
+      "clause": "Testo unico, art. 17 (nota dal 1 gennaio 1984)",
+      "text": 6,
+      "page": null,
+      "quote": "dal 10% al 20% per lavoro notturno compreso in turni avvicendati\n- dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.",
       "requirement_ids": [
         "night_work_shift_and_nonshift"
       ]

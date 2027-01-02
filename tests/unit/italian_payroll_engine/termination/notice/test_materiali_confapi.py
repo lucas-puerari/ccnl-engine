@@ -7,6 +7,7 @@ secondo termini ridotti al 50%" (intermedi).
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
@@ -57,3 +58,6 @@ def test_the_band_by_category_role_and_cause(
     assert band is not None
     starts = notice.start_of(band, date(2026, 3, 2))
     assert (band.months, band.days, starts) == expected
+    assert band.indemnity_hours == (
+        Decimal(40) if category is _O and not roles else None
+    )

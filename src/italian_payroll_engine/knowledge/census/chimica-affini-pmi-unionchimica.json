@@ -283,10 +283,22 @@
       "calculation": "bilateral_welfare",
       "state": "implemented",
       "scenarios": [
+        "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[enfea-only]",
         "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[neither]",
         "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[salute-only]",
-        "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_a_firm_outside_either_body_owes_one_element[enfea-only]",
-        "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_the_element_on_the_thirteenth_and_by_the_hours"
+        "tests/integration/italian_payroll_engine/fund/health/test_services_unionchimica.py::test_the_element_on_the_thirteenth_and_by_the_hours",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[end-paid0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[end-paid1]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[end-paid2]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[overtime-paid0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[overtime-paid1]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[overtime-paid2]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[sickness-paid0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[sickness-paid1]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[sickness-paid2]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[thirteenth-paid0]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[thirteenth-paid1]",
+        "tests/knowledge/italian_payroll_engine/fund/test_unionchimica_omitted_fund_in_pay_text.py::test_the_element_is_in_every_institute[thirteenth-paid2]"
       ],
       "remediation": "Recheck punto 11 and ENFEA Salute at the next renewal; the written renunciation of ENFEA Salute is not modelled."
     },
@@ -520,6 +532,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_unionchimica_hours_text.py::test_the_weekly_tiers_of_the_overtime[past-48]",
         "tests/unit/italian_payroll_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[past-48]"
       ],
       "remediation": "Signed text, bundle band and collected exact scenario agree; revisit on renewal."
@@ -558,6 +571,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_unionchimica_hours_text.py::test_the_weekly_tiers_of_the_overtime[to-38.5-in-april]",
         "tests/unit/italian_payroll_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[april]"
       ],
       "remediation": "Signed text, bundle band and collected exact scenario agree; revisit on renewal."
@@ -575,6 +589,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_unionchimica_hours_text.py::test_the_weekly_tiers_of_the_overtime[from-37.5-in-may]",
         "tests/unit/italian_payroll_engine/working_time/test_unionchimica_overtime.py::test_the_weekly_tiers[may]"
       ],
       "remediation": "Signed text and bundle amount match and this collected exact node exercises the 2026 variant."
@@ -1157,9 +1172,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_life_saving_therapy_day_leaves_the_comporto_count"
+        "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_a_life_saving_therapy_day_leaves_the_comporto_count",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_therapy_text.py::test_therapy_days_preserve_comporto_and_paid_days"
       ],
-      "remediation": "The renewal of 2013 (p. 6) has the same clause. The days are stated by the caller. Recheck the linked tests against the clause (PDF p. 11) when the text changes."
+      "remediation": "Art. 45 of the 2023 renewal (PDF p. 11) expressly excludes stated therapy days from comporto but is silent on pay. The worker-favourable reading also preserves the days of entitlement to sick pay: employer pay continues up to the adjusted comporto, at the applicable band rate. Recheck both counts if the text changes."
     },
     {
       "id": "sickness_missed_check_loses_the_whole_pay",
@@ -1271,6 +1287,11 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_hospital_text.py::test_the_bands_in_working_days[senior-131st]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_hospital_text.py::test_the_bands_in_working_days[senior-66th]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_hospital_text.py::test_the_bands_in_working_days[young-131st]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_hospital_text.py::test_the_bands_in_working_days[young-66th]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_unionchimica_hospital_text.py::test_the_bands_in_working_days[young-first]",
         "tests/unit/italian_payroll_engine/sickness/cumulation/test_unionchimica_working_days.py::test_the_66th_working_day_is_paid_two_thirds"
       ],
       "remediation": "Bundle 65/65/85 and 85/65/110 working-day bands match Art. 45 B; collected test checks day 66 at 2/3 and senior tier."
@@ -1400,6 +1421,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_unionchimica_notice_text.py::test_a_funded_training_adds_a_month[trained]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unionchimica_notice_text.py::test_a_funded_training_adds_a_month[untrained]",
         "tests/unit/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_training_adds_a_month_from_the_renewal[hours0-day0-2]"
       ],
       "remediation": "Signed text and bundle amount match and this collected exact node exercises the 2026 variant."
@@ -1546,7 +1569,8 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unionchimica_travel.py::test_the_chimica_concia_trasferta[day-trip]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unionchimica_travel.py::test_the_chimica_concia_trasferta[day-trip]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unionchimica_travel_text.py::test_a_day_trip_past_twelve_hours_takes_the_table"
       ],
       "remediation": "Level A day-trip €14.98 in Art. 37 and bundle; collected exact scenario checks a 14-hour day without overnight stay."
     },
@@ -1745,12 +1769,15 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[B-operaio]",
         "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[B-impiegato]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[C-operaio]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[B-operaio]",
         "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[C-impiegato]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[C-operaio]",
+        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[D-impiegato]",
         "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[D-operaio]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_chimica_pmi.py::test_the_category_of_the_worker_sets_the_notice[D-impiegato]"
+        "tests/knowledge/italian_payroll_engine/termination/test_unionchimica_notice_text.py::test_the_category_sets_the_notice[B-impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unionchimica_notice_text.py::test_the_category_sets_the_notice[D-impiegato]",
+        "tests/knowledge/italian_payroll_engine/termination/test_unionchimica_notice_text.py::test_the_category_sets_the_notice[D-operaio]"
       ],
       "remediation": "The bundle has no category for the qualifica speciale: it states impiegato, whose terms are the same (artt. 21 and 62). Recheck art. 11 at the next renewal."
     },

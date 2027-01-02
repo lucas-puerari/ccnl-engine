@@ -525,7 +525,8 @@
       "calculation": "fixed_allowances",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_funivie_quadri.py::test_a_quadro_of_level_1s_or_1_is_paid_the_allowance[1S]"
+        "tests/integration/italian_payroll_engine/compensation/test_funivie_quadri.py::test_a_quadro_of_level_1s_or_1_is_paid_the_allowance[1S]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_quadri_stated_once_text.py::test_the_category_alone_pays_the_function_allowance[funivie-anef-1S-118.79-unstated]"
       ],
       "remediation": "Verified 118.79 against signed 2025 Art. 5 and levels[1S,1].fixed_allowances[IND_FUNZIONE_QUADRO] (EUR 118.79)."
     },
@@ -591,7 +592,8 @@
       "calculation": "hourly_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/working_time/test_funivie_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
       ],
       "remediation": "Existing collected CCNL-specific node checks 173 in 2026; compensation/hourly/services.py uses the divisor."
     },
@@ -902,7 +904,9 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_seniority_cadence"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_2_3.py::TestLoadFunivieAnef::test_funivie_anef_seniority_cadence",
+        "tests/knowledge/italian_payroll_engine/seniority/test_funivie_scatti_text.py::test_the_step_starts_the_month_after[4-50.00]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_funivie_scatti_text.py::test_two_biennia_of_each_level[1-65.00]"
       ],
       "remediation": "Existing collected CCNL-specific node checks 24-month cadence, maximum five increments; compensation/element/services.py reads these parameters."
     },

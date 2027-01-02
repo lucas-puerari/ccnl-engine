@@ -1,7 +1,7 @@
-"""Art. 65 CNA closing runs: EUR 2,763.57 x 5/12 = EUR 1,151.49.
+"""Art. 65 CNA closing runs: EUR 2,763.57 x 6/12 = EUR 1,381.79.
 
-The 15 April anniversary through 14 October contains five completed months;
-the sixth month is incomplete. Before this change the termination award was zero.
+The 15 April anniversary through 14 October contains six completed months.
+Through 13 October only five twelfths (EUR 1,151.49) are due.
 """
 
 from __future__ import annotations
@@ -75,16 +75,17 @@ def _awards(result: PeriodResult) -> list[Decimal]:
     return [i.amount for i in result.pay_items if i.kind == "loyalty_premium_earning"]
 
 
-def test_dismissal_pays_five_whole_twelfths_not_six() -> None:
-    """EUR 2,763.57 normal monthly pay x 5 / 12 = EUR 1,151.49, not zero."""
+def test_dismissal_pays_six_whole_twelfths_on_october_14() -> None:
+    """EUR 2,763.57 normal monthly pay x 6 / 12 = EUR 1,381.79, not five."""
     result = _run()
-    assert _awards(result) == [Decimal("1151.49")]
+    assert _awards(result) == [Decimal("1381.79")]
+    assert _awards(_run(ended=date(2026, 10, 13))) == [Decimal("1151.49")]
     (decision,) = (
         d for d in result.decisions if d.reason_code == "loyalty_dismissal_twelfths"
     )
-    assert decision.inputs["whole_months"] == "5"
+    assert decision.inputs["whole_months"] == "6"
     assert decision.inputs["annual_award"] == Decimal("2763.57")
-    assert decision.amount == Decimal("1151.49")
+    assert decision.amount == Decimal("1381.79")
     assert decision.capability == "base_salary"
     assert decision.source is not None
     assert decision.source.section is not None
@@ -98,11 +99,11 @@ def test_resignation_and_disciplinary_dismissal_pay_zero() -> None:
 
 
 def test_a_protected_resignation_pays_the_twelfths_of_a_dismissal() -> None:
-    """D.Lgs. 151/2001 art. 55 c. 1: the same EUR 1,151.49 as a dismissal."""
+    """D.Lgs. 151/2001 art. 55 c. 1: the same EUR 1,381.79 as a dismissal."""
     result = _run(
         TerminationCause.RESIGNATION, None, case=NaspiCase.PROTECTED_MATERNITY
     )
-    assert _awards(result) == [Decimal("1151.49")]
+    assert _awards(result) == [Decimal("1381.79")]
     assert (
         _awards(_run(TerminationCause.RESIGNATION, None, case=NaspiCase.ORDINARY)) == []
     )
@@ -121,7 +122,7 @@ def test_a_protected_resignation_pays_the_twelfths_of_a_dismissal() -> None:
 def test_missing_closing_fact_blocks_award(
     cause: TerminationCause | None, disciplinary: bool | None, fact: str
 ) -> None:
-    """Potential EUR 1,151.49 is blocked, never assumed to be payable."""
+    """Potential EUR 1,381.79 is blocked, never assumed to be payable."""
     result = _run(cause, disciplinary)
     assert _awards(result) == []
     (issue,) = (i for i in result.issues if i.code == f"loyalty_{fact}_unknown")

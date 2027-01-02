@@ -46,6 +46,7 @@ def _request(
     month: int = 6,
     ended: date | None = None,
     part_time: bool = False,
+    qualifying_second_level_paid: Decimal | None = None,
 ) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
@@ -53,6 +54,7 @@ def _request(
             prior_year=PriorYearTaxFacts(),
             period_id=PeriodId(year=year, month=month),
             level_code="5",
+            qualifying_second_level_paid=qualifying_second_level_paid,
             employment_period=EmploymentPeriod(hired, ended),
             individual_elements=(),
             weekly_hours=WeeklyHours(Decimal(20)) if part_time else None,
@@ -92,9 +94,33 @@ def test_known_termination_after_june_limits_payment_year_months() -> None:
     ]
 
 
-def test_premium_closes_both_elements() -> None:
-    """With a company result premium the June guarantee is EUR 0, not 350."""
-    assert _amounts(_request(date(2020, 1, 1), premium=True)) == []
+def test_generic_premium_closes_only_the_240_euro_element() -> None:
+    """Only a payment under an implementing agreement offsets art. 12 ter."""
+    assert _amounts(_request(date(2020, 1, 1), premium=True)) == [Decimal(110)]
+
+
+@pytest.mark.parametrize(
+    ("paid", "part_time", "remainder"),
+    [
+        ("0", False, "110"),
+        ("50", False, "60"),
+        ("109.99", False, "0.01"),
+        ("110", False, None),
+        ("110.01", False, None),
+        ("20", True, "35"),
+    ],
+)
+def test_only_the_qualifying_payment_offsets_the_proportional_guarantee(
+    paid: str, part_time: bool, remainder: str | None
+) -> None:
+    """Subtract the worker's actual payment from the (possibly prorated) 110."""
+    request = _request(
+        date(2020, 1, 1),
+        premium=True,
+        part_time=part_time,
+        qualifying_second_level_paid=Decimal(paid),
+    )
+    assert _amounts(request) == ([] if remainder is None else [Decimal(remainder)])
 
 
 @pytest.mark.census("tessile-pmi-uniontessile")
@@ -107,16 +133,13 @@ def test_part_time_and_payment_month_service() -> None:
     assert _amounts(_request(date(2026, 3, 10), ended=date(2026, 5, 31))) == []
 
 
-def test_unknown_premium_lists_both_elements() -> None:
-    """An unstated premium leaves both the EUR 240 and EUR 110 unpayable."""
+def test_unknown_premium_does_not_withhold_the_110_element() -> None:
+    """Only the EUR 240 element needs the generic bargaining fact."""
     result = equalisation_outcome(
         _request(date(2020, 1, 1), premium=None), _CCNL, RunKind.REGULAR
     )
-    assert result.events == ()
-    assert result.unknown_codes == (
-        "elemento_garanzia_retributiva",
-        "indennita_sostitutiva",
-    )
+    assert [event.amount for event in result.events] == [Decimal(110)]
+    assert result.unknown_codes == ("elemento_garanzia_retributiva",)
 
 
 @pytest.mark.parametrize(

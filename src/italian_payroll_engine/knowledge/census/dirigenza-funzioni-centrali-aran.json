@@ -699,9 +699,11 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_central_healthcare_overtime_text.py::test_four_hours_of_a_healthcare_manager[day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_central_healthcare_overtime_text.py::test_four_hours_at_the_contract_rate[day]",
         "tests/unit/italian_payroll_engine/working_time/test_dirigenza_fc_healthcare_overtime.py::test_healthcare_hour_uses_thirteenth_accrual_and_156_divisor"
       ],
-      "remediation": "No additional test required for the quoted overtime percentage; keep an end-to-end payroll test for the full hourly base as a separate follow-up."
+      "remediation": "Keep the art. 56 scope and the end-to-end check of the art. 71(4) hourly base as well as the daytime percentage."
     },
     {
       "id": "overtime_healthcare_night_holiday",
@@ -716,9 +718,11 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_central_healthcare_overtime_text.py::test_four_hours_of_a_healthcare_manager[night-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_central_healthcare_overtime_text.py::test_four_hours_at_the_contract_rate[night-holiday]",
         "tests/unit/italian_payroll_engine/working_time/test_overtime_rates_by_text.py::test_dirigenza_night_holiday_overtime_from_march_2020[day0-1.50]"
       ],
-      "remediation": "No additional test required for the quoted overtime percentage; keep an end-to-end payroll test for the full hourly base as a separate follow-up."
+      "remediation": "Keep the art. 56 scope and the end-to-end check of the art. 71(4) hourly base as well as the holiday-night percentage."
     },
     {
       "id": "overtime_healthcare_night_or_holiday",
@@ -731,9 +735,11 @@
       "discriminant": "healthcare_night_or_holiday",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-centrali-aran.json#work_rules.time_supplements.overtime_bands[OT_NOTTURNO_O_FESTIVO].rate",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rate is 30% for night or holiday for DIRIGENTE_SANITARIO; engine working_time.overtime.policies.resolve_overtime_rate reads the band. Missing collected test for this exact CCNL, kind and 30% rate (and end-to-end hourly pay)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_central_healthcare_overtime_text.py::test_four_hours_at_the_contract_rate[night]"
+      ],
+      "remediation": "Keep the art. 56 scope and the end-to-end check of the 30% night rate on the art. 71(4) hourly base."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",

@@ -94,7 +94,6 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Accordo 28 ottobre 2025 - Art. 36 | calcolata, lettura da confermare |
     | Minimo tabellare | Accordo 28 ottobre 2025 - Art. 4 A | non ancora calcolata |
     | Minimo tabellare | Allegato 8, punto 18 | non ancora calcolata |
-    | Minimo tabellare | Allegato 9 - Art. 10 | calcolata |
     | Minimo tabellare | Art. 10 B, p. 112 | calcolata |
     | Minimo tabellare | Art. 11 | non ancora calcolata |
     | Minimo tabellare | Art. 11 - Passaggio temporaneo e cumulo di mansioni | non ancora calcolata |
@@ -107,6 +106,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 3 - Periodo di prova | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Art. 32 | non ancora calcolata |
     | Minimo tabellare | Art. 34 | non ancora calcolata |
+    | Minimo tabellare | Art. 34 - Mensilizzazione | calcolata |
     | Minimo tabellare | Art. 35 | non ancora calcolata |
     | Minimo tabellare | Art. 36 | calcolata |
     | Minimo tabellare | Art. 36 | non ancora calcolata |

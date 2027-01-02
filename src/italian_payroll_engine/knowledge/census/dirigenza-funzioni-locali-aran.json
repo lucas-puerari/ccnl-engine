@@ -1821,7 +1821,11 @@
       "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[pta]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[pta]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_managers_notice_text.py::test_the_months_of_a_dismissed_manager[ceiling-pta]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_managers_notice_text.py::test_the_months_of_a_dismissed_manager[first-two-years-pta]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_managers_notice_text.py::test_the_months_of_a_dismissed_manager[six-and-a-half-pta]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_managers_notice_text.py::test_the_months_of_a_dismissed_manager[six-years-pta]"
       ],
       "remediation": "Collected CCNL-specific payroll test asserts 10 months (8 months + four 15-day increments) for six years of service; add tests for the other seniority boundaries."
     },
@@ -1853,7 +1857,11 @@
       "calculation": "src/italian_payroll_engine:termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[ral]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_funzioni_locali.py::test_the_dismissal_of_a_dirigente_with_six_years[ral]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_managers_notice_text.py::test_the_months_of_a_dismissed_manager[ceiling-ral]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_managers_notice_text.py::test_the_months_of_a_dismissed_manager[first-two-years-ral]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_managers_notice_text.py::test_the_months_of_a_dismissed_manager[six-and-a-half-ral]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_managers_notice_text.py::test_the_months_of_a_dismissed_manager[six-years-ral]"
       ],
       "remediation": "Collected CCNL-specific payroll test asserts 10 months (8 months + four 15-day increments) for six years of service; add tests for the other seniority boundaries."
     },

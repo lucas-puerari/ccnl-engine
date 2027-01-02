@@ -11,6 +11,11 @@ tranche as the base pay and its EPA as the allowance EPA, apart: art. 57
 c. 8 applies the apprentice percentage to the minimo alone (maintainer
 decision of 2026-12-19); level 6°J leaves the table from 2026: only its
 2025 tranche is checked here.
+
+
+Art. 6 (p. 25): level 6°J "avrà termine inderogabilmente il 31 dicembre
+2025", its workers passing to level 6: January 2026 pays 1,625.41 + 23.33 of
+EPA + 8.26 of EDR, 1,657.00.
 """
 
 from __future__ import annotations
@@ -20,7 +25,23 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodInput,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
 
 _STAFF = "logistica-trasporto-confetra"
 _TRAVEL = "logistica-trasporto-confetra-viaggiante"
@@ -275,3 +296,29 @@ def test_the_edr_of_2011(ccnl: str) -> None:
         for allowance in level.fixed_allowances:
             if allowance.code == "EDR_2011":
                 assert allowance.in_service_on == date(2011, 1, 26)
+
+
+@pytest.mark.census("logistica-trasporto-confetra")
+def test_the_junior_level_ends_with_2025() -> None:
+    """A 6°J hired in June 2025 is paid as level 6 in January 2026."""
+    hired = date(2025, 6, 1)
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 1),
+            payment_date=date(2026, 1, 27),
+            employment=Employment(
+                ccnl_id=_STAFF,
+                level_code="6J",
+                category=WorkerCategory.OPERAIO,
+                roles=frozenset(),
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired),
+                level_started_on=hired,
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+            ),
+            employer=EmployerProfile(headcount=Headcount(50)),
+        )
+    )
+
+    assert result.period_gross == Decimal("1657.00")

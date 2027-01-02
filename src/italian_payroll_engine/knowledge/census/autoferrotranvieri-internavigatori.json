@@ -752,6 +752,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[175]",
         "tests/unit/italian_payroll_engine/working_time/test_autoferro_edr_incidence.py::test_the_edr_stays_in_the_extra_months_and_out_of_the_tfr"
       ],
       "remediation": "Recheck against signed source on renewal."
@@ -769,7 +770,40 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_autoferro_edr_incidence.py::test_the_edr_is_paid_whole_in_a_month_of_sickness"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_edr_incidence.py::test_the_edr_is_paid_whole_in_a_month_of_sickness",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[100]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[110]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[116]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[121]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[123]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[129]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[130]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[135]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[138]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[139]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[140]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[143]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[145]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[151]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[153]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[154]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[155]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[158]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[160]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[165]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[170]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[175]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[178]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[180]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[183]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[188]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[190]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[193]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[202]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[205]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[210]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[230]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_edr_of_each_parameter[250]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -923,7 +957,9 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_a_company_week_of_37_hours_divides_by_185"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_a_company_week_of_37_hours_divides_by_185",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_hour_of_a_six_day_week[37-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_hour_of_a_six_day_week[39-hours]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -940,7 +976,9 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[100]"
+        "tests/integration/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[100]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_integrative_treatment[agreement-100]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_integrative_treatment[agreement-250]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -957,7 +995,11 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[250]"
+        "tests/integration/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_with_the_company_agreement_2026_pays_40[250]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_integrative_treatment[agreement-100]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_integrative_treatment[agreement-250]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_integrative_treatment[no-agreement-100]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_integrative_treatment[no-agreement-250]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -974,7 +1016,9 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_without_a_company_agreement_2026_pays_20[100]"
+        "tests/integration/italian_payroll_engine/compensation/test_autoferro_integrative.py::test_without_a_company_agreement_2026_pays_20[100]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_integrative_treatment[no-agreement-100]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_pay_text.py::test_the_integrative_treatment[no-agreement-250]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -1105,17 +1149,19 @@
       "institute": "night_work",
       "variant": "shift_and_nonshift",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "CCNL 1980 art. 11"
+        "document_id": "cnel-735",
+        "section": "Testo unico, art. 17 (nota dal 1 gennaio 1984)"
       },
       "discriminant": "shift_and_nonshift",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.time_supplements",
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_night_hours_take_thirty_outside_and_twenty_in_rotating_shifts"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_night_hours_take_thirty_outside_and_twenty_in_rotating_shifts",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_premiums_of_art_11[night-in-shifts]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_premiums_of_art_11[night-outside-shifts]"
       ],
-      "remediation": "Recheck against signed source on renewal."
+      "remediation": "Recheck the 20%/30% rates under the note effective 1 January 1984, not the original 1980 rates."
     },
     {
       "id": "nursing_breaks_first_year",
@@ -1190,7 +1236,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_overtime_cumulates_on_the_hour_with_the_ratei[weekday-False-rate0]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_overtime_cumulates_on_the_hour_with_the_ratei[weekday-False-rate0]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_hour_of_a_six_day_week[39-hours]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -1749,7 +1796,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_holiday_rest_day_and_night_holiday_work[holiday-rate0]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_supplements.py::test_holiday_rest_day_and_night_holiday_work[holiday-rate0]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_premiums_of_art_11[festive]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -2081,7 +2129,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_anav_impiegati_past_21_hours_of_mission[30-39.82]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_anav_impiegati_past_21_hours_of_mission[30-39.82]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_trasferta_of_anav[impiegato]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -2128,7 +2177,10 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_anav_fractions_of_the_travelling_staff[15-26.55]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_anav_fractions_of_the_travelling_staff[15-26.55]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_trasferta_of_anav[one-third]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_trasferta_of_anav[two-thirds]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_trasferta_of_anav[whole]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },
@@ -2175,7 +2227,11 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[navigazione-9-True-0.90]"
+        "tests/integration/italian_payroll_engine/working_time/test_autoferro_trasferta.py::test_asstra_shares_of_the_daily_pay[navigazione-9-True-0.90]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[lake-whole-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[rail-whole]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-partial]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-whole-night]"
       ],
       "remediation": "Recheck against signed source on renewal."
     },

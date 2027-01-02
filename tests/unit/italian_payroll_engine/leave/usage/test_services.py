@@ -130,8 +130,15 @@ def test_only_a_rolling_bank_is_taken_by_month(
     assert _leave_period(None, event) == (2026, None)
 
 
-def test_only_days_taken_after_the_hours_cut_earn_a_supplement() -> None:
-    """Logistica art. 56 c. 22: five days at half hours need 2.5 days of pay."""
+@pytest.mark.parametrize(("ferie_week", "amount"), [(None, "221.23"), (6, "176.99")])
+def test_only_days_taken_after_the_hours_cut_earn_a_supplement(
+    ferie_week: int | None, amount: str
+) -> None:
+    """Logistica art. 56 c. 22: five days at half hours need 2.5 days of pay.
+
+    A leave week of six days puts Saturday the 7th before the cut, so four
+    days are left after it and need two.
+    """
     event = LeaveTakenEvent(date(2026, 11, 6), _FERIE, Decimal(10))
     request = replace(
         period_request(
@@ -159,13 +166,17 @@ def test_only_days_taken_after_the_hours_cut_earn_a_supplement() -> None:
         ),
     ))
 
-    after, settlement = _taken(ctx, account, leave_terms(ctx))
+    terms = leave_terms(ctx)
+    assert terms.rules is not None
+    rules = terms.rules.model_copy(update={"ferie_week_days": ferie_week})
+
+    after, settlement = _taken(ctx, account, replace(terms, rules=rules))
 
     assert after.balances[0].taken == Decimal(10)
     assert settlement is not None
     (item,) = settlement.items
-    # Level 3 full-time monthly pay is €1,946.84; 2.5 * €1,946.84 / 22 = €221.23.
-    assert item.amount == Decimal("221.23")
+    # Level 3 full-time monthly pay is €1,946.84, over 22 a day.
+    assert item.amount == Decimal(amount)
 
 
 def test_day_permit_paid_by_event_does_not_consume_a_balance() -> None:
@@ -183,3 +194,27 @@ def test_day_permit_paid_by_event_does_not_consume_a_balance() -> None:
     account = LeaveAccount()
 
     assert _taken(ctx, account, leave_terms(ctx)) == (account, None)
+
+
+def test_leave_without_a_balance_does_not_stop_the_ferie_after_it() -> None:
+    """The day permit paid by the event is skipped, the ferie still taken."""
+    request = replace(
+        period_request(
+            month=7,
+            ccnl="pubblici-esercizi-fipe-angem",
+            level="1",
+            events=(
+                LeaveTakenEvent(
+                    date(2026, 7, 10), LeaveBucket.GIORNATE_PERMESSO, Decimal(1)
+                ),
+                LeaveTakenEvent(date(2026, 7, 13), _FERIE, Decimal(1)),
+            ),
+        ),
+        roles=frozenset({"percentualista"}),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    account = LeaveAccount((LeaveBalance(_FERIE, 2026, Decimal(10), Decimal(0)),))
+
+    after, _ = _taken(ctx, account, leave_terms(ctx))
+
+    assert after.balance(_FERIE, 2026).taken == Decimal(1)

@@ -155,7 +155,7 @@ Il contratto indica come scadenza il 31 marzo 2027.
     |---|---|---|
     | Divisore orario (4 clausole) | Art. 48 | non ancora calcolata |
     | Elemento perequativo | Art. 12 bis | calcolata |
-    | Elemento perequativo | Art. 12 ter | calcolata |
+    | Elemento perequativo | Art. 12 ter, p. 12 | calcolata |
     | Interessi per ritardo dello stipendio | Art. 51 | non ancora calcolata |
     | Minimo tabellare | Art. 1 impiegati | non ancora calcolata |
     | Minimo tabellare | Art. 1 intermedi | non ancora calcolata |

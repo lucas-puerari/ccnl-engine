@@ -9513,7 +9513,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "6191ae081cde7d7bf45e2158d386e9b6f235e24f37b2e3c15c69057d93da0cb5",
+    "source_hash": "52dc2e7b5344a28511f5dd94763d314313dba2401009572cc8ede016decd8eb2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11149,6 +11149,7 @@
     },
     "leave_rules": {
       "default_annual_days": "34",
+      "donated_ferie_annual_cap": 30,
       "entitlement_tiers": [
         {
           "service_months_min": 0,

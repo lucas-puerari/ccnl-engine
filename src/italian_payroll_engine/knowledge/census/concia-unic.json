@@ -135,7 +135,8 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_hour_is_a_173rd"
       ],
       "remediation": "Recheck 173 equals Art. 50."
     },
@@ -227,7 +228,8 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_c1_salary_tranche3"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_c1_salary_tranche3",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_minimum_of_c1"
       ],
       "remediation": "Recheck C1 minimum 2234.82 EUR against Annex 1."
     },
@@ -364,7 +366,9 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_a_ind_funzione"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_5.py::TestLoadConciaUnic::test_concia_unic_level_a_ind_funzione",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_function_allowance_of_the_quadri[impiegato]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_function_allowance_of_the_quadri[quadro]"
       ],
       "remediation": "Recheck 25.82 EUR per month equals Art. 46."
     },
@@ -881,6 +885,10 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_weekday_overtime_tiers[46th-47th]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_weekday_overtime_tiers[48th-49th]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_weekday_overtime_tiers[49th-50th]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_weekday_overtime_tiers[50th-51st]",
         "tests/unit/italian_payroll_engine/working_time/test_concia_weekly_overtime.py::test_weekday_event_crosses_weekly_tiers[47-4-51.00]"
       ],
       "remediation": "Recheck Art. 35: 15% for hours 41-48, 25% 49th, 35% thereafter."
@@ -1540,14 +1548,17 @@
       "variant": "coincident_sunday",
       "source": {
         "document_id": "cnel-b101-148617",
-        "section": "Art. 38-39"
+        "section": "Artt. 38 e 50"
       },
       "discriminant": "coincident_sunday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_services.py::test_the_clause_names_its_divisor_and_monthly_pay[concia-unic]"
+        "tests/integration/italian_payroll_engine/compensation/sunday_holiday/test_services.py::test_the_clause_names_its_divisor_and_monthly_pay[concia-unic]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_holiday_on_a_sunday_is_a_25th[d1-with-ipo]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_holiday_on_a_sunday_is_a_25th[d2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_holiday_on_a_sunday_is_a_25th[quadro-without-function]"
       ],
       "remediation": "Recheck Art. 38 and Art. 50: Sunday holiday base monthly pay /25."
     },
@@ -1557,14 +1568,16 @@
       "variant": "easter",
       "source": {
         "document_id": "cnel-b101-148617",
-        "section": "Art. 38-39"
+        "section": "Art. 39"
       },
       "discriminant": "easter",
       "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related rule; verify exact clause values and collect a variant-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_easter_sunday_earns_one_daily_quota[4-quotas1]"
+      ],
+      "remediation": "Recheck the Easter Sunday quota and art. 39 pay base when the agreement changes."
     },
     {
       "id": "sunday_holiday_holiday_and_sunday",
@@ -1699,6 +1712,8 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_notice_of_the_operai[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_concia_pay_clauses_text.py::test_the_notice_of_the_operai[six-days]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-C1-12-resignation-0-6-operaio]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_second_batch_of_tables[concia-unic-E2-13-dismissal-0-15-operaio]"
       ],

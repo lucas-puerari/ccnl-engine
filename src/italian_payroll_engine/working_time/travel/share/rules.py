@@ -120,8 +120,29 @@ def meal_day_amount(
         return series.value_at(event.event_date)
 
 
+def _within_contractual_day(
+    event: TravelAllowanceEvent, share: TravelDailyShare, threshold: Decimal
+) -> bool:
+    """Check the exclusive threshold of the allowance.
+
+    Returns:
+        Whether the mission is at most the threshold; false for an unstated
+        duration when the clause provisionally pays the full allowance.
+    """
+    hours = event.mission_hours
+    if hours is None:
+        if not share.assume_mission_long_enough:
+            _require(event, "mission_hours", "the hours of the whole mission")
+        return False
+    return hours <= threshold
+
+
 def short_trip(
-    event: TravelAllowanceEvent, share: TravelDailyShare, monthly: Decimal
+    event: TravelAllowanceEvent,
+    share: TravelDailyShare,
+    monthly: Decimal,
+    *,
+    rota: str | None = None,
 ) -> Decimal | None:
     """Return the pay of a mission too short for the diaria or of a day trip.
 
@@ -130,10 +151,11 @@ def short_trip(
         share of the hours worked on a day without an overnight stay,
         ``None`` for a day paid the diaria.
     """
-    if share.mission_from_hours is not None:
-        _require(event, "mission_hours", "the hours of the whole mission")
-        if (event.mission_hours or _ZERO) <= share.mission_from_hours:
-            return _ZERO
+    threshold = share.mission_from_hours_by_rota.get(
+        rota or "", share.mission_from_hours
+    )
+    if threshold is not None and _within_contractual_day(event, share, threshold):
+        return _ZERO
     if share.day_trip_hour_rate is None or share.day_trip_hour_divisor is None:
         return None
     _require(event, "overnight", "whether the day has an overnight stay away")
@@ -141,7 +163,7 @@ def short_trip(
         return None
     _require(event, "worked_hours", "the hours worked on the day trip")
     hourly = monthly / share.day_trip_hour_divisor
-    return money(share.day_trip_hour_rate * hourly * (event.worked_hours or _ZERO))
+    return share.day_trip_hour_rate * hourly * (event.worked_hours or _ZERO)
 
 
 def day_trip_amount(

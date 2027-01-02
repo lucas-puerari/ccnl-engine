@@ -44,3 +44,43 @@ def test_only_a_completed_biennium_can_be_paid_from_the_first(
         ),
         Decimal(0),
     ) == Decimal(steps)
+
+
+@pytest.mark.parametrize(
+    ("level", "increment"),
+    [
+        ("Q1", "33.10"),
+        ("Q2", "33.10"),
+        ("A1", "33.10"),
+        ("A2", "32.19"),
+        ("B1", "30.36"),
+        ("B2", "29.57"),
+        ("B3", "29.39"),
+        ("C1", "29.23"),
+        ("C2", "27.17"),
+        ("C3", "26.61"),
+        ("C4", "25.35"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("hired", "steps"),
+    [(date(2023, 12, 1), 1), (date(2000, 1, 1), 9)],
+    ids=["one-biennium", "nine-at-most"],
+)
+def test_the_increment_of_each_level(
+    level: str, increment: str, hired: date, steps: int
+) -> None:
+    """Art. 47 cc. 1 and 4: the level's amount for each biennium, nine at most."""
+    result = regular_period(
+        month=3,
+        employment=Employment(
+            ccnl_id="noleggio-autobus-conducente-anav",
+            level_code=level,
+            contract_type=Permanent(),
+            employment_period=EmploymentPeriod(hired),
+            seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        ),
+    )
+
+    paid = [i.amount for i in result.pay_items if isinstance(i, SeniorityEarning)]
+    assert sum(paid, Decimal(0)) == Decimal(increment) * steps

@@ -96,6 +96,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "meal_benefit_days": "PeriodFacts.meal_benefit_days",
     "meal_voucher_cost": "PeriodFacts.meal_voucher_cost",
     "standard_meal_cost": "PeriodFacts.standard_meal_cost",
+    "qualifying_second_level_paid": "PeriodFacts.qualifying_second_level_paid",
     "project_paid_ytd": "PeriodFacts.project_paid_ytd",
     "annual_cap_salary": "PeriodFacts.annual_cap_salary",
     "foreign_iis_monthly": "PeriodFacts.foreign_iis_monthly",

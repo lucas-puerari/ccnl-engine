@@ -28,6 +28,7 @@ from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
+    NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
 )
@@ -46,7 +47,10 @@ _SUPERMINIMO = (
 )
 
 
-def _paid(event: OvertimeEvent | HolidayWorkEvent, **worker: Any) -> Decimal:  # noqa: ANN401
+def _paid(
+    event: OvertimeEvent | HolidayWorkEvent | NightShiftEvent,
+    **worker: Any,  # noqa: ANN401
+) -> Decimal:
     result = commercio_run(
         event,
         month=event.event_date.month,
@@ -120,3 +124,15 @@ def test_the_sunday_of_a_motorway_fuel_station() -> None:
     event = HolidayWorkEvent(_SUNDAY, hours=_FOUR, kind=HolidayWorkKind.SUNDAY)
 
     assert _paid(event, employer=station) == Decimal("4.34")
+
+
+def test_the_night_premium_of_art_134_is_on_the_actual_pay() -> None:
+    """15% of the actual hour, the superminimo in it, for four night hours.
+
+    4 x 0.15 x 1,823.00 / 168 = 6.51; with 200 more, 4 x 0.15 x 2,023.00 / 168
+    = 7.23.
+    """
+    event = NightShiftEvent(_TUESDAY, hours=_FOUR)
+
+    assert _paid(event) == Decimal("6.51")
+    assert _paid(event, individual_elements=_SUPERMINIMO) == Decimal("7.23")

@@ -306,3 +306,38 @@ def test_tiers_without_a_whole_span_pay_every_hour_at_the_share() -> None:
     paid = travel_hours_pay(_event(travel_hours=Decimal(2)), terms, _NONE)
 
     assert paid == Decimal("17.00")
+
+
+@pytest.mark.parametrize(
+    ("hours", "pay"), [("7.99", "96.73"), ("8", "96.85"), ("8.01", "96.85")]
+)
+def test_daily_cap_on_paid_travel_hours(hours: str, pay: str) -> None:
+    """The cap is per day, with the EDR in the all-allowances hourly quota."""
+    ccnl = load_ccnl("materiali-costruzione-lapidei-confapi")
+    terms = TravelTerms(
+        present(ccnl.work_rules).travel_allowance,
+        "ccnl/materiali-costruzione-lapidei-confapi",
+        hourly=HourlyTerms(
+            ccnl=ccnl,
+            level_code="4",
+            chain=MonthlyPayChain(
+                base=Decimal("2096.25"),
+                seniority=Decimal(0),
+                allowances=(
+                    (
+                        next(
+                            a
+                            for level in ccnl.levels
+                            if level.code == "4"
+                            for a in level.fixed_allowances
+                            if a.code == "EDR"
+                        ),
+                        Decimal("10.33"),
+                    ),
+                ),
+            ),
+        ),
+    )
+    assert travel_hours_pay(
+        _event(days=2, travel_hours=Decimal(hours)), terms, _NONE
+    ) == Decimal(pay)

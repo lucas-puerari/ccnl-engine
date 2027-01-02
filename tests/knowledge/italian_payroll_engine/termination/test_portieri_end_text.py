@@ -167,3 +167,32 @@ def test_a_new_parent_who_resigns_has_the_indemnity() -> None:
     ]
 
     assert paid == [Decimal("2241.40"), None]
+
+
+@pytest.mark.parametrize(
+    ("level", "hired", "due"),
+    [
+        ("B5", HIRED, "649.78"),
+        ("C1", HIRED, "7922.72"),
+        ("C1", date(2023, 1, 1), "5231.27"),
+        ("D1", HIRED, "2372.34"),
+        ("D3", HIRED, "2370.19"),
+    ],
+    ids=["b5", "c1-over-five-years", "c1-up-to-five-years", "d1", "d3"],
+)
+def test_the_notice_in_lieu_of_the_other_workers(
+    level: str, hired: date, due: str
+) -> None:
+    """Arts. 135, 137 and 139 (pp. 80-82): 14, 90 or 60, and 45 calendar days.
+
+    A day is a thirtieth of the month with its thirteenth: B5 1,264.51 and 20.76;
+    C1 2,236.10, 155.00 and 46.66, or 23.33; D1 1,459.90; D3 1,458.58.
+    """
+    result = month(
+        level,
+        4,
+        NoticeIndemnityEvent(_END),
+        employment_period=ended(_END, hired=hired),
+    )
+
+    assert item(result, "2026-04-regular_evt0") == Decimal(due)

@@ -1066,7 +1066,7 @@
       "clause": "Art. 69",
       "text": 0,
       "page": 169,
-      "quote": "preavviso di una settimana (40 ore).",
+      "quote": "settimana (40 ore).",
       "requirement_ids": [
         "termination_notice_operai_seven_days"
       ]
@@ -1231,7 +1231,7 @@
       "clause": "Art. 36",
       "text": 0,
       "page": 116,
-      "quote": "Le ore di effettivo viaggio saranno considerate alla stregua di ore di effettiva",
+      "quote": "massimo di 8 ore giornaliere, comprensiva di tutte le voci e indennità previste.",
       "requirement_ids": [
         "travel_pay_hours"
       ]

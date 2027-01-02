@@ -1680,7 +1680,8 @@
       "calculation": "src/italian_payroll_engine/working_time: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[uneba-uneba-6S-event7-night_work-17.02]"
+        "tests/integration/italian_payroll_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[uneba-uneba-6S-event7-night_work-17.02]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_uneba_hours_text.py::test_the_ordinary_hours_with_a_premium[night-unplanned]"
       ],
       "remediation": "Recheck the 25% premium when the text changes."
     },
@@ -2775,10 +2776,11 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[last-day]",
-        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[first-late-day]",
         "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[150-days]",
-        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_notice_asks_the_legal_rate"
+        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[first-late-day]",
+        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[last-day]",
+        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_notice_asks_the_legal_rate",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_tfr_term_text.py::test_interest_from_the_end_once_three_months_have_passed[one-day-late]"
       ],
       "remediation": "Recheck art. 76 (PDF pp. 81-82). The caller states the legal rate of the year (TerminationTFREvent.official_rate)."
     },
@@ -2795,9 +2797,11 @@
       "calculation": "termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[last-day]",
+        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_decision_names_the_term_and_the_days_since_the_end",
         "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[first-late-day]",
-        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_decision_names_the_term_and_the_days_since_the_end"
+        "tests/integration/italian_payroll_engine/severance/settlement/interest/test_uneba_interest.py::test_the_interest_runs_from_the_end[last-day]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_tfr_term_text.py::test_interest_from_the_end_once_three_months_have_passed[one-day-late]",
+        "tests/knowledge/italian_payroll_engine/termination/test_uneba_tfr_term_text.py::test_interest_from_the_end_once_three_months_have_passed[within-three-months]"
       ],
       "remediation": "Recheck art. 76 (PDF p. 81): three months from the end."
     },

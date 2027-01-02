@@ -160,3 +160,32 @@ def test_wood_artisan_october_2026_payroll() -> None:
 def test_wood_other_levels_2026() -> None:
     """All eight wood grades at the January boundary, p. 4."""
     assert _actual(date(2026, 1, 1), _WOOD) == _printed(0, _WOOD)
+
+
+@pytest.mark.parametrize(
+    ("sector", "level", "month", "tabellare"),
+    [
+        ("lapidei", "5", 1, "1718.71"),
+        ("lapidei", "5", 10, "1762.71"),
+        ("legno", "D", 1, "1639.71"),
+    ],
+    ids=["stone-third-tranche", "stone-fourth-tranche", "wood-third-tranche"],
+)
+def test_artisan_tables_of_2026_reach_the_payslip(
+    sector: str, level: str, month: int, tabellare: str
+) -> None:
+    """Art. 44, signed tables pp. 4 and 6-7: the printed amount is the month.
+
+    Stone 5: 1,678.71 + 40 = 1,718.71, then + 44 = 1,762.71.
+    """
+    result = commercio_run(
+        month=month,
+        ccnl_id=_ID,
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employer=EmployerProfile(headcount=Headcount(20), subsector=sector),
+    )
+
+    assert [
+        i.amount for i in result.pay_items if i.item_id.startswith("base_salary")
+    ] == [Decimal(tabellare)]

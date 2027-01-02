@@ -28,6 +28,10 @@ __all__ = ["LEAVE_DEFAULTS"]
 
 #: Classification of each defaulted field of these events.
 LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
+    "FerieDonation.returned": absence_is_fact(
+        "the need continues; reconcile the unused part once it ends"
+    ),
+    "LeaveTakenEvent.donation": absence_is_fact("leave taken from personal accrual"),
     "AbsenceEvent.child_born_on": requires_fact(
         "absence",
         "event.child_born_on",

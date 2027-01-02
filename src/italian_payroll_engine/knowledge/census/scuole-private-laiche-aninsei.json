@@ -1054,7 +1054,8 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on1-70.00-90.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on1-70.00-90.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired0-90.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1088,7 +1089,9 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on3-45.00-65.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on3-45.00-65.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired1-65.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired2-65.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1105,7 +1108,9 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on4-35.00-55.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on4-35.00-55.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired3-55.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired4-55.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1122,7 +1127,9 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on5-25.00-45.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on5-25.00-45.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired5-45.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired6-45.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1139,7 +1146,9 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on6-15.00-35.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on6-15.00-35.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired7-35.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired8-35.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1156,7 +1165,10 @@
       "calculation": "src/italian_payroll_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on7-0.00-20.00]"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on7-0.00-20.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired10-20.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired11-0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_salario_di_anzianita_of_the_hire[hired9-20.00]"
       ],
       "remediation": "Reconfirm cohort amounts against Art. 24 on renewal."
     },
@@ -1528,6 +1540,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_notice_not_given_on_dismissal[II-past-ten]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-I-121-dismissal-2]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
@@ -1545,6 +1558,8 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_notice_not_given_on_dismissal[I-ten-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_notice_withheld_on_resignation",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-II-120-resignation-1]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
@@ -1562,6 +1577,8 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_notice_not_given_on_dismissal[III]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_notice_not_given_on_dismissal[VII]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VII-1-dismissal-3]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."
@@ -1579,6 +1596,8 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_notice_not_given_on_dismissal[VIII_A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_aninsei_clauses_text.py::test_the_notice_not_given_on_dismissal[VIII_B]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_tables_in_months[scuole-private-laiche-aninsei-VIII_B-1-resignation-4]"
       ],
       "remediation": "Reconfirm level and service-year threshold on renewal."

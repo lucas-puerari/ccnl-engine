@@ -593,6 +593,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/extra_month/test_maternity_share.py::test_the_ratei_settled_at_the_end_weigh_the_share",
+        "tests/knowledge/italian_payroll_engine/absence/test_anaste_maternity_thirteenth_text.py::test_the_months_on_leave_weigh_a_fifth",
         "tests/knowledge/italian_payroll_engine/absence/test_anaste_leaves_text.py::test_the_two_april_holidays_exclude_the_thirteenth_from_inps_offset"
       ],
       "remediation": "Art. 46 c. 23 (PDF p. 51): value holidays at the daily quota and offset INPS net of the thirteenth share, as in c. 15. The employer pays 20% of the thirteenth."

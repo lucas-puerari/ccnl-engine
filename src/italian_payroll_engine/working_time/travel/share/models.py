@@ -105,6 +105,8 @@ class TravelDailyShare(BaseModel):
             ``"hourly"`` for the hour of the premiums of the CCNL, on its own
             divisor (Edilizia ANCE art. 21: the elements of art. 24 n. 3).
         divisor: Divisor of the monthly pay that gives the daily one.
+        discount_before_rounding: Apply the mission discount to the raw share,
+            not the rounded daily allowance (Unimatica art. 47).
         no_overnight_discount: Share the diaria drops by on a day without
             an overnight stay away (Commercio: a third; Farmacie municipalizzate
             art. 26: all, the diaria is "per ogni pernottamento").
@@ -168,6 +170,10 @@ class TravelDailyShare(BaseModel):
             diaria, every day of it then paid (Legno-lapidei artigianato art.
             48 bis: "qualora questa superi le 24 ore [...] per tutto il
             periodo di durata della trasferta"); ``None`` pays every mission.
+        mission_from_hours_by_rota: Contractual daily hours that replace the
+            default threshold for the specified rota (Federdat arts. 80-87).
+        assume_mission_long_enough: Keep the allowance when the mission hours
+            are unstated, with a non-blocking notice.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -175,6 +181,7 @@ class TravelDailyShare(BaseModel):
     rate: Decimal = Field(gt=Decimal(0), le=Decimal(5))
     base: Literal["minimum", "pay", "normal", "hourly"]
     divisor: Decimal = Field(default=Decimal(26), gt=Decimal(0))
+    discount_before_rounding: bool = False
     no_overnight_discount: Decimal = Field(
         default=Decimal(0), ge=Decimal(0), le=Decimal(1)
     )
@@ -201,6 +208,8 @@ class TravelDailyShare(BaseModel):
     )
     overnight_pays_none: bool = False
     mission_from_hours: Decimal | None = Field(default=None, gt=Decimal(0))
+    mission_from_hours_by_rota: dict[str, Decimal] = Field(default_factory=dict)
+    assume_mission_long_enough: bool = False
     no_overnight_deduction: Decimal | None = Field(default=None, gt=Decimal(0))
     day_trip_levels: dict[str, DayTripAmounts] = Field(default_factory=dict)
     day_rates: tuple[MissionDayRate, ...] = ()

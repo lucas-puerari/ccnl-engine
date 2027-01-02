@@ -90,6 +90,7 @@ from italian_payroll_engine.irpef.other_income.inputs import (
     IncomeEstimateQuality,
 )
 from italian_payroll_engine.irpef.prior.inputs import PriorEmployerIncome
+from italian_payroll_engine.leave.inputs import FerieDonation
 from italian_payroll_engine.leave.study.models import StudyPermitKind
 from italian_payroll_engine.pension_fund.inputs import (
     NoPensionFund,
@@ -233,6 +234,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             PensionFundEnrolment,
             PersonalWithholding,
             PersonalWithholdingKind,
+            FerieDonation,
             LeaveHours,
             WeatherStopDay,
             PeriodFacts,

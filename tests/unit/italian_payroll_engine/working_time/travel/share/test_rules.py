@@ -25,8 +25,11 @@ from italian_payroll_engine.working_time.travel.share.models import (
 from italian_payroll_engine.working_time.travel.share.rules import (
     day_rate,
     day_trip_amount,
+    expense_amount,
+    last_fraction,
     meal_day_amount,
     mission_quotas,
+    short_trip,
 )
 
 if TYPE_CHECKING:
@@ -141,6 +144,28 @@ def test_a_day_trip_of_a_level_needs_the_overnight_stay() -> None:
         day_trip_amount(_event(hours_away=Decimal(13)), _LEVELS, "D")
 
 
+_EXPENSES = CcnlTravelAllowance(
+    expense_share=Decimal("0.2"), day_expense_share=Decimal("0.1")
+)
+_SHORT = TravelDailyShare(
+    rate=Decimal("0.20"), base="pay", mission_from_hours=Decimal(24)
+)
+_HOURLY = TravelDailyShare(
+    rate=Decimal("0.20"),
+    base="pay",
+    day_trip_hour_rate=Decimal("0.15"),
+    day_trip_hour_divisor=Decimal(174),
+)
+_STEPPED = TravelDailyShare(
+    rate=Decimal("0.40"),
+    base="minimum",
+    day_rates=(MissionDayRate(from_day=7, rate=Decimal("0.25")),),
+)
+_LAST_FRACTION = TravelDailyShare(
+    rate=Decimal("0.40"), base="minimum", last_fraction_from=Decimal(8)
+)
+
+
 @pytest.mark.parametrize(
     ("rule", "event", "field", "reason"),
     [
@@ -165,10 +190,66 @@ def test_a_day_trip_of_a_level_needs_the_overnight_stay() -> None:
             "the hours of the mission",
             id="day-trip-hours",
         ),
+        pytest.param(
+            partial(day_trip_amount, share=_LEVELS, level="D"),
+            _event(),
+            "overnight",
+            "whether the mission has an overnight stay",
+            id="day-trip-overnight",
+        ),
+        pytest.param(
+            partial(expense_amount, rules=_EXPENSES),
+            _event(),
+            "overnight",
+            "whether the day has an overnight stay away",
+            id="expenses-overnight",
+        ),
+        pytest.param(
+            partial(expense_amount, rules=_EXPENSES),
+            _event(overnight=True),
+            "documented_expenses",
+            "the documented board and lodging",
+            id="expenses-documented",
+        ),
+        pytest.param(
+            partial(short_trip, share=_SHORT, monthly=Decimal(1740)),
+            _event(),
+            "mission_hours",
+            "the hours of the whole mission",
+            id="contractual-day",
+        ),
+        pytest.param(
+            partial(short_trip, share=_HOURLY, monthly=Decimal(1740)),
+            _event(),
+            "overnight",
+            "whether the day has an overnight stay away",
+            id="hourly-day-overnight",
+        ),
+        pytest.param(
+            partial(short_trip, share=_HOURLY, monthly=Decimal(1740)),
+            _event(overnight=False),
+            "worked_hours",
+            "the hours worked on the day trip",
+            id="hourly-day-hours",
+        ),
+        pytest.param(
+            partial(day_rate, share=_STEPPED),
+            _event(),
+            "mission_day",
+            "the day of the mission the block starts on",
+            id="day-rate",
+        ),
+        pytest.param(
+            partial(last_fraction, share=_LAST_FRACTION),
+            _event(hours_away=Decimal(8)),
+            "mission_hours",
+            "the hours of the whole mission",
+            id="last-fraction",
+        ),
     ],
 )
 def test_a_missing_day_allowance_fact_names_what_to_supply(
-    rule: Callable[[TravelAllowanceEvent], Decimal | None],
+    rule: Callable[[TravelAllowanceEvent], object],
     event: TravelAllowanceEvent,
     field: str,
     reason: str,

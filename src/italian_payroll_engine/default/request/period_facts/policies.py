@@ -378,6 +378,13 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         _PERIOD_REPORTED,
         "certified annual salary is required for these designated payments",
     ),
+    "PeriodFacts.qualifying_second_level_paid": requires_fact(
+        "base_salary",
+        "facts.qualifying_second_level_paid",
+        _PERIOD_REPORTED,
+        "the qualifying second-level amount is unknown; Uniontessile art. 12 ter "
+        "pays the full entitlement with a non-blocking notice",
+    ),
     "PeriodFacts.project_paid_ytd": requires_fact(
         "base_salary",
         "facts.project_paid_ytd",

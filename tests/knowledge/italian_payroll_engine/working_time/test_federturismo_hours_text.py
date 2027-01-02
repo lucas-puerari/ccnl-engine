@@ -42,6 +42,8 @@ from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     AbsenceEvent,
     HolidayWorkEvent,
+    HolidayWorkKind,
+    NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
 )
@@ -220,3 +222,35 @@ def test_the_regular_overtime_is_in_the_tfr(regular: bool, quota: str) -> None:
     result = run(9, events=(event,))
     (decision,) = (d for d in result.decisions if d.capability == "tfr")
     assert decision.inputs["quota"] == Decimal(quota)
+
+
+@pytest.mark.parametrize(
+    ("subsector", "roles", "expected"),
+    [
+        ("strutture_alberghiere", frozenset[str](), "19.84"),
+        ("strutture_alberghiere", frozenset({"qualifica_notturna"}), "9.53"),
+        ("pubblici_esercizi", frozenset[str](), "19.84"),
+        ("aria_aperta", frozenset[str](), "19.84"),
+    ],
+    ids=["hotel", "qualifica-notturna", "pubblici-esercizi", "aria-aperta"],
+)
+def test_the_night_hours(subsector: str, roles: frozenset[str], expected: str) -> None:
+    """Eight hours from midnight, at 1,706.59 / 172.
+
+    25% in the hotels, 12% for their qualifica notturna (art. 174, p. 158), 25% in
+    the pubblici esercizi (art. 263) and in the open air (art. 337).
+    """
+    night = NightShiftEvent(_DAY, hours=Decimal(8))
+    result = run(9, subsector, events=(night,), employment={"roles": roles})
+
+    assert amount(result, "_evt0") == Decimal(expected)
+
+
+def test_a_sunday_worked_with_the_rest_on_another_day() -> None:
+    """Art. 85 (pp. 103-104): 10% alone of eight hours, 1,706.59 / 172 x 8 x 10%."""
+    sunday = HolidayWorkEvent(
+        date(2026, 9, 13), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY
+    )
+    result = run(9, events=(sunday,), weekly_rest_day=Weekday.WEDNESDAY)
+
+    assert amount(result, "_evt0") == Decimal("7.94")

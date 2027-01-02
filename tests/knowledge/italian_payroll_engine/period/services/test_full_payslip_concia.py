@@ -126,17 +126,17 @@ def _year_total(account: str) -> Decimal:
     return sum((_posted(r, account) for r in _runs()), _ZERO)
 
 
-#: The November run, which pays 1 November 2026, a holiday on a Sunday.
-_NOVEMBER = 10
+#: April pays Easter (art. 39); November pays All Saints on Sunday (arts. 38 and 50).
+_HOLIDAY_RUNS = {3, 10}
 
 
 def _payment(index: int) -> ConciaPayment:
     """Return the oracle of the payment at ``index``.
 
     Returns:
-        The November payment, or the payment of any other run.
+        The payment with the holiday quota in April or November, or the plain one.
     """
-    if index == _NOVEMBER:
+    if index in _HOLIDAY_RUNS:
         return ORACLE.november
     return ConciaPayment(
         gross=ORACLE.monthly_gross,

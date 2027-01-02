@@ -15,6 +15,7 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_sf_ferie_text.py::test_the_ferie_of_the_week[five-days]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_ferie_of_the_week[5-22]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
@@ -32,6 +33,7 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_sf_ferie_text.py::test_the_ferie_of_the_week[six-days]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_ferie_of_the_week[6-26]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
@@ -42,13 +44,15 @@
       "variant": "termination_accrual",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General art. 87"
+        "section": "Parte generale, art. 87"
       },
       "discriminant": "termination_accrual",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#parameters.accrual_rule",
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_sf_ferie_text.py::test_the_month_of_the_exit[fifteen-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_assiv_sf_ferie_text.py::test_the_month_of_the_exit[sixteen-days]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_ferie_accrue_and_settle[vigilanza-privata-assiv-sf-5-22]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
@@ -66,6 +70,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_the_daily_pay_of_the_week[five-days]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_daily_quota_of_the_week[5-by_22]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
@@ -83,6 +88,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_the_daily_pay_of_the_week[six-days]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sf_daily_quota_of_the_week[None-by_26]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
@@ -460,7 +466,9 @@
       "calculation": "src/italian_payroll_engine: overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_overtime_beyond_the_48th_hour"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_overtime_beyond_the_48th_hour",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_weekday_overtime_above_the_48th_hour[above-48th]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_weekday_overtime_above_the_48th_hour[across-48th]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -792,7 +800,8 @@
       "calculation": "src/italian_payroll_engine: part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_supplementary_hours_of_part_time"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_supplementary_hours_of_part_time",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_the_supplementary_hours_of_a_part_time"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -907,7 +916,7 @@
       "variant": "comporto_multiple_240_days",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General art. 125; SF art. 30"
+        "section": "Parte generale, art. 125; SF art. 30"
       },
       "discriminant": "comporto_multiple_240_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules.max_duration_days",
@@ -922,13 +931,15 @@
       "variant": "paid_180_days",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General art. 124; SF art. 30"
+        "section": "Parte generale, art. 124; SF art. 30"
       },
       "discriminant": "paid_180_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.sickness_rules",
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_sickness_pays_180_days[day-180]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_sickness_pays_180_days[day-182]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sickness_pays_the_full_net_pay_for_180_days[vigilanza-privata-assiv-sf]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
@@ -939,7 +950,7 @@
       "variant": "same_illness_300_days",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General art. 125; SF art. 30"
+        "section": "Parte generale, art. 125; SF art. 30"
       },
       "discriminant": "same_illness_300_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#coverage.notes[6] (limitation only; work_rules.sickness_rules.max_duration_days=240)",
@@ -961,7 +972,8 @@
       "calculation": "src/italian_payroll_engine: sixth_day",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sixth_day_premium"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_hv17_texts.py::test_the_sixth_day_premium",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_the_premium_of_the_day[sixth-day]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -978,7 +990,8 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event2-SF_FESTIVO_DIURNO-23.36]"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event2-SF_FESTIVO_DIURNO-23.36]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_the_premium_of_the_day[holiday-day]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1010,7 +1023,8 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event3-SF_FESTIVO_NOTTURNO-29.20]"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_and_holiday_premiums[event3-SF_FESTIVO_NOTTURNO-29.20]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_the_premium_of_the_day[holiday-night]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1042,7 +1056,9 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_ognissanti_on_the_sunday_rest[5-58.25-22]"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_ognissanti_on_the_sunday_rest[5-58.25-22]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_ognissanti_on_the_sunday_rest[five-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_ognissanti_on_the_sunday_rest[six-days]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1089,7 +1105,8 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered_after_seven_days-SF_RIPOSO_SETTIMANALE_OLTRE_7-7.29]"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered_after_seven_days-SF_RIPOSO_SETTIMANALE_OLTRE_7-7.29]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_a_rest_day_worked[late-recovery]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1106,7 +1123,9 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered-SF_RIPOSO_SETTIMANALE-4.86]"
+        "tests/integration/italian_payroll_engine/working_time/test_assiv_sf_rest_day.py::test_one_rest_day_worked[recovered-SF_RIPOSO_SETTIMANALE-4.86]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_a_rest_day_worked[recovered-five-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_a_rest_day_worked[recovered]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
     },
@@ -1138,6 +1157,7 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_the_premium_of_the_day[sunday-day]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_rates_of_the_2024_agreement[SF_DOMENICALE_DIURNO-day3-0.15]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"
@@ -1155,6 +1175,7 @@
       "calculation": "src/italian_payroll_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_assiv_sf_premiums_text.py::test_the_premium_of_the_day[sunday-night]",
         "tests/unit/italian_payroll_engine/working_time/test_assiv_sf_premiums.py::test_the_sunday_rates_of_the_2024_agreement[SF_DOMENICALE_NOTTURNO-day7-0.20]"
       ],
       "remediation": "Recheck the linked test against the signed clause when the text changes"

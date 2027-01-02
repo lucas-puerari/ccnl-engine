@@ -700,10 +700,10 @@
     {
       "id": "termination_notice",
       "variant": "levels_tenure",
-      "clause": "Art. 71",
+      "clause": "Art. 71, I",
       "text": 0,
       "page": 39,
-      "quote": "Livello IV - V 30 giorni di 35 giorni di 40 giorni di",
+      "quote": "per licenziamento o in ipotesi di dimissioni [...] Livello IV - V 30 giorni di 35 giorni di 40 giorni di [...] Livello VI 20 giorni di 25 giorni di 30 giorni di",
       "requirement_ids": [
         "termination_notice_levels_tenure"
       ]

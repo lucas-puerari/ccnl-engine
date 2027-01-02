@@ -154,7 +154,7 @@ Il contratto indica come scadenza il 31 dicembre 2028.
     | Malattia | Articolo 12 | calcolata, lettura da confermare |
     | Malattia (3 clausole) | Articolo 34 | calcolata |
     | Malattia | Articolo 34 [↗](https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf) | calcolata, lettura da confermare |
-    | Malattia | Articolo 6 [↗](https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf) | calcolata |
+    | Malattia | Articolo 6 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

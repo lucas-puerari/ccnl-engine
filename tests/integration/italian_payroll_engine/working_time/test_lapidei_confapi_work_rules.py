@@ -11,7 +11,7 @@ decision of 2026-12-06, worker-favourable reading).  Art. 51 (pp. 145-147):
 Level 5, January 2026: 2014.85 minimum, EDR 10.33 out of the hourly base.
 Four overtime hours: 4 x 2014.85 / 174 x 1.30 = 60.21; two on the sixth day:
 2 x 11.5796 x 1.40 = 32.42.  A two-day mission of 30 hours with two travel
-hours a day: 2 x (20% x 2025.18 / 25 + 2 x 11.58) = 78.72.
+hours a day: 2 x (20% x 2025.18 / 25 + 2 x 2025.18 / 174) = 78.96 (daily rounding).
 """
 
 from __future__ import annotations
@@ -76,4 +76,4 @@ def test_overtime_and_the_sixth_day() -> None:
 @pytest.mark.census("materiali-costruzione-lapidei-confapi")
 def test_a_mission_past_24_hours_pays_the_diaria_and_the_travel_hours() -> None:
     """20% of the daily pay over 25 a day, travel hours at 100%."""
-    assert _items()["evt2"] == Decimal("78.72")
+    assert _items()["evt2"] == Decimal("78.96")

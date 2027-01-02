@@ -509,7 +509,8 @@
       "calculation": "hourly_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_6_3.py::TestLoadInformaticaPmiUnimatica::test_informatica_pmi_unimatica_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_6_3.py::TestLoadInformaticaPmiUnimatica::test_informatica_pmi_unimatica_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_hours_text.py::test_the_element_of_the_firm_out_of_the_funds_is_in_the_hour[in-the-funds]"
       ],
       "remediation": "Bundle parameters.hourly_divisor.periods=169; collected loader test verifies 169."
     },
@@ -589,7 +590,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_ordinary_night_hours_add_fifty_five_percent"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_ordinary_night_hours_add_fifty_five_percent",
+        "tests/knowledge/italian_payroll_engine/working_time/test_unimatica_premiums_text.py::test_the_sunday_and_the_night_of_a_guard[another-operaio-night]"
       ],
       "remediation": "Bundle work_rules.time_supplements.supplement_bands.U_NIGHT.rate=0.55; collected hand-oracle test verifies computed amount."
     },
@@ -1629,9 +1631,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[first-month]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[first-month]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_travel_text.py::test_the_allowance_for_a_day_of_trasferta[a-day-of-trasferta]"
       ],
-      "remediation": "Recheck 30% of a day of pay, a 26th of the month (a reading: the clause gives no divisor). The caller states only a trip of 150 km or more outside the comune of the firm."
+      "remediation": "Recheck 30% of the daily pay, read as 7.8 hours over 169 (not a 26th; art. 47 does not set the divisor). The caller states a qualifying trip outside the comune."
     },
     {
       "id": "travel_allowance_habitual",
@@ -1647,7 +1650,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[habitual]",
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[largest]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[largest]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_unimatica_travel_text.py::test_the_allowance_for_a_day_of_trasferta[habitual]"
       ],
       "remediation": "Recheck 10% when travel is habitual to the job."
     },
@@ -1665,9 +1669,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[second-month]",
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[third-month]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_unimatica_mission.py::test_the_share_of_the_daily_pay_falls_with_the_length_of_the_mission[third-month]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_unimatica_general_part_text.py::test_the_mission_share_is_taken_before_rounding[second-month]"
       ],
-      "remediation": "Recheck 20% after the first month and 10% after the second."
+      "remediation": "Apply 20% after the first month and 10% after the second to the unrounded daily pay; recheck those percentages on renewal."
     },
     {
       "id": "una_tantum_june_2025",

@@ -481,7 +481,8 @@
       "calculation": "hourly_divisor",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_two_hours_not_recovered_are_priced_over_156"
       ],
       "remediation": "Use the 156 divisor for ordinary hourly quotas under Art. 59(4)."
     },
@@ -1408,9 +1409,12 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_health_manager_notice_text.py::test_the_notice_not_given_to_a_manager[ceiling]",
+        "tests/knowledge/italian_payroll_engine/termination/test_health_manager_notice_text.py::test_the_notice_not_given_to_a_manager[first-band]",
+        "tests/knowledge/italian_payroll_engine/termination/test_health_manager_notice_text.py::test_the_notice_not_given_to_a_manager[half-year-counts]",
         "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[1-8-0-8-dirigenza-sanitaria-area-sanita-aran]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[30-8-15-8.5-dirigenza-sanitaria-area-sanita-aran]",
-        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[114-12-0-12-dirigenza-sanitaria-area-sanita-aran]"
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[114-12-0-12-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/unit/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[30-8-15-8.5-dirigenza-sanitaria-area-sanita-aran]"
       ],
       "remediation": "Verify the eight-month initial employer band, the half-year rounding and the twelve-month ceiling."
     },
