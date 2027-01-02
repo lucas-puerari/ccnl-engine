@@ -2218,6 +2218,17 @@
       "requirement_ids": [
         "base_salary_school_supplement_2023"
       ]
+    },
+    {
+      "id": "bonus_lump_sum",
+      "variant": "school_2022_23_service",
+      "clause": "Art. 75 cc. 1-3",
+      "text": 2,
+      "page": 92,
+      "quote": "di Euro 63,84 per i docenti e di Euro 44,11 per il personale ATA.",
+      "requirement_ids": [
+        "bonus_lump_sum_school_2022_23_service"
+      ]
     }
   ],
   "exclusions": [

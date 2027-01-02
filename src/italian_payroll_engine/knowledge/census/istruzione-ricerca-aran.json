@@ -951,6 +951,25 @@
       "remediation": "Art. 21 p. 31 (2007): \"Il diritto alla fruizione del servizio di mensa gratuita\". Free meals are a service; no cash payroll sum is owed."
     },
     {
+      "id": "bonus_lump_sum_school_2022_23_service",
+      "institute": "bonus_lump_sum",
+      "variant": "school_2022_23_service",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 75"
+      },
+      "discriminant": "school_2022_23_service",
+      "rule": "di Euro 63,84 per i docenti e di Euro 44,11 per il personale ATA.",
+      "calculation": "bonus_lump_sum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_art75_text.py::test_2022_23_school_service_award[DOCENTE_SECONDARIA-impiegato-18-18-63.84]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_art75_text.py::test_2022_23_school_service_award[COLLABORATORE_SCOLASTICO-operaio-36-36-44.11]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_art75_text.py::test_2022_23_school_service_award[COLLABORATORE_SCOLASTICO-operaio-18-36-22.06]"
+      ],
+      "remediation": "The role attests eligible 2022-23 service (permanent or annual/through-June; fixed-term start by 31 December 2022 with no early cessation) and requests the outstanding award. No mandatory payment month is stated. Pay once, pro rata for part-time, outside indirect pay and TFR under arts. 72 and 75."
+    },
+    {
       "id": "bonus_lump_sum_school_2024_cohort",
       "institute": "bonus_lump_sum",
       "variant": "school_2024_cohort",
