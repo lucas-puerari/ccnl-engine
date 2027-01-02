@@ -80,7 +80,7 @@ Poi contano le parole della clausola:
 
 Se la clausola lo esclude dal TFR, resta escluso anche dal calcolo delle ferie retribuite, del preavviso, delle festività di domenica, delle ore e dei premi basati sulla paga.
 
-Questi campi di `ContractualFund` coprono i casi particolari:
+Questi campi coprono i casi particolari:
 
 - `annual` ripartisce una quota annua su dodici mesi, come Qu.A.S. dopo il primo anno.
 - Un `group` riunisce fondi alternativi per un solo obbligo: E.B.M. Confapi costa 5 € con RLS interno, 6 € senza; se non ne indichi nessuno, paga una volta l'elemento.
