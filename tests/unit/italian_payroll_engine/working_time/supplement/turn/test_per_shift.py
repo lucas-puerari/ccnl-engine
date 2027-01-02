@@ -19,6 +19,7 @@ from italian_payroll_engine.event.facade import (
     ShiftWorkEvent,
 )
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.inputs import ShiftKind
 from italian_payroll_engine.working_time.supplement.models import SupplementBand
 from italian_payroll_engine.working_time.supplement.turn.rules import shift_pay
 
@@ -271,3 +272,13 @@ def test_a_minimum_just_under_the_whole_turn_is_allowed() -> None:
     """11.99 hours of 12 are a valid minimum."""
     band = _turn_band(whole_shift_hours="12", minimum_shift_hours="11.99")
     assert band.minimum_shift_hours == Decimal("11.99")
+
+
+def test_no_turn_has_no_minimum_length() -> None:
+    """A paid day off states no turn: its hours pay nothing and are accepted."""
+    band = _turn_band(whole_shift_hours="12", minimum_shift_hours="6")
+    event = ShiftWorkEvent(_DAY, kind=ShiftKind.DAY, hours=Decimal(1), shifts=0)
+
+    pay = shift_pay(event, band, Decimal(100), HourlyTerms(), _WHERE)
+
+    assert pay == (Decimal(0), Decimal(0))
