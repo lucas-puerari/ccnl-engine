@@ -278,7 +278,8 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/working_time/supplement/test_assipan_night.py::test_eight_night_hours_add_half_the_hourly_pay"
+        "tests/integration/italian_payroll_engine/working_time/supplement/test_assipan_night.py::test_eight_night_hours_add_half_the_hourly_pay",
+        "tests/knowledge/italian_payroll_engine/working_time/test_assipan_night_text.py::test_eight_night_hours_add_half_the_hourly_pay"
       ],
       "remediation": "Collect a dedicated panificazione-assipan payroll scenario for night_work_hours_21_to_04 using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.supplement_bands[0]; check the rate against Art. 34 bis."
     },
@@ -331,6 +332,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[weekday]",
         "tests/unit/italian_payroll_engine/working_time/test_weekly_overtime_thresholds.py::test_panificazione_pays_thirty_percent_from_the_41st_hour"
       ],
       "remediation": "Collect a dedicated panificazione-assipan payroll scenario for overtime_weekday_30_percent using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands[0]; check the rate against Art. 33."
