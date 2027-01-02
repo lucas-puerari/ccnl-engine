@@ -73,6 +73,9 @@ class EmployerPaidLeave(BaseModel):
         not_paid: Allowances out of the pay of ``share``; ``None`` when the
             leave keeps them all.  The days at the share of the law are of
             the whole pay.
+        working_days: Whether ``max_days`` of the sickness of a child are
+            working days (``AbsenceEvent.working_days``; Forze di polizia,
+            D.P.R. 39/2018 art. 8 c. 3) and not calendar ones.
         provenance: The clause.
     """
 
@@ -83,6 +86,7 @@ class EmployerPaidLeave(BaseModel):
     max_days: int | None = Field(default=None, ge=1)
     child_age_years: int | None = Field(default=None, ge=1)
     not_paid: AllowancesNotPaid | None = None
+    working_days: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

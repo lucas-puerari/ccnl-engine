@@ -11,11 +11,11 @@
         "section": "Art. 28"
       },
       "discriminant": "general_2022",
-      "rule": "No operative bundle value/reader for annual_leave_general_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "Planning of the leave, no amount",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the specific Art. 28 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "D.P.R. 57/2022 art. 28 (p. 44) plans the leave and sets no days and no pay: \"il congedo ordinario può essere scaglionato in più periodi, garantendo il godimento di almeno 4 settimane di congedo annuale\". The days by service are those of D.P.R. 395/1995 art. 14, read in work_rules.leave_rules."
     },
     {
       "id": "base_salary_rank_2019_2022",
@@ -128,11 +128,16 @@
         "section": "Art. 12"
       },
       "discriminant": "bolzano_valle_daosta_2009",
-      "rule": "No operative bundle value/reader for bilingualism_bolzano_valle_daosta_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[IND_BILINGUISMO_*]",
       "calculation": "bilingualism",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 12 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[bilingual_a-COMMISSARIO-227.91]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[bilingual_b-ISPETTORE-189.94]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[bilingual_c-AGENTE-151.97]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[bilingual_d-AGENTE-136.85]"
+      ],
+      "remediation": "D.P.R. 51/2009 art. 12 c. 3 (p. 17): 227.91, 189.94, 151.97 and 136.85 a month by certificate, Bolzano, Trento offices with regional competence and Valle d'Aosta; the caller states the role bilingual_a to bilingual_d. Twelve monthly payments, out of the thirteenth."
     },
     {
       "id": "bomb_disposal_allowance_specialist_2022",
@@ -143,11 +148,13 @@
         "section": "Art. 20"
       },
       "discriminant": "specialist_2022",
-      "rule": "No operative bundle value/reader for bomb_disposal_allowance_specialist_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[IND_ARTIFICIERI]",
       "calculation": "bomb_disposal_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 20 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[bomb_disposal-AGENTE-100.00]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 20 (p. 42): 100.00 a month, role bomb_disposal, State Police. Twelve monthly payments, out of the thirteenth."
     },
     {
       "id": "childcare_reimbursement_general_2009",
@@ -158,11 +165,11 @@
         "section": "Art. 20"
       },
       "discriminant": "general_2009",
-      "rule": "No operative bundle value/reader for childcare_reimbursement_general_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "Discretionary refund, no amount",
       "calculation": "childcare_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the specific Art. 20 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "D.P.R. 51/2009 art. 20 (p. 21) gives no right and no amount to the worker: the administration \"può concedere il rimborso, anche parziale, delle rette\" within its yearly funds and by criteria agreed with the unions."
     },
     {
       "id": "command_allowance_commissariat",
@@ -173,11 +180,13 @@
         "section": "Art. 14"
       },
       "discriminant": "commissariat",
-      "rule": "No operative bundle value/reader for command_allowance_commissariat in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[IND_DIRIGENTI_COMMISSARIATO]",
       "calculation": "command_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 14 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[commissariat_head-COMMISSARIO-100.00]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 14 (p. 50): 100.00 a month for the officials without managerial rank, role commissariat_head; the caller leaves the role out of a month of whole absence. Twelve monthly payments, out of the thirteenth."
     },
     {
       "id": "command_allowance_prison",
@@ -188,11 +197,13 @@
         "section": "Art. 15"
       },
       "discriminant": "prison",
-      "rule": "No operative bundle value/reader for command_allowance_prison in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[IND_COMANDANTE_REPARTO]",
       "calculation": "command_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 15 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[prison_unit_commander-ISPETTORE-100.00]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 15 (p. 50): 100.00 a month, role prison_unit_commander. Twelve monthly payments, out of the thirteenth."
     },
     {
       "id": "cyber_allowance_specialist_2022",
@@ -203,11 +214,11 @@
         "section": "Art. 17"
       },
       "discriminant": "specialist_2022",
-      "rule": "No operative bundle value/reader for cyber_allowance_specialist_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_CYBER_*]",
       "calculation": "cyber_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the specific Art. 17 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "Superseded: 5.00 a day of D.P.R. 57/2022 art. 17 in 2022 and 2023, read in the bundle, then 6.50 (D.P.R. 53/2025 art. 16, row specialisation_allowance_cyber). The public tax tables start in 2026."
     },
     {
       "id": "disciplinary_fine_fixed_pay",
@@ -220,11 +231,12 @@
       "discriminant": "disciplinary fine",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#/work_rules/fine_caps/0",
       "calculation": "disciplinary_fine",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_fine_is_capped_at_five_thirtieths",
         "tests/unit/italian_payroll_engine/personal_withholding/fine/test_fine.py::test_police_fine_is_capped_on_fixed_monthly_pay[True]"
       ],
-      "remediation": "The special statutory ceiling is five thirtieths of actual fixed monthly salary and other fixed continuous allowances, not the general four-hour fine cap or the daily divisor for absences."
+      "remediation": "D.P.R. 737/1981 art. 4: five thirtieths of the monthly stipend and of the other fixed and continuing allowances, the pensionable allowance included (agente 2026: 2,419.05 x 5/30 = 403.18), not the general cap of four hours."
     },
     {
       "id": "extraordinary_leave_attendance",
@@ -250,11 +262,18 @@
         "section": "Art. 11(4)"
       },
       "discriminant": "superintendent_2009",
-      "rule": "No operative bundle value/reader for fixed_police_supplement_superintendent_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[EMOLUMENTO_FISSO_VOLO_*]",
       "calculation": "fixed_police_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 11(4) rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[flight_duty-AGENTE-220.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[flight_duty-SOVRINTENDENTE-215.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_flight_supplement_follows_rank_and_service[ASSISTENTE_CAPO-20-130.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_flight_supplement_follows_rank_and_service[ASSISTENTE_CAPO_5A-26-105.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_flight_supplement_follows_rank_and_service[ISP_SUP_8A-30-75.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_flight_supplement_follows_rank_and_service[SOV_CAPO-30-100.00]"
+      ],
+      "remediation": "D.P.R. 51/2009 art. 11 c. 4 and table 2 (p. 38): monthly amount by rank and service, role flight_duty. Declared limit: the table has no row for the sostituto commissario, who gets none here. Twelve monthly payments, out of the thirteenth."
     },
     {
       "id": "meal_voucher_general_2009",
@@ -269,7 +288,7 @@
       "calculation": "meal_voucher",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the specific Art. 7 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "D.P.R. 51/2009 art. 7 (p. 12): 7.00 a voucher, in force from 2009. The bundle has no field for the face value of the voucher of an agreement: the caller states value, form and number in the meal voucher facts of the month. Engine work: a contractual face value as default. No amount is lost when the caller states it."
     },
     {
       "id": "mission_allowance_meal_2022",
@@ -280,11 +299,13 @@
         "section": "Art. 9"
       },
       "discriminant": "meal_2022",
-      "rule": "No operative bundle value/reader for mission_allowance_meal_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.documented_refunds.mission_meal",
       "calculation": "mission_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 9 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_approved_expenses_are_refunded[two-meals]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 9 c. 1 b (p. 38): one meal up to 30.55 from eight hours, two up to 61.10 over twelve. The employer checks the receipt and the limit and states the approved amount: the engine does not cap it."
     },
     {
       "id": "mission_allowance_travel_2009",
@@ -295,11 +316,15 @@
         "section": "Art. 13"
       },
       "discriminant": "travel_2009",
-      "rule": "No operative bundle value/reader for mission_allowance_travel_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.travel_hours_amount",
       "calculation": "mission_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 13 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_journey_hours[mean-of-two-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_journey_hours[no-allowance-to-increase]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_journey_hours[two-hours]"
+      ],
+      "remediation": "D.P.R. 51/2009 art. 13 c. 7 (p. 17): 8.00 more for each hour of the journey (travel_hours, the mean of the days of the event). The employer states only the hours beyond the daily turn that are not paid as overtime (D.P.R. 254/1999 art. 6 c. 3). Declared reading: it increases the mission allowance, so a mission without one has none; an event with its own daily_amount must hold it. Tickets and hotels (cc. 1-3) are refunds of the actual cost."
     },
     {
       "id": "mission_allowance_travel_2022",
@@ -310,11 +335,31 @@
         "section": "Art. 9"
       },
       "discriminant": "travel_2022",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.travel_allowance.bands[0].italy.periods (engine: catalog/loaders → variable_pay/travel/rules)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.bands",
       "calculation": "mission_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for mission_allowance_travel_2022 matching Art. 9 and verify all quoted amounts, eligibility, timing and interactions. "
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[fraction-dropped]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[half-hour-is-a-whole-one]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[seven-on-two-dates]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[thirty-six]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[thirty]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[three-dates]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[twenty-on-two-dates]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_a_mission_is_one_event[two-days]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[a-whole-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[eight-at-forty-percent]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[four]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[fraction-dropped]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[half-hour-is-a-whole-one]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[last-whole-rate]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[rounded-to-twenty-four]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[twelve]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_mission_hours[under-four-hours]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_the_hours_past_whole_days_stay_at_forty_percent[second-event]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_the_hours_past_whole_days_stay_at_forty_percent[stated]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 9 c. 1 a (p. 38): 24.00 for 24 hours, 1.00 an hour under eight hours; from eight hours 40%, 0.40 an hour and 9.60 a day, with the meals refunded (D.P.R. 147/1990 art. 8 c. 3, D.P.R. 359/1996 art. 6, D.P.R. 51/2009 art. 13 c. 8). Stated by the caller with daily_amount: the whole daily measure of art. 8 c. 7 (service needs written in the order prevent meals or lodging), night missions under four hours, the flat 110.00 and free board or lodging (L. 836/1973 art. 9). One event is one mission with all its hours (mission_hours) and the dates it touches (days): past 24 hours each rounded hour stays at 0.40 (L. 836/1973 art. 1). Declared reading: the hours are rounded, the threshold of eight hours is not (7.75 hours pay 8.00, eight pay 3.20 and a meal)."
     },
     {
       "id": "mountain_rescue_allowance_specialist_2022",
@@ -325,11 +370,14 @@
         "section": "Art. 21"
       },
       "discriminant": "specialist_2022",
-      "rule": "No operative bundle value/reader for mountain_rescue_allowance_specialist_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_MOUNTAIN_RESCUE_*]",
       "calculation": "mountain_rescue_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 21 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[mountain_rescue-3-18.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[mountain_rescue-3-18.00-night]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 21 (p. 42): 6.00 a day of at least three hours, service mountain_rescue."
     },
     {
       "id": "night_work_shift_2022",
@@ -340,11 +388,13 @@
         "section": "Art. 14"
       },
       "discriminant": "shift_2022",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[0..1].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for night_work_shift_2022 matching Art. 14 and verify all quoted amounts, eligibility, timing and interactions. "
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_presence_allowances[night]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 14 c. 1 a (p. 41): 4.30 for each hour of a turn between 22 and 6."
     },
     {
       "id": "operational_allowance_aviation_marine_2009",
@@ -359,7 +409,7 @@
       "calculation": "operational_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the specific Art. 11 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "D.P.R. 51/2009 art. 11 (p. 16) ties flight, air navigation, pilot and boarding allowances to the amounts of the armed forces (L. 78/1983 and later tables), not read: missing source. The fixed supplement of c. 4 is computed (row fixed_police_supplement_superintendent_2009)."
     },
     {
       "id": "operational_allowance_aviation_marine_march",
@@ -374,7 +424,7 @@
       "calculation": "operational_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the specific Art. 8 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "D.P.R. 53/2025 art. 8 (p. 49) ties flight, boarding and march allowances to the amounts in force for the armed forces, not read: missing source."
     },
     {
       "id": "ordinary_unpaid_day_declared_quota",
@@ -403,11 +453,15 @@
         "section": "Art. 11"
       },
       "discriminant": "general",
-      "rule": "No operative bundle value/reader for organ_donor_leave_general in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.absence_rules.reasons[extraordinary_leave_first_day]",
       "calculation": "organ_donor_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 11 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[AGENTE-26.88]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[COMM_CAPO-39.83]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_only_the_first_day_is_stated"
+      ],
+      "remediation": "D.P.R. 226/2026 art. 11 (p. 35), from 19 December 2026: congedo straordinario for the days of tests and surgery. The first day of each unbroken period loses one third (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39): the caller states that day alone with the reason extraordinary_leave_first_day; the others are paid whole and need no event. The employer checks the days of the year."
     },
     {
       "id": "overtime_rank_2021",
@@ -422,7 +476,7 @@
       "calculation": "overtime",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "DPR 57/2022 art. 8 overtime rates for 2021 are replaced for 2026–27 by DPR 226/2026 art. 6."
+      "remediation": "D.P.R. 57/2022 art. 8 (p. 37): in force until 31 December 2023, replaced from 2024 by D.P.R. 53/2025 art. 6. The public tax tables start in 2026."
     },
     {
       "id": "overtime_rank_2024",
@@ -507,11 +561,14 @@
         "section": "Art. 15"
       },
       "discriminant": "instructor_2022",
-      "rule": "No operative bundle value/reader for parachute_allowance_instructor_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_PARACHUTE_*]",
       "calculation": "parachute_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 15 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[parachute_service-2-30.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[parachute_service-2-30.00-night]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 15 (p. 41): 15.00 a day, service parachute_service."
     },
     {
       "id": "parental_leave_accrual_2022",
@@ -526,7 +583,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the specific Art. 26 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "D.P.R. 57/2022 art. 26 (p. 44): the parental leave counts for the seniority, the annual leave and the thirteenth. Waits for the parental leave itself (row parental_leave_general), which the engine does not run for this agreement."
     },
     {
       "id": "parental_leave_child_3_14",
@@ -537,11 +594,16 @@
         "section": "Art. 8"
       },
       "discriminant": "child_3_14",
-      "rule": "No operative bundle value/reader for parental_leave_child_3_14 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.insured_absence.employer_paid[child_sickness]",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Past the third birthday ten working days a year without pay; before it five working days a year paid whole, beyond the 45 of c. 1 (D.P.R. 39/2018 art. 8 cc. 3-4). Needs a clause that counts working days, not calendar ones. The run is blocked."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_sickness_of_the_child[fifth-of-the-year]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_sickness_of_the_child[five-paid]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_sickness_of_the_child[past-three-years]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_sickness_of_the_child[sixth]"
+      ],
+      "remediation": "Five working days a year paid whole until the third birthday (D.P.R. 39/2018 art. 8 c. 3, p. 15); the others, and those after it, are unpaid. The caller states whether they accrue (suspends_accrual): the c. 4-bis that keeps the thirteenth is only in the articles of the military police (D.P.R. 39/2018 art. 25). The employer checks the limit of the unpaid days: ten a year up to fourteen years from 19 December 2026 (D.P.R. 226/2026 art. 8, p. 35), five up to eight before."
     },
     {
       "id": "parental_leave_general",
@@ -567,11 +629,15 @@
         "section": "Art. 7"
       },
       "discriminant": "paternity",
-      "rule": "No operative bundle value/reader for parental_leave_paternity in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.absence_rules.reasons[extraordinary_leave_first_day]",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The ten days of art. 27-bis D.Lgs. 151/2001 are paid (D.P.R. 39/2018 art. 8 c. 7). Missing: the five days of congedo straordinario at the birth (D.P.R. 57/2022 art. 24 c. 3, text of D.P.R. 226/2026 art. 7)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[AGENTE-26.88]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[COMM_CAPO-39.83]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_only_the_first_day_is_stated"
+      ],
+      "remediation": "The ten days of art. 27-bis D.Lgs. 151/2001 are paid (D.P.R. 39/2018 art. 8 c. 7). The five days of congedo straordinario at the birth start on 19 December 2026 (D.P.R. 226/2026 art. 7, p. 34). The first day of each unbroken period loses one third (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39): the caller states that day alone with the reason extraordinary_leave_first_day; the others are paid whole and need no event. The employer checks the days of the year."
     },
     {
       "id": "penitentiary_allowance_general",
@@ -582,11 +648,14 @@
         "section": "Art. 10"
       },
       "discriminant": "general",
-      "rule": "No operative bundle value/reader for penitentiary_allowance_general in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_PRISON_DUTY_*]",
       "calculation": "penitentiary_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 10 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[prison_duty-5-21.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[prison_duty-5-21.00-night]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 10 (p. 49): 4.20 for each turn of at least three hours, service prison_duty. The yearly number of turns is set by the administration, which states the turns to pay."
     },
     {
       "id": "pensionable_allowance_rank_2021",
@@ -597,11 +666,11 @@
         "section": "Art. 4"
       },
       "discriminant": "rank_2021",
-      "rule": "Superseded: Art. 4",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[INDENNITA_PENSIONABILE]",
       "calculation": "pensionable_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The 2021 pensionable allowance table is superseded for 2026–27 by DPR 226/2026 art. 4."
+      "remediation": "D.P.R. 57/2022 art. 4 (p. 36): in force from 1 February 2021 to 31 December 2023 and read in the bundle from 1 April 2022 (agente 571.26 a month), then replaced by D.P.R. 53/2025 art. 4. No payslip can be run: the public tax tables start in 2026."
     },
     {
       "id": "pensionable_allowance_rank_2024",
@@ -612,11 +681,14 @@
         "section": "Art. 4"
       },
       "discriminant": "rank_2024",
-      "rule": "No operative bundle value/reader for pensionable_allowance_rank_2024 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[INDENNITA_PENSIONABILE]",
       "calculation": "pensionable_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 4 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/unit/italian_payroll_engine/compensation/element/test_police_ranks_2025.py::test_pensionable_allowance_by_rank_and_date[day1-amounts1]",
+        "tests/unit/italian_payroll_engine/compensation/element/test_police_ranks_2025.py::test_pensionable_allowance_by_rank_and_date[day2-amounts2]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 4 (p. 46): the 21 ranks, agente 608.39 a month for 2024 and 2025, thirteen times (L. 34/1984 art. 3). Checked at the level of the rule: the public tax tables start in 2026."
     },
     {
       "id": "pensionable_allowance_rank_2026",
@@ -627,11 +699,17 @@
         "section": "Art. 4(1)"
       },
       "discriminant": "rank_2026",
-      "rule": "No operative bundle value/reader for pensionable_allowance_rank_2026 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[INDENNITA_PENSIONABILE]",
       "calculation": "pensionable_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 4(1) rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_is_out_of_the_end_of_service_base",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_pensionable_allowance_is_paid_every_month[agente-20-years]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_pensionable_allowance_is_paid_every_month[agente-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_thirteenth_month_holds_the_pensionable_allowance",
+        "tests/unit/italian_payroll_engine/compensation/element/test_police_ranks_2025.py::test_pensionable_allowance_by_rank_and_date[day3-amounts3]"
+      ],
+      "remediation": "D.P.R. 226/2026 art. 4 c. 1 (p. 30): the 21 ranks, agente 617.52 a month, thirteen times (L. 34/1984 art. 3). Declared reading: out of the base of the buonuscita, which art. 3 c. 1 of the decree ties to the stipends."
     },
     {
       "id": "pensionable_allowance_rank_2027",
@@ -642,11 +720,14 @@
         "section": "Art. 4(2)"
       },
       "discriminant": "rank_2027",
-      "rule": "No operative bundle value/reader for pensionable_allowance_rank_2027 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[INDENNITA_PENSIONABILE]",
       "calculation": "pensionable_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 4(2) rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_pensionable_allowance_is_paid_every_month[agente-2027]",
+        "tests/unit/italian_payroll_engine/compensation/element/test_police_ranks_2025.py::test_pensionable_allowance_by_rank_and_date[day4-amounts4]"
+      ],
+      "remediation": "D.P.R. 226/2026 art. 4 c. 2 (p. 31): the 21 ranks, agente 648.56 a month from 1 January 2027, thirteen times (L. 34/1984 art. 3)."
     },
     {
       "id": "prison_allowance_41bis_2022",
@@ -657,11 +738,15 @@
         "section": "Art. 19"
       },
       "discriminant": "41bis_2022",
-      "rule": "No operative bundle value/reader for prison_allowance_41bis_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_PRISON_41BIS_*]",
       "calculation": "prison_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 19 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[prison_41bis-2-28.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[prison_41bis-2-28.00-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turns_that_are_not_cumulable[41bis]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 19 (p. 42): 14.00 a turn, service prison_41bis, never with the external service of the same day."
     },
     {
       "id": "prison_allowance_detention_2022",
@@ -672,11 +757,11 @@
         "section": "Art. 18"
       },
       "discriminant": "detention_2022",
-      "rule": "No operative bundle value/reader for prison_allowance_detention_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_PRISON_DUTY_*]",
       "calculation": "prison_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the specific Art. 18 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "Superseded: 1.50 a turn of D.P.R. 57/2022 art. 18 in 2022 and 2023, read in the bundle, then 4.20 (D.P.R. 53/2025 art. 10, row penitentiary_allowance_general). The public tax tables start in 2026."
     },
     {
       "id": "professional_leave_scientific_2022",
@@ -687,11 +772,15 @@
         "section": "Art. 27"
       },
       "discriminant": "scientific_2022",
-      "rule": "No operative bundle value/reader for professional_leave_scientific_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.absence_rules.reasons[extraordinary_leave_first_day]",
       "calculation": "professional_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 27 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[AGENTE-26.88]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_first_day_of_an_extraordinary_leave[COMM_CAPO-39.83]",
+        "tests/knowledge/italian_payroll_engine/absence/test_police_public_leave_text.py::test_only_the_first_day_is_stated"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 27 (p. 44): eight days a year within the congedo straordinario of D.P.R. 395/1995 art. 15 c. 1. The first day of each unbroken period loses one third (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39): the caller states that day alone with the reason extraordinary_leave_first_day; the others are paid whole and need no event. The employer checks the days of the year."
     },
     {
       "id": "relocation_allowance_housing_2009",
@@ -702,11 +791,15 @@
         "section": "Art. 14"
       },
       "discriminant": "housing_2009",
-      "rule": "No operative bundle value/reader for relocation_allowance_housing_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.relocation_settlement",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 14 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_first_settlement[alone]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_first_settlement[exemption-part-used]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_first_settlement[with-the-family]"
+      ],
+      "remediation": "D.P.R. 51/2009 art. 14 c. 5 (p. 18): once 1,500.00 when the dependent family moves, 775.00 otherwise, half of it exempt up to the yearly total (art. 51 c. 7 TUIR). The employer checks the transfer by authority and that no lodging is given, and states the family that moves."
     },
     {
       "id": "relocation_allowance_housing_2022",
@@ -717,11 +810,14 @@
         "section": "Art. 23"
       },
       "discriminant": "housing_2022",
-      "rule": "No operative bundle value/reader for relocation_allowance_housing_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.travel_allowance.documented_refunds",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 23 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_approved_expenses_are_refunded[rent]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_mission_text.py::test_approved_expenses_are_refunded[storage]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 23 c. 1 (p. 43): rent up to 775.00 a month and storage up to 1,000.00 a month, three months each, or spread over six months (c. 2). The employer checks the limits and the exempt part and states the approved amount: the engine does not cap it."
     },
     {
       "id": "risk_allowance_diver",
@@ -732,11 +828,27 @@
         "section": "Art. 7"
       },
       "discriminant": "diver",
-      "rule": "No operative bundle value/reader for risk_allowance_diver in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_DIVE_*]",
       "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 7 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_air_0_12-2-10.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_air_13_25-2-20.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_air_26_40-2-40.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_air_41_55-2-56.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_air_56_80-2-76.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_mix_0_12-1-10.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_mix_111_150-1-60.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_mix_13_25-1-15.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_mix_26_40-1-18.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_mix_41_55-1-24.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_mix_56_80-1-30.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_mix_81_110-1-50.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_oxygen_0_12-3-90.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_oxygen_13_25-3-60.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_hours_of_dive[dive_saturation-4-100.00]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 7 (p. 49): euro for each hour of dive by depth and gas, 25.00 in saturation; one service for each cell of the table that pays."
     },
     {
       "id": "risk_allowance_diver_2009",
@@ -747,11 +859,11 @@
         "section": "Art. 10"
       },
       "discriminant": "diver_2009",
-      "rule": "No operative bundle value/reader for risk_allowance_diver_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_DIVE_*]",
       "calculation": "risk_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the specific Art. 10 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "Superseded: the table of D.P.R. 51/2009 art. 10 (p. 15) was replaced by D.P.R. 57/2022 art. 11 and then by D.P.R. 53/2025 art. 7 (row risk_allowance_diver)."
     },
     {
       "id": "risk_allowance_diver_2022",
@@ -762,11 +874,22 @@
         "section": "Art. 11"
       },
       "discriminant": "diver_2022",
-      "rule": "No operative bundle value/reader for risk_allowance_diver_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_RISK_GROUP_*]",
       "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 11 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_1-10-23.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_1-10-23.00-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_2-10-20.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_2-10-20.00-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_3-10-15.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_3-10-15.00-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_4-10-9.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_4-10-9.00-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_5-10-8.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[risk_group_5-10-8.00-night]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 11 c. 1 a (p. 39): 2.30, 2.00, 1.50, 0.90 and 0.80 a day of exposure for groups I to V, services risk_group_1 to risk_group_5; the employer states the group of the post (table A of D.P.R. 146/1975). The diver table of c. 1 b is replaced from 2024 by D.P.R. 53/2025 art. 7."
     },
     {
       "id": "seniority_allowance_coordinator_2022",
@@ -825,7 +948,7 @@
       "calculation": "short_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the specific Art. 10 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "D.P.R. 226/2026 art. 10 (p. 35), from 19 December 2026: hours not recovered in sixty days are taken from the overtime hours and, failing those, from the pay; before, recovery within the following month (D.P.R. 39/2018 art. 7 c. 3). No text read gives the hourly share of the pay: the caller states hourly_rate. Engine work: the order overtime first, pay after."
     },
     {
       "id": "sickness_life_saving_2009",
@@ -887,11 +1010,11 @@
         "section": "Art. 9"
       },
       "discriminant": "nocs_2009",
-      "rule": "No operative bundle value/reader for special_operations_allowance_nocs_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[IND_NOCS_*]",
       "calculation": "special_operations_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add the specific Art. 9 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "Superseded: the table of D.P.R. 51/2009 art. 9 was replaced from 1 January 2022 by D.P.R. 57/2022 art. 13 (row special_operations_allowance_nocs_2022)."
     },
     {
       "id": "special_operations_allowance_nocs_2022",
@@ -902,11 +1025,19 @@
         "section": "Art. 13"
       },
       "discriminant": "nocs_2022",
-      "rule": "No operative bundle value/reader for special_operations_allowance_nocs_2022 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[IND_NOCS_*]",
       "calculation": "special_operations_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 13 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[nocs_operator-AGENTE-114.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[nocs_operator-COMM_CAPO-316.46]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[nocs_operator-ISPETTORE-171.72]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_nocs_allowance_grows_with_the_service[ASSISTENTE_CAPO-20-225.69]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_nocs_allowance_grows_with_the_service[ASSISTENTE_CAPO_5A-26-245.32]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_nocs_allowance_grows_with_the_service[ISP_SUP_8A-30-326.27]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_nocs_allowance_grows_with_the_service[SOV_CAPO-30-291.23]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 13 (p. 40): the table by rank and service, paid at 50% beside the whole pensionable allowance, always the larger (c. 2, L. 505/1978 art. 1). Role nocs_operator. Support staff (c. 3) have it only for the days of operations: the caller states that amount. Twelve monthly payments, out of the thirteenth."
     },
     {
       "id": "specialisation_allowance_canine",
@@ -917,11 +1048,13 @@
         "section": "Art. 12"
       },
       "discriminant": "canine",
-      "rule": "No operative bundle value/reader for specialisation_allowance_canine in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[IND_CINOFILI]",
       "calculation": "specialisation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 12 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[dog_handler-AGENTE-50.00]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 12 (p. 50): 50.00 a month, role dog_handler. Twelve monthly payments, out of the thirteenth."
     },
     {
       "id": "specialisation_allowance_cyber",
@@ -932,11 +1065,14 @@
         "section": "Art. 16"
       },
       "discriminant": "cyber",
-      "rule": "No operative bundle value/reader for specialisation_allowance_cyber in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_CYBER_*]",
       "calculation": "specialisation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 16 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[cyber-4-26.00-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turn_allowances[cyber-4-26.00-night]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 16 (p. 50): 6.50 a day, service cyber. The yearly number of days is set by the administration, which states the days to pay."
     },
     {
       "id": "specialisation_allowance_negotiator",
@@ -947,11 +1083,14 @@
         "section": "Art. 13"
       },
       "discriminant": "negotiator",
-      "rule": "No operative bundle value/reader for specialisation_allowance_negotiator in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[IND_NEGOZIATORI_*]",
       "calculation": "specialisation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 13 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[police_negotiator-AGENTE-50.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[prison_negotiator-AGENTE-50.00]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 13 (p. 50): 50.00 a month, role police_negotiator from 2024 and prison_negotiator from 2025. Twelve monthly payments, out of the thirteenth."
     },
     {
       "id": "specialisation_allowance_uopi",
@@ -962,11 +1101,13 @@
         "section": "Art. 11"
       },
       "discriminant": "uopi",
-      "rule": "No operative bundle value/reader for specialisation_allowance_uopi in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#levels[*].fixed_allowances[IND_UOPI]",
       "calculation": "specialisation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 11 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_allowance_of_a_duty_is_added_to_the_month[uopi_operator-AGENTE-50.00]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 11 (p. 49): 50.00 a month, role uopi_operator, State Police. Twelve monthly payments, out of the thirteenth."
     },
     {
       "id": "sunday_holiday_festive_shift_2022",
@@ -977,11 +1118,14 @@
         "section": "Art. 14"
       },
       "discriminant": "festive_shift_2022",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[0..1].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_1]",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for sunday_holiday_festive_shift_2022 matching Art. 14 and verify all quoted amounts, eligibility, timing and interactions. "
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_presence_allowances[holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_presence_allowances[main-holiday]"
+      ],
+      "remediation": "D.P.R. 57/2022 art. 14 c. 1 b (p. 41): 14.00 a day. On Christmas, 26 December, 1 January, Easter, Easter Monday, 1 May, 2 June and 15 August 40.00 in place of it (D.P.R. 164/2002 art. 12 c. 2, D.P.R. 254/1999 art. 12 c. 2): the caller names the service super_holiday."
     },
     {
       "id": "sunday_holiday_recalled_2009",
@@ -992,11 +1136,13 @@
         "section": "Art. 15"
       },
       "discriminant": "recalled_2009",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:work_rules.time_supplements.supplement_bands[2].rate.periods (engine: catalog/loaders → working_time/supplement/bands)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_REST_DAY_2]",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for sunday_holiday_recalled_2009 matching Art. 15 and verify all quoted amounts, eligibility, timing and interactions. Check that the bundle’s €12 rest-day amount actually matches the 2009 clause and its current amendments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_presence_allowances[rest-day]"
+      ],
+      "remediation": "D.P.R. 51/2009 art. 15 (p. 19), amount of D.P.R. 57/2022 art. 10 (p. 39): 12.00 for the ordinary service of a recalled rest day or midweek holiday; the day is still recovered, which the employer keeps in its attendance records."
     },
     {
       "id": "territory_allowance_patrol",
@@ -1007,11 +1153,14 @@
         "section": "Art. 9"
       },
       "discriminant": "patrol",
-      "rule": "No operative bundle value/reader for territory_allowance_patrol in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.time_supplements.supplement_bands[U_NIGHT_SHIFT_TERRITORY]",
       "calculation": "territory_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 9 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_territory_control_during_a_mission",
+        "tests/knowledge/italian_payroll_engine/working_time/test_police_premiums_text.py::test_turns_that_are_not_cumulable[public-order]"
+      ],
+      "remediation": "D.P.R. 53/2025 art. 9 (p. 49): from 2024 with the mission allowance, never with the public order allowance of the same day."
     },
     {
       "id": "territory_control_allowance_shift_2022",
@@ -1044,9 +1193,11 @@
       "discriminant": "general",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json:parameters.additional_months.periods (engine: catalog/loaders → compensation/element/rules)",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains a related value; collect a CCNL-specific pytest node for thirteenth_month_general matching Art. 3(1) and verify all quoted amounts, eligibility, timing and interactions. "
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_police_allowances_text.py::test_the_thirteenth_month_holds_the_pensionable_allowance"
+      ],
+      "remediation": "D.P.R. 226/2026 art. 3 c. 1 (p. 30) and D.P.R. 53/2025 art. 3 c. 1 (p. 46): the stipend in the thirteenth, with the pensionable allowance (L. 34/1984 art. 3) and the functional seniority allowance. The other allowances of the decrees are not in it."
     },
     {
       "id": "violence_leave_general_2022",

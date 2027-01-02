@@ -31,7 +31,10 @@ def _terms(
 ) -> TravelTerms:
     rules = (
         SimpleNamespace(
-            relocation_days=clause, relocation_share=None, relocation_months=None
+            relocation_days=clause,
+            relocation_share=None,
+            relocation_months=None,
+            relocation_settlement=None,
         )
         if resolved
         else None

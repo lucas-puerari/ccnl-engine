@@ -186,5 +186,5 @@ POSTS = {
 POLICE = "forze-polizia-ordinamento-civile"
 ALL_POSTS = {
     **POSTS,
-    POLICE: _Post("AGENTE", _IMPIEGATO, "1801.53", "0", "0", "0", "0", "0", "0"),
+    POLICE: _Post("AGENTE", _IMPIEGATO, "2419.05", "0", "0", "0", "0", "0", "0"),
 }

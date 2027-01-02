@@ -33,9 +33,9 @@ _CASES = {
     "forze-polizia-ordinamento-civile": (
         "AGENTE",
         _CLERK,
-        "1801.53",
-        "60.05",
-        "240.20",
+        "2419.05",
+        "80.64",
+        "322.54",
     ),
     "dirigenza-istruzione-ricerca-aran": (
         "SECONDA_FASCIA",

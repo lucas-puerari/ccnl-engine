@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -219,3 +219,89 @@ def test_an_allowance_not_paid_needs_the_daily_quota() -> None:
     assert [issue.code for issue in effect.issues] == [
         "insured_absence_without_daily_quota"
     ]
+
+
+#: Forze di polizia, D.P.R. 39/2018 art. 8 c. 3: five working days a year.
+_WORKING = clause(
+    PublicLeave.CHILD_SICKNESS, max_days=5, child_age_years=3, working_days=True
+)
+_THIRD_BIRTHDAY = date(2023, 3, 3)
+
+
+def _span(days: int, working: int | None, before: int, born: date) -> AbsenceEvent:
+    return AbsenceEvent(
+        WEEK[0],
+        Decimal(5),
+        end_date=WEEK[0] + timedelta(days=days - 1),
+        working_days=working,
+        reason="child_sickness",
+        child_born_on=born,
+        child_paid_days_before=before,
+    )
+
+
+@pytest.mark.parametrize(
+    ("days", "working", "before", "paid"),
+    [(7, 5, 0, 5), (3, 1, 4, 1), (1, 1, 3, 1)],
+    ids=["a-week-is-five", "the-last-of-the-year", "a-day"],
+)
+def test_a_clause_of_working_days_leaves_the_others_out_of_the_count(
+    days: int, working: int, before: int, paid: int
+) -> None:
+    """Seven calendar days hold five working ones, all paid."""
+    event = _span(days, working, before, BORN)
+
+    effect = run_handler(handle_public_absence, event, _WORKING)
+
+    (decision,) = effect.decisions
+    assert not effect.items
+    assert not effect.issues
+    assert decision.reason_code == "public_employer_pays"
+    assert decision.inputs["days_paid"] == paid
+
+
+def test_working_days_past_the_year_are_an_absence_of_their_own() -> None:
+    """Two of the three working days are left, whatever the calendar ones."""
+    with pytest.raises(InvalidInputError, match="pays 2 of the 3 days"):
+        run_handler(handle_public_absence, _span(5, 3, 3, BORN), _WORKING)
+
+
+@pytest.mark.parametrize(
+    ("born", "before"), [(BORN, 5), (_THIRD_BIRTHDAY, 5), (date(2023, 3, 2), 0)]
+)
+def test_working_days_without_any_left_or_past_the_birthday_are_unpaid(
+    born: date, before: int
+) -> None:
+    """With no paid day left, the birthday within the leave changes nothing."""
+    effect = run_handler(handle_public_absence, _span(2, 2, before, born), _WORKING)
+
+    assert [d.reason_code for d in effect.decisions] == ["public_leave_unpaid"]
+    assert not effect.issues
+
+
+def test_a_birthday_within_a_leave_of_working_days_splits_it() -> None:
+    """How many working days come before the birthday is not known."""
+    with pytest.raises(InvalidInputError) as error:
+        run_handler(handle_public_absence, _span(2, 2, 4, _THIRD_BIRTHDAY), _WORKING)
+    assert (error.value.feature, error.value.field) == (
+        "absence",
+        "AbsenceEvent.end_date",
+    )
+    assert str(error.value) == (
+        "AbsenceEvent: the agreement pays the days before 2026-03-03; state those "
+        "from it as an absence of their own"
+    )
+
+
+def test_working_days_not_stated_are_refused() -> None:
+    """The calendar days are not taken for them."""
+    with pytest.raises(InvalidInputError) as error:
+        run_handler(handle_public_absence, _span(1, None, 0, BORN), _WORKING)
+    assert (error.value.feature, error.value.field) == (
+        "absence",
+        "AbsenceEvent.working_days",
+    )
+    assert str(error.value) == (
+        "AbsenceEvent: the agreement counts the working days of the sickness of a "
+        "child: state working_days"
+    )

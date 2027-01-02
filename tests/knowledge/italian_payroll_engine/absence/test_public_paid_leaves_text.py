@@ -285,18 +285,20 @@ def test_a_day_the_agreement_does_not_price_has_a_notice(ccnl: str) -> None:
 
 
 def test_a_day_of_the_police_is_a_thirtieth() -> None:
-    """D.P.R. 737/1981 art. 4, "trentesimi di una mensilità": 1,801.53 / 30 x 5.
+    """D.P.R. 737/1981 art. 4, "trentesimi di una mensilità": five days.
 
-    The police have no clause on a day without pay, so the leave has the notice.
+    1,801.53 / 30 x 5 = 300.26 of stipend and 617.52 / 30 x 5 = 102.92 of
+    pensionable allowance are 403.18.  The police have no clause on a day
+    without pay, so the leave has the notice.
     """
     leave = ExtraordinaryLeaveEvent(
-        _WEEK[0], _WEEK[-1], last_fixed_pay=Decimal("1801.53")
+        _WEEK[0], _WEEK[-1], last_fixed_pay=Decimal("2419.05")
     )
 
     result = _run(POLICE, leave)
 
     (off,) = (i for i in result.pay_items if i.kind == "absence_deduction")
-    assert off.amount == Decimal("300.26")
+    assert off.amount == Decimal("403.18")
     assert [i.code for i in result.issues if i.capability == "extraordinary_leave"] == [
         "public_leave_day_unsettled"
     ]
@@ -332,19 +334,13 @@ def test_the_violence_leave_lasts_the_days_of_the_agreement(ccnl: str) -> None:
         _run(ccnl, _violence(last + 1))
 
 
-@pytest.mark.parametrize(
-    "event",
-    [_parental(0), _child(0)],
-    ids=[f"{POLICE}-parental", f"{POLICE}-child-sickness"],
-)
-def test_two_leaves_of_the_police_have_no_rule_yet(event: WorkEvent) -> None:
-    """D.P.R. 39/2018 art. 8 cc. 1 and 3 count and pay them another way.
+def test_the_parental_leave_of_the_police_has_no_rule_yet() -> None:
+    """D.P.R. 39/2018 art. 8 c. 1 counts and pays it another way.
 
     Up to 45 days are extraordinary leave, the first of each period at two
-    thirds (D.P.R. 3/1957 art. 40), or the worker chooses the 30% of the law;
-    the sickness of a child has five working days a year.
+    thirds (D.P.R. 3/1957 art. 40), or the worker chooses the 30% of the law.
     """
-    result = _run(POLICE, event)
+    result = _run(POLICE, _parental(0))
 
     assert _lost(result) == 0
     assert _blockers(POLICE, result) == {"public_leave_clause_unread"}
