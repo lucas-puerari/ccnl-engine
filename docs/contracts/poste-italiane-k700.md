@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 135 su 157 |
+| **Clausole con risposta** | 139 su 157 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -114,7 +114,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Quattordicesima | Art. 68 | calcolata |
     | Tredicesima | Art. 67 | calcolata |
 
-??? note "Orario, straordinari e turni: 16 clausole, 9 calcolate"
+??? note "Orario, straordinari e turni: 16 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Lavoro notturno | Allegato 11 | calcolata |
@@ -125,12 +125,12 @@ La data di scadenza non è nei dati di questa pagina.
     | Riposo compensativo | Art. 31 Festivo III | non cambia la busta paga |
     | Riposo compensativo | Art. 37 IV | calcolata |
     | Riposo compensativo | Art. 8 | non cambia la busta paga |
-    | Straordinario | Allegato 16 | non ancora calcolata |
+    | Straordinario | Allegato 16 | calcolata |
     | Straordinario | Art. 30 II d | non cambia la busta paga |
     | Straordinario | Art. 30 III 3 | calcolata |
     | Straordinario | Art. 31 Straordinario I | non cambia la busta paga |
     | Straordinario | Art. 31 Straordinario V | calcolata |
-    | Straordinario | Art. 32 II | non ancora calcolata |
+    | Straordinario | Art. 32 II | calcolata |
     | Straordinario | Art. 74 II | calcolata |
 
 ??? note "Domeniche e festività: 5 clausole, 4 calcolate"
@@ -178,7 +178,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti | Art. 42 II-III | calcolata |
     | Permessi retribuiti | Art. 44 | calcolata |
 
-??? note "Malattia e infortunio: 11 clausole, 7 calcolate"
+??? note "Malattia e infortunio: 11 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 22 XIV | non cambia la busta paga |
@@ -186,19 +186,19 @@ La data di scadenza non è nei dati di questa pagina.
     | Infortunio sul lavoro (2 clausole) | Art. 50 V | calcolata |
     | Infortunio sul lavoro | Art. 50 VI | non ancora calcolata |
     | Malattia | Art. 22 XIII | calcolata |
-    | Malattia | Art. 23 XIII | non ancora calcolata |
+    | Malattia | Art. 23 XIII | calcolata |
     | Malattia | Art. 24 Trattamento normativo II | calcolata |
     | Malattia | Art. 41 I | calcolata |
     | Malattia | Art. 41 II | calcolata |
     | Malattia | Art. 41 Nota a verbale | calcolata |
 
-??? note "Maternità, paternità e famiglia: 4 clausole, 3 calcolate"
+??? note "Maternità, paternità e famiglia: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 43 IX | calcolata |
     | Congedo parentale | Art. 43 IX A | calcolata |
     | Congedo parentale | Art. 43 IX B.1 | calcolata |
-    | Congedo parentale | Art. 43 IX B.2 | non ancora calcolata |
+    | Congedo parentale | Art. 43 IX B.2 | calcolata |
 
 ??? note "Indennità, trasferte e rimborsi: 19 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
