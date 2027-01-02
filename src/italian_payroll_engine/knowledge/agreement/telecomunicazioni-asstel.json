@@ -97,7 +97,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP professionalizzante, under_classification (Art. 20 CCNL 12/11/2020): 36 months, first 18 months two levels below the destination, next 18 months one level below, then the destination. Track covers destinations B1, B2, C1, C2, C3; A1/A2 (no level two steps below), C4 and D1 (funzioni direttive/Quadri) are not destinations.",
+        "text": "APPRENTICESHIP professionalizzante, under_classification (art. 20 c. 12 of the coordinated text, p. 33): 36 months, the first 18 two levels below the destination, the next 18 one level below, then the destination. Third level (B1): one level below for the whole time. Graduates whose degree is of the profile reach the destination after 30 months: the tracks professionalizzante_laureati and, for the third level, professionalizzante_laureati_terzo_livello, stated by the caller. A1, A2 and D1 (Quadri) are not destinations.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -675,7 +675,35 @@
           "effective_from": "2020-01-01"
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "on_promotion": {
+        "at_next_increment": false,
+        "kept_fixed": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "104",
+            "section": "Art. 41 c. 3",
+            "quote": "mantenuto l'importo degli assegni periodici di anzianità in precedenza maturati e la frazione di biennio in corso di maturazione sarà utile per l'attribuzione dello scatto al valore del nuovo livello"
+          },
+          "transformation": "The steps matured before the promotion keep their amount; the running two years count for the next step, at the amount of the new level.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -2589,11 +2617,11 @@
       "type": "under_classification",
       "name": "professionalizzante",
       "destination_levels": [
-        "B1",
         "B2",
         "C1",
         "C2",
-        "C3"
+        "C3",
+        "C4"
       ],
       "periods": [
         {
@@ -2612,6 +2640,74 @@
           "levels_below": 0
         }
       ]
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_terzo_livello",
+      "destination_levels": [
+        "B1"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 36,
+          "levels_below": 1
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ]
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_laureati",
+      "destination_levels": [
+        "B2",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 18,
+          "levels_below": 2
+        },
+        {
+          "months_from": 18,
+          "months_until": 30,
+          "levels_below": 1
+        },
+        {
+          "months_from": 30,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "named_only": true
+    },
+    {
+      "type": "under_classification",
+      "name": "professionalizzante_laureati_terzo_livello",
+      "destination_levels": [
+        "B1"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 30,
+          "levels_below": 1
+        },
+        {
+          "months_from": 30,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "named_only": true
     }
   ],
   "ruleset": {
@@ -2620,7 +2716,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "a562a854395ddaa16e48623ce7cd921bc00366a469fb0401805c5483811aa825",
+    "source_hash": "3605efca5b594199117cc7307a21cfe75a749c5f18b46a31130fa91762b79e7a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3921,7 +4017,7 @@
         }
       },
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-tlc-2020-11-12",
@@ -3935,19 +4031,17 @@
           "section": "Art. 36 - Trattamento in caso di malattia e infortunio non sul lavoro, cc. 10-11, 13",
           "quote": "10. Nel caso di assenza per malattia al lavoratore non in prova assunto a tempo indeterminato sarà conservato il posto di lavoro per i periodi di tempo e con la retribuzione sotto specificati: [...] 180 giorni di calendario ad intera retribuzione; [...] 185 giorni di calendario al 50% della retribuzione. [...] 11. In ogni caso ove si verifichino più assenze per malattia o infortunio non sul lavoro, i trattamenti di cui al precedente punto 10 si intendono riferiti alle assenze complessivamente verificatesi nel periodo di tre anni precedente ogni nuovo ultimo episodio morboso."
         },
-        "transformation": "Art. 36 cc. 10-11: the sick days of the three years before are summed; the job is kept 180 days at the whole pay and 185 at 50% (365 days), less the INPS share (c. 13). Stored as a cumulation of one band over a three-year window that ends on each sick day, as for the other CCNLs counting 'ogni nuovo ultimo episodio morboso'. Read on 2026-10-31.",
+        "transformation": "Art. 36 cc. 10-11: the sick days of the three years before are summed; the job is kept 180 days at the whole pay and 185 at 50% (365 days), less the INPS share (c. 13). Stored as a cumulation of one band over a three-year window that ends on each sick day, as for the other CCNLs counting 'ogni nuovo ultimo episodio morboso'. Read on 2026-10-31. c. 10 is of the worker 'non in prova': no company pay during the probation. Fixed-term staff: the clause names permanent staff only; art. 16 c. 8 keeps the job of a fixed-term worker for a quarter of the contract. DECLARED READING: the company pay is due to them too (equal treatment, art. 25 D.Lgs. 81/2015); its end at the quarter is not computed (census row sickness_fixed_term_quarter).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-31T12:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:00:00Z",
           "effective_from": "2020-11-12",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-31T12:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-10-31-ai-sickness-comporto"
+          "verification_status": "unverified"
         },
         "note": "Not modelled: the 120 more days of a continuous illness and the 120 days at 50% of the life-saving therapies; the absences not counting for seniority that suspend the three years (c. 18); The alleged waiting-day reduction by event was not found in the signed 2025 renewal (PDF pp. 50-53) or the 2026 coordinated Art. 36 (pp. 95-97); full ordinary waiting pay is retained."
-      }
+      },
+      "after_probation": true
     },
     "sunday_holidays": {
       "holidays": [

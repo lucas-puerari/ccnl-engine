@@ -50,10 +50,14 @@ def events_pay(result: PeriodResult) -> list[str]:
 
 
 def cents(result: PeriodResult, *items: str) -> dict[str, str]:
-    """Return the amounts of the pay items named, ``"-"`` for one not there.
+    """Return the amounts of the pay items named, ``"0.00"`` for one not there.
 
     Returns:
-        The amounts by item id.
+        The amounts by the name asked for, without the period of the item id.
     """
-    found = {i.item_id: str(i.amount) for i in result.pay_items}
-    return {name: found.get(name, "-") for name in items}
+    found = {
+        i.item_id.split("_2026-")[0]: str(i.amount)
+        for i in result.pay_items
+        if "_evt" not in i.item_id
+    }
+    return {name: found.get(name, "0.00") for name in items}

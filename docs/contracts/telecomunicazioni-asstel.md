@@ -246,12 +246,31 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli B1, B2, C1, C2, C3"
+    ??? note "Per i livelli B2, C1, C2, C3, C4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | 36 | un livello sotto |
         | 36 | fine | come il livello finale |
+
+    ??? note "Per il livello B1: terzo"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per i livelli B2, C1, C2, C3, C4: laureati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | 30 | un livello sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per il livello B1: laureati terzo"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 30 | un livello sotto |
+        | 30 | fine | come il livello finale |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 173.

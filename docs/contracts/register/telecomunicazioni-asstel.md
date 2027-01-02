@@ -42,7 +42,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 4 verified / 74 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 3 verified / 75 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -214,7 +214,7 @@ Solo per memoria, non sono più limiti.
 ### Senza effetto sugli importi
 
 !!! note ""
-    APPRENTICESHIP professionalizzante, under_classification (Art. 20 CCNL 12/11/2020): 36 months, first 18 months two levels below the destination, next 18 months one level below, then the destination. Track covers destinations B1, B2, C1, C2, C3; A1/A2 (no level two steps below), C4 and D1 (funzioni direttive/Quadri) are not destinations.
+    APPRENTICESHIP professionalizzante, under_classification (art. 20 c. 12 of the coordinated text, p. 33): 36 months, the first 18 two levels below the destination, the next 18 one level below, then the destination. Third level (B1): one level below for the whole time. Graduates whose degree is of the profile reach the destination after 30 months: the tracks professionalizzante_laureati and, for the third level, professionalizzante_laureati_terzo_livello, stated by the caller. A1, A2 and D1 (Quadri) are not destinations.
 
 ### Di tutto il motore
 
