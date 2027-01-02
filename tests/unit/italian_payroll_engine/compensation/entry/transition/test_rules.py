@@ -28,16 +28,52 @@ _PHARMACY = "farmacie-private-h121"
 
 
 @pytest.mark.parametrize(
-    ("hire", "apprentice", "agreement", "code", "field"),
+    ("hire", "apprentice", "agreement", "code", "field", "told"),
     [
-        (None, True, _LOGISTICS, "6J", "Employment.level_code"),
-        (None, False, _LOGISTICS, "6J", "Employment.employment_period"),
-        (date(2017, 12, 31), False, _LOGISTICS, "6J", "Employment.level_started_on"),
-        (None, False, _PORTERS, "C4_PRIMO_IMPIEGO", "Employment.employment_period"),
+        (
+            None,
+            True,
+            _LOGISTICS,
+            "6J",
+            "Employment.level_code",
+            "entry-level apprenticeship requires its own progression",
+        ),
+        (
+            None,
+            False,
+            _LOGISTICS,
+            "6J",
+            "Employment.employment_period",
+            "hire date is required to select the junior transition cohort",
+        ),
+        (
+            date(2017, 12, 31),
+            False,
+            _LOGISTICS,
+            "6J",
+            "Employment.level_started_on",
+            (
+                "the clause that moves workers up from level 6J does not cover a hire "
+                "before its first cohort: state the level they hold"
+            ),
+        ),
+        (
+            None,
+            False,
+            _PORTERS,
+            "C4_PRIMO_IMPIEGO",
+            "Employment.employment_period",
+            "hire date is required to count the months of effective service",
+        ),
     ],
 )
 def test_transition_errors_identify_the_fact_to_correct(
-    hire: date | None, apprentice: bool, agreement: str, code: str, field: str
+    hire: date | None,
+    apprentice: bool,
+    agreement: str,
+    code: str,
+    field: str,
+    told: str,
 ) -> None:
     """The caller can route each blocking error to its own input field."""
     ccnl = load_ccnl(agreement)
@@ -55,6 +91,7 @@ def test_transition_errors_identify_the_fact_to_correct(
             absent=Absences(),
         )
     assert (caught.value.field, caught.value.feature) == (field, "base_salary")
+    assert str(caught.value) == told
 
 
 @pytest.mark.parametrize(
