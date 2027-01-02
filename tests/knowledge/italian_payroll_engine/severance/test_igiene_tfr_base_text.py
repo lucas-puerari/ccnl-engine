@@ -116,6 +116,20 @@ def test_the_steps_of_a_month(hired: date, base: str) -> None:
 
 
 @pytest.mark.parametrize(
+    ("firm", "base"),
+    [("ordinary_regime", "2268.35"), ("assoambiente_2016_regime", "2195.13")],
+)
+def test_the_staff_of_2008_by_firm(firm: str, base: str) -> None:
+    """P. 178: the special rule is "per le aziende" of the CCNL of 10 July 2016.
+
+    Appendix B, for those of 6 December 2016, has none on art. 71: there the staff
+    of 30 April 2008 has the closed list of c. 2, 36.03 of the 109.25 of steps.
+    """
+    employer = EmployerProfile(headcount=Headcount(80), subsector=firm)
+    assert _base(payslip(5, worker(hired=_BEFORE), employer=employer)) == Decimal(base)
+
+
+@pytest.mark.parametrize(
     ("run", "month", "hired", "base"),
     [
         (PayrollRun.thirteenth(2026, 12), 12, HIRED_2014, "0"),
