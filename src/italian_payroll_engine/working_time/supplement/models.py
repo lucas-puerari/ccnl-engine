@@ -71,6 +71,9 @@ class IndividualElementsRule(BaseModel):
 
     Attributes:
         in_hourly_base: Where the elements enter.
+        codes: The only elements the hourly base of the CCNL holds, by the code
+            the caller states; ``None`` for all.  A base with elements of its
+            own, such as the whole pay of an unpaid absence, holds every one.
         provenance: Source of the rule; the engine reads it only when
             ``verified``, or ``derived`` from a clause that does not settle it.
     """
@@ -78,7 +81,15 @@ class IndividualElementsRule(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     in_hourly_base: IndividualInBase
+    codes: tuple[str, ...] | None = Field(default=None, min_length=1)
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _codes(self) -> Self:
+        if self.codes and self.in_hourly_base is IndividualInBase.EXCLUDED:
+            msg = "codes name elements in the hourly base, which holds none"
+            raise ValueError(msg)
+        return self
 
 
 class SupplementWork(StrEnum):
@@ -139,6 +150,10 @@ class SupplementBand(BaseModel):
         hours_limit_provenance: Signed source of that limit.
         half_day_hours: With ``shift_divisor``, the hours of half a day: an event is
             one turn, half when shorter (Chimica art. 21 c. 9: "1/50 o [...] 1/25").
+        whole_shift_hours: Hours of a whole turn of a band ``per_shift``: an event
+            that states fewer is paid in proportion, one that states none is whole
+            (Area Sanità 2019-2021 art. 29 c. 6: a daytime guard of 12 hours).
+        minimum_shift_hours: Hours under which such a turn is not paid (six there).
         shift_divisor: With ``per_shift``, the rate is a share of the monthly
             base salary of the level, paid for each turn over this divisor
             (Igiene ambientale art. 32 lett. g: 1/22), ``None`` for an amount;
@@ -187,6 +202,12 @@ class SupplementBand(BaseModel):
         periodic_shift_rate: Rate of the rotating-shift hours the band
             excludes (Edilizia ANCE art. 54); ``None`` pays them nothing.
         sunday_rate: Rate of an event of a Sunday (Chimica art. 3 D 17).
+        holiday_rate: Rate of an event of a national holiday, or of the patron
+            saint day of the employer, on another weekday (Funzioni locali art.
+            25 c. 5 d: "turno festivo infrasettimanale [...] 100%").
+        eve_rate: Rate of an event of the day before a Sunday or a holiday: a
+            night that starts then ends on it (Funzioni locali art. 25 c. 3 e:
+            "tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo").
         premium_on_actual_pay: Whether the maggiorazione is on the
             retribuzione di fatto, the individual elements included, where the
             CCNL keeps them out of the other premiums (DMO art. 134).
@@ -227,6 +248,8 @@ class SupplementBand(BaseModel):
     hours_limit_provenance: RuleProvenance | None = None
     shift_divisor: int | None = Field(default=None, ge=1)
     half_day_hours: Decimal | None = Field(default=None, gt=0)
+    whole_shift_hours: Decimal | None = Field(default=None, gt=0)
+    minimum_shift_hours: Decimal | None = Field(default=None, gt=0)
     per_day: bool = False
     day_minimum: bool = False
     base: HourlyBaseMethod | None = None
@@ -243,6 +266,8 @@ class SupplementBand(BaseModel):
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
     sunday_rate: Decimal | None = Field(default=None, ge=0, le=2)
+    holiday_rate: Decimal | None = Field(default=None, ge=0, le=2)
+    eve_rate: Decimal | None = Field(default=None, ge=0, le=2)
     no_premium_days: tuple[str, ...] = ()
     added: bool = False
     overtime: OvertimeHours | None = None
@@ -299,6 +324,32 @@ class SupplementBand(BaseModel):
             if broken:
                 msg = f"supplement band {self.code} {why}"
                 raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _turn_hours(self) -> Self:
+        """Reject the hours of a turn on a band that pays no whole turn.
+
+        Returns:
+            The validated band.
+
+        Raises:
+            ValueError: When the band is not paid by the turn, or its minimum
+                turn is not shorter than the whole one.
+        """
+        whole, least = self.whole_shift_hours, self.minimum_shift_hours
+        if whole and (not self.per_shift or self.half_day_hours is not None):
+            msg = (
+                f"supplement band {self.code} has the hours of a whole turn and is "
+                "not paid by the turn"
+            )
+            raise ValueError(msg)
+        if least and least >= (whole or 0):
+            msg = (
+                f"supplement band {self.code} has a minimum turn that is not "
+                "shorter than the whole one"
+            )
+            raise ValueError(msg)
         return self
 
     @property

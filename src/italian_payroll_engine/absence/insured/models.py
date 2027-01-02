@@ -255,6 +255,10 @@ class InsuredAbsenceRules(BaseModel):
     replaces ``injury`` for an employer of the legacy section
     (``EmployerProfile.legacy_section_applicable``; Logistica viaggianti:
     art. 77 of section two, art. 63 B 5 bis for the others).
+    ``paternity_full_pay`` the clause by which the employer brings the days
+    of the compulsory paternity leave INPS pays to the whole pay
+    (Telecomunicazioni art. 38 c. 10: "una indennità pari al 100% della
+    retribuzione"); ``None`` leaves the INPS indemnity alone.
     ``employer_paid`` the leaves a public administration pays itself, one
     clause each.
     """
@@ -270,6 +274,7 @@ class InsuredAbsenceRules(BaseModel):
     inps_pays_directly: RuleProvenance | None = None
     seasonal_advanced: bool | None = None
     paternity: PaternityRules | None = None
+    paternity_full_pay: RuleProvenance | None = None
     gender_violence: GenderViolenceRules | None = None
     violence_maternity_floor: RuleProvenance | None = None
     military_recall: MilitaryRecallRules | None = None
@@ -282,7 +287,12 @@ class InsuredAbsenceRules(BaseModel):
 
     @model_validator(mode="after")
     def _check_direct(self) -> Self:
-        tops_up = self.maternity or self.paternity or self.gender_violence
+        tops_up = (
+            self.maternity
+            or self.paternity
+            or self.paternity_full_pay
+            or self.gender_violence
+        )
         if self.inps_pays_directly is not None and tops_up is not None:
             msg = "no top-up is modelled on an indemnity INPS pays directly"
             raise ValueError(msg)

@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import (
@@ -73,6 +74,7 @@ def test_six_day_full_time_week_keeps_the_entire_hourly_contract() -> None:
             category=WorkerCategory.IMPIEGATO,
             work_pattern=pattern,
             work_province="IT-MI",
+            employer=EmployerProfile(Headcount(10), patron_saint_day="12-07"),
         )
     )
     assert ctx.contract.ccnl.ruleset is not None
@@ -105,6 +107,7 @@ def test_six_day_full_time_week_keeps_the_entire_hourly_contract() -> None:
         full_time_week_days=6,
         employed=(date(2026, 3, 1), date(2026, 3, 31)),
         schedule_covered=True,
+        patron_saint_day="12-07",
     )
 
 

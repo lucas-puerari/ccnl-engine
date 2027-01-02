@@ -386,6 +386,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "level_passages_until_june_2026",
+      "clause": "Art. 23 capitolo D",
+      "text": 0,
+      "page": 54,
+      "quote": "il 2° livello dopo 18 mesi di effettivo servizio",
+      "requirement_ids": [
+        "base_salary_level_passages_until_june_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "novice_customer_care",
       "clause": "Art. 23 nota a verbale",
       "text": 0,
@@ -525,6 +536,17 @@
       "quote": "Detto importo sarà riproporzionato per i lavoratori a tempo parziale in funzione del normale orario",
       "requirement_ids": [
         "equalisation_element_part_time"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "permanent_only",
+      "clause": "Art. 56 cc. 1-2",
+      "text": 0,
+      "page": 125,
+      "quote": "ai dipendenti assunti a tempo indeterminato in forza",
+      "requirement_ids": [
+        "equalisation_element_permanent_only"
       ]
     },
     {
@@ -760,6 +782,17 @@
     },
     {
       "id": "night_work",
+      "variant": "compensatory_rest_20",
+      "clause": "Art. 30 c. 12",
+      "text": 0,
+      "page": 83,
+      "quote": "Lavoro notturno con riposo",
+      "requirement_ids": [
+        "night_work_compensatory_rest_20"
+      ]
+    },
+    {
+      "id": "night_work",
       "variant": "night_22_to_07",
       "clause": "Art. 30",
       "text": 0,
@@ -943,6 +976,28 @@
       "quote": "pubblico dell'attività svolta dall'azienda, si considera lavoro straordinario, ai soli fini",
       "requirement_ids": [
         "overtime_over_40"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "premium_base_without_ers",
+      "clause": "Art. 30 cc. 11-12",
+      "text": 0,
+      "page": 82,
+      "quote": "composta da minimo contrattuale di categoria, sovraminimi ad personam, aumenti periodici di",
+      "requirement_ids": [
+        "overtime_premium_base_without_ers"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "premium_on_superminimo",
+      "clause": "Art. 30 cc. 11-12",
+      "text": 0,
+      "page": 82,
+      "quote": "sovraminimi ad personam",
+      "requirement_ids": [
+        "overtime_premium_on_superminimo"
       ]
     },
     {
@@ -1321,6 +1376,17 @@
     },
     {
       "id": "seniority",
+      "variant": "first_level_without_steps",
+      "clause": "Art. 41 c. 1",
+      "text": 0,
+      "page": 104,
+      "quote": "2°(A2) 2°(B1) 21,54",
+      "requirement_ids": [
+        "seniority_first_level_without_steps"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "general_biennial",
       "clause": "Art. 41",
       "text": 0,
@@ -1342,6 +1408,17 @@
       ]
     },
     {
+      "id": "seniority",
+      "variant": "promotion_keeps_steps",
+      "clause": "Art. 41 c. 3",
+      "text": 0,
+      "page": 104,
+      "quote": "mantenuto l'importo degli assegni periodici di anzianità in precedenza maturati",
+      "requirement_ids": [
+        "seniority_promotion_keeps_steps"
+      ]
+    },
+    {
       "id": "sickness",
       "variant": "continuous_extra_120",
       "clause": "Art. 36",
@@ -1350,6 +1427,28 @@
       "quote": "trattamento retributivo sono prolungati sino ad un massimo di ulteriori 120 giorni di calendario.",
       "requirement_ids": [
         "sickness_continuous_extra_120"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "disability_66_days_out_of_comporto",
+      "clause": "Art. 36 c. 10 bis",
+      "text": 0,
+      "page": 96,
+      "quote": "non saranno conteggiati ai fini del calcolo del periodo di conservazione del posto",
+      "requirement_ids": [
+        "sickness_disability_66_days_out_of_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_quarter",
+      "clause": "Art. 16 c. 8",
+      "text": 0,
+      "page": 26,
+      "quote": "è limitata a un periodo massimo pari a un quarto della durata del contratto",
+      "requirement_ids": [
+        "sickness_fixed_term_quarter"
       ]
     },
     {
@@ -1394,6 +1493,17 @@
       "quote": "aspettativa, nonché di assenza ai sensi dell'art. 32 del presente contratto, non danno luogo ad",
       "requirement_ids": [
         "sickness_no_pay_during_unpaid_leave"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "not_in_probation",
+      "clause": "Art. 36 c. 10",
+      "text": 0,
+      "page": 96,
+      "quote": "al lavoratore non in prova assunto a tempo indeterminato",
+      "requirement_ids": [
+        "sickness_not_in_probation"
       ]
     },
     {
@@ -1581,6 +1691,17 @@
       "quote": "4. Qualora una delle suddette festività cada di domenica ai lavoratori è dovuto, in aggiunta alla",
       "requirement_ids": [
         "sunday_holiday_sunday_coincidence"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "weekly_rest_day_without_rest",
+      "clause": "Art. 28 c. 1",
+      "text": 0,
+      "page": 78,
+      "quote": "i giorni di riposo settimanale sostitutivo",
+      "requirement_ids": [
+        "sunday_holiday_weekly_rest_day_without_rest"
       ]
     },
     {

@@ -168,7 +168,13 @@ def _maternity_days(event: MaternityLeaveEvent, terms: InsuredTerms) -> Iterator
     if _computable(event.maternity_base_pay, terms):
         return
     since = counted_from(event)
-    rules, _ = top_up_of_category(terms.rules, terms.category, since, event.started_on)
+    rules, _ = top_up_of_category(
+        terms.rules,
+        terms.category,
+        since,
+        event.started_on,
+        long_absence=event.long_absence_after_birth,
+    )
     end = None if rules is None else rules.integration_end(since)
     for day in _span(event.started_on, event.ended_on):
         if end is None or day > end:
