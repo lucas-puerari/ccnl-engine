@@ -74,7 +74,7 @@ Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 | Anzianità | Giorni all'anno |
 |---|---:|
 | All'inizio | 24 |
-| Dopo 121 mesi | 25 |
+| Dopo 10 anni | 25 |
 
 In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
