@@ -45,7 +45,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 26 verified / 21 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 26 verified / 22 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -153,6 +153,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     PENSION FUND: the AFAM staff join the Fondo Scuola Espero ('compresi i dipendenti dell'AFAM'), 1% + 1% for public employees (employer_funds ESPERO), per the fund's scheda of 28/10/2026.
     
     ALLOWANCES: RPD of the docenti (Tabella D3) and RPR of the ricercatori (D4) by band of anzianità di servizio (0-14, 15-27, 28 years and more), the CIA of operatori, assistenti and funzionari (D6), 12 instalments; the retribuzione di posizione parte fissa of the Elevate Qualificazioni (D5), annual over 12 (assumed). The banded allowances need the seniority of the worker.
+    
+    AFAM DIRECTOR ALLOWANCE: the January–April 2024 EP1/EP2 fixed allowance is an annual EUR 2,794.57, assumed paid over twelve instalments as with successor position pay. This is a declared, non-blocking rate interpretation; any locally agreed variable quota is additional.
     
     Workplace conduct, not a payroll rule. CCNL AFAM 2002-2005, Art. 18, PDF and printed p. 17: “Ciascuna istituzione dà applicazione, con proprio atto, al codice di condotta”. The institution adopts and communicates its conduct code. No payslip amount is set. The example annex was not found in local text. Evidence derived and unverified.
     

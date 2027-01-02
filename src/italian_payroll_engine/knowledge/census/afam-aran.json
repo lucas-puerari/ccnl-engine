@@ -1207,15 +1207,19 @@
       "institute": "role_allowance",
       "variant": "afam_admin",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 173"
+        "document_id": "ccnl-ir-2022-2024",
+        "section": "Tabella D5, note 1 e 2"
       },
       "discriminant": "afam_admin",
-      "rule": "ccnl/afam-aran:role_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#levels.fixed_allowances[IND_AMMINISTRAZIONE].monthly",
       "calculation": "role_allowance",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Jan 2024 Art. 159(6) p. 193, non viene più erogata: current EQ position pay replaces the old allowance; Dec 2025 D5 note p. 65 dates the cutover."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_2024_director_allowance_at_reclassification[day0-IND_AMMINISTRAZIONE-232.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_2024_director_allowance_at_reclassification[day1-IND_AMMINISTRAZIONE-232.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_2024_director_allowance_at_reclassification[day2-RET_POSIZIONE-422.79]"
+      ],
+      "remediation": "D5 PDF p. 65 notes 1–2 and E3.6: January–April EP1/EP2 gets (EUR 2,721.14 + 73.43) / 12 = EUR 232.88 per month (twelve assumed). From May the successor fixed rate is EUR 422.79. The locally assessed variable component is separate."
     },
     {
       "id": "role_allowance_teacher_director",

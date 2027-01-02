@@ -5907,6 +5907,43 @@
       },
       "fixed_allowances": [
         {
+          "code": "IND_AMMINISTRAZIONE",
+          "description": "Indennità di amministrazione, parte fissa EP1/EP2",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2024-05-01",
+                "value": "232.88"
+              },
+              {
+                "valid_from": "2024-05-01",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "accessory_pay": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2022-2024",
+                "title": "CCNL Comparto Istruzione e Ricerca 2022-2024, 23 dicembre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf",
+                "published_on": "2025-12-23",
+                "sha256": "99b56f9ef47362f96fd97f4ffc18f46fcb1f5f35beadfab530dfc4a9e1973b1a"
+              },
+              "page": "65",
+              "section": "Tabella D5, note 1 e 2",
+              "quote": "1/1/2024 al 30/4/2024 gli incrementi di cui alla presente tavola sono da riferirsi alla previgente voce retributiva"
+            },
+            "transformation": "CCNL 18/1/2024 Tabella E3.6 provides EUR 2,721.14 annually for the directors of administration, library or accounts. D5 adds EUR 73.43. Twelve instalments are assumed, as for the successor position pay: (2,721.14 + 73.43) / 12 = 232.88. Local variable quota is not included."
+          }
+        },
+        {
           "code": "RET_POSIZIONE",
           "description": "Retribuzione di posizione, parte fissa",
           "monthly": {
@@ -6392,6 +6429,10 @@
       {
         "kind": "source",
         "text": "Workplace conduct, not a payroll rule. CCNL AFAM 2002-2005, Art. 18, PDF and printed p. 17: “Ciascuna istituzione dà applicazione, con proprio atto, al codice di condotta”. The institution adopts and communicates its conduct code. No payslip amount is set. The example annex was not found in local text. Evidence derived and unverified."
+      },
+      {
+        "kind": "info",
+        "text": "AFAM DIRECTOR ALLOWANCE: the January–April 2024 EP1/EP2 fixed allowance is an annual EUR 2,794.57, assumed paid over twelve instalments as with successor position pay. This is a declared, non-blocking rate interpretation; any locally agreed variable quota is additional."
       }
     ]
   },
@@ -6401,7 +6442,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "bc54db1053c987b5024b4cb545f54e646faf981184d808a6d85ebb19b25de7cb",
+    "source_hash": "7192181f804c63a05f3fc03e6f899d137871d7ca13be417a307a2f4aa35ad29e",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

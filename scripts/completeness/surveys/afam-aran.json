@@ -913,10 +913,10 @@
     {
       "id": "role_allowance",
       "variant": "afam_admin",
-      "clause": "Art. 173",
-      "text": 2,
-      "page": 204,
-      "quote": "l’indennità di amministrazione dei direttori amministrativi",
+      "clause": "Tabella D5, note 1 e 2",
+      "text": 1,
+      "page": 65,
+      "quote": "gli incrementi di cui alla presente tavola sono da riferirsi alla previgente voce retributiva",
       "requirement_ids": [
         "role_allowance_afam_admin"
       ]
