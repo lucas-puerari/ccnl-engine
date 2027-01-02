@@ -225,16 +225,32 @@ def _with_supplementary_excess(
     Returns:
         As :func:`_with_quota_premium`.
     """
-    excess = excess_rate(event, bands.supplementary_excess)
+    excess = excess_rate(
+        event,
+        bands.supplementary_excess,
+        day=bands.day,
+        agreed_weekly=bands.agreed_weekly,
+    )
     if excess is None or event.multiplier is not None or paid.multiplier is None:
         return paid, None, None
     rule = present(bands.supplementary_excess)
     if excess.unknown:
-        fact = (
-            "supplementary_hours_before"
-            if event.supplementary_hours_before is None
-            else rule.agreed_hours_fact
-        )
+        if rule.weekly:
+            if bands.agreed_weekly is None:
+                return (
+                    paid,
+                    None,
+                    missing_fact(
+                        SUPPLEMENTARY_UNKNOWN, "weekly_hours", owner="Employment"
+                    ),
+                )
+            fact = "weekly_supplementary_hours_before"
+        else:
+            fact = (
+                "supplementary_hours_before"
+                if event.supplementary_hours_before is None
+                else rule.agreed_hours_fact
+            )
         return paid, None, missing_fact(SUPPLEMENTARY_UNKNOWN, fact)
     base = paid.multiplier - 1
     multiplier = paid.multiplier + (excess.rate - base) * excess.hours / event.hours

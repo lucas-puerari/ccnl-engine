@@ -1973,11 +1973,13 @@
         "section": "Art. 2 Parte speciale CRM/BPO"
       },
       "discriminant": "crm_bpo_supplement_18",
-      "rule": "ccnl/telecomunicazioni-asstel:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.subsector_rules.crm_bpo.time_supplements.supplementary_excess",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine work: an excess share measured on the agreed week. P. 132: 15% 'nei limiti del 25% dell'orario settimanale' and 18% past it. OvertimeEvent.weekly_supplementary_hours_before exists, SupplementaryExcess knows the year and the month only. Until then the run pays 15%: 0.34 an hour less at C1, 1.68 in a week of 20 hours with ten more."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_two_supplementary_hours"
+      ],
+      "remediation": "The weekly split uses agreed weekly hours and hours already worked in the week. April C1: 1938.73 / 173 × 3% is EUR 0.34 per excess hour."
     },
     {
       "id": "part_time_elastic_hours",
@@ -2029,7 +2031,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_telecomunicazioni_part_time_text.py::test_added_hours[past-half]"
       ],
-      "remediation": "DECLARED READING: the half is counted on the month"
+      "remediation": "The monthly computation does not test the daily half-limit. Split and state 1.24 for daily excess not caught by the monthly calculation. At C1 the difference is EUR 0.46 per hour."
     },
     {
       "id": "part_time_supplemental_upto_half",

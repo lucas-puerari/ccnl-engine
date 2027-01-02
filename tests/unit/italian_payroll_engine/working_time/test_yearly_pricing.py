@@ -98,6 +98,35 @@ def _assert_decision(
 
 
 @pytest.mark.parametrize(
+    ("hours", "fact", "owner"),
+    [
+        (None, "weekly_hours", "Employment"),
+        (20, "weekly_supplementary_hours_before", "OvertimeEvent"),
+    ],
+)
+def test_weekly_excess_missing_facts_keep_the_base_rate(
+    hours: int | None, fact: str, owner: str
+) -> None:
+    """The week crosses into the previous month; do not assume zero hours."""
+    event = OvertimeEvent(_START, Decimal(4), kind=OvertimeKind.SUPPLEMENTARY)
+    paid = replace(event, hourly_rate=Decimal(10), multiplier=Decimal("1.15"))
+    bands = CCNLOvertimeBands(
+        supplementary_excess=SupplementaryExcess(
+            weekly=True,
+            share=Decimal("0.25"),
+            rate=_rate("0.18"),
+            provenance=_PROVENANCE,
+        ),
+        agreed_weekly=None if hours is None else Decimal(hours),
+    )
+    result, decision, issue = _with_supplementary_excess(event, paid, bands)
+    assert (result, decision) == (paid, None)
+    assert issue is not None
+    assert (issue.code, issue.fact) == ("overtime_supplementary_share_unknown", fact)
+    assert f"state {owner}.{fact}:" in issue.message
+
+
+@pytest.mark.parametrize(
     ("before", "annual", "override", "fact", "multiplier", "past", "gross"),
     [
         (None, 200, None, "supplementary_hours_before", "1.10", None, None),

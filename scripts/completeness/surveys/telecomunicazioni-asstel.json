@@ -1253,10 +1253,10 @@
     {
       "id": "part_time",
       "variant": "crm_bpo_supplement_18",
-      "clause": "Art. 2 Parte speciale CRM/BPO",
+      "clause": "CRM/BPO Art. 2",
       "text": 0,
       "page": 132,
-      "quote": "18% comprensiva dell'incidenza della retribuzione delle ore supplementari sugli istituti retributivi",
+      "quote": "nei limiti del 25% dell’orario settimanale stabilito per ciascun lavoratore",
       "requirement_ids": [
         "part_time_crm_bpo_supplement_18"
       ]
@@ -1286,10 +1286,10 @@
     {
       "id": "part_time",
       "variant": "supplemental_over_half",
-      "clause": "Art. 18 comma 8",
+      "clause": "Art. 18 c. 8",
       "text": 0,
       "page": 30,
-      "quote": "annuo stabilito per ciascun lavoratore a tempo pieno. Le ore di lavoro supplementare come",
+      "quote": "50% dell’orario giornaliero ed annuo stabilito per ciascun lavoratore e del 24% per le prestazioni eccedenti nel mese tale limite",
       "requirement_ids": [
         "part_time_supplemental_over_half"
       ]

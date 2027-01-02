@@ -154,13 +154,23 @@ def test_an_apprentice_bound_for_the_third_level() -> None:
     assert _pay(result) == Decimal("1524.96")
 
 
-def test_two_supplementary_hours() -> None:
-    """P. 132: 1,938.73 over 173 is 11.2065 an hour, two with the 15%, 25.78."""
+@pytest.mark.parametrize(
+    ("before", "paid"),
+    [(0, "25.78"), (4, "26.11"), (5, "26.45")],
+    ids=["below", "straddles", "above"],
+)
+def test_two_supplementary_hours(before: int, paid: str) -> None:
+    """CRM Art. 2 p. 132: 'nei limiti del 25% dell’orario settimanale'.
+
+    At 20 hours/week the threshold is five hours. Two more hours cost
+    1938.73 / 173 times 2.30, 2.33 or 2.36, depending on the split.
+    """
     event = OvertimeEvent(
         date(2026, 4, 9),
         Decimal(2),
         kind=OvertimeKind.SUPPLEMENTARY,
         hourly_rate=Decimal("1938.73") / 173,
+        weekly_supplementary_hours_before=Decimal(before),
     )
     hours = {
         "weekly_hours": WeeklyHours(Decimal(20)),
@@ -170,7 +180,7 @@ def test_two_supplementary_hours() -> None:
         4, level="CRM-C1", employer=_CRM, employment=hours, events=(event,)
     )
 
-    assert events_pay(result) == ["25.78"]
+    assert events_pay(result) == [paid]
 
 
 def _special() -> TimeSupplements:
@@ -221,7 +231,10 @@ def test_the_premiums_are_those_of_the_general_part() -> None:
     assert shared.pop("OT_PLURI_OLTRE_45")[0] == Decimal("0.15")
     assert own == shared
     assert special.overtime_bank_share == work.time_supplements.overtime_bank_share
-    assert special.supplementary_excess is None
+    assert special.supplementary_excess is not None
+    assert special.supplementary_excess.weekly
+    assert special.supplementary_excess.share == Decimal("0.25")
+    assert special.supplementary_excess.rate.value_at(_DAY) == Decimal("0.18")
 
 
 @pytest.mark.parametrize(

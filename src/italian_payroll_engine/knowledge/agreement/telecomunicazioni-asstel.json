@@ -142,7 +142,7 @@
       },
       {
         "kind": "info",
-        "text": "CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector. Not paid by the run: the 18% in place of the 15% on the supplementary hours past a quarter of the week (p. 132), 0.34 an hour at C1, and the flexible hours still left after the second four-month period, with 15% (p. 131), 12.85 an hour at C1."
+        "text": "CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector. Supplementary hours: 15% up to one quarter of the agreed week and 18% on the excess up to full time (p. 132). Residual flexible hours after the second four-month period are not automated: 15% on the Art. 30 base (p. 131), EUR 1.65 premium per April C1 hour, separate from ordinary hourly pay."
       }
     ]
   },
@@ -5608,7 +5608,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "3c3fc82a451d31ada97ccfa360286f9971ccf6ff61dabcc1a9d2843d96f1ede0",
+    "source_hash": "047785b6ba75c2e5b738cf4c807e76ed505680b6675b5c1681d9edb0983a0460",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7072,9 +7072,9 @@
             },
             "page": "30",
             "section": "Art. 18 c. 8",
-            "quote": "e del 24% per le prestazioni eccedenti nel mese tale limite"
+            "quote": "50% dell’orario giornaliero ed annuo stabilito per ciascun lavoratore e del 24% per le prestazioni eccedenti nel mese tale limite"
           },
-          "transformation": "24% on the hours past half of the agreed hours of the month. DECLARED READING: the limit is 'giornaliero ed annuo', but the hours past it are counted 'nel mese': the month is taken, which reaches the higher premium earlier than the year.",
+          "transformation": "The text names daily and annual limits and says the excess is paid in the month. DECLARED READING: the engine applies the half-month threshold, not the daily test. Where the daily limit triggers first, the caller must split the hours and state the 1.24 multiplier.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -10018,6 +10018,36 @@
                 "effective_from": "2026-01-01",
                 "verification_status": "unverified"
               }
+            }
+          },
+          "supplementary_excess": {
+            "share": "0.25",
+            "weekly": true,
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2026-01-01",
+                  "valid_until": null,
+                  "value": "0.18"
+                }
+              ]
+            },
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "published_on": "2025-11-11"
+                },
+                "page": "132",
+                "section": "CRM/BPO Art. 2",
+                "quote": "nei limiti del 25% dell’orario settimanale stabilito per ciascun lavoratore"
+              },
+              "transformation": "Pay 15% up to one quarter of agreed weekly hours and 18% on the excess within the full-time limit, on the hourly remuneration including sector ERS."
             }
           }
         }
