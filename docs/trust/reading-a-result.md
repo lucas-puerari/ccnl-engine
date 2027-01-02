@@ -91,7 +91,7 @@ Il datore domestico non è sostituto d’imposta: il motore non gli chiede quest
 
 ## Regole di pagabilità { #payability-rules }
 
-Una regola `derived` cita la fonte senza un controllo registrato sul valore. Non blocca da sola. Nel bundle <!-- trust:rules-verified -->11029<!-- /trust:rules-verified --> regole pagabili sono `verified`. Leggi `remediation` come testo per persone; nel tuo codice usa `code`, `feature` e `detail`. Vedi [Tabella dei blocchi](result-blockers.md#payability-rules).
+Una regola `derived` cita la fonte senza un controllo registrato sul valore. Non blocca da sola. Nel bundle <!-- trust:rules-verified -->11028<!-- /trust:rules-verified --> regole pagabili sono `verified`. Leggi `remediation` come testo per persone; nel tuo codice usa `code`, `feature` e `detail`. Vedi [Tabella dei blocchi](result-blockers.md#payability-rules).
 
 ### Cosa offre il bundle { #what-the-bundle-gives }
 
@@ -101,7 +101,7 @@ Il bundle contiene <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> re
 
 ## Limiti del modello { #model-limitations }
 
-Un **limite** è un punto in cui il modello semplifica o non copre una regola. Può essere chiuso, con una fonte o una nostra scelta, oppure valere ancora: aperto, senza fonte o in attesa di pubblicazione. I limiti del motore stanno in `knowledge/limitation/engine.json`; quelli scritti nel file di un contratto sono nelle sue note di copertura. Restano <!-- trust:limitations-holding -->25<!-- /trust:limitations-holding --> limiti. Di questi, <!-- trust:limitations-current -->22<!-- /trust:limitations-current --> possono bloccare un cedolino calcolato con le regole del <!-- trust:limitations-year -->2027<!-- /trust:limitations-year -->, <!-- trust:limitations-later -->1<!-- /trust:limitations-later --> contano solo dagli anni successivi e <!-- trust:limitations-none -->2<!-- /trust:limitations-none --> non bloccano alcun calcolo.<!-- trust:limitations-past --><!-- /trust:limitations-past -->
+Un **limite** è un punto in cui il modello semplifica o non copre una regola. Può essere chiuso, con una fonte o una nostra scelta, oppure valere ancora: aperto, senza fonte o in attesa di pubblicazione. I limiti del motore stanno in `knowledge/limitation/engine.json`; quelli scritti nel file di un contratto sono nelle sue note di copertura. Restano <!-- trust:limitations-holding -->26<!-- /trust:limitations-holding --> limiti. Di questi, <!-- trust:limitations-current -->23<!-- /trust:limitations-current --> possono bloccare un cedolino calcolato con le regole del <!-- trust:limitations-year -->2027<!-- /trust:limitations-year -->, <!-- trust:limitations-later -->1<!-- /trust:limitations-later --> contano solo dagli anni successivi e <!-- trust:limitations-none -->2<!-- /trust:limitations-none --> non bloccano alcun calcolo.<!-- trust:limitations-past --><!-- /trust:limitations-past -->
 
 <!-- trust:limitations-closed -->Limiti chiusi con una fonte: 125; limiti chiusi con una nostra scelta: 54.<!-- /trust:limitations-closed -->
 
