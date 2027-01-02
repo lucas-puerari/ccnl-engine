@@ -665,6 +665,23 @@
       "remediation": "Art. 71 p. 88: \"sono stati incrementati\" secondo A1 2019-2021; sostituito da \"Nuova retribuzione tabellare annua\" A2 p. 48 (2022-2024), dal 1.1.2024."
     },
     {
+      "id": "base_salary_school_ivc_2022_2023",
+      "institute": "base_salary",
+      "variant": "school_ivc_2022_2023",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-12-2025_12_23_comp-ir_2022-2024-pdf",
+        "section": "Art. 12 c. 1"
+      },
+      "discriminant": "school_ivc_2022_2023",
+      "rule": "IVC 2022-2023 previously paid: add the three dated RGS columns by profile and salary band; not the December 2023 advance for 2024.",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_2022_2023_advances_text.py::test_2022_2023_school_advances"
+      ],
+      "remediation": "IVC 2022-2023 previously paid: add the three dated RGS columns by profile and salary band; not the December 2023 advance for 2024."
+    },
+    {
       "id": "base_salary_school_operators",
       "institute": "base_salary",
       "variant": "school_operators",
@@ -697,6 +714,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_istruzione_school_base_grid_text.py::test_school_part_time_tabellare"
       ],
       "remediation": "Art. 39 c. 10 p. 45: \"proporzionale alla prestazione lavorativa\"; 18/36 ore dimezzano la tabellare A2 p. 15."
+    },
+    {
+      "id": "base_salary_school_supplement_2023",
+      "institute": "base_salary",
+      "variant": "school_supplement_2023",
+      "source": {
+        "document_id": "mef-scuola-una-tantum-2023",
+        "section": "L. 197/2022 art. 1 c. 330"
+      },
+      "discriminant": "school_supplement_2023",
+      "rule": "2023 only; 1.5% for 13 months on the table, no TFS/TFR. Use MEF published amounts. Nonannual fixed-term rows use the entry band; a stated awarded salary band follows the modeled salary classification.",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_school_2022_2023_advances_text.py::test_2022_2023_school_advances"
+      ],
+      "remediation": "2023 only; 1.5% for 13 months on the table, no TFS/TFR. Use MEF published amounts. Nonannual fixed-term rows use the entry band; a stated awarded salary band follows the modeled salary classification."
     },
     {
       "id": "base_salary_school_teacher_increment",

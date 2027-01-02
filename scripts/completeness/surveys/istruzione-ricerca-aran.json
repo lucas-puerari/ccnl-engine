@@ -48,6 +48,18 @@
       "sha256": "6a90df72c0e8c9dca45484e908e635d0bde64db44a8bc15691b8ed5d6a009003",
       "version": "Sequenza contrattuale ATA 25 luglio 2008 (riproduzione SNALS)",
       "signed_on": "2008-07-25"
+    },
+    {
+      "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2022/SCUOLA-IVC-2022.pdf",
+      "sha256": "d63a1f1aa6dc525e529f803edeba6dae8106687b5c332791f382235370da4fd8",
+      "version": "RGS, IVC 2022 Comparto Scuola",
+      "signed_on": "2023-01-13"
+    },
+    {
+      "url": "https://www.tecnicadellascuola.it/wp-content/uploads/2023/01/Ministero-Economia-e-Finanze-Tabella-emolumento-accessorio-una-tantum-2023-scuola.pdf",
+      "sha256": "3c5e45302b7f1943209eda6147873bd31281f59a8bab8fbf628e51132c4df180",
+      "version": "MEF, Emolumento accessorio una tantum 2023 - Scuola",
+      "signed_on": "2023-01-25"
     }
   ],
   "institutes": [
@@ -2183,6 +2195,28 @@
       "quote": "da corrispondere in tredici mensilità",
       "requirement_ids": [
         "position_allowance_ata_annual"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_ivc_2022_2023",
+      "clause": "RGS school IVC table (Art. 12 c. 1)",
+      "text": 8,
+      "page": 1,
+      "quote": "IVC mensile (in euro)",
+      "requirement_ids": [
+        "base_salary_school_ivc_2022_2023"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "school_supplement_2023",
+      "clause": "MEF school supplement (L. 197/2022 art. 1 c. 330)",
+      "text": 9,
+      "page": 1,
+      "quote": "UNA TANTUM MENSILE",
+      "requirement_ids": [
+        "base_salary_school_supplement_2023"
       ]
     }
   ],
