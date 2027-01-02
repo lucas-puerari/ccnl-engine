@@ -8,7 +8,7 @@
 | **Codice CNEL** | S225 |
 | **Ultimo rinnovo** | 27 febbraio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 84 su 117 |
+| **Clausole con risposta** | 104 su 117 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -67,13 +67,13 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 20 clausole, 16 calcolate"
+??? note "Paga base: 20 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo sugli aumenti contrattuali | Art. 2 c. 6 | calcolata |
     | Arretrati retributivi | Art. 52 c. 5 | non ancora calcolata |
     | Compenso per consulenze | Art. 91 c. 3 | non ancora calcolata |
-    | Compenso per docenza (2 clausole) | Art. 45 c. 9 | non ancora calcolata |
+    | Compenso per docenza (2 clausole) | Art. 45 c. 9 | calcolata |
     | Divisori della retribuzione | Art. 59 c. 3 | calcolata |
     | Divisori della retribuzione | Art. 59 c. 4 | calcolata |
     | Minimo tabellare | Art. 11 c. 3 | calcolata |
@@ -86,13 +86,13 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Stipendio tabellare (2 clausole) | Art. 86.2 | calcolata |
     | Stipendio tabellare | Art. 86.3 | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 6 clausole, 2 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Erogazione una tantum | Art. 90ter.1 | non cambia la busta paga |
-    | Premio di risultato | Art. 18 c. 3 | non ancora calcolata |
-    | Premio di risultato | Art. 70 c. 4 | non ancora calcolata |
-    | Premio di risultato | Art. 70 cc. 6-7 | non ancora calcolata |
+    | Premio di risultato | Art. 18 c. 3 | non cambia la busta paga |
+    | Premio di risultato | Art. 70 c. 4 | non cambia la busta paga |
+    | Premio di risultato | Art. 70 cc. 6-7 | calcolata |
     | Tredicesima | Art. 11 cc. 1,3 | calcolata |
     | Tredicesima | Art. 67 cc. 2-6 | calcolata |
 
@@ -123,10 +123,10 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Ferie | Art. 9 c. 12 | calcolata |
     | Ferie | Art. 9 c. 16 | non ancora calcolata |
     | Ferie (2 clausole) | Art. 9 cc. 1-4 | calcolata |
-    | Permessi retribuiti | Art. 33 c. 1 | non ancora calcolata |
+    | Permessi retribuiti | Art. 33 c. 1 | non cambia la busta paga |
     | Permessi retribuiti | Art. 33 c. 2 | calcolata |
-    | Permessi retribuiti | Art. 34 c. 1 | non ancora calcolata |
-    | Riposo biologico | Art. 78 c. 5 | non ancora calcolata |
+    | Permessi retribuiti | Art. 34 c. 1 | non cambia la busta paga |
+    | Riposo biologico | Art. 78 c. 5 | non cambia la busta paga |
 
 ??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -143,7 +143,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Congedo parentale | Art. 41 c. 2 | calcolata |
     | Congedo parentale | Art. 41 c. 3 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 42 clausole, 31 calcolate"
+??? note "Indennità, trasferte e rimborsi: 42 clausole, 33 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compensi per consulenze | Art. 117.3 | non ancora calcolata |
@@ -164,37 +164,37 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Indennità di specificità professionale | Art. 15 c. 2 | calcolata |
     | Indennità di specificità professionale | Art. 15 c. 3 | non cambia la busta paga |
     | Indennità di struttura complessa | Art. 16 | calcolata |
-    | Indennità di trasferta | Art. 58 c. 2 | non ancora calcolata |
-    | Indennità per sostituzione del direttore | Art. 25 c. 5 | non ancora calcolata |
-    | Proventi attività intramuraria | Art. 90 c. 2 lett. f | non ancora calcolata |
-    | Proventi attività intramuraria | Art. 91 c. 7 lett. d | non ancora calcolata |
+    | Indennità di trasferta | Art. 58 c. 2 | calcolata |
+    | Indennità per sostituzione del direttore | Art. 25 c. 5 | calcolata |
+    | Proventi attività intramuraria | Art. 90 c. 2 lett. f | non cambia la busta paga |
+    | Proventi attività intramuraria | Art. 91 c. 7 lett. d | non cambia la busta paga |
     | Retribuzione di posizione | Art. 14 c. 10 | non ancora calcolata |
     | Retribuzione di posizione (7 clausole) | Art. 14 c. 3 | calcolata |
     | Retribuzione di posizione | Art. 14 c. 9 | calcolata |
     | Retribuzione di posizione | Art. 14 cc. 1-2 | calcolata |
     | Retribuzione di posizione (3 clausole) | Art. 17 cc. 1-4 | calcolata |
 
-??? note "Part-time e contratti a termine: 4 clausole, 0 calcolate"
+??? note "Part-time e contratti a termine: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro supplementare | Art. 87 c. 5 | non ancora calcolata |
-    | Lavoro supplementare | Art. 87 c. 6 | non ancora calcolata |
-    | Part-time | Art. 112.5 | non ancora calcolata |
-    | Part-time | Art. 112.6 | non ancora calcolata |
+    | Lavoro supplementare | Art. 87 c. 5 | calcolata |
+    | Lavoro supplementare | Art. 87 c. 6 | calcolata |
+    | Part-time | Art. 112.5 | calcolata |
+    | Part-time | Art. 112.6 | calcolata |
 
 ??? note "Fondi, previdenza e welfare: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Welfare integrativo | Art. 57 c. 1 | non ancora calcolata |
+    | Welfare integrativo | Art. 57 c. 1 | non cambia la busta paga |
 
-??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Multa disciplinare | Art. 49 c. 4 | non ancora calcolata |
-    | Sospensione disciplinare | Art. 49 cc. 5-8 | non ancora calcolata |
+    | Multa disciplinare | Art. 49 c. 4 | calcolata |
+    | Sospensione disciplinare | Art. 49 cc. 5-8 | calcolata |
     | Sospensione disciplinare | Art. 51 c. 7 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 9 clausole, 6 calcolate"
+??? note "Fine del rapporto e TFR: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità supplementare per licenziamento | Art. 54 c. 1 | non ancora calcolata |
@@ -205,7 +205,7 @@ Il contratto indica come scadenza il 31 dicembre 2024. All'ultimo controllo dei 
     | Preavviso | Art. 20 c. 2 | calcolata |
     | Preavviso | Art. 20 c. 8 | calcolata |
     | Preavviso | Art. 85 c. 4 | calcolata |
-    | Trattamento di fine rapporto | Art. 13 c. 1 | non ancora calcolata |
+    | Trattamento di fine rapporto | Art. 13 c. 1 | calcolata |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 156.

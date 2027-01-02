@@ -33,6 +33,9 @@ class FineCap(BaseModel):
         hours: Hours of the CCNL hourly base the fine may reach, instead.
         monthly_thirtieths: Thirtieths of fixed monthly pay, in place of
             the general cap in hours (a special statutory regime).
+        amount: The most the fine may reach in euro, in place of the general cap
+            in hours (Area Sanità 2019-2021 art. 49 c. 4: "multa da € 200 a € 500").
+        minimum_amount: The least such a fine may be.
         of_minimum: Whether the hours are of the minimo tabellare alone, over
             the divisor of the hourly base.
         derived_weekly_hours: Full-time weekly hours for a fine-only derived
@@ -52,6 +55,8 @@ class FineCap(BaseModel):
     daily_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     hours: Decimal | None = Field(default=None, gt=Decimal(0))
     monthly_thirtieths: int | None = Field(default=None, gt=0, le=30)
+    amount: Decimal | None = Field(default=None, gt=Decimal(0))
+    minimum_amount: Decimal | None = Field(default=None, gt=Decimal(0))
     of_minimum: bool = False
     derived_weekly_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     derived_annual_hours: Decimal | None = Field(default=None, gt=Decimal(0))
@@ -60,19 +65,29 @@ class FineCap(BaseModel):
 
     @model_validator(mode="after")
     def _one_measure(self) -> Self:
-        """Require a share of a day or a number of hours, of the minimo or not.
+        """Require one measure of the cap, and its qualifiers to fit it.
 
         Returns:
             The cap.
 
         Raises:
-            ValueError: With both or neither, or a share of the minimo.
+            ValueError: With more than one or none, a share of the minimo, or a
+                minimum amount that is not under the maximum one.
         """
-        measures = (self.daily_share, self.hours, self.monthly_thirtieths)
+        measures = (
+            self.daily_share,
+            self.hours,
+            self.monthly_thirtieths,
+            self.amount,
+        )
         if sum(value is not None for value in measures) != 1:
             msg = (
-                "a fine cap needs exactly one measure: daily share, hours or thirtieths"
+                "a fine cap needs exactly one measure: daily share, hours, "
+                "thirtieths or amount"
             )
+            raise ValueError(msg)
+        if self.minimum_amount and self.minimum_amount >= (self.amount or 0):
+            msg = "the minimum amount of a fine is under its maximum amount"
             raise ValueError(msg)
         if self.of_minimum and self.hours is None:
             msg = "of_minimum is of a fine cap in hours"

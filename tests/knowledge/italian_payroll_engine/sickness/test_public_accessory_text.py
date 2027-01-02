@@ -250,19 +250,41 @@ def test_the_variable_part_of_the_assignment_is_accessory(
     assert _sum(result, "sickness_item") == Decimal(kept)
 
 
-@pytest.mark.census("dirigenza-sanitaria-medico-veterinaria-aran")
-def test_variable_position_supplied_by_caller_is_accessory() -> None:
-    """Art. 60: add 260 / 26 = 10 to the full medical executive quota.
+@pytest.mark.parametrize(
+    ("agreement", "level", "roles", "full", "basic"),
+    [
+        _case(
+            "dirigenza-sanitaria-medico-veterinaria-aran",
+            "DIRIGENTE",
+            ("direttore_sc", "incarico_sc_chirurgica"),
+            "353.49",
+            "310.48",
+        ),
+        _case(
+            "dirigenza-sanitaria-area-sanita-aran",
+            "DIRIGENTE",
+            ("direttore_sc", "incarico_sc_medica"),
+            "326.72",
+            "283.71",
+        ),
+    ],
+)
+def test_variable_position_supplied_by_caller_is_accessory(
+    agreement: str, level: str, roles: tuple[str, ...], full: str, basic: str
+) -> None:
+    """Art. 60(1)(b), pp. 96-97: 260 / 26 = 10 is cut in the first ten days.
 
-    Cut 858.23 / 26 = 33.01 for direction and 10.00 for variable position;
-    353.49 - 43.01 = 310.48, leaving fixed position and exclusivity intact.
+    Medical: 343.49 + 10 = 353.49. Health manager of a complex structure:
+    3,846.60 + 38.47 + 124.19 + 1,562.46 + 1,804.70 + 858.23 = 8,234.65,
+    so (8,234.65 + 260) / 26 = 326.72. Cut 858.23 / 26 = 33.01 for the
+    direction and 10.00 for the variable position: 310.48 and 283.71.
     """
     result = commercio_run(
         SicknessEpisode("ordinary", _MONDAY, _MONDAY),
-        ccnl_id="dirigenza-sanitaria-medico-veterinaria-aran",
-        level_code="DIRIGENTE",
-        roles=frozenset({"direttore_sc", "incarico_sc_chirurgica"}),
+        ccnl_id=agreement,
+        level_code=level,
+        roles=frozenset(roles),
         individual_elements=(IndividualElement("posizione_variabile", Decimal(260)),),
     )
-    assert _sum(result, "absence_deduction") == Decimal("353.49")
-    assert _sum(result, "sickness_item") == Decimal("310.48")
+    assert _sum(result, "absence_deduction") == Decimal(full)
+    assert _sum(result, "sickness_item") == Decimal(basic)

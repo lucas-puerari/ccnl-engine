@@ -57,14 +57,13 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     ("dirigenza-sanitaria-area-sanita-aran", _NOT_APPLICABLE, date(2022, 1, 1)): 1,
     # Signed values before the first table read: fixed position pay, its minimum
     # by service, the complex-structure and role allowances of both bundles.
-    ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2019, 12, 20)): 2,
+    ("dirigenza-sanitaria-area-sanita-aran", _NOT_APPLICABLE, date(2022, 4, 1)): 1,
+    ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2019, 12, 20)): 4,
     ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2020, 1, 1)): 23,
-    ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2024, 1, 1)): 6,
-    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2019, 12, 20)): 2,
+    ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2024, 1, 24)): 3,
+    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2019, 12, 20)): 6,
     ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2020, 1, 1)): 27,
-    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2022, 1, 1)): 1,
-    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2024, 1, 1)): 10,
-    ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2022, 1, 1)): 1,
+    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2024, 1, 24)): 3,
     # Art. 46: the salario di anzianità from 1 September 2025 (8 levels, 2 groups).
     ("scuole-materne-fism", _NOT_APPLICABLE, date(2025, 9, 1)): 16,
     # The ratified 2023 seniority premium is not in force before October (9 levels).
@@ -101,7 +100,7 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
         "dirigenza-sanitaria-medico-veterinaria-aran",
         _NOT_APPLICABLE,
         date(2025, 4, 1),
-    ): 1,
+    ): 4,
     ("sanita-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 7,
     # Art. 4 B c. 7: the IVC at 50% from July 2025 (16 levels).
     ("federcasa", _NOT_APPLICABLE, date(2025, 7, 1)): 16,

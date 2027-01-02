@@ -150,6 +150,10 @@ class SupplementBand(BaseModel):
         hours_limit_provenance: Signed source of that limit.
         half_day_hours: With ``shift_divisor``, the hours of half a day: an event is
             one turn, half when shorter (Chimica art. 21 c. 9: "1/50 o [...] 1/25").
+        whole_shift_hours: Hours of a whole turn of a band ``per_shift``: an event
+            that states fewer is paid in proportion, one that states none is whole
+            (Area Sanità 2019-2021 art. 29 c. 6: a daytime guard of 12 hours).
+        minimum_shift_hours: Hours under which such a turn is not paid (six there).
         shift_divisor: With ``per_shift``, the rate is a share of the monthly
             base salary of the level, paid for each turn over this divisor
             (Igiene ambientale art. 32 lett. g: 1/22), ``None`` for an amount;
@@ -244,6 +248,8 @@ class SupplementBand(BaseModel):
     hours_limit_provenance: RuleProvenance | None = None
     shift_divisor: int | None = Field(default=None, ge=1)
     half_day_hours: Decimal | None = Field(default=None, gt=0)
+    whole_shift_hours: Decimal | None = Field(default=None, gt=0)
+    minimum_shift_hours: Decimal | None = Field(default=None, gt=0)
     per_day: bool = False
     day_minimum: bool = False
     base: HourlyBaseMethod | None = None
@@ -318,6 +324,32 @@ class SupplementBand(BaseModel):
             if broken:
                 msg = f"supplement band {self.code} {why}"
                 raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _turn_hours(self) -> Self:
+        """Reject the hours of a turn on a band that pays no whole turn.
+
+        Returns:
+            The validated band.
+
+        Raises:
+            ValueError: When the band is not paid by the turn, or its minimum
+                turn is not shorter than the whole one.
+        """
+        whole, least = self.whole_shift_hours, self.minimum_shift_hours
+        if whole and (not self.per_shift or self.half_day_hours is not None):
+            msg = (
+                f"supplement band {self.code} has the hours of a whole turn and is "
+                "not paid by the turn"
+            )
+            raise ValueError(msg)
+        if least and least >= (whole or 0):
+            msg = (
+                f"supplement band {self.code} has a minimum turn that is not "
+                "shorter than the whole one"
+            )
+            raise ValueError(msg)
         return self
 
     @property

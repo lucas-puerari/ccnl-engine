@@ -1,5 +1,7 @@
 """Disciplinary fine caps and their reported calculation inputs."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -93,3 +95,81 @@ def test_missing_monthly_pay_explains_unchecked_cap() -> None:
     assert issue.message == (
         "Fixed monthly pay is unavailable for the special disciplinary fine cap."
     )
+
+
+def _range(**changes: object) -> _EventHandlerCtx:
+    """Return the context of a health manager fined from 200 to 500 euro.
+
+    Returns:
+        The context, without a monthly pay or an hourly base.
+    """
+    ccnl = load_ccnl("dirigenza-sanitaria-area-sanita-aran")
+    work = ccnl.work_rules
+    assert work is not None
+    cap = work.fine_caps[0].model_copy(update=changes)
+    ccnl = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"fine_caps": (cap,)})}
+    )
+    terms = HourlyTerms(ccnl=ccnl, level_code="DIRIGENTE")
+    return cast("_EventHandlerCtx", SimpleNamespace(hourly=terms))
+
+
+@pytest.mark.parametrize(
+    ("fine", "notices"),
+    [
+        ("199.99", ["disciplinary_fine_below_minimum"]),
+        ("200", []),
+        ("500", []),
+        ("500.01", ["disciplinary_fine_above_cap"]),
+    ],
+)
+def test_a_range_in_euro_replaces_the_four_hours(fine: str, notices: list[str]) -> None:
+    """The fine is withheld up to 500; the clause is the source of the cap."""
+    event = DisciplinaryFineEvent(_DAY, Decimal(fine))
+    effect = handlers._handle_disciplinary_fine(event, _range())
+
+    (decision,) = effect.decisions
+    assert decision.amount == min(Decimal(fine), Decimal(500))
+    assert decision.inputs["cap"] == Decimal(500)
+    assert decision.inputs["minimum"] == Decimal(200)
+    assert decision.source is not None
+    assert decision.source.section == "Art. 49 c. 4"
+    assert [issue.code for issue in effect.issues] == notices
+
+
+def test_the_notices_of_a_range_state_its_limits() -> None:
+    """Under the minimum the fine is withheld as stated, over it the rest is not."""
+    low = handlers._handle_disciplinary_fine(
+        DisciplinaryFineEvent(_DAY, Decimal(150)), _range()
+    )
+    high = handlers._handle_disciplinary_fine(
+        DisciplinaryFineEvent(_DAY, Decimal(600)), _range()
+    )
+
+    assert [i.message for i in low.issues] == [
+        "the CCNL sets the fine from 200 to 500: the fine of 150 is withheld as stated"
+    ]
+    (issue,) = high.issues
+    assert issue.message == (
+        "the fine of 600 exceeds the maximum fine of the CCNL, 500: 500 is "
+        "withheld and 100 is not"
+    )
+
+
+def test_a_maximum_alone_asks_for_no_minimum() -> None:
+    """Without a minimum a small fine has no notice and the decision no input."""
+    event = DisciplinaryFineEvent(_DAY, Decimal(1))
+    effect = handlers._handle_disciplinary_fine(event, _range(minimum_amount=None))
+
+    assert effect.issues == []
+    assert "minimum" not in effect.decisions[0].inputs
+
+
+def test_no_amount_leaves_the_other_caps() -> None:
+    """A cap in hours, or no cap at all, is no range in euro."""
+    event = DisciplinaryFineEvent(_DAY, Decimal(1))
+    hours = _range(amount=None, minimum_amount=None, hours=Decimal(3))
+    none = cast("_EventHandlerCtx", SimpleNamespace(hourly=HourlyTerms()))
+
+    assert handlers._amount_limit(event, hours) is None
+    assert handlers._amount_limit(event, none) is None

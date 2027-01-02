@@ -6,7 +6,10 @@ amount, for each turn of the event (scuola Tabella E1.8).  A band with a
 level over that divisor for each turn: Igiene ambientale art. 32 lett. g,
 "un'indennità pari al 3,65 % della sola retribuzione base parametrale
 mensile del livello di appartenenza", "corrisposte nella misura di 1/22 del
-loro valore mensile, in caso di tre turni su 24 ore".
+loro valore mensile, in caso di tre turni su 24 ore".  A band with
+``whole_shift_hours`` pays a shorter turn in proportion: Area Sanità 2019-2021
+art. 29 c. 6, "Turni di durata minore in fascia oraria diurna, comunque non
+inferiori a sei ore, determinano il riproporzionamento delle remunerazioni".
 """
 
 from __future__ import annotations
@@ -42,12 +45,40 @@ def _turns(
 
     Returns:
         The turns stated, ``None`` without; for a band with ``half_day_hours``
-        one, or half of one for fewer hours.
+        one, or half of one for fewer hours; for a band with
+        ``whole_shift_hours`` no more than the whole turns in the hours stated.
     """
     if band.half_day_hours is None:
-        return getattr(event, "shifts", None)
+        shifts = event.shifts
+        whole = band.whole_shift_hours
+        if shifts is None or whole is None or event.hours is None:
+            return shifts
+        return min(Decimal(shifts), event.hours / whole)
     # The event validation requires the hours when the amount is not stated.
     return _HALF if (event.hours or 0) < band.half_day_hours else 1
+
+
+def _check_minimum(
+    event: NightShiftEvent | HolidayWorkEvent | ShiftWorkEvent,
+    band: SupplementBand,
+    shifts: int | None,
+    feature: str,
+) -> None:
+    """Reject turns shorter than the band pays.
+
+    Raises:
+        InvalidInputError: When the hours are under the minimum per turn.
+    """
+    least, hours = band.minimum_shift_hours, event.hours
+    if least is None or hours is None or hours >= (shifts or 0) * least:
+        return
+    msg = f"the CCNL band {band.code} pays no turn under {least} hours"
+    raise InvalidInputError(
+        msg,
+        field=f"{type(event).__name__}.hours",
+        feature=feature,
+        remediation="State only the turns of the minimum length",
+    )
 
 
 def shift_pay(
@@ -74,7 +105,8 @@ def shift_pay(
         worker is not known.
 
     Raises:
-        InvalidInputError: When the stated hours exceed the maximum per turn.
+        InvalidInputError: When the stated hours exceed the maximum per turn,
+            or are under the minimum.
     """
     field, feature = where
     day = event.event_date
@@ -84,6 +116,7 @@ def shift_pay(
         why = f"the CCNL band {band.code} pays the turn and {name} is not stated"
         reject_underived(field, feature, day, Unstated(name, why))
     turns = Decimal(shifts)
+    _check_minimum(event, band, event.shifts, feature)
     limit = band.maximum_shift_hours
     if limit is not None and (event.hours is None or event.hours > turns * limit):
         name = f"{type(event).__name__}.hours"

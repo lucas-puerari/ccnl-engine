@@ -245,9 +245,6 @@ def test_the_thirty_first_day_of_the_sickness_of_the_child(ccnl: str) -> None:
         assert _tfr(result) == Decimal(post.tfr)
     else:
         common = Decimal(post.month) - Decimal(post.five)
-        if ccnl.startswith("dirigenza-sanitaria-"):
-            # Only the table and renewal advance of the two posts are relevant.
-            common = (Decimal("3846.60") + Decimal("38.47")) * 21 / 26
         if ccnl == "funzioni-locali-aran":
             # The compartment allowance, 32.06, is out of the base (CCNL
             # 22 January 2004 art. 33 c. 3): the tabellare alone.
