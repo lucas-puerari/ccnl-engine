@@ -11,6 +11,7 @@ from unittest.mock import Mock
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -35,8 +36,8 @@ from tests.integration.italian_payroll_engine.period.builders import period_requ
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
+_AD_PERSONAM = IndividualElement("ad_personam", Decimal(100), tfr_relevant=False)
 _TEXTILE = "tessile-moda-artigianato-confartigianato"
-_UNIONCHIMICA = "chimica-affini-pmi-unionchimica"
 _D = Decimal
 _BANK = load_ccnl("bancari-abi")
 _RULES = present(present(_BANK.work_rules).leave_rules)
@@ -225,21 +226,21 @@ def test_deadline_payout_valuates_old_pay_only_if_the_clause_requires_it(
 
 
 @pytest.mark.parametrize(
-    ("ccnl", "level", "shifts", "whole", "amount", "tfr"),
+    ("element", "whole", "amount", "tfr"),
     [
-        (_TEXTILE, "3", None, True, "50.29", "50.29"),
-        (_TEXTILE, "3", None, False, "46.42", "46.42"),
-        # 2,267.00 and 100.00 of shifts outside the TFR, both x 13 / 12, over 175.
-        (_UNIONCHIMICA, "D", "100", True, "73.26", "70.17"),
+        ((), True, "50.29", "50.29"),
+        ((), False, "46.42", "46.42"),
+        # 1,706.03 x 13 / 12 = 1,848.20; less 100.00 x 13 / 12 = 108.33 of it.
+        ((_AD_PERSONAM,), True, "53.42", "50.29"),
     ],
 )
 def test_a_deadline_may_hold_the_extra_months(
-    *, ccnl: str, level: str, shifts: str | None, whole: bool, amount: str, tfr: str
+    element: tuple[IndividualElement, ...], *, whole: bool, amount: str, tfr: str
 ) -> None:
     """Five hours of 1,606.03 over 173, and of 1,739.87 with the thirteenth."""
     request = replace(
-        period_request(month=12, ccnl=ccnl, level=level),
-        shift_premium_average=None if shifts is None else _D(shifts),
+        period_request(month=12, ccnl=_TEXTILE, level="3"),
+        individual_elements=element,
     )
     ctx = build_context(request, bundled_repository(), bundled_policies())
     terms = services.leave_terms(ctx)
