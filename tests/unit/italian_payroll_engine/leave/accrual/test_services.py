@@ -465,7 +465,7 @@ def test_days_past_comporto_stop_additional_accrual(field: str) -> None:
             seniority=SeniorityFact(24, june, SenioritySource.EMPLOYER_RECORDS),
             events=(_sick(date(2025, 2, 3), date(2026, 6, 7)),),
         ),
-        _weekly_rules() if field == "worked_weeks" else None,
+        _weekly_rules() if field == "worked_weeks" else _RULES,
     )
     if field == "worked_weeks":
         assert facts.worked_weeks == 3  # Sundays June 14, 21 and 28.
