@@ -12,12 +12,14 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 from pydantic import ValidationError
 
 from italian_payroll_engine import PeriodFacts
 from italian_payroll_engine.calendar.services import standard_calendar
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,
     LeaveHours,
@@ -30,6 +32,7 @@ from italian_payroll_engine.extra_month.parental.models import ParentalLeaveAccr
 from italian_payroll_engine.extra_month.parental.services import (
     kind_non_accruing,
     own_days,
+    with_maternity,
     with_recorded,
 )
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
@@ -43,6 +46,9 @@ from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
     period,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _PROVENANCE = RuleProvenance(status=ProvenanceStatus.ASSUMED, note="test clause")
 _CLAUSE = ParentalLeaveAccrual(
@@ -171,3 +177,59 @@ def _window(
         matured=Decimal(4),
         kind_non_accruing_days=days,
     )
+
+
+_PHARMACIES = load_ccnl("farmacie-private-h121")
+_LEAVE = MaternityLeaveEvent(date(2026, 3, 30), date(2026, 3, 31))
+_LEAVE_DAYS = frozenset({date(2026, 3, 30), date(2026, 3, 31)})
+
+
+def test_the_compulsory_leave_is_lost_to_the_extra_months_of_its_clause() -> None:
+    """Farmacie art. 63: no 14th; the days already lost stay, the 13th is apart."""
+    day = date(2026, 3, 2)
+    before = {
+        ExtraMonthKind.THIRTEENTH: frozenset({day}),
+        ExtraMonthKind.FOURTEENTH: frozenset({day}),
+    }
+    events = (_LEAVE, _parental(date(2026, 4, 1), date(2026, 4, 2)))
+
+    assert with_maternity(before, _PHARMACIES, events) == {
+        ExtraMonthKind.THIRTEENTH: frozenset({day}),
+        ExtraMonthKind.FOURTEENTH: frozenset({day}) | _LEAVE_DAYS,
+    }
+    assert with_maternity({}, _PHARMACIES, (_LEAVE,)) == {
+        ExtraMonthKind.FOURTEENTH: _LEAVE_DAYS
+    }
+
+
+@pytest.mark.parametrize(
+    "ccnl",
+    [
+        None,
+        _PHARMACIES.model_copy(update={"work_rules": None}),
+        load_ccnl("turismo-federalberghi"),
+    ],
+    ids=["no-ccnl", "no-work-rules", "no-clause"],
+)
+def test_without_the_clause_the_compulsory_leave_loses_nothing(
+    ccnl: CCNL | None,
+) -> None:
+    """The days are those given."""
+    days = {ExtraMonthKind.FOURTEENTH: frozenset({date(2026, 3, 2)})}
+
+    assert with_maternity(days, ccnl, (_LEAVE,)) == days
+
+
+def test_own_days_hold_the_compulsory_leave() -> None:
+    """The run of March records the two days for the 14th alone."""
+    worker = replace(commercio_l4(), ccnl_id="farmacie-private-h121")
+    request = period(
+        worker, 3, facts=PeriodFacts(events=(_LEAVE,))
+    ).calculation_request()
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    schedule = standard_calendar(ctx.contract.ccnl, 2026, date(2026, 3, 31))
+
+    assert {extra.kind: own_days(ctx, extra) for extra in schedule.extra_months} == {
+        ExtraMonthKind.THIRTEENTH: frozenset(),
+        ExtraMonthKind.FOURTEENTH: _LEAVE_DAYS,
+    }

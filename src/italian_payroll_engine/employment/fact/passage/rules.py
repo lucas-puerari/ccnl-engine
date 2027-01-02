@@ -28,7 +28,16 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.entry.models import LevelPassage
     from italian_payroll_engine.period.context.services import RunContext
 
-__all__ = ["LEVEL_CLOSED", "LEVEL_PASSAGE_REACHED", "passage_issues"]
+__all__ = [
+    "HIRE_DATE_UNSTATED",
+    "LEVEL_CLOSED",
+    "LEVEL_PASSAGE_REACHED",
+    "hire_date_notice",
+    "passage_issues",
+]
+
+#: Notice of a passage by months of service that the run cannot read.
+HIRE_DATE_UNSTATED = "level_passage_hire_date_unknown"
 
 #: Notice of a passage of level the months known to the run have reached.
 LEVEL_PASSAGE_REACHED = "level_passage_reached"
@@ -65,6 +74,42 @@ def passage_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         elif start and months_later(start, present(passage.after_months)) <= last:
             notices.append(_notice(ctx, passage, start, stated=entered is not None))
     return tuple(notices)
+
+
+def hire_date_notice(ctx: RunContext) -> tuple[CalculationIssue, ...]:
+    """Return the notice of a passage by service without the hire date.
+
+    Farmacie art. 3: the farmacista collaboratore of level 1 is in area Q3
+    "dopo 24 mesi di servizio nella qualifica".
+
+    Returns:
+        A notice that does not block for a level that pays without the date
+        (``Level.transition_hire_optional``); nothing with the date, nor for
+        an apprentice, whose level is that of the training.
+    """
+    request, level = ctx.request, ctx.contract.level
+    if (
+        not level.transition_hire_optional
+        or request.employment_period is not None
+        or isinstance(request.contract_type, Apprentice)
+    ):
+        return ()
+    return (
+        CalculationIssue(
+            code=HIRE_DATE_UNSTATED,
+            capability="base_salary",
+            message=(
+                f"the CCNL moves a worker from level {level.code} to level "
+                f"{level.transition_to} after {level.transition_service_months} "
+                "months of service, and the hire date is not stated: the run pays "
+                f"level {level.code}; state Employment.employment_period, or the "
+                "new level when the months are past"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        ),
+    )
 
 
 def _concerns(ctx: RunContext, passage: LevelPassage) -> bool:

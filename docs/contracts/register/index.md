@@ -88,8 +88,8 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 51 | F016 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | Edilizia | circa 90.000 | 2025 | ✅ | — | 121 / 4 / 0 / 0 | 111 su 111 | 🤖 |
 | 52 | A021 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | agricoltura | circa 80.000 | 2024 | ✅ | — | 32 / 19 / 0 / 0 | 74 su 74 | 🤖 |
 | 53 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | 75.633 | 2024 | ✅ | — | 167 / 1 / 0 / 0 | 203 su 203 | 🤖 |
-| 54 | H121 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | Farmacie private | 75.221 | 2021 | ✅ | — | 19 / 38 / 0 / 0 | 14 su 91 | 📝 |
-| 55 | H121 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | Farmacie private | 75.221 | 2021 | ✅ | — | 19 / 38 / 0 / 0 | 12 su 70 | 📝 |
+| 54 | H121 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | Farmacie private | 75.221 | 2021 | ✅ | — | 16 / 45 / 0 / 0 | 92 su 100 | 📝 |
+| 55 | H121 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | Farmacie private | 75.221 | 2021 | ✅ | — | 16 / 45 / 0 / 0 | 95 su 103 | 📝 |
 | 56 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | 72.740 | 2024 | ✅ | — | 28 / 47 / 0 / 0 | 4 su 77 | 📝 |
 | 57 | I320 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | trasporto | 71.518 | 2025 | ✅ | — | 59 / 28 / 0 / 0 | 13 su 152 | 📝 |
 | 58 | F018 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | Edilizia | 69.707 | 2025 | ✅ | — | 95 / 17 / 0 / 0 | 126 su 126 | 🤖 |

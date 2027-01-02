@@ -16,6 +16,17 @@
   ],
   "institutes": [
     {
+      "id": "absence_deduction",
+      "variant": "unjustified_absence",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 18,
+      "quote": "trattenuta della retribuzione giornaliera di fatto",
+      "requirement_ids": [
+        "absence_deduction_unjustified_absence"
+      ]
+    },
+    {
       "id": "annual_leave",
       "variant": "entitlement",
       "clause": "Art. 26",
@@ -35,6 +46,17 @@
       "quote": "comprensiva di tutte le indennità.",
       "requirement_ids": [
         "annual_leave_paid_basis"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "recall_expenses",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 17,
+      "quote": "nonché il diritto al rimborso delle spese sostenute sia per l’anticipato rientro che per tornare eventualmente al luogo dal quale sia stato richiamato",
+      "requirement_ids": [
+        "annual_leave_recall_expenses"
       ]
     },
     {
@@ -182,6 +204,17 @@
     },
     {
       "id": "fourteenth_month",
+      "variant": "maternity",
+      "clause": "Art. 63 last c.",
+      "text": 0,
+      "page": 26,
+      "quote": "Nessun obbligo incombe al datore di lavoro per il caso previsto dall’ultimo comma del precedente art. 62",
+      "requirement_ids": [
+        "fourteenth_month_maternity"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
       "variant": "preexisting_extra",
       "clause": "Art. 63",
       "text": 0,
@@ -244,6 +277,28 @@
       "quote": "sono anticipate dal datore di lavoro",
       "requirement_ids": [
         "maternity_inps_advance"
+      ]
+    },
+    {
+      "id": "night_availability",
+      "variant": "hours",
+      "clause": "Art. 20 c. 2",
+      "text": 0,
+      "page": 15,
+      "quote": "viene elevata al 12% se il servizio notturno con reperibilità fuori farmacia viene svolto nella giornata della domenica o in quella del riposo settimanale",
+      "requirement_ids": [
+        "night_availability_hours"
+      ]
+    },
+    {
+      "id": "night_availability",
+      "variant": "call_fee",
+      "clause": "Art. 20 c. 1",
+      "text": 0,
+      "page": 15,
+      "quote": "oltre un diritto fisso per ogni chiamata pari all’importo stabilito dalla Tariffa Nazionale",
+      "requirement_ids": [
+        "night_availability_call_fee"
       ]
     },
     {
@@ -380,6 +435,17 @@
     },
     {
       "id": "paid_permits",
+      "variant": "parental_leave",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 16,
+      "quote": "astensione facoltativa post-partum",
+      "requirement_ids": [
+        "paid_permits_parental_leave"
+      ]
+    },
+    {
+      "id": "paid_permits",
       "variant": "rol_legacy",
       "clause": "Art. 24",
       "text": 0,
@@ -402,6 +468,17 @@
     },
     {
       "id": "paid_permits",
+      "variant": "service_elsewhere",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 16,
+      "quote": "per il calcolo degli anni di servizio si terrà conto anche del servizio prestato presso altre Farmacie che dovrà essere documentato per iscritto all’atto dell’assunzione a pena di decadenza",
+      "requirement_ids": [
+        "paid_permits_service_elsewhere"
+      ]
+    },
+    {
+      "id": "paid_permits",
       "variant": "unpaid_absence",
       "clause": "Art. 24",
       "text": 0,
@@ -409,17 +486,6 @@
       "quote": "si intendono",
       "requirement_ids": [
         "paid_permits_unpaid_absence"
-      ]
-    },
-    {
-      "id": "paid_permits",
-      "variant": "parental_leave",
-      "clause": "Art. 24",
-      "text": 0,
-      "page": 16,
-      "quote": "astensione facoltativa post-partum",
-      "requirement_ids": [
-        "paid_permits_parental_leave"
       ]
     },
     {
@@ -643,6 +709,17 @@
       ]
     },
     {
+      "id": "sunday_holiday",
+      "variant": "suspension",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 16,
+      "quote": "Nulla è dovuto al lavoratore nel caso che le festività ricorrano in un periodo di sospensione della retribuzione e dal servizio in conseguenza di provvedimento disciplinare o di assenza ingiustificata.",
+      "requirement_ids": [
+        "sunday_holiday_suspension"
+      ]
+    },
+    {
       "id": "supplementary_work",
       "variant": "holiday_night",
       "clause": "Art. 15",
@@ -651,6 +728,28 @@
       "quote": "Le ore di lavoro supplementare svolte nelle giornate festive (compresa anche la domenica) o durante il",
       "requirement_ids": [
         "supplementary_work_holiday_night"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "night_service",
+      "clause": "Art. 15 c. 5",
+      "text": 0,
+      "page": 12,
+      "quote": "verranno compensate con le sole maggiorazioni, rispettivamente, del 30% e del 40%",
+      "requirement_ids": [
+        "supplementary_work_night_service"
+      ]
+    },
+    {
+      "id": "supplementary_work",
+      "variant": "over_limit",
+      "clause": "Art. 15 cc. 3 and 5",
+      "text": 0,
+      "page": 12,
+      "quote": "dovrà essere riconosciuto al lavoratore un riposo compensativo pari alle ore di lavoro svolte oltre il tetto massimo e, sempre per tali ore, una maggiorazione pari al 30% della quota oraria della retribuzione di cui al successivo art. 55",
+      "requirement_ids": [
+        "supplementary_work_over_limit"
       ]
     },
     {
@@ -684,6 +783,17 @@
       "quote": "di 45 giorni.",
       "requirement_ids": [
         "termination_notice_apprentice_end"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "early_end",
+      "clause": "Art. 75",
+      "text": 0,
+      "page": 28,
+      "quote": "dovrà corrispondere al lavoratore l’indennità sostitutiva per il periodo di anticipata risoluzione del rapporto di lavoro",
+      "requirement_ids": [
+        "termination_notice_early_end"
       ]
     },
     {
@@ -1004,17 +1114,6 @@
       "requirement_ids": [
         "workplace_injury_inail_integration"
       ]
-    },
-    {
-      "id": "absence_deduction",
-      "variant": "unjustified_absence",
-      "clause": "Art. 33",
-      "text": 0,
-      "page": 18,
-      "quote": "trattenuta della retribuzione giornaliera di fatto",
-      "requirement_ids": [
-        "absence_deduction_unjustified_absence"
-      ]
     }
   ],
   "exclusions": [
@@ -1089,6 +1188,22 @@
       "page": 43,
       "quote": "PIANO FORMATIVO APPRENDISTI FIGURA PROFESSIONALE: Farmacista Collaboratore",
       "reason": "Alternative edition reproduces training syllabi only; not payroll."
+    },
+    {
+      "institute": "absence_recovery",
+      "clause": "Art. 83",
+      "text": 0,
+      "page": 30,
+      "quote": "è in facoltà del datore di lavoro di richiedere il recupero delle ore di assenza con altrettante ore di lavoro normale nella misura massima di un’ora al giorno e senza diritto ad alcuna maggiorazione",
+      "reason": "The worker makes up the hours of an absence and the month does not change: no amount."
+    },
+    {
+      "institute": "on_call",
+      "clause": "Art. 20 c. 1",
+      "text": 0,
+      "page": 15,
+      "quote": "abbia l’obbligo della reperibilità nelle ore di chiusura della farmacia",
+      "reason": "The fee of a call by day is paid by the customer to the pharmacy by the national tariff; the text owes it to the worker for the night on call only."
     }
   ],
   "perimeter_verified": true,

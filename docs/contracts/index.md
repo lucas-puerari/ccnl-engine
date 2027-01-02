@@ -62,8 +62,8 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | F016 | circa 90.000 | febbraio&nbsp;2025 | 111 su 111 | 🤖&nbsp;AI |
 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | A021 | circa 80.000 | giugno&nbsp;2024 | 74 su 74 | 🤖&nbsp;AI |
 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | F060 | 75.633 | marzo&nbsp;2024 | 203 su 203 | 🤖&nbsp;AI |
-| [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | H121 | 75.221 | settembre&nbsp;2021 | 14 su 91 | 📝&nbsp;Bozza |
-| [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | H121 | 75.221 | settembre&nbsp;2021 | 12 su 70 | 📝&nbsp;Bozza |
+| [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | H121 | 75.221 | settembre&nbsp;2021 | 92 su 100 | 📝&nbsp;Bozza |
+| [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | H121 | 75.221 | settembre&nbsp;2021 | 95 su 103 | 📝&nbsp;Bozza |
 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | H016 | 72.740 | marzo&nbsp;2024 | 4 su 77 | 📝&nbsp;Bozza |
 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | I320 | 71.518 | maggio&nbsp;2025 | 13 su 152 | 📝&nbsp;Bozza |
 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | F018 | 69.707 | aprile&nbsp;2025 | 126 su 126 | 🤖&nbsp;AI |

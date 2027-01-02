@@ -18,17 +18,20 @@ pytestmark = pytest.mark.census("farmacie-private-h121")
     ("last", "waiting", "insurer", "top_up"),
     [
         (9, "0.00", "0.00", "0.00"),
-        (10, "59.34", "0.00", "0.00"),
-        (12, "178.01", "0.00", "0.00"),
-        (13, "178.01", "41.62", "27.74"),
+        (10, "51.42", "0.00", "0.00"),
+        (12, "154.27", "0.00", "0.00"),
+        (13, "154.27", "41.62", "9.81"),
     ],
 )
 def test_injury_waiting_and_advance(
     last: int, waiting: str, insurer: str, top_up: str
 ) -> None:
-    """Level 4: 1542.75/26 per waiting day; day 4 INAIL basis 69.36.
+    """Level 4, art. 44: "integrato al 100%" of the normal pay.
 
-    1542.75/173 x 40/6 x 14/12; advance its 60%, employer adds 40%.
+    1542.75 / 30 a day, each element rounded: 33.90 + 17.18 + 0.34 = 51.42.
+
+    Day 4: INAIL pays 60% of 69.36, 1542.75 / 173 x 40 / 6 x 14 / 12, advanced by
+    the employer, who adds the rest of four days: 205.70 - 154.27 - 41.62 = 9.81.
     """
     result = regular_period(
         ccnl_id=_AGREEMENT,
