@@ -39,7 +39,7 @@ Quando `UnaTantumInstallment.paid_in` è `None`, passa il ruolo richiesto nell�
 
 ## Divisore speciale per una multa
 
-La clausola con `FineCap.derived_annual_hours=324` usa solo per la multa un divisore mensile di 27 ore (324 ore annue diviso 12). Per una retribuzione mensile di 2.845,25 €, il tetto di quattro ore vale 421,52 €. Non cambia il divisore dello straordinario.
+Solo per il tetto della multa una clausola può usare un divisore proprio: 27 ore al mese, cioè 324 ore annue diviso 12 (`FineCap.derived_annual_hours=324`). Per una retribuzione mensile di 2.845,25 €, il tetto di quattro ore vale 421,52 €. Il divisore dello straordinario non cambia.
 
 ## Altre voci legate al contratto
 
