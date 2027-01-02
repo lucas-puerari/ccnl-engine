@@ -72,7 +72,18 @@ Ogni voce coperta genera una `CalculationDecision` in `result.decisions`, con `r
 | `ineligible` | `regime_not_in_force`, `waived_by_worker`, `sector_not_eligible`, `employer_activity_excluded`, `agreement_signed_outside_window`, `prior_income_above_ceiling` | Ordinaria | `final` |
 | `unknown` | `sector_unknown`, `activity_unknown`, `agreement_signing_date_unknown`, `prior_income_unknown` | Ordinaria | `provisional` |
 
-Un'esclusione certa prevale sui dati mancanti: un dipendente pubblico resta escluso anche se non conosci il reddito precedente. Il motore controlla i codici nell'ordine della tabella. Se l'esito è `unknown`, aggiunge una `CalculationIssue` `<regime_id>_eligibility_unknown`, con `fact` che indica cosa passare: `sector` (`Employment.sector`), `activity` (`EmployerProfile.activity`), `agreement_signed_on` (`BonusEvent.agreement_signed_on`) o `employment_income` (`PriorYearTaxFacts.employment_income`). Il risultato è `provisional`; non applica mai l'aliquota sostitutiva se il lavoratore potrebbe non averne diritto. Gli importi cambiano quando fornisci il dato.
+Un'esclusione certa prevale sui dati mancanti: un dipendente pubblico resta escluso anche se non conosci il reddito precedente. Il motore controlla i codici nell'ordine della tabella.
+
+Se l'esito è `unknown`, il risultato è `provisional`: il motore non applica mai l'aliquota sostitutiva se il lavoratore potrebbe non averne diritto. Aggiunge una `CalculationIssue` `<regime_id>_eligibility_unknown`, con `fact` che indica cosa passare:
+
+| `fact` | Dove passarlo |
+|---|---|
+| `sector` | `Employment.sector` |
+| `activity` | `EmployerProfile.activity` |
+| `agreement_signed_on` | `BonusEvent.agreement_signed_on` |
+| `employment_income` | `PriorYearTaxFacts.employment_income` |
+
+Gli importi cambiano quando fornisci il dato.
 
 La decisione conserva in `inputs` i dati normalizzati: `eligibility`, `tax_year`, `prior_income`, `sector` (`unknown` se manca), `waived`, `eligible_amount`, `ordinary_amount`. Aggiunge `employer_activity` per attività escluse e `agreement_signed_on` per accordi con finestra di firma, entrambi `unknown` se mancanti. `amount` è l'imposta sostitutiva registrata.
 
@@ -92,7 +103,9 @@ Il c. 11 esclude le attività del c. 18, i cui lavoratori ricevono invece il *tr
 
 ### Conto del limite annuo { #annual-cap-account }
 
-Il limite usato si trova nello stato fiscale progressivo `PeriodState.cash.work_time_regime` (`RegimeCapAccount.used`). `close_tax_year()` lo azzera all'apertura dell'anno dopo. Ogni maggiorazione usa l'aliquota sostitutiva su `min(amount, cap - used)`; il resto è ordinario. Dopo ogni voce il conto aumenta della quota ammessa, nella stessa esecuzione e tra esecuzioni tramite lo stato finale: notturno, festivi e turni condividono il limite. Le voci `ineligible` o `unknown` non lo consumano. I premi di risultato (PdR) hanno un tipo di voce distinto e non lo consumano (c. 11).
+Il limite usato si trova nello stato fiscale progressivo `PeriodState.cash.work_time_regime` (`RegimeCapAccount.used`). `close_tax_year()` lo azzera all'apertura dell'anno dopo.
+
+Su ogni maggiorazione l'aliquota sostitutiva si applica a `min(amount, cap - used)`; il resto è ordinario. Dopo ogni voce il conto aumenta della quota ammessa, nella stessa esecuzione e tra esecuzioni tramite lo stato finale. Notturno, festivi e turni condividono il limite. Non lo consumano le voci `ineligible` o `unknown`, né i premi di risultato (PdR), che hanno un tipo di voce distinto (c. 11).
 
 Il conto rifiuta importi usati negativi. Ogni decisione con limite include `annual_cap` e `cap_available` (residuo prima della voce).
 ### Cosa non è gestito { #not-modelled }
@@ -113,10 +126,18 @@ La decisione `nurse_overtime_substitute_tax` indica la quota netta, i contributi
 
 ## Altri regimi { #other-regimes }
 
-Il premio di risultato (PdR) usa regole dedicate (`PdRRules`) e lo stesso `PriorYearTaxFacts.employment_income`. Se manca il reddito, applica l'IRPEF ordinaria. Il limite e l'imposta dell'1% si applicano al premio al netto dei contributi INPS del lavoratore («al lordo della ritenuta fiscale [...] e al netto delle trattenute previdenziali obbligatorie», circolare AdE 28/E/2016 par. 1.4). Con 1.000 € e aliquota contributiva 9,757%, restano 902,43 € tassati con imposta sostitutiva di 9,02 €; quei contributi non si deducono dall'imponibile ordinario. Il motore assegna al premio i contributi del lavoratore dell'esecuzione in proporzione: ripartisce allo stesso modo l'1% aggiuntivo, il massimale IVS e le esenzioni contributive per madri lavoratrici o cooperative sociali. Rinnovi e maggiorazioni per notturno, festivi e turni usano invece il lordo: le circolari AdE 2/E e 3/E del 2026 non specificano se la loro base e il limite di 1.500 € siano al netto dei contributi INPS del lavoratore.
+Il premio di risultato (PdR) usa regole dedicate (`PdRRules`) e lo stesso `PriorYearTaxFacts.employment_income`. Se manca il reddito, applica l'IRPEF ordinaria.
+
+Il limite e l'imposta dell'1% si applicano al premio al netto dei contributi INPS del lavoratore («al lordo della ritenuta fiscale [...] e al netto delle trattenute previdenziali obbligatorie», circolare AdE 28/E/2016 par. 1.4). Con 1.000 € e aliquota contributiva 9,757%, restano 902,43 € tassati con imposta sostitutiva di 9,02 €; quei contributi non si deducono dall'imponibile ordinario.
+
+Il motore assegna al premio, in proporzione, i contributi del lavoratore dell'esecuzione. Ripartisce allo stesso modo l'1% aggiuntivo, il massimale IVS e le esenzioni contributive per madri lavoratrici o cooperative sociali.
+
+Rinnovi e maggiorazioni per notturno, festivi e turni usano invece il lordo: le circolari AdE 2/E e 3/E del 2026 non specificano se la loro base e il limite di 1.500 € siano al netto dei contributi INPS del lavoratore.
 
 ### Paga separata con poca altra retribuzione { #pay-taxed-apart-in-a-month-with-little-other-pay }
 
-Incrementi al 5% e maggiorazioni al 15% escono lordi dall'imponibile ordinario, ma i contributi INPS del lavoratore su quelle voci restano deducibili dall'imponibile ordinario. Se l'altra paga mensile non copre quei contributi, la quota tassata a parte si ferma all'imponibile disponibile senza sottrarla: l'imponibile ordinario non diventa negativo. Con 100 € di notturno e nessun'altra paga, il 15% si applica a 90,24 €.
+Incrementi al 5% e maggiorazioni al 15% escono lordi dall'imponibile ordinario, ma i contributi INPS del lavoratore su quelle voci restano deducibili dall'imponibile ordinario. Se l'altra paga mensile non copre quei contributi, il motore tassa a parte solo l'imponibile disponibile: quello ordinario non diventa negativo. Con 100 € di notturno e nessun'altra paga, il 15% si applica a 90,24 €.
 
-Se più voci condividono il limite, il motore dà precedenza all'aliquota minore: incrementi da evento, poi nel minimo, poi maggiorazioni nell'ordine degli eventi. Nessuna fonte stabilisce l'ordine: questa scelta favorisce il lavoratore. La parte esclusa dal 15% non consuma il limite annuo. Invertendo la precedenza, con 100 € di notturno e 100 € di rinnovo senza altra paga le imposte sostitutive sarebbero 19,02 € invece di 17,07 €. Per gli eventi la decisione registra il limite in `taxable_left`.
+Se più voci condividono il limite, il motore dà precedenza all'aliquota minore: incrementi da evento, poi nel minimo, poi maggiorazioni nell'ordine degli eventi. Nessuna fonte stabilisce l'ordine: questa scelta favorisce il lavoratore.
+
+La parte esclusa dal 15% non consuma il limite annuo. Invertendo la precedenza, con 100 € di notturno e 100 € di rinnovo senza altra paga le imposte sostitutive sarebbero 19,02 € invece di 17,07 €. Per gli eventi la decisione registra il limite in `taxable_left`.

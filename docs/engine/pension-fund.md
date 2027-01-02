@@ -42,7 +42,7 @@ L'adesione è volontaria (art. 1 c. 2 D.Lgs. 252/2005): il motore non la presume
 | Campo | Cosa indica | Quando serve |
 |---|---|---|
 | `fund_code` | Codice del fondo nella [scheda del CCNL](../contracts/index.md) | Un codice non previsto causa `InvalidInputError` |
-| `employee_rate` | Aliquota scelta dal lavoratore | Non può scendere sotto il minimo registrato nel bundle: ALIFOND 1%, Fon.Te. 0.55% |
+| `employee_rate` | Aliquota scelta dal lavoratore | Non può scendere sotto il minimo registrato nel bundle: ALIFOND 1%, Fon.Te. 0,55% |
 | `tfr_to_fund` | Se conferire il TFR maturando | Obbligatorio, senza default |
 
 Con `NoPensionFund()` dichiari che non c’è un’adesione volontaria. La decisione `pension_fund_contribution` indica `not_enrolled` se il CCNL prevede un fondo e non è dovuta una quota contrattuale.
@@ -56,7 +56,7 @@ Se il lavoratore aderisce, ogni calcolo registra:
 | Quota datore | `pension_fund_employer` | Aliquota CCNL per base del fondo | Costo del datore |
 | Solidarietà | `employer_contributions` | 10% della quota datore | Costo del datore |
 | Quota lavoratore | `pension_fund_employee` | Aliquota scelta per base del fondo | Trattenuta sul netto |
-| TFR conferito | `pension_fund_tfr` anziché `tfr_accrual` o `tfr_treasury_fund` | TFR del calcolo, al netto dello 0.50% IVS aggiuntivo (art. 3 c. 16 L. 297/1982) | Nessuna variazione del costo |
+| TFR conferito | `pension_fund_tfr` anziché `tfr_accrual` o `tfr_treasury_fund` | TFR del calcolo, al netto dello 0,50% IVS aggiuntivo (art. 3 c. 16 L. 297/1982) | Nessuna variazione del costo |
 
 **Base.** Verifica la [scheda del CCNL](../contracts/index.md). La base `inps_base` (default) comprende gli eventi; `tfr_base` comprende paga, beni in natura ed eventi utili al TFR. Straordinari e premi non utili al TFR entrano soltanto nella prima. Alcuni fondi applicano un’altra aliquota datoriale agli apprendisti (`apprentice_rate`). Per Fonchim la quota datoriale include lo 0,25% per premorienza e invalidità.
 
@@ -72,21 +72,27 @@ Passa la data d’iscrizione in `PensionFundEnrolment.enrolled_on`. Il primo con
 
 Per alcuni fondi la quota datoriale dipende dall’aliquota del lavoratore (`EmployerFund.employer_rate_tiers`). Per Fondapi nella chimica PMI, per esempio, il datore versa l’1,66% sulla base TFR. Versa il 2% se il lavoratore versa almeno l’1,60%, anziché il minimo dell’1,06%.
 
+Questa è la quota d'iscrizione, in euro:
+
 | Fondo | Datore | Lavoratore | Quando si paga |
 |---|---|---|---|
-| Fon.Te. | 11.88 | 3.62 | Mese d'iscrizione |
-| Fon.Te. (farmacie private) | 8.00 | 2.00 | Mese d'iscrizione, non prima del settimo mese di servizio |
-| Previmoda (pelli, calzature, concia, tessile) | 5.00 | 5.00 | Mese d'iscrizione |
-| Previmoda (occhialeria) | Nessuna | 2.58 | Mese d'iscrizione |
-| Cometa (orafi) | 5.16 | 5.16 | Secondo la finestra Cometa |
-| Previmoda (lavanderie industriali) | Nessuna | 2.58 | Mese successivo |
-| Priamo | 5.16 | 5.16 | Mese d'iscrizione |
-| Previambiente (multiservizi) | 5.16 | 5.16 | Mese successivo |
-| Fondo Gomma Plastica | Nessuna | 3.62 | Mese successivo |
-| Arco | Nessuna | 10.33 | Mese d'iscrizione; nulla per chi conferisce solo il TFR |
-| Fonchim | 12.00 | 4.00 | Mese successivo |
-| Cometa | 5.16 | 5.16 | Mese successivo se l'iscrizione coincide con l'assunzione; altrimenti aprile, luglio, ottobre o gennaio, almeno due mesi dopo |
+| Fon.Te. | 11,88 | 3,62 | Mese d'iscrizione |
+| Fon.Te. (farmacie private) | 8,00 | 2,00 | Mese d'iscrizione, non prima del settimo mese di servizio |
+| Previmoda (pelli, calzature, concia, tessile) | 5,00 | 5,00 | Mese d'iscrizione |
+| Previmoda (occhialeria) | Nessuna | 2,58 | Mese d'iscrizione |
+| Cometa (orafi) | 5,16 | 5,16 | Secondo la finestra Cometa |
+| Previmoda (lavanderie industriali) | Nessuna | 2,58 | Mese successivo |
+| Priamo | 5,16 | 5,16 | Mese d'iscrizione |
+| Previambiente (multiservizi) | 5,16 | 5,16 | Mese successivo |
+| Fondo Gomma Plastica | Nessuna | 3,62 | Mese successivo |
+| Arco | Nessuna | 10,33 | Mese d'iscrizione; nulla per chi conferisce solo il TFR |
+| Fonchim | 12,00 | 4,00 | Mese successivo |
+| Cometa | 5,16 | 5,16 | Mese successivo se l'iscrizione coincide con l'assunzione; altrimenti aprile, luglio, ottobre o gennaio, almeno due mesi dopo |
 
-`EmployerFund.minimum_service_months` indica l'anzianità continuativa necessaria: per Fon.Te. nelle farmacie private sono sei mesi (art. 81). Prima si conferisce solo il TFR; nel mese in cui maturano si paga l'intero contributo e la quota d'iscrizione, se già iscritto. L'anzianità parte da `EmploymentPeriod.uninterrupted_service_started_on`, altrimenti dall'assunzione; se manca anche questa, segnala `pension_fund_service_unknown`. Se `EmployerFund.extra_months` è false, le mensilità aggiuntive separate hanno base zero. Byblos negli Esercizi cinematografici (art. 43) versa 1% datore e 1% lavoratore solo per 12 mensilità annue.
+`EmployerFund.minimum_service_months` indica l'anzianità continuativa necessaria: per Fon.Te. nelle farmacie private sono sei mesi (art. 81). Prima si conferisce solo il TFR. Nel mese in cui i sei mesi maturano si paga l'intero contributo e, se già iscritto, la quota d'iscrizione.
+
+L'anzianità parte da `EmploymentPeriod.uninterrupted_service_started_on`, altrimenti dall'assunzione; se manca anche questa, segnala `pension_fund_service_unknown`.
+
+Se `EmployerFund.extra_months` è false, le mensilità aggiuntive separate hanno base zero. Byblos negli Esercizi cinematografici (art. 43) versa 1% datore e 1% lavoratore solo per 12 mensilità annue.
 
 Per quote fisse e condizioni particolari vedi [Previdenza complementare: casi particolari](pension-fund-special-cases.md).

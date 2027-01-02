@@ -36,7 +36,9 @@ increments_applied 59.28
 
 ## Scatti di anzianità { #seniority-increments-scatti-di-anzianità }
 
-Passa `Employment.seniority` come `SeniorityFact`: mesi di servizio compiuti alla data `as_of` e origine `SenioritySource`. In alternativa, `SeniorityFact.since(date, source)` indica l'inizio dell'anzianità riconosciuta. Al primo giorno del mese di competenza il motore aggiorna i mesi: uno scatto maturato nel mese si paga dal successivo. Se il servizio comincia nel mese, per esempio il 15, conta zero mesi. Un cedolino anteriore all'inizio dichiarato genera `InvalidInputError`. Cadenza e importo dipendono dal CCNL e dal livello.
+Passa `Employment.seniority` come `SeniorityFact`: mesi di servizio compiuti alla data `as_of` e origine `SenioritySource`. In alternativa, `SeniorityFact.since(date, source)` indica l'inizio dell'anzianità riconosciuta.
+
+Al primo giorno del mese di competenza il motore aggiorna i mesi: uno scatto maturato nel mese si paga dal successivo. Se il servizio comincia nel mese, per esempio il 15, conta zero mesi. Un cedolino anteriore all'inizio dichiarato genera `InvalidInputError`. Cadenza e importo dipendono dal CCNL e dal livello.
 
 | Motivo della decisione `seniority` | Condizione | Importo |
 |---|---|---|
@@ -45,7 +47,9 @@ Passa `Employment.seniority` come `SeniorityFact`: mesi di servizio compiuti all
 | `increments_applied` | Anzianità nota, scatti dovuti | Scatti |
 | `required_fact_missing` | `seniority=None` con scatti previsti o indennità condizionata ai mesi | `None` |
 
-L'anzianità serve solo se il livello paga scatti alla categoria (se sconosciuta, basta che li paghi a una categoria), oppure un'indennità condizionata ai mesi per i ruoli del lavoratore. Senza dato, la decisione è `provisional`, l'errore `seniority_unknown` identifica il dato, e il blocco `missing_fact` su `seniority` rende il risultato non pagabile. Gli importi provvisori escludono scatti e indennità condizionate: non sono la retribuzione definitiva.
+L'anzianità serve solo se il livello paga scatti alla categoria del lavoratore, oppure un'indennità per i suoi ruoli dipende dai mesi. Se la categoria è sconosciuta, basta che il livello paghi scatti a una categoria.
+
+Senza il dato, la decisione è `provisional`, l'errore `seniority_unknown` identifica il dato, e il blocco `missing_fact` su `seniority` rende il risultato non pagabile. Gli importi provvisori escludono scatti e indennità condizionate: non sono la retribuzione definitiva.
 
 ## Categoria del lavoratore { #worker-category }
 
@@ -56,11 +60,19 @@ Passa `Employment.category` come `WorkerCategory` (`operaio`, `impiegato`, `quad
 
 ## Promozioni e rientri di livello
 
-Di norma la tabella del cedolino rivaluta tutti gli scatti dopo una promozione. Se conservano l'importo maturato, per le norme transitorie dello stesso articolo o un passaggio da altro CCNL, usa `SeniorityFact.earned`: `EarnedIncrements(count, monthly)` riprende gli scatti del cedolino di `as_of`. Il motore aggiunge solo quelli maturati dopo, al prezzo della tabella, fino al massimo.
+Di norma, dopo una promozione, tutti gli scatti si rivalutano con la tabella del cedolino. A volte conservano l'importo maturato: per le norme transitorie dello stesso articolo o per un passaggio da altro CCNL. Allora usa `SeniorityFact.earned`: `EarnedIncrements(count, monthly)` riprende gli scatti del cedolino di `as_of`. Il motore aggiunge solo quelli maturati dopo, al prezzo della tabella, fino al massimo.
 
-Alcuni CCNL rivalutano gli scatti precedenti solo al prossimo scatto (`seniority_increments.on_promotion.at_next_increment`). Prima resta l'importo del vecchio livello; al nuovo scatto tutti prendono quello nuovo. Indica `SeniorityFact.promotion` con `SeniorityPromotion(effective_on, from_level)` per una promozione precedente al piano; `CompetenceYearPlan` registra le modifiche di livello da `EmploymentChange`. Per due promozioni senza scatti intermedi resta l'importo del primo livello: il piano registra la sequenza, oppure passa `SeniorityPromotion.earlier`. Multiservizi art. 22 conserva per ogni scatto livello e tabella del mese di maturazione. I CCNL senza quella clausola rivalutano subito.
+Alcuni CCNL rivalutano gli scatti precedenti solo al prossimo scatto (`seniority_increments.on_promotion.at_next_increment`). Fino ad allora resta l'importo del vecchio livello; al nuovo scatto tutti prendono quello nuovo.
 
-Se il lavoratore torna a un livello già ricoperto dopo mansioni superiori temporanee, gli scatti tornano agli importi di quel livello; gli scatti intermedi o successivi maturano alla propria data. Durante le mansioni superiori vale la regola CCNL sulla promozione. Vale anche per una promozione e un ritorno definitivi nello stesso piano: registra eventuali importi conservati in `SeniorityFact.earned`. Il piano copre un anno. Se il livello superiore è già in vigore il 1 gennaio, indica in `SeniorityFact.promotion` il primo giorno delle mansioni, altrimenti il rientro nell'anno nuovo conserverebbe gli importi superiori. L'avviso non bloccante `seniority_kept_from_higher_level` segnala scatti pagati all'importo del livello superiore lasciato.
+Per una promozione precedente al piano indica `SeniorityFact.promotion` con `SeniorityPromotion(effective_on, from_level)`. Le modifiche di livello da `EmploymentChange` le registra `CompetenceYearPlan`. Con due promozioni senza scatti intermedi resta l'importo del primo livello: il piano registra la sequenza, oppure passi `SeniorityPromotion.earlier`.
+
+Multiservizi art. 22 conserva per ogni scatto livello e tabella del mese di maturazione. I CCNL senza quella clausola rivalutano subito.
+
+Se il lavoratore torna a un livello già ricoperto dopo mansioni superiori temporanee, gli scatti tornano agli importi di quel livello; quelli intermedi o successivi maturano alla propria data. Durante le mansioni superiori vale la regola CCNL sulla promozione.
+
+La regola del ritorno vale anche per una promozione e un ritorno definitivi nello stesso piano: registra eventuali importi conservati in `SeniorityFact.earned`.
+
+Il piano copre un anno. Se il livello superiore è già in vigore il 1 gennaio, indica in `SeniorityFact.promotion` il primo giorno delle mansioni. Altrimenti il rientro nell'anno nuovo conserverebbe gli importi superiori. L'avviso non bloccante `seniority_kept_from_higher_level` segnala scatti pagati all'importo del livello superiore lasciato.
 
 ## Tecnologi universitari
 
@@ -68,6 +80,6 @@ Se il lavoratore torna a un livello già ricoperto dopo mansioni superiori tempo
 
 Per questo CCNL la posizione diventa pagabile il 1° gennaio successivo all’anno in cui si completa il servizio richiesto. Gli scatti diventati pagabili dopo `IndividualElement.as_of` possono ridurre il superminimo assorbibile, oltre agli aumenti tabellari. Serve l’anzianità riconosciuta. Il residuo non scende sotto zero; negli altri CCNL gli scatti non si assorbono così.
 
-Per l’assegno ad personam ABI dell’art. 107 c. 5, usare `IndividualElement.steps_only=True` e indicare `as_of`: il rinnovo del minimo non riduce l’assegno e ogni scatto pagato dopo quella data lo riduce per l’intero importo, fino a zero. A un nuovo passaggio di livello il datore indica il residuo aggiornato e la sua data. Il valore predefinito (`False`) lascia invariata la regola di assorbimento ordinaria.
+Per l’assegno ad personam ABI dell’art. 107 c. 5, usa `IndividualElement.steps_only=True` e indica `as_of`. Il rinnovo del minimo non riduce l’assegno. Lo riduce ogni scatto pagato dopo quella data, per l’intero importo, fino a zero. A un nuovo passaggio di livello il datore indica il residuo aggiornato e la sua data. Il valore predefinito (`False`) lascia invariata la regola di assorbimento ordinaria.
 
-Nel passaggio ABI a QD3 o QD4, se la nomina riavvia l’orologio e il servizio alla nomina poteva già dare diritto a uno scatto, indicare in `SeniorityFact.earned` l’importo e il numero di scatti convertiti (anche zero). L’assegno ex intesa 8 dicembre 2007 resta distinto: ogni nuovo scatto QD3 pagato ne assorbe €53,76, non l’intero scatto.
+Nel passaggio ABI a QD3 o QD4, se la nomina riavvia l’orologio e il servizio alla nomina poteva già dare diritto a uno scatto, indica in `SeniorityFact.earned` l’importo e il numero di scatti convertiti (anche zero). L’assegno ex intesa 8 dicembre 2007 resta distinto: ogni nuovo scatto QD3 pagato ne assorbe €53,76, non l’intero scatto.
