@@ -167,7 +167,13 @@ def test_the_sickness_pay_of_the_sales_staff(
 @pytest.mark.parametrize("role", _SALES)
 @pytest.mark.parametrize("subsector", [None, "birra_malto", "avicoli", "saccarifero"])
 def test_the_notice_of_the_sales_staff(role: str, subsector: str | None) -> None:
-    """Art. 13, p. 174: terms at 5 and 10 years; "ridotti alla metà" on resignation."""
+    """Sales Art. 13, pp. 172-173: "hanno raggiunto i cinque anni ... e non i dieci".
+
+    Category II dismissal at each anniversary: 30 and 60 days. At level 3
+    base only, 1,566.16 x 30/30 and x 60/30 give 1,566.16 and 3,132.32.
+    Resignation terms are "ridotti alla metà"; the existing half-day rounding
+    is unchanged.
+    """
     rules = load_ccnl(_ID).work_rules
     assert rules is not None
     notice = (
@@ -184,8 +190,8 @@ def test_the_notice_of_the_sales_staff(role: str, subsector: str | None) -> None
         override = notice.level_override(level, frozenset({role}))
         assert override is not None
         found = [
-            notice.band(override.table_level, cause, months, _I, part_month=True)
-            for months in (59, 60, 119, 120)  # and some days
+            notice.band(override.table_level, cause, months, _I, part_month=part)
+            for months, part in ((59, True), (60, False), (119, True), (120, False))
         ]
         assert [(b.months or 0, b.days or 0) for b in found if b] == [
             terms[0],

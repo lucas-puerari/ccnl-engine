@@ -4112,7 +4112,7 @@
       "variant": "salesman_category_service",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Sales Art. 13"
+        "section": "Sales protocol Art. 13"
       },
       "discriminant": "salesman_category_service",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice.levels_by_role;work_rules.notice.bands[levels=VP1,VP2]",
@@ -4130,7 +4130,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[saccarifero-sales_representative]",
         "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_cash_sales_text.py::test_the_notice_of_the_sales_staff[saccarifero-travelling_salesperson]"
       ],
-      "remediation": "Recheck the linked tests against Art. 13 of the sales protocol (PDF p. 174) when the text changes. An act received on the very day of the fifth or tenth anniversary stays in the lower band: the engine reads a ceiling as included."
+      "remediation": "Recheck the fifth and tenth anniversary tests in all four tables when Sales Art. 13 (PDF pp. 172-173) changes."
     },
     {
       "id": "termination_notice_salesman_no_travel",

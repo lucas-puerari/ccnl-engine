@@ -2685,13 +2685,13 @@
     {
       "id": "termination_notice",
       "variant": "salesman_category_service",
-      "clause": "Sales Art. 13",
+      "clause": "Sales protocol Art. 13",
       "requirement_ids": [
         "termination_notice_salesman_category_service"
       ],
       "text": 0,
-      "page": 174,
-      "quote": "per i viaggiatori o piazzisti di 1° categoria"
+      "page": 173,
+      "quote": "hanno raggiunto i cinque anni di servizio e non i dieci"
     },
     {
       "id": "termination_notice",
