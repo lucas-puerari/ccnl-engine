@@ -126,8 +126,8 @@ Generati dal bundle con `scripts/documentation/trust_count/generate.py`; la CI f
 
 | Stato | Regole dei CCNL | Blocchi fiscali | Totale |
 |---|---:|---:|---:|
-| `verified` | 10 727 | 486 | 11 213 |
-| `derived` | 3 134 | 60 | 3 194 |
+| `verified` | 10 720 | 486 | 11 206 |
+| `derived` | 3 221 | 60 | 3 281 |
 | `assumed` | 0 | 150 | 150 |
 | `missing` | 0 | 0 | 0 |
 

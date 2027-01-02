@@ -210,24 +210,41 @@ def fixed_term_appointment_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
+def _unanswered(allowance: Allowance, ctx: RunContext) -> bool:
+    """Return whether the caller leaves the role of ``allowance`` unstated.
+
+    Returns:
+        ``True`` without the roles.  With them, even as an empty set, only for
+        an allowance of a ``role_group`` none of whose roles the worker holds,
+        in force or not.
+    """
+    held = ctx.request.roles
+    if held is None:
+        return True
+    group = allowance.role_group
+    return group is not None and held.isdisjoint(
+        a.role for a in ctx.contract.level.fixed_allowances if a.role_group == group
+    )
+
+
 def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the notice of the allowances of roles few workers hold.
 
     Returns:
         A provisional, non-blocking notice naming each role and the amount a
         whole month at full time is worth, when the roles are not stated;
-        ``None`` when they are, even as an empty set.  One of the staff in
+        ``None`` when they are, even as an empty set, but for the allowances of
+        a ``role_group`` none of the roles is of.  One of the staff in
         service on a day is not named to a worker hired after it, nor one a
         role only takes away.
     """
-    if ctx.request.roles is not None:
-        return None
     level, day = ctx.contract.level, ctx.contract.tctx.competence
     uncommon = [
         a
         for a in level.fixed_allowances
         if a.uncommon_role
         and a.role is not None
+        and _unanswered(a, ctx)
         and a.monthly.applies_on(day)
         and _open_to(a, ctx)
     ]
@@ -235,7 +252,7 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
     daily = [
         f"{r.role} ({r.code}, {r.rate.value_at(day)} a day)"
         for r in rates_of(parameters, ctx.request.employment_period)
-        if r.uncommon_role and r.rate.applies_on(day)
+        if ctx.request.roles is None and r.uncommon_role and r.rate.applies_on(day)
     ]
     if not uncommon and not daily:
         return None
@@ -256,13 +273,20 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
         )
         due.append(f"{allowance.role} ({allowance.code}, {priced[-1][1]} a month)")
     named = ", ".join((*due, *daily))
+    missing, answer = (
+        ("none of them is", "one of them in Employment.roles")
+        if any(a.role_group is not None for a in uncommon)
+        else (
+            "the roles are not",
+            "the role in Employment.roles, or an empty set for none",
+        )
+    )
     return CalculationIssue(
         code=UNCOMMON_ROLE_UNSTATED,
         capability="base_salary",
         message=(
             f"an allowance is due to a worker with the role {named}, "
-            "at full time, and the roles are not stated: it is not paid; state "
-            "the role in Employment.roles, or an empty set for none"
+            f"at full time, and {missing} stated: it is not paid; state {answer}"
         ),
         status=CalculationStatus.PROVISIONAL,
         cause=IssueCause.CONDITION,
