@@ -2277,11 +2277,14 @@
         "section": "Allegato 1"
       },
       "discriminant": "a1_a2_profiles",
-      "rule": "ccnl/poste-italiane-k700:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/a1_a2_profiles per Allegato 1, including eligibility and amount, and collect a variant-specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/employment/test_poste_category_text.py::test_the_category_of_a_quadro[A1]",
+        "tests/knowledge/italian_payroll_engine/employment/test_poste_category_text.py::test_the_category_of_a_quadro[A2]"
+      ],
+      "remediation": "For levels F to B the agreement names no category: the caller states it."
     },
     {
       "id": "worker_category_apprentice_lower_level",
@@ -2367,11 +2370,14 @@
         "section": "Art. 20"
       },
       "discriminant": "quadri_a1_a2",
-      "rule": "ccnl/poste-italiane-k700:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Map quadri A1/A2 profiles to paid positions and collect specific test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#levels",
+      "calculation": "src/italian_payroll_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/employment/test_poste_category_text.py::test_the_category_of_a_quadro[A1]",
+        "tests/knowledge/italian_payroll_engine/employment/test_poste_category_text.py::test_the_category_of_a_quadro[A2]"
+      ],
+      "remediation": "For levels F to B the agreement names no category: the caller states it."
     },
     {
       "id": "workplace_injury_apprentice_half_term",

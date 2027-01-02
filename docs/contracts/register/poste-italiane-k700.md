@@ -10,7 +10,7 @@
 | **Lavoratori** | 109.180 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 32 su 156 |
+| **Clausole con risposta** | 34 su 156 |
 
 [← Scheda del contratto](../poste-italiane-k700.md)
 
@@ -19,6 +19,9 @@
     - SLP-CISL
     - SLC-CGIL
     - UIL Poste
+    - CONFSAL Comunicazioni
+    - FAILP-CISAL
+    - FNC UGL Comunicazioni
 
 ## Copertura
 
@@ -238,27 +241,31 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 ??? note "Note di copertura"
     Salary model: split. base_salary = minimo tabellare (Allegato 9, changes each tranche); fixed_allowances = contingenza (per-level, frozen) + indennità di funzione for A1/A2 (months_per_year=12).
     
-    Hourly divisor 156 from Art. 65 III: retribuzione base oraria = mensile / 156. Cross-check: 36h/week × 52/12 = 156 h/month (Art. 26 normal workweek = 36h).
+    Hourly divisor 156 from Art. 65 III: retribuzione base oraria = mensile / 156. Cross-check: 36h/week × 52/12 = 156 h/month (Art. 29 II: normal workweek of 36 hours).
     
     Additional months: 14. Art. 67 tredicesima: base = posizione retributiva + contingenza + EDR — funzione excluded. Art. 68 quattordicesima: same explicit enumeration. Both articles confirm funzione not in mensilità aggiuntive.
     
-    Seniority: no traditional scatti di anzianità for new hires. Retribuzione individuale di anzianità (D.P.R. 335/1990) is a legacy element for pre-privatization workers only (Art. 25 CCNL). Model: cadence_months=24, maximum_count=0.
+    Seniority: no traditional scatti di anzianità for new hires. Retribuzione individuale di anzianità (D.P.R. 335/1990) is a legacy element for pre-privatization workers only (Art. 63). Model: cadence_months=24, maximum_count=0.
     
     A1/A2 levels: paga base and contingenza are identical for staff and produzione; funzione differs (Art. 21 CCNL). Modeled as two-tier allowances: base rate (staff, unconditional) + produzione delta via role="produzione". Pass Employee(roles=frozenset(["produzione"])) to add the differential.
     
     Apprenticeship: Art. 24 CCNL — under_classification, inquadrato al livello immediatamente inferiore per l'intera durata (max 36 mesi). Destinations B, C, D, E. Level A excluded (Quadri e coordinamento/controllo). Level F excluded (lowest, no level below).
     
-    Headcount: ~116,801 workers (CNEL/INPS archive, K700).
+    Headcount: 109,180 workers (CNEL/INPS archive, K700; meta.workers_estimate).
     
     INDENNITA DI FUNZIONE — PRODUZIONE DIFFERENTIAL: Staff rate (A1: 333.33/mo, A2: 187.50/mo) is unconditional. Produzione workers receive an additional delta (A1: +58.34, A2: +45.83) via IND_FUNZIONE_A*_PROD_DELTA with role="produzione". Total produzione: A1=391.67, A2=233.33 (Art. 21 CCNL K700). Callers: pass Employee(roles=frozenset(['produzione'])) for the higher rate.
     
-    ANTICIPO 2024 (Allegato 10, p. 178): the 'anticipo sui futuri miglioramenti economici' (A1 928.18 to F 571.47) for July 2024 to August 2025 is the una tantum ANTICIPO_2024, paid with the September 2024 pay to the permanent workers in service on 23 July 2024; the paga base keeps the pre-renewal amount for that window. The 'competenze contrattuali arretrate' for the first half of 2024 are separately paid as six twelfths at most under VACANZA_2024.
+    ANTICIPO 2024 (Allegato 10, p. 178): the 'anticipo sui futuri miglioramenti economici' (A1 928.18 to F 571.47) for July 2024 to August 2025 is the una tantum ANTICIPO_2024, paid with the September 2024 pay to the permanent workers in service on 23 July 2024; the paga base keeps the pre-renewal amount for that window. The 'competenze contrattuali arretrate' for the first half of 2024 are separately paid as six twelfths at most under VACANZA_2024. DECLARED READING for the TFR: art. 78 (pp. 147-148) lists the minimo tabellare and not the one-off sums, and Allegato 10 calls this sum an advance on the future increases of the minimi, so it belongs in the TFR base of 2024 (A1 68.75, C 51.85, F 42.33 of TFR, once); the arrears of VACANZA_2024 do not. The engine keeps every una tantum out of the TFR and has no tax tables of 2024: the caller who states the TFR accrued before 2026 includes it.
     
     VACANZA CONTRATTUALE 2024 (Allegato 10, p. 178): the first-semester arrears are paid in September 2024 to eligible permanent employees at one twelfth of the table amount for each qualifying month, at most six twelfths.
     
     Art. 41 II: 730 days of retention and full fixed pay over 48 months when a qualifying condition is documented (listed serious illness with current certification, L. 68/99 certified disability, or certified related life-saving therapy). Ordinary and special episodes both count toward the same window. Without eligibility, ordinary 609/502 applies. The Art. 22 XIII fixed-term contract-length limits remain outside this band.
     
     Quattordicesima (art. 68, p. 142): it accrues from January to December and is paid by 25 March of the next year. Its run is PayrollRun.fourteenth(year, 12); in a yearly plan the payment day must be stated in CompetenceYearPlan.payment_dates (25 March of the next year), since the engine pays an extra month without a stated day in the month its accrual ends. A worker who leaves in January or February is also owed the whole quattordicesima of the year before, as that run.
+    
+    Category: levels A1 and A2 are quadri (art. 21). The agreement never says operai or impiegati: for levels F to B the caller states the category, and without it the engine takes its usual rate and gives a notice.
+    
+    Later agreements: taken in are the public, signed ones that change a pay amount of the national text. Left out are the yearly commercial plans (art. 70, confidential) and the agreements on the delivery network of 16 July 2024, 3 December 2024 and 20 March 2025, which add allowances of their own and a 39-hour week for couriers.
     
     EDR (elemento distintivo della retribuzione): art. 65 I puts it in the monthly base pay 'ove spettante', art. 63 keeps it 'in godimento' and not absorbed on a promotion, arts. 67-68 put it in the 13th and 14th and art. 78 in the TFR; no clause sets an amount or the cohort, which is that of the workers in service before the privatisation. The worker who holds it states it as IndividualElement(code='edr', monthly=<amount in godimento>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True); a worker without one has none. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input).
     

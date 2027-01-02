@@ -8,7 +8,7 @@
 | **Codice CNEL** | K700 |
 | **Ultimo rinnovo** | 23 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 32 su 156 |
+| **Clausole con risposta** | 34 su 156 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -95,11 +95,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 63 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 65 | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 8 clausole, 1 calcolata"
+??? note "Inquadramento e apprendistato: 8 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Categoria di inquadramento (3 clausole) | Allegato 1 | non ancora calcolata |
-    | Categoria di inquadramento (3 clausole) | Art. 20 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato 1 | calcolata |
+    | Categoria di inquadramento (2 clausole) | Allegato 1 | non ancora calcolata |
+    | Categoria di inquadramento | Art. 20 | calcolata |
+    | Categoria di inquadramento (2 clausole) | Art. 20 | non ancora calcolata |
     | Categoria di inquadramento | Art. 24 Inquadramento I | calcolata, lettura da confermare |
     | Periodo di prova | Art. 19 V | non ancora calcolata |
 
