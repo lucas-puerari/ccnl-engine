@@ -46,12 +46,29 @@ if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
 
-def _monthly_pay(ctx: RunContext, chain: MonthlyPayChain) -> Decimal:
-    """Return the monthly pay of ``chain`` the leave is paid at.
+def _in_basis(chain: MonthlyPayChain, rules: LeaveRules | None) -> MonthlyPayChain:
+    """Return ``chain`` without the elements the indemnity leaves out.
 
     Returns:
-        Its base, seniority and allowances, with the variable pay of the run.
+        ``chain`` itself when the basis of the CCNL names none.
     """
+    basis = None if rules is None else rules.termination
+    if basis is None or not basis.excluded:
+        return chain
+    kept = ((a, v) for a, v in chain.allowances if a.code not in basis.excluded)
+    return replace(chain, allowances=tuple(kept))
+
+
+def _monthly_pay(
+    ctx: RunContext, whole: MonthlyPayChain, rules: LeaveRules | None
+) -> Decimal:
+    """Return the monthly pay of ``whole`` the leave is paid at.
+
+    Returns:
+        Its base, seniority and the allowances in the basis of ``rules``, with
+        the variable pay of the run.
+    """
+    chain = _in_basis(whole, rules)
     fixed = chain.base + chain.seniority + indemnity_allowances(chain)
     return money(fixed + run_pay_share(ctx))
 
@@ -66,15 +83,16 @@ def _exit_hours_shares(
     """
     chains = ctx.month_chains
     ratio = part_time_ratio(ctx.request) or Decimal(1)
-    pays = [_monthly_pay(ctx, chain) for _, chain in chains.stretches]
-    mean = _monthly_pay(ctx, chains.month)
+    rules = terms.rules
+    pays = [_monthly_pay(ctx, chain, rules) for _, chain in chains.stretches]
+    mean = _monthly_pay(ctx, chains.month, rules)
     fallback = ferie_share(account, monthly, mean, pays)
     unknown = fallback.get(LeaveBucket.FERIE, Decimal(1))
     # Known lots already account for the hours change. Compare rates at
     # closing hours so the pay floor cannot count that change a second time.
     known = unknown
     if hours_changes(ctx.request):
-        mean = _monthly_pay(ctx, chains.full_time.scaled_for_part_time(ratio))
+        mean = _monthly_pay(ctx, chains.full_time.scaled_for_part_time(ratio), rules)
         known = ferie_share(account, monthly, mean, pays).get(
             LeaveBucket.FERIE, Decimal(1)
         )
@@ -123,7 +141,8 @@ def _vertical_ferie_pay(ctx: RunContext, rules: LeaveRules) -> Decimal | None:
     chains = ctx.month_chains
     full = chains.full_stretches[-1] if chains.full_stretches else chains.full_time
     hours = part_time_ratio(ctx.request)
-    return _monthly_pay(ctx, full) * (Decimal(1) if hours is None else hours) / week
+    share = (Decimal(1) if hours is None else hours) / week
+    return _monthly_pay(ctx, full, rules) * share
 
 
 def _settlement_terms(
@@ -141,10 +160,11 @@ def _settlement_terms(
     period = ctx.request.employment_period
     divisor = ccnl.parameters.hourly_divisor.period_at(competence)
     chains = ctx.month_chains
-    monthly = _monthly_pay(ctx, chains.closing)
     rules = terms.rules
+    closing = _in_basis(chains.closing, rules)
+    monthly = _monthly_pay(ctx, closing, rules)
     kept = LeaveAccount() if account is None else account
-    proportional = _proportional_chain(ctx)
+    proportional = _in_basis(_proportional_chain(ctx), rules)
     return SettlementTerms(
         leave=terms,
         monthly_pay=monthly,
@@ -175,8 +195,7 @@ def _settlement_terms(
         leave_cashout_eligible=None
         if period is None
         else period.leave_cashout_eligible,
-        outside_tfr=outside_tfr(chains.closing)
-        + shift_average_outside_tfr(ccnl, ctx.request),
+        outside_tfr=outside_tfr(closing) + shift_average_outside_tfr(ccnl, ctx.request),
         full_time_hours_pay=proportional.base
         + proportional.seniority
         + indemnity_allowances(proportional),

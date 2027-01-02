@@ -10,7 +10,7 @@
 | **Lavoratori** | 382.820 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 109 su 169 |
+| **Clausole con risposta** | 157 su 169 |
 
 [← Scheda del contratto](../funzioni-locali-aran.md)
 
@@ -43,7 +43,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 22 verified / 24 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 20 verified / 40 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -184,7 +184,7 @@ Nessun limite ancora valido registrato per questo contratto.
 Solo per memoria, non sono più limiti.
 
 !!! note "funzioni-locali-aran/renewal_2025_2027_missing · base_salary · effetto sugli importi: unknown · chiuso con una fonte"
-    RENEWAL 2025-2027 (CCNL signed 28 October 2026, art. 35 and Tabelle A-B, art. 36-bis and Tabella C, pp. 47-48, 55-56): the tabellare from 1 January 2025, 2026 and 2027 and the indennità di comparto from 1 July 2027 are modelled. Arrears for the months already paid are a caller event (ArrearsEvent).
+    RENEWAL 2025-2027 (CCNL signed 28 October 2026, art. 35 and Tabelle A-B, art. 36-bis and Tabella C, pp. 47-48, 55-56): the tabellare from 1 January 2025, 2026 and 2027 and the indennità di comparto from 1 July 2027 are modelled. Every month from January 2025 is computed on the new tables, so a run of those months holds the increase already. Arrears are a caller event (ArrearsEvent) only for a month really paid on the old table, and net of the anticipation paid in it (art. 35 c. 3, p. 48: 'devono intendersi comprensivi dell’anticipazione'). Istruttore, one month of 2026 paid 1,928.23 with 17.83 of anticipation: 2,019.63 - 1,946.06 = 73.57. For 2024 take off the payment of December 2023 too (2022-2024 art. 56 c. 3, p. 79).
 
     **Ambito registrato:** si applica `base_salary`; dal 2025-01-01.
 

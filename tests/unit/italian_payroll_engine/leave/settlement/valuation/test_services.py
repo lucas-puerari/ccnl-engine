@@ -282,7 +282,7 @@ def test_known_lots_have_a_floor_of_their_own(monkeypatch: pytest.MonkeyPatch) -
         ),
     )
     account = LeaveAccount()
-    terms = cast("LeaveTerms", SimpleNamespace(period_hours="hours"))
+    terms = cast("LeaveTerms", SimpleNamespace(period_hours="hours", rules=None))
     assert _exit_hours_shares(cast("RunContext", ctx), terms, account, _D(1000)) == {
         _FERIE: _D("1.5")
     }
@@ -325,5 +325,8 @@ def test_a_vertical_week_values_its_days_by_their_hours(
     rules = LeaveRules(default_annual_days=_D(20))
     monkeypatch.setattr(_MODULE + "vertical_week_ratio", lambda _ctx, _rules: week)
     monkeypatch.setattr(_MODULE + "part_time_ratio", lambda _: hours)
-    monkeypatch.setattr(_MODULE + "_monthly_pay", lambda _, chain: read[chain])
+    monkeypatch.setattr(
+        _MODULE + "_monthly_pay",
+        lambda _, chain, used: read[chain] if used is rules else None,
+    )
     assert _vertical_ferie_pay(cast("RunContext", ctx), rules) == expected

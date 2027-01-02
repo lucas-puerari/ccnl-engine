@@ -8,7 +8,7 @@
 | **Codice CNEL** | S105 |
 | **Ultimo rinnovo** | 28 ottobre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 109 su 169 |
+| **Clausole con risposta** | 157 su 169 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -77,12 +77,12 @@ Il contratto indica come scadenza il 31 dicembre 2027.
 
     Una clausola ha una risposta quando è calcolata con una lettura confermata, o quando non cambia la busta paga. Quelle che non cambiano la busta paga non sono contate tra le «calcolate».
 
-??? note "Paga base: 11 clausole, 9 calcolate"
+??? note "Paga base: 11 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Minimo tabellare | 2019-2021 Art. 74(3-4), PDF p. 95 | calcolata |
     | Minimo tabellare | 2022-2024 Art. 54(1), PDF p. 76 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
-    | Minimo tabellare | Art. 105(1) | non ancora calcolata |
+    | Minimo tabellare | Art. 105(1) | calcolata |
     | Minimo tabellare | Art. 13(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Minimo tabellare | Art. 26(3) | calcolata |
     | Minimo tabellare | Art. 29(1) | calcolata |
@@ -92,27 +92,27 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Minimo tabellare | Tabella B col. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Superminimo aziendale | Art. 18(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
 
-??? note "Scatti e premi di anzianità: 9 clausole, 0 calcolate"
+??? note "Scatti e premi di anzianità: 9 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità (2 clausole) | Art. 102(1) | non ancora calcolata |
-    | Scatti di anzianità | Art. 14(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Scatti di anzianità | Art. 52(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Scatti di anzianità | Art. 73(1)(b) | non ancora calcolata |
-    | Scatti di anzianità | Art. 78(3)(b) | non ancora calcolata |
-    | Scatti di anzianità | Art. 92(1) | non ancora calcolata |
-    | Scatti di anzianità | Art. 96(1) | non ancora calcolata |
-    | Scatti di anzianità | Tabella A | non ancora calcolata |
+    | Scatti di anzianità (2 clausole) | Art. 102(1) | calcolata |
+    | Scatti di anzianità | Art. 14(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Scatti di anzianità | Art. 52(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Scatti di anzianità | Art. 73(1)(b) | calcolata |
+    | Scatti di anzianità | Art. 78(3)(b) | calcolata |
+    | Scatti di anzianità | Art. 92(1) | calcolata |
+    | Scatti di anzianità | Art. 96(1) | calcolata |
+    | Scatti di anzianità | Tabella A | calcolata |
 
-??? note "Inquadramento e apprendistato: 7 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Retribuzione di posizione EQ | Art. 16(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Retribuzione di posizione EQ | Art. 16(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Retribuzione di posizione EQ (2 clausole) | Art. 18(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Retribuzione di posizione EQ | Art. 19(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Retribuzione di posizione EQ | Art. 19(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Retribuzione di posizione EQ | Art. 21(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non ancora calcolata |
+    | Retribuzione di posizione EQ | Art. 16(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Retribuzione di posizione EQ | Art. 16(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Retribuzione di posizione EQ (2 clausole) | Art. 18(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Retribuzione di posizione EQ | Art. 19(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Retribuzione di posizione EQ | Art. 19(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Retribuzione di posizione EQ | Art. 21(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 10 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -156,7 +156,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Domeniche e festività | Art. 26(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Domeniche e festività | Art. 26(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 30 clausole, 16 calcolate"
+??? note "Ferie, permessi e congedi: 30 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 27(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non cambia la busta paga |
@@ -168,29 +168,29 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Ferie | 2025-2027 Art. 30(3), PDF p. 39; prima 2022-2024 Art. 28(3), PDF p. 39 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Ferie | 2025-2027 Art. 30(5), PDF p. 40; prima 2022-2024 Art. 28(7), PDF p. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Ferie | Art. 22(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Ferie | Art. 28(11) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Ferie | Art. 28(18) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Ferie | Art. 28(11) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Ferie | Art. 28(18) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 28(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Ferie | Art. 28(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Ferie | Art. 30(1-bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non ancora calcolata |
-    | Ferie | Art. 31(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non ancora calcolata |
-    | Ferie | Art. 39(2) | non ancora calcolata |
+    | Ferie | Art. 28(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata, lettura da confermare |
+    | Ferie | Art. 30(1-bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Ferie | Art. 31(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non cambia la busta paga |
+    | Ferie | Art. 39(2) | non cambia la busta paga |
     | Ferie | Art. 52(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 55(9) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Ferie | Art. 55(9-bis)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Permessi per motivi tutelati | Art. 43(3) | calcolata |
     | Permessi retribuiti | Art. 28(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Permessi retribuiti | Art. 31(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 31(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
     | Permessi retribuiti | Art. 31(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Permessi retribuiti | Art. 32(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Permessi retribuiti | Art. 32(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 32(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
+    | Permessi retribuiti | Art. 32(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
     | Permessi retribuiti | Art. 34(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Permessi retribuiti | Art. 34(10) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Permessi retribuiti | Art. 34(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Permessi retribuiti | Art. 42(3) | calcolata |
-    | Permessi retribuiti | Art. 52(1)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Permessi retribuiti | Art. 52(1)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 13 clausole, 10 calcolate"
+??? note "Malattia e infortunio: 13 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | 2022-2024 Art. 29(1), (4), PDF p. 41 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
@@ -198,7 +198,7 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Malattia | 2025-2027 Art. 28(1), (3), PDF p. 36; prima 2022-2024 Art. 30(1), (3), PDF p. 42 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Malattia | 2025-2027 Art. 32(3)(b), PDF p. 43; prima 2022-2024 Art. 33(3)(b), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Malattia | 2025-2027 Art. 32(6), PDF p. 43; prima 2022-2024 Art. 33(6), PDF p. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
-    | Malattia | Art. 21(4-5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Malattia | Art. 21(4-5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Malattia | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Malattia | Art. 36(11)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Malattia | Art. 36(11)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
@@ -217,44 +217,44 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Congedo parentale | Art. 35(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Congedo parentale | Art. 35(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 38 clausole, 22 calcolate"
+??? note "Indennità, trasferte e rimborsi: 38 clausole, 31 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Compensi aggiuntivi per elevata qualificazione | Art. 17(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Compensi aggiuntivi per elevata qualificazione | Art. 17(1)(h) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Compensi aggiuntivi per elevata qualificazione | Art. 17(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Compensi aggiuntivi per elevata qualificazione | Art. 17(1)(h) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Incentivo per attività educativa | Art. 86(7) | calcolata |
     | Incentivo per attività educativa | Art. 87(5) | calcolata |
     | Incentivo per attività educativa | Art. 88(5) | calcolata |
     | Incentivo per attività educativa | Art. 89(3) | calcolata |
     | Indennità di funzione polizia locale (2 clausole) | Art. 97(2) | calcolata |
-    | Indennità di istruzione | Art. 86(5) | non ancora calcolata |
-    | Indennità di istruzione | Art. 94(2) | non ancora calcolata |
-    | Indennità di istruzione | Art. 94(3) | non ancora calcolata |
+    | Indennità di istruzione | Art. 86(5) | calcolata |
+    | Indennità di istruzione | Art. 94(2) | calcolata |
+    | Indennità di istruzione | Art. 94(3) | calcolata |
     | Indennità di responsabilità | Art. 59(2)(e) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Indennità di responsabilità (2 clausole) | Art. 84(1) | calcolata |
-    | Indennità di vigilanza | Art. 99(1) | non ancora calcolata |
+    | Indennità di vigilanza | Art. 99(1) | calcolata |
     | Indennità fissa contrattuale | Art. 36-bis(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Indennità fissa contrattuale | Tabella C col. 4 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Indennità per disabilità | Art. 49(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Indennità per disabilità | Art. 49(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Indennità per servizio esterno | Art. 47(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Indennità per servizio esterno | Art. 59(3-bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Trasferta | Art. 18(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Trasferta | Art. 28(13) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
-    | Trasferta | Art. 29(10) | non ancora calcolata |
+    | Trasferta | Art. 29(10) | calcolata |
     | Trasferta | Art. 37(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Trasferta (2 clausole) | Art. 44(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
     | Trasferta | Art. 57(1)(c) | calcolata |
     | Trasferta | Art. 57(1)(d) | calcolata |
-    | Trasferta | Art. 57(2) | non ancora calcolata |
+    | Trasferta | Art. 57(2) | calcolata |
     | Trasferta | Art. 57(5) | calcolata |
     | Trasferta | Art. 57(8) | calcolata |
-    | Vitto e alloggio | Art. 11(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Vitto e alloggio | Art. 27(10) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Vitto e alloggio | Art. 27(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Vitto e alloggio | Art. 27(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Vitto e alloggio | Art. 37(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Vitto e alloggio | Art. 41(3 bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Vitto e alloggio | Art. 57(1)(e) | non ancora calcolata |
+    | Vitto e alloggio | Art. 11(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
+    | Vitto e alloggio | Art. 27(10) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
+    | Vitto e alloggio | Art. 27(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
+    | Vitto e alloggio | Art. 27(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
+    | Vitto e alloggio | Art. 37(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
+    | Vitto e alloggio | Art. 41(3 bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
+    | Vitto e alloggio | Art. 57(1)(e) | non cambia la busta paga |
 
 ??? note "Fondi, previdenza e welfare: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -262,14 +262,14 @@ Il contratto indica come scadenza il 31 dicembre 2027.
     | Contributi alla previdenza complementare | Art. 98(1)(a) | non ancora calcolata |
     | Welfare aziendale | Art. 45(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 10 clausole, 4 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 10 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Assemblea sindacale retribuita | Art. 11(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Distacco sindacale | Art. 12(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non ancora calcolata |
-    | Distacco sindacale | Art. 12(8) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | non ancora calcolata |
-    | Distacco sindacale | Art. 46(1)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
-    | Distacco sindacale | Art. 46(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
+    | Assemblea sindacale retribuita | Art. 11(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non cambia la busta paga |
+    | Distacco sindacale | Art. 12(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Distacco sindacale | Art. 12(8) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf) | calcolata |
+    | Distacco sindacale | Art. 46(1)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
+    | Distacco sindacale | Art. 46(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Sospensione disciplinare | 2019-2021 Art. 72(3), PDF p. 89 | calcolata |
     | Sospensione disciplinare | 2022-2024 Art. 50(1), (7), PDF pp. 66-67 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
     | Sospensione disciplinare | 2022-2024 Art. 50(7), PDF p. 67 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |

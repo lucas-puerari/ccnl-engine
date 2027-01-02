@@ -288,3 +288,22 @@ def test_the_thirteenth_holds_commissions_from_its_own_window() -> None:
     )
 
     assert _added(paid) == {"commission_average": (Decimal(120), True)}
+
+
+def test_the_ferie_carry_the_allowance_of_the_year_before() -> None:
+    """Funzioni locali 2025-2027 art. 30 c. 1-bis: 5 x 1,200/312, out of the TFR."""
+    ccnl = load_ccnl("funzioni-locali-aran")
+    request = _request(
+        "funzioni-locali-aran",
+        "ISTRUTTORI",
+        events=(LeaveTakenEvent(date(2027, 3, 8), LeaveBucket.FERIE, Decimal(5)),),
+        prior_year_work_allowances=Decimal(1200),
+    )
+    paid = absence_pay(
+        _CHAIN, ccnl, request, date(2027, 3, 31), _CHAIN, bundled_repository()
+    )
+    assert _added(paid) == {"ferie_prior_year_allowance": (Decimal("19.23"), False)}
+    ((allowance, _),) = paid.allowances
+    assert allowance.description == (
+        "ferie allowance on the variable pay of the year before"
+    )

@@ -198,6 +198,12 @@ class SupplementBand(BaseModel):
         periodic_shift_rate: Rate of the rotating-shift hours the band
             excludes (Edilizia ANCE art. 54); ``None`` pays them nothing.
         sunday_rate: Rate of an event of a Sunday (Chimica art. 3 D 17).
+        holiday_rate: Rate of an event of a national holiday, or of the patron
+            saint day of the employer, on another weekday (Funzioni locali art.
+            25 c. 5 d: "turno festivo infrasettimanale [...] 100%").
+        eve_rate: Rate of an event of the day before a Sunday or a holiday: a
+            night that starts then ends on it (Funzioni locali art. 25 c. 3 e:
+            "tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo").
         premium_on_actual_pay: Whether the maggiorazione is on the
             retribuzione di fatto, the individual elements included, where the
             CCNL keeps them out of the other premiums (DMO art. 134).
@@ -254,6 +260,8 @@ class SupplementBand(BaseModel):
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
     sunday_rate: Decimal | None = Field(default=None, ge=0, le=2)
+    holiday_rate: Decimal | None = Field(default=None, ge=0, le=2)
+    eve_rate: Decimal | None = Field(default=None, ge=0, le=2)
     no_premium_days: tuple[str, ...] = ()
     added: bool = False
     overtime: OvertimeHours | None = None

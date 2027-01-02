@@ -120,6 +120,7 @@ class HourlyTerms:
         absences: The unpaid absences of the run without the caller's rate.
         schedule_covered: A short employment span earns the full monthly pay.
         turn_hours_share: Hours share of a worked day for prorated turn allowances.
+        patron_saint_day: Local holiday of the employer as ``MM-DD``, when stated.
     """
 
     ccnl: CCNL | None = None
@@ -149,6 +150,7 @@ class HourlyTerms:
     absences: tuple[AbsenceEvent, ...] = ()
     schedule_covered: bool = False
     turn_hours_share: Decimal = Decimal(1)
+    patron_saint_day: str | None = None
 
     @property
     def supplements(self) -> TimeSupplements | None:

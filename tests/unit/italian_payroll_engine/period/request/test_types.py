@@ -30,6 +30,7 @@ from italian_payroll_engine.run.types import PeriodId
         ("agreed_diaria_days", True),
         ("shift_premium_average", True),
         ("supplementary_average", True),
+        ("prior_year_work_allowances", True),
         ("thirteenth_presence_average", True),
         ("service_percentage_pay", True),
         ("home_work", True),

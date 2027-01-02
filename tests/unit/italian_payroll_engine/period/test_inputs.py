@@ -75,6 +75,7 @@ def _with_rest_day(day: date) -> PeriodInput:
         ("agreed_diaria_days", Decimal(2)),
         ("shift_premium_average", Decimal("12.50")),
         ("supplementary_average", Decimal("12.50")),
+        ("prior_year_work_allowances", Decimal("12.50")),
         ("thirteenth_presence_average", Decimal("12.50")),
         ("thirteenth_shift_months", 2),
         ("thirteenth_reduced_ratei", Decimal(2)),
