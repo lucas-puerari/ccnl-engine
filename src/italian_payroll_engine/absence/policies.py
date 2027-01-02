@@ -63,7 +63,6 @@ from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
 from italian_payroll_engine.working_time.hourly.components.rules import (
     SENIORITY,
     in_kind,
-    individual,
 )
 from italian_payroll_engine.working_time.hourly.validators import (
     Unstated,
