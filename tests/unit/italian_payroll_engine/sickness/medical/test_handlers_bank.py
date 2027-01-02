@@ -81,9 +81,15 @@ def test_hours_past_the_bank_block(hours: str, exceeded: bool) -> None:
     assert [i.capability for i in issues] == (["sickness"] if exceeded else [])
 
 
-def _context() -> _EventHandlerCtx:
+def _context(*, hours_are_days: bool = True) -> _EventHandlerCtx:
     work = present(load_ccnl("enti-ricerca-aran").work_rules)
-    rules = SickPayRules(load_sick_pay_rates(), True, present(work.sickness_rules))
+    clause = present(work.sickness_rules)
+    if not hours_are_days:
+        counts = present(clause.cumulation).model_copy(
+            update={"medical_visit_hours_per_day": None}
+        )
+        clause = clause.model_copy(update={"cumulation": counts})
+    rules = SickPayRules(load_sick_pay_rates(), True, clause)
     ctx = SimpleNamespace(
         sickness=SicknessTerms(rules=rules),
         hourly=SimpleNamespace(level_code="III", ruleset="ccnl/x", version="1"),
@@ -106,7 +112,7 @@ def test_hours_that_are_no_sick_days_keep_the_monthly_pay() -> None:
     """The CCNL does not turn appointment hours into days: nothing is deducted."""
     event = MedicalVisitEvent(_DAY, hours=Decimal(2), used_hours=Decimal(0))
 
-    effect = handle_medical_visit(event, _context())
+    effect = handle_medical_visit(event, _context(hours_are_days=False))
 
     assert (effect.items, effect.intents) == ([], [])
     assert [d.reason_code for d in effect.decisions] == ["medical_visit_hourly"]
