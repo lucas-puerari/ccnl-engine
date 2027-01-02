@@ -89,6 +89,10 @@ class MaternityLeaveEvent:
         first_day_of_leave: First day of the leave of the same maternity when
             an earlier event holds it, moved on by the days of any break
             between the two; ``None`` for a leave that starts here.
+        long_absence_after_birth: Whether the whole absence after the birth, the
+            optional leave included, is longer than a CCNL that limits it allows
+            for its top-up (Tessile-moda artigianato, ceramica: 7 months);
+            ``None`` when not stated.
 
     Raises:
         InvalidInputError: When a day is not a date, the days are out of order
@@ -100,6 +104,7 @@ class MaternityLeaveEvent:
     maternity_base_pay: InpsSicknessBase | None = None
     variable_pay: tuple[MaternityVariablePay, ...] = ()
     first_day_of_leave: date | None = None
+    long_absence_after_birth: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in ("started_on", "ended_on"):
@@ -118,6 +123,9 @@ class MaternityLeaveEvent:
             feature=_MATERNITY,
             optional=True,
         )
+        if self.long_absence_after_birth is not None:
+            field = "MaternityLeaveEvent.long_absence_after_birth"
+            require_bool(self.long_absence_after_birth, field, feature=_MATERNITY)
         field = "MaternityLeaveEvent.variable_pay"
         if not isinstance(self.variable_pay, tuple) or any(
             not isinstance(item, MaternityVariablePay) for item in self.variable_pay

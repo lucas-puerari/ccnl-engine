@@ -207,6 +207,34 @@ def test_a_declared_reading_of_the_clause_is_a_rule(
         assert "individual elements of the worker" in _reject(terms)
 
 
+@pytest.mark.parametrize(
+    ("codes", "method", "monthly", "state"),
+    [
+        (("superminimo",), None, "1718.00", "included"),
+        (("dep",), None, "1550.00", "not_included"),
+        (("dep",), HourlyBaseMethod.GROSS_INCL_ALLOWANCES, "1718.00", "included"),
+    ],
+)
+def test_a_list_of_codes_closes_the_hourly_base_of_the_ccnl(
+    codes: tuple[str, ...], method: HourlyBaseMethod | None, monthly: str, state: str
+) -> None:
+    """Sanità art. 59 c. 2 b: 1,500 + 50, and 168 only when the list names it."""
+    supplements = present(present(_COMMERCIO.work_rules).time_supplements)
+    rule = present(supplements.individual_elements)
+    listed = rule.model_copy(update={"codes": codes})
+    changed = supplements.model_copy(update={"individual_elements": listed})
+    rules = present(_COMMERCIO.work_rules).model_copy(
+        update={"time_supplements": changed}
+    )
+    ccnl = _COMMERCIO.model_copy(update={"work_rules": rules})
+
+    base = _terms(ccnl=ccnl, chain=_with_superminimo()).base(
+        _DAY, "OvertimeEvent.hourly_rate", "overtime", method
+    )
+
+    assert (base.monthly, base.individual) == (Decimal(monthly), state)
+
+
 def test_commercio_counts_the_superminimo_in_the_hour_only() -> None:
     """Art. 149: (1500 + 50 + 168) / 168 for the hour, 1550 / 168 for the 15%."""
     terms = _terms(chain=_with_superminimo())

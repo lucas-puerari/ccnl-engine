@@ -129,3 +129,10 @@ def test_the_service_is_asked_of_an_absence_paid_whole() -> None:
             PaidShare(
                 valid_from=day, share=Decimal(share), base=base, service_needed=True
             )
+
+
+def test_the_individual_codes_are_those_of_the_hourly_base() -> None:
+    """It says nothing about a reason with shares."""
+    data = _paid()[0].model_dump() | {"individual_codes": ()}
+    with pytest.raises(ValidationError, match="individual_codes needs hourly_base"):
+        AbsenceReason.model_validate(data)

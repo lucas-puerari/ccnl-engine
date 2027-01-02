@@ -236,7 +236,9 @@ class TravelAllowanceEvent:
             places always different (art. 51 c. 6 TUIR, 50% exempt):
             not supported, the event is rejected.
         mission_hours: Total hours of a mission, for CCNLs with mission-duration
-            rather than daily-hours bands; may exceed 24.
+            rather than daily-hours bands; may exceed 24. Where the CCNL pays
+            the mission as a whole (Forze di polizia), the event is one
+            mission and ``days`` are the dates it touches.
         habitual_travel: Whether duties require habitual travel for CCNL rates;
             distinct from the fiscal status ``trasfertista``.
         mission_over_month: Whether the mission exceeds one calendar month;
@@ -285,7 +287,9 @@ class TravelAllowanceEvent:
         special_mission: An approved mission earning a flat allowance instead
             of expense reimbursements because meal or lodging facilities are absent.
         travel_hours: Hours of travel outside the working hours of the day
-            (Laterizi art. 89 lett. a: 35% of the hourly pay).
+            (Laterizi art. 89 lett. a: 35% of the hourly pay); each day of
+            the block has them, so a mission states their mean. They are not
+            paid as overtime too (Forze di polizia: 8.00 euro an hour).
         travel_hours_at_work: Hours of travel of the day within the working
             hours, already in the monthly pay; read by a CCNL that pays
             whole the first hours of travel of a day (Terme art. 40 II).

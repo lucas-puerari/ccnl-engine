@@ -5,7 +5,9 @@ The law caps a fine at four hours of base pay (art. 7 c. 4 L. 300/1970,
 della retribuzione base"); Commercio art. 242 point 3 repeats it on the
 normal pay of art. 210.  A CCNL may cap the fines of some levels lower, at a
 share of one day or some hours of pay
-(:mod:`~italian_payroll_engine.personal_withholding.fine.rules`).
+(:mod:`~italian_payroll_engine.personal_withholding.fine.rules`).  The
+agreement of a public area may set the fine in euro instead: its range then
+takes the place of the four hours.
 The handler values four hours at the CCNL hourly base and records the fine,
 the caps and the amount to withhold in a ``disciplinary_fine`` decision; a
 fine above the lowest cap is withheld up to it, and a notice reports the
@@ -88,6 +90,37 @@ class _Limit:
     source: SourceLocation | None = None
 
 
+def _amount_limit(event: DisciplinaryFineEvent, ctx: _EventHandlerCtx) -> _Limit | None:
+    """Apply a range in euro set by the agreement in place of the four hours.
+
+    Returns:
+        The maximum amount, with a notice for a fine under the minimum, or
+        ``None`` when the agreement sets no amount.
+    """
+    clause = ccnl_cap(event, ctx.hourly)
+    if clause is None or clause.rule.amount is None:
+        return None
+    most, least = clause.rule.amount, clause.rule.minimum_amount
+    inputs = {"cap": most}
+    issues: tuple[CalculationIssue, ...] = ()
+    if least is not None:
+        inputs["minimum"] = least
+        if event.amount < least:
+            issue = _notice(
+                "disciplinary_fine_below_minimum",
+                f"the CCNL sets the fine from {least} to {most}: the fine of "
+                f"{event.amount} is withheld as stated",
+            )
+            issues = (issue,)
+    return _Limit(
+        most,
+        f"the maximum fine of the CCNL, {most}",
+        inputs,
+        issues,
+        clause.rule.provenance.location,
+    )
+
+
 def _monthly_limit(
     event: DisciplinaryFineEvent, ctx: _EventHandlerCtx
 ) -> _Limit | None:
@@ -123,10 +156,11 @@ def _limit(event: DisciplinaryFineEvent, ctx: _EventHandlerCtx) -> _Limit:
     """Return the lowest of the legal and the CCNL cap of the fine.
 
     Returns:
-        Four hours of the hourly base, or the CCNL cap when lower; the whole
-        fine and a notice without an hourly base.
+        Four hours of the hourly base, or the CCNL cap when lower; the cap of
+        the CCNL alone when it sets an amount or thirtieths of the month; the
+        whole fine and a notice without an hourly base.
     """
-    special = _monthly_limit(event, ctx)
+    special = _amount_limit(event, ctx) or _monthly_limit(event, ctx)
     if special is not None:
         return special
     try:

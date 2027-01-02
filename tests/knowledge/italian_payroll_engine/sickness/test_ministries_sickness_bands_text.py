@@ -116,3 +116,19 @@ def test_recognized_service_cause_pays_full_within_the_comporto() -> None:
     """c84769 art. 39(3-4) p. 45: the eligible service case pays 61.15, not 30.58."""
     assert _paid(_run(_prior(360), service=True)) == Decimal("61.15")
     assert _paid(_run(_prior(540), service=True)) == Decimal(0)
+
+
+def test_extra_months_of_a_serious_illness_are_unpaid() -> None:
+    """c209278 art. 24(2) and (10)(d), pp. 38-39: no pay past eighteen months.
+
+    The allowance of the Revenue Agency stops too: 1834.56 + 317.95 are off.
+    """
+    result = commercio_run(
+        SicknessEpisode("long", date(2024, 1, 1), date(2026, 3, 31), hospital_stays=()),
+        ccnl_id="funzioni-centrali-aran",
+        level_code="ASSISTENTI",
+        roles=frozenset({"administration_revenue_agency"}),
+    )
+    lost = [i.amount for i in result.pay_items if i.kind == "absence_deduction"]
+    assert lost == [Decimal("2152.51")]
+    assert _paid(result) == 0

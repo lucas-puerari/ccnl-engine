@@ -10,7 +10,7 @@
 | **Lavoratori** | 133.021 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 84 su 117 |
+| **Clausole con risposta** | 105 su 117 |
 
 [← Scheda del contratto](../dirigenza-sanitaria-medico-veterinaria-aran.md)
 
@@ -46,7 +46,7 @@ Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 40 verified / 37 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 6 verified / 85 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -258,7 +258,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | SIMPLIFICATION: codice CNEL S225 da fonte secondaria (ilccnl.it). Non riportato nel testo ufficiale ARAN. | altro | — | [↗](https://ilccnl.it/ccnl/dirigenti---dirigenza-medica-e-veterinaria/dirigenti---sanita-medici-e-veterinari-dal-010195) |
 
 ??? note "Note di copertura"
-    Clausola di garanzia retribuzione di posizione (Art. 17): minima garantita per anzianità. Non modellata — variabile per anzianità e valutazione.
+    Clausola di garanzia della retribuzione di posizione (Art. 17): the allowances GARANZIA_POSIZIONE_* pay the guaranteed minimum by years of service less the parte fissa; the parte variabile stated by the caller absorbs them.
     
     Layer 2 implemented. Part-time: engine scales by part_time_pct. Fixed-term: PA is excluded from NASpI addizionale (lavoratori delle pubbliche amministrazioni in statutory exclusion list per INPS guidance); fixed_term_additional_rate=0.000 in tax file. Apprenticeship: no ARAN CCNL defines percentage or under-classification tracks; narrow high-qualification form under D.Lgs. 81/2015 Art. 47 exists for research profiles but is not operationalized in any examined CCNL.
     
@@ -276,9 +276,11 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     For vertical reduced hours, state the actual WorkPattern and the full-time rota so only the scheduled-day share of the leave accrues. For the entry entitlement state recognised service across public employers. Exit cashout requires affirmative eligibility; the stored exit rate is not a reconstruction of a different vintage of unused leave.
     
-    For a retained non-exclusive classification under Art. 12, use MEDICO_AD_ESAURIMENTO, VETERINARIO_AD_ESAURIMENTO or EX_MEDICO_CONDOTTO instead of DIRIGENTE. These levels price the legacy salary line, or the all-inclusive amount for the former municipal physician; other retained entitlements, if any, need their specifically established individual amounts. The 2022/23 advances are not inferred from the ordinary salary.
+    For a retained non-exclusive classification under Art. 12, use MEDICO_AD_ESAURIMENTO, VETERINARIO_AD_ESAURIMENTO or EX_MEDICO_CONDOTTO instead of DIRIGENTE. These levels price the legacy salary line, or the all-inclusive amount for the former municipal physician; other retained entitlements, if any, need their specifically established individual amounts. The advance for 2025-2027 is paid on each of them (1% of its own tabellare from July 2025). The advances of 2022 and 2023 are not computed: art. 12 gives no amount and the RGS table does not list these levels.
     
-    For a specializzando covered by Art. 86(4) and (7), agreement signed 23 January 2024, PDF p. 124, state 32 weekly hours and a 38-hour full-time reference: EUR 3,846.60 x 32/38 gives EUR 3,239.24 of monthly tabellare. The training contract stipend is not added.
+    For a specializzando covered by Art. 86(4) and (7), agreement signed 23 January 2024, PDF p. 124, state 32 weekly hours and a 38-hour full-time reference: EUR 3,846.60 x 32/38 gives EUR 3,239.24 of monthly tabellare. The training contract stipend is not added. State the role specializzando: the exclusivity is then reduced in the same proportion (Art. 86 c. 7), while a part-time dirigente keeps it whole (Art. 87 c. 10).
+    
+    TFR BASE. CCNL integrativo of 10 February 2004, art. 34 c. 1 (Area IV, sha256 b4ee0264ffa735f8e01255a57730c790e11c0de2728bc88b691d27f1503d9601, PDF p. 25), still recalled by CCNL 23.1.2024 art. 18 c. 5 (PDF p. 30): 'la retribuzione annua da prendersi a base per la liquidazione del trattamento di fine rapporto di lavoro ricomprende le seguenti voci: a) stipendio tabellare [...] c) tredicesima mensilità; d) retribuzione individuale di anzianità [...] f) retribuzione di posizione nella misura prevista dall’ultimo periodo dell’art. 8, comma 3 del CCNL 8 giugno 2000, II biennio economico 2000-2001; g) indennità di specificità medica, nella misura in godimento; h) indennità di esclusività, nella misura in godimento; i) indennità di struttura complessa, ove spettante'. So the tabellare, the national fixed position pay, the exclusivity, the specificity and the direction allowance are in the TFR base. INPDAP nota operativa n. 31 of 5 November 2008 (Allegato n. 2 to the INPS messaggio n. 1281 of 29 March 2019, PDF p. 3, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%202.pdf, sha256 423b08a4bc294bc68b36ea250a24c52613ee364a3b5a2be9316fe7d8cd7dd83e) lists the same elements: 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'. DECLARED READING: the variable position pay set by the Azienda is not counted, because lett. f) takes the position pay only at the national minimum; the INPDAP note conflicts with it and counts the position pay 'nelle componenti minima unificata e variabile in godimento'. State posizione_variabile with tfr_relevant=False, since an individual element enters the TFR base by default. DECLARED READING: the guaranteed top-up (GARANZIA_*) is in the base. The last sentence of c. 3 counts 'la retribuzione di posizione minima contrattuale – parte fissa e variabile' (read in CCNL of 8 June 2000, I biennio, Area IV, art. 49 c. 3, sha256 b790ac2c4959138cdbb87a061430d3bc2506ddbc8be7d26b96010fd4a413469a, PDF p. 63, and with the same words in the II biennio of the other Area, art. 7 c. 3; the text of art. 8 c. 3 itself was not found), and the guarantee of CCNL 23.1.2024 art. 71 (PDF pp. 107-108), now CCNL 27.2.2026 art. 17 (PDF p. 24), is today's contractual minimum: 'è garantito un valore minimo di retribuzione di posizione complessiva'. That c. 4 calls the top-up 'parte variabile della retribuzione di posizione' does not take it out, since the minimum counted has a variable part too. Only what the Azienda pays above the guarantee stays out: when the variable pay of the Azienda absorbs the top-up, state its part up to the guarantee as posizione_variabile_garantita, which enters the base, and the rest as posizione_variabile with tfr_relevant=False.
     
     Stipendio tabellare da Art. 11 CCNL 27.02.2026: incremento +230€/mese da 1/1/2024, valore a regime 50.005,77€/anno per 13 mensilità = 3.846,60€/mese. Art. 11 riferisce Art. 61 comma 3 CCNL 23.1.2024 come base preesistente.
     

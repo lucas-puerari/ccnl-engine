@@ -106,6 +106,14 @@ class PeriodFacts:
             settled later, over the twelve months of the institute (ASSIV art. 61).
             None adds nothing; zero explicitly states none. Paid in both extra
             months, paid ferie days and residual ferie, not in ordinary wages.
+        prior_year_work_allowances: Gross allowances named by the clause,
+            received in the calendar year before the run, whole: a CCNL that pays
+            them on the ferie adds a 312th of them to each day taken, above a
+            daily minimum. Funzioni locali 2025-2027 art. 30 c. 1-bis: shift,
+            external service and working conditions, from EUR 3 a day; Funzioni
+            centrali 2025-2027 art. 21 c. 1-bis: shift alone, from EUR 5. Zero
+            is none; ``None`` is unknown: a run with ferie pays none, with a
+            notice.
         shift_premium_average: Average monthly premium of the shifts that are
             not occasional (Unimatica arts. 114 and 115): for the tredicesima
             over the months of the year that mature it, for an absence over the
@@ -230,6 +238,7 @@ class PeriodFacts:
     agreed_diaria_days: Decimal | None = None
     shift_premium_average: Decimal | None = None
     supplementary_average: Decimal | None = None
+    prior_year_work_allowances: Decimal | None = None
     thirteenth_presence_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
@@ -303,6 +312,7 @@ class PeriodFacts:
             "agreed_diaria_days",
             "shift_premium_average",
             "supplementary_average",
+            "prior_year_work_allowances",
             "thirteenth_presence_average",
             "service_percentage_pay",
             "piecework_hourly_average",

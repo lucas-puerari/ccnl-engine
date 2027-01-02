@@ -18,6 +18,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.hours.rules import (
     TRAVEL_HOURS_UNSTATED,
@@ -341,3 +342,71 @@ def test_daily_cap_on_paid_travel_hours(hours: str, pay: str) -> None:
     assert travel_hours_pay(
         _event(days=2, travel_hours=Decimal(hours)), terms, _NONE
     ) == Decimal(pay)
+
+
+def _police(
+    day: date = _DAY, **facts: object
+) -> tuple[TravelAllowanceEvent, TravelTerms]:
+    rules = present(load_ccnl("forze-polizia-ordinamento-civile").work_rules)
+    terms = TravelTerms(rules.travel_allowance, "ccnl/police")
+    return _event(event_date=day, **facts), terms
+
+
+@pytest.mark.parametrize(
+    ("daily", "hours", "pay"),
+    [("0.01", "3", "24"), ("0", "3", "0"), ("9.60", "0", "0"), ("9.60", None, "0")],
+)
+def test_an_amount_for_the_hours_increases_the_allowance_of_the_day(
+    daily: str, hours: str | None, pay: str
+) -> None:
+    """D.P.R. 51/2009 art. 13 c. 7: 8.00 an hour, not without the allowance."""
+    stated = None if hours is None else Decimal(hours)
+    event, terms = _police(travel_hours=stated)
+
+    assert travel_hours_pay(event, terms, Decimal(daily)) == Decimal(pay)
+
+
+def test_the_amount_for_the_hours_is_not_rounded() -> None:
+    """Five hours over three days give 40.00 back and not 39.99."""
+    event, terms = _police(days=3, travel_hours=Decimal(5) / 3)
+
+    daily = travel_hours_pay(event, terms, Decimal(1))
+
+    assert money(daily) * 3 == Decimal("39.99")
+    assert money(daily * 3) == Decimal("40.00")
+
+
+@pytest.mark.parametrize(("daily", "asked"), [("0", False), ("0.01", True)])
+def test_hours_with_an_amount_are_asked_only_with_an_allowance(
+    daily: str, *, asked: bool
+) -> None:
+    """The notice names an amount, since the clause has no share."""
+    event, terms = _police()
+
+    notices = unstated_hours(event, terms, Decimal(daily))
+
+    assert [i.message for i in notices] == (
+        [
+            (
+                "the CCNL also pays an amount for each hour of the travel outside the "
+                "working hours: the pay of those hours may be missing. State "
+                "TravelAllowanceEvent.travel_hours, 0 for none"
+            )
+        ]
+        if asked
+        else []
+    )
+
+
+def test_hours_before_the_amount_existed_name_the_rule() -> None:
+    """The 8.00 euro start on 1 January 2009."""
+    first, terms = _police(date(2009, 1, 1), travel_hours=Decimal(1))
+    assert travel_hours_pay(first, terms, Decimal(1)) == Decimal(8)
+
+    before, terms = _police(date(2008, 12, 31), travel_hours=Decimal(1))
+    with pytest.raises(MissingRuleError) as error:
+        travel_hours_pay(before, terms, Decimal(1))
+    assert (error.value.feature, error.value.ruleset) == (
+        "travel_allowance",
+        "ccnl/police",
+    )

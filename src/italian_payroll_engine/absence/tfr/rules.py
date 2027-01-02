@@ -10,7 +10,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.criminal.rules import named, named_suspension_quota
+from italian_payroll_engine.absence.criminal.rules import (
+    lost_outside_tfr,
+    named,
+    named_suspension_quota,
+)
 from italian_payroll_engine.absence.named.rules import service_lost, tfr_goes_on
 from italian_payroll_engine.absence.policies import resolve_absence
 from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
@@ -82,6 +86,8 @@ def _never_in_tfr(
     }
     if event.hourly_rate is not None or not codes:
         return Decimal(0)
+    if named(event, terms):
+        return lost_outside_tfr(event, terms)
     base = resolve_absence(event, terms).base
     lost = service_lost(event, terms)
     if lost:

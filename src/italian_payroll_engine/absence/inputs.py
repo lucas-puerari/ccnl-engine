@@ -124,7 +124,8 @@ class AbsenceEvent:
             absence, not known for the sickness of a child.
         child_paid_days_before: Calendar days of the year of that child the
             administrations of the two parents already paid for its sickness,
-            read with ``child_born_on``.
+            read with ``child_born_on``; working days where the agreement counts
+            those (Forze di polizia), which needs ``working_days`` too.
         ria_monthly: Individual seniority salary payable whole during a named
             suspension, if known. State the monthly amount, not the daily share.
             None means it is unknown; the engine pays the certain table share

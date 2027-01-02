@@ -33,12 +33,14 @@ if TYPE_CHECKING:
                 "comune_belfiore",
                 "hourly_pay_elements",
                 "thirteenth_reduced_ratei",
+                "annual_attendance",
             )
         ],
         *[
             (name, Decimal("-0.01"), f"PeriodFacts.{name}", "must be")
             for name in (
                 "agreed_diaria_average",
+                "prior_year_work_allowances",
                 "hourly_pay_elements",
                 "thirteenth_reduced_ratei",
             )
@@ -154,6 +156,12 @@ def test_events_normalize_an_empty_list() -> None:
             "qualifying_presence_days",
             {"HOME_CARE_UPPER_DAY": Decimal(-1)},
             "PeriodFacts.qualifying_presence_days.HOME_CARE_UPPER_DAY",
+            "presence_allowances",
+        ),
+        (
+            "qualifying_presence_days",
+            {"ward": Decimal("31.01")},
+            "PeriodFacts.qualifying_presence_days.ward",
             "presence_allowances",
         ),
         ("regione", "invalid", "PeriodFacts.regione", "addizionale_regionale"),
