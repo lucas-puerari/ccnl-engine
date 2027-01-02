@@ -83,7 +83,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: base_salary is the TEM printed in Allegato 1, tabella b (minimo, ex contingenza and EDR); the Elemento retributivo di settore of the same row is the allowance ERS_SETTORE on every monthly payment. The two together are the Retribuzione contrattuale: C1 in January 2026 1,948.73 + 40.00 = 1,988.73, over 173 = 11.4956 an hour. The premiums of art. 30 leave the ERS out: 1,948.73 / 173 = 11.2644."
+        "text": "SALARY MODEL: base_salary is the TEM printed in Allegato 1, tabella b (minimo, ex contingenza and EDR); the Elemento retributivo di settore of the same row is the allowance ERS_SETTORE on every monthly payment. The two together are the Retribuzione contrattuale: C1 in January 2026 1,948.73 + 40.00 = 1,988.73, over 173 = 11.4955 an hour. The Art. 30 cc. 11-12 premiums exclude sector ERS; EDR stays as a declared reading: 1,948.73 / 173 = 11.2643."
       },
       {
         "kind": "info",
@@ -107,7 +107,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SENIORITY biennale (24 months), max 7 scatti, Art. 41 of the testo coordinato of the accordo of 11 November 2025 (PDF p. 104, https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf, sha256 526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f): '7° (C4 e D1) 30,73; 6°(C3) 28,10; 5°(C1 e C2) 25,56; 4°(B2) 24,38; 3°(B1) 23,24; 2°(A2) 21,54'. C2 and D1 take the rows the table names. The 1° livello (A1, CRM-A1) has no row, nor in the texts of 2000, 2020 and 2021: no amount is set for it. Its workers of before July 2026 pass to the 2° livello 'dopo 18 mesi di effettivo servizio' (capitolo D punto 1.a, PDF p. 54), before the first biennio.",
+        "text": "SENIORITY: Art. 41 p. 104 gives up to seven steps, every two years, with no first-level row in the supplied text. The old classification passages in Art. 23 cap. D p. 54 require acquired skills and 18 or 36 months of effective service, not automatic calendar promotions.",
         "capability": "seniority",
         "monetary_impact": "unknown",
         "limitation": {
@@ -138,7 +138,7 @@
       {
         "kind": "info",
         "capability": "termination_notice",
-        "text": "TERMINATION NOTICE: on a change of the CRM/BPO contractor the employer gives 15 days and the worker 3 (Parte speciale CRM/BPO, art. 3 c. 9, p. 136): role cambio_appalto at the levels CRM-A1 to CRM-D1. Not read by the run: the absence of notice of the worker recalled to arms who ends the employment (art. 35 c. 3, p. 94), the caller states no indemnity."
+        "text": "CRM Art. 3 c. 9 p. 136: Use cambio_appalto for employer dismissal only after an equal-terms offer, signed union agreement and worker refusal. Otherwise use ordinary Art. 50 notice (p. 116: two months for C/D with up to five years from July). For resignation within the qualifying procedure, three days even without an offer. On resignation during military recall (Art. 35 c. 3 p. 94), no notice indemnity is due."
       },
       {
         "kind": "info",
@@ -862,7 +862,7 @@
           "section": "Art. 41 cc. 1-2",
           "quote": "5°(C1 e C2) 5°(C1 e C2) 25,56"
         },
-        "transformation": "A step every two years, seven at most, from the first day of the month after the two years. First column the general part, second the special part on CRM/BPO: 7th level and quadri 30.73, 6th 28.10, 5th and 5S 25.56, 4th (B2, CRM-B3) 24.38, 3rd (B1, CRM-B2) 23.24, 2nd (A2, CRM-B1) 21.54. The 1st level (A1, CRM-A1) has no row, here and in the texts of 2000, 2020 and 2021, so nothing is paid on it. Who was hired there before July 2026 reaches the 2nd level after 18 months (p. 54), before the first two years.",
+        "transformation": "A step every two years, seven at most, from the first day of the month after the two years. First column the general part, second the special part on CRM/BPO: 7th level and quadri 30.73, 6th 28.10, 5th and 5S 25.56, 4th (B2, CRM-B3) 24.38, 3rd (B1, CRM-B2) 23.24, 2nd (A2, CRM-B1) 21.54. The supplied table has no first-level step. The old routes to levels 2 and 3 need acquired skills and 18 or 36 months of effective service (Art. 23 cap. D, p. 54).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1157,7 +1157,7 @@
             "section": "Art. 55 c. 3",
             "quote": "un contributo complessivo pro capite pari a 120€ annui a carico azienda"
           },
-          "transformation": "120.00 a year from the employer alone. The fund started on 1 July 2026: 60.00 for that half year, 120.00 from 2027, not divisible, whole for a hire during the year (fund circular 1/2026, https://sanitatlc.it/wp-content/uploads/2026/09/Prot.01_2026-FONDO-SANITA_-TLC-CIRCOLARE-1-2026.pdf, sha256 a21b3dfcbaa1707a8071404980985abe56d64f3d91b3841cf50df46993735ce4; Regolamento of 15 October 2026, art. 2.3.3). DECLARED READING: the yearly amount is charged in January, and in July for 2026.",
+          "transformation": "120.00 a year from the employer alone. The fund started on 1 July 2026: 60.00 for that half year, 120.00 from 2027, not divisible, whole for a hire during the year (fund circular 1/2026, https://sanitatlc.it/wp-content/uploads/2026/09/Prot.01_2026-FONDO-SANITA_-TLC-CIRCOLARE-1-2026.pdf, sha256 a21b3dfcbaa1707a8071404980985abe56d64f3d91b3841cf50df46993735ce4; Regolamento of 15 October 2026, art. 2.3.3). DECLARED READING: the yearly amount is charged in January, and in July for 2026. Fixed terms must have at least 12 months left from enrolment, which extends automatically with the contract. The engine tests total term length, not an actual enrolment date.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1192,7 +1192,7 @@
           "section": "Art. 56 cc. 1-4",
           "quote": "ai dipendenti assunti a tempo indeterminato in forza nelle aziende prive di contrattazione di secondo livello riguardante il premio di risultato [...] un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di presenza di un trattamento economico aggiuntivo a quello fissato dal CCNL [...] corrisposto pro-quota con riferimento a tanti dodicesimi quanti sono i mesi di servizio prestati dal lavoratore nell’anno precedente. A tal fine vengono fatti salvi i giorni di permesso mensili previsti dalla l. 104/1992, e le assenze dal servizio a titolo di congedo di maternità, i permessi ex art. 7 D.Lgs 119 del 2011, nonché i casi di assenza per gravidanze a rischio. La prestazione di lavoro superiore a 15 giorni sarà considerata, a questi effetti, come mese intero."
         },
-        "transformation": "Paid in April for the twelfths worked the year before by who had no result bonus and nothing above the CCNL (EmployerProfile.second_level_premium, PriorYearTaxFacts.pay_above_ccnl), out of the TFR. Permanent staff alone, apprentices included: c. 2 leaves to the firm whether fixed-term staff of more than six months have it, and the employer then states it as a bonus. DECLARED READING of c. 4: who leaves is paid also the months of the current year, since the amount matures month by month. A month with at most 15 days of work for an absence c. 3 does not protect is not counted: PriorYearTaxFacts.unprotected_absence_months states them, and without it every month counts, with a notice. Not computed: the same months of the current year for who leaves, up to 21.67 each, which the run counts as worked.",
+        "transformation": "Paid in April for the twelfths worked the year before by who had no result bonus (EmployerProfile.second_level_premium), less contributory pay above the CCNL (PriorYearTaxFacts.pay_above_ccnl): EUR 260 less EUR 100 leaves EUR 160 for an otherwise eligible full year, out of the TFR. Permanent staff alone, apprentices included: c. 2 leaves to the firm whether fixed-term staff of more than six months have it, and the employer then states it as a bonus. DECLARED READING of c. 4: who leaves is paid also the months of the current year, since the amount matures month by month. A month with at most 15 days of work for an absence c. 3 does not protect is not counted: PriorYearTaxFacts.unprotected_absence_months states them, and without it every month counts, with a notice. Not computed: the same months of the current year for who leaves, up to 21.67 each, which the run counts as worked.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1358,7 +1358,7 @@
               "section": "Allegato 1, parte generale, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 24.28 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 24.28 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1394,7 +1394,7 @@
         {
           "to": "A2",
           "after_months": 18,
-          "condition": "classified under the text in force to 30 June 2026",
+          "condition": "old classification, acquired skills and completed months of effective service",
           "provenance": {
             "status": "derived",
             "location": {
@@ -1410,7 +1410,7 @@
               "section": "Art. 23, capitolo D, punto 1",
               "quote": "il 2° livello dopo 18 mesi di effettivo servizio"
             },
-            "transformation": "The caller states the level: the run gives a notice.",
+            "transformation": "Advisory only; caller confirms effective service and the new level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1574,7 +1574,7 @@
               "section": "Allegato 1, parte generale, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 28.65 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 28.65 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1611,7 +1611,7 @@
         {
           "to": "B1",
           "after_months": 12,
-          "condition": "new to the customer care job",
+          "condition": "eligible inexperienced call-centre hire with 20 hours of training",
           "provenance": {
             "status": "derived",
             "location": {
@@ -1627,7 +1627,7 @@
               "section": "Art. 23, nota a verbale",
               "quote": "per un periodo non superiore ai dodici mesi"
             },
-            "transformation": "Workers new to the job stay at the 2nd level for 12 months at most. The caller states the level: the run gives a notice.",
+            "transformation": "Lower entry is optional for the specified call-centre route. Caller states the normal level after at most 12 months.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1640,7 +1640,7 @@
         {
           "to": "B1",
           "after_months": 36,
-          "condition": "classified under the text in force to 30 June 2026",
+          "condition": "old classification, acquired skills and completed months of effective service",
           "provenance": {
             "status": "derived",
             "location": {
@@ -1656,7 +1656,7 @@
               "section": "Art. 23, capitolo D, punto 1",
               "quote": "36 mesi"
             },
-            "transformation": "The caller states the level: the run gives a notice.",
+            "transformation": "Advisory only; caller confirms effective service and the new level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1820,7 +1820,7 @@
               "section": "Allegato 1, parte generale, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 32.48 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 32.48 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2005,7 +2005,7 @@
               "section": "Allegato 1, parte generale, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 36.05 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 36.05 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2190,7 +2190,7 @@
               "section": "Allegato 1, parte generale, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 40 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 40 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2375,7 +2375,7 @@
               "section": "Allegato 1, parte generale, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 41.86 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 41.86 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2560,7 +2560,7 @@
               "section": "Allegato 1, parte generale, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 48.94 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 48.94 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2703,9 +2703,9 @@
                 },
                 "page": "154",
                 "section": "Allegato 1, parte generale, tabella b",
-                "quote": "54,99 2.814,86"
+                "quote": "7      228                         2.487,93     2.556,60    2.625,27    2.759,87     54,99   2.814,86"
               },
-              "transformation": "Printed minimum of the period, 'compreso ex contingenza e EDR', without the ERS of the same row, which is paid as the allowance ERS_SETTORE. Row as printed: Q      228                         2.487,93     2.556,60    2.625,27    2.759,87     54,99   2.814,86",
+              "transformation": "General Annex 1 table b, level 7 (C4): TEM EUR 2,759.87, plus sector ERS EUR 54.99.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
@@ -2801,7 +2801,7 @@
               "section": "Allegato 1, parte generale, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3042,7 +3042,7 @@
               "section": "Allegato 1, parte generale, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3290,7 +3290,7 @@
               "section": "Allegato 1, parte speciale CRM/BPO, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 24.28 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 24.28 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3329,7 +3329,7 @@
         {
           "to": "CRM-B1",
           "after_months": 18,
-          "condition": "classified under the text in force to 30 June 2026",
+          "condition": "old classification, acquired skills and completed months of effective service",
           "provenance": {
             "status": "derived",
             "location": {
@@ -3345,7 +3345,7 @@
               "section": "Art. 23, capitolo D, punto 1",
               "quote": "il 2° livello dopo 18 mesi di effettivo servizio"
             },
-            "transformation": "The caller states the level: the run gives a notice.",
+            "transformation": "Advisory only; caller confirms effective service and the new level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3571,7 +3571,7 @@
               "section": "Allegato 1, parte speciale CRM/BPO, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 28.65 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 28.65 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3610,7 +3610,7 @@
         {
           "to": "CRM-B2",
           "after_months": 12,
-          "condition": "new to the customer care job",
+          "condition": "eligible inexperienced call-centre hire with 20 hours of training",
           "provenance": {
             "status": "derived",
             "location": {
@@ -3626,7 +3626,7 @@
               "section": "Art. 4, nota a verbale",
               "quote": "privo di esperienza lavorativa nella mansione"
             },
-            "transformation": "Workers new to the job stay at the 2nd level for 12 months at most. The caller states the level: the run gives a notice.",
+            "transformation": "Lower entry is optional for the specified call-centre route. Caller states the normal level after at most 12 months.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3639,7 +3639,7 @@
         {
           "to": "CRM-B2",
           "after_months": 36,
-          "condition": "classified under the text in force to 30 June 2026",
+          "condition": "old classification, acquired skills and completed months of effective service",
           "provenance": {
             "status": "derived",
             "location": {
@@ -3655,7 +3655,7 @@
               "section": "Art. 23, capitolo D, punto 1",
               "quote": "36 mesi"
             },
-            "transformation": "The caller states the level: the run gives a notice.",
+            "transformation": "Advisory only; caller confirms effective service and the new level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3881,7 +3881,7 @@
               "section": "Allegato 1, parte speciale CRM/BPO, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 32.48 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 32.48 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4131,7 +4131,7 @@
               "section": "Allegato 1, parte speciale CRM/BPO, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 36.05 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 36.05 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4381,7 +4381,7 @@
               "section": "Allegato 1, parte speciale CRM/BPO, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 40 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 40 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4631,7 +4631,7 @@
               "section": "Allegato 1, parte speciale CRM/BPO, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 41.86 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 41.86 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4881,7 +4881,7 @@
               "section": "Allegato 1, parte speciale CRM/BPO, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 48.94 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 48.94 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5168,7 +5168,7 @@
               "section": "Allegato 1, parte speciale CRM/BPO, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5455,7 +5455,7 @@
               "section": "Allegato 1, parte speciale CRM/BPO, tabella b",
               "quote": "ERS"
             },
-            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Kept apart from the minimum because art. 30 cc. 11-12 measure the premiums on minimo, superminimi, seniority and ex contingenza, and p. 153 says that the TEM is made 'esclusivamente' of minimi, ex contingenza and EDR: the ERS is in no premium.",
+            "transformation": "Column ERS of the row: 54.99 a month, on every monthly payment. Excluded from the Art. 30 cc. 11-12 premium base (pp. 82-83), not from Art. 18 part-time supplementary or elastic pay (pp. 29-30) or CRM Art. 2 (p. 132).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5670,7 +5670,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "0e6e0f1f36662c6532faeb92d936a663a2e8fbfdb1a9fdce8abb3ab624936476",
+    "source_hash": "35a0817a88b2ef9e8a9fb6e05695d16f367c05c1bd445ab1567731a631f169ad",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5708,7 +5708,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario diurno prime due ore 25% 25%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5757,7 +5757,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario diurno ore successive nella stessa giornata 30% 30%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5807,7 +5807,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario festivo 55% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays unless the weekly rest is elsewhere, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5856,7 +5856,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 63.86 by day and 70.84 at night on shifts; read the other way, 60.36 and 67.35. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5905,7 +5905,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62): 50% for the first two hours and for the later ones. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61): 50% for the first two hours and for the later ones. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5955,7 +5955,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6005,7 +6005,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno ore successive 45% 50%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6056,7 +6056,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo 65% 75%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays unless the weekly rest is elsewhere, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6106,7 +6106,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo 65% 75%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 61), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6156,7 +6156,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 63.86 by day and 70.84 at night on shifts; read the other way, 60.36 and 67.35. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6206,7 +6206,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 63.86 by day and 70.84 at night on shifts; read the other way, 60.36 and 67.35. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6727,7 +6727,7 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro festivo 50% 50%"
             },
-            "transformation": "Lavoro nel giorno di riposo settimanale senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 1, p. 78: the weekly rest day is a 'giorno festivo'. DECLARED READING: with no rest after, the hours are beyond the 40 of the month and the hour is paid with the premium. Art. 28 c. 3 names only the other holidays, and hours claimed as overtime take the 55% of art. 30 c. 11 (OvertimeEvent).",
+            "transformation": "Lavoro nel giorno di riposo settimanale senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 1, p. 78: the weekly rest day is a 'giorno festivo'. DECLARED READING: with no rest after, the hours are beyond the 40 of the week and the hour is paid with the premium. Art. 28 c. 3 names only the other holidays, and hours claimed as overtime take the 55% of art. 30 c. 11 (OvertimeEvent).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7346,7 +7346,7 @@
             "section": "Art. 26 c. 12",
             "quote": "in un apposito Conto ore individuale per un ulteriore periodo di 18 mesi [...] le eventuali ore che risultassero ancora accantonate, saranno liquidate con la retribuzione in atto nel mese di scadenza"
           },
-          "transformation": "The hours of a year go to the conto ore and last 18 months from its end: those of 2024 are paid in June 2026, at the hour of that month.",
+          "transformation": "Unless a company agreement differs, carry the hours for 18 months after the year ends, then pay the balance at the rate in the expiry month.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -7546,18 +7546,18 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-tlc-2020-11-12",
-            "title": "CCNL per il personale dipendente da imprese esercenti servizi di telecomunicazione, Roma 12 novembre 2020 (Asstel / SLC-CGIL, FISTEL-CISL, UILCOM-UIL)",
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
             "kind": "associazione",
-            "url": "https://www.asstel.it/wp-content/uploads/2023/05/CCNL-TLC-Slc-Cgil-Fistel-Cisl-Uilcom-Uil-12-novembre-2020-nuovo.pdf",
-            "published_on": "2020-11-12",
-            "sha256": "67ac2f50eea25ec50d43e02f0f65aa89f6c850a7bcf5ca7dd78e98a1dfd785d4"
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
           },
-          "page": "73-75",
+          "page": "96-97",
           "section": "Art. 36 - Trattamento in caso di malattia e infortunio non sul lavoro, cc. 10-11, 13",
           "quote": "10. Nel caso di assenza per malattia al lavoratore non in prova assunto a tempo indeterminato sarà conservato il posto di lavoro per i periodi di tempo e con la retribuzione sotto specificati: [...] 180 giorni di calendario ad intera retribuzione; [...] 185 giorni di calendario al 50% della retribuzione. [...] 11. In ogni caso ove si verifichino più assenze per malattia o infortunio non sul lavoro, i trattamenti di cui al precedente punto 10 si intendono riferiti alle assenze complessivamente verificatesi nel periodo di tre anni precedente ogni nuovo ultimo episodio morboso."
         },
-        "transformation": "Art. 36 cc. 10-11: the sick days of the three years before are summed; the job is kept 180 days at the whole pay and 185 at 50% (365 days), less the INPS share (c. 13). Stored as a cumulation of one band over a three-year window that ends on each sick day, as for the other CCNLs counting 'ogni nuovo ultimo episodio morboso'. Read on 2026-10-31. c. 10 is of the worker 'non in prova': no company pay during the probation. Fixed-term staff: the clause names permanent staff only; art. 16 c. 8 keeps the job of a fixed-term worker for a quarter of the contract. DECLARED READING: the company pay is due to them too (equal treatment, art. 25 D.Lgs. 81/2015); its end at the quarter is not computed (census row sickness_fixed_term_quarter).",
+        "transformation": "Art. 36 cc. 10-13: 180 days whole and 185 at half within the rolling three-year window, less INPS. Continuous and certified therapy extensions are encoded. No company pay during probation. The fixed-term quarter is encoded (Art. 16 c. 8); paying it at the same rates is a declared reading.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -7565,7 +7565,7 @@
           "effective_from": "2020-11-12",
           "verification_status": "unverified"
         },
-        "note": "Not modelled: the 120 more days of a continuous illness and the 120 days at 50% of the life-saving therapies; the absences not counting for seniority that suspend the three years (c. 18); The alleged waiting-day reduction by event was not found in the signed 2025 renewal (PDF pp. 50-53) or the 2026 coordinated Art. 36 (pp. 95-97); full ordinary waiting pay is retained."
+        "note": "Absences that do not count for seniority suspend the three years (Art. 36 c. 18), not modelled. No waiting-day reduction by event is stated in Art. 36 pp. 95-97."
       },
       "after_probation": true
     },
@@ -7608,7 +7608,7 @@
           "section": "Art. 28 - Giorni festivi",
           "quote": "B) le festività di cui appresso: [...] 6) San Francesco (4 ottobre); [...] C) Il giorno del Santo Patrono del luogo in cui è situata la sede di lavoro di riferimento del dipendente o un'altra festività da concordarsi all'inizio di ogni anno tra le Organizzazioni locali competenti in sostituzione di quella del Santo Patrono, fatto salvo il punto 4) della lettera B). [...] 4. Qualora una delle suddette festività cada di domenica ai lavoratori è dovuto, in aggiunta alla normale retribuzione mensile, l'importo di una quota giornaliera della retribuzione di fatto, pari a 1/26 della retribuzione mensile fissa ovvero ragguagliata ad 1/6 dell'orario settimanale normale per i lavoratori non retribuiti in misura fissa. [...] 7. Per quanto riguarda la festività del 4 novembre, la cui celebrazione ha luogo nella prima domenica di novembre, le aziende provvederanno a corrispondere il trattamento economico previsto per le festività che coincidono con la domenica."
         },
-        "transformation": "The festività of points A), B) and C) of art. 28 on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26 (the workers paid a fixed monthly pay). 4 October is point B) 6) of the coordinated text, paid from 2026 (L. 151/2025); the 2020 text (PDF p. 58, sha256 67ac2f50...) has the same clause without it. The patron saint day of the place of work, or the day agreed in its place, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
+        "transformation": "The festività of points A), B) and C) of art. 28 on a Sunday, and 4 November on the first Sunday of November: the monthly pay of the chain over 26 (the workers paid a fixed monthly pay). 4 October is point B) 6) of the coordinated text, paid from 2026 (L. 151/2025); the 2020 text (PDF pp. 57-58, sha256 67ac2f50...) has the same clause without it. The patron saint day of the place of work, or the day agreed in its place, 29 June in Rome, is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota.",
         "note": "Nothing is due when the festività falls on the compensatory rest day of who works on Sundays: not told apart. A patron saint of 4 October on a Sunday is two festività of the list and pays two quotas (general criterion, the worker-favourable reading; one quota, for the single day, is the other reading).",
         "extraction": {
           "method": "ai",
@@ -8067,11 +8067,11 @@
             "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
             "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
           },
-          "page": "32, 53, 116, 203",
+          "page": "32, 53, 116, 203, 136",
           "section": "Art. 50 - Preavviso di licenziamento e di dimissioni",
           "quote": "Tabella in vigore fino al 30 giugno 2026: Livelli 1,2,3,4 | Livello 5 | Livelli 6,7 [...] Tabella in vigore dal 1° luglio 2026: Aree Professionali A e B | Aree Professionali C e D [...] I termini della disdetta decorrono dalla metà o dalla fine di ciascun mese."
         },
-        "transformation": "Either party, up to 5 years, over 5 and up to 10, over 10. From 1 July 2026 areas A and B 1, 1 1/2, 2 months, C and D 2, 3, 4. Until 30 June 2026 levels 1 to 4 1, 1 1/2, 2; level 5 1 1/2, 2, 2 1/2; levels 6 and 7 2, 3, 4. The table of confluence (p. 203) maps 1 and 2 to A1 and A2, 3 and 4 to B1 and B2, 5 and 5S to C1 and C2, 6 and 7 to C3 and C4, Q to D1: only C1 and C2 change, by the day the act is received (acts_until, acts_from). The 5S is a pay scale of the level 5 (p. 47: 'non modifica per il resto l'attribuzione [...] dei trattamenti normativi'); the quadri are paid as 7th level (p. 53) and take its notice before July 2026. A half month is 15 days. Mid or end of the month is the next 1st or 16th. Art. 20 c. 8 (p. 32): 15 days at the end of an apprenticeship. Art. 50 does not say whether the indemnity is in the TFR base: unset, out of it. Change of contractor, special part on CRM/BPO, art. 3 c. 9, p. 136: the outgoing employer ends the contract of who refused the hiring by the new contractor 'con un preavviso di 15 giorni', and the worker resigns 'con un preavviso di giorni 3': the role cambio_appalto at the CRM levels.",
+        "transformation": "Either party, up to 5 years, over 5 and up to 10, over 10. From 1 July 2026 areas A and B 1, 1 1/2, 2 months, C and D 2, 3, 4. Until 30 June 2026 levels 1 to 4 1, 1 1/2, 2; level 5 1 1/2, 2, 2 1/2; levels 6 and 7 2, 3, 4. The table of confluence (p. 203) maps 1 and 2 to A1 and A2, 3 and 4 to B1 and B2, 5 and 5S to C1 and C2, 6 and 7 to C3 and C4, Q to D1: only C1 and C2 change, by the day the act is received (acts_until, acts_from). DECLARED READING: use the level-5 band for 5S and level-7 band for quadri before July; the second-level treatment clause is not a national notice rule. A half month is 15 days. Mid or end of the month is the next 1st or 16th. Art. 20 c. 8 (p. 32): 15 days at the end of an apprenticeship. Art. 50 does not say whether the indemnity is in the TFR base: unset, out of it. CRM Art. 3 c. 9 p. 136: Use cambio_appalto for employer dismissal only after an equal-terms offer, signed union agreement and worker refusal. Otherwise use ordinary Art. 50 notice (p. 116: two months for C/D with up to five years from July). For resignation within the qualifying procedure, three days even without an offer.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -8107,7 +8107,7 @@
                 "extraction_timestamp": "2026-12-31T00:00:00Z",
                 "verification_status": "unverified"
               },
-              "transformation": "Use the four printed minima (table b, p. 154), each less its EUR 10.33 EDR. Exclude both the bundled and separate sector elements and the function allowance. Withhold on 13 payments and skip a run without pay, without recovery."
+              "transformation": "With a union delegation, deduct 1% on minimum and ex contingenza for 13 payments; exclude EDR, ERS and function allowance. No deduction or recovery when no wage is due. Both supplied texts have this rule (Art. 13 p. 22); January 2026 is the data boundary."
             }
           }
         ]
@@ -8697,7 +8697,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario diurno prime due ore 25% 25%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8746,7 +8746,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario diurno ore successive nella stessa giornata 30% 30%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61); the first two hours are those of the day, whatever the kind of the overtime. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8796,7 +8796,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario festivo 55% 55%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays unless the weekly rest is elsewhere, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8845,7 +8845,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level CRM-C2 in March 2026 are 60.59 by day and 67.21 at night on shifts; read the other way, 57.28 and 63.90. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8894,7 +8894,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62): 50% for the first two hours and for the later ones. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61): 50% for the first two hours and for the later ones. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8944,7 +8944,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno prime due ore 40% 50%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8994,7 +8994,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno ore successive 45% 50%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9045,7 +9045,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo 65% 75%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62); festive are the Sundays, or the weekly rest day of a worker on shifts, and the holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61); festive are Sundays unless the weekly rest is elsewhere, the substitute rest day, and named holidays (c. 8, p. 81). The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9095,7 +9095,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo 65% 75%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 61), column 'Lavoratori a turni avvicendati', defined by art. 26 c. 6 (p. 74): whoever succeeds another in a programmed rotation. A run that does not state it takes the column of the others. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9145,7 +9145,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level CRM-C2 in March 2026 are 60.59 by day and 67.21 at night on shifts; read the other way, 57.28 and 63.90. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9195,7 +9195,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level CRM-C2 in March 2026 are 60.59 by day and 67.21 at night on shifts; read the other way, 57.28 and 63.90. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "Art. 30 c. 11 p. 82, also prior text p. 61. This festive band applies to a named holiday with compensatory rest, not an ordinary Sunday with weekly rest elsewhere (Art. 29 c. 2 p. 80). Sector ERS is excluded; EDR is retained as a declared reading.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9668,7 +9668,7 @@
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro festivo 50% 50%"
                 },
-                "transformation": "Lavoro nel giorno di riposo settimanale senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 1, p. 78: the weekly rest day is a 'giorno festivo'. DECLARED READING: with no rest after, the hours are beyond the 40 of the month and the hour is paid with the premium. Art. 28 c. 3 names only the other holidays, and hours claimed as overtime take the 55% of art. 30 c. 11 (OvertimeEvent). It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "Lavoro nel giorno di riposo settimanale senza riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. Art. 28 c. 1, p. 78: the weekly rest day is a 'giorno festivo'. DECLARED READING: with no rest after, the hours are beyond the 40 of the week and the hour is paid with the premium. Art. 28 c. 3 names only the other holidays, and hours claimed as overtime take the 55% of art. 30 c. 11 (OvertimeEvent). It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",

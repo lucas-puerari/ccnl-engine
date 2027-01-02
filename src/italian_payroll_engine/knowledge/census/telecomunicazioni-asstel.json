@@ -615,7 +615,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_run_warns_of_a_passage_to_the_next_level[first-level]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_level_pay_text.py::test_the_run_warns_of_a_passage_to_the_next_level[second-level]"
       ],
-      "remediation": "The run warns after 18 and 36 months and does not move the worker"
+      "remediation": "Old routes: acquired skills plus 18 and 36 months of effective service. The advisory does not prove service or promote automatically."
     },
     {
       "id": "base_salary_novice_customer_care",
@@ -793,7 +793,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_who_leaves_is_paid_at_the_end[after-april]",
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_guarantee_element_text.py::test_who_leaves_is_paid_at_the_end[before-april]"
       ],
-      "remediation": "DECLARED READING: who leaves is paid the months of the year too. Fixed-term staff: row equalisation_element_permanent_only"
+      "remediation": "Prior-year contributory amounts above the national scale reduce the guarantee; EUR 260 less EUR 100 leaves EUR 160 for a full year."
     },
     {
       "id": "equalisation_element_exception_crisis",
@@ -1016,7 +1016,7 @@
         "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_health_fund_of_fixed_term_staff[eleven-months]",
         "tests/knowledge/italian_payroll_engine/fund/test_telecomunicazioni_funds_text.py::test_the_health_fund_of_fixed_term_staff[twelve-months]"
       ],
-      "remediation": "Recheck the Regolamento of the fund"
+      "remediation": "Check 12 months from enrolment, not from hire. A twelve-month hire enrolled one month late falls short. The engine tests the original term; annual employer cost at stake is EUR 120."
     },
     {
       "id": "higher_duties_higher_area",
@@ -2844,7 +2844,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_telecomunicazioni_crm_bpo_text.py::test_the_notice_on_a_change_of_contractor[dismissal]"
       ],
-      "remediation": "The caller states the role cambio_appalto"
+      "remediation": "CRM Art. 3 c. 9 p. 136: Use cambio_appalto for employer dismissal only after an equal-terms offer, signed union agreement and worker refusal. Otherwise use ordinary Art. 50 notice (p. 116: two months for C/D with up to five years from July). For resignation within the qualifying procedure, three days even without an offer."
     },
     {
       "id": "termination_notice_crm_bpo_appalto_resignation_3",
@@ -3080,7 +3080,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_telecom_dues"
       ],
-      "remediation": "Recheck art. 13 c. 2 at the next renewal"
+      "remediation": "1% for 13 payments, with delegation. C1 January: (1948.73 less 10.33 EDR) × 1% = EUR 19.38. The prior text already has this rate."
     },
     {
       "id": "unpaid_absence_unjustified",

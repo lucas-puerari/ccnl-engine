@@ -387,7 +387,7 @@
     {
       "id": "base_salary",
       "variant": "level_passages_until_june_2026",
-      "clause": "Art. 23 capitolo D",
+      "clause": "Art. 23 cap. D c. 1",
       "text": 0,
       "page": 54,
       "quote": "il 2° livello dopo 18 mesi di effettivo servizio",
@@ -508,10 +508,10 @@
     {
       "id": "equalisation_element",
       "variant": "annual_260",
-      "clause": "Art. 56",
+      "clause": "Art. 56 c. 1",
       "text": 0,
       "page": 125,
-      "quote": "un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di",
+      "quote": "un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza",
       "requirement_ids": [
         "equalisation_element_annual_260"
       ]
@@ -650,10 +650,10 @@
     {
       "id": "health_fund",
       "variant": "long_fixed_term",
-      "clause": "Art. 55",
+      "clause": "Art. 55 c. 3(b)",
       "text": 0,
       "page": 123,
-      "quote": "apprendistato e con contratto a tempo determinato di durata non inferiore a 12 mesi a",
+      "quote": "di durata non inferiore a 12 mesi a decorrere dalla data di iscrizione",
       "requirement_ids": [
         "health_fund_long_fixed_term"
       ]
@@ -1803,10 +1803,10 @@
     {
       "id": "termination_notice",
       "variant": "crm_bpo_appalto_dismissal_15",
-      "clause": "Art. 3 Parte speciale CRM/BPO",
+      "clause": "CRM/BPO Art. 3 c. 9",
       "text": 0,
       "page": 136,
-      "quote": "dal datore di lavoro, ai sensi dell’art. 3 della L. 604/66 con un preavviso di 15 giorni. In",
+      "quote": "in caso di accordo sottoscritto con le Organizzazioni Sindacali stipulanti, per le risorse che abbiano eventualmente rifiutato la proposta di assunzione",
       "requirement_ids": [
         "termination_notice_crm_bpo_appalto_dismissal_15"
       ]
@@ -1957,10 +1957,10 @@
     {
       "id": "union_dues",
       "variant": "delegated",
-      "clause": "Art. 13 comma 2",
+      "clause": "Art. 13 cc. 2, 4",
       "text": 0,
       "page": 22,
-      "quote": "cui l’azienda verserà l’importo della trattenuta mensile e del mese di decorrenza. Tale importo",
+      "quote": "è stabilito nella misura dell’1% da calcolare sul minimo tabellare ed ex indennità di contingenza",
       "requirement_ids": [
         "union_dues_delegated"
       ]
