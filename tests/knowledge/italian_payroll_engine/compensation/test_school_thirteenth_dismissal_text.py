@@ -97,7 +97,10 @@ def test_afam_and_university_final_ratei(
     """
     due = Decimal(whole)
     dismissal, resignation = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
-    assert _final_ratei(agreement, level, dismissal, disciplinary=True) == (0, 0)
+    assert _final_ratei(agreement, level, dismissal, disciplinary=True) == (
+        Decimal(0),
+        0,
+    )
     assert _final_ratei(agreement, level, dismissal, disciplinary=False) == (due, 0)
     assert _final_ratei(agreement, level, dismissal, disciplinary=None) == (due, 1)
     assert _final_ratei(agreement, level, resignation, disciplinary=None) == (due, 0)
