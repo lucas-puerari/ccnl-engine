@@ -32,21 +32,21 @@ def test_year_calendar_infers_its_level_material(
 ) -> None:
     """The calendar reader uses the material even before the first run."""
     plan = year_plan(2026, _ID, level)
-    observed: list[str | None] = []
+    observed: list[tuple[str | None, int | None]] = []
     original = subsector_months
 
-    def record(ccnl: CCNL, subsector: str | None) -> CCNL:
+    def record(ccnl: CCNL, subsector: str | None, headcount: int | None) -> CCNL:
         """Record the calendar selection.
 
         Returns:
             The unchanged selection from the original reader.
         """
-        observed.append(subsector)
-        return original(ccnl, subsector)
+        observed.append((subsector, headcount))
+        return original(ccnl, subsector, headcount)
 
     monkeypatch.setattr(rules, "subsector_months", record)
     rules.year_ccnl(_CCNL, plan)
-    assert observed == [material]
+    assert observed == [(material, plan.employer.headcount.value)]
     assert plan.employer.subsector is None  # The run still emits the craft notice.
 
 

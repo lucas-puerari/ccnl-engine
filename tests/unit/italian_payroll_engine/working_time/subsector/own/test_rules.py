@@ -10,6 +10,10 @@ from italian_payroll_engine.absence.insured.maternity.models import MaternityRul
 from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.compensation.fourteenth.models import (
+    FourteenthHours,
+    HeadcountMonths,
+)
 from italian_payroll_engine.compensation.hardship.models import (
     HardshipAllowances,
     HardshipItem,
@@ -29,6 +33,7 @@ from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.models import NoticeRules
 from italian_payroll_engine.working_time.subsector.models import SubsectorRules
 from italian_payroll_engine.working_time.subsector.own.rules import (
+    own_months,
     own_parameters,
     own_work_rules,
 )
@@ -143,6 +148,43 @@ def test_subsector_uses_its_own_work_clause(
     work = own_work_rules(CCNLWorkRules(), rules, None)
 
     assert getattr(work, field) == clause
+
+
+_LONGER = FourteenthHours(
+    hours=Decimal(226), month_hours=Decimal(174), provenance=_CLAUSE
+)
+_SIZED = SubsectorRules(
+    additional_months=_constant(14),
+    additional_months_by_headcount=(HeadcountMonths(up_to=10, months=_constant(13)),),
+)
+
+
+def test_subsector_can_set_the_hours_of_its_quattordicesima(
+    parameters: CCNLParameters,
+) -> None:
+    """The clause becomes a parameter of the run; without one it stays out."""
+    changes = own_parameters(parameters, SubsectorRules(fourteenth_hours=_LONGER), None)
+
+    assert changes == {"fourteenth_hours": _LONGER}
+    assert own_parameters(parameters, SubsectorRules(), None) == {}
+
+
+@pytest.mark.parametrize(
+    ("headcount", "months"), [(10, 13), (11, 14), (None, 14)], ids=str
+)
+def test_the_size_of_the_employer_sets_the_monthly_payments(
+    parameters: CCNLParameters, headcount: int | None, months: int
+) -> None:
+    """Outside the sizes, or without one, those of the whole sub-sector."""
+    changes = own_parameters(parameters, _SIZED, None, headcount)
+
+    assert changes == {"additional_months": _constant(months)}
+    assert own_months(_SIZED, headcount) == _constant(months)
+
+
+def test_a_subsector_without_payments_of_its_own_keeps_the_agreement() -> None:
+    """Nothing to replace."""
+    assert own_months(SubsectorRules(), 5) is None
 
 
 def test_subsector_sets_its_own_maternity_and_injury() -> None:

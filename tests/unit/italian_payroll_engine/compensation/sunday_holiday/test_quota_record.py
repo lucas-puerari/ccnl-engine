@@ -144,3 +144,10 @@ def test_holiday_permit_records_explicit_zero_without_a_posting() -> None:
     assert result.items == ()
     assert result.entries == ()
     assert _permits(ctx, []) == SundayHoliday()
+
+
+def test_a_closed_list_leaves_the_whole_day_out_of_the_tfr() -> None:
+    """Servizi ambientali: the 100.00 of the day are not in the list."""
+    ctx = context("igiene-ambientale-utilitalia", "C1")
+    found = _less_outside(ctx, SundayHoliday(amount=Decimal(100)), Decimal(2600))
+    assert (found.amount, found.outside_tfr) == (Decimal(100), Decimal(100))

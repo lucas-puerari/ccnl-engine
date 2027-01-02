@@ -55,6 +55,7 @@ from italian_payroll_engine.personal_withholding.fine.models import FineCap
 from italian_payroll_engine.personal_withholding.union.models import UnionDues
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.severance.advance.models import TfrAdvanceRule
+from italian_payroll_engine.severance.base.models import ListedTfrBase
 from italian_payroll_engine.severance.settlement.interest.models import LateTfrInterest
 from italian_payroll_engine.sickness.cure.models import ThermalCure
 from italian_payroll_engine.sickness.integration.models import SicknessRules
@@ -217,6 +218,7 @@ class CCNLWorkRules(BaseModel):
     arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
     may ask for (Lavoro domestico art. 41 c. 2); ``monthly_tfr`` the clause that
     pays the TFR of a seasonal fixed term with the month (OTD, Allegato 14);
+    ``tfr_base`` the closed list of its base (Servizi ambientali art. 71);
     ``presence_work`` the work asked for in a night of presence (art. 11 c. 2);
     ``piecework`` the profit guaranteed to a worker paid by piecework;
     ``crew_cover`` the pay of an absent member shared by the crew;
@@ -301,6 +303,7 @@ class CCNLWorkRules(BaseModel):
     fixed_term_probation: FixedTermProbation | None = None
     tfr_advance: TfrAdvanceRule | None = None
     monthly_tfr: RuleProvenance | None = None
+    tfr_base: ListedTfrBase | None = None
     presence_work: PresenceWork | None = None
     piecework: PieceworkRules | None = None
     rating_premium_floor: RatingPremiumFloor | None = None

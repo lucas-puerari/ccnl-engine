@@ -133,3 +133,13 @@ def test_a_deduction_of_an_allowance_alone_leaves_the_base_whole() -> None:
     assert tfr_beside_deduction(visit, priced, terms) == _D("-3.85")
     unpaid = replace(visit, reason=None)
     assert tfr_beside_deduction(unpaid, priced, terms) == _D("-0.39")
+
+
+def test_the_steps_out_of_the_tfr_stay_out() -> None:
+    """Of 900 + 100 of seniority, half of it out: 5% of the 200.00 deducted."""
+    chain = MonthlyPayChain(
+        base=_D(900), seniority=_D(100), allowances=(), seniority_outside_tfr=_D("0.5")
+    )
+    terms = replace(_terms(), chain=chain, pay_chain=chain)
+    priced = replace(_absence(), hourly_rate=_D(5))
+    assert tfr_beside_deduction(_absence(), priced, terms) == _D("-10.00")

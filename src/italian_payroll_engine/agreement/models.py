@@ -90,6 +90,7 @@ class CCNL(BaseModel):
     entry_pay: EntryPay | None = None
     fixed_term_entry_pay: FixedTermEntryPay | None = None
     reinstatement_backpay: RuleProvenance | None = None
+    reinstatement_thirteenth: RuleProvenance | None = None
     reinstatement_individual_pay: bool = Field(
         default=False,
         description=(

@@ -52,23 +52,23 @@ def _january(
 @pytest.mark.parametrize(
     ("roles", "elements", "paid", "due"),
     [
-        pytest.param({"infermiere"}, {}, "0", "2298.21", id="nurse"),
-        pytest.param({"infermiere"}, {}, "1038.29", "1259.92", id="after-indemnity"),
+        pytest.param({"infermiere"}, {}, "0", "2479.40", id="nurse"),
+        pytest.param({"infermiere"}, {}, "1038.29", "1441.11", id="after-indemnity"),
         pytest.param(
-            {"infermiere"}, {"dep": "92.31", "ria": "50"}, "0", "2440.52", id="personal"
+            {"infermiere"}, {"dep": "92.31", "ria": "50"}, "0", "2633.57", id="personal"
         ),
         pytest.param(
             {"infermiere", "rischio_radiologico"},
             {},
             "0",
-            "2298.21",
+            "2479.40",
             id="radiological-risk",
         ),
         pytest.param(
             {"infermiere", "polizia_giudiziaria"},
             {},
             "0",
-            "2378.21",
+            "2559.40",
             id="judicial-police",
         ),
     ],
@@ -76,17 +76,48 @@ def _january(
 def test_public_health(
     roles: set[str], elements: dict[str, str], paid: str, due: str
 ) -> None:
-    """A nurse: 2,298.21 a month, 50% of the table already paid or not.
+    """Art. 69 c. 4 p. 83 and 2022-2024 Art. 60 cc. 2-4 p. 88.
 
-    2,298.21 - 1,038.29 = 1,259.92; with a differential and the RIA
-    2,298.21 + 92.31 + 50.00 = 2,440.52. The radiological risk allowance is
-    due "per tutta la durata del periodo di esposizione" (2019-2021 art. 109
-    c. 1, p. 152) and is left out. DECLARED READING: the judicial police one,
-    "fissa ed annua" (art. 111 c. 1, p. 153), is restored: 2,378.21.
+    The nurse's 2,298.21 plus 2,174.27 / 12 = 2,479.40; less 1,038.29 =
+    1,441.11. The DEP and RIA add 142.31 plus 142.31 / 12, for 2,633.57.
+    Exposure pay is excluded (2019-2021 Art. 109 c. 1 p. 152). The judicial
+    police allowance adds 80 to ordinary pay, not the thirteenth (Art. 111
+    c. 1 p. 153, declared reading), for 2,559.40.
     """
     assert _january("sanita-aran", "PROFESSIONISTI", roles, paid, **elements) == (
         Decimal(due)
     )
+
+
+@pytest.mark.census("sanita-aran")
+@pytest.mark.parametrize(
+    ("paid", "due"),
+    [("0", "29752.79"), ("2174.27", "27578.52")],
+    ids=["full-year", "thirteenth-already-settled"],
+)
+def test_public_health_restores_the_thirteenth(paid: str, due: str) -> None:
+    """Art. 68 c. 8 p. 82, Art. 69 c. 4 p. 83 and Art. 60 cc. 2-4 p. 88.
+
+    Twelve nurse months at 2,298.21 = 27,578.52. The thirteenth excludes the
+    12-payment profile allowances: 2,076.58 + 76.92 + 20.77 = 2,174.27.
+    Gross arrears are 29,752.79, or 27,578.52 if that thirteenth was paid.
+    """
+    result = commercio_run(
+        ReinstatementBackpayEvent(
+            date(2026, 12, 27),
+            date(2026, 1, 1),
+            date(2026, 12, 31),
+            already_paid=Decimal(paid),
+        ),
+        month=12,
+        ccnl_id="sanita-aran",
+        level_code="PROFESSIONISTI",
+        roles=frozenset({"infermiere"}),
+        employment_period=EmploymentPeriod(date(2020, 1, 1)),
+    )
+    assert sum(
+        i.amount for i in result.pay_items if i.kind == "contract_renewal_arrears"
+    ) == Decimal(due)
 
 
 @pytest.mark.census("funzioni-centrali-aran")

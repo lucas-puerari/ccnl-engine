@@ -63,6 +63,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.severance.base.rules import sunday_holidays_outside_tfr
 from italian_payroll_engine.variable_pay.reflection.services import run_holiday_pay
 from italian_payroll_engine.variable_pay.shift_premium.rules import (
     shift_average_outside_tfr,
@@ -197,8 +198,11 @@ def _less_outside(
     """Return the quota with its part on the elements the TFR leaves out.
 
     Returns:
-        ``found``, measured on ``monthly``, with ``outside_tfr`` set.
+        ``found``, measured on ``monthly``, with ``outside_tfr`` set: all of it
+        when the closed list of the CCNL leaves the day out.
     """
+    if sunday_holidays_outside_tfr(ctx.contract.ccnl):
+        return replace(found, outside_tfr=found.amount)
     shifts = shift_average_outside_tfr(ctx.contract.ccnl, ctx.request)
     left = in_tfr(found.amount, monthly, outside_tfr(ctx.regular_chain) + shifts)
     return replace(found, outside_tfr=found.amount - left)

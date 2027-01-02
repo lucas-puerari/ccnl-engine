@@ -1,11 +1,14 @@
-"""Bundled sugar award: 1,204.74 + 515.31 + 10.33 + 65.70 = EUR 1,796.08.
+"""Bundled sugar award: 1,204.74 + 515.31 + 30.81 = EUR 1,750.86.
 
-The 25-year clerical award is EUR 1,796.08; the manual award is
-200 x 1,796.08 / 174 = EUR 2,064.46, rounded to cents (punto 14, PDF p.
+The normal pay of punto 14 (PDF p. 212) is the minimo and the contingenza, and
+the fixed production premium (30.81 at level 6) is counted "anche [...] sulla
+Gratifica venticinquennale" (punto 17, p. 217); the EDR and the IAR are not in it.
+
+The 25-year clerical award is EUR 1,750.86; the manual award is
+200 x 1,750.86 / 174 = EUR 2,012.48, rounded to cents (punto 14, PDF p.
 212: the normal hourly pay is the monthly one over 174, not the 173 of
 Art. 51).  The preceding month and the other food-industry branches pay
-EUR 0.  This monthly chain is an approximation of normal pay, not an
-additional source wage table.
+EUR 0.
 
 An employment ending before 25 years by death or permanent incapacity
 settles the ratei of 8 hours (operai) or 7 hours (impiegati) a whole year
@@ -61,14 +64,14 @@ def _run(category: WorkerCategory, subsector: str, month: int) -> PeriodResult:
 @pytest.mark.parametrize(
     ("category", "expected"),
     [
-        (WorkerCategory.IMPIEGATO, Decimal("1796.08")),
-        (WorkerCategory.OPERAIO, Decimal("2064.46")),
+        (WorkerCategory.IMPIEGATO, Decimal("1750.86")),
+        (WorkerCategory.OPERAIO, Decimal("2012.48")),
     ],
 )
 def test_sugar_award_on_twenty_fifth_anniversary(
     category: WorkerCategory, expected: Decimal
 ) -> None:
-    """At EUR 1,796.08 normal pay, award EUR 1,796.08 or 200/174 times it."""
+    """At EUR 1,750.86 normal pay, award EUR 1,750.86 or 200/174 times it."""
     april = _run(category, "saccarifero", 4)
     march = _run(category, "saccarifero", 3)
     other = _run(category, "carni", 4)
@@ -125,8 +128,8 @@ def _bonus(result: PeriodResult) -> list[Decimal]:
 @pytest.mark.parametrize(
     ("category", "expected"),
     [
-        (WorkerCategory.OPERAIO, Decimal("1981.88")),
-        (WorkerCategory.IMPIEGATO, Decimal("1734.15")),
+        (WorkerCategory.OPERAIO, Decimal("1931.98")),
+        (WorkerCategory.IMPIEGATO, Decimal("1690.49")),
     ],
 )
 def test_death_before_25_years_settles_the_whole_years(
@@ -134,8 +137,8 @@ def test_death_before_25_years_settles_the_whole_years(
 ) -> None:
     """15 April 2001 to 31 March 2026: 24 whole years, not 25.
 
-    Operai 24 x 8 = 192 hours x 1,796.08 / 174 = 1,981.88; impiegati
-    24 x 7 = 168 hours = 1,734.15.
+    Operai 24 x 8 = 192 hours x 1,750.86 / 174 = 1,931.98; impiegati
+    24 x 7 = 168 hours = 1,690.49.
     """
     result = _end(category, TerminationCause.DEATH)
     assert _bonus(result) == [expected]
@@ -151,7 +154,7 @@ def test_death_before_25_years_settles_the_whole_years(
 def test_permanent_incapacity_settles_as_death() -> None:
     """A dismissal for permanent incapacity pays the same ratei."""
     result = _end(WorkerCategory.OPERAIO, TerminationCause.DISMISSAL, incapacity=True)
-    assert _bonus(result) == [Decimal("1981.88")]
+    assert _bonus(result) == [Decimal("1931.98")]
 
 
 @pytest.mark.parametrize(
@@ -216,7 +219,7 @@ def test_the_service_start_counts_the_transferred_years() -> None:
         started=date(2010, 4, 15),
         service_from=date(2001, 4, 15),
     )
-    assert _bonus(result) == [Decimal("1981.88")]
+    assert _bonus(result) == [Decimal("1931.98")]
 
 
 def test_no_hourly_pay_settles_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -231,7 +234,7 @@ def test_no_hourly_pay_settles_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_the_regular_run_of_the_last_month_settles_the_ratei() -> None:
     """The run that liquidates the extra months closes the award too."""
     result = _end(WorkerCategory.OPERAIO, TerminationCause.DEATH, kind=RunKind.REGULAR)
-    assert _bonus(result) == [Decimal("1981.88")]
+    assert _bonus(result) == [Decimal("1931.98")]
 
 
 def test_a_termination_run_after_the_closed_month_pays_nothing_more() -> None:

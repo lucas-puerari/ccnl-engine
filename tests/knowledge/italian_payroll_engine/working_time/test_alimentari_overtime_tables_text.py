@@ -11,23 +11,35 @@ cumulabili, per cui quella maggiore assorbe la minore".  So:
   30%, birra e malto 45% in both columns) is absorbed by the holiday rate;
 - the row of the turnisti "in aggiunta al lavoro notturno di 8 ore iniziato
   alle 22" is absorbed by the night overtime wherever it is lower (every
-  table but the birra e malto impiegati, 100%), and the distillatori operai
-  "non compreso in turno" 35% by their 45% day rate.
+  table but the birra e malto impiegati, 100% of those hours alone), and the
+  distillatori operai "non compreso in turno" 35% by their 45% day rate;
+- a night overtime hour of the distillatori takes the 60% of the "feriali a
+  turni" for a turnista, else the night rate of row 6, 55% and 50%, above the
+  40% of row 10;
+- the "notturno festivo" of the conserve vegetali (45%) and of the avicoli
+  (50%) is absorbed by the rate of the work on a holiday, 50% and 65%.
 """
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from datetime import date
+from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.events import (
+    OvertimeEvent,
+    OvertimeKind,
+    ShiftKind,
+    ShiftWorkEvent,
+)
+from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.working_time.models import WorkKind
 from italian_payroll_engine.working_time.subsector.rules import with_subsector
-
-if TYPE_CHECKING:
-    from decimal import Decimal
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 _CCNL = load_ccnl("alimentari-federalimentare")
@@ -54,6 +66,8 @@ def _rates(
         assert value is not None
         if band.shift_workers is not None and band.shift_workers != turnista:
             continue
+        if band.after_night_shift is not None:
+            continue
         target = general if band.shift_workers is None else specific
         for kind in band.applies_to_kinds:
             assert kind not in target, band.code
@@ -73,7 +87,7 @@ _TABLES = [
     ("acque_minerali", _O, "0.45 0.48 0.60 0.60", "0.48"),  # turnisti 42%
     ("acque_minerali", _I, "0.45 0.65 0.90 1.00", "0.65"),
     ("birra_malto", _O, "0.45 0.50 0.60 0.60", "0.50"),  # festivo e notturno 45%
-    ("birra_malto", _I, "0.45 0.65 0.90 0.90", "1.00"),  # turnisti 100%
+    ("birra_malto", _I, "0.45 0.65 0.90 0.90", "0.65"),  # row 9 apart
     ("conserve_vegetali", _O, "0.45 0.50 0.60 0.60", "0.50"),  # turnisti 40%
     ("conserve_vegetali", _I, "0.45 0.50 0.65 0.70", "0.50"),
     ("alimentari_varie", _O, "0.45 0.60 0.60 0.60", "0.60"),  # turnisti 50%
@@ -106,15 +120,15 @@ def test_the_overtime_column(
 @pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize("category", [_O, _I], ids=["operaio", "impiegato"])
 def test_the_distillatori_columns(category: WorkerCategory) -> None:
-    """Row 7 "feriali a turni" 60% for the turnisti; row 10 night 40% operai only."""
-    night = "0.40" if category is _O else "-"
+    """Row 7 "feriali a turni" 60% for the turnisti, day and night; else row 6."""
+    night = "0.55" if category is _O else "0.50"
     assert _rates("distillatori", category, turnista=False) == (
         "0.45",
         night,
         "0.60",
         "0.60",
     )
-    assert _rates("distillatori", category, turnista=True)[0] == "0.60"
+    assert _rates("distillatori", category, turnista=True)[:2] == ("0.60", "0.60")
 
 
 _ORDINARY = [
@@ -269,7 +283,7 @@ _ORDINARY = [
             "holiday": "0.5",
             "night": "0.4",
             "night_shift": "0.225",
-            "night_holiday": "0.45",
+            "night_holiday": "0.5",  # row 10, 45%, under the 50% of row 4
             "sunday": "0.1",
         },
     ),
@@ -281,7 +295,7 @@ _ORDINARY = [
             "holiday": "0.5",
             "night": "0.4",
             "night_shift": "0.225",
-            "night_holiday": "0.45",
+            "night_holiday": "0.5",  # row 10, 45%, under the 50% of row 4
             "sunday": "0.1",
         },
     ),
@@ -381,7 +395,7 @@ _ORDINARY = [
             "holiday": "0.65",
             "night": "0.5",
             "night_shift": "0.3",
-            "night_holiday": "0.5",
+            "night_holiday": "0.65",  # row 11, 50%, under row 4
             "saturday_sixth_day": "0.65",
             "sunday": "0.1",
         },
@@ -394,7 +408,7 @@ _ORDINARY = [
             "holiday": "0.65",
             "night": "0.5",
             "night_shift": "0.3",
-            "night_holiday": "0.5",
+            "night_holiday": "0.65",  # row 11, 50%, under row 4
             "saturday_sixth_day": "0.65",
             "sunday": "0.1",
         },
@@ -423,3 +437,32 @@ def test_the_ordinary_premiums(
         assert value is not None
         found.setdefault(band.work.value, str(value.normalize()))
     assert found == rates
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("shift", "amount"),
+    [(8, "193.15"), (6, "159.35")],
+    ids=["row-9", "row-6"],
+)
+def test_the_birra_hours_added_to_a_night_shift(shift: int, amount: str) -> None:
+    """P. 89, row 9: 100% "in aggiunta al lavoro notturno di 8 ore iniziato alle 22".
+
+    Impiegato of level 3, 8 hours at (1566.16 + 522.32) / 173 = 12.0721: 193.15
+    after the night shift of 8 hours, and 65% (row 6), 159.35, after one of 6.
+    """
+    day = date(2026, 3, 11)
+    result = commercio_run(
+        ShiftWorkEvent(day, hours=Decimal(shift), kind=ShiftKind.NIGHT),
+        OvertimeEvent(
+            day, hours=Decimal(8), kind=OvertimeKind.NIGHT, in_periodic_shift=True
+        ),
+        ccnl_id="alimentari-federalimentare",
+        level_code="3",
+        category=_I,
+        employer=EmployerProfile(headcount=Headcount(50), subsector="birra_malto"),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert [i.amount for i in result.pay_items if i.item_id.endswith("_evt1")] == [
+        Decimal(amount)
+    ]

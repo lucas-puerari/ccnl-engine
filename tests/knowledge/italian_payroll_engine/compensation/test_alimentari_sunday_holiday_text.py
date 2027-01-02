@@ -7,9 +7,15 @@ fatto.  Il predetto importo sarà determinato sulla base di 1/26 della
 retribuzione mensile fissa."  4 November, celebrated on the first Sunday of
 November (L. 54/1977 art. 1 c. 2), takes the same quota.
 
-Level 3 operaio, monthly 2184.22: on Sunday 1 November 2026 both All
-Saints and the 4 November fall, two quotas of 2184.22 / 26 = 84.01, 168.02;
-December 2026 has no holiday on a Sunday.
+Two elements stay out of that pay: the IAR "incide esclusivamente su
+tredicesima, quattordicesima e T.F.R." (art. 51 lett. D, p. 118) and the
+element of art. 51 bis has "riflesso alcuno sugli istituti contrattuali"
+(p. 119).
+
+Level 3 operaio, 1566.16 + 522.32 + 10.33 = 2098.81: on Sunday 1 November
+2026 both All Saints and the 4 November fall, two quotas of 2098.81 / 26 =
+80.72, 161.45 together, with or without the 28.47 of art. 51 bis; December
+2026 has no holiday on a Sunday.
 """
 
 from __future__ import annotations
@@ -36,17 +42,23 @@ from italian_payroll_engine.run.types import PeriodId
 
 @pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
-    ("month", "paid"),
-    [(11, [(Decimal("168.02"), Decimal(2))]), (12, [])],
-    ids=["all-saints-and-fourth-november", "december"],
+    ("month", "premium", "paid"),
+    [
+        (11, True, [(Decimal("161.45"), Decimal(2))]),
+        (11, False, [(Decimal("161.45"), Decimal(2))]),
+        (12, True, []),
+    ],
+    ids=["all-saints-and-fourth-november", "with-art-51-bis", "december"],
 )
 def test_a_holiday_on_sunday_pays_a_26th(
-    month: int, paid: list[tuple[Decimal, Decimal]]
+    month: int, premium: bool, paid: list[tuple[Decimal, Decimal]]
 ) -> None:
     """One 26th of the fixed monthly pay for each holiday on a Sunday."""
     result = calculate_period(
         PeriodCalculationRequest(
-            employer=EmployerProfile(headcount=Headcount(50), subsector="carni"),
+            employer=EmployerProfile(
+                headcount=Headcount(50), subsector="carni", second_level_premium=premium
+            ),
             period_id=PeriodId(year=2026, month=month),
             payment_date=date(2026, month, 27),
             ccnl_id="alimentari-federalimentare",
