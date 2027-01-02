@@ -183,7 +183,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[EX_MEDICO_CONDOTTO-683.83-641.83]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[EX_MEDICO_CONDOTTO-683.83-641.83-6.84-4.10]"
       ],
       "remediation": "Price the retained all-inclusive former municipal physician scale at EUR 683.83 monthly from January 2024 rather than using the ordinary level."
     },
@@ -200,7 +200,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[MEDICO_AD_ESAURIMENTO-2195.85-2061.85]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[MEDICO_AD_ESAURIMENTO-2195.85-2061.85-21.96-13.18]"
       ],
       "remediation": "Price the retained closed non-exclusive medical scale at EUR 2195.85 monthly from January 2024 rather than using the ordinary level."
     },
@@ -217,7 +217,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[VETERINARIO_AD_ESAURIMENTO-2803.58-2631.58]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[VETERINARIO_AD_ESAURIMENTO-2803.58-2631.58-28.04-16.82]"
       ],
       "remediation": "Price the retained closed non-exclusive veterinary scale at EUR 2803.58 monthly from January 2024 rather than using the ordinary level."
     },
@@ -1435,7 +1435,7 @@
       "calculation": "src/italian_payroll_engine: salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[EX_MEDICO_CONDOTTO-683.83-641.83]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[EX_MEDICO_CONDOTTO-683.83-641.83-6.84-4.10]"
       ],
       "remediation": "Use the historic base and the 2020 retroactive increase to price the all-inclusive former municipal physician scale at EUR 641.83 in March 2020."
     },
@@ -1452,7 +1452,7 @@
       "calculation": "src/italian_payroll_engine: salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[MEDICO_AD_ESAURIMENTO-2195.85-2061.85]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[MEDICO_AD_ESAURIMENTO-2195.85-2061.85-21.96-13.18]"
       ],
       "remediation": "Use the historic base and the 2020 retroactive increase to price the closed non-exclusive medical scale at EUR 2061.85 in March 2020."
     },
@@ -1469,7 +1469,7 @@
       "calculation": "src/italian_payroll_engine: salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[VETERINARIO_AD_ESAURIMENTO-2803.58-2631.58]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_closed_nonexclusive_salary[VETERINARIO_AD_ESAURIMENTO-2803.58-2631.58-28.04-16.82]"
       ],
       "remediation": "Use the historic base and the 2020 retroactive increase to price the closed non-exclusive veterinary scale at EUR 2631.58 in March 2020."
     },

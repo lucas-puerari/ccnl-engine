@@ -444,7 +444,30 @@
               {
                 "valid_from": "2019-12-19",
                 "valid_until": "2022-01-01",
-                "gap_kind": "missing"
+                "value": "786.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "109",
+                    "section": "Art. 90 c. 2 (Indennità per incarico di direzione di struttura complessa)",
+                    "quote": "il valore annuo lordo per tredici mensilità dell’indennità di cui al comma 1, per tutti gli incarichi di direzione di struttura complessa, è stabilito in € 10.218,00"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "EUR 10,218.00 over 13 payments: 786.00 a month, due from 2019 and until art. 80 CCNL 23.1.2024 raises it from 2022."
+                }
               },
               {
                 "valid_from": "2022-01-01",
@@ -636,7 +659,30 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2024-01-01",
-                "gap_kind": "missing"
+                "value": "1346.92",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "103",
+                    "section": "Art. 69 c. 3 (table of the incarichi gestionali)",
+                    "quote": "A decorrere dal 31.12.2021 e a valere dall’anno successivo, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2022-01-01"
+                  },
+                  "transformation": "The table is an image in the PDF, read on the page: EUR 17.510,00 a year over 13 payments: 1346.92."
+                }
               },
               {
                 "valid_from": "2024-01-01",
@@ -673,7 +719,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. The 2022-2023 rates use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -717,7 +763,30 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2024-01-01",
-                "gap_kind": "missing"
+                "value": "740.81",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "103",
+                    "section": "Art. 69 c. 3 (table of the incarichi gestionali), c. 9",
+                    "quote": "A decorrere dal 31.12.2021 e a valere dall’anno successivo, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2022-01-01"
+                  },
+                  "transformation": "The table is an image in the PDF, read on the page: EUR 17.510,00 a year x 55% for the rapporto non esclusivo (c. 9) over 13 payments: 740.81."
+                }
               },
               {
                 "valid_from": "2024-01-01",
@@ -754,7 +823,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024 the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -798,7 +867,30 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2024-01-01",
-                "gap_kind": "missing"
+                "value": "990.38",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "103",
+                    "section": "Art. 69 c. 3 (table of the incarichi gestionali)",
+                    "quote": "A decorrere dal 31.12.2021 e a valere dall’anno successivo, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2022-01-01"
+                  },
+                  "transformation": "The table is an image in the PDF, read on the page: EUR 12.875,00 a year over 13 payments: 990.38."
+                }
               },
               {
                 "valid_from": "2024-01-01",
@@ -835,7 +927,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. The 2022-2023 rates use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -879,7 +971,30 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2024-01-01",
-                "gap_kind": "missing"
+                "value": "544.71",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "103",
+                    "section": "Art. 69 c. 3 (table of the incarichi gestionali), c. 9",
+                    "quote": "A decorrere dal 31.12.2021 e a valere dall’anno successivo, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2022-01-01"
+                  },
+                  "transformation": "The table is an image in the PDF, read on the page: EUR 12.875,00 a year x 55% for the rapporto non esclusivo (c. 9) over 13 payments: 544.71."
+                }
               },
               {
                 "valid_from": "2024-01-01",
@@ -916,7 +1031,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024 the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -960,7 +1075,30 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2024-01-01",
-                "gap_kind": "missing"
+                "value": "871.54",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "103",
+                    "section": "Art. 69 c. 3 (table of the incarichi gestionali)",
+                    "quote": "A decorrere dal 31.12.2021 e a valere dall’anno successivo, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2022-01-01"
+                  },
+                  "transformation": "The table is an image in the PDF, read on the page: EUR 11.330,00 a year over 13 payments: 871.54."
+                }
               },
               {
                 "valid_from": "2024-01-01",
@@ -997,7 +1135,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. The 2022-2023 rates use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1041,7 +1179,30 @@
               {
                 "valid_from": "2022-01-01",
                 "valid_until": "2024-01-01",
-                "gap_kind": "missing"
+                "value": "479.35",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "103",
+                    "section": "Art. 69 c. 3 (table of the incarichi gestionali), c. 9",
+                    "quote": "A decorrere dal 31.12.2021 e a valere dall’anno successivo, i valori annui lordi complessivi per tredici mensilità della retribuzione di posizione parte fissa [...] sono rideterminati come indicato nelle seguenti tabelle"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2022-01-01"
+                  },
+                  "transformation": "The table is an image in the PDF, read on the page: EUR 11.330,00 a year x 55% for the rapporto non esclusivo (c. 9) over 13 payments: 479.35."
+                }
               },
               {
                 "valid_from": "2024-01-01",
@@ -1078,7 +1239,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024 the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1159,7 +1320,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. The 2022-2023 rates use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1240,7 +1401,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024 the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1321,7 +1482,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. The 2022-2023 rates use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1402,7 +1563,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024 the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1483,7 +1644,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. The 2022-2023 rates use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1564,7 +1725,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024 the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1645,7 +1806,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. The 2022-2023 rates use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1726,7 +1887,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024 the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1807,7 +1968,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. The 2022-2023 rates use Art. 69(3), signed 23 January 2024, PDF p. 103. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -1888,7 +2049,7 @@
               "verification_status": "unverified",
               "effective_from": "2024-01-01"
             },
-            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024 the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table. In the TFR base: see the coverage note TFR BASE."
           }
         },
         {
@@ -2590,7 +2751,8 @@
           "excluded_roles": [
             "direttore_sc",
             "rapporto_non_esclusivo",
-            "professioni_sanitarie"
+            "professioni_sanitarie",
+            "specializzando"
           ],
           "career_service": true,
           "service_months_threshold": 0,
@@ -2689,7 +2851,9 @@
           "excluded_roles": [
             "direttore_sc",
             "rapporto_non_esclusivo",
-            "professioni_sanitarie"
+            "professioni_sanitarie",
+            "esclusivita_trattenuta_fino_5",
+            "specializzando"
           ],
           "career_service": true,
           "service_months_threshold": 60,
@@ -2788,7 +2952,9 @@
           "excluded_roles": [
             "direttore_sc",
             "rapporto_non_esclusivo",
-            "professioni_sanitarie"
+            "professioni_sanitarie",
+            "esclusivita_trattenuta_5_15",
+            "specializzando"
           ],
           "career_service": true,
           "service_months_threshold": 180,
@@ -3112,6 +3278,566 @@
             },
             "transformation": "One allowance while qualified or permanently exposed; choose the specialist line when both apply."
           }
+        },
+        {
+          "code": "ESCLUSIVITA_SPECIALIZZANDO_FINO_5",
+          "description": "Indennità di esclusività, altri incarichi, dirigente specializzando, in proporzione alle ore (art. 86 c. 7 CCNL 23.1.2024), with the role 'specializzando'",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-24",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "166.86"
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie"
+          ],
+          "career_service": true,
+          "service_months_threshold": 0,
+          "service_months_until": 60,
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "contribution_relevant": true,
+          "part_time_proportionable": true,
+          "role": "specializzando",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "124",
+              "section": "Art. 86 c. 7",
+              "quote": "Il trattamento economico del dirigente specializzando è riproporzionato in relazione al numero di ore settimanali rapportate al dirigente a tempo pieno."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-24"
+            },
+            "transformation": "The whole economic treatment follows the 32 hours of c. 4 over 38. Art. 87 c. 10 (PDF p. 127) keeps the exclusivity whole only for the dirigente a impegno orario ridotto, another contract. State the role specializzando, 32 weekly hours and 38 full-time hours: 166.86 x 32/38."
+          }
+        },
+        {
+          "code": "ESCLUSIVITA_SPECIALIZZANDO_5_15",
+          "description": "Indennità di esclusività, altri incarichi, dirigente specializzando, in proporzione alle ore (art. 86 c. 7 CCNL 23.1.2024), with the role 'specializzando'",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-24",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "565.09"
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie"
+          ],
+          "career_service": true,
+          "service_months_threshold": 60,
+          "service_months_until": 180,
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "contribution_relevant": true,
+          "part_time_proportionable": true,
+          "role": "specializzando",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "124",
+              "section": "Art. 86 c. 7",
+              "quote": "Il trattamento economico del dirigente specializzando è riproporzionato in relazione al numero di ore settimanali rapportate al dirigente a tempo pieno."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-24"
+            },
+            "transformation": "The whole economic treatment follows the 32 hours of c. 4 over 38. Art. 87 c. 10 (PDF p. 127) keeps the exclusivity whole only for the dirigente a impegno orario ridotto, another contract. State the role specializzando, 32 weekly hours and 38 full-time hours: 565.09 x 32/38."
+          }
+        },
+        {
+          "code": "ESCLUSIVITA_SPECIALIZZANDO_OLTRE_15",
+          "description": "Indennità di esclusività, altri incarichi, dirigente specializzando, in proporzione alle ore (art. 86 c. 7 CCNL 23.1.2024), with the role 'specializzando'",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-24",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "1315.07"
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie"
+          ],
+          "career_service": true,
+          "service_months_threshold": 180,
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "contribution_relevant": true,
+          "part_time_proportionable": true,
+          "role": "specializzando",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "124",
+              "section": "Art. 86 c. 7",
+              "quote": "Il trattamento economico del dirigente specializzando è riproporzionato in relazione al numero di ore settimanali rapportate al dirigente a tempo pieno."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-24"
+            },
+            "transformation": "The whole economic treatment follows the 32 hours of c. 4 over 38. Art. 87 c. 10 (PDF p. 127) keeps the exclusivity whole only for the dirigente a impegno orario ridotto, another contract. State the role specializzando, 32 weekly hours and 38 full-time hours: 1315.07 x 32/38."
+          }
+        },
+        {
+          "code": "ESCLUSIVITA_TRATTENUTA_FINO_5",
+          "description": "Indennità di esclusività, altri incarichi, kept for one more year after a negative evaluation (art. 62 cc. 3-4 CCNL 19.12.2019), with the role 'esclusivita_trattenuta_fino_5'",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "value": "131.39",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(3)",
+                    "quote": "1.708,05"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "166.86",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie"
+          ],
+          "career_service": true,
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "contribution_relevant": true,
+          "part_time_proportionable": false,
+          "role": "esclusivita_trattenuta_fino_5",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2016-2018",
+                "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+              },
+              "page": "77",
+              "section": "Art. 62 cc. 3-4",
+              "quote": "il ritardo di un anno nella attribuzione della fascia superiore dell’indennità di esclusività ove da attribuire nel medesimo anno"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-12-19"
+            },
+            "transformation": "A negative evaluation of the Collegio tecnico puts off the higher band by one year. State the role esclusivita_trattenuta_fino_5 only for the months of that delay: the lower band is paid and the higher one left out."
+          }
+        },
+        {
+          "code": "ESCLUSIVITA_TRATTENUTA_5_15",
+          "description": "Indennità di esclusività, altri incarichi, kept for one more year after a negative evaluation (art. 62 cc. 3-4 CCNL 19.12.2019), with the role 'esclusivita_trattenuta_5_15'",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "value": "444.95",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(3)",
+                    "quote": "5.784,38"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "565.09",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo",
+            "professioni_sanitarie",
+            "esclusivita_trattenuta_fino_5"
+          ],
+          "career_service": true,
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "contribution_relevant": true,
+          "part_time_proportionable": false,
+          "role": "esclusivita_trattenuta_5_15",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2016-2018",
+                "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+              },
+              "page": "77",
+              "section": "Art. 62 cc. 3-4",
+              "quote": "il ritardo di un anno nella attribuzione della fascia superiore dell’indennità di esclusività ove da attribuire nel medesimo anno"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-12-19"
+            },
+            "transformation": "A negative evaluation of the Collegio tecnico puts off the higher band by one year. State the role esclusivita_trattenuta_5_15 only for the months of that delay: the lower band is paid and the higher one left out."
+          }
+        },
+        {
+          "code": "ANTICIPAZIONE_2022_2023",
+          "description": "Anticipazione economica L. 234/2021 art. 1 c. 609 (IVC 2022-2024), riassorbita dai 230 euro dal 2024",
+          "months_per_year": "13",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": "2022-07-01",
+                "value": "10.44"
+              },
+              {
+                "valid_from": "2022-07-01",
+                "valid_until": "2024-01-01",
+                "value": "17.41"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0.00"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-sanita-ivc-2022",
+                "title": "MEF-RGS, Sanità, misure dell'IVC anno 2022",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2022/SANITA-IVC-2022.pdf",
+                "sha256": "ef01a1e3cac2fa4081cfe3f37db3a340c63bd0f306accd4684e5be8078f6b628"
+              },
+              "page": "1",
+              "section": "Tabella IVC Sanità, dirigenti sanitari",
+              "quote": "PSICOLOGI CON ALTRI INCAR. PROF.LI (RAPP. ESCLUSIVO) 10,44 17,41 17,41"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2022-04-01"
+            },
+            "transformation": "The CCNL 27.2.2026 art. 11 c. 1 pays for 2022 and 2023 the amounts 'corrispondenti all'anticipazione economica [...] già erogata' and from 1 January 2024 the 230 euro of the tabellare that 'riassorbono e ricomprendono' them: 10.44 a month from April 2022, 17.41 from July 2022 to December 2023, the same for every dirigente sanitario of the table, then nothing. The optional December 2023 advance of D.L. 145/2023 art. 3 c. 3 ('possono erogare') is left to the employer."
+          }
+        },
+        {
+          "code": "SOSTITUZIONE_SC_MEDICA",
+          "description": "Indennità di sostituzione, 50% della posizione fissa del dirigente sostituito (art. 25 c. 5 CCNL 23.1.2024), with the role 'sostituzione_sc_medica'",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2019-12-20",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2019-12-20",
+                "valid_until": "2024-02-01",
+                "value": "600.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "38",
+                    "section": "Art. 22 c. 7",
+                    "quote": "è pari a €600,00 qualora il dirigente sostituito abbia un incarico di direzione di struttura complessa e pari a € 300,00 qualora il dirigente sostituito abbia un incarico di struttura semplice a valenza dipartimentale"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-20"
+                  },
+                  "transformation": "Until the new art. 25 came into force, the month after the signature of 23 January 2024 (c. 10)."
+                }
+              },
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "781.23"
+              }
+            ]
+          },
+          "role": "sostituzione_sc_medica",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "accessory_pay": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "44",
+              "section": "Art. 25 c. 5",
+              "quote": "una indennità mensile per dodici mensilità, pari al 50% del valore della retribuzione di posizione di parte fissa del dirigente sostituito"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-02-01"
+            },
+            "transformation": "Art. 14 c. 3 CCNL 27.2.2026 (PDF p. 20): EUR 20.312,00 over 13 payments, half of it: 781.23. Declared reading: the value of a month is the yearly amount over 13. State the role of the post replaced, besides the role of the own post. For a temporary absence nothing is due in the first two months, unless the absence lasts longer: then also those months are paid (cc. 1-2), so state the role from the first month once the two are passed. Not in the TFR base: art. 34 CCNL 10.2.2004 does not list it."
+          }
+        },
+        {
+          "code": "SOSTITUZIONE_SS_DIPARTIMENTALE",
+          "description": "Indennità di sostituzione, 50% della posizione fissa del dirigente sostituito (art. 25 c. 5 CCNL 23.1.2024), with the role 'sostituzione_ss_dipartimentale'",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2019-12-20",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2019-12-20",
+                "valid_until": "2024-02-01",
+                "value": "300.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "38",
+                    "section": "Art. 22 c. 7",
+                    "quote": "è pari a €600,00 qualora il dirigente sostituito abbia un incarico di direzione di struttura complessa e pari a € 300,00 qualora il dirigente sostituito abbia un incarico di struttura semplice a valenza dipartimentale"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-20"
+                  },
+                  "transformation": "Until the new art. 25 came into force, the month after the signature of 23 January 2024 (c. 10)."
+                }
+              },
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "574.42"
+              }
+            ]
+          },
+          "role": "sostituzione_ss_dipartimentale",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "accessory_pay": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "44",
+              "section": "Art. 25 c. 5",
+              "quote": "una indennità mensile per dodici mensilità, pari al 50% del valore della retribuzione di posizione di parte fissa del dirigente sostituito"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-02-01"
+            },
+            "transformation": "Art. 14 c. 3 CCNL 27.2.2026 (PDF p. 20): EUR 14.935,00 over 13 payments, half of it: 574.42. Declared reading: the value of a month is the yearly amount over 13. State the role of the post replaced, besides the role of the own post. For a temporary absence nothing is due in the first two months, unless the absence lasts longer: then also those months are paid (cc. 1-2), so state the role from the first month once the two are passed. Not in the TFR base: art. 34 CCNL 10.2.2004 does not list it."
+          }
         }
       ],
       "provenance": {
@@ -3220,7 +3946,7 @@
       },
       {
         "kind": "info",
-        "text": "For a specializzando covered by Art. 86(4) and (7), agreement signed 23 January 2024, PDF p. 124, state 32 weekly hours and a 38-hour full-time reference: EUR 3,846.60 x 32/38 gives EUR 3,239.24 of monthly tabellare. The training contract stipend is not added."
+        "text": "For a specializzando covered by Art. 86(4) and (7), agreement signed 23 January 2024, PDF p. 124, state 32 weekly hours and a 38-hour full-time reference: EUR 3,846.60 x 32/38 gives EUR 3,239.24 of monthly tabellare. The training contract stipend is not added. State the role specializzando: the exclusivity is then reduced in the same proportion (Art. 86 c. 7), while a part-time dirigente keeps it whole (Art. 87 c. 10)."
       },
       {
         "kind": "info",
@@ -3238,7 +3964,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "2a104883e4e87ab299d59e1e399e0398d34b965c01b8d141d2b95057c8d7fbf6",
+    "source_hash": "6596a146f99c65214952f50732bee599e4ee21aece487e237da23e7c6afada5d",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3252,6 +3978,39 @@
           "kind": "indennita_per_hour",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "27.65",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "49",
+                    "section": "Art. 30 c. 3",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 27,65, per lo straordinario diurno; - € 31,12, per lo straordinario notturno o festivo; - € 35,75, per lo straordinario notturno-festivo"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2020-01-01"
+                  },
+                  "transformation": "Fixed amount for each hour until the month after the CCNL of 23 January 2024 raised it."
+                }
+              },
               {
                 "valid_from": "2024-02-01",
                 "valid_until": "2026-03-01",
@@ -3355,6 +4114,39 @@
           "kind": "indennita_per_hour",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "31.12",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "49",
+                    "section": "Art. 30 c. 3",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 27,65, per lo straordinario diurno; - € 31,12, per lo straordinario notturno o festivo; - € 35,75, per lo straordinario notturno-festivo"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2020-01-01"
+                  },
+                  "transformation": "Fixed amount for each hour until the month after the CCNL of 23 January 2024 raised it."
+                }
+              },
               {
                 "valid_from": "2024-02-01",
                 "valid_until": "2026-03-01",
@@ -3461,6 +4253,39 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "35.75",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "49",
+                    "section": "Art. 30 c. 3",
+                    "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 27,65, per lo straordinario diurno; - € 31,12, per lo straordinario notturno o festivo; - € 35,75, per lo straordinario notturno-festivo"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2027-01-02T12:45:00Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2020-01-01"
+                  },
+                  "transformation": "Fixed amount for each hour until the month after the CCNL of 23 January 2024 raised it."
+                }
+              },
+              {
                 "valid_from": "2024-02-01",
                 "valid_until": "2026-03-01",
                 "value": "37.14",
@@ -3556,6 +4381,52 @@
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-position-overtime"
             }
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare a impegno orario ridotto, maggiorazione del 15% (art. 87 c. 5)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-20",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "hour_base": "gross_incl_allowances",
+          "rateo_base_excluded": [
+            "IND_POLIZIA_GIUDIZIARIA",
+            "IND_RISCHIO_RADIOLOGICO_ESPOSTO",
+            "IND_RISCHIO_RADIOLOGICO_SPECIALISTA"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "126",
+              "section": "Art. 87 c. 5",
+              "quote": "un compenso pari alla retribuzione oraria globale di fatto di cui all’art. 59 (Retribuzione e sue definizioni), maggiorata di una percentuale pari al 15%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-24"
+            },
+            "transformation": "Art. 59 c. 2 lett. d (PDF p. 96): the monthly pay with the radiological allowance, plus the rateo of the tredicesima on what is paid thirteen times, over 156. The individual elements stated by the caller also enter the rateo. The yearly result pay and the working-condition allowances of the same letter are not in the base unless the caller states the hourly rate. Art. 112 c. 5 CCNL 19.12.2019 (PDF p. 139) has the same 15%."
           }
         }
       ],
@@ -4194,6 +5065,69 @@
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-dirigenza-sanitaria-area-sanita-aran-time-supplements"
         }
+      },
+      "hourly_base_yearly_payments": 13,
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-area-sanita-2019-2021",
+              "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+              "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+            },
+            "page": "95",
+            "section": "Art. 59 c. 2 lett. b",
+            "quote": "retribuzione di posizione complessiva d’incarico (parte fissa e variabile)"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T12:45:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-01-24"
+          },
+          "transformation": "The monthly pay that is divided by 26 or 156 holds the variable position, the fixed personal allowances and the retribuzione individuale di anzianità the caller states as individual elements."
+        }
+      },
+      "supplementary_excess": {
+        "share": "0.25",
+        "monthly": true,
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2019-12-20",
+              "valid_until": null,
+              "value": "0.25"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-area-sanita-2019-2021",
+              "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+              "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+            },
+            "page": "126",
+            "section": "Art. 87 c. 6, referring to c. 2",
+            "quote": "la percentuale di maggiorazione di cui al precedente comma 5 è elevata al 25%"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T12:45:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-01-24"
+          },
+          "transformation": "Past a quarter of the monthly hours agreed in the contract, and within the 38 hours. State the agreed monthly hours and the supplementary hours already worked in the month. For vertical work in some months of the year only, c. 2 counts on the yearly hours: that variant is not split here. Art. 112 c. 6 CCNL 19.12.2019 (PDF p. 139) has the same 25%."
+        }
       }
     },
     "absence_rules": {
@@ -4256,7 +5190,42 @@
           },
           "transformation": "An hour without pay is the monthly pay over 156, and so are the hours of art. 27 c. 15 not made up. No clause stops the hours of a date at the day (art. 59 c. 3, over 26): that they do is our reading, the one more favourable to the worker. On 4,009.26 a month, March 2026: 25.70 for one hour, 77.10 for three, 154.20 for a day of 7 hours and 36 minutes, the 1/26; 195.32 with each hour whatever the day costs, the other reading. The text has no clause on a strike shorter than the day: its hours follow the same rule."
         }
-      }
+      },
+      "reasons": [
+        {
+          "reason": "paid_precautionary_suspension",
+          "shares": [
+            {
+              "valid_from": "2019-12-20",
+              "share": "1"
+            }
+          ],
+          "longest_days": 60,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "85",
+              "section": "Art. 50 cc. 1-2",
+              "quote": "per un periodo non superiore a trenta giorni, con la corresponsione del trattamento economico complessivo in godimento. Tale periodo potrà essere prorogato a sessanta giorni nei casi di particolare gravità e complessità"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-24"
+            },
+            "transformation": "Whole pay for the suspension during the disciplinary proceedings: thirty days, sixty when the employer certifies particular gravity and complexity, so state more than thirty only then. The same rule stood in art. 73 CCNL 19.12.2019 (PDF p. 91). When the sanction is a suspension without pay, state its days once as disciplinary suspension and only the remaining ones here (c. 2)."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -4656,35 +5625,6 @@
       }
     },
     "capability_basis": {
-      "travel_allowance": {
-        "kind": "none_in_ccnl",
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "ranagenzia-it-wp-content-uploads-2024-10-definitivo-ccnl-area-sanita-firmato-pdf",
-              "title": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
-              "kind": "associazione",
-              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
-              "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
-            },
-            "page": "100",
-            "section": "Art. 80 c. 1 lett. c)-d)",
-            "quote": "c) per le trasferte di durata superiore a dodici ore, il rimborso della spesa sostenuta per il pernottamento in un albergo fino a quattro stelle e della spesa per i due pasti giornalieri, nel limite di complessivi € 44,26; d) per le trasferte di durata non inferiore a otto ore e fino a dodici ore, il rimborso per un pasto nel limite di € 22,26;"
-          },
-          "transformation": "The CCNL pays no daily travel allowance: the trasferta is refunded at documented cost",
-          "extraction": {
-            "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-16T00:00:00Z",
-            "effective_from": "2026-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-16T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-16-ai-dirigenza-sanitaria-area-sanita-aran-time-supplements"
-          }
-        }
-      },
       "shift_work": {
         "kind": "none_in_ccnl",
         "provenance": {
@@ -5066,6 +6006,248 @@
           "effective_from": "2024-01-24"
         },
         "transformation": "Use a stated effective delegation and its monthly amount, not a national percentage. State the first day of the month after receipt and clear the delegation from the first month after revocation. Read one deduction per calendar month; not a second one on a thirteenth payroll, EUR 15 less annual withholding for a EUR 15 delegation."
+      }
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "documented_refunds": {
+        "offsite_transport": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-area-sanita-2019-2021",
+              "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+              "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+            },
+            "page": "94",
+            "section": "Art. 58 c. 2",
+            "quote": "al dirigente compete il rimborso delle spese per i mezzi di trasporto pubblico"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T12:45:00Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-01-24"
+          },
+          "transformation": "Repay the approved transport receipts in full, separately from wages; taxis only when authorised beforehand. The employer certifies the temporary offsite service of c. 1 and the exempt portion."
+        }
+      },
+      "mission_expenses": {
+        "special_daily": {
+          "periods": [
+            {
+              "valid_from": "2019-12-20",
+              "valid_until": null,
+              "value": "25.82",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "aran-area-sanita-2016-2018",
+                    "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                    "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                  },
+                  "page": "100",
+                  "section": "Art. 80 c. 2",
+                  "quote": "comportano la corresponsione della somma forfetaria di € 25,82 lordi giornalieri, in luogo dei rimborsi di cui al comma 1"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T12:45:00Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-12-20"
+                },
+                "transformation": "Only for the special activities the employer lists, where there is nowhere to eat or sleep. It replaces the refunds of c. 1, it does not add to them."
+              }
+            }
+          ]
+        },
+        "meal_caps": [
+          {
+            "hours_from": "8",
+            "hours_until": "12",
+            "hours_until_inclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2019-12-20",
+                  "valid_until": null,
+                  "value": "22.26",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "aran-area-sanita-2016-2018",
+                        "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                        "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                      },
+                      "page": "100",
+                      "section": "Art. 80 c. 1 lett. d",
+                      "quote": "per le trasferte di durata non inferiore a otto ore e fino a dodici ore, il rimborso per un pasto nel limite di € 22,26"
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-6",
+                      "extraction_timestamp": "2027-01-02T12:45:00Z",
+                      "verification_status": "unverified",
+                      "effective_from": "2019-12-20"
+                    },
+                    "transformation": "Cap of the documented cost of one meal."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "hours_from": "12",
+            "hours_from_exclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2019-12-20",
+                  "valid_until": null,
+                  "value": "44.26",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "aran-area-sanita-2016-2018",
+                        "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                        "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                      },
+                      "page": "100",
+                      "section": "Art. 80 c. 1 lett. c",
+                      "quote": "della spesa per i due pasti giornalieri, nel limite di complessivi € 44,26"
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-6",
+                      "extraction_timestamp": "2027-01-02T12:45:00Z",
+                      "verification_status": "unverified",
+                      "effective_from": "2019-12-20"
+                    },
+                    "transformation": "Cap of the documented cost of the two meals of the day. State lodging and transport receipts apart, not in the meal expenses."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "separate_work": {
+      "rates": [
+        {
+          "kind": "teaching_outside_hours",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "75",
+              "section": "Art. 45 c. 9",
+              "quote": "svolta fuori dell’orario di lavoro, è stabilita in via forfetaria con un compenso orario € 25,82, lorde"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-24"
+            },
+            "transformation": "The flat rate covers preparation, corrections and the teaching bodies. A company agreement can raise it."
+          }
+        },
+        {
+          "kind": "teaching_inside_hours",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "6"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "75",
+              "section": "Art. 45 c. 9",
+              "quote": "è svolta durante l’orario di lavoro, il compenso di cui sopra spetta nella misura oraria di 6 euro"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T12:45:00Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-24"
+            },
+            "transformation": "For preparation and corrections done outside hours when the lesson itself is given within them."
+          }
+        }
+      ]
+    },
+    "rating_premium_floor": {
+      "valid_from": "2024-01-24",
+      "share": "0.30",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aran-area-sanita-2019-2021",
+            "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          "page": "107",
+          "section": "Art. 70 c. 7",
+          "quote": "non potrà comunque essere inferiore al 30% del valore medio pro-capite della retribuzione di risultato attribuita ai dirigenti valutati positivamente"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T12:45:00Z",
+          "verification_status": "unverified",
+          "effective_from": "2024-01-24"
+        },
+        "transformation": "For a dirigente the employer certifies among the highest rated within the local quota of c. 8: the greater of 30% of the mean award and the uplift of the local agreement, on top of the own award."
       }
     }
   },

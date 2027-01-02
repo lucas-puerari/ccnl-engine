@@ -292,3 +292,73 @@ def test_2020_initial_position_and_guarantee(
     ) == Decimal("63.46")
     assert adjustment == Decimal(top_up)
     assert fixed + adjustment == Decimal(monthly)
+
+
+@pytest.mark.parametrize(
+    ("agreement", "hired", "roles", "hours", "code", "monthly"),
+    [
+        (_MEDICAL, 2024, {"specializzando"}, 32, "SPECIALIZZANDO_FINO_5", "207.25"),
+        (_HEALTH, 2024, {"specializzando"}, 32, "SPECIALIZZANDO_FINO_5", "140.51"),
+        (_MEDICAL, 2024, set(), 32, "FINO_5_ANNI", "246.11"),
+        (_MEDICAL, 2021, {"first"}, 38, "TRATTENUTA_FINO_5", "246.11"),
+        (_HEALTH, 2021, {"first"}, 38, "TRATTENUTA_FINO_5", "166.86"),
+        (_MEDICAL, 2011, {"second"}, 38, "TRATTENUTA_5_15", "993.33"),
+        (_HEALTH, 2011, {"second"}, 38, "TRATTENUTA_5_15", "565.09"),
+    ],
+    ids=[
+        "medical-trainee",
+        "health-trainee",
+        "medical-part-time",
+        "medical-first-band-held",
+        "health-first-band-held",
+        "medical-second-band-held",
+        "health-second-band-held",
+    ],
+)
+def test_exclusivity_of_trainees_and_after_a_negative_evaluation(
+    agreement: str, hired: int, roles: set[str], hours: int, code: str, monthly: str
+) -> None:
+    """The one exclusivity line of the month, in the special cases.
+
+    2019-2021 Art. 86(7), PDF p. 124: the whole pay of the trainee follows the
+    hours, 246.11 x 32/38 = 207.25 and 166.86 x 32/38 = 140.51; Art. 87(10),
+    p. 127, keeps it whole for a part-time dirigente. 2016-2018 Art. 62(3)-(4),
+    p. 77: after five or fifteen years a negative evaluation delays the higher
+    band (993.33, 1,353.78; 565.09, 1,315.07) by one year.
+    """
+    names = {
+        "first": "esclusivita_trattenuta_fino_5",
+        "second": "esclusivita_trattenuta_5_15",
+    }
+    pay = _march(agreement, {names.get(r, r) for r in roles}, hired, hours)
+    lines = {k: v for k, v in pay.items() if k.startswith("allowance_ESCLUSIVITA")}
+    assert lines == {f"allowance_ESCLUSIVITA_{code}": Decimal(monthly)}
+
+
+@pytest.mark.parametrize(
+    ("agreement", "post", "monthly", "before"),
+    [
+        (_MEDICAL, "SC_CHIRURGICA", "827.15", "600"),
+        (_MEDICAL, "SC_MEDICA", "781.23", "600"),
+        (_MEDICAL, "SC_TERRITORIO", "735.27", "600"),
+        (_MEDICAL, "SS_DIPARTIMENTALE", "574.42", "300"),
+        (_HEALTH, "SC_MEDICA", "781.23", "600"),
+        (_HEALTH, "SS_DIPARTIMENTALE", "574.42", "300"),
+    ],
+)
+def test_substitution_of_the_head_of_a_structure(
+    agreement: str, post: str, monthly: str, before: str
+) -> None:
+    """2019-2021 Art. 25(5), PDF p. 44: half the fixed position of the post.
+
+    Of the amounts of Art. 14(3): 21,506 / 13 / 2 = 827.15, 20,312 / 26 =
+    781.23, 19,117 / 26 = 735.27, 14,935 / 26 = 574.42, on top of the own post
+    (1,011.00). Until January 2024, 2016-2018 Art. 22(7), p. 38: 600 or 300.
+    """
+    code = f"SOSTITUZIONE_{post}"
+    pay = _march(agreement, {"incarico_ss", code.lower()}, 2012)
+    assert pay[f"allowance_{code}"] == Decimal(monthly)
+    assert pay["allowance_POSIZIONE_FISSA_SS"] == Decimal("1011.00")
+    level = load_ccnl(agreement).level_by_code("DIRIGENTE")
+    (rate,) = (a.monthly for a in level.fixed_allowances if a.code == code)
+    assert rate.value_at(date(2024, 1, 31)) == Decimal(before)
