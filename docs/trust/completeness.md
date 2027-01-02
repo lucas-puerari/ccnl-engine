@@ -62,7 +62,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [acconciatura-estetica-confartigianato](../contracts/register/acconciatura-estetica-confartigianato.md#prove) | ai_verified | 88/88 | 0 | 0 | 3 |
 | [igiene-ambientale-utilitalia](../contracts/register/igiene-ambientale-utilitalia.md#prove) | draft | 50/526 | 476 requisiti, 475 esame | 0 | 3 |
 | [panificazione-artigianato-confartigianato](../contracts/register/panificazione-artigianato-confartigianato.md#prove) | draft | 7/9 | 2 requisiti, 3 esame | 0 | 3 |
-| [legno-arredamento-federlegno](../contracts/register/legno-arredamento-federlegno.md#prove) | draft | 235/269 | 34 requisiti, 133 esame | 0 | 4 |
+| [legno-arredamento-federlegno](../contracts/register/legno-arredamento-federlegno.md#prove) | draft | 237/269 | 32 requisiti, 131 esame | 0 | 4 |
 | [autoferrotranvieri-internavigatori](../contracts/register/autoferrotranvieri-internavigatori.md#prove) | draft | 20/168 | 148 requisiti, 147 esame, 1 funzioni | 0 | 3 |
 | [poste-italiane-k700](../contracts/register/poste-italiane-k700.md#prove) | draft | 7/156 | 149 requisiti, 149 esame | 0 | 3 |
 | [pulizia-artigianato-confartigianato](../contracts/register/pulizia-artigianato-confartigianato.md#prove) | ai_verified | 127/127 | 0 | 0 | 3 |

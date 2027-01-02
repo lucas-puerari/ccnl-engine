@@ -8,7 +8,7 @@
 | **Codice CNEL** | F051 |
 | **Ultimo rinnovo** | 3 settembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 235 su 269 |
+| **Clausole con risposta** | 237 su 269 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -174,7 +174,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Una tantum | Trattamento economico | non ancora calcolata |
     | Una tantum dicembre 2026 | Trattamento economico [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
 
-??? note "Orario, straordinari e turni: 35 clausole, 25 calcolate"
+??? note "Orario, straordinari e turni: 35 clausole, 23 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 25 | calcolata |
@@ -187,7 +187,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Maggiorazioni turni notturni e festivi | Art. 26 | calcolata |
     | Orario di lavoro | Art. 18 | calcolata |
     | Orario di lavoro | Art. 22 | calcolata |
-    | Orario flessibile (2 clausole) | Art. 19 | calcolata |
+    | Orario flessibile (2 clausole) | Art. 19 | non cambia la busta paga |
     | Pausa pasto nei turni | Art. 26 | non ancora calcolata |
     | Pausa retribuita | Art. 26 | non ancora calcolata |
     | Pausa retribuita | Art. 26 | non cambia la busta paga |
@@ -274,19 +274,18 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia dopo il 180° giorno | Art. 76 | calcolata |
     | Malattia nei contratti a termine | Art. 30 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 15 clausole, 6 calcolate"
+??? note "Maternità, paternità e famiglia: 15 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 43 | calcolata |
-    | Congedo di paternità | Art. 33 | calcolata |
+    | Congedo di paternità | Art. 33 | non cambia la busta paga |
     | Congedo di paternità | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Congedo matrimoniale | Art. 42 | calcolata |
     | Congedo matrimoniale e unione civile | Art. 42 | calcolata |
     | Congedo parentale | Art. 43 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
     | Congedo parentale: ferie e tredicesima | Art. 43 | non ancora calcolata |
     | Integrazione del congedo parentale | Art. 43 | non ancora calcolata |
-    | Permessi retribuiti per genitori | Art. 33 | calcolata |
-    | Permessi retribuiti per genitori | Art. 33 | non cambia la busta paga |
+    | Permessi retribuiti per genitori (2 clausole) | Art. 33 | non cambia la busta paga |
     | Permessi retribuiti per genitori | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
     | Permessi retribuiti per lutto | Art. 33 | non cambia la busta paga |
     | Permessi retribuiti per lutto | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non cambia la busta paga |
@@ -355,13 +354,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenute sindacali | Art. 5 | calcolata |
     | Trattenute sindacali | Quota di servizio sindacale [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 14 clausole, 6 calcolate"
+??? note "Fine del rapporto e TFR: 14 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Art. 103 | non ancora calcolata |
+    | Preavviso | Art. 103 | calcolata |
     | Preavviso | Art. 116 | calcolata |
     | Preavviso | Art. 82 | calcolata |
-    | Preavviso | Art. 85 | non ancora calcolata |
+    | Preavviso | Art. 85 | calcolata |
     | Preavviso | Art. 99 | calcolata |
     | Preavviso apprendisti al livello attuale | Apprendistato, norma generale, PDF p. 32 | non ancora calcolata |
     | Premio di risultato e TFR | Art. 39 | calcolata |

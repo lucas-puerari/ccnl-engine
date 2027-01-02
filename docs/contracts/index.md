@@ -55,7 +55,7 @@ Cerca il tuo CCNL per nome o per codice CNEL: sulla busta paga trovi il nome e, 
 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | H515 | 129.883 | maggio&nbsp;2024 | 88 su 88 | 🤖&nbsp;AI |
 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | K540 | 123.298 | dicembre&nbsp;2025 | 50 su 526 | 📝&nbsp;Bozza |
 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | E015 | 116.360 | giugno&nbsp;2024 | 7 su 9 | 📝&nbsp;Bozza |
-| [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | F051 | 112.376 | settembre&nbsp;2026 | 235 su 269 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | F051 | 112.376 | settembre&nbsp;2026 | 237 su 269 | 📝&nbsp;Bozza |
 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | I022 | 111.699 | dicembre&nbsp;2024 | 20 su 168 | 📝&nbsp;Bozza |
 | [CCNL Poste Italiane S.p.A. (personale non dirigente)](poste-italiane-k700.md) | K700 | 109.180 | luglio&nbsp;2024 | 7 su 156 | 📝&nbsp;Bozza |
 | [CCNL per i dipendenti delle imprese artigiane esercenti servizi di pulizia, disinfezione, disinfestazione, derattizzazione e sanificazione](pulizia-artigianato-confartigianato.md) | K521 | 94.732 | dicembre&nbsp;2025 | 127 su 127 | 🤖&nbsp;AI |
