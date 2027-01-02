@@ -116,7 +116,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-federalimentare",
       "ruleset_version": "2026.2",
-      "source_hash": "7a3f2e60673f8e404623d7bf5893633cfbc09cd51e5713dbf54282926feb329f",
+      "source_hash": "1feec709a3f7053816a633e01d63ccbbd73b6c8caea85d774b38129b74bdbc44",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/alimentari-federalimentare.json.gz"

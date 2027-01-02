@@ -85,7 +85,10 @@ def test_food_dues(roles: tuple[str, ...], expected: str) -> None:
 
 @pytest.mark.census("alimentari-federalimentare")
 def test_sugar_dues() -> None:
-    """Sugar: (1445.65 + 519.99 + 10.33 + 78.84) rounds to 2055; 0.8% is 16.44."""
+    """Sugar: (1445.65 + 519.99 + 10.33 + 78.84) rounds to 2055; 0.8% is 16.44.
+
+    The pay holds the fixed production premium of 36.98 too (punto 17, p. 217).
+    """
     profile = {"subsector": "saccarifero"}
     plain = run("regular", 7, ccnl=_FOOD, employer=profile)
     dues = run(
@@ -95,5 +98,5 @@ def test_sugar_dues() -> None:
         employer=profile,
         employment={"union_dues_from": _START},
     )
-    assert plain.paid_gross == Decimal("2054.81")
+    assert plain.paid_gross == Decimal("2091.79")
     assert plain.period_net - dues.period_net == Decimal("16.44")

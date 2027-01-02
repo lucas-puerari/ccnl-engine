@@ -55,6 +55,10 @@ Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi pi
 
 22 giorni di ferie all'anno, a tempo pieno.
 
+Alcuni gruppi hanno regole diverse:
+
+- Settore saccarifero: all'inizio 22 giorni, dopo 3 anni 25 giorni.
+
 In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
 ## Scadenza del contratto
