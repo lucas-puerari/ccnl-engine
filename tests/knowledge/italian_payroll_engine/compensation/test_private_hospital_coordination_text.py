@@ -1,4 +1,4 @@
-"""AIOP-ARIS Art. 62, pp. 92–93, and Art. 52, pp. 84–85."""
+"""AIOP-ARIS Art. 62, pp. 92-93, and Art. 52, pp. 84-85."""
 
 from decimal import Decimal
 

@@ -1,4 +1,4 @@
-"""AIOP-ARIS Art. 63, pp. 93–94: the table enumerates the covered grades."""
+"""AIOP-ARIS Art. 63, pp. 93-94: the table enumerates the covered grades."""
 
 from decimal import Decimal
 

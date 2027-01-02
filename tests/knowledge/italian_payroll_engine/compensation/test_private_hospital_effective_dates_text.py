@@ -21,10 +21,12 @@ pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
 
 def test_ordinary_effects_begin_the_day_after_signing() -> None:
     """The five premiums are 20%, 30%, 30%, 50%, 15%; dues are 1%."""
-    terms = _CCNL.work_rules.time_supplements
-    dues = _CCNL.work_rules.union_dues
+    rules = _CCNL.work_rules
+    assert rules is not None
+    terms, dues = rules.time_supplements, rules.union_dues
     assert terms is not None
-    assert dues is not None and dues.rate is not None
+    assert dues is not None
+    assert dues.rate is not None
     assert all(b.rate.period_at(_SIGNING) is None for b in terms.overtime_bands)
     assert dues.rate.period_at(_SIGNING) is None
     assert {b.code: b.rate.value_at(_START) for b in terms.overtime_bands} == {
