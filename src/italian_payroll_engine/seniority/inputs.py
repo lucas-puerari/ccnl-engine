@@ -54,7 +54,11 @@ class SeniorityFact:
     service is complete on the same day of the following month.
 
     Use :meth:`since` when the caller knows the date the recognised
-    seniority starts from instead of a count of months.
+    seniority starts from instead of a count of months. Prefer it whenever
+    the day matters: a count keeps only the day of ``as_of``, so months
+    counted before the anniversary day place the next step a month later,
+    and it does not say how many of them a CCNL has frozen. Date an award,
+    an individual amount and a promotion that depend on each other alike.
 
     Attributes:
         months: Completed months of recognised service on ``as_of``,

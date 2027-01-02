@@ -89,7 +89,7 @@
       },
       {
         "kind": "info",
-        "text": "Arts. 94 and 103, signed pp. 227 and 249: 48 months for the first increment, then every 36 months. Count calendar months on both the award and the pay dates. Each step is effective from the first day of its maturation month, provided it matures before employment ends or on its last day (use the last day when the anniversary day is absent). An earned award is the amount already in pay in its reference month, including any apprenticeship credit and adjustment in force then; a stated zero is also binding. For QD3 to QD4, include SeniorityPromotion.earlier when QD3 was reached by nomination rather than hire. Areas have at most 8, or 12 for those in service on 19 December 1994. For post-cohort quadri the maximum is 8 at QD1/QD2 or 7 at QD3/QD4. DECLARED READING: under Art. 94 cc. 1–2 (signed pp. 227–228), steps restart from zero (“in luogo dei precedenti”) on entry to QD3, or to QD4 from below QD3. For known hires after 1 July 1995, no steps carry over by default; the first matures at 48 months from nomination, the others every 36. A separately stated voluntary earned award stays, and later steps use that clock. Art. 107 cc. 2(b) and 4 could instead carry the nearest total and the time towards the next step into the new grade. Under the declared reading those clauses apply to other moves, not this restart. See FISAC https://www.fisac-cgil.it/wp-content/uploads/2013/02/PassaggioAreeProfessionaliQuadrDirettivi.pdf §5 and Alfabeto http://www.sanpaolo.fisac.cgil.it/alfabeto/47quadri.pdf §47.5. The historic quadro cap is preserved from the applicable older agreement and is not specified numerically in art. 94(2). DECLARED READING: use the post-cohort caps as provisional defaults when historical earned scatti are not supplied, not as the historical contractual caps. Limit automatic restart to known post-cohort hires because the historical increment schedule is not quantified here; art. 94(1) itself does not impose that hire-date condition. The 1 July 1995 cutoff is a declared implementation boundary, not a promotion-restart date printed in the clause. Art. 94 c. 2, p. 227: \"e decorrono dalla data di assunzione o nomina\". Signed coordinated CCNL: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+        "text": "Arts. 94 and 103, signed pp. 227 and 249: 48 months for the first increment, then every 36 months. Count calendar months on both the award and the pay dates. Each step is effective from the first day of its maturation month, provided it matures before employment ends or on its last day (use the last day when the anniversary day is absent). An earned award is the amount already in pay in its reference month, including any apprenticeship credit and adjustment in force then; a stated zero is also binding. State the recognised service by its start date (SeniorityFact.since), not by a count of months: a count loses the anniversary day and the months of the 2013-2014 freeze. Give an award and the absorbable amounts of the same passage the same date, not earlier than the nomination. For QD3 to QD4, include SeniorityPromotion.earlier when QD3 was reached by nomination rather than hire. Areas have at most 8, or 12 for those in service on 19 December 1994. For post-cohort quadri the maximum is 8 at QD1/QD2 or 7 at QD3/QD4. DECLARED READING: under Art. 94 cc. 1–2 (signed pp. 227–228), steps restart from zero (“in luogo dei precedenti”) on entry to QD3, or to QD4 from below QD3. For known hires after 1 July 1995, no steps carry over by default; the first matures at 48 months from nomination, the others every 36. A separately stated voluntary earned award stays, and later steps use that clock. Art. 107 cc. 2(b) and 4 could instead carry the nearest total and the time towards the next step into the new grade. Under the declared reading those clauses apply to other moves, not this restart. See FISAC https://www.fisac-cgil.it/wp-content/uploads/2013/02/PassaggioAreeProfessionaliQuadrDirettivi.pdf §5 and Alfabeto http://www.sanpaolo.fisac.cgil.it/alfabeto/47quadri.pdf §47.5. The historic quadro cap is preserved from the applicable older agreement and is not specified numerically in art. 94(2). DECLARED READING: use the post-cohort caps as provisional defaults when historical earned scatti are not supplied, not as the historical contractual caps. Limit automatic restart to known post-cohort hires because the historical increment schedule is not quantified here; art. 94(1) itself does not impose that hire-date condition. The 1 July 1995 cutoff is a declared implementation boundary, not a promotion-restart date printed in the clause. Art. 94 c. 2, p. 227: \"e decorrono dalla data di assunzione o nomina\". Signed coordinated CCNL: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       },
       {
         "kind": "simplification",
@@ -20658,7 +20658,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "8a60732bbce24ee77dda8b5b3c6e48570320732043edbf0a6683e524f5554302",
+    "source_hash": "5b6717dfa077fd28ce345188c2c136be63ea5126c80f277623b2a96007ff9f25",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -33427,6 +33427,78 @@
           "First round: 23 match, 9 declared, 3 disagree. Corrected after it: the vertical part time of quadri, the rest day of day guards, the night turn of up to two hours and the Saturday allowance of quadri beside the shift.",
           "Second round: 21 match, 5 declared, 3 disagree, 1 not found (the ABI notice of 21 December 2026). Corrected after it, and not read again: the days abroad count among the five mission days of the month.",
           "The other two remarks of the second round were already computed: the daily allowances kept by the former level three of the second area, and the comparison of the fund benefit with the general wage guarantee."
+        ]
+      },
+      {
+        "id": "2027-01-02-sonnet-abi-promotion-weekly-cash",
+        "date": "2027-01-02",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "scope": "Four rounds on 2 January 2027 on the signed coordinated text, arts. 3, 36, 38, 60, 94, 96, 103 and 107 with annexes 2, 4 and 5, each on the code and data as corrected after the one before. The first read the code, the tests, the notes and the census rows; the second the levels 3A3 to 1e2A of the agreement file and its citations; the last two the code of the seniority steps. Of the agreement file the review records were not read, and 23 citations of older texts were not compared with their source. Of the census the article of 188 rows out of 296 was compared with the signed page. The manifest was read in short form and its hashes recomputed. Two files have moved since the first reading and were read where they are now: compensation/presence/validators.py and default/request/period_facts/.",
+        "checked": [
+          "coverage.notes",
+          "src/italian_payroll_engine/leave/services.py",
+          "src/italian_payroll_engine/leave/bank/services.py",
+          "src/italian_payroll_engine/period/step/services.py",
+          "census.promotion_minimum_qd3_annual_3000",
+          "census.role_allowance_qd3_promotion",
+          "census.seniority_increments_on_promotion",
+          "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py",
+          "src/italian_payroll_engine/leave/permit/models.py",
+          "src/italian_payroll_engine/leave/accrual/models.py",
+          "src/italian_payroll_engine/leave/accrual/rules.py",
+          "src/italian_payroll_engine/leave/accrual/services.py",
+          "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json",
+          "src/italian_payroll_engine/knowledge/census/bancari-abi.json",
+          "tests/knowledge/italian_payroll_engine/leave/test_abi_complementary_weekly_text.py",
+          "src/italian_payroll_engine/knowledge/manifest.json",
+          "src/italian_payroll_engine/compensation/presence/models.py",
+          "src/italian_payroll_engine/compensation/presence/rules.py",
+          "src/italian_payroll_engine/compensation/presence/inputs.py",
+          "src/italian_payroll_engine/compensation/presence/issues.py",
+          "src/italian_payroll_engine/period/facts/inputs.py",
+          "src/italian_payroll_engine/period/requests.py",
+          "src/italian_payroll_engine/period/inputs.py",
+          "src/italian_payroll_engine/period/request/validators.py",
+          "src/italian_payroll_engine/period/context/request/services.py",
+          "src/italian_payroll_engine/default/request/period_facts.py",
+          "src/italian_payroll_engine/decision/fact/models.py",
+          "tests/integration/italian_payroll_engine/default/builders.py",
+          "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_duty_text.py",
+          "src/italian_payroll_engine/compensation/element/services.py",
+          "src/italian_payroll_engine/compensation/individual/rules.py",
+          "src/italian_payroll_engine/compensation/individual/inputs.py",
+          "src/italian_payroll_engine/compensation/individual/step/rules.py",
+          "src/italian_payroll_engine/leave/accrual/absence/weekly/rules.py",
+          "src/italian_payroll_engine/seniority/clock/services.py",
+          "src/italian_payroll_engine/seniority/maturation/rules.py",
+          "src/italian_payroll_engine/seniority/freeze/rules.py",
+          "src/italian_payroll_engine/seniority/models.py",
+          "src/italian_payroll_engine/seniority/promotion/policies.py",
+          "src/italian_payroll_engine/seniority/promotion/services.py",
+          "src/italian_payroll_engine/seniority/services.py",
+          "src/italian_payroll_engine/seniority/earned/models.py",
+          "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-28-gpt-6-sol-promotion-guarantee",
+          "2026-12-28-gpt-6-sol-complementary-weekly-credit",
+          "2026-12-28-gpt-6-sol-cash-duty-floor"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Corrected after the first round: the steps after a nomination to the third or fourth level of quadri followed the clock of the hire when an award was stated; one step reduced both the personal amount and the guarantee; a month wholly suspended with wage support was credited as worked.",
+          "Corrected after the second: a step was paid a month late to workers not hired on the first of the month; several personal amounts absorbed the same step; four citations pointed at the wrong page or document.",
+          "Corrected after the third: a former apprentice with a stated award and an award dated in the month of the step gained a second step; a service that starts on the last days of a month got its step a month late.",
+          "Left open and declared: the steps restart from zero on a nomination to the third level, where art. 107 cc. 2 and 4 could be read otherwise; the minimum of two fifths of the cash allowance also for full-time staff; the guarantee restated by the employer on a passage to the fourth level; the half month before a nomination made in the middle of a month, which can hold a step not yet matured (about 13.50 euro once).",
+          "The last round still disagrees when the caller counts months before the anniversary day, or dates an award and the amounts tied to it differently. The advice to state the start date was written after it and not read again."
         ]
       }
     ]
