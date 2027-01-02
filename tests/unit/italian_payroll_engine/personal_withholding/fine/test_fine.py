@@ -20,7 +20,6 @@ import pytest
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import (
-    CalculationDecision,
     CalculationStatus,
     IssueCause,
 )
@@ -28,12 +27,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import DisciplinaryFineEvent
 from italian_payroll_engine.personal_withholding.fine.handlers import (
     CAP_HOURS,
-    FINE_WITHHELD,
     _handle_disciplinary_fine,
-)
-from italian_payroll_engine.personal_withholding.fine.services import (
-    fine_due,
-    withhold_fine,
 )
 from italian_payroll_engine.personal_withholding.net.services import withhold_in_turn
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
@@ -114,47 +108,6 @@ def test_a_fine_needs_a_date() -> None:
     with pytest.raises(InvalidInputError) as raised:
         DisciplinaryFineEvent(cast("date", "2026-01-15"), Decimal(5))
     assert raised.value.field == "DisciplinaryFineEvent.event_date"
-
-
-def _decision(
-    capability: str, reason: str, amount: Decimal | None
-) -> CalculationDecision:
-    return CalculationDecision(
-        capability=capability,
-        status=CalculationStatus.FINAL,
-        reason_code=reason,
-        rule="r",
-        rule_version="v",
-        amount=amount,
-    )
-
-
-def test_fine_due_sums_the_fine_decisions_only() -> None:
-    """Other capabilities, other reasons and no amount count nothing."""
-    decisions = (
-        _decision(_FEATURE, FINE_WITHHELD, Decimal("12.30")),
-        _decision(_FEATURE, FINE_WITHHELD, Decimal("7.70")),
-        _decision(_FEATURE, FINE_WITHHELD, None),
-        _decision(_FEATURE, "other", Decimal(5)),
-        _decision("board_price", FINE_WITHHELD, Decimal(9)),
-    )
-
-    assert fine_due(decisions) == Decimal(20)
-    assert fine_due(()) == Decimal(0)
-
-
-def test_no_net_left_withholds_nothing_and_reports_all() -> None:
-    """A run with no net pay: no line, the whole fine reported."""
-    ctx = cast("RunContext", SimpleNamespace())
-    items, entries, issues = withhold_fine(ctx, (), Decimal("12.40"))
-
-    assert (items, entries) == ((), ())
-    (issue,) = issues
-    assert issue.code == "disciplinary_fine_residual"
-    assert issue.capability == _FEATURE
-    assert issue.message == (
-        "the net pay does not cover 12.40 of the fine: recover it outside the payroll"
-    )
 
 
 def test_each_withholding_sees_the_entries_of_the_earlier_ones() -> None:

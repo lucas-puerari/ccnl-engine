@@ -25,7 +25,13 @@ if TYPE_CHECKING:
 
 
 @pytest.mark.parametrize(
-    ("pay", "left"), [(None, None), (Decimal(1782), True), (Decimal(1780), False)]
+    ("pay", "left"),
+    [
+        (None, None),
+        (Decimal(1782), True),
+        (Decimal(1781), False),  # A single euro is rounding, not pay left.
+        (Decimal(1780), False),
+    ],
 )
 def test_month_check_distinguishes_cash_from_no_room(
     pay: Decimal | None, left: bool | None, monkeypatch: pytest.MonkeyPatch

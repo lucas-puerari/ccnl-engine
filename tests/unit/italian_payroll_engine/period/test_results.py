@@ -12,6 +12,7 @@ from italian_payroll_engine.balance.cash.account.models import (
     TaxYtd,
 )
 from italian_payroll_engine.balance.cash.models import TaxCashState
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.calendar.models import WorkCalendar
 from italian_payroll_engine.capability.results import CapabilityReport
@@ -19,6 +20,8 @@ from italian_payroll_engine.contribution.results import ContributionBreakdown
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.irpef.results import TaxComputation
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
 from italian_payroll_engine.pay_item.facade import (
     BaseSalaryEarning,
@@ -270,6 +273,22 @@ class TestPeriodCalculationResult:
         )
         result = _make_result(closing_state=cs)
         assert result.closing_state is cs
+
+    def test_leave_balances_are_the_closing_balances_by_vintage(self) -> None:
+        """Unused earlier leave is reported separately from this year's accrual."""
+        carried = LeaveBalance(LeaveBucket.FERIE, 2025, Decimal(24), Decimal(12))
+        current = LeaveBalance(LeaveBucket.FERIE, 2026, Decimal(36), Decimal(0))
+        state = PeriodState(
+            accrual=EmploymentAccrualState(
+                leave=LeaveAccount(balances=(carried, current)),
+            )
+        )
+        balances = _make_result(closing_state=state).leave_balances
+        assert balances == (carried, current)
+        assert tuple(balance.residual for balance in balances) == (
+            Decimal(1),
+            Decimal(3),
+        )
 
     def test_pay_items_and_ledger_stored(self) -> None:
         """pay_items and ledger_entries tuples are stored by identity."""

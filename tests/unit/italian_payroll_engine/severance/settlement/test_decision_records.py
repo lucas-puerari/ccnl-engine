@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
@@ -21,6 +22,7 @@ from italian_payroll_engine.severance.settlement.decision.services import (
 from italian_payroll_engine.severance.settlement.gap.models import _FUND_UNKNOWN
 from italian_payroll_engine.severance.settlement.services import TfrSettlement
 from italian_payroll_engine.types import present
+from tests.unit.italian_payroll_engine.severance.builders import settlement_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -58,8 +60,10 @@ def test_tax_decision_version_uses_the_run_year_only_without_a_ruleset(
     mode: str,
 ) -> None:
     """The €253 tax record uses version metadata or the fiscal year fallback."""
-    year = load_year_rules(2026, TaxSector.INDUSTRIA, 20)
+    ctx = settlement_context()
+    year = ctx.contract.year_rules
     rules = present(year.tfr_settlement)
+    source = present(present(rules.reference_income.provenance).location)
     identity = present(rules.ruleset).model_copy(
         update={
             "id": "tax/settlement-example",
@@ -72,7 +76,7 @@ def test_tax_decision_version_uses_the_run_year_only_without_a_ruleset(
     year = year.model_copy(
         update={"tfr_settlement": rules if mode != "absent" else None}
     )
-    ctx = cast("RunContext", SimpleNamespace(contract=SimpleNamespace(year_rules=year)))
+    ctx = replace(ctx, contract=replace(ctx.contract, year_rules=year))
 
     result = _tax_decision(ctx, TfrSettlement(Decimal(1100), None, tax=Decimal(253)))
 
@@ -86,6 +90,35 @@ def test_tax_decision_version_uses_the_run_year_only_without_a_ruleset(
         Decimal(253),
     )
     assert _ruleset_name(ctx) == expected[0].removesuffix(":reference_income")
+    assert result.source == (None if mode == "absent" else source)
+
+
+@pytest.mark.parametrize(
+    ("caller_rate", "reason", "tax"),
+    [
+        (None, "average_rate", Decimal(23)),
+        (Decimal("0.20"), "caller_rate", Decimal(20)),
+        (Decimal(0), "caller_rate", Decimal(0)),
+    ],
+    ids=["computed", "explicit", "explicit_zero"],
+)
+def test_final_tax_decision_distinguishes_average_rate_from_caller_rate(
+    caller_rate: Decimal | None, reason: str, tax: Decimal
+) -> None:
+    """On EUR 100 taxable, retain the supplied tax and how its rate was chosen."""
+    inputs: dict[str, Decimal | str] = {"taxable": Decimal(100)}
+    settlement = TfrSettlement(
+        Decimal(100), None, tax=tax, caller_rate=caller_rate, inputs=inputs
+    )
+
+    decision = _tax_decision(settlement_context(), settlement)
+
+    assert (decision.status, decision.reason_code, decision.amount) == (
+        CalculationStatus.FINAL,
+        reason,
+        tax,
+    )
+    assert decision.inputs == inputs
 
 
 def test_a_missing_opening_fund_is_an_incomplete_settlement_fact() -> None:

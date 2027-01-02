@@ -42,3 +42,33 @@ def test_an_unstated_overlap_is_a_missing_fact() -> None:
 
     assert raised.value.as_of == date(2026, 3, 10)
     assert raised.value.feature == "travel_allowance"
+
+
+@pytest.mark.parametrize(
+    ("hours", "overlap", "amount"),
+    [
+        pytest.param("10", True, "1.86", id="short-trip-with-overlap"),
+        pytest.param("10", False, "0", id="short-trip-without-overlap"),
+        pytest.param("17.99", False, "0", id="just-below-threshold"),
+        pytest.param("18", False, "1.86", id="at-threshold-without-overlap"),
+    ],
+)
+def test_the_stated_overlap_decides_a_day_of_few_hours(
+    *, hours: str, overlap: bool, amount: str
+) -> None:
+    """Logistica art. 16: two days at 0.93 each if overlapping or at least 18 hours."""
+    rules = CcnlTravelAllowance(
+        bands=(TravelAllowanceBand(hours_from=Decimal(6), italy=_series("20")),),
+        night_allowance=_series("0.93"),
+        night_on_overlap=True,
+    )
+    event = TravelAllowanceEvent(
+        event_date=date(2026, 3, 10),
+        days=2,
+        outside_municipality=True,
+        meals_lodging="none",
+        hours_away=Decimal(hours),
+        night_overlap=overlap,
+    )
+
+    assert night_amount(event, rules, "ccnl-of-the-test") == Decimal(amount)

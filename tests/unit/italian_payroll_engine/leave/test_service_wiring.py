@@ -16,17 +16,21 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.leave import services
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.deadline.models import PermitDeadline
 from italian_payroll_engine.leave.handlers import LeaveTerms
+from italian_payroll_engine.leave.models import LeaveRules
+from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
 from italian_payroll_engine.leave.run.models import RunLeave
 from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.models import RunKind
-from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.types import present
-from tests.unit.italian_payroll_engine.leave.settlement.test_services import _terms
+from tests.integration.italian_payroll_engine.period.builders import period_request
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -103,92 +107,180 @@ def test_regular_leave_keeps_all_notices_and_accrual_inputs(
     assert run.issues == notices
 
 
-@pytest.mark.parametrize("role", [None, "bank_cashout_long_absence"])
+@pytest.mark.parametrize(
+    ("eligible", "twelfths", "known", "amount"),
+    [
+        (False, 24, True, None),
+        (True, 0, True, None),
+        (True, 1, True, "1.39"),
+        (True, 24, True, "33.46"),
+        (True, 24, False, None),
+    ],
+    ids=["no-role", "fully-rested", "one-twelfth", "two-hours", "unknown-history"],
+)
 def test_role_cashout_updates_the_account_when_no_ordinary_bank_payout_is_due(
-    role: str | None, monkeypatch: pytest.MonkeyPatch
+    *, eligible: bool, twelfths: int, known: bool, amount: str | None
 ) -> None:
-    """Two banked hours at €1,600/160 = €20; other leave stays on account."""
-    bank = present(_RULES.banked_overtime)
-    assert bank.cashout_role == "bank_cashout_long_absence"
-    bank_balance = LeaveBalance(bank.bucket, 2026, _D(24), _D(0))
-    ferie = LeaveBalance(LeaveBucket.FERIE, 2026, _D(36), _D(0))
-    opening = LeaveAccount().with_balances(bank_balance, ferie)
-    terms = LeaveTerms(_RULES, "rule", "version")
-    ctx = cast(
-        "RunContext",
-        SimpleNamespace(
-            closes_employment=False,
-            request=SimpleNamespace(
-                roles=None if role is None else frozenset({role}),
-                employer=SimpleNamespace(flexibility_programme_month=None),
-            ),
-        ),
+    """ABI pays positive hours at €2,742.34 / 204.92 plus their 25% premium."""
+    request = replace(
+        period_request(month=3, ccnl="bancari-abi", level="3A1"),
+        roles=frozenset({"bank_cashout_long_absence"}) if eligible else frozenset(),
     )
-    monkeypatch.setattr(services, "_taken", lambda *_: (opening, None))
-    deadline = Mock(return_value=None)
-    monkeypatch.setattr(services, "_deadline_payout", deadline)
-    monkeypatch.setattr(services, "_bank_payout", lambda *_: None)
-    pay = replace(_terms(_RULES, _D(160)), monthly_pay=_D(1600))
-    monkeypatch.setattr(services, "_settlement_terms", lambda *_: pay)
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    bank_balance = LeaveBalance(
+        LeaveBucket.BANCA_ORE,
+        2026,
+        _D(24),
+        _D(24 - twelfths),
+        premium_twelfths=_D(twelfths) / 4,
+    )
+    ferie = LeaveBalance(LeaveBucket.FERIE, 2026, _D(36), _D(0))
+    opening = LeaveAccount(known=known).with_balances(bank_balance, ferie)
+    terms = services.leave_terms(ctx)
 
-    change = Mock()
-    result = services._paid(ctx, opening, terms, _D(0), change)
+    result = services._paid(ctx, opening, terms, _D(0), lambda _: _D(0))
 
-    deadline.assert_called_once_with(ctx, opening, terms, change)
-    if role is None:
+    if not eligible or not twelfths:
         assert result.bank is None
         assert result.account == opening
+    elif not known:
+        settlement = present(result.bank)
+        assert settlement.items == ()
+        assert settlement.decision.reason_code == "leave_history_unknown"
+        assert result.account == opening
     else:
-        assert result.bank is not None
-        (item,) = result.bank.items
-        assert (item.quantity, item.amount) == (_D(2), _D(20))
+        (item,) = present(result.bank).items
+        assert (item.quantity, item.amount) == (_D(twelfths) / 12, _D(present(amount)))
         assert result.account == opening.with_balances(
             replace(bank_balance, settled=True)
         )
 
 
-@pytest.mark.parametrize(("year_end_pay", "amount"), [(False, 50), (True, 55)])
+@pytest.mark.parametrize(
+    ("carry_years", "year_end_pay", "known", "amount"),
+    [
+        (1, False, True, "57.94"),
+        (1, True, True, "62.94"),
+        (0, True, True, "57.94"),
+        (1, True, False, None),
+    ],
+    ids=["current-rate", "prior-december-rate", "same-year", "unknown-history"],
+)
 def test_deadline_payout_valuates_old_pay_only_if_the_clause_requires_it(
-    year_end_pay: bool, amount: int, monkeypatch: pytest.MonkeyPatch
+    carry_years: int, *, year_end_pay: bool, known: bool, amount: str | None
 ) -> None:
-    """Five carried hours use €1,600/160 or December's €1,760/160."""
+    """Five hours use €1,946.84 / 168, plus €1/h only for prior-year pay."""
+    request = period_request(month=6, ccnl="logistica-trasporto-confetra", level="3")
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    terms = services.leave_terms(ctx)
     bucket = LeaveBucket.ROL
     deadline = PermitDeadline(
-        carry_until_month=6,
+        carry_until_month=4,
         carry_fixed=True,
-        buckets=(bucket,),
-        permits_hourly=True,
-        year_end_pay=year_end_pay,
-    )
-    rules = _RULES.model_copy(
-        update={
-            "permit_deadline": deadline,
-            "termination": LeaveTermination(permits_hourly=True),
-        }
-    )
-    pay = replace(_terms(rules, _D(160)), monthly_pay=_D(1600))
-    monkeypatch.setattr(services, "_settlement_terms", lambda *_: pay)
-    ctx = cast(
-        "RunContext",
-        SimpleNamespace(
-            run_kind=RunKind.REGULAR,
-            request=SimpleNamespace(
-                period_id=PeriodId(2026, 6), employer=SimpleNamespace()
-            ),
+        buckets=(LeaveBucket.EX_FESTIVITA,),
+        apart=PermitDeadline(
+            carry_until_month=6,
+            carry_years=carry_years,
+            carry_fixed=True,
+            buckets=(bucket,),
+            permits_hourly=True,
+            year_end_pay=year_end_pay,
         ),
     )
-    change = Mock(return_value=_D(160))
-    opening = LeaveAccount((LeaveBalance(bucket, 2025, _D(60), _D(0)),))
+    rules = present(terms.rules).model_copy(
+        update={"permit_deadline": deadline, "termination": None}
+    )
+    year = 2026 - carry_years
+    due = LeaveBalance(bucket, year, _D(60), _D(0))
+    opening = LeaveAccount(known=known).with_balances(
+        due,
+        LeaveBalance(bucket, year - 1, _D(12), _D(0)),
+        LeaveBalance(LeaveBucket.EX_FESTIVITA, year, _D(24), _D(0)),
+    )
 
-    result = services._deadline_payout(ctx, opening, pay.leave, change)
+    result = services._paid(
+        ctx,
+        opening,
+        replace(terms, rules=rules),
+        _D(0),
+        lambda accrual_year: _D(168) if accrual_year == 2025 else _D(336),
+    )
 
-    assert result is not None
-    (item,) = result.items
-    assert (item.quantity, item.amount) == (_D(5), _D(amount))
-    if year_end_pay:
-        change.assert_called_once_with(2025)
+    settlement = present(result.settlement)
+    assert (
+        settlement.decision.rule
+        == f"{terms.ruleset}:work_rules.leave_rules.permit_deadline"
+    )
+    if amount is None:
+        assert settlement.items == ()
+        assert settlement.decision.reason_code == "leave_history_unknown"
+        assert result.account == opening
     else:
-        change.assert_not_called()
+        (item,) = settlement.items
+        assert (item.quantity, item.amount) == (_D(5), _D(amount))
+        assert result.account == opening.with_balances(replace(due, settled=True))
+    assert settlement.account == result.account
+
+
+@pytest.mark.parametrize(
+    ("month", "pending"),
+    [(5, False), (6, True), (12, True)],
+    ids=["ordinary-month", "carry-deadline", "year-end"],
+)
+def test_unknown_carryover_is_provisional_only_at_a_possible_deadline(
+    month: int, *, pending: bool
+) -> None:
+    """Without an employer choice the possible deadline pays nothing."""
+    request = period_request(month=month, ccnl="commercio-confcommercio", level="4")
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    terms = services.leave_terms(ctx)
+    deadline = present(present(terms.rules).permit_deadline)
+    opening = LeaveAccount((LeaveBalance(LeaveBucket.ROL, 2025, _D(24), _D(0)),))
+
+    result = services._deadline_payout(ctx, opening, terms, lambda _: _D(0))
+
+    if not pending:
+        assert result is None
+    else:
+        assert result is not None
+        assert result.account == opening
+        assert result.items == ()
+        assert result.decision.status is CalculationStatus.PROVISIONAL
+        assert result.decision.reason_code == "permit_carryover_unknown"
+        assert result.decision.source == present(deadline.provenance).location
+        assert [issue.code for issue in result.issues] == ["permit_carryover_unknown"]
+
+
+def test_deadline_values_a_day_permit_at_its_accrual_hours() -> None:
+    """A full-time day carried into half time still pays €1,946.84 / 22."""
+    request = replace(
+        period_request(
+            month=11, ccnl="logistica-trasporto-confetra", level="3", weekly_hours=20
+        ),
+        full_time_weekly_hours=WeeklyHours(_D(40)),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    terms = services.leave_terms(ctx)
+    bucket = LeaveBucket.GIORNATE_PERMESSO
+    rules = LeaveRules(
+        default_annual_days=_D(22),
+        permits=(PermitRules(bucket=bucket, annual_hours=(PermitHours(hours=_D(4)),)),),
+        termination=LeaveTermination(ferie_divisor=_D(22), permits_hourly=False),
+        period_hours=terms.period_hours,
+        permit_deadline=PermitDeadline(
+            carry_until_month=11, carry_fixed=True, buckets=(bucket,)
+        ),
+    )
+    opening = LeaveAccount((
+        LeaveBalance(bucket, 2025, _D(12), _D(0), hours_lots=((_D(12), _D(1)),)),
+    ))
+
+    result = services._deadline_payout(
+        ctx, opening, replace(terms, rules=rules), lambda _: _D(0)
+    )
+
+    (item,) = present(result).items
+    assert (item.quantity, item.amount) == (_D(1), _D("88.49"))
 
 
 def test_leave_rules_apply_the_divisor_of_the_held_role() -> None:

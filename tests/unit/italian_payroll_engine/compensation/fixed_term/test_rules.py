@@ -15,10 +15,13 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.fixed_term.rules import (
     overtime_hours,
     with_fixed_term_pay,
+    with_fixed_term_tfr,
 )
 from italian_payroll_engine.compensation.fixed_term.tfr.rules import overtime_tfr
 from italian_payroll_engine.errors import InvalidInputError
@@ -29,6 +32,7 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.sector.loaders import load_year_rules
 from italian_payroll_engine.working_time.tfr.models import SupplementTfr
 
 _CCNL_ID = "operai-agricoli-florovivaisti"
@@ -193,4 +197,42 @@ def test_no_clause_lets_an_employer_pay_as_a_permanent(ccnl_id: str) -> None:
     assert str(error).startswith(
         "FixedTerm.paid_as_permanent must be false: no clause of the CCNL lets the "
         "employer choose it; got True"
+    )
+
+
+@pytest.mark.parametrize(
+    ("rate", "keeps_ivs"), [("0.099", True), ("0.10", True), ("0.101", False)]
+)
+def test_only_a_rate_above_the_ordinary_quota_drops_ivs(
+    rate: str, *, keeps_ivs: bool
+) -> None:
+    """The quota divisor is the reciprocal; the 0.5% stays through equality.
+
+    Use a controlled ordinary divisor of ten so equality is exact in decimal.
+    """
+    day = date(2026, 1, 1)
+    ordinary = load_year_rules(2026, TaxSector.INDUSTRIA, 20)
+    standard = ordinary.tfr.model_copy(update={"accrual_divisor": Decimal(10)})
+    rules = ordinary.model_copy(update={"tfr": standard})
+    assert standard.additional_ivs is not None
+    ccnl = load_ccnl(_CCNL_ID)
+    clause = ccnl.parameters.fixed_term_pay
+    assert clause is not None
+    rates = TimeSeries(
+        periods=(ValidityPeriod(valid_from=day, valid_until=None, value=Decimal(rate)),)
+    )
+    parameters = ccnl.parameters.model_copy(
+        update={"fixed_term_pay": clause.model_copy(update={"tfr_rate": rates})}
+    )
+    agreement = ccnl.model_copy(update={"parameters": parameters})
+
+    result = with_fixed_term_tfr(
+        rules, agreement, WorkerCategory.OPERAIO, FixedTerm(), day
+    )
+
+    assert result.tfr.accrual_divisor == Decimal(1) / Decimal(rate)
+    assert result.tfr.additional_ivs == (standard.additional_ivs if keeps_ivs else None)
+    assert (
+        with_fixed_term_tfr(rules, agreement, WorkerCategory.OPERAIO, Permanent(), day)
+        is rules
     )

@@ -107,3 +107,21 @@ def test_allocate_pays_carried_surtax_then_the_matching_advance() -> None:
     )
     assert run.advance_withheld(_D(50), 2026) == _D(25)
     assert run.advance_withheld(_D(50), 2027).is_zero()
+
+
+def test_an_extra_month_run_posts_no_installment_and_keeps_the_debt() -> None:
+    """The €110 regional balance of 2025 waits for the next regular run."""
+    obligation = SurtaxObligation.open(_REGIONAL, 2025, "IT-34", _D(110))
+    inp = cast(
+        "_AmountsInput",
+        SimpleNamespace(
+            rules=SimpleNamespace(year=2026),
+            surtax_obligations=(obligation,),
+            conguaglio=False,
+            installment_run=InstallmentRun(),
+            run_month=6,
+            regular_run=False,
+        ),
+    )
+
+    assert rules._installments(inp) == ([], [obligation], [])

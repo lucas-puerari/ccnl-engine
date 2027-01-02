@@ -104,3 +104,13 @@ def test_the_excess_over_the_ceiling_is_recovered() -> None:
         Decimal(200),
         Decimal("256.80"),
     ]
+
+
+@pytest.mark.parametrize("base", [Decimal(1199), Decimal(1200)])
+def test_pay_within_the_ceiling_of_its_days_keeps_the_rates(base: Decimal) -> None:
+    """10 days at 120 are 1,200: nothing is above them at the limit either."""
+    inp = SimpleNamespace(rules=SimpleNamespace(inps=_INPS), fpls_days=Decimal(10))
+
+    cut = with_minor_ceiling(cast("_AmountsInput", inp), _BREAKDOWN, base)
+
+    assert cut is _BREAKDOWN

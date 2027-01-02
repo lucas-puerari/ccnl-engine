@@ -7,7 +7,12 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.sickness.indemnity.models import (
+    FixedTermSickLimit,
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
@@ -135,6 +140,22 @@ class TestSickPayRegimes:
             Decimal("0.80"),
         )
         assert (regime.carenza_days, regime.annual_max_days) == (3, 180)
+
+    def test_regime_replaces_provenance_contributions_and_fixed_term(self) -> None:
+        """The selected regime supplies its own metadata and fixed-term limit."""
+        provenance = RuleProvenance(status=ProvenanceStatus.MISSING)
+        fixed_term = FixedTermSickLimit(short_work_days=30)
+        selected = SickPayRegime(
+            id="selected",
+            bands=_GENERAL,
+            provenance=provenance,
+            min_daily_contributions=40,
+            fixed_term=fixed_term,
+        )
+        result = _rates(_GENERAL, regimes=(selected,)).for_regime("selected")
+        assert result.bands_provenance == provenance
+        assert result.min_daily_contributions == 40
+        assert result.fixed_term == fixed_term
 
     def test_no_regime_keeps_the_general_bands(self) -> None:
         """A CCNL that names no regime reads the table as it is."""

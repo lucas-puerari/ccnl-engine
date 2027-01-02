@@ -208,21 +208,6 @@ def test_the_listed_pay() -> None:
     assert base(thirteenth, 3, twelve) == Decimal(1280)
 
 
-def test_monthly_pay_includes_supplements_paid_by_the_hour(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """€1,200 + €50 + €40 + €25 of hourly supplements gives €1,315."""
-    monkeypatch.setattr(
-        rules, "run_percentages", lambda _: (SimpleNamespace(amount=Decimal(25)),)
-    )
-    fund = _fund("logistica-trasporto-confetra", "fasc").model_copy(
-        update={"rate_base": "monthly_pay"}
-    )
-    assert fund_rate_base(
-        _whole_month(RunKind.REGULAR, 0), fund, ratei=False
-    ) == Decimal(1315)
-
-
 def test_an_unstated_choice_keeps_a_default_opt_in_fund() -> None:
     """On the first choice day, this fund retains workers by default."""
     fund = _fund("alimentari-federalimentare", "fasa").model_copy(

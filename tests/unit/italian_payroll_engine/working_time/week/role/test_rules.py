@@ -129,6 +129,16 @@ def test_the_bands_of_the_others_stay(hours: str, subsector: str | None) -> None
     assert _starts(hours, subsector) == _starts(hours, "chimica")
 
 
+@pytest.mark.census("tessile-smi")
+def test_housed_custodian_has_the_longer_role_week() -> None:
+    """The textile divisor follows the custodian's 48-hour week over 40."""
+    ccnl = load_ccnl("tessile-smi")
+
+    after = with_role_week(ccnl, _48, {"discontinuous_with_lodging"})
+
+    assert after.parameters.hourly_divisor.value_at(_DAY) == Decimal("207.6")
+
+
 def test_a_ccnl_without_the_clause_has_no_role_week() -> None:
     """The Federmeccanica has supplements and no such week."""
     assert role_week_of(load_ccnl("metalmeccanico-federmeccanica")) is None

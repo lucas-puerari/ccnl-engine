@@ -158,6 +158,17 @@ def test_the_quota_counts_saturday_of_the_six_day_week() -> None:
     ]
 
 
+def test_hourly_absence_keeps_every_date_for_its_wage_schedule() -> None:
+    """An hours-only absence can cross a weekend, unlike a stated daily quota."""
+    terms = _terms(DailyDivisorMethod.BY_22)
+    event = AbsenceEvent(date(2026, 7, 3), Decimal(8), end_date=date(2026, 7, 5))
+    assert quota_days(event, terms) == (
+        date(2026, 7, 3),
+        date(2026, 7, 4),
+        date(2026, 7, 5),
+    )
+
+
 def test_an_absence_of_hours_holds_no_whole_day() -> None:
     """Hours alone leave the day worked; days stated, or no pay due, do not."""
     days = (date(2026, 7, 6), date(2026, 7, 7))

@@ -48,6 +48,28 @@ def test_the_hire_date_picks_the_table(hired_on: date | None, salary: str) -> No
     assert _d100(hired_on) == Decimal(salary)
 
 
+@pytest.mark.parametrize(
+    ("hire", "ordinary", "quadro"),
+    [
+        (date(1997, 12, 30), 12, 9),
+        (date(1997, 12, 31), 12, 9),
+        (date(1998, 1, 1), 8, 7),
+    ],
+)
+def test_bcc_grandfathers_the_increment_maxima_at_year_end_1997(
+    hire: date, ordinary: int, quadro: int
+) -> None:
+    """The in-service cohort retains 12 increments, or 9 for QD3 and QD4."""
+    ccnl = load_ccnl("bcc-credito-cooperativo")
+
+    found = with_hire_cohort(ccnl, EmploymentPeriod(hire), None, _PERIOD)
+
+    increments = found.parameters.seniority_increments
+    assert increments.maximum_count == ordinary
+    assert increments.maximum_count_by_level == {"QD3": quadro, "QD4": quadro}
+    assert ccnl.parameters.seniority_increments.maximum_count == 8
+
+
 def test_a_ccnl_without_cohorts_is_unchanged() -> None:
     """Commercio has one table."""
     ccnl = load_ccnl("commercio-confcommercio")

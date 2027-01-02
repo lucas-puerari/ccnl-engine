@@ -9,7 +9,6 @@ genitore fruisce di riposi giornalieri per allattamento".
 
 from __future__ import annotations
 
-from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -17,9 +16,6 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from italian_payroll_engine.absence.insured.parental.hourly.cumulation import (
-    validators,
-)
 from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
     _day_hours,
     _hourly_conditions,
@@ -27,17 +23,11 @@ from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
 from italian_payroll_engine.absence.insured.parental.hourly.models import (
     ParentalHourlyClause,
 )
-from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import (
-    LeaveHours,
-    NursingRestEvent,
-)
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
 from tests.integration.italian_payroll_engine.absence.insured.parental.hourly.test_handlers import (  # noqa: E501
-    _BORN,
     _leave,
 )
 
@@ -46,54 +36,6 @@ if TYPE_CHECKING:
 
 _RECORD = RuleProvenance(status=ProvenanceStatus.MISSING)
 _CRITERION_NOTICE = "parental_hourly_general_criterion"
-
-
-@pytest.mark.parametrize(
-    ("agreement", "from_day", "rest_days", "rejected"),
-    [
-        (False, 3, (2, 3), 2),
-        (False, 3, (3,), None),
-        (False, 4, (2, 3), 2),
-        (False, 4, (4,), None),
-        (None, 4, (2,), None),
-        (True, 4, (2,), None),
-        (False, None, (2,), None),
-    ],
-)
-def test_only_overlap_under_the_general_criterion_is_rejected(
-    agreement: bool | None,
-    from_day: int | None,
-    rest_days: tuple[int, ...],
-    rejected: int | None,
-) -> None:
-    """The effective date lifts the restriction only for its own and later days."""
-    clause = (
-        None
-        if from_day is None
-        else ParentalHourlyClause(
-            day_hours=Decimal(6),
-            effective_from=date(2026, 3, from_day),
-            provenance=_RECORD,
-        )
-    )
-    leave = replace(_leave(2, 3), local_hourly_agreement=agreement)
-    allowed = replace(leave, local_hourly_agreement=True)
-    rests = NursingRestEvent(
-        tuple(LeaveHours(date(2026, 3, day), Decimal(2)) for day in rest_days), _BORN
-    )
-    unrelated = SimpleNamespace(hours=(LeaveHours(date(2026, 3, 2), Decimal(2)),))
-    events = (allowed, unrelated, rests, leave)
-    if rejected is None:
-        validators.check_cumulation(iter(events), clause)
-    else:
-        with pytest.raises(InvalidInputError) as caught:
-            validators.check_cumulation(iter(events), clause)
-        assert (caught.value.code, caught.value.field, caught.value.feature) == (
-            "invalid_input",
-            "HourlyParentalLeaveEvent.hours",
-            "parental_leave",
-        )
-        assert date(2026, 3, rejected).isoformat() in str(caught.value)
 
 
 @pytest.mark.parametrize(

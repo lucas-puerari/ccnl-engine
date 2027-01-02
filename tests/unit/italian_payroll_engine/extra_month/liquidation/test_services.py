@@ -5,8 +5,9 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
 from unittest.mock import Mock
+
+import pytest
 
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
@@ -15,6 +16,8 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import MonthlyRateiEvent
 from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
 from italian_payroll_engine.extra_month.liquidation import services
 from italian_payroll_engine.extra_month.liquidation.services import (
@@ -31,11 +34,8 @@ from italian_payroll_engine.extra_month.reduced_pay.rules import with_reduced_pa
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, WeeklyHours
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
-from italian_payroll_engine.run.models import PayrollRun
+from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
-
-if TYPE_CHECKING:
-    import pytest
 
 _CCNL = load_ccnl("commercio-confcommercio")
 
@@ -66,9 +66,14 @@ def test_june_final_payslip_counts_only_worked_months_of_both_ratei() -> None:
     }
 
 
-def test_only_an_earlier_regular_run_of_this_year_marks_absences_unknown() -> None:
+@pytest.mark.parametrize("explicit_run", [True, False], ids=["regular", "bare"])
+def test_only_an_earlier_regular_run_of_this_year_marks_absences_unknown(
+    explicit_run: bool,
+) -> None:
     """Closing January leaves five earlier months unknown; a 2025 run does not."""
     request = _request()
+    if not explicit_run:
+        request = replace(request, run=None)
     settlements = run_settlements(request, _CCNL)
     january = PayrollRun.regular(2026, 1).identifier
     old = PayrollRun.regular(2025, 1).identifier
@@ -82,6 +87,72 @@ def test_only_an_earlier_regular_run_of_this_year_marks_absences_unknown() -> No
             replace(request, opening_state=state), _CCNL, settlements
         )
         assert tuple(issue.code for issue in issues) == expected
+
+
+def test_a_regular_run_before_termination_pays_only_its_own_ratei_by_consent() -> None:
+    """May pays one twelfth of each extra month, not the full six-month window."""
+    request = replace(
+        _request(),
+        period_id=PeriodId(year=2026, month=5),
+        payment_date=date(2026, 5, 28),
+        run=PayrollRun.regular(2026, 5),
+        events=(MonthlyRateiEvent(date(2026, 5, 15)),),
+    )
+
+    accruals = run_settlements(request, _CCNL)
+
+    assert {a.kind.value: a.accrued * a.scale for a in accruals} == {
+        "thirteenth": Decimal(1),
+        "fourteenth": Decimal(1),
+    }
+
+
+def test_termination_run_does_not_liquidate_again_after_regular_run_closes() -> None:
+    """A closed June regular run owns the settlement and its early-payment issue."""
+    closed = (
+        PayrollRun.thirteenth(2026, 3).identifier,
+        PayrollRun.regular(2026, 6).identifier,
+    )
+    request = replace(
+        _request(),
+        run=PayrollRun(run_kind=RunKind.TERMINATION, month=6, year=2026),
+        opening_state=PeriodState(
+            accrual=EmploymentAccrualState(competence_runs=closed)
+        ),
+    )
+
+    assert run_settlements(request, _CCNL) == ()
+    assert settlement_issues(request, _CCNL, ()) == ()
+
+
+@pytest.mark.parametrize(
+    ("run", "field", "feature", "message"),
+    [
+        pytest.param(
+            PayrollRun.thirteenth(2026, 12),
+            "PayrollRun.run_kind",
+            "payroll_run",
+            "liquidates",
+            id="thirteenth-in-termination-month",
+        ),
+    ],
+)
+def test_rejects_an_extra_run_for_ratei_liquidated_at_termination(
+    run: PayrollRun, field: str, feature: str, message: str
+) -> None:
+    """Commercio pays the thirteenth on 24 December, after the 20 December exit."""
+    request = replace(
+        _request(),
+        period_id=PeriodId(year=2026, month=12),
+        payment_date=date(2026, 12, 24),
+        run=run,
+        employment_period=EmploymentPeriod(date(2026, 12, 1), date(2026, 12, 20)),
+    )
+
+    with pytest.raises(InvalidInputError, match=message) as exc:
+        run_settlements(request, _CCNL)
+
+    assert (exc.value.field, exc.value.feature) == (field, feature)
 
 
 def test_termination_repricing_keeps_only_the_thirteenth_reduction(

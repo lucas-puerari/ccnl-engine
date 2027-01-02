@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.inputs import Employment, Permanent
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.fund.health.rules import with_opt_ins
@@ -84,6 +85,7 @@ def test_an_unstated_choice_posts_nothing_for_fasa() -> None:
     (issue,) = outcome.issues
     assert issue.code == "fund_opt_ins_unknown"
     assert issue.fact == "fund_opt_ins"
+    assert issue.status is CalculationStatus.INCOMPLETE
     assert "fasa" in issue.message
 
 

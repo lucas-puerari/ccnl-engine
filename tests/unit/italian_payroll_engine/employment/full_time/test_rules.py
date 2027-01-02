@@ -7,26 +7,31 @@ non conviventi"; table C gives their minimum by the hour.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
+from typing import cast
 
 import pytest
 
 from italian_payroll_engine.compensation.change.rules import MonthSegment
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.full_time.rules import (
     hours_changes,
     is_vertical,
     part_time_ratio,
+    with_contract_full_time,
 )
 from italian_payroll_engine.inputs import (
+    SharedWeeklyHours,
     WeeklyHours,
     WorkPattern,
 )
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId
 
 
 @pytest.mark.parametrize(
@@ -43,6 +48,74 @@ def test_the_part_time_ratio(
     )
 
     assert part_time_ratio(cast("PeriodCalculationRequest", request)) == ratio
+
+
+@pytest.mark.parametrize("job", [40, 54])
+def test_a_live_in_shared_job_supplies_its_own_week(job: int) -> None:
+    """Domestic art. 8(4): divide a live-in month by the shared job's stated hours."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(1)),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 31),
+        ccnl_id="lavoro-domestico-convivente",
+        level_code="B",
+        weekly_hours=SharedWeeklyHours(Decimal(20), Decimal(job)),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    found = with_contract_full_time(request, ctx.contract)
+
+    assert found.full_time_weekly_hours == WeeklyHours(Decimal(job))
+    assert found.weekly_hours == request.weekly_hours
+
+
+@pytest.mark.parametrize(
+    ("regime", "weekly", "expected"),
+    [
+        ("non-convivente", WeeklyHours(Decimal(20)), WeeklyHours(Decimal(40))),
+        ("non-convivente", WeeklyHours(Decimal(40)), WeeklyHours(Decimal(40))),
+        ("non-convivente", WeeklyHours(Decimal(41)), None),
+        (
+            "convivente-orario-ridotto",
+            SharedWeeklyHours(Decimal(15), Decimal(30)),
+            None,
+        ),
+    ],
+)
+def test_only_hourly_pay_defaults_to_the_divisor_week_within_its_limit(
+    regime: str, weekly: WeeklyHours, expected: WeeklyHours | None
+) -> None:
+    """Art. 14: accept 40 hours inclusive; flat pay needs no full-time week."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(1)),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 31),
+        ccnl_id=f"lavoro-domestico-{regime}",
+        level_code="B",
+        weekly_hours=weekly,
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+
+    found = with_contract_full_time(request, ctx.contract)
+
+    assert found.full_time_weekly_hours == expected
+
+
+def test_a_contract_without_work_rules_does_not_supply_a_divisor_week() -> None:
+    """A CCNL with no work rules cannot supply the hour divisor's week."""
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(1)),
+        period_id=PeriodId(2026, 3),
+        payment_date=date(2026, 3, 31),
+        ccnl_id="lavoro-domestico-non-convivente",
+        level_code="B",
+        weekly_hours=WeeklyHours(Decimal(20)),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    ccnl = ctx.contract.ccnl.model_copy(update={"work_rules": None})
+    contract = replace(ctx.contract, ccnl=ccnl)
+
+    assert with_contract_full_time(request, contract).full_time_weekly_hours is None
 
 
 def _week(*hours: int) -> WorkPattern:

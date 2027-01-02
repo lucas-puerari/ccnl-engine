@@ -1,10 +1,9 @@
 name: Mutation Testing
 
-# A pull request mutates the money-moving modules of [tool.mutmut]
-# source_paths it changes.  The full campaign mutates them all: the release
-# calls it on the tagged commit and publishes only when it passes, and it
-# can be started by hand at any time (workflow_dispatch).
-# mutmut kills the mutants with the tests of tests/mutation/ alone
+# A pull request mutates the modules it changes.  The full campaign mutates
+# them all: the release calls it on the tagged commit and publishes only when
+# it passes, and it can be started by hand at any time (workflow_dispatch).
+# mutmut kills the mutants with the tests of tests/unit/
 # ([tool.mutmut] pytest_add_cli_args_test_selection).
 # Every campaign records the commit, the date and the modules its score
 # covers (mutants/mutation-score.json).
@@ -16,6 +15,7 @@ on:
     branches: [main]
     paths:
       - "src/italian_payroll_engine/**"
+      - "tests/unit/**"
       - "pyproject.toml"
 
 concurrency:
@@ -31,25 +31,58 @@ env:
   COVERAGE_CORE: sysmon
 
 jobs:
+  # The unit tests cover every line and branch without the other folders.
+  # mutmut gives no mutant to a line they never run, and its score says nothing
+  # of it: this job names the line and fails.
+  mutation-lines:
+    name: Unit tests cover everything alone
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.12"  # the recorded mutation scores were measured on 3.12
+
+      - name: Install dependencies
+        run: uv sync --locked --group dev
+
+      - name: Run the unit tests alone, every line and branch
+        run: >-
+          uv run pytest tests/unit -q -n auto --cov=italian_payroll_engine
+          --cov-fail-under=100 --cov-report=term-missing:skip-covered
+          --cov-report=json:coverage.json
+
+      - name: Name the lines they never run
+        if: success() || failure()
+        run: uv run python scripts/quality/mutation/lines.py coverage.json
+
   # The whole campaign takes longer than the six hours a job may run: the
-  # mutants are dealt in turn among twenty shards, then one job puts their
+  # mutants are dealt in turn among sixty shards, then one job puts their
   # results together, refuses a mutant that did not run exactly once, and
   # scores every module.
   mutation:
-    name: Mutation campaign (shard ${{ matrix.shard }}/20)
+    name: Mutation campaign (shard ${{ matrix.shard }}/60)
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
 
@@ -66,7 +99,7 @@ jobs:
 
       - name: Run the mutants of the shard
         env:
-          SHARD: ${{ matrix.shard }}/20
+          SHARD: ${{ matrix.shard }}/60
         run: |
           GLOBS=$(uv run python scripts/quality/mutation/check.py \
             --shard "$SHARD" --print-globs)
@@ -77,7 +110,7 @@ jobs:
 
       - name: Gather the results of its modules
         env:
-          SHARD: ${{ matrix.shard }}/20
+          SHARD: ${{ matrix.shard }}/60
         run: |
           META=$(uv run python scripts/quality/mutation/check.py \
             --shard "$SHARD" --print-meta)
@@ -100,7 +133,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
 
@@ -144,7 +177,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install uv
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
 
@@ -181,7 +214,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install uv
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
 
@@ -254,7 +287,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install uv
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
 

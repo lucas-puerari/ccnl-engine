@@ -72,7 +72,7 @@ def test_parental_deduction_takes_the_matching_in_kind_share(
             "parental_leave", terms, pay, (_FIRST, end), replace(ctx, insured=terms)
         )
     insured = decided.call_args.args[3]
-    assert insured.days == (1 if equivalent else 2)
+    assert insured.days == 0  # The insurer pays no day of this leave.
     assert insured.units == Decimal(2)
     assert (result.inps_delta, result.irpef_delta, result.tfr_delta) == (
         Decimal(-cash),

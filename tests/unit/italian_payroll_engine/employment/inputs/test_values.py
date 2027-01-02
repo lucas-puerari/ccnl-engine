@@ -9,6 +9,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.hours.inputs import (
     ContributableHours,
     LevelHours,
@@ -21,6 +22,7 @@ from italian_payroll_engine.employment.fact.inputs import (
 )
 from italian_payroll_engine.employment.inputs import Employment, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.employment.rota.inputs import Rota
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.run.types import PeriodId
@@ -378,28 +380,125 @@ class TestEmploymentValidation:
         assert employment.employment_period is None
         assert employment.sector is None
 
+    def test_parses_category_and_rota(self) -> None:
+        """String facts are stored as their canonical enum members."""
+        employment = Employment(
+            ccnl_id="commercio-confcommercio",
+            level_code="4",
+            contract_type=Permanent(),
+            category="operaio",  # type: ignore[arg-type]
+            rota="5+1",  # type: ignore[arg-type]
+        )
+        assert employment.category is WorkerCategory.OPERAIO
+        assert employment.rota is Rota.FIVE_ONE
+
     @pytest.mark.parametrize(
-        "kwargs",
+        ("kwargs", "field", "feature"),
         [
-            pytest.param({"weekly_hours": 20}, id="raw-weekly-hours"),
-            pytest.param({"full_time_weekly_hours": 40}, id="raw-full-time"),
-            pytest.param({"seniority": 36}, id="raw-seniority"),
-            pytest.param({"employment_period": _START}, id="raw-period"),
-            pytest.param({"roles": {"caposquadra"}}, id="mutable-roles"),
-            pytest.param({"contribution_history": "post_1995"}, id="raw-history"),
-            pytest.param({"ccnl_id": 7}, id="non-str-slug"),
+            pytest.param(
+                {"weekly_hours": 20},
+                "Employment.weekly_hours",
+                "employment_facts",
+                id="raw-weekly-hours",
+            ),
+            pytest.param(
+                {"full_time_weekly_hours": 40},
+                "Employment.full_time_weekly_hours",
+                "employment_facts",
+                id="raw-full-time",
+            ),
+            pytest.param(
+                {"seniority": 36},
+                "Employment.seniority",
+                "employment_facts",
+                id="raw-seniority",
+            ),
+            pytest.param(
+                {"employment_period": _START},
+                "Employment.employment_period",
+                "employment_facts",
+                id="raw-period",
+            ),
+            pytest.param(
+                {"roles": {"caposquadra"}},
+                "Employment.roles",
+                "employment_facts",
+                id="mutable-roles",
+            ),
+            pytest.param(
+                {"contribution_history": "post_1995"},
+                "Employment.contribution_history",
+                "employment_facts",
+                id="raw-history",
+            ),
+            pytest.param(
+                {"ccnl_id": 7},
+                "Employment.ccnl_id",
+                "employment_facts",
+                id="non-str-slug",
+            ),
+            pytest.param(
+                {"level_code": " "},
+                "Employment.level_code",
+                "employment_facts",
+                id="blank-level",
+            ),
+            pytest.param(
+                {"level_code": 4},
+                "Employment.level_code",
+                "employment_facts",
+                id="non-string-level",
+            ),
+            pytest.param(
+                {"roles": frozenset({""})},
+                "Employment.roles['']",
+                "employment_facts",
+                id="blank-role",
+            ),
+            pytest.param(
+                {"sector": "invalid"},
+                "Employment.sector",
+                "employment_facts",
+                id="invalid-sector",
+            ),
+            pytest.param(
+                {"individual_elements": 1},
+                "Employment.individual_elements",
+                "base_salary",
+                id="invalid-elements",
+            ),
+            pytest.param(
+                {"erc_amount": Decimal(-1)},
+                "Employment.erc_amount",
+                "employment_facts",
+                id="negative-amount",
+            ),
         ],
     )
-    def test_rejects_values_of_the_wrong_type(self, kwargs: dict[str, object]) -> None:
-        """A raw value in place of its value object fails at construction."""
+    def test_rejects_values_of_the_wrong_type(
+        self, kwargs: dict[str, object], field: str, feature: str
+    ) -> None:
+        """Invalid facts identify their field and the validating feature."""
         fields: dict[str, object] = {
             "ccnl_id": "commercio-confcommercio",
             "level_code": "4",
             "contract_type": Permanent(),
             **kwargs,
         }
-        with pytest.raises(InvalidInputError, match="must be"):
+        with pytest.raises(InvalidInputError) as raised:
             Employment(**fields)  # type: ignore[arg-type]
+        assert raised.value.field == field
+        assert raised.value.feature == feature
+        if field in {
+            "Employment.weekly_hours",
+            "Employment.full_time_weekly_hours",
+            "Employment.seniority",
+            "Employment.employment_period",
+            "Employment.roles",
+            "Employment.contribution_history",
+            "Employment.ccnl_id",
+        } and kwargs != {"roles": frozenset({""})}:
+            assert "must be" in str(raised.value)
 
 
 class TestCcnlIdentifier:

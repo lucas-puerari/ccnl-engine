@@ -14,9 +14,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).parents[4]
 _DOCS_DIR = _ROOT / "docs"
-_MARKDOWN_FILES = sorted(
-    p for p in _DOCS_DIR.rglob("*.md") if "_build" not in p.relative_to(_DOCS_DIR).parts
-)
+_MARKDOWN_FILES = sorted(_DOCS_DIR.rglob("*.md"))
 _VALID_MARKER = "--8<--"
 _ANY_MARKER = re.compile(r"-{2}\s*8\s*<\s*-{2}")
 _INCLUDE = re.compile(re.escape(_VALID_MARKER) + r' "([^"]+)"')

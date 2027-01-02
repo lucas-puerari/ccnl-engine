@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from italian_payroll_engine.balance.closing.rules import held_tfr, settled
 from italian_payroll_engine.balance.termination.models import TerminationState
 from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
@@ -51,19 +53,22 @@ def test_held_tfr_adds_the_company_accrual_and_the_treasury_fund() -> None:
     assert held_tfr(entries) == Decimal("140.00")
 
 
-def test_a_fixed_term_indemnity_settles_a_notice() -> None:
-    """The indemnity of a fixed-term contract ended early pays the notice.
+@pytest.mark.parametrize(
+    ("kind", "amount"),
+    [
+        ("notice_indemnity_item", "200.00"),
+        ("fixed_term_indemnity_item", "500.00"),
+        ("ownership_change_indemnity_item", "200.00"),
+        ("resignation_indemnity_item", "300.00"),
+    ],
+)
+def test_an_indemnity_settles_only_the_notice(kind: str, amount: str) -> None:
+    """An indemnity posting marks the notice paid, not the TFR settled.
 
-    The run posted 500.00 of the fixed-term indemnity and no TFR settlement,
-    so only the notice is paid by this run.
+    So does the indemnity of a fixed-term contract ended early, or of a
+    resignation.
     """
-    entries = (
-        _entry(
-            AccountKind.CASH_EARNINGS,
-            "500.00",
-            pay_item_kind="fixed_term_indemnity_item",
-        ),
-    )
+    entries = (_entry(AccountKind.CASH_EARNINGS, amount, pay_item_kind=kind),)
 
     state = settled(TerminationState(), _RUN, entries)
 
@@ -71,17 +76,15 @@ def test_a_fixed_term_indemnity_settles_a_notice() -> None:
     assert state.tfr_settled_by is None
 
 
-def test_a_resignation_indemnity_settles_a_notice() -> None:
-    """The resignation indemnity of 300.00 pays the notice of this run."""
+def test_a_tfr_payment_settles_only_the_tfr() -> None:
+    """A TFR payment marks the settling run but does not pay the notice."""
     entries = (
         _entry(
-            AccountKind.CASH_EARNINGS,
-            "300.00",
-            pay_item_kind="resignation_indemnity_item",
+            AccountKind.CASH_EARNINGS, "500.00", pay_item_kind="tfr_settlement_item"
         ),
     )
 
     state = settled(TerminationState(), _RUN, entries)
 
-    assert state.notice_paid_by == _RUN
-    assert state.tfr_settled_by is None
+    assert state.tfr_settled_by == _RUN
+    assert state.notice_paid_by is None

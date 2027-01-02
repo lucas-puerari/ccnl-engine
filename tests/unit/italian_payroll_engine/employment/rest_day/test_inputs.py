@@ -38,8 +38,9 @@ def test_the_rest_day_reads_its_name() -> None:
 
 def test_an_unknown_day_is_rejected() -> None:
     """A value that names no day of the week."""
-    with pytest.raises(InvalidInputError, match="weekly_rest_day"):
+    with pytest.raises(InvalidInputError, match="weekly_rest_day") as caught:
         _employment(weekly_rest_day="domenica")
+    assert caught.value.feature == "employment_facts"
 
 
 @pytest.mark.parametrize(
@@ -88,15 +89,14 @@ def test_a_pattern_of_months_only_takes_any_rest_day() -> None:
     assert _employment(work_pattern=pattern, weekly_rest_day="friday").weekly_rest_day
 
 
-_MONDAY_TO_SATURDAY = WorkPattern(weekday_hours=(*(Decimal(6),) * 6, Decimal(0)))
-
-
-def test_a_rest_day_with_hours_worked_is_refused() -> None:
-    """The error gives the day and its hours."""
+@pytest.mark.parametrize("hours", [Decimal(6), Decimal("0.5"), Decimal(1)])
+def test_a_rest_day_with_hours_worked_is_refused(hours: Decimal) -> None:
+    """Any positive hours on the rest day are refused."""
+    pattern = WorkPattern(weekday_hours=(*(Decimal(6),) * 5, hours, Decimal(0)))
     assert_refused(
-        partial(check_rest_day, "saturday", _MONDAY_TO_SATURDAY),
+        partial(check_rest_day, "saturday", pattern),
         "Employment.weekly_rest_day is saturday, a day the work_pattern states "
-        "6 hours worked on",
+        f"{hours} hours worked on",
         "Employment.weekly_rest_day",
         "employment_facts",
     )

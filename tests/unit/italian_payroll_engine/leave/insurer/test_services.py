@@ -20,7 +20,7 @@ from italian_payroll_engine.event.total.handlers import _EventTotals
 from italian_payroll_engine.events import LeaveTakenEvent
 from italian_payroll_engine.extra_month.insurer.results import WithheldRatei
 from italian_payroll_engine.inputs import OpeningBalances
-from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.insurer.services import (
     WithheldFerie,
     _withholds,
@@ -119,3 +119,16 @@ def test_totals_without_a_leave_account_stay_without_one() -> None:
     """Nothing to update the account of."""
     totals = _EventTotals(*(Decimal(0),) * 7)
     assert WithheldFerie(Decimal(80)).added_to(totals).leave is None
+
+
+def test_totals_keep_the_remaining_insurer_part_in_the_leave_account() -> None:
+    """The remaining 20 replaces the opening 80 without changing days left."""
+    balances = (LeaveBalance(LeaveBucket.FERIE, 2026, Decimal(36), Decimal(12)),)
+    totals = _EventTotals(
+        *(Decimal(0),) * 7,
+        leave=LeaveAccount(balances, insurer_ferie=Decimal(80)),
+    )
+
+    updated = WithheldFerie(Decimal(20)).added_to(totals)
+
+    assert updated.leave == LeaveAccount(balances, insurer_ferie=Decimal(20))

@@ -34,7 +34,5 @@ def absorbed_hours(
     """
     if clause is None or clause.role not in (roles or ()):
         return _ZERO
-    hours = sum(
-        (e.hours or _ZERO for e in events if isinstance(e, ShiftWorkEvent)), _ZERO
-    )
+    hours = sum(e.hours or _ZERO for e in events if isinstance(e, ShiftWorkEvent))
     return clause.yearly_hours * hours / (_WEEKS * clause.weekly_hours)

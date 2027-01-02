@@ -8,6 +8,7 @@ art. 16 c. 1: 5 300.00 and 10%.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -39,6 +40,11 @@ _RULES = ComplementaryPensionRules(
 _DAY = date(2026, 3, 1)
 _ENROLMENT = PensionFundEnrolment("ALIFOND", Decimal("0.01"), tfr_to_fund=True)
 _TABACCO = load_ccnl("tabacco-apti")
+_GRAFICA = load_ccnl("grafica-editoria-aieg")
+_IGIENE = load_ccnl("igiene-ambientale-utilitalia")
+_PREVIAMBIENTE = PensionFundEnrolment(
+    "PREVIAMBIENTE", Decimal("0.013"), tfr_to_fund=True
+)
 
 
 def _terms() -> PensionFundTerms:
@@ -93,6 +99,70 @@ class TestResolveTerms:
         )
         assert terms.employer_rate == expected
 
+    @pytest.mark.parametrize(
+        ("ccnl", "fund_code", "erc_amount", "rate", "unknown"),
+        [
+            pytest.param(
+                _GRAFICA, "BYBLOS", None, Decimal("0.019"), True, id="undeclared"
+            ),
+            pytest.param(
+                _GRAFICA, "BYBLOS", Decimal(0), Decimal("0.019"), False, id="non-holder"
+            ),
+            pytest.param(
+                _GRAFICA, "BYBLOS", Decimal(10), Decimal("0.014"), False, id="holder"
+            ),
+            pytest.param(
+                _TABACCO, "ALIFOND", None, Decimal("0.015"), False, id="no-erc-rule"
+            ),
+        ],
+    )
+    def test_erc_rate_and_missing_status(
+        self,
+        ccnl: CCNL,
+        fund_code: str,
+        erc_amount: Decimal | None,
+        rate: Decimal,
+        *,
+        unknown: bool,
+    ) -> None:
+        """Byblos charges 1.4% for ERC holders and 1.9% otherwise."""
+        enrolment = PensionFundEnrolment(fund_code, Decimal("0.01"), tfr_to_fund=True)
+        terms = resolve_terms(
+            ccnl, enrolment, None, _DAY, _RULES, apprentice=False, erc_amount=erc_amount
+        )
+        assert terms.employer_rate == rate
+        assert terms.erc_unknown is unknown
+
+    @pytest.mark.parametrize(
+        ("day", "expected"),
+        [
+            (date(2026, 12, 31), Decimal("22.00")),
+            (date(2027, 1, 1), Decimal("30.50")),
+        ],
+    )
+    def test_enrolled_monthly_amount_rises_at_the_start_of_2027(
+        self, day: date, expected: Decimal
+    ) -> None:
+        """Previambiente art. 65 and the renewal: EUR 22 plus 8.50 from 2027."""
+        terms = resolve_terms(
+            _IGIENE, _PREVIAMBIENTE, None, day, _RULES, apprentice=False
+        )
+        assert terms.enrolled_monthly == expected
+
+    def test_declared_conventional_base_becomes_the_fund_base(self) -> None:
+        """Previambiente uses the conventional base declared at enrolment."""
+        enrolment = replace(_PREVIAMBIENTE, conventional_base=Decimal("2077.84"))
+        terms = resolve_terms(
+            _IGIENE, enrolment, WorkerCategory.QUADRO, _DAY, _RULES, apprentice=False
+        )
+        assert terms.conventional_base == Decimal("2077.84")
+
+    def test_partial_tfr_share_is_preserved(self) -> None:
+        """An enrolment conferring half the TFR must not confer it all."""
+        enrolment = replace(_ENROLMENT, tfr_share=Decimal("0.50"))
+        terms = resolve_terms(_TABACCO, enrolment, None, _DAY, _RULES, apprentice=False)
+        assert terms.tfr_share == Decimal("0.50")
+
     def test_ccnl_without_funds(self) -> None:
         """A CCNL with no fund rejects every enrolment."""
         bancari = load_ccnl("bancari-abi")
@@ -130,16 +200,40 @@ class TestResolveTerms:
 class TestContribute:
     """Contributions and deduction of a run of base 2000.00."""
 
-    def test_within_the_cap(self) -> None:
-        """Employer 30.00, employee 20.00, solidarity 3.00, 50.00 deducted."""
-        pension = contribute(_terms(), Decimal("2000.00"), Decimal(0))
+    @pytest.mark.parametrize(
+        ("employee_base", "employee_fixed", "expected_employee"),
+        [
+            pytest.param(None, Decimal(0), Decimal("20.00"), id="shared-base"),
+            pytest.param(
+                Decimal(1000),
+                Decimal("2.50"),
+                Decimal("12.50"),
+                id="separate-base-plus-fixed",
+            ),
+        ],
+    )
+    def test_within_the_cap(
+        self,
+        employee_base: Decimal | None,
+        employee_fixed: Decimal,
+        expected_employee: Decimal,
+    ) -> None:
+        """Deduct both shares in full while there is room under the cap."""
+        # Employer: 1.5% of 2000. Employee: 1% of their base plus any fixed amount.
+        pension = contribute(
+            _terms(),
+            Decimal("2000.00"),
+            Decimal(0),
+            employee_base=employee_base,
+            employee_fixed=employee_fixed,
+        )
         assert (pension.employer, pension.employee) == (
             Decimal("30.00"),
-            Decimal("20.00"),
+            expected_employee,
         )
         assert pension.solidarity == Decimal("3.00")
-        assert pension.deductible == Decimal("50.00")
-        assert pension.taxable_adjustment == Decimal("-20.00")
+        assert pension.deductible == Decimal("30.00") + expected_employee
+        assert pension.taxable_adjustment == -expected_employee
 
     def test_beyond_the_cap(self) -> None:
         """5 280.00 deducted: 20.00 left, the other 30.00 is taxable."""

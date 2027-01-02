@@ -38,6 +38,12 @@ def artisan(
     Returns:
         The result of the regular run of ``month``.
     """
+    fields: dict[str, Any] = {
+        "ccnl_id": CCNL_ID,
+        "level_code": level,
+        "category": category,
+        "employment_period": EmploymentPeriod(hired, ended),
+    } | worker
     return commercio_run(
         *events,
         month=month,
@@ -46,13 +52,7 @@ def artisan(
             inps_sector=TaxSector.ARTIGIANATO,
             contractual_funds=funds,
         ),
-        **{
-            "ccnl_id": CCNL_ID,
-            "level_code": level,
-            "category": category,
-            "employment_period": EmploymentPeriod(hired, ended),
-        }
-        | worker,
+        **fields,
     )
 
 

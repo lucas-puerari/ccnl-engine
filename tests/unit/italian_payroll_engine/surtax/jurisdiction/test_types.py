@@ -41,6 +41,11 @@ def test_malformed_region_code_is_invalid_input(regione: str) -> None:
         check_surtax_codes(regione, None)
 
     assert info.value.feature == "addizionale_regionale"
+    assert info.value.field == "PeriodFacts.regione"
+    assert str(info.value).startswith(
+        "regione must be an ISO 3166-2:IT region code, 'IT-' and two digits"
+    )
+    assert info.value.remediation == f"use one of: {', '.join(sorted(REGION_CODES))}"
 
 
 @pytest.mark.parametrize("comune", ["F25", "F2577", "f257", "257F", "Modena", ""])
@@ -50,6 +55,10 @@ def test_malformed_belfiore_code_is_invalid_input(comune: str) -> None:
         check_surtax_codes(None, comune)
 
     assert info.value.feature == "addizionale_comunale"
+    assert info.value.field == "PeriodFacts.comune_belfiore"
+    assert str(info.value).startswith(
+        "comune_belfiore must be a Belfiore code, one upper-case letter and three"
+    )
 
 
 def test_region_code_resolves_to_its_table_name() -> None:
@@ -67,4 +76,8 @@ def test_trentino_alto_adige_region_code_is_rejected() -> None:
     with pytest.raises(InvalidInputError, match="IT-BZ") as info:
         check_surtax_codes(TRENTINO_ALTO_ADIGE, None)
 
+    assert str(info.value).startswith(
+        "regione 'IT-32' (Trentino-Alto Adige) has no regional surtax table"
+    )
     assert info.value.feature == "addizionale_regionale"
+    assert info.value.field == "PeriodFacts.regione"

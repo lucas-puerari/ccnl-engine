@@ -8,8 +8,8 @@ tests mutmut runs, alone, and names every such line of the modules in
 
 Usage::
 
-    uv run pytest tests/mutation tests/unit --cov=italian_payroll_engine \
-        --cov-fail-under=0 --cov-report=json:coverage.json
+    uv run pytest tests/unit --cov=italian_payroll_engine \
+        --cov-fail-under=100 --cov-report=json:coverage.json
     uv run python scripts/quality/mutation/lines.py coverage.json
 
 Exit codes:

@@ -47,7 +47,10 @@ _ID = "acconciatura-estetica-confartigianato"
 
 
 def _run(*events: WorkEvent, **worker: Any) -> PeriodResult:  # noqa: ANN401
-    fields = {"level_code": "3", "category": WorkerCategory.OPERAIO} | worker
+    fields: dict[str, Any] = {
+        "level_code": "3",
+        "category": WorkerCategory.OPERAIO,
+    } | worker
     return commercio_run(*events, ccnl_id=_ID, **fields)
 
 

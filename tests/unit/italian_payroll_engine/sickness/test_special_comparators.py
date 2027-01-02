@@ -19,12 +19,6 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from italian_payroll_engine.sickness.cumulation.calendar_pay.models import (
-    CalendarFullPay,
-)
-from italian_payroll_engine.sickness.cumulation.calendar_pay.rules import (
-    calendar_pay_rate,
-)
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
@@ -37,11 +31,6 @@ from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.pay.agreed.rules import (
     normal_waiting_pay,
     waiting_global_issues,
-)
-from italian_payroll_engine.sickness.pay.reference.historical.rules import (
-    comparator_amount,
-    historical_gross,
-    historical_pay_issues,
 )
 from italian_payroll_engine.sickness.pay.segment.rules import _inpatient_basis
 
@@ -88,40 +77,6 @@ def _event(days: int, recognition: bool | None) -> SicknessEpisode:
 
 
 @pytest.mark.parametrize(
-    ("enabled", "recognition", "days", "ordinary", "expected"),
-    [
-        (False, True, 2, _HALF, _HALF),
-        (True, None, 2, _HALF, _HALF),
-        (True, False, 2, _HALF, _HALF),
-        (True, True, 2, _ONE, _ONE),
-        (True, True, 2, _HALF, _ONE),
-        (True, True, 3, _HALF, _HALF),
-    ],
-)
-def test_annual_guarantee(
-    enabled: bool,
-    recognition: bool | None,
-    days: int,
-    ordinary: Decimal,
-    expected: Decimal,
-) -> None:
-    """Do not replace an ordinary target unless the recognised annual band wins."""
-    limit = CalendarFullPay(days=2, provenance=_SOURCE) if enabled else None
-    outside = SicknessEpisode(
-        "lastyear", date(2025, 1, 1), date(2025, 1, 2), inps_recognized=True
-    )
-    denied = SicknessEpisode(
-        "denied", date(2026, 1, 1), date(2026, 1, 2), inps_recognized=False
-    )
-    assert (
-        calendar_pay_rate(
-            limit, _event(days, recognition), (outside, denied), _DAY, ordinary
-        )
-        == expected
-    )
-
-
-@pytest.mark.parametrize(
     ("clause", "admitted", "index", "holiday", "expected"),
     [
         (False, True, 4, False, _ONE),
@@ -156,35 +111,6 @@ def test_inpatient_band(
     )
     terms = cast("SicknessTerms", SimpleNamespace())
     assert _inpatient_basis((selected, terms), segment)[0].ccnl.net_basis is net
-
-
-@pytest.mark.parametrize(
-    ("rule", "amount", "noticed"),
-    [
-        (None, None, False),
-        (False, None, False),
-        (True, None, True),
-        (True, Decimal(900), False),
-    ],
-)
-def test_historical_net_comparator(
-    rule: bool | None, amount: Decimal | None, noticed: bool
-) -> None:
-    """Gross up a stated prior comparator without repricing a current-pay clause."""
-    args = {"prior_net_pay_provenance": _SOURCE} if rule else {}
-    terms = cast(
-        "SicknessTerms",
-        SimpleNamespace(
-            rules=None if rule is None else _rules(**args),
-            employee_rate=Decimal("0.10"),
-        ),
-    )
-    event = SicknessEpisode("s", _DAY, _DAY, prior_normal_net_monthly_pay=amount)
-    monthly = historical_gross(event, terms)
-    assert comparator_amount(Decimal(120), monthly, Decimal("0.1")) == (
-        100 if amount else 120
-    )
-    assert bool(historical_pay_issues(event, terms)) is noticed
 
 
 @pytest.mark.parametrize(

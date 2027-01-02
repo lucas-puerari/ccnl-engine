@@ -13,6 +13,7 @@ from italian_payroll_engine.family.inputs import (
     Dependent,
     DependentRelationship,
     FamilyComposition,
+    _month_index,
 )
 
 _SPOUSE = DependentRelationship.SPOUSE
@@ -142,6 +143,11 @@ class TestShare:
         with pytest.raises(InvalidInputError, match="not shared") as caught:
             _dep(_SPOUSE, allocation_pct=Decimal(50))
         assert caught.value.field == "Dependent.allocation_pct"
+        assert caught.value.feature == "family_deductions"
+        assert str(caught.value) == (
+            "the spouse deduction of art. 12 c. 1 lett. a TUIR is not "
+            "shared: allocation_pct must be None or 100; got 50"
+        )
 
 
 class TestDependentValidation:
@@ -157,6 +163,10 @@ class TestDependentValidation:
         with pytest.raises(InvalidInputError, match="birth_date") as caught:
             _dep(_CHILD)
         assert caught.value.field == "Dependent.birth_date"
+        assert caught.value.feature == "family_deductions"
+        assert str(caught.value) == (
+            "a child needs its birth_date: the age band is checked every month"
+        )
 
     def test_interval_ending_before_it_starts_raises(self) -> None:
         """dependent_until must not precede dependent_from."""
@@ -167,6 +177,10 @@ class TestDependentValidation:
                 dependent_until=date(2026, 5, 1),
             )
         assert caught.value.field == "Dependent.dependent_until"
+        assert caught.value.feature == "family_deductions"
+        assert str(caught.value) == (
+            "dependent_until 2026-05-01 is before dependent_from 2026-05-02"
+        )
 
     def test_one_day_interval_accepted(self) -> None:
         """An interval of one day is valid."""
@@ -185,12 +199,12 @@ class TestDependentValidation:
     def test_allocation_below_zero_raises(self) -> None:
         """allocation_pct must be >= 0."""
         with pytest.raises(InvalidInputError):
-            _dep(_CHILD, allocation_pct=Decimal(-1))
+            _dep(_CHILD, birth_date=_BORN, allocation_pct=Decimal(-1))
 
     def test_allocation_above_hundred_raises(self) -> None:
         """allocation_pct must be <= 100."""
         with pytest.raises(InvalidInputError):
-            _dep(_CHILD, allocation_pct=Decimal(101))
+            _dep(_CHILD, birth_date=_BORN, allocation_pct=Decimal(101))
 
     @pytest.mark.parametrize("name", ["cohabiting", "residency_eligibility"])
     def test_non_bool_condition_raises(self, name: str) -> None:
@@ -198,6 +212,27 @@ class TestDependentValidation:
         with pytest.raises(InvalidInputError) as caught:
             _dep(_ASCENDANT, **{name: 1})
         assert caught.value.field == f"Dependent.{name}"
+        assert caught.value.feature == "family_deductions"
+
+    @pytest.mark.parametrize(
+        ("fields", "field"),
+        [
+            ({"relationship": "invalid"}, "Dependent.relationship"),
+            ({"birth_date": "invalid"}, "Dependent.birth_date"),
+            ({"disabled": 1}, "Dependent.disabled"),
+            ({"own_income": "invalid"}, "Dependent.own_income"),
+            ({"allocation_pct": "invalid"}, "Dependent.allocation_pct"),
+        ],
+    )
+    def test_invalid_field_reports_context(
+        self, fields: dict[str, object], field: str
+    ) -> None:
+        """Invalid values identify the field and the family feature."""
+        values: dict[str, object] = {"relationship": _ASCENDANT, **fields}
+        with pytest.raises(InvalidInputError) as caught:
+            _dep(**values)  # type: ignore[arg-type]
+        assert caught.value.field == field
+        assert caught.value.feature == "family_deductions"
 
     def test_frozen(self) -> None:
         """Dependent is frozen and cannot be mutated."""
@@ -212,6 +247,23 @@ class TestFamilyCompositionDefaults:
     def test_default_empty(self) -> None:
         """Default: no dependents."""
         assert FamilyComposition().dependents == ()
+
+    @pytest.mark.parametrize(
+        ("fields", "field"),
+        [
+            ({"sole_parent": 1}, "FamilyComposition.sole_parent"),
+            ({"dependents": 1}, "FamilyComposition.dependents"),
+            ({"dependents": (1,)}, "FamilyComposition.dependents[0]"),
+        ],
+    )
+    def test_invalid_field_reports_context(
+        self, fields: dict[str, object], field: str
+    ) -> None:
+        """Invalid values identify the field and the family feature."""
+        with pytest.raises(InvalidInputError) as caught:
+            FamilyComposition(**fields)  # type: ignore[arg-type]
+        assert caught.value.field == field
+        assert caught.value.feature == "family_deductions"
 
 
 class TestFamilyCompositionHasAnyDependent:
@@ -276,11 +328,18 @@ class TestDependencyMonths:
         assert dep.dependency_months(2026) == frozenset(months)
 
 
+def test_month_index_counts_months_across_years() -> None:
+    """The preceding January is eleven months before January of the year."""
+    assert _month_index(date(2025, 1, 1), 2026) == -11
+
+
 def test_two_spouses_raise() -> None:
     """A worker has at most one spouse."""
     spouse = _dep(_SPOUSE)
-    with pytest.raises(InvalidInputError, match="at most one spouse"):
+    with pytest.raises(InvalidInputError, match="at most one spouse") as caught:
         FamilyComposition(dependents=(spouse, spouse))
+    assert caught.value.field == "FamilyComposition.dependents"
+    assert caught.value.feature == "family_deductions"
 
 
 class TestSoleParent:
@@ -295,6 +354,10 @@ class TestSoleParent:
         with pytest.raises(InvalidInputError) as caught:
             FamilyComposition(dependents=(_dep(_SPOUSE),), sole_parent=True)
         assert caught.value.field == "FamilyComposition.sole_parent"
+        assert caught.value.feature == "family_deductions"
+        assert str(caught.value) == (
+            "a sole parent declares no spouse (art. 12 c. 1 lett. c)"
+        )
 
     def test_sole_parent_must_be_bool(self) -> None:
         """A non-bool flag is rejected."""

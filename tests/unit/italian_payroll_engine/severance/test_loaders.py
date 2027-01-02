@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
 
 from italian_payroll_engine.errors import DataIntegrityError
@@ -23,6 +25,16 @@ def _load(
     return loaders._load_year_file(
         "severance/settlement", 2026, TfrSettlementRules, "TFR settlement table"
     )
+
+
+def test_loads_settlement_table_for_requested_year() -> None:
+    """The bundled 2026 table uses the statutory multiplier of twelve."""
+    rules = loaders._load_year_file(
+        "severance/settlement", 2026, TfrSettlementRules, "TFR settlement table"
+    )
+    assert rules is not None
+    assert rules.year == 2026
+    assert rules.reference_income.multiplier == Decimal(12)
 
 
 def test_an_invalid_table_names_the_file_and_the_table(

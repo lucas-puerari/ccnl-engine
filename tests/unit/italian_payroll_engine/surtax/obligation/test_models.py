@@ -67,23 +67,33 @@ def test_acconto_refers_to_the_year_it_is_withheld_in() -> None:
 def test_open_uses_fewer_installments_for_a_few_cents() -> None:
     """0.05 EUR runs over five installments of 0.01, none of them zero."""
     assert _regional("0.05").plan.installments_total == 5
+    assert _regional("0.01").plan.installments_total == 1
     with pytest.raises(ValueError, match=r"0\.01"):
         _regional("0.00")
 
 
 @pytest.mark.parametrize(
-    ("kwargs", "match"),
+    ("kwargs", "field", "detail"),
     [
-        ({"tax_year": 2019}, "tax_year"),
-        ({"jurisdiction": ""}, "jurisdiction"),
-        ({"plan": RecoveryPlan.create("somma_esente", Decimal(10), 1)}, r"plan\.kind"),
+        ({"component": "invalid"}, "component", "invalid"),
+        ({"tax_year": 2019}, "tax_year", "2019"),
+        ({"jurisdiction": ""}, "jurisdiction", "non-blank"),
+        ({"plan": None}, "plan", "RecoveryPlan"),
+        (
+            {"plan": RecoveryPlan.create("somma_esente", Decimal(10), 1)},
+            "plan.kind",
+            "must be 'regional_balance'; got 'somma_esente'",
+        ),
         (
             {"plan": RecoveryPlan.create("regional_balance", Decimal(12), 12)},
-            "at most 11",
+            "plan.installments_total",
+            "must be at most 11 for regional_balance; got 12",
         ),
     ],
 )
-def test_rejects_an_invalid_obligation(kwargs: dict[str, object], match: str) -> None:
+def test_rejects_an_invalid_obligation(
+    kwargs: dict[str, object], field: str, detail: str
+) -> None:
     """Year, jurisdiction, plan kind and installment count are validated."""
     fields: dict[str, object] = {
         "component": "regional_balance",
@@ -92,8 +102,22 @@ def test_rejects_an_invalid_obligation(kwargs: dict[str, object], match: str) ->
         "plan": RecoveryPlan.create("regional_balance", Decimal(11), 11),
     }
     fields.update(kwargs)
-    with pytest.raises(InvalidInputError, match=match):
+    with pytest.raises(InvalidInputError) as exc:
         SurtaxObligation(**fields)  # type: ignore[arg-type]
+    assert exc.value.field == f"SurtaxObligation.{field}"
+    assert exc.value.feature == "surtax_recovery"
+    assert detail in str(exc.value)
+
+
+def test_component_string_is_normalized_to_enum() -> None:
+    """A valid string component is stored as its enum member."""
+    obligation = SurtaxObligation(
+        "regional_balance",  # type: ignore[arg-type]
+        2025,
+        "IT-88",
+        RecoveryPlan.create("regional_balance", Decimal(1), 1),
+    )
+    assert obligation.component is _REGIONAL
 
 
 def test_nothing_is_withheld_outside_the_window() -> None:
@@ -120,7 +144,11 @@ def test_november_or_a_later_year_withholds_the_residual() -> None:
     for year, month in ((2026, 11), (2027, 1)):
         posted, after = _regional().post(_RUN, year=year, month=month, regular=True)
         assert posted is not None
-        assert (posted.amount, after) == (Decimal(110), None)
+        assert (posted.amount, posted.reason, after) == (
+            Decimal(110),
+            "last_installment_posted",
+            None,
+        )
 
 
 def test_final_run_withholds_the_residual_on_any_run() -> None:

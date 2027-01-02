@@ -29,6 +29,7 @@ from italian_payroll_engine.contribution.results import (
     ContributionBreakdown,
     ContributionComponent,
 )
+from italian_payroll_engine.decision.models import CalculationStatus
 from tests.unit.italian_payroll_engine.contribution.exemption.builders import (
     exemption_context,
 )
@@ -78,6 +79,29 @@ def test_a_rejection_names_the_field_and_the_feature(
     assert caught.value.feature == "contribution_exemption"
 
 
+@pytest.mark.parametrize(
+    ("disadvantaged", "detainee", "share", "excluded_rate", "rule"),
+    [
+        (True, False, Decimal(1), Decimal(0), "l-381-1991-art4-c3"),
+        (False, True, Decimal("0.95"), Decimal("0.0030"), "dm-148-2014-art8"),
+    ],
+    ids=["disadvantaged", "detainee"],
+)
+def test_the_worker_fact_selects_the_relief(
+    disadvantaged: bool,
+    detainee: bool,
+    share: Decimal,
+    excluded_rate: Decimal,
+    rule: str,
+) -> None:
+    """The two statutory worker categories have different relief rates."""
+    ctx = exemption_context(
+        type_b_disadvantaged=disadvantaged, type_b_detainee=detainee
+    )
+
+    assert social_relief(ctx) == SocialRelief(share, excluded_rate, rule)
+
+
 def _component(name: str, base: int, amount: int) -> ContributionComponent:
     return ContributionComponent(name, Decimal(base), Decimal("0.1"), Decimal(amount))
 
@@ -102,6 +126,23 @@ def test_the_excluded_rate_is_taken_on_the_full_base() -> None:
         Decimal(-95),
     )
     assert (employer.base, employer.amount) == (Decimal(594), Decimal("-564.30"))
+    assert employee.name == "social_coop_employee_relief"
+    assert employer.name == "social_coop_employer_relief"
+    assert employer.rate == Decimal("-0.95")
+
+
+def test_the_excluded_contribution_is_not_cut() -> None:
+    """When the only employer charge is 0.30% of 100, the eligible base is zero."""
+    excluded = ContributionComponent(
+        "non_ivs_employer", Decimal(100), Decimal("0.0030"), Decimal("0.30")
+    )
+    breakdown = ContributionBreakdown(Decimal(0), Decimal("0.30"), (excluded,))
+    relief = SocialRelief(Decimal("0.95"), Decimal("0.0030"), "dm-148-2014-art8")
+
+    cut = with_social_relief(relief, breakdown)
+
+    assert cut.components[-1].base == 0
+    assert cut.employer == Decimal("0.30")
 
 
 def test_without_a_full_base_nothing_is_left_out() -> None:
@@ -120,3 +161,33 @@ def test_an_uncut_breakdown_is_traced_as_zero() -> None:
 
     assert decision.inputs == {"employee": "0", "employer": "0"}
     assert decision.amount == 0
+
+
+def test_the_decision_reports_both_cuts_as_positive_savings() -> None:
+    """The current fiscal rule traces 10.00 + 30.00 of contributions saved."""
+    ctx = exemption_context(date(2025, 6, 1), type_b_disadvantaged=True)
+    breakdown = ContributionBreakdown(
+        Decimal(0),
+        Decimal(0),
+        (
+            ContributionComponent(
+                "social_coop_employee_relief",
+                Decimal(10),
+                Decimal(-1),
+                Decimal("-10.00"),
+            ),
+            ContributionComponent(
+                "social_coop_employer_relief",
+                Decimal(30),
+                Decimal(-1),
+                Decimal("-30.00"),
+            ),
+        ),
+    )
+
+    (decision,) = social_decisions(ctx, breakdown)
+
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.rule_version == "2025"
+    assert decision.inputs == {"employee": "10.00", "employer": "30.00"}
+    assert decision.amount == Decimal("40.00")

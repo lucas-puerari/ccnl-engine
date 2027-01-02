@@ -58,7 +58,6 @@ def _unknown() -> CalculationIssue:
         ),
         status=CalculationStatus.PROVISIONAL,
         capability="workplace_injury",
-        cause=IssueCause.FACT,
         fact=_FACT,
     )
 
@@ -98,7 +97,7 @@ def on_february_wage(
     if rules is None or pay is None or not pay.monthly:
         return rules, ()
     if rules.conventional_wage:
-        return _on_conventional_wage(rules, terms, event, year, pay)
+        return _on_conventional_wage(rules, terms, event, year)
     if not rules.february_wage:
         return rules, ()
     issues: tuple[CalculationIssue, ...] = ()
@@ -119,7 +118,7 @@ def _on_daily_wage(rules: InjuryRules, wage: Decimal, pay: MonthPay) -> InjuryRu
     Returns:
         The rule with scaled integration bands.
     """
-    if rules.reference_wage_per_insured_day or rules.conventional_wage:
+    if rules.reference_wage_per_insured_day:
         return rules.model_copy(update={"reference_daily_wage": wage})
     share = wage * pay.quota.divisor / pay.monthly
     bands = tuple(
@@ -134,7 +133,6 @@ def _on_conventional_wage(
     terms: InsuredTerms,
     event: WorkInjuryEvent,
     year: int,
-    pay: MonthPay,
 ) -> tuple[InjuryRules, tuple[CalculationIssue, ...]]:
     """Price a conventional-wage supplement only with the required facts.
 
@@ -150,7 +148,7 @@ def _on_conventional_wage(
     else:
         wage = (event.contractual_wage_by_year or {}).get(year)
         if wage is not None:
-            return _on_daily_wage(rules, wage, pay), ()
+            return rules.model_copy(update={"reference_daily_wage": wage}), ()
         fact = _FACT
         message = (
             "State the ministerial conventional daily wage for the province and year."
@@ -161,7 +159,6 @@ def _on_conventional_wage(
             message=message,
             status=CalculationStatus.PROVISIONAL,
             capability="workplace_injury",
-            cause=IssueCause.FACT,
             fact=fact,
         ),
     )
@@ -187,7 +184,6 @@ def insurer_basis_issues(
             "including extra-month twelfths.",
             status=CalculationStatus.PROVISIONAL,
             capability="workplace_injury",
-            cause=IssueCause.FACT,
             fact="insurer_net_daily_pay",
         ),
     )

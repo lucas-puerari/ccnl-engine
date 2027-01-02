@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import Any
 
 import pytest
 
@@ -31,11 +30,11 @@ from italian_payroll_engine.extra_month.settlement.services import (
     settle_extra_months,
 )
 from italian_payroll_engine.pay_item.facade import CompetencePeriod, ExtraMonthEarning
+from italian_payroll_engine.pay_item.loaders import load_policy_resolver
 from italian_payroll_engine.pay_item.policies import (
-    ContributionAxis,
     PolicyContext,
-    TaxAxis,
-    TfrAxis,
+    PolicyResolver,
+    _Rule,
 )
 
 _D = Decimal
@@ -71,25 +70,11 @@ def _accrual(kind: ExtraMonthKind, months: int, year: int = 2026) -> ExtraMonthA
     )
 
 
-class _Resolver:
-    """Resolves every kind to one treatment, as the bundle policy would."""
-
-    def __init__(self, *, included: bool) -> None:
-        axis = (
-            (ContributionAxis.INCLUDED, TfrAxis.INCLUDED, TaxAxis.ORDINARY)
-            if included
-            else (ContributionAxis.EXCLUDED, TfrAxis.EXCLUDED, TaxAxis.EXEMPT)
-        )
-        self._resolution = SimpleNamespace(
-            contribution=axis[0], tfr=axis[1], tax=axis[2], policy_id="it/test"
-        )
-
-    def resolve(self, kind: str, context: object) -> Any:  # noqa: ANN401
-        return self._resolution
-
-
 def _settle(
-    settlements: tuple[ExtraMonthAccrual, ...], *, included: bool = True
+    settlements: tuple[ExtraMonthAccrual, ...],
+    *,
+    resolver: PolicyResolver | None = None,
+    chains: tuple[MonthlyPayChain, ...] = (),
 ) -> ExtraMonthSettlement:
     return settle_extra_months(
         settlements,
@@ -97,8 +82,9 @@ def _settle(
         CompetencePeriod(year=2026, month=6),
         _PAID,
         "2026-06-regular",
-        _Resolver(included=included),  # type: ignore[arg-type]
+        resolver if resolver is not None else load_policy_resolver(),
         PolicyContext(year=2026, as_of=_PAID),
+        chains=chains,
     )
 
 
@@ -106,22 +92,77 @@ def _earnings(settled: ExtraMonthSettlement) -> list[ExtraMonthEarning]:
     return [i for i in settled.items if isinstance(i, ExtraMonthEarning)]
 
 
-def test_each_extra_month_pays_its_ratei_of_the_whole_chain() -> None:
-    """Six twelfths of base, seniority and EDR: 690.00, as month 13 or 14."""
-    settled = _settle((
-        _accrual(ExtraMonthKind.THIRTEENTH, 6),
-        _accrual(ExtraMonthKind.FOURTEENTH, 3),
-    ))
+@pytest.mark.parametrize(
+    ("thirteenth_months", "chains", "first", "second"),
+    [
+        pytest.param(
+            1,
+            (_CHAIN, replace(_CHAIN, base=_D(2400))),
+            _D("115.00"),
+            _D("645.00"),
+            id="own-chain",
+        ),
+        # Six twelfths of base, seniority and EDR: 690.00, as month 13 or 14.
+        pytest.param(6, (), _D("690.00"), _D("345.00"), id="whole-chain"),
+    ],
+)
+def test_each_extra_month_pays_its_ratei_of_its_own_chain(
+    thirteenth_months: int,
+    chains: tuple[MonthlyPayChain, ...],
+    first: Decimal,
+    second: Decimal,
+) -> None:
+    """One twelfth of (1200 + 60 + 120) and three of (2400 + 60 + 120)."""
+    settled = _settle(
+        (
+            _accrual(ExtraMonthKind.THIRTEENTH, thirteenth_months),
+            _accrual(ExtraMonthKind.FOURTEENTH, 3),
+        ),
+        chains=chains,
+    )
 
     assert [(i.month_number, i.amount) for i in _earnings(settled)] == [
-        (13, _D("690.00")),
-        (14, _D("345.00")),
+        (13, first),
+        (14, second),
     ]
     assert [i.source for i in _earnings(settled)] == [
-        "ratei: 6/12",
+        f"ratei: {thirteenth_months}/12",
         "ratei: 3/12",
     ]
-    assert [e.amount for e in settled.entries] == [_D("690.00"), _D("345.00")]
+    assert [(e.amount, e.policy_decision_id) for e in settled.entries] == [
+        (first, "it/earning/extra_month"),
+        (second, "it/earning/extra_month"),
+    ]
+
+
+def test_prior_extra_month_offsets_only_the_fourteenth_at_its_accrued_fraction() -> (
+    None
+):
+    """At three twelfths, subtract €30 of the €120 credit only from month 14."""
+    rule = load_ccnl(
+        "studi-professionali-confprofessioni"
+    ).parameters.fourteenth_prior_extra_offset
+    assert rule is not None
+    settled = settle_extra_months(
+        (
+            _accrual(ExtraMonthKind.THIRTEENTH, 3),
+            _accrual(ExtraMonthKind.FOURTEENTH, 3),
+        ),
+        _CHAIN,
+        CompetencePeriod(year=2026, month=6),
+        _PAID,
+        "2026-06-regular",
+        load_policy_resolver(),
+        PolicyContext(year=2026, as_of=_PAID),
+        fourteenth_offset=rule,
+        employment=EmploymentPeriod(rule.entry_on),
+        prior_extra_month_amount=_D(120),
+    )
+
+    assert [(i.month_number, i.amount) for i in _earnings(settled)] == [
+        (13, _D("345.00")),
+        (14, _D("315.00")),
+    ]
 
 
 def test_same_kind_windows_keep_distinct_items_for_a_post_entry_hire() -> None:
@@ -137,7 +178,7 @@ def test_same_kind_windows_keep_distinct_items_for_a_post_entry_hire() -> None:
         CompetencePeriod(year=2026, month=6),
         _PAID,
         "2026-06-regular",
-        _Resolver(included=True),  # type: ignore[arg-type]
+        load_policy_resolver(),
         PolicyContext(year=2026, as_of=_PAID),
         rule.model_copy(update={"entry_on": date(2025, 1, 1)}),
         EmploymentPeriod(date(2025, 1, 2)),
@@ -160,7 +201,21 @@ def test_the_ratei_enter_every_base_but_the_edr_stays_out_of_the_tfr() -> None:
 
 def test_a_policy_outside_the_bases_leaves_them_at_zero() -> None:
     """Exempt and excluded from INPS and TFR: the ratei are paid, untaxed."""
-    settled = _settle((_accrual(ExtraMonthKind.THIRTEENTH, 6),), included=False)
+    resolver = PolicyResolver([
+        _Rule(
+            policy_id="test/extra_month_exempt",
+            policy_version="1",
+            kinds=("extra_month_earning",),
+            effective_from=date(2026, 1, 1),
+            effective_until=None,
+            tax="exempt",
+            contribution="excluded",
+            tfr="excluded",
+            cost="employee_cash",
+            legal_basis="Test policy",
+        ),
+    ])
+    settled = _settle((_accrual(ExtraMonthKind.THIRTEENTH, 6),), resolver=resolver)
 
     assert settled.items
     assert (settled.inps_base, settled.tfr_base, settled.irpef_base) == (

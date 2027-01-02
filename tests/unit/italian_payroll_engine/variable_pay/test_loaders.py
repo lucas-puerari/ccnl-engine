@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.errors import DataIntegrityError
+from italian_payroll_engine.sector.raw.loaders import read_year_json
 from italian_payroll_engine.variable_pay import loaders
 
 if TYPE_CHECKING:
@@ -18,6 +20,14 @@ def _fresh_cache() -> Iterator[None]:
     loaders.load_variable_pay_rules.cache_clear()
     yield
     loaders.load_variable_pay_rules.cache_clear()
+
+
+def test_site_meal_discards_description_and_loads_daily_cap() -> None:
+    """The 2026 site-meal exemption is 5.29 per day."""
+    raw = read_year_json("variable_pay/2026.json", 2026)
+    rules = loaders._site_meal(raw["site_meal"])
+    assert rules is not None
+    assert rules.daily_cap == Decimal("5.29")
 
 
 def test_the_file_of_another_year_is_a_data_error(

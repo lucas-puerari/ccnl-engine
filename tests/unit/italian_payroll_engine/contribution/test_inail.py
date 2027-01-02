@@ -21,7 +21,15 @@ from italian_payroll_engine.contribution.inail.services import (
     INAIL_RATE_UNKNOWN,
     inail_premium,
 )
+from italian_payroll_engine.contribution.inail.types import (
+    INAIL_IN_DOMESTIC_CONTRIBUTION,
+    INAIL_NOT_APPLICABLE,
+    InailCoverage,
+)
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.errors import InvalidInputError
+from tests.unit.italian_payroll_engine.builders import run_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -72,3 +80,33 @@ def test_an_agreement_with_its_own_insurer_owes_no_inail() -> None:
 def test_without_an_employer_profile_the_rate_is_unknown() -> None:
     """No profile and no sector rate: the missing-rate issue."""
     assert inail_premium(_context(), Decimal(1000)).issues == (INAIL_RATE_UNKNOWN,)
+
+
+def test_domestic_work_pays_inail_within_its_hourly_contribution() -> None:
+    """No premium is accrued apart, whatever the employer states."""
+    ctx = run_context(
+        "lavoro-domestico-non-convivente",
+        "B",
+        weekly_hours=WeeklyHours(Decimal(20)),
+        contributable_hours=ContributableHours(Decimal(86)),
+    )
+
+    premium = inail_premium(ctx, Decimal(1000))
+
+    (decision,) = premium.decisions
+    assert decision.reason_code == INAIL_IN_DOMESTIC_CONTRIBUTION
+    assert decision.inputs["inail_position"] == "domestic"
+    assert premium.entries == ()
+    assert premium.issues == ()
+
+
+def test_a_worker_stated_not_covered_owes_no_premium() -> None:
+    """The decision records what rules the premium out."""
+    employer = SimpleNamespace(inail_rate=InailCoverage.NOT_APPLICABLE)
+
+    premium = inail_premium(_context(employer=employer), Decimal(1000))
+
+    (decision,) = premium.decisions
+    assert decision.reason_code == INAIL_NOT_APPLICABLE
+    assert decision.inputs["inail_position"] == InailCoverage.NOT_APPLICABLE.value
+    assert premium.issues == ()

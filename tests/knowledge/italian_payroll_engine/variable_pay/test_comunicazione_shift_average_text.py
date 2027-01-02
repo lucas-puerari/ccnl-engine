@@ -61,11 +61,12 @@ def _more(*events: WorkEvent, **worker: Any) -> Decimal:  # noqa: ANN401
     Returns:
         The run with the average less the one with none.
     """
+    fields: dict[str, Any] = {"hired": _HIRED} | worker
     paid, none = (
         artisan(
             *events,
             facts=PeriodFacts(shift_premium_average=average),
-            **{"hired": _HIRED} | worker,
+            **fields,
         ).period_gross
         for average in (_AVERAGE, Decimal(0))
     )

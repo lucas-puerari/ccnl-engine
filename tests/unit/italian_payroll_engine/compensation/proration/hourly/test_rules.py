@@ -12,7 +12,9 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.proration.hourly.rules import (
     paid_holiday_hours,
     reject_deducted_absences,
+    service_hours,
 )
+from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.facade import AbsenceEvent
@@ -44,6 +46,45 @@ def test_two_half_time_holidays_use_the_full_time_week_rule(
     assert paid_holiday_hours(request, spec, Decimal(".5"), "ccnl/example") == (
         Decimal(expected),
         (("ccnl/example:hourly_pay.holiday_hours", hourly.holiday_provenance),),
+    )
+
+
+@pytest.mark.parametrize(
+    ("hours", "services", "expected"),
+    [
+        (0, (), 0),
+        (3, (), None),
+        (3, (3,), 4),
+        (4, (4,), 4),
+        (5, (5,), 5),
+        (6, (3, 3), 8),
+    ],
+)
+def test_fipe_four_hour_minimum_is_per_stated_service(
+    hours: int, services: tuple[int, ...], expected: int | None
+) -> None:
+    """Art. 164(c)(3): positive totals alone cannot identify how many minima apply."""
+    slug = "pubblici-esercizi-fipe-angem"
+    spec = load_ccnl(slug).parameters.hourly_pay
+    assert spec is not None
+    request = replace(
+        _req(4),
+        ccnl_id=slug,
+        level_code="4",
+        roles=frozenset({"extra"}),
+        ordinary_hours_worked=ContributableHours(
+            Decimal(hours), tuple(Decimal(h) for h in services)
+        ),
+    )
+
+    found, rules = service_hours(request, spec, f"ccnl/{slug}")
+
+    assert found == (None if expected is None else Decimal(expected))
+    assert rules == (
+        (
+            f"ccnl/{slug}:hourly_pay.minimum_service_hours",
+            spec.minimum_service_provenance,
+        ),
     )
 
 

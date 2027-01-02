@@ -16,6 +16,8 @@ from datetime import date
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.inputs import (
@@ -27,8 +29,10 @@ from italian_payroll_engine.inputs import (
 from italian_payroll_engine.seniority.definitions.models import PromotionRepricing
 from italian_payroll_engine.seniority.promotion.services import (
     _kept_from_higher_level,
+    seniority_issues,
 )
 from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from tests.unit.italian_payroll_engine.builders import run_context
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationIssue
@@ -43,8 +47,13 @@ def _since(day: date, promotion: SeniorityPromotion | None = None) -> SeniorityF
 _TURISMO_CONF = "turismo-confesercenti"
 
 
+_PROMOTED = _since(date(2012, 3, 1), SeniorityPromotion(date(2025, 6, 1), "4"))
+
+
 def _turismo_kept(
-    contract_type: Permanent | Apprentice, chain: bool
+    contract_type: Permanent | Apprentice,
+    chain: bool,
+    fact: SeniorityFact | None = _PROMOTED,
 ) -> CalculationIssue | None:
     """Return the notice of a worker of pubblici esercizi moved from level 4 to 5.
 
@@ -76,7 +85,6 @@ def _turismo_kept(
             )
         }
     )
-    fact = _since(date(2012, 3, 1), SeniorityPromotion(date(2025, 6, 1), "4"))
     ctx = SimpleNamespace(
         contract=SimpleNamespace(
             ccnl=ccnl,
@@ -104,8 +112,35 @@ def test_the_notice_counts_the_cadence_change_of_2018() -> None:
 
     assert issue is not None
     assert "131.69 a month full time and not 130.16" in issue.message
+    assert issue.capability == "seniority"
+    assert issue.blocks is False
 
 
 def test_an_apprentice_has_no_notice() -> None:
     """The apprentices of the CCNL are paid their own amounts, no notice."""
     assert _turismo_kept(Apprentice(months_elapsed=30), chain=True) is None
+
+
+@pytest.mark.parametrize(
+    "fact",
+    [
+        None,
+        _since(date(2012, 3, 1)),
+        _since(date(2012, 3, 1), SeniorityPromotion(date(2025, 6, 1), "6")),
+    ],
+    ids=["seniority-unknown", "never-promoted", "promoted-from-a-lower-level"],
+)
+def test_nothing_kept_above_the_level_of_the_run_is_no_notice(
+    fact: SeniorityFact | None,
+) -> None:
+    """Only increments worth more than those of the level are noticed."""
+    assert _turismo_kept(Permanent(), chain=True, fact=fact) is None
+
+
+def test_the_run_reports_a_missing_seniority() -> None:
+    """A new hire has nothing to report."""
+    (issue,) = seniority_issues(run_context(seniority=None))
+
+    assert issue.capability == "seniority"
+    assert issue.fact == "seniority"
+    assert seniority_issues(run_context()) == ()

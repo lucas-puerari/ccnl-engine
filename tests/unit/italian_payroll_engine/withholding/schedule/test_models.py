@@ -84,21 +84,26 @@ class TestWithholdingSchedule:
 
     def test_empty_rejected(self) -> None:
         """A schedule needs at least one payment."""
-        with pytest.raises(InvalidInputError, match="at least one payment"):
+        with pytest.raises(InvalidInputError, match="at least one payment") as raised:
             WithholdingSchedule(year=_YEAR, slots=())
+        assert raised.value.feature == "withholding_schedule"
 
     def test_payment_of_another_tax_year_rejected(self) -> None:
         """December 2025 paid on 13 January 2026 is not a payment of 2025."""
-        with pytest.raises(InvalidInputError, match="belongs to tax year 2026"):
+        with pytest.raises(
+            InvalidInputError, match="belongs to tax year 2026"
+        ) as raised:
             WithholdingSchedule(
                 year=_YEAR - 1, slots=(WithholdingSlot(_LATE_DECEMBER),)
             )
+        assert raised.value.feature == "withholding_schedule"
 
     def test_run_paid_twice_rejected(self) -> None:
         """A run is paid once."""
         slot = WithholdingSlot(paid_on_day(PayrollRun.regular(_YEAR, 1)))
-        with pytest.raises(InvalidInputError, match="paid twice"):
+        with pytest.raises(InvalidInputError, match="paid twice") as raised:
             WithholdingSchedule(year=_YEAR, slots=(slot, slot))
+        assert raised.value.feature == "withholding_schedule"
 
     def test_adjustment_payments_take_no_slot(self) -> None:
         """of_payments leaves out the payments that take no slot."""
@@ -164,6 +169,7 @@ class TestPosition:
         position = self._SCHEDULE.position(
             adjustment, _ids("2026-01-regular", "2026-02-regular")
         )
+        assert position.slots == 12
         assert (position.remaining, len(position.upcoming)) == (10, 9)
         assert not position.settles
         everything = frozenset(s.payment.run_id for s in self._SCHEDULE.slots)

@@ -47,18 +47,26 @@ def test_unrelated_change_keeps_worker_category_months() -> None:
 
 
 @pytest.mark.parametrize(
-    "explanation",
+    ("category", "change"),
     [
-        "between categories paid a different number of months",
-        "one year calendar cannot price both",
+        (
+            WorkerCategory.OPERAIO,
+            EmploymentChange(date(2026, 7, 1), category=WorkerCategory.IMPIEGATO),
+        ),
+        (None, EmploymentChange(date(2026, 7, 1), level_code="D1")),
     ],
+    ids=["stated-category", "category-from-new-level"],
 )
-def test_change_to_differently_paid_category_explains_rejection(
-    explanation: str,
+def test_change_to_differently_paid_category_rejects_the_year_calendar(
+    category: WorkerCategory | None, change: EmploymentChange
 ) -> None:
-    """The error explains why one calendar cannot price both categories."""
+    """D1 sets operaio's 12 payments instead of the default level 4's 14."""
     ccnl_id = "edilizia-pmi-confapi-aniem"
-    worker = replace(commercio_l4(), ccnl_id=ccnl_id, category=WorkerCategory.OPERAIO)
-    change = EmploymentChange(date(2026, 7, 1), category=WorkerCategory.IMPIEGATO)
-    with pytest.raises(InvalidInputError, match=explanation):
+    worker = replace(commercio_l4(), ccnl_id=ccnl_id, category=category)
+    with pytest.raises(
+        InvalidInputError, match="between categories paid a different number of months"
+    ) as exc:
         _category_months(load_ccnl(ccnl_id), year(worker, changes=(change,)))
+
+    assert "one year calendar cannot price both" in str(exc.value)
+    assert exc.value.feature == "tax_year"

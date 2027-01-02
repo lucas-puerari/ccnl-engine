@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 from datetime import date
+from decimal import Decimal
 from unittest.mock import patch
 
 import pytest
@@ -21,7 +22,13 @@ from italian_payroll_engine.capability.registry.services import (
     registry_errors,
     validate_registry,
 )
-from italian_payroll_engine.capability.results import CaseFacts
+from italian_payroll_engine.capability.requirement.rules import UnresolvedRequirement
+from italian_payroll_engine.capability.results import (
+    CapabilityGap,
+    CapabilityGapKind,
+    CapabilityScope,
+    CaseFacts,
+)
 from italian_payroll_engine.capability.trace.models import TraceState
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
@@ -30,11 +37,13 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.errors import DataIntegrityError
 from italian_payroll_engine.event.registry.handlers import _HANDLER_REGISTRY
+from italian_payroll_engine.events import BonusEvent, OvertimeEvent
 from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 from tests.integration.italian_payroll_engine.sickness.test_handlers import _req
+from tests.unit.italian_payroll_engine.builders import run_context
 
 CATALOG = load_capability_catalog(2026)
 
@@ -150,6 +159,26 @@ def test_case_facts_include_closing_regular_run() -> None:
     assert case_facts(ctx).closes_employment is True
 
 
+def test_case_facts_keep_only_mapped_event_features() -> None:
+    """Overtime declares a feature; a bonus is traced by decision instead."""
+    day = date(2026, 3, 10)
+    ctx = run_context(
+        events=(OvertimeEvent(day, Decimal(1)), BonusEvent(day, Decimal(50)))
+    )
+
+    assert case_facts(ctx).event_features == frozenset({"overtime"})
+
+
+def test_case_facts_distinguish_supplied_and_default_residence_facts() -> None:
+    """A stated region leaves only the municipality and family facts unknown."""
+    ctx = run_context(regione="IT-62")
+
+    assert case_facts(ctx).absent_facts == frozenset({
+        "facts.comune_belfiore",
+        "facts.family_composition",
+    })
+
+
 def test_report_records_run_year_and_only_sourced_evidence() -> None:
     """Evidence requirements are selected by sourced capability."""
     entry = next(e for e in CATALOG.capabilities if e.feature == "irpef")
@@ -158,6 +187,66 @@ def test_report_records_run_year_and_only_sourced_evidence() -> None:
     )
     assert report.catalog_year == 2026
     assert report.evidence_required == {"irpef": entry.evidence}
+    assert report.rule_sources == {"irpef": ProvenanceStatus.DERIVED}
+    assert report.scope["irpef"] is CapabilityScope.APPLICABLE
+    assert report.scope["addizionale_regionale"] is CapabilityScope.NOT_APPLICABLE
+    assert all(gap.kind is not CapabilityGapKind.WRONG_YEAR for gap in report.gaps)
+
+
+def test_report_keeps_the_gap_for_an_incomplete_regional_decision() -> None:
+    """An applicable regional surtax without a usable table leaves a gap."""
+    decision = CalculationDecision(
+        "addizionale_regionale",
+        CalculationStatus.INCOMPLETE,
+        "table_unknown",
+        "surtax",
+        "2026",
+    )
+
+    report = capability_report(CATALOG, (decision,), frozenset(), CaseFacts(), 2026)
+
+    assert report.gaps == (
+        CapabilityGap(
+            "addizionale_regionale",
+            CapabilityImplementation.NATIVE,
+            TraceState.UNRESOLVED,
+            CapabilityGapKind.UNRESOLVED,
+        ),
+    )
+
+
+def test_report_keeps_an_unresolved_applicability_requirement() -> None:
+    """No regional decision and no region leave a required fact unresolved."""
+    case = CaseFacts(absent_facts=frozenset({"facts.regione"}))
+
+    report = capability_report(CATALOG, (), frozenset(), case, 2026)
+
+    assert report.unresolved == (
+        UnresolvedRequirement("addizionale_regionale", "facts.regione"),
+    )
+
+
+def test_report_keeps_the_caller_supplied_rate_field() -> None:
+    """An overtime rate supplied in place of a rule remains visible in the report."""
+    decision = CalculationDecision(
+        "overtime",
+        CalculationStatus.FINAL,
+        "caller_supplied_rate",
+        "overtime",
+        "2026",
+        origin=DecisionOrigin.CALLER_SUPPLIED,
+        inputs={"fields": "hourly_rate"},
+    )
+
+    report = capability_report(
+        CATALOG,
+        (decision,),
+        frozenset({"overtime"}),
+        CaseFacts(event_features=frozenset({"overtime"})),
+        2026,
+    )
+
+    assert report.caller_supplied == {"overtime": ("hourly_rate",)}
 
 
 def test_every_contradiction_of_a_registry_is_raised_together() -> None:

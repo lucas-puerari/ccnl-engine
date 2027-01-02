@@ -18,11 +18,17 @@ from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
 from italian_payroll_engine.leave.hours.models import PeriodHours
 from italian_payroll_engine.leave.models import LeaveRules
 from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
 from italian_payroll_engine.types import present
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    period,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -71,6 +77,23 @@ def test_leave_rules_include_each_present_block_and_its_record() -> None:
 def test_absent_leave_rules_still_have_a_path(work: bool) -> None:
     """Missing work or leave rules return the root without a record."""
     assert _leave_rules(_ctx(work=work)) == ((_PREFIX, None),)
+
+
+def test_rol_ramp_keeps_its_own_rule_path_and_source() -> None:
+    """Commercio reports ROL and its ramp, but no ramp for ex-festivita."""
+    request = period(commercio_l4(), 1).calculation_request()
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    work = present(ctx.contract.ccnl.work_rules)
+    rules = present(work.leave_rules)
+    permits = {str(permit.bucket): permit for permit in rules.permits}
+    prefix = "ccnl/commercio-confcommercio:work_rules.leave_rules.permits"
+    assert tuple(
+        (name, record) for name, record in _leave_rules(ctx) if name.startswith(prefix)
+    ) == (
+        (f"{prefix}[ex_festivita]", permits["ex_festivita"].provenance),
+        (f"{prefix}[rol]", permits["rol"].provenance),
+        (f"{prefix}[rol].ramp", present(permits["rol"].ramp).provenance),
+    )
 
 
 def test_leave_rules_fall_back_to_agreement_id() -> None:

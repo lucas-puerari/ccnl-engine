@@ -52,3 +52,23 @@ def test_payout_and_tax_carry_the_same_policy_with_one_payslip_unit() -> None:
         resolution.policy_id,
         SEVERANCE_WITHHOLDING,
     )
+
+
+def test_a_payout_without_computed_tax_posts_no_separate_tax() -> None:
+    """The 1,100 euro go out alone: no withholding entry is made up."""
+    day = date(2026, 3, 27)
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            resolver=bundled_policies(),
+            policy_context=PolicyContext(2026, day),
+            cp=CompetencePeriod(year=2026, month=3),
+            contract=SimpleNamespace(tctx=SimpleNamespace(payment=day)),
+        ),
+    )
+
+    _, entries = _postings(ctx, "event", TfrSettlement(Decimal(1100), None, tax=None))
+
+    assert [(entry.account, entry.amount) for entry in entries] == [
+        (AccountKind.TFR_SETTLEMENT, Decimal(1100))
+    ]

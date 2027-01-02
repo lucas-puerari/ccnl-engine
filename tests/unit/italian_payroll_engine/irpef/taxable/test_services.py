@@ -368,3 +368,13 @@ def test_the_projection_adds_the_elements_and_leaves_out_the_taxed_increment() -
     )
 
     assert found.projected == _D(10000) + _D(1800) + _D(12300) - _D(1230) - _D(1000)
+
+
+@pytest.mark.parametrize(("taxable", "apart"), [("1500", "1500"), ("-10", "0")])
+def test_an_extra_month_run_is_separate_as_a_whole(taxable: str, apart: str) -> None:
+    """Art. 23 c. 2 lett. b): the whole of it, never below zero."""
+    found = services._separate(
+        _inp(additional_month=True), _D(taxable), _RATE, _PdrSplit(_D(0), _D(0), _D(0))
+    )
+
+    assert found == _D(apart)

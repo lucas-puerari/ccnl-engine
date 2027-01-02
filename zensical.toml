@@ -1,7 +1,7 @@
 site_name    = "italian-payroll-engine"
 site_url     = "https://lucas-puerari.github.io/italian-payroll-engine/docs/"
 docs_dir     = "docs"
-site_dir     = "docs/_build/docs"
+site_dir     = "site/docs"
 
 nav = [
   { "Home" = "index.md" },

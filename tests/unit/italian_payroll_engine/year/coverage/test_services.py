@@ -2,22 +2,25 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from unittest.mock import MagicMock, patch
 
 import pytest
 
-from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.change.rules import MonthChange
+from italian_payroll_engine.compensation.change.rules import MonthChange, MonthSegment
 from italian_payroll_engine.errors import MissingRuleError, UnknownLevelError
+from italian_payroll_engine.inputs import WeeklyHours
 from italian_payroll_engine.period.services import bundled_repository
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.year.coverage import services
 from italian_payroll_engine.year.payment.services import prepare_year
 from tests.knowledge.italian_payroll_engine.builders_configuration import (
     commercio_l4,
+    period,
     year,
 )
 
@@ -65,6 +68,25 @@ def test_levels_include_both_sides_of_promotion() -> None:
     month_change.assert_called_once_with(request, ccnl, RunKind.REGULAR)
 
 
+def test_coverage_checks_distinct_stretch_levels_in_first_use_order() -> None:
+    """Hours-only stretches need no duplicate check of the same salary table."""
+    request = period(commercio_l4(), 1).calculation_request()
+    hours = WeeklyHours(Decimal(40))
+    request = replace(
+        request,
+        month_segments=(
+            MonthSegment(date(2026, 1, 1), "5", hours),
+            MonthSegment(date(2026, 1, 8), "5", WeeklyHours(Decimal(30))),
+            MonthSegment(date(2026, 1, 16), "4", hours),
+        ),
+        weekly_hours=hours,
+    )
+    assert services._levels(request, load_ccnl(request.ccnl_id), RunKind.REGULAR) == (
+        "5",
+        "4",
+    )
+
+
 def test_split_checks_seniority_and_run_kind() -> None:
     """Coverage passes the contract, run kind and stated seniority to its checks."""
     ccnl = MagicMock()
@@ -106,6 +128,38 @@ def test_a_year_with_no_table_in_force_reports_its_first_run() -> None:
         services.split_covered(ccnl.model_copy(update={"levels": levels}), payments)
 
     assert raised.value.as_of == date(2026, 1, 1)
+    assert raised.value.feature == "base_salary"
+    assert raised.value.ruleset == ccnl.meta.ccnl_id
+
+
+def test_level_identifies_the_missing_seniority_rule() -> None:
+    """An in-force salary does not cover a stated seniority whose table starts later."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    parameters = ccnl.parameters
+    seniority = parameters.seniority_increments
+    later = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2027, 1, 1), valid_until=None, value=Decimal(20)
+            ),
+        )
+    )
+    parameters = parameters.model_copy(
+        update={
+            "seniority_increments": seniority.model_copy(
+                update={"amount_by_level": {**seniority.amount_by_level, "4": later}}
+            )
+        }
+    )
+    ccnl = ccnl.model_copy(update={"parameters": parameters})
+    reading_date = date(2026, 1, 1)
+
+    with pytest.raises(MissingRuleError) as raised:
+        services._check_level(ccnl, "4", True, (reading_date, None))
+
+    assert raised.value.as_of == reading_date
+    assert raised.value.feature == "seniority"
+    assert raised.value.ruleset == ccnl.meta.ccnl_id
 
 
 def test_an_unknown_level_names_the_level_and_the_ccnl() -> None:

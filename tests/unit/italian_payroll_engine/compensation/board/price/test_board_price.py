@@ -11,29 +11,13 @@ from __future__ import annotations
 
 from datetime import UTC, date, datetime
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.board.price.handlers import (
-    BOARD_PRICE,
-    _ccnl_price,
-)
+from italian_payroll_engine.compensation.board.price.handlers import _ccnl_price
 from italian_payroll_engine.compensation.board.price.inputs import BoardTakenEvent
-from italian_payroll_engine.compensation.board.price.services import (
-    board_due,
-    withhold_board,
-)
-from italian_payroll_engine.decision.models import (
-    CalculationDecision,
-    CalculationStatus,
-)
 from italian_payroll_engine.errors import InvalidInputError
-
-if TYPE_CHECKING:
-    from italian_payroll_engine.period.context.services import RunContext
 
 _DAY = date(2026, 1, 15)
 
@@ -45,47 +29,84 @@ def test_a_price_before_the_series_is_missing() -> None:
 
 
 @pytest.mark.parametrize(
-    ("kwargs", "field"),
+    ("kwargs", "field", "message"),
     [
         (
             {"event_date": datetime(2026, 4, 1, tzinfo=UTC), "meals": 1},
             "BoardTakenEvent.event_date",
+            None,
         ),
-        ({}, "BoardTakenEvent"),
-        ({"meals": -1}, "BoardTakenEvent.meals"),
-        ({"breakfasts": True}, "BoardTakenEvent.breakfasts"),
-        ({"overnights": -1}, "BoardTakenEvent.overnights"),
-        ({"live_in": "half_board"}, "BoardTakenEvent.live_in"),
-        ({"live_in": "lodging", "meals": 2}, "BoardTakenEvent.live_in"),
+        (
+            {},
+            "BoardTakenEvent",
+            "BoardTakenEvent states no meal, breakfast or overnight stay",
+        ),
+        ({"meals": -1}, "BoardTakenEvent.meals", None),
+        ({"breakfasts": True}, "BoardTakenEvent.breakfasts", None),
+        ({"overnights": -1}, "BoardTakenEvent.overnights", None),
+        (
+            {"live_in": "half_board"},
+            "BoardTakenEvent.live_in",
+            (
+                "BoardTakenEvent.live_in must be one of "
+                "['board_and_lodging', 'two_meals', 'one_meal', 'lodging']; "
+                "got 'half_board'"
+            ),
+        ),
+        (
+            {"live_in": "lodging", "meals": 2},
+            "BoardTakenEvent.live_in",
+            (
+                "BoardTakenEvent states live_in with meals, breakfasts or "
+                "overnight stays: state them in two events"
+            ),
+        ),
         (
             {"live_in": "lodging", "live_in_charged": 1},
             "BoardTakenEvent.live_in_charged",
+            None,
         ),
         (
             {"live_in": "lodging", "live_in_value": Decimal(0)},
             "BoardTakenEvent.live_in_value",
+            None,
         ),
-        ({"meals": 1, "live_in_charged": True}, "BoardTakenEvent.live_in_charged"),
-        ({"meals": 1, "live_in_charged": False}, "BoardTakenEvent.live_in_charged"),
-        ({"meals": 1, "live_in_value": Decimal(5)}, "BoardTakenEvent.live_in_value"),
-        ({"lodging_months": -1}, "BoardTakenEvent.lodging_months"),
+        (
+            {"meals": 1, "live_in_charged": True},
+            "BoardTakenEvent.live_in_charged",
+            "BoardTakenEvent.live_in_charged is stated without live_in",
+        ),
+        (
+            {"meals": 1, "live_in_charged": False},
+            "BoardTakenEvent.live_in_charged",
+            None,
+        ),
+        (
+            {"meals": 1, "live_in_value": Decimal(5)},
+            "BoardTakenEvent.live_in_value",
+            "BoardTakenEvent.live_in_value is stated without live_in",
+        ),
+        ({"lodging_months": -1}, "BoardTakenEvent.lodging_months", None),
         (
             {"lodging_months": 1, "lodging_month_price": Decimal(0)},
             "BoardTakenEvent.lodging_month_price",
+            None,
         ),
-        ({"meals": 1, "meal_price": Decimal(0)}, "BoardTakenEvent.meal_price"),
+        ({"meals": 1, "meal_price": Decimal(0)}, "BoardTakenEvent.meal_price", None),
         (
             {"breakfasts": 1, "breakfast_price": Decimal(-1)},
             "BoardTakenEvent.breakfast_price",
+            None,
         ),
         (
             {"overnights": 1, "overnight_price": Decimal(0)},
             "BoardTakenEvent.overnight_price",
+            None,
         ),
     ],
 )
 def test_the_event_rejects_an_empty_or_wrong_count(
-    kwargs: dict[str, object], field: str
+    kwargs: dict[str, object], field: str, message: str | None
 ) -> None:
     """Reject wrong counts, dates, prices and incompatible live-in fields."""
     values: dict[str, object] = {"event_date": _DAY, **kwargs}
@@ -96,6 +117,8 @@ def test_the_event_rejects_an_empty_or_wrong_count(
         field,
         "board_price",
     )
+    if message is not None:
+        assert str(error.value) == message
 
 
 @pytest.mark.parametrize(
@@ -142,46 +165,3 @@ def test_only_counted_board_reaches_the_unit_price_handler(
 ) -> None:
     """Use each count and its own explicit or deferred price, in order."""
     assert event.taken() == expected
-
-
-def _decision(
-    capability: str, reason: str, amount: Decimal | None
-) -> CalculationDecision:
-    return CalculationDecision(
-        capability=capability,
-        status=CalculationStatus.FINAL,
-        reason_code=reason,
-        rule="r",
-        rule_version="1",
-        amount=amount,
-    )
-
-
-def test_only_the_board_decisions_are_due() -> None:
-    """Another capability or reason, or no amount, adds nothing."""
-    decisions = (
-        _decision("board_price", BOARD_PRICE, Decimal("2.10")),
-        _decision("board_price", BOARD_PRICE, None),
-        _decision("board_price", "other", Decimal(5)),
-        _decision("meal_indennity", BOARD_PRICE, Decimal(7)),
-    )
-
-    assert board_due(decisions) == Decimal("2.10")
-    assert board_due(()) == Decimal(0)
-
-
-def test_nothing_due_posts_nothing() -> None:
-    """A zero amount: no line, no entry, no issue."""
-    ctx = cast("RunContext", SimpleNamespace())
-
-    assert withhold_board(ctx, (), Decimal(0)) == ((), (), ())
-
-
-def test_no_net_left_withholds_nothing_and_reports_all() -> None:
-    """A run with no net pay: no line, the whole price reported."""
-    ctx = cast("RunContext", SimpleNamespace())
-    items, entries, issues = withhold_board(ctx, (), Decimal("4.20"))
-
-    assert (items, entries) == ((), ())
-    assert [i.code for i in issues] == ["board_price_residual"]
-    assert "4.20" in issues[0].message

@@ -64,6 +64,10 @@ def test_termination_entitlement(
             IssueCause.FACT,
             True,
         )
+        assert issue.message == (
+            "the loyalty award at the end of the employment needs "
+            f"EmploymentPeriod.{fact}, which is not stated"
+        )
         assert (found.items, found.entries, found.decisions, found.amount) == (
             (),
             (),

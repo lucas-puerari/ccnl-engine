@@ -55,10 +55,9 @@ def post_unpaid_leave(
         board and lodging of the days too.
     """
     units, deduction = pay.taken(*span, equivalent=True)
-    days = (span[1] - span[0]).days + 1
     effect = post_lines((("abs", -deduction, "absence_deduction", units),), ctx)
     effect.tfr_delta -= _in_kind(pay, span, deduction)
-    paid = InsuredPay(units, deduction, Decimal(0), days)
+    paid = InsuredPay(units, deduction, indemnity=Decimal(0), days=0)
     effect.cover = day_cover(paid)
     effect.decisions = [
         _decision(capability, terms, span, paid, modelled=True, advanced=False)

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 from dataclasses import replace
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
@@ -22,7 +23,11 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Employment, Permanent
 from italian_payroll_engine.irpef.models import WorkDeductionMinimum, WorkDeductionRules
 from italian_payroll_engine.pension_fund.inputs import NoPensionFund
+from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.inputs import PeriodFacts
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sector.models import YearRules
 from italian_payroll_engine.year.competence.inputs import CompetenceYearPlan
 from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
@@ -39,6 +44,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import WorkEvent
     from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
     from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
+    from italian_payroll_engine.period.context.services import RunContext
 
 # ---------------------------------------------------------------------------
 # Shared raw data — canonical source for inline fixtures across the test suite
@@ -434,3 +440,30 @@ def year_plan(
         opening_state=opening_state,
         current_year=current_year,
     )
+
+
+def run_context(
+    ccnl_id: str = "metalmeccanico-federmeccanica",
+    level_code: str = "C3",
+    *,
+    month: int = 3,
+    **fields: Any,  # noqa: ANN401
+) -> RunContext:
+    """Build the context of one 2026 run, paid on the 27th.
+
+    ``fields`` are the :class:`PeriodCalculationRequest` fields that differ
+    from a new hire of an employer of 50.
+
+    Returns:
+        What ``build_context`` gives for the request.
+    """
+    fields.setdefault("employer", EMPLOYER_50)
+    fields.setdefault("payment_date", date(2026, month, 27))
+    fields.setdefault("seniority", new_hire())
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(year=2026, month=month),
+        ccnl_id=ccnl_id,
+        level_code=level_code,
+        **fields,
+    )
+    return build_context(request, bundled_repository(), bundled_policies())

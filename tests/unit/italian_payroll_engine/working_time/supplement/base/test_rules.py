@@ -7,13 +7,19 @@ Commercio 168, ANAS 156 with thirteen monthly payments.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.allowance.models import (
+    Allowance as PayAllowance,
+)
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.event.facade import (
     HolidayWorkEvent,
@@ -25,6 +31,7 @@ from italian_payroll_engine.working_time.inputs import ShiftKind
 from italian_payroll_engine.working_time.supplement.base.rules import band_base
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.compensation.models import Allowance
     from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 _DAY = date(2026, 3, 16)
@@ -132,3 +139,87 @@ def test_a_band_with_its_own_shift_divisor_divides_the_month_by_it() -> None:
         Decimal(156),
         Decimal(10),
     )
+
+
+def _terms_with_allowance(
+    ccnl: str, minimo: int, code: str, amount: int, *, individual: bool = False
+) -> HourlyTerms:
+    monthly = Decimal(amount)
+    allowance = PayAllowance(
+        code=code,
+        description=code,
+        monthly=TimeSeries(
+            periods=(ValidityPeriod(valid_from=_DAY, valid_until=None, value=monthly),)
+        ),
+        individual=individual,
+    )
+    return replace(
+        _terms(ccnl, minimo),
+        chain=MonthlyPayChain(
+            base=Decimal(minimo),
+            seniority=Decimal(0),
+            allowances=((allowance, monthly),),
+        ),
+    )
+
+
+def test_a_bands_exclusion_overrides_the_contract_hourly_base() -> None:
+    """The night guard's gross base excludes the equalisation element: 1,600 only."""
+    ccnl = "chimica-affini-pmi-unionchimica"
+    terms = _terms_with_allowance(ccnl, 1600, "ELEMENTO_PEREQUATIVO", 100)
+    event = NightShiftEvent(_DAY, hours=Decimal(1))
+
+    base = band_base(event, "field", "night_work", _band(ccnl, "CH_NIGHT_GUARD"), terms)
+
+    assert base is not None
+    assert base.monthly == Decimal(1600)
+
+
+@pytest.mark.parametrize(("actual", "monthly"), [(False, 1680), (True, 1848)])
+def test_only_the_actual_pay_band_counts_the_superminimo(
+    *, actual: bool, monthly: int
+) -> None:
+    """With hour-only individual pay, only the actual-pay base adds 168 to 1,680."""
+    ccnl = "commercio-confcommercio"
+    terms = _terms_with_allowance(ccnl, 1680, "superminimo", 168, individual=True)
+    band = _band(ccnl, "TDS_NOTTURNO").model_copy(
+        update={"premium_on_actual_pay": actual}
+    )
+    event = NightShiftEvent(_DAY, hours=Decimal(1))
+
+    base = band_base(event, "field", "night_work", band, terms)
+
+    assert base is not None
+    assert base.monthly == Decimal(monthly)
+
+
+def test_the_maggiorazione_alone_has_its_own_base() -> None:
+    """Pulizia artigianato art. 20: the hours on the global pay, not the rate.
+
+    The minimo 1,730 over 173 is 10 an hour for the maggiorazione; the 173 of
+    superminimo stay on the hours alone.
+    """
+    ccnl = "pulizia-artigianato-confartigianato"
+    extra = cast(
+        "Allowance",
+        SimpleNamespace(
+            code="extra",
+            in_kind=False,
+            territorial=False,
+            company=False,
+            individual=False,
+        ),
+    )
+    chain = MonthlyPayChain(
+        base=Decimal(1730),
+        seniority=Decimal(0),
+        allowances=((extra, Decimal(173)),),
+    )
+    terms = replace(_terms(ccnl, 1730), chain=chain)
+    event = HolidayWorkEvent(_DAY, hours=Decimal(8))
+
+    base = band_base(event, "field", "holiday_work", _band(ccnl, "FESTIVO"), terms)
+
+    assert base is not None
+    assert (base.monthly, base.rate) == (Decimal(1730), Decimal(10))
+    assert base.hour_only == Decimal(173)

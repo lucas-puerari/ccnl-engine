@@ -8,7 +8,6 @@ from italian_payroll_engine.compensation.loyalty.rules import LoyaltySettlement
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from italian_payroll_engine.employment.period.causes.types import NaspiCase
 from italian_payroll_engine.employment.period.inputs import TerminationCause
@@ -34,7 +33,6 @@ def _missing(fact: str) -> LoyaltySettlement:
                 capability="base_salary",
                 status=CalculationStatus.INCOMPLETE,
                 fact=fact,
-                cause=IssueCause.FACT,
             ),
         )
     )

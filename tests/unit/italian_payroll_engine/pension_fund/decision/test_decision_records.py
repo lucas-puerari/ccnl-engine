@@ -267,6 +267,23 @@ def test_tfr_choice_and_monthly_share_are_recorded() -> None:
     assert dict(decision.inputs) == expected | {"tfr_to_fund": "notional"}
     assert decision.amount == Decimal(20)
 
+    # The same contribution on a paid-month basis discloses the share and minimum.
+    paid_fund = terms.fund.model_copy(update={"paid_month_only": True})
+    paid_terms = replace(
+        terms,
+        fund=paid_fund,
+        paid_share=Decimal("0.5"),
+        employee_min_rate=Decimal("0.01"),
+    )
+    decision = pension_decision(
+        _CCNl, replace(pension, terms=paid_terms), 2026, unknown=False
+    )
+    assert decision is not None
+    assert dict(decision.inputs) == expected | {
+        "paid_share": Decimal("0.5"),
+        "employee_min_rate": Decimal("0.01"),
+    }
+
 
 def test_issue_without_listed_fund_still_names_the_missing_fact() -> None:
     """Art. 1 c. 2: an unlisted fund cannot establish voluntary enrolment."""

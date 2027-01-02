@@ -1,10 +1,11 @@
-"""Unit tests for the INPS sector the employer states for a CCNL."""
+"""Unit tests for the agreement, dates and rules selected for a run."""
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, TypedDict
 
 import pytest
 
@@ -19,6 +20,8 @@ from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
     Permanent,
+    SeniorityFact,
+    SenioritySource,
     WeeklyHours,
     WorkerCategory,
 )
@@ -30,11 +33,13 @@ from italian_payroll_engine.period.context.agreement.services import (
 from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.regime.models import EmployerActivity
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _LOGISTICA = load_ccnl("logistica-trasporto-confetra")
 _METAL = load_ccnl("metalmeccanico-federmeccanica")
@@ -128,12 +133,12 @@ def _contract(
     **facts: object,
 ) -> RunContract:
     facts.setdefault("employer", EmployerProfile(headcount=Headcount(50)))
+    facts.setdefault("opening_state", PeriodState.zero())
     request = PeriodCalculationRequest(
         period_id=PeriodId(year=month[0], month=month[1]),
         payment_date=paid,
         ccnl_id=ccnl_id,
         level_code=level,
-        opening_state=PeriodState.zero(),
         **facts,  # type: ignore[arg-type]
     )
     return load_contract(request, _REPO)
@@ -155,54 +160,75 @@ def test_the_dates_of_a_run_and_the_unknowns_of_a_plain_one() -> None:
     """Nothing is asked of the employer when no rule waits for a fact."""
     ctx = _contract("commercio-confcommercio", "4")
     assert ctx.date_ctx.payment_date == date(2026, 3, 18)
+    assert ctx.tctx.competence == date(2026, 3, 1)
+    assert ctx.level.code == "4"
     assert ctx.sector_unknown == ()
     assert ctx.subsector_unknown is False
+    assert ctx.territorial_gap is None
 
 
 def test_a_level_the_agreement_does_not_hold_is_refused() -> None:
     """The level is asked before any pay is read."""
-    with pytest.raises(UnknownLevelError):
+    with pytest.raises(UnknownLevelError) as refused:
         _contract("commercio-confcommercio", "none-such")
+    assert refused.value.level_code == "none-such"
+    assert refused.value.ccnl_id == "commercio-confcommercio"
 
 
-def test_an_expired_level_is_refused_on_the_field_of_the_level() -> None:
-    """Pelli Assopellettieri: level 1 ended with 2023."""
-    with pytest.raises(InvalidInputError, match="no longer valid") as refused:
-        _contract("pelli-cuoio-industria-assopellettieri", "1")
-    assert (refused.value.field, refused.value.feature) == (
-        "Employment.level_code",
-        "base_salary",
-    )
-
-
-def test_an_option_of_another_agreement_is_refused_by_name() -> None:
-    """The message names the CCNL whose options do not hold it."""
-    employer = EmployerProfile(headcount=Headcount(50), options={"nope": "x"})
-    with pytest.raises(InvalidInputError, match="of commercio-confcommercio"):
-        _contract("commercio-confcommercio", "4", employer=employer)
-
-
-def test_a_window_counting_the_agreement_does_not_offer_is_refused() -> None:
-    """The employer's choice reaches the comporto of the CCNL."""
-    employer = EmployerProfile(headcount=Headcount(50), sickness_window_counting=True)
-    with pytest.raises(InvalidInputError, match="alternative comporto window"):
-        _contract("commercio-confcommercio", "4", employer=employer)
-
-
-def test_a_sickness_role_takes_its_own_rules() -> None:
-    """Calzaturiero: the intermedi have theirs."""
-    base = _REPO.load_ccnl("calzaturiero-assocalzaturifici")
-    assert base.work_rules is not None
-    ctx = _contract(
-        base.meta.ccnl_id,
-        base.levels[len(base.levels) // 2].code,
-        roles=frozenset({"intermedio"}),
-    )
-    assert ctx.ccnl.work_rules is not None
-    assert (
-        ctx.ccnl.work_rules.sickness_rules
-        == (base.work_rules.sickness_rules_by_role["intermedio"])
-    )
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "employer", "message", "field", "feature"),
+    [
+        # Pelli Assopellettieri: level 1 ended with 2023.
+        pytest.param(
+            "pelli-cuoio-industria-assopellettieri",
+            "1",
+            EmployerProfile(headcount=Headcount(50)),
+            "no longer valid",
+            "Employment.level_code",
+            "base_salary",
+            id="expired-level",
+        ),
+        pytest.param(
+            "commercio-confcommercio",
+            "4",
+            EmployerProfile(headcount=Headcount(50), options={"nope": "x"}),
+            "of commercio-confcommercio",
+            "EmployerProfile.options",
+            "employer_facts",
+            id="foreign-option",
+        ),
+        pytest.param(
+            "commercio-confcommercio",
+            "4",
+            EmployerProfile(headcount=Headcount(50), sickness_window_counting=True),
+            "alternative comporto window",
+            "EmployerProfile.sickness_window_counting",
+            "sickness",
+            id="unoffered-comporto-window",
+        ),
+        pytest.param(
+            "chimica-farmaceutica-federchimica",
+            "E4",
+            EmployerProfile(headcount=Headcount(50), subsector="abrasivi"),
+            "not in the table",
+            "Employment.level_code",
+            "employer_facts",
+            id="level-not-in-abrasivi-table",
+        ),
+    ],
+)
+def test_the_agreement_rejects_an_inapplicable_level_or_employer_choice(
+    ccnl_id: str,
+    level: str,
+    employer: EmployerProfile,
+    message: str,
+    field: str,
+    feature: str,
+) -> None:
+    """The agreement rejects expired or inapplicable rules on the relevant field."""
+    with pytest.raises(InvalidInputError, match=message) as refused:
+        _contract(ccnl_id, level, employer=employer)
+    assert (refused.value.field, refused.value.feature) == (field, feature)
 
 
 def _reinsertion(level: str) -> RunContract:
@@ -495,3 +521,236 @@ def test_a_role_passage_from_the_second_waits_for_the_next_month() -> None:
         opening_state=PeriodState.zero(),
     )
     assert load_contract(request, amended).level.code == held.code
+
+
+def test_a_stated_sector_is_used_for_the_run() -> None:
+    """A Logistica forwarder covered by terziario leaves no sector choice open."""
+    ctx = _contract(
+        "logistica-trasporto-confetra",
+        "4",
+        employer=EmployerProfile(
+            headcount=Headcount(50), inps_sector=TaxSector.TERZIARIO
+        ),
+    )
+    assert ctx.ccnl.meta.tax_sector is TaxSector.TERZIARIO
+    assert ctx.sector_unknown == ()
+
+
+def test_a_province_not_stated_leaves_a_territorial_gap() -> None:
+    """The provincial construction table cannot be chosen without a work province."""
+    ctx = _contract("edilizia-ance-impiegati", "4")
+    assert ctx.territorial_gap == "work_province_unknown"
+
+
+def test_an_omitted_subsector_leaves_the_choice_open() -> None:
+    """Cinema has several overtime tables without a main subsector table."""
+    ctx = _contract("cinema-audiovisivi-industria", "2")
+    assert ctx.subsector_unknown is True
+
+
+def test_the_level_category_sets_the_monthly_payments() -> None:
+    """ANIEM art. 18: D1 is operaio; Edilcassa pays the Christmas bonus."""
+    ctx = _contract("edilizia-pmi-confapi-aniem", "D1")
+    assert ctx.ccnl.parameters.additional_months.value_at(date(2026, 3, 1)) == 12
+
+
+class _SicknessFacts(TypedDict, total=False):
+    """Request facts that select a non-default sickness schedule."""
+
+    category: WorkerCategory
+    contract_type: Apprentice
+    employer: EmployerProfile
+    roles: frozenset[str]
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "facts", "table"),
+    [
+        pytest.param(
+            "calzaturiero-assocalzaturifici",
+            "4",
+            {"category": WorkerCategory.OPERAIO},
+            "operaio",
+            id="category",
+        ),
+        pytest.param(
+            "calzaturiero-assocalzaturifici",
+            "4",
+            {"roles": frozenset({"intermedio"})},
+            "role",
+            id="intermedio",
+        ),
+        pytest.param(
+            "commercio-confcommercio",
+            "4",
+            {"contract_type": Apprentice(6)},
+            "apprentice",
+            id="apprentice",
+        ),
+        pytest.param(
+            "commercio-confcommercio",
+            "OV1",
+            {},
+            "level",
+            id="sales-operator",
+        ),
+        pytest.param(
+            "logistica-trasporto-confetra",
+            "4",
+            {
+                "employer": EmployerProfile(
+                    headcount=Headcount(50), legacy_section_applicable=True
+                )
+            },
+            "legacy",
+            id="legacy-section",
+        ),
+    ],
+)
+def test_sickness_uses_the_rule_for_the_worker_or_employer(
+    ccnl_id: str, level: str, facts: _SicknessFacts, table: str
+) -> None:
+    """Use the named sickness schedule, rather than the general one."""
+    source = _REPO.load_ccnl(ccnl_id).work_rules
+    assert source is not None
+    expected: SicknessRules | None
+    if table == "operaio":
+        expected = source.sickness_rules_by_category[WorkerCategory.OPERAIO]
+    elif table == "role":
+        expected = source.sickness_rules_by_role["intermedio"]
+    elif table == "apprentice":
+        expected = source.apprentice_sickness_rules
+    elif table == "level":
+        expected = source.sickness_rules_by_level[level]
+    else:
+        expected = source.legacy_section_sickness_rules
+    assert expected is not None
+    expected = expected.in_force(date(2026, 3, 31))
+
+    work = _contract(ccnl_id, level, events=_SICK, **facts).ccnl.work_rules
+
+    assert work is not None
+    assert work.sickness_rules == expected
+
+
+def test_the_overtime_band_of_the_role_follows_the_category() -> None:
+    """Abrasivi: the operaio's top pluriweekly band starts after 48 hours."""
+    ctx = _contract(
+        "chimica-farmaceutica-federchimica",
+        "D1",
+        employer=EmployerProfile(headcount=Headcount(50), subsector="abrasivi"),
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"orario_pluriperiodale"}),
+    )
+    work = ctx.ccnl.work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    codes = {band.code for band in work.time_supplements.overtime_bands}
+    assert "OT_ABR_PLURI_48" in codes
+    assert "OT_ABR_PLURI_44" not in codes
+
+
+def _farm_fixed_term() -> RunContract:
+    return _contract(
+        "operai-agricoli-florovivaisti",
+        "Area2",
+        category=WorkerCategory.OPERAIO,
+        contract_type=FixedTerm(term_ends_on=date(2026, 9, 30)),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+
+
+def test_an_agricultural_fixed_term_has_twelve_monthly_payments() -> None:
+    """Arts. 50, 52 and 53: the third element replaces both extra months."""
+    ctx = _farm_fixed_term()
+    assert ctx.ccnl.parameters.additional_months.value_at(date(2026, 3, 1)) == 12
+
+
+def test_an_agricultural_fixed_term_accrues_tfr_at_its_contract_rate() -> None:
+    """Art. 58: 8.63% of ordinary pay, so the divisor is 1 / 0.0863."""
+    ctx = _farm_fixed_term()
+    assert ctx.year_rules.tfr.accrual_divisor == 1 / Decimal("0.0863")
+
+
+def test_stone_working_takes_cigo_instead_of_the_artisan_fund() -> None:
+    """INPS circ. 76/2022: 3.30% CIGO plus 0.60% employer CIGS above 15."""
+    ctx = _contract(
+        "legno-lapidei-artigianato-confartigianato",
+        "7",
+        employer=EmployerProfile(
+            headcount=Headcount(20),
+            subsector="lapidei",
+            activity=EmployerActivity.STONE_WORKING,
+        ),
+    )
+    assert ctx.ccnl.parameters.solidarity_fund is None
+    assert ctx.year_rules.inps is not None
+    assert ctx.year_rules.inps.wage_integration_employer_rate == Decimal("0.039")
+
+
+@pytest.mark.parametrize(
+    ("contract_type", "rate"),
+    [
+        (Permanent(), Decimal("0.0083333333")),
+        (FixedTerm(term_ends_on=date(2026, 9, 30)), Decimal(0)),
+    ],
+)
+def test_the_tertiary_telecom_fund_replaces_fis_only_for_permanent_workers(
+    contract_type: Permanent | FixedTerm, rate: Decimal
+) -> None:
+    """The employer share is two thirds of 1.25%, zero for a fixed term."""
+    ctx = _contract(
+        "telecomunicazioni-asstel",
+        "C1",
+        employer=EmployerProfile(
+            headcount=Headcount(50), inps_sector=TaxSector.TERZIARIO
+        ),
+        contract_type=contract_type,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert ctx.year_rules.inps is not None
+    assert ctx.year_rules.inps.wage_integration_employer_rate == rate
+
+
+@pytest.mark.parametrize(("hours", "level"), [(0, "C4"), (8, "C4_PRIMO_IMPIEGO")])
+def test_the_porter_entry_level_waits_for_twelve_months_of_effective_service(
+    hours: int, level: str
+) -> None:
+    """Eight unpaid hours (one day) move the end from 31 March to 1 April."""
+    opening = PeriodState.zero()
+    if hours:
+        opening = replace(
+            opening,
+            accrual=replace(
+                opening.accrual,
+                entry_absence_hours=((date(2026, 2, 4), Decimal(hours)),),
+            ),
+        )
+    ctx = _contract(
+        "portieri-fabbricati-confedilizia",
+        "C4_PRIMO_IMPIEGO",
+        employment_period=EmploymentPeriod(date(2025, 3, 31)),
+        opening_state=opening,
+    )
+    assert ctx.level.code == level
+
+
+def test_unconfirmed_company_agreements_leave_pay_elements_open() -> None:
+    """Alimentari's allowance in lieu of company bargaining needs confirmation."""
+    ctx = _contract("alimentari-federalimentare", "6")
+    assert ctx.premium_unknown == ("MANCATA_CONTRATTAZIONE",)
+
+
+def test_a_hire_cohort_prices_the_class_reached_in_the_competence_month() -> None:
+    """ANIA table 2/B: L7 enters its fifth year at 48 months, paid 3001.64."""
+    ctx = _contract(
+        "assicurazioni-ania",
+        "L7",
+        employment_period=EmploymentPeriod(date(2022, 3, 1)),
+        seniority=SeniorityFact(
+            months=47,
+            as_of=date(2026, 2, 1),
+            source=SenioritySource.EMPLOYER_RECORDS,
+        ),
+    )
+    assert ctx.level.base_salary.value_at(date(2026, 3, 1)) == Decimal("3001.64")

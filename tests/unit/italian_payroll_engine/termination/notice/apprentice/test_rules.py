@@ -2,21 +2,34 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.events import NoticeIndemnityEvent
-from italian_payroll_engine.inputs import Apprentice, FixedTerm, Permanent
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    DismissalGround,
+    FixedTerm,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
 from italian_payroll_engine.termination.notice.apprentice.rules import (
     apprentice_end_period,
     apprentice_notice,
 )
 from italian_payroll_engine.termination.notice.band.models import NoticeBand
+from italian_payroll_engine.termination.notice.models import NoticeRules
+from tests.unit.italian_payroll_engine.termination.notice.apprentice.builders import (
+    terms_of,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.termination.notice.services import NoticeTerms
@@ -164,28 +177,79 @@ def test_the_notice_within_the_probation_of_an_apprentice(
     assert (None if own is None else own.days) == days
 
 
-def test_a_dismissal_at_the_end_of_training_takes_the_months_of_the_ccnl() -> None:
-    """ABI: one month from 1 April, so to 30 April."""
+@pytest.mark.parametrize(
+    ("end", "first"),
+    [(date(2026, 3, 30), _END), (_END, date(2026, 4, 1))],
+)
+def test_a_dismissal_at_the_end_of_training_takes_the_months_of_the_ccnl(
+    end: date, first: date
+) -> None:
+    """ABI: add one month to the term itself, so both March terms end on 30 April."""
     work = load_ccnl("bancari-abi").work_rules
     assert work is not None
     assert work.notice is not None
-    terms = cast(
-        "NoticeTerms",
-        SimpleNamespace(
-            rules=work.notice,
-            training_ended_on=_END,
-            level="3A1",
-            week_days=None,
-            holidays=None,
-            absences=(),
-        ),
+    terms = terms_of(work.notice, None, end, level="3A1")
+
+    period = apprentice_end_period(
+        NoticeIndemnityEvent(date(2026, 3, 10)), terms, _D, end
     )
+
+    assert period is not None
+    assert (period.first_day, period.last_day) == (first, date(2026, 4, 30))
+    assert (period.band.levels, period.band.causes) == (("3A1",), (_D,))
+    assert (period.band.months, period.band.days) == (1, 0)
+
+
+def _by_level(band: NoticeBand, end: date) -> NoticeTerms:
+    assert _RULES is not None
+    assert _RULES.notice is not None
+    rules = NoticeRules(
+        bands=(band,),
+        apprentice_end_by_level=True,
+        provenance=_RULES.notice.provenance,
+    )
+    seniority = SeniorityFact.since(date(2024, 4, 1), SenioritySource.EMPLOYER_RECORDS)
+    return terms_of(rules, seniority, end, level="4")
+
+
+def test_the_notice_by_level_uses_the_dismissal_ground() -> None:
+    """The closure band gives five calendar days, from 1 to 5 April."""
+    ground = DismissalGround.CLOSURE
+    band = NoticeBand(levels=("4",), causes=(_D,), grounds=(ground,), days=5)
+    terms = replace(_by_level(band, _END), ground=ground)
 
     period = apprentice_end_period(
         NoticeIndemnityEvent(date(2026, 3, 10)), terms, _D, _END
     )
 
     assert period is not None
-    assert (period.first_day, period.last_day) == (date(2026, 4, 1), date(2026, 4, 30))
-    assert (period.band.levels, period.band.causes) == (("3A1",), (_D,))
-    assert (period.band.months, period.band.days) == (1, 0)
+    assert period.last_day == date(2026, 4, 5)
+
+
+@pytest.mark.parametrize(
+    ("with_holidays", "sick", "last"),
+    [
+        (False, False, date(2026, 4, 7)),  # Fri 3, Mon 6, Tue 7.
+        (True, False, date(2026, 4, 8)),  # Skip Easter Monday 6.
+        (True, True, date(2026, 4, 9)),  # Also skip sickness on Tue 7.
+    ],
+)
+def test_working_notice_at_the_term_skips_holidays_and_suspending_absences(
+    with_holidays: bool, sick: bool, last: date
+) -> None:
+    """Three weekdays from Good Friday, excluding the holiday and sickness."""
+    end = date(2026, 4, 2)
+    band = NoticeBand(levels=("4",), causes=(_D,), days=3, working_days=True)
+    tuesday = date(2026, 4, 7)
+    terms = replace(
+        _by_level(band, end),
+        holidays=load_national_holidays() if with_holidays else None,
+        absences=((tuesday, tuesday),) if sick else (),
+    )
+
+    period = apprentice_end_period(
+        NoticeIndemnityEvent(date(2026, 3, 10)), terms, _D, end
+    )
+
+    assert period is not None
+    assert (period.first_day, period.last_day) == (date(2026, 4, 3), last)
