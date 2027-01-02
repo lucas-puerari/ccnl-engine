@@ -108,7 +108,9 @@ class OvertimeBand(BaseModel):
     all if ``None`` (Federmeccanica art. 7); ``after_night_shift`` to that after a night
     shift of so many hours; ``role``, to an ``Employment.roles`` code, replacing the
     general band; ``occasional`` alike (not ``OvertimeEvent.non_occasional``).
-    ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri).
+    ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri);
+    ``multiweek_hour_paid`` pays the hour too of a kind otherwise in the pay of the
+    schedule (Mobilità Area AF art. 28.3.2: the hours beyond those of the month).
     ``premium_on_actual_pay``: the individual elements count in the premium of an
     ``hour_only`` CCNL too (Commercio art. 96). ``exception``: a case the clause leaves
     out and no event states (notice). ``tfr``: in the TFR base, over the CCNL's rule.
@@ -142,6 +144,7 @@ class OvertimeBand(BaseModel):
     after_night_shift: Decimal | None = Field(default=None, gt=Decimal(0))
     occasional: bool | None = None
     hour_paid: bool = True
+    multiweek_hour_paid: bool = False
     premium_on_actual_pay: bool = False
     exception: str | None = None
     tfr: SupplementTfr | None = None

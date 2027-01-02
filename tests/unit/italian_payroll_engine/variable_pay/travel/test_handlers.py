@@ -91,6 +91,41 @@ def test_exempt_part(changes: dict[str, object], exempt: str, reason: str) -> No
     assert assessment.reason_code == reason
 
 
+def test_reduced_diaria_is_dispatched_and_labelled(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The reduced rate goes through the normal travel tax assessment."""
+    event = _trip(daily_amount=None, days=1, reduced_diaria="non_continuous")
+    rules = present(
+        present(
+            load_ccnl("autoferrotranvieri-internavigatori").work_rules
+        ).travel_allowance
+    )
+    terms = TravelTerms(rules, "test")
+
+    def reduced(
+        trip: TravelAllowanceEvent, rule: CcnlTravelAllowance, info: TravelTerms
+    ) -> Decimal:
+        """Return a fixed test rate after checking the handler arguments.
+
+        Returns:
+            The stub daily rate.
+        """
+        assert (trip, rule, info) == (event, rules, terms)
+        return Decimal("9.60")
+
+    monkeypatch.setattr(
+        "italian_payroll_engine.variable_pay.travel.handlers.reduced_daily_amount",
+        reduced,
+    )
+    amount = _daily_amount(event, terms)
+    decision = TravelAllowanceAssessment(event, _RULES, 2026, amount).decision()
+
+    assert amount == Decimal("9.60")
+    assert decision.inputs["reduced_diaria"] == "non_continuous"
+    assert decision.inputs["exempt_amount"] == amount
+
+
 def test_idle_days_keep_their_own_decision_reason() -> None:
     """Two idle days at 25 are taxable in full, with their own reason."""
     event = _trip(

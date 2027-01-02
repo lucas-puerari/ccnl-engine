@@ -233,6 +233,7 @@ def test_travel_monthly_bases_distinguish_minimum_normal_and_effective_pay(
     assert terms.monthly("pay") == Decimal("1867.28")
     assert terms.monthly("pay", excluded=("IND_CASSA",)) == Decimal("1804.41")
     assert terms.superminimi == Decimal(50)
+    assert terms.full_time_pay_parts == terms.pay_parts
 
 
 def test_travel_terms_carry_the_selectors_of_the_contractual_allowance(

@@ -77,9 +77,9 @@ def test_the_edr_is_paid_whole_in_a_month_of_sickness() -> None:
 
 
 def test_a_holiday_on_sunday_pays_the_quota_without_the_edr() -> None:
-    """25 April 2027 is a Sunday: 1,346.11 / 26 = 51.77, not 52.65."""
+    """25 April 2027 is a Sunday: 1,346.11 / 30 = 44.87, not 45.63."""
     items = _items(_run(2027, 4))
 
     assert items["sunday_holiday_2027-04-regular"] == money(
-        Decimal("1346.11") / Decimal(26)
+        Decimal("1346.11") / Decimal(30)
     )

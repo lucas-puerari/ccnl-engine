@@ -17,12 +17,16 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.inputs import WorkerCategory
 from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.rules import (
+    band_daily_amount,
     capped,
     discounted_daily,
     divided_band,
+    frozen_rises,
+    reduced_daily_amount,
     tfr_part,
     unstated_duration,
 )
@@ -152,26 +156,41 @@ def test_an_unstated_tfr_base_reports_the_trip_date_and_how_to_supply_it(
 
 
 @pytest.mark.parametrize(
-    ("share", "overnight", "expected"),
+    ("share", "overnight", "dormitory", "expected"),
     [
-        ("0", None, "0"),
-        ("0", True, "0"),
-        ("0.15", False, "7.99"),
-        ("0.15", True, "29.29"),
-        ("0.50", False, "26.63"),
-        ("0.50", True, "47.93"),
+        ("0", None, False, "0"),
+        ("0", True, True, "0"),
+        ("0.15", False, False, "7.99"),
+        ("0.15", True, False, "29.29"),
+        ("0.50", False, True, "26.63"),
+        ("0.50", True, False, "47.93"),
+        ("0.50", True, True, "31.95"),
     ],
 )
 def test_asstra_adds_the_overnight_share_only_to_a_positive_diaria(
     share: str,
     overnight: bool | None,
     expected: str,
+    *,
+    dormitory: bool,
 ) -> None:
-    """Art. 20 cc. 4, 11: €1597.65 / 30 times the band plus 40% for a night."""
+    """Art. 20 cc. 4, 11: 1597.65 / 30 times the band plus 40% or 10% at night."""
     rule = _rules("autoferrotranvieri-internavigatori")
-    event = _event(days=1, overnight=overnight)
+    event = _event(days=1, overnight=overnight, company_dormitory=dormitory)
     assert divided_band(event, rule, Decimal(share), Decimal("1597.65")) == Decimal(
         expected
+    )
+
+
+def test_a_dormitory_does_not_change_the_rate_without_a_special_share() -> None:
+    """Without a contractual dormitory share the event keeps the ordinary rate."""
+    rule = _rules("autoferrotranvieri-internavigatori").model_copy(
+        update={"dormitory_overnight_share": None}
+    )
+    event = _event(days=1, overnight=True, company_dormitory=True)
+
+    assert divided_band(event, rule, Decimal("0.50"), Decimal("1597.65")) == Decimal(
+        "47.93"
     )
 
 
@@ -317,3 +336,86 @@ def test_notice_for_assuming_a_mission_exceeded_the_day(
         blocks=False,
     )
     assert notices == ([notice] if expected else [])
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "hourly", "rises"),
+    [
+        ("autoferrotranvieri-internavigatori", "140", None, "200.00"),
+        (
+            "autoferrotranvieri-internavigatori",
+            "140",
+            HourlyTerms(day_share=Decimal("0.5")),
+            "100.00",
+        ),
+        ("autoferrotranvieri-internavigatori", None, None, "0"),
+        ("fiori-recisi-ancef", "1", None, "0"),
+    ],
+    ids=["full-time", "half-time", "no-level", "no-freeze"],
+)
+def test_the_rises_a_frozen_diaria_leaves_out(
+    ccnl_id: str, level: str | None, hourly: HourlyTerms | None, rises: str
+) -> None:
+    """250 euro at 175 from March 2025: 200 at 140, half of it at half time."""
+    rules = _rules(ccnl_id)
+    terms = TravelTerms(rules, ccnl_id, hourly=hourly, level_code=level)
+
+    assert frozen_rises(_event(), rules, terms) == Decimal(rises)
+
+
+def test_a_frozen_diaria_is_a_share_of_the_pay_without_the_rises() -> None:
+    """(1,700.00 - 200.00) / 30 x 50%: 25.00."""
+    ccnl_id = "autoferrotranvieri-internavigatori"
+    rules = _rules(ccnl_id)
+    terms = TravelTerms(
+        rules, ccnl_id, monthly_pay=Decimal("1700.00"), level_code="140"
+    )
+    event = _event(days=1, hours_away=Decimal(13), overnight=False)
+
+    assert band_daily_amount(event, rules, terms) == Decimal("25.00")
+
+
+@pytest.mark.parametrize(
+    ("subsector", "mode", "hours", "night", "amount"),
+    [
+        (None, "continuous", "6", False, "5.10"),
+        (None, "continuous", "10.01", True, "33.60"),
+        (None, "non_continuous", "10", False, "0.00"),
+        (None, "non_continuous", "14", True, "27.37"),
+        (None, "non_continuous", "14.01", False, "13.60"),
+        ("anav", "continuous", "14", False, "0.00"),
+    ],
+)
+def test_reduced_bands_use_current_pay_but_the_night_uses_frozen_pay(
+    subsector: str | None, mode: str, hours: str, *, night: bool, amount: str
+) -> None:
+    """Use full-time 1,700/30 for the band and 1,500/30 for 40% at night."""
+    ccnl_id = "autoferrotranvieri-internavigatori"
+    rules = _rules(ccnl_id)
+    terms = TravelTerms(
+        rules,
+        ccnl_id,
+        monthly_pay=Decimal(850),
+        level_code="140",
+        full_time_pay_parts=(("base", Decimal(1700)), ("EDR_2024", Decimal(30))),
+        hourly=HourlyTerms(day_share=Decimal("0.5")),
+        subsector=subsector,
+        category=WorkerCategory.OPERAIO,
+    )
+    event = _event(hours_away=Decimal(hours), reduced_diaria=mode, overnight=night)
+
+    assert reduced_daily_amount(event, present(terms.resolved(_DAY)), terms) == Decimal(
+        amount
+    )
+
+
+def test_a_reduced_diaria_without_an_overnight_rate_has_no_night_quota() -> None:
+    """An absent night rate adds zero; a missing divisor has unit value."""
+    ccnl_id = "autoferrotranvieri-internavigatori"
+    rules = _rules(ccnl_id).model_copy(
+        update={"overnight_share": None, "bands_divisor": None}
+    )
+    event = _event(hours_away=Decimal(6), reduced_diaria="continuous", overnight=True)
+    terms = TravelTerms(rules, ccnl_id, monthly_pay=Decimal(100))
+
+    assert reduced_daily_amount(event, rules, terms) == Decimal("9.00")

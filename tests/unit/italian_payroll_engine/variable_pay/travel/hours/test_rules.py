@@ -13,26 +13,40 @@ from typing import cast
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.errors import (
+    InvalidInputError,
+    MissingRequiredFactError,
+    MissingRuleError,
+)
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.hours.rules import (
     TRAVEL_HOURS_UNSTATED,
+    hourly_service_daily,
     travel_hours_pay,
     travel_wage,
     unstated_hours,
 )
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.travel.hours.models import (
+    TravelHourlyService,
+)
 from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 _CCNL = load_ccnl("metalmeccanico-federmeccanica")
 _DAY = date(2026, 3, 10)
 _NONE = Decimal(0)
+_MISSING = RuleProvenance(status=ProvenanceStatus.MISSING)
 
 
 def _event(**facts: object) -> TravelAllowanceEvent:
@@ -342,6 +356,106 @@ def test_daily_cap_on_paid_travel_hours(hours: str, pay: str) -> None:
     assert travel_hours_pay(
         _event(days=2, travel_hours=Decimal(hours)), terms, _NONE
     ) == Decimal(pay)
+
+
+def _from_2026(amount: str) -> TimeSeries:
+    return TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 1, 1), valid_until=None, value=Decimal(amount)
+            ),
+        )
+    )
+
+
+def _service(**facts: object) -> Decimal:
+    """Pay 1.60 an hour in Italy for the service ``away``, none abroad.
+
+    Returns:
+        The amount of each day of the event.
+    """
+    rules = CcnlTravelAllowance(
+        travel_hours_share=Decimal("0.5"),
+        hourly_services={
+            "away": TravelHourlyService(
+                italy=_from_2026("1.60"),
+                abroad=_from_2026("2.00"),
+                provenance=_MISSING,
+            ),
+            "domestic": TravelHourlyService(
+                italy=_from_2026("1.00"),
+                provenance=_MISSING,
+            ),
+        },
+    )
+    return hourly_service_daily(_event(**facts), rules, "x")
+
+
+@pytest.mark.parametrize(
+    ("facts", "daily"),
+    [
+        ({"hourly_service": "away", "mission_hours": Decimal(30)}, "48.00"),
+        ({"hourly_service": "away", "mission_hours": Decimal("30.5")}, "48.00"),
+        ({"hourly_service": "away", "mission_hours": Decimal("31.5")}, "49.60"),
+        ({"hourly_service": "away", "mission_hours": Decimal("30.51")}, "49.60"),
+        ({"hourly_service": "away", "mission_hours": Decimal(30), "days": 4}, "12.00"),
+        (
+            {"hourly_service": "away", "mission_hours": Decimal(30), "abroad": True},
+            "60",
+        ),
+    ],
+    ids=["whole", "half-an-hour", "odd-half-an-hour", "over-half", "by-day", "abroad"],
+)
+def test_a_service_is_paid_by_the_whole_hour(
+    facts: dict[str, object], daily: str
+) -> None:
+    """Mobilità art. 77.2.1: a fraction over thirty minutes is an hour."""
+    assert _service(**facts) == Decimal(daily)
+
+
+def test_a_service_the_ccnl_cannot_price() -> None:
+    """An unknown service, one without its hours, one without an amount abroad."""
+    with pytest.raises(InvalidInputError) as unknown:
+        _service(hourly_service="other", mission_hours=Decimal(3))
+    assert str(unknown.value) == (
+        "the CCNL pays by the hour these services: away, domestic"
+    )
+    assert unknown.value.field == "TravelAllowanceEvent.hourly_service"
+    assert unknown.value.feature == "travel_allowance"
+
+    with pytest.raises(MissingRequiredFactError) as unstated:
+        _service(hourly_service="away")
+    assert str(unstated.value) == (
+        "the CCNL pays this service by the hour: its hours are not stated"
+    )
+    assert unstated.value.feature == "travel_allowance"
+    assert unstated.value.remediation == "State TravelAllowanceEvent.mission_hours."
+
+    with pytest.raises(MissingRuleError) as abroad:
+        _service(hourly_service="domestic", mission_hours=Decimal(3), abroad=True)
+    assert abroad.value.detail == "the CCNL states no amount of this service abroad"
+    assert (abroad.value.as_of, abroad.value.feature) == (_DAY, "travel_allowance")
+
+
+def test_a_ccnl_without_hourly_services_names_none() -> None:
+    """The error says that the CCNL pays no service by the hour."""
+    event = _event(hourly_service="away", mission_hours=Decimal(3))
+    rules = CcnlTravelAllowance(travel_hours_share=Decimal("0.5"))
+
+    with pytest.raises(InvalidInputError, match=r"these services: none$"):
+        hourly_service_daily(event, rules, "x")
+
+
+def test_an_hour_before_the_amounts_names_the_ruleset() -> None:
+    """A day out of the series is a missing rule of the CCNL."""
+    with pytest.raises(MissingRuleError) as error:
+        _service(
+            hourly_service="away",
+            mission_hours=Decimal(3),
+            event_date=date(2025, 12, 31),
+        )
+
+    assert (error.value.ruleset, error.value.feature) == ("x", "travel_allowance")
 
 
 def _police(

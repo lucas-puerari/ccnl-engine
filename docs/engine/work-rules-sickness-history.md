@@ -46,6 +46,7 @@ Un dato ignoto blocca con `provisional` solo se può cambiare un giorno pagato.
 | `sickness_fixed_term_proportion` | Il contratto a termine ha fasce proporzionali non modellate. |
 | `sickness_contract_months_unknown` | Per Federmeccanica a termine, oltre i giorni riconosciuti per un contratto di un mese, indica `FixedTerm.planned_months`. |
 | `sickness_dependants_unknown` | Avviso non bloccante quando INPS paga un giorno di ricovero. Compila `SicknessEpisode.has_dependants`. |
+| `sickness_dependants_unstated` | Avviso non bloccante: nei giorni a paga ridotta il CCNL paga di più chi ha diversi familiari a carico (Autoferrotranvieri, più di due). Compila `SicknessEpisode.dependants`; senza il dato vale la quota ordinaria. |
 | `inps_seasonal_payer_unknown` | Avviso non bloccante: stagionalità ignota con indennità INPS, oppure clausola dello stagionale non letta. Compila `FixedTerm.peak_period` se il dato manca. |
 
 Nel reinserimento permanente, `EntryPay.comporto` limita i giorni di malattia cumulati dall’assunzione. Indica `EmploymentPeriod.started_on`. Oltre il limite vale il normale trattamento dopo il comporto.

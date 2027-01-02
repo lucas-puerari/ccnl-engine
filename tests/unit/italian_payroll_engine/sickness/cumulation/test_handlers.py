@@ -13,6 +13,9 @@ import pytest
 
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.sickness.cumulation import handlers
+from italian_payroll_engine.sickness.cumulation.dependants.models import (
+    DependantsRate,
+)
 from italian_payroll_engine.sickness.cumulation.handlers import (
     BAND_CHANGES,
     DISABILITY_ACCRUAL,
@@ -142,6 +145,7 @@ def _ccnl_terms(
     pay_count: bool = False,
     comporto: bool | None = None,
     year_cap_exempts_stays: bool = False,
+    dependants: bool = False,
 ) -> SicknessTerms:
     cumulation = SimpleNamespace(
         serious_illness=object() if serious else None,
@@ -155,6 +159,9 @@ def _ccnl_terms(
         else SimpleNamespace(pay_as_other_days=comporto),
         extra_months_within_comporto=False,
         leave_past_comporto=None,
+        dependants_rate=DependantsRate(more_than=2, rate=Decimal(1))
+        if dependants
+        else None,
     )
     rules = SimpleNamespace(
         ccnl=SimpleNamespace(
@@ -212,6 +219,17 @@ def test_reduced_days_ask_for_what_the_ccnl_pays_in_full(
     assert facts.get(SERIOUS_ILLNESS_UNKNOWN, "serious_illness") == "serious_illness"
     assert facts.get(HOSPITAL_STAY_UNKNOWN, "hospital_stays") == "hospital_stays"
     assert all(i.cause is IssueCause.RULE for i in issues if i.fact is None)
+
+
+def test_reduced_days_ask_for_the_dependants_the_ccnl_pays_more() -> None:
+    """After the hospital stays; nothing once they are counted."""
+    terms = _ccnl_terms(serious=False, hospital=False, dependants=True)
+
+    asked = cumulation_issues(_EPISODE, _REDUCED, terms)
+    counted = cumulation_issues(replace(_EPISODE, dependants=3), _REDUCED, terms)
+
+    assert [i.code for i in asked] == [HOSPITAL_STAY, "sickness_dependants_unstated"]
+    assert [i.code for i in counted] == [HOSPITAL_STAY]
 
 
 def test_reduced_days_of_a_ccnl_without_those_rules_ask_nothing() -> None:

@@ -236,3 +236,31 @@ def test_incompatible_brackets_report_the_presence_feature() -> None:
     with pytest.raises(InvalidInputError) as caught:
         add_daily_presence(chain, (bracket, bracket), _DAY, frozenset(), 1, None)
     assert caught.value.feature == "presence_allowances"
+
+
+def test_an_allowance_of_the_ferie_alone_reads_no_attendance() -> None:
+    """Two days of leave pay two; a month without leave pays nothing."""
+    rate = TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=_DAY, valid_until=None, value=Decimal("2.50")),
+        )
+    )
+    rule = _rule(day_kind="ferie", ferie_from=date(2026, 3, 10), rate=rate)
+    paid = [
+        add_daily_presence(
+            MonthlyPayChain(Decimal(1000), Decimal(0), ()),
+            (rule,),
+            _DAY,
+            frozenset(),
+            20,
+            20,
+            Decimal(ferie),
+            eligible_days=20,
+        ).allowances
+        for ferie in (2, 0)
+    ]
+
+    assert [[amount for _, amount in month] for month in paid] == [
+        [Decimal("5.00")],
+        [],
+    ]

@@ -457,9 +457,15 @@ def test_the_cause_decides_who_owes(
             "fact",
         ),
         (
-            {"ccnl": "autoferrotranvieri-internavigatori", "level": "100"},
+            {"ccnl": "forze-polizia-ordinamento-civile", "level": "AGENTE"},
             _notice(date(2026, 3, 10)),
             "notice_rule_missing",
+            "rule",
+        ),
+        (
+            {"ccnl": "autoferrotranvieri-internavigatori", "level": "130"},
+            _notice(date(2026, 3, 10)),
+            "notice_band_missing",
             "rule",
         ),
         (
@@ -473,7 +479,7 @@ def test_the_cause_decides_who_owes(
 def test_what_the_engine_cannot_pay_it_reports(
     kwargs: dict[str, object], event: NoticeIndemnityEvent, code: str, cause: str
 ) -> None:
-    """A worker's debt, an unknown cause, a CCNL without notice, no service."""
+    """A debt of the worker, an unknown cause, no clause or band, no service."""
     result = _run(event, **kwargs)  # type: ignore[arg-type]
 
     assert _indemnity(result) is None

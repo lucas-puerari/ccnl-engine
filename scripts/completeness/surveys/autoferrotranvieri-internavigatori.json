@@ -42,6 +42,48 @@
       "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae",
       "version": "Testo unico 23 luglio 1976 aggiornato al 1989, deposito CNEL 735",
       "signed_on": "1976-07-23"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151623",
+      "sha256": "71543b84d3fe5daf779f1acbdafeb77e9e2fc15fd4426f45cbeec6b0cc36c773",
+      "version": "Accordo nazionale 10 maggio 2022, signed (CNEL deposit 151623)",
+      "signed_on": "2022-05-10"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+      "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129",
+      "version": "Accordo nazionale 27 novembre 2000 (CNEL deposit 728, typed transcription without signatures or pages)",
+      "signed_on": "2000-11-27"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/731",
+      "sha256": "2006808956233fc6e49baf6fce4c15546f85a347dc611432626715a3653d478a",
+      "version": "Accordo nazionale 4 aprile 2001 (CNEL deposit 731, typed transcription without signatures or pages)",
+      "signed_on": "2001-04-04"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/732",
+      "sha256": "d66b0d9822e77f9f2f61909e168794ece7bbbb93e4e063e61af18f8549f59983",
+      "version": "Accordo nazionale 10 ottobre 2001 (CNEL deposit 732, typed transcription without signatures or pages)",
+      "signed_on": "2001-10-10"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/734",
+      "sha256": "7ee18ad00f1bbe288d5815110058aa33a9f7ff92ff81b1bf44739f58df415a5e",
+      "version": "Accordo nazionale 14 dicembre 2004 (CNEL deposit 734, typed transcription without signatures or pages)",
+      "signed_on": "2004-12-14"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/746",
+      "sha256": "b660d0c7097f2323004a5dd473690c1cc2af6ba9dd56c41162ffb10716057710",
+      "version": "Accordo nazionale 25 luglio 1997 (CNEL deposit 746, typed transcription without signatures or pages)",
+      "signed_on": "1997-07-25"
+    },
+    {
+      "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+      "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff",
+      "version": "October 2018 ASSTRA coordinated text (publication date)",
+      "signed_on": "2018-10-23"
     }
   ],
   "institutes": [
@@ -102,11 +144,22 @@
     },
     {
       "id": "annual_leave",
+      "variant": "daily_allowance_8_euro",
+      "clause": "art. 4 c. 2",
+      "text": 7,
+      "page": 2,
+      "quote": "“indennità retribuzione ferie” del valore di euro 8,00 giornalieri",
+      "requirement_ids": [
+        "annual_leave_daily_allowance_8_euro"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "higher_parameter_202",
-      "clause": "CCNL 2000 art. 5",
-      "text": 1,
-      "page": 87,
-      "quote": "26 giorni lavorativi per gli agenti con anzianità di servizio superiore al 20° anno",
+      "clause": "art. 4 c. 3",
+      "text": 7,
+      "page": 2,
+      "quote": "per gli agenti cui è attribuito un parametro retributivo pari o superiore a 202",
       "requirement_ids": [
         "annual_leave_higher_parameter_202"
       ]
@@ -114,9 +167,9 @@
     {
       "id": "annual_leave",
       "variant": "over_20_years",
-      "clause": "CCNL 1980 art. 10",
-      "text": 1,
-      "page": 28,
+      "clause": "art. 4 c. 3",
+      "text": 7,
+      "page": 2,
       "quote": "26 giorni lavorativi per gli agenti con anzianità di servizio superiore al 20° anno",
       "requirement_ids": [
         "annual_leave_over_20_years"
@@ -125,10 +178,10 @@
     {
       "id": "annual_leave",
       "variant": "under_20_years",
-      "clause": "CCNL 1980 art. 10",
-      "text": 1,
-      "page": 28,
-      "quote": "25 giorni lavorativi per gli agenti con anzianità di servizio fino al 20° anno incluso;",
+      "clause": "art. 4 c. 3",
+      "text": 7,
+      "page": 2,
+      "quote": "25 giorni lavorativi per gli agenti con anzianità di servizio fino al 20° anno",
       "requirement_ids": [
         "annual_leave_under_20_years"
       ]
@@ -169,10 +222,10 @@
     {
       "id": "base_salary",
       "variant": "driver_effective_service",
-      "clause": "CCNL 2000 art. 2 C.2/1",
-      "text": 1,
-      "page": 78,
-      "quote": "Dall’anzianità di qualifica di cui al precedente comma sono detratti i periodi di:",
+      "clause": "art. 2 lett. C.2/1",
+      "text": 8,
+      "page": null,
+      "quote": "dall'anzianità di qualifica di cui al precedente comma sono detratti i periodi di:",
       "requirement_ids": [
         "base_salary_driver_effective_service"
       ]
@@ -180,10 +233,10 @@
     {
       "id": "base_salary",
       "variant": "fta_8_16_years",
-      "clause": "CCNL 2004 art. 4",
-      "text": 1,
-      "page": 118,
-      "quote": "Dopo 8 anni di svolgimento delle mansioni",
+      "clause": "art. 4, table C. 1/7",
+      "text": 11,
+      "page": null,
+      "quote": "Dopo 8 anni di svolgimento delle mansioni proprie della figura (2) di cui almeno 5 anni di svolgimento delle mansioni di \"manovra degli impianti a fune\"",
       "requirement_ids": [
         "base_salary_fta_8_16_years"
       ]
@@ -191,10 +244,10 @@
     {
       "id": "base_salary",
       "variant": "funicular_licensed_service",
-      "clause": "Accordo 4 aprile 2001 C.2/8",
-      "text": 1,
-      "page": 98,
-      "quote": "Le anzianità maturate durante i contratti di apprendistato",
+      "clause": "lett. C.2/8",
+      "text": 9,
+      "page": null,
+      "quote": "maturate durante i contratti di apprendistato, finalizzati all'acquisizione delle qualifiche di cui al precedente comma 2, sono computate per intero",
       "requirement_ids": [
         "base_salary_funicular_licensed_service"
       ]
@@ -213,9 +266,9 @@
     {
       "id": "base_salary",
       "variant": "funicular_qualifying_service",
-      "clause": "Accordo 4 aprile 2001 C.2/7",
-      "text": 1,
-      "page": 97,
+      "clause": "lett. C.1/7 note 1",
+      "text": 9,
+      "page": null,
       "quote": "Decorsi, comunque, 4 anni acquisisce il parametro 145",
       "requirement_ids": [
         "base_salary_funicular_qualifying_service"
@@ -235,10 +288,10 @@
     {
       "id": "base_salary",
       "variant": "maintenance_effective_service",
-      "clause": "CCNL 2000 art. 2 C.2/6",
-      "text": 1,
-      "page": 81,
-      "quote": "Le anzianità di cui al comma 2, maturate durante i contratti a tempo determinato",
+      "clause": "art. 2 lett. C.2/6",
+      "text": 8,
+      "page": null,
+      "quote": "maturate durante i contratti a tempo determinato sono computate per intero",
       "requirement_ids": [
         "base_salary_maintenance_effective_service"
       ]
@@ -246,10 +299,10 @@
     {
       "id": "base_salary",
       "variant": "maintenance_six_years",
-      "clause": "CCNL 2000 art. 2 C.1/2",
-      "text": 1,
-      "page": 76,
-      "quote": "Dopo 6 anni di svolgimento delle mansioni",
+      "clause": "art. 2 lett. C.1/2",
+      "text": 8,
+      "page": null,
+      "quote": "dopo 6 anni di svolgimento \" \" 160 mansioni proprie della figura",
       "requirement_ids": [
         "base_salary_maintenance_six_years"
       ]
@@ -268,10 +321,10 @@
     {
       "id": "base_salary",
       "variant": "office_and_station_six_years",
-      "clause": "CCNL 2000 art. 2 C.1/3-4",
-      "text": 1,
-      "page": 77,
-      "quote": "Dopo 6 anni di svolgimento delle mansioni",
+      "clause": "art. 2 lett. C.1/3 and C.1/4",
+      "text": 8,
+      "page": null,
+      "quote": "dopo 6 anni di svolgimento mansioni \" \" \" 143 proprie della figura",
       "requirement_ids": [
         "base_salary_office_and_station_six_years"
       ]
@@ -279,10 +332,10 @@
     {
       "id": "base_salary",
       "variant": "office_maintenance_parameters",
-      "clause": "CCNL 2000 art. 2",
-      "text": 1,
-      "page": 75,
-      "quote": "Operatore qualificato (140 - 160)",
+      "clause": "art. 2 lett. C.1/2 and C.1/3",
+      "text": 8,
+      "page": null,
+      "quote": "dopo 6 anni di svolgimento mansioni \" \" 155 proprie della figura",
       "requirement_ids": [
         "base_salary_office_maintenance_parameters"
       ]
@@ -290,10 +343,10 @@
     {
       "id": "base_salary",
       "variant": "operator_driver_progression",
-      "clause": "CCNL 2000 art. 2",
-      "text": 1,
-      "page": 73,
-      "quote": "Operatore di esercizio (140 -158 - 175 - 183)",
+      "clause": "art. 4, table C1/1",
+      "text": 11,
+      "page": null,
+      "quote": "158 dopo 8 anni di guida effettiva (1) 175 dopo 16 anni di guida effettiva (1) 183 dopo 21 anni di guida effettiva (1)",
       "requirement_ids": [
         "base_salary_operator_driver_progression"
       ]
@@ -334,10 +387,10 @@
     {
       "id": "base_salary",
       "variant": "port_cableway_operator_seniority",
-      "clause": "Accordo 10 ottobre 2001 C.2/12",
-      "text": 1,
-      "page": 102,
-      "quote": "Dall’anzianità di qualifica di cui al precedente comma sono detratti i periodi di:",
+      "clause": "lett. C.2/12",
+      "text": 10,
+      "page": null,
+      "quote": "dall'anzianità di qualifica di cui al precedente comma sono detratti i periodi di:",
       "requirement_ids": [
         "base_salary_port_cableway_operator_seniority"
       ]
@@ -356,10 +409,10 @@
     {
       "id": "base_salary",
       "variant": "port_cableway_progression",
-      "clause": "Accordo 10 ottobre 2001 C.1/11",
-      "text": 1,
-      "page": 100,
-      "quote": "dopo 8 anni di svolgimento delle mansioni proprie",
+      "clause": "lett. C.1/11",
+      "text": 10,
+      "page": null,
+      "quote": "dopo 12 anni di svolgimento delle \" 139 mansioni proprie della figura",
       "requirement_ids": [
         "base_salary_port_cableway_progression"
       ]
@@ -367,10 +420,10 @@
     {
       "id": "base_salary",
       "variant": "port_cableway_seniority",
-      "clause": "Accordo 10 ottobre 2001 C.2/10",
-      "text": 1,
-      "page": 101,
-      "quote": "Concorrono alla determinazione dell’anzianità specifica anche i periodi utili",
+      "clause": "lett. C.2/10",
+      "text": 10,
+      "page": null,
+      "quote": "concorrono alla determinazione dell'anzianità specifica anche i periodi utili ai fini dell'acquisizione dei parametri",
       "requirement_ids": [
         "base_salary_port_cableway_seniority"
       ]
@@ -400,10 +453,10 @@
     {
       "id": "base_salary",
       "variant": "rail_driver_parameter_progression",
-      "clause": "CCNL 2000 art. 2",
-      "text": 1,
-      "page": 74,
-      "quote": "Macchinista (153 - 165 - 183 - 190)",
+      "clause": "art. 4, table C.1/6",
+      "text": 11,
+      "page": null,
+      "quote": "165 Dopo 8 anni di condotta effettiva (6) 183 Dopo 16 anni di condotta effettiva (6) 190 Dopo 21 anni di condotta effettiva (6)",
       "requirement_ids": [
         "base_salary_rail_driver_parameter_progression"
       ]
@@ -422,10 +475,10 @@
     {
       "id": "base_salary",
       "variant": "station_effective_service",
-      "clause": "CCNL 2000 art. 2 C.2/4",
-      "text": 1,
-      "page": 80,
-      "quote": "Le anzianità maturate durante i contratti di apprendistato",
+      "clause": "art. 2 lett. C.2/4",
+      "text": 8,
+      "page": null,
+      "quote": "maturate durante i contratti di apprendistato, finalizzati all'acquisizione delle qualifiche di cui al precedente comma 2, sono computate per intero",
       "requirement_ids": [
         "base_salary_station_effective_service"
       ]
@@ -433,10 +486,10 @@
     {
       "id": "base_salary",
       "variant": "train_conductor_effective_service",
-      "clause": "CCNL 2000 art. 2 C.2/3",
-      "text": 1,
-      "page": 79,
-      "quote": "Dall’anzianità di qualifica di cui al precedente comma sono detratti i periodi di:",
+      "clause": "art. 2 lett. C.2/3",
+      "text": 8,
+      "page": null,
+      "quote": "dall'anzianità di qualifica di cui al precedente comma sono detratti i periodi di:",
       "requirement_ids": [
         "base_salary_train_conductor_effective_service"
       ]
@@ -444,10 +497,10 @@
     {
       "id": "base_salary",
       "variant": "train_driver_8_16_21_years",
-      "clause": "CCNL 2004 art. 4",
-      "text": 1,
-      "page": 118,
-      "quote": "Macchinista                                  165                    Dopo 8 anni di condotta effettiva",
+      "clause": "art. 4, table C.1/6",
+      "text": 11,
+      "page": null,
+      "quote": "165 Dopo 8 anni di condotta effettiva (6) 183 Dopo 16 anni di condotta effettiva (6) 190 Dopo 21 anni di condotta effettiva (6)",
       "requirement_ids": [
         "base_salary_train_driver_8_16_21_years"
       ]
@@ -577,9 +630,9 @@
       "id": "disciplinary_deduction",
       "variant": "auxiliary",
       "clause": "Allegato A art. 14",
-      "text": 1,
-      "page": 95,
-      "quote": "multa in misura non eccedente l’importo di 4 ore della retribuzione normale;",
+      "text": 8,
+      "page": null,
+      "quote": "multa in misura non eccedente l'importo di 4 ore della retribuzione normale",
       "requirement_ids": [
         "disciplinary_deduction_auxiliary"
       ]
@@ -631,10 +684,10 @@
     {
       "id": "equalisation_element",
       "variant": "driver_four_years_18_euro",
-      "clause": "CCNL 2004 art. 5",
-      "text": 1,
-      "page": 119,
-      "quote": "assegno perequativo lordo di euro 18",
+      "clause": "art. 5",
+      "text": 11,
+      "page": null,
+      "quote": "è riconosciuto un assegno perequativo lordo di _ 18 che rientra nella retribuzione normale",
       "requirement_ids": [
         "equalisation_element_driver_four_years_18_euro"
       ]
@@ -697,10 +750,10 @@
     {
       "id": "healthcare_fund",
       "variant": "tpl_salute",
-      "clause": "Art. 38 lettera b",
-      "text": 0,
-      "page": 58,
-      "quote": "Per la costituzione di detto Fondo TPL Salute è previsto il finanziamento mediante il contributo",
+      "clause": "Fondo Tpl Salute",
+      "text": 7,
+      "page": 2,
+      "quote": "sarà pari a € 144,00",
       "requirement_ids": [
         "healthcare_fund_tpl_salute"
       ]
@@ -774,10 +827,10 @@
     {
       "id": "marriage_leave",
       "variant": "fifteen_days",
-      "clause": "Art. 52",
-      "text": 1,
-      "page": 22,
-      "quote": "un",
+      "clause": "art. 52",
+      "text": 6,
+      "page": null,
+      "quote": "compete al lavoratore un periodo di congedo di 15 giorni consecutivi di calendario con decorrenza della retribuzione",
       "requirement_ids": [
         "marriage_leave_fifteen_days"
       ]
@@ -961,10 +1014,10 @@
     {
       "id": "reduced_daily_allowance",
       "variant": "extraurban",
-      "clause": "Art. 21",
-      "text": 1,
-      "page": 13,
-      "quote": "per periodi superiori alle 10 ore continuative .",
+      "clause": "Art. 83/A c. 7, pp. 104-105",
+      "text": 13,
+      "page": 104,
+      "quote": "Al personale viaggiante dei servizi automobilistici di linea extraurbani",
       "requirement_ids": [
         "reduced_daily_allowance_extraurban"
       ]
@@ -972,10 +1025,10 @@
     {
       "id": "reduced_daily_allowance",
       "variant": "train_navigation",
-      "clause": "Art. 21",
-      "text": 1,
-      "page": 13,
-      "quote": "per periodi superiori alle 10 ore continuative",
+      "clause": "Art. 83/A cc. 1-6, p. 104",
+      "text": 13,
+      "page": 104,
+      "quote": "Il personale di macchina e dei treni, nonché quello navigante",
       "requirement_ids": [
         "reduced_daily_allowance_train_navigation"
       ]
@@ -1093,10 +1146,10 @@
     {
       "id": "shift_allowance",
       "variant": "per_day",
-      "clause": "CCNL 1981 punto 5",
-      "text": 1,
-      "page": 30,
-      "quote": "un'indennità giornaliera di lire 500",
+      "clause": "Titolo IX, Indennità di turno",
+      "text": 6,
+      "page": null,
+      "quote": "raddoppio dell'indennità di presenza e di turno di cui all'accordo 21 maggio 1981, punti 4) e 5a)",
       "requirement_ids": [
         "shift_allowance_per_day"
       ]
@@ -1115,7 +1168,7 @@
     {
       "id": "sickness",
       "variant": "anav_after_six_months",
-      "clause": "All. 4 art. 1 comma 5",
+      "clause": "All. 4 art. 1 comma 5 (reduced reference pay)",
       "text": 0,
       "page": 78,
       "quote": "per gli ulteriori dodici mesi, al lavoratore assente per malattia",
@@ -1184,7 +1237,7 @@
       "clause": "Art. 22 comma 11",
       "text": 0,
       "page": 39,
-      "quote": "Nelle aziende con meno di 26 dipendenti, l’apprendista ha diritto, dal 4° al 180° giorno",
+      "quote": "equivalente a quello erogato dall'INPS",
       "requirement_ids": [
         "sickness_apprentice_small_employer"
       ]
@@ -1204,9 +1257,9 @@
       "id": "sickness",
       "variant": "auxiliary_75pct_days_4_20",
       "clause": "Allegato A art. 7",
-      "text": 1,
-      "page": 91,
-      "quote": "75% (settantacinque per cento) per i giorni dal 4 al 20;",
+      "text": 8,
+      "page": null,
+      "quote": "75% per i giorni dal 4° al 20°",
       "requirement_ids": [
         "sickness_auxiliary_75pct_days_4_20"
       ]
@@ -1247,7 +1300,7 @@
     {
       "id": "sickness",
       "variant": "permanent_after_six_months",
-      "clause": "All. 3 art. 1 comma 7",
+      "clause": "All. 3 art. 1 comma 7 and art. 4 (reduced reference pay)",
       "text": 0,
       "page": 69,
       "quote": "Dopo i primi 6 mesi, al lavoratore assente per malattia",
@@ -1291,12 +1344,23 @@
     {
       "id": "study_leave",
       "variant": "hours_150",
-      "clause": "Art. 53",
-      "text": 1,
-      "page": 22,
-      "quote": "permessi retribuiti, nella misura massima di 150 ore triennali",
+      "clause": "art. 53",
+      "text": 6,
+      "page": null,
+      "quote": "permessi retribuiti, nella misura massima di 150 ore triennali pro-capite",
       "requirement_ids": [
         "study_leave_hours_150"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "daily_quota_30",
+      "clause": "art. 15",
+      "text": 6,
+      "page": null,
+      "quote": "si determinano dividendo per 30 i rispettivi importi mensili",
+      "requirement_ids": [
+        "sunday_holiday_daily_quota_30"
       ]
     },
     {
@@ -1313,10 +1377,10 @@
     {
       "id": "sunday_holiday",
       "variant": "sunday_fixed_allowance",
-      "clause": "CCNL 1981 punto 5",
-      "text": 1,
-      "page": 30,
-      "quote": "un'indennità di lire 5.000 per ogni effettiva giornata lavorata in domenica.",
+      "clause": "Titolo IX, Indennità domenicale",
+      "text": 6,
+      "page": null,
+      "quote": "passando a complessive lire 11.250 per ogni effettiva giornata lavorata in domenica",
       "requirement_ids": [
         "sunday_holiday_sunday_fixed_allowance"
       ]
@@ -1440,6 +1504,28 @@
       "quote": "per i lavoratori appartenenti all’area professionale 4ª: 60 giorni di calendario.",
       "requirement_ids": [
         "termination_notice_auxiliary_area_four"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "auxiliary_area_three",
+      "clause": "Allegato A art. 13",
+      "text": 8,
+      "page": null,
+      "quote": "per i lavoratori appartenenti all'area professionale 3: 45 giorni di calendario",
+      "requirement_ids": [
+        "termination_notice_auxiliary_area_three"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "statutory_resignation_acceptance",
+      "clause": "Annex A, Art. 30, PDF p. 180",
+      "text": 4,
+      "page": 180,
+      "quote": "l’accettazione è deliberata entro un mese dalla presentazione",
+      "requirement_ids": [
+        "termination_notice_statutory_resignation_acceptance"
       ]
     },
     {
@@ -1587,8 +1673,19 @@
     },
     {
       "id": "travel_allowance",
+      "variant": "part_time_full_amount",
+      "clause": "Part-time clause f (arts. 20/A, 21/A, 20/B, 21/B)",
+      "text": 1,
+      "page": 109,
+      "quote": "il lavoratore a tempo parziale ha diritto alle indennità di trasferta e di diaria ridotta nella stessa misura dei lavoratori a tempo pieno",
+      "requirement_ids": [
+        "travel_allowance_part_time_full_amount"
+      ]
+    },
+    {
+      "id": "travel_allowance",
       "variant": "percent_bands",
-      "clause": "Art. 20 comma 11",
+      "clause": "Art. 20 commi 3, 4 and 11 (diaria and overnight shares)",
       "text": 1,
       "page": 11,
       "quote": "pernottazione con dormitorio: 10%",
@@ -1853,9 +1950,9 @@
       "id": "workplace_injury",
       "variant": "auxiliary_apprentice",
       "clause": "Allegato A art. 8",
-      "text": 1,
-      "page": 92,
-      "quote": "nell’80% e nel 90%.",
+      "text": 8,
+      "page": null,
+      "quote": "90% per i giorni dal 5° al 20°",
       "requirement_ids": [
         "workplace_injury_auxiliary_apprentice"
       ]
@@ -1880,17 +1977,6 @@
       "quote": "l'azienda provvederà ad integrare mensilmente la prestazione economica a carico dell’INAIL",
       "requirement_ids": [
         "workplace_injury_permanent_inail_topup"
-      ]
-    },
-    {
-      "id": "termination_notice",
-      "variant": "statutory_resignation_acceptance",
-      "clause": "Annex A, Art. 30, PDF p. 180",
-      "text": 4,
-      "page": 180,
-      "quote": "l’accettazione è deliberata entro un mese dalla presentazione",
-      "requirement_ids": [
-        "termination_notice_statutory_resignation_acceptance"
       ]
     }
   ],

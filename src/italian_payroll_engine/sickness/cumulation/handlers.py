@@ -30,6 +30,9 @@ from italian_payroll_engine.sickness.cumulation.contract.rules import (
     FIXED_TERM,
     fixed_term_issues,
 )
+from italian_payroll_engine.sickness.cumulation.dependants.rules import (
+    dependants_notice,
+)
 from italian_payroll_engine.sickness.cumulation.hospital_issues.rules import (
     HOSPITAL_STAY,
     HOSPITAL_STAY_UNKNOWN,
@@ -212,6 +215,10 @@ def cumulation_issues(
     hospital = stays_issue(episode, report, terms)
     if hospital is not None:
         issues.append(hospital)
+    cumulation = None if terms.rules is None else terms.rules.ccnl.cumulation
+    dependants = dependants_notice(episode, report, cumulation)
+    if dependants is not None:
+        issues.append(dependants)
     issues.extend(fixed_term_issues(episode, report, terms))
     return tuple(issues)
 

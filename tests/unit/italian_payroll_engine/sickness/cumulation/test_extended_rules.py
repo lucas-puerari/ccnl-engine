@@ -156,6 +156,7 @@ def test_certified_extra_days_are_not_given_on_an_unstated_diagnosis(
         SimpleNamespace(
             cumulation=SimpleNamespace(
                 continuous_extension_days=0,
+                continuous_extension_event_days=None,
                 certified_extension_days=5,
                 hospital_relapse=None,
             ),
@@ -164,3 +165,75 @@ def test_certified_extra_days_are_not_given_on_an_unstated_diagnosis(
         ),
     )
     assert rules.continuous_extension(treatment, _DAY, 5) == (5 if certified else 0)
+
+
+def _running(
+    *,
+    start: date = date(2026, 3, 1),
+    counted: int = 5,
+    serious: bool = False,
+    fixed_term: bool = False,
+) -> CumulativeTreatment:
+    """Build an illness to 10 March, after two days of February that touch it.
+
+    Returns:
+        A treatment whose comporto of 5 days extends by 3 for over ten days.
+    """
+    earlier = (
+        SicknessEpisode("old", date(2026, 1, 5), date(2026, 1, 9)),
+        SicknessEpisode("touching", date(2026, 2, 27), date(2026, 2, 28)),
+    )
+    current = SicknessEpisode("current", start, date(2026, 3, 10))
+    counts = {date(2026, 2, 27): counted, start: counted}
+    return cast(
+        "CumulativeTreatment",
+        SimpleNamespace(
+            earlier=earlier,
+            episode=current,
+            worker=SimpleNamespace(fixed_term=fixed_term),
+            cumulation=SimpleNamespace(
+                hospital_relapse=None,
+                continuous_extension_days=3,
+                continuous_extension_event_days=10,
+            ),
+            special_eligible=lambda: serious,
+            comporto_count=counts.__getitem__,
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("treatment", "extra"),
+    [
+        (_running(), 3),
+        (_running(start=date(2026, 3, 2)), 0),
+        (_running(counted=6), 0),
+        (_running(serious=True), 0),
+        (_running(fixed_term=True), 3),
+    ],
+    ids=["twelve-days", "nine-days", "begun-after", "serious", "fixed-term"],
+)
+def test_the_illness_running_at_the_end_extends_the_comporto(
+    treatment: CumulativeTreatment, extra: int
+) -> None:
+    """Mobilità art. 31.6: over the days, begun within the comporto of five.
+
+    27 February to 10 March is one event of twelve days; from 2 March it is nine.
+    """
+    assert rules.continuous_extension(treatment, _DAY, 5) == extra
+
+
+@pytest.mark.parametrize(("last", "extra"), [(10, 0), (11, 3)])
+def test_the_length_of_the_running_illness_passes_the_days(
+    last: int, extra: int
+) -> None:
+    """Ten days are not "superiore a" ten; eleven are."""
+    treatment = _running()
+    alone = SimpleNamespace(**{
+        **vars(treatment),
+        "earlier": (),
+        "episode": SicknessEpisode("one", date(2026, 3, 1), date(2026, 3, last)),
+    })
+
+    found = rules.continuous_extension(cast("CumulativeTreatment", alone), _DAY, 5)
+    assert found == extra

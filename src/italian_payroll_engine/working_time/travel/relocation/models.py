@@ -13,9 +13,13 @@ from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 __all__ = [
     "RelocationDays",
     "RelocationMonths",
+    "RelocationScope",
     "RelocationSettlement",
     "RelocationShare",
 ]
+
+#: How far a transfer goes, from the same province to beyond the next region.
+RelocationScope = Literal["province", "region", "next_region", "further"]
 
 
 class RelocationShare(BaseModel):
@@ -102,6 +106,14 @@ class RelocationMonths(BaseModel):
         divisor: Hours of a month of pay, with ``member_hours``; Multiservizi
             art. 29 states the part of the month itself, "1/15 della stessa
             per ogni familiare a carico": one over 15.
+        diaria: Amount of a day of diaria added to the months (Mobilità Area AF
+            art. 78.1 b: "un compenso pari all'indennità di trasferta [...]
+            pari a 15 giorni"); ``None`` for none.
+        days_alone: Days of that diaria of a worker without dependants.
+        days_family: Days of that diaria of a worker with dependants.
+        by_scope: The clause of each distance of the transfer
+            (``TravelAllowanceEvent.relocation_scope``), in place of this one;
+            empty for one clause at any distance.
         tfr_base: What of it enters the TFR base, when not the rule of the
             trasferta; an event that states its own wins.
     """
@@ -115,6 +127,10 @@ class RelocationMonths(BaseModel):
     superminimi: bool = False
     member_hours: Decimal | None = Field(default=None, gt=0)
     divisor: Decimal = Field(default=Decimal(173), gt=0)
+    diaria: TimeSeries | None = None
+    days_alone: int = Field(default=0, ge=0)
+    days_family: int = Field(default=0, ge=0)
+    by_scope: dict[RelocationScope, RelocationMonths] = Field(default_factory=dict)
     tfr_base: Literal["none", "whole"] | None = None
 
 

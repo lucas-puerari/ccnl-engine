@@ -75,6 +75,8 @@ class TravelTerms:
         superminimi: Monthly individual elements paid in the extra months.
         level_code: Level code selecting a diaria distinct from its category.
         rota: Contractual rota selecting the mission duration threshold.
+        full_time_pay_parts: Unprorated pay elements for bands that retain
+            the full-time rate; ``None`` if only the actual pay is available.
     """
 
     rules: CcnlTravelAllowance | None
@@ -92,6 +94,7 @@ class TravelTerms:
     superminimi: Decimal = _ZERO
     level_code: str | None = None
     rota: str | None = None
+    full_time_pay_parts: tuple[tuple[str, Decimal], ...] | None = None
 
     def monthly(
         self,
@@ -113,6 +116,20 @@ class TravelTerms:
             return self.monthly_normal
         left_out = (v for code, v in self.pay_parts if code in excluded)
         return self.monthly_pay - sum(left_out)
+
+    def band_monthly(self, rules: CcnlTravelAllowance) -> Decimal:
+        """Select the monthly base before any freeze of the travel bands.
+
+        Returns:
+            Full-time pay when the CCNL retains it and it is available;
+            otherwise actual monthly pay, in either case less excluded codes.
+        """
+        parts = self.full_time_pay_parts
+        if rules.bands_full_time is not None and parts is not None:
+            return sum(
+                (v for code, v in parts if code not in rules.bands_excluded), _ZERO
+            )
+        return self.monthly("pay", rules.bands_excluded)
 
     def share_base(self, share: TravelDailyShare, day: date) -> Decimal:
         """Return the pay ``share`` is taken of on ``day``.

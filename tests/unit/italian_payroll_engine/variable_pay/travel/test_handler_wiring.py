@@ -41,6 +41,9 @@ from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.travel.agreed.models import AgreedDiaria
 from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
+from italian_payroll_engine.working_time.travel.hours.models import (
+    TravelHourlyService,
+)
 from italian_payroll_engine.working_time.travel.mission.models import MissionDiaria
 from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
 from tests.unit.italian_payroll_engine.event.builders import event_context
@@ -398,4 +401,34 @@ def test_unpriced_fixed_overnight_amount_reports_its_contract() -> None:
         terms.ruleset,
         "travel_allowance",
         _DAY,
+    )
+
+
+def test_a_service_paid_by_the_hour_replaces_the_band() -> None:
+    """Thirty hours at 1.60 over two days, 24.00 each, where a band pays 35.00."""
+
+    def series(amount: str) -> TimeSeries:
+        return TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    valid_from=_DAY, valid_until=None, value=Decimal(amount)
+                ),
+            )
+        )
+
+    terms = _terms(
+        bands=(TravelAllowanceBand(hours_from=Decimal(0), italy=series("35.00")),),
+        hourly_services={
+            "away": TravelHourlyService(
+                italy=series("1.60"),
+                provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+            )
+        },
+    )
+    hours = Decimal(30)
+
+    away = _ccnl_trip(days=2, hourly_service="away", mission_hours=hours)
+    assert _daily_amount(away, terms) == Decimal(24)
+    assert _daily_amount(_ccnl_trip(days=2, hours_away=hours - 20), terms) == Decimal(
+        35
     )

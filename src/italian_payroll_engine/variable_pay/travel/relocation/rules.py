@@ -11,7 +11,10 @@ from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.errors import (
+    MissingRequiredFactError,
+    MissingRuleError,
+)
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -105,9 +108,10 @@ def _months_paid(
 
     Returns:
         ``event`` with the amount of the months due with or without
-        dependants, reduced with a lodging given by the employer, and of the
-        hours of each member of the family.
+        dependants, reduced with a lodging given by the employer, of the
+        hours of each member of the family and of the days of diaria.
     """
+    clause = _of_scope(event, clause)
     monthly = terms.monthly("pay", clause.excluded)
     if clause.superminimi:
         monthly += terms.superminimi
@@ -118,6 +122,10 @@ def _months_paid(
     if clause.member_hours is not None:
         months += family * clause.member_hours / clause.divisor
     amount = money(months * monthly)
+    if clause.diaria is not None:
+        days = clause.days_family if family else clause.days_alone
+        with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
+            amount += money(days * clause.diaria.value_at(event.event_date))
     return replace(
         event,
         days=1,
@@ -126,6 +134,30 @@ def _months_paid(
         dependent_children=0,
         tfr_base=event.tfr_base or clause.tfr_base,
     )
+
+
+def _of_scope(
+    event: TravelAllowanceEvent, clause: RelocationMonths
+) -> RelocationMonths:
+    """Return the clause of the distance of the transfer.
+
+    Returns:
+        The one of ``relocation_scope``, or ``clause`` at any distance.
+
+    Raises:
+        MissingRequiredFactError: When the CCNL pays by the distance and the
+            event does not state it.
+    """
+    if not clause.by_scope:
+        return clause
+    if event.relocation_scope is None:
+        msg = "the CCNL pays a transfer by its distance, which the event leaves out"
+        raise MissingRequiredFactError(
+            msg,
+            feature=_FEATURE,
+            remediation="State TravelAllowanceEvent.relocation_scope.",
+        )
+    return clause.by_scope[event.relocation_scope]
 
 
 def _settled(

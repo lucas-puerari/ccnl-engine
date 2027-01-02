@@ -13,11 +13,13 @@ Hired on 1 June 2025, dismissed on 10 March 2026, by hand:
   effetti contrattuali": 6687.30 / 13.5 = 495.36 less 33.44: 461.92;
 - Attività ferroviarie art. 54 c. 2 (p. 107): the clause leaves the 13th and
   the 14th out, letters a) and b) of point 1.2 of art. 68 (p. 116), and the
-  run pays them on art. 2121 c.c. (maintainer decision of 2026-12-23).  C1,
-  three months: 2057.30 x 14 / 12 x 3 = 7200.55, where the clause alone gives
-  6171.90.  Q1, four months, with the 250.00 of the indennità di funzione
-  (letter c, which art. 70 puts in both extra months): (2759.01 + 250.00) x
-  14 / 12 x 4 = 14042.05, where the clause alone gives 12036.04;
+  run pays them on art. 2121 c.c. (maintainer decision of 2026-12-23).  The
+  professional pay (letter d) is the lowest of the level, art. 72 (pp. 121-122).
+  C1, three months: (2057.30 + 64.00) x 14 / 12 x 3 = 7424.55, where the clause
+  alone gives 6363.90.  Q1, four months, with the 250.00 of the indennità di
+  funzione (letter c, which art. 70 puts in both extra months): (2759.01 +
+  250.00 + 329.02) x 14 / 12 x 4 = 15577.47, where the clause alone gives
+  13352.12;
 - Dirigenza sanitaria art. 20 c. 9 (p. 28): the pay of art. 59 c. 2 lett. c)
   of 2024, a list without the 13th, that names the tabellare and not its advance,
   which is counted. Art. 59 c. 2 lett. b) also includes exclusivity.
@@ -58,8 +60,8 @@ _HIRED, _ACT = date(2025, 6, 1), date(2026, 3, 10)
     [
         ("ooss-unsic-confsal", "4", "2101.55"),
         ("formazione-professionale", "V", "6687.30"),
-        ("trasporto-ferroviario-agens", "C1", "7200.55"),
-        ("trasporto-ferroviario-agens", "Q1", "14042.05"),
+        ("trasporto-ferroviario-agens", "C1", "7424.55"),
+        ("trasporto-ferroviario-agens", "Q1", "15577.47"),
         ("dirigenza-sanitaria-area-sanita-aran", "DIRIGENTE", "36193.04"),
         ("dirigenza-sanitaria-medico-veterinaria-aran", "DIRIGENTE", "42114.19"),
     ],

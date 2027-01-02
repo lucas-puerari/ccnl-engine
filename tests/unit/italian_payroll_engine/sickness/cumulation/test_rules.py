@@ -24,6 +24,9 @@ from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+from italian_payroll_engine.sickness.cumulation.dependants.models import (
+    DependantsRate,
+)
 from italian_payroll_engine.sickness.cumulation.rules import (
     CcnlDay,
     CumulativeTreatment,
@@ -181,6 +184,20 @@ def test_day_122_is_paid_in_full_and_day_123_at_80() -> None:
     assert treatment.day(1, date(2026, 5, 2)).rate == _ONE
     assert treatment.day(1, date(2026, 5, 3)) == CcnlDay(False, _REDUCED, _REDUCED)
     assert treatment.first_reduced() == date(2026, 5, 3)
+
+
+def test_reduced_days_go_by_the_dependants_of_the_worker() -> None:
+    """3 May is the first reduced day: 90% with two dependants, not with one."""
+    rule = _CUMULATION.model_copy(
+        update={"dependants_rate": DependantsRate(more_than=1, rate=Decimal("0.9"))}
+    )
+    rates = [
+        CumulativeTreatment(_RULES, rule, replace(_SPRING, dependants=n), ())
+        .day(1, date(2026, 5, 3))
+        .rate
+        for n in (1, 2)
+    ]
+    assert rates == [_REDUCED, Decimal("0.9")]
 
 
 def test_day_184_is_past_the_comporto() -> None:
