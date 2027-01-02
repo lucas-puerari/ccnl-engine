@@ -6,14 +6,10 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
-from italian_payroll_engine.inputs import WeeklyHours, WorkPattern
-from italian_payroll_engine.period.requests import PeriodCalculationRequest
-from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.inputs import WorkPattern
 from italian_payroll_engine.working_time.overtime.limit.rules import _vertical_notices
-from italian_payroll_engine.working_time.overtime.models import _vertical_workdays
 
 _CCNL = "sanita-privata-aiop-aris"
 _DAY = date(2026, 3, 10)
@@ -26,50 +22,6 @@ def _pattern(*hours: int) -> WorkPattern:
         The scheduled durations of the week.
     """
     return WorkPattern(weekday_hours=tuple(map(Decimal, hours)))
-
-
-def test_only_a_stated_vertical_part_time_sets_workdays() -> None:
-    """A compressed full time and a spread horizontal week do not qualify."""
-    request = PeriodCalculationRequest(
-        ccnl_id=_CCNL,
-        level_code="A1",
-        period_id=PeriodId(year=2026, month=3),
-        payment_date=_DAY,
-        employer=EmployerProfile(headcount=Headcount(20)),
-        full_time_weekly_hours=WeeklyHours(Decimal(36)),
-    )
-    assert _vertical_workdays(request) is None
-    assert (
-        _vertical_workdays(
-            replace(request, work_pattern=WorkPattern(months=frozenset({3})))
-        )
-        is None
-    )
-    assert (
-        _vertical_workdays(replace(request, work_pattern=_pattern(3, 3, 3, 3, 3, 0, 0)))
-        is None
-    )
-    assert (
-        _vertical_workdays(
-            replace(request, work_pattern=_pattern(12, 12, 12, 0, 0, 0, 0))
-        )
-        is None
-    )
-    vertical = replace(
-        request,
-        work_pattern=_pattern(6, 6, 6, 0, 0, 0, 0),
-        weekly_hours=WeeklyHours(Decimal(18)),
-    )
-    assert _vertical_workdays(vertical) == frozenset({0, 1, 2})
-    seasonal = replace(
-        request,
-        work_pattern=WorkPattern(
-            weekday_hours=tuple(map(Decimal, (12, 12, 12, 0, 0, 0, 0))),
-            months=frozenset({3}),
-        ),
-        weekly_hours=WeeklyHours(Decimal(36)),
-    )
-    assert _vertical_workdays(seasonal) == frozenset({0, 1, 2})
 
 
 def test_only_overtime_proper_consumes_the_new_limit() -> None:

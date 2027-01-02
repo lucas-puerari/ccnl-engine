@@ -15,6 +15,7 @@ from italian_payroll_engine.contribution.minimum_base.day.models import (
     AbsentTime,
 )
 from italian_payroll_engine.contribution.minimum_base.day.services import (
+    _fully_paid,
     _worked_week,
     run_absent_time,
 )
@@ -26,6 +27,7 @@ from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.types import WorkEvent
@@ -35,6 +37,7 @@ _D = Decimal
 _MARCH = (date(2026, 3, 1), date(2026, 3, 31))
 _COMMERCE = "commercio-confcommercio"
 _METAL = "metalmeccanico-federmeccanica"
+_LEVELS = {_COMMERCE: "4", _METAL: "C2", "sanita-privata-aiop-aris": "D"}
 
 
 def _context(
@@ -49,7 +52,7 @@ def _context(
             period_id=PeriodId(year=2026, month=3),
             payment_date=date(2026, 3, 27),
             ccnl_id=ccnl_id,
-            level_code="4" if ccnl_id == _COMMERCE else "C2",
+            level_code=_LEVELS[ccnl_id],
             employer=EmployerProfile(headcount=Headcount(10)),
             events=events,
             work_pattern=pattern,
@@ -167,3 +170,24 @@ def test_absence_uses_daily_hours_in_force_at_the_start_of_the_span() -> None:
     ctx = replace(ctx, contract=replace(ctx.contract, level=level))
 
     assert run_absent_time(ctx, _MARCH) == AbsentTime(1, 1, _D(8))
+
+
+def test_fully_paid_means_the_whole_contributable_wage() -> None:
+    """Only a current share of one on the whole wage retains all INPS days."""
+    agreement = "sanita-privata-aiop-aris"
+    work = bundled_repository().load_ccnl(agreement).work_rules
+    assert work is not None
+    assert work.absence_rules is not None
+    clause = next(r for r in work.absence_rules.reasons if r.reason == "study_exam")
+    day = _day("study_exam")
+    (share,) = clause.shares
+    only_base = share.model_copy(update={"base": HourlyBaseMethod.MINIMO_TABELLARE})
+    partial = share.model_copy(update={"share": _D("0.5")})
+    assert _fully_paid(day, (clause,))
+    assert not _fully_paid(day, ())
+    assert not _fully_paid(day, (clause.model_copy(update={"shares": (only_base,)}),))
+    assert not _fully_paid(day, (clause.model_copy(update={"shares": (partial,)}),))
+    assert run_absent_time(_context(day, ccnl_id=agreement), _MARCH) == NO_ABSENCE
+    assert run_absent_time(
+        _context(day, _day(), ccnl_id=agreement), _MARCH
+    ) == AbsentTime(1, 1, _D(8))
