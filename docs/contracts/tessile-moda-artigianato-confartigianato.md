@@ -8,7 +8,7 @@
 | **Codice CNEL** | V751 |
 | **Ultimo rinnovo** | 16 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 41 su 52 |
+| **Clausole con risposta** | 42 su 52 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -225,15 +225,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Lavoro festivo | Artt. 43, 47, 111, 115 | calcolata |
     | Maggiorazione per festività | Art. 36 | calcolata |
 
-??? note "Ferie, permessi e congedi: 7 clausole, 5 calcolate"
+??? note "Ferie, permessi e congedi: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per vittime di violenza | Art. 84 bis | calcolata |
     | Ferie | Art. 52 | calcolata |
     | Permessi per lutto | Artt. 51, 55 | non ancora calcolata |
     | Permessi retribuiti | Art. 49 | calcolata |
-    | Permessi retribuiti | Art. 64 | calcolata |
-    | Permessi retribuiti | Art. 64 | non ancora calcolata |
+    | Permessi retribuiti (2 clausole) | Art. 64 | calcolata |
     | Permessi retribuiti | Artt. 49, 50 | calcolata |
 
 ??? note "Malattia e infortunio: 12 clausole, 9 calcolate"

@@ -10,7 +10,7 @@
 | **Lavoratori** | 143.396 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 41 su 52 |
+| **Clausole con risposta** | 42 su 52 |
 
 [← Scheda del contratto](../tessile-moda-artigianato-confartigianato.md)
 
