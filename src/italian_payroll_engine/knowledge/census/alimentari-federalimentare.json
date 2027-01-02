@@ -4034,14 +4034,18 @@
       "variant": "oil_prior_operai_half_service",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Oil Art. 27"
+        "section": "Oil point 7(a)-(c) (replaces Art. 27)"
       },
       "discriminant": "oil_prior_operai_half_service",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.subsector_rules.olio_margarina.notice.prior_operaio_shares",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/oil_prior_operai_half_service per Oil Art. 27, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_notice_credits_half_the_former_operaio_service[half-credit]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_notice_credits_half_the_former_operaio_service[history-unknown]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_oil_text.py::test_notice_credits_half_the_former_operaio_service[no-former-service]"
+      ],
+      "remediation": "State SeniorityFact.operaio_months (zero if there is no former operaio service); check the notice issue if the history is unknown."
     },
     {
       "id": "termination_notice_payment_in_lieu",

@@ -8,7 +8,7 @@
 | **Codice CNEL** | E012 |
 | **Ultimo rinnovo** | 1° marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 154 su 330 |
+| **Clausole con risposta** | 155 su 330 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -350,7 +350,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Trattenute sindacali (2 clausole) | Art. 12 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata, lettura da confermare |
     | Trattenute sindacali | Zucchero Allegato 1 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata, lettura da confermare |
 
-??? note "Fine del rapporto e TFR: 40 clausole, 12 calcolate"
+??? note "Fine del rapporto e TFR: 40 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 13 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
@@ -362,11 +362,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Preavviso | Art. 70 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
     | Preavviso (6 clausole) | Art. 72 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
     | Preavviso | Art. 78 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non cambia la busta paga |
-    | Preavviso | Oil Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Preavviso (2 clausole) | Oil Art. 72 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
     | Preavviso | Zucchero Art. 25 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Preavviso | Zucchero Art. 72 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
     | Preavviso (3 clausole) | Zucchero Art. 72 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Preavviso | nel testo [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
     | Trattamento di fine rapporto | Allegato 6 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non cambia la busta paga |
     | Trattamento di fine rapporto | Art. 10 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 18 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |

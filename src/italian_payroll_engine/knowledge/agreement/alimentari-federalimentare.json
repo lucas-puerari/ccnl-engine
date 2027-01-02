@@ -10026,7 +10026,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "f69d5b609d5fc68fee1bf46f366f94c4086144f5dfa5efbc5ba9973021dd45d8",
+    "source_hash": "0618f7f44034b17e4c559696ebeffb3b092cd9718e1fd4da67e20e6f24d42a6c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -29340,11 +29340,11 @@
                 "published_on": "2024-03-01",
                 "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
               },
-              "page": "286, 150",
-              "section": "Disposizioni specifiche industria olearia e margariniera, punto 27 (integra l'art. 72); Art. 72 III",
-              "quote": "1°, 2°, 3° 90 120 150 4°, 5° 40 60 90 6° 30 45 60 7°, 8°, 9°, 10° 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. II. Intermedi. [...] 5° 30 55 70 7° 15 30 45"
+              "page": "150, 261-262, 285",
+              "section": "Oil points 7(a)-(c) and 27; Art. 72 III",
+              "quote": "1°, 2°, 3° 90 120 150 4°, 5° 40 60 90 6° 30 45 60 7°, 8°, 9°, 10° 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. II. Intermedi. [...] 5° 30 55 70 7° 15 30 45 [...] è considerata utile per il 50% della sua entità agli effetti delle ferie e del preavviso"
             },
-            "transformation": "The table adapts Art. 72 to the ten oil levels. The operai keep the 12 and 20 days of Art. 72 III, which the note does not touch. Half of 45 days is taken as 22.",
+            "transformation": "The table adapts Art. 72 to the ten oil levels. The operai keep the 12 and 20 days of Art. 72 III, which the note does not touch. Half of 45 days is taken as 22. Credit 50% of former operaio service on transfer to the special or clerical classification, including a later transfer from special to clerical. Special service itself counts in full. State the former operaio months, or zero when there are none; the notice event reports missing history separately from regular wages.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -29353,7 +29353,11 @@
               "verification_status": "unverified"
             }
           },
-          "apprentice_end_days": 15
+          "apprentice_end_days": 15,
+          "prior_operaio_shares": {
+            "intermedio": "0.5",
+            "impiegato": "0.5"
+          }
         },
         "sunday_holidays": {
           "holidays": [

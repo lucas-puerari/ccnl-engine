@@ -2630,13 +2630,13 @@
     {
       "id": "termination_notice",
       "variant": "oil_prior_operai_half_service",
-      "clause": "Oil Art. 27",
+      "clause": "Oil point 7(a)-(c) (replaces Art. 27)",
       "requirement_ids": [
         "termination_notice_oil_prior_operai_half_service"
       ],
       "text": 0,
-      "page": 262,
-      "quote": "utile per il 50% della sua entità agli effetti delle ferie e del preavviso"
+      "page": 261,
+      "quote": "è considerata utile per il 50% della sua entità agli effetti delle ferie e del preavviso"
     },
     {
       "id": "termination_notice",

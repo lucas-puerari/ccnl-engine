@@ -10,7 +10,7 @@
 | **Lavoratori** | 210.296 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 154 su 330 |
+| **Clausole con risposta** | 155 su 330 |
 
 [← Scheda del contratto](../alimentari-federalimentare.md)
 

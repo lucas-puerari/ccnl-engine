@@ -18,6 +18,7 @@ from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
+    NoticeIndemnityEvent,
     OvertimeEvent,
     OvertimeKind,
     ShiftKind,
@@ -27,6 +28,8 @@ from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     Permanent,
+    SeniorityFact,
+    SenioritySource,
     TerminationCause,
     WorkerCategory,
 )
@@ -205,6 +208,55 @@ def test_a_holiday_on_a_sunday_is_a_twenty_fifth() -> None:
         for i in _run(month=11).pay_items
         if i.item_id.startswith("sunday_holiday")
     ] == [Decimal("160.79")]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize(
+    ("former_months", "days", "amount"),
+    [(48, "120", "13293.62"), (0, "150", "16617.02"), (None, None, None)],
+    ids=["half-credit", "no-former-service", "history-unknown"],
+)
+def test_notice_credits_half_the_former_operaio_service(
+    former_months: int | None, days: str | None, amount: str | None
+) -> None:
+    """Oil point 7(b), p. 261: "per il 50% ... agli effetti ... del preavviso".
+
+    Four years as an operaio plus four as a clerk count as six years. Point 27,
+    p. 285: OL3 has 120 rather than 150 days. With no recognised pay-step service
+    in this fixture, 2,191.69 + 528.65 + 118.70 + 10.33 = 2,849.37. The EDR is
+    absent from the fourteenth: (2,849.37 x 14 - 10.33) x 120/360 = 13,293.62.
+    """
+    ended = date(2026, 3, 31)
+    hired = date(2018, 3, 31)
+    result = commercio_run(
+        NoticeIndemnityEvent(ended),
+        payment_date=ended,
+        ccnl_id=_ID,
+        level_code="OL3",
+        category=_I,
+        employer=EmployerProfile(
+            headcount=Headcount(50), subsector=_OIL, second_level_premium=True
+        ),
+        employment_period=EmploymentPeriod(
+            hired, ended, TerminationCause.DISMISSAL, False
+        ),
+        seniority=SeniorityFact(
+            96,
+            ended,
+            SenioritySource.EMPLOYER_RECORDS,
+            operaio_months=former_months,
+            step_months_adjustment=-96,
+        ),
+    )
+    assert result.period_gross >= Decimal("2849.37")
+    decisions = [d for d in result.decisions if d.reason_code == "notice_indemnity_due"]
+    items = [i.amount for i in result.pay_items if i.kind == "notice_indemnity_item"]
+    if amount is None:
+        assert not decisions and not items
+        assert any(i.code == "notice_former_service_unknown" for i in result.issues)
+    else:
+        assert [d.inputs["unworked_days"] for d in decisions] == [days]
+        assert items == [Decimal(amount)]
 
 
 @pytest.mark.census("alimentari-federalimentare")
