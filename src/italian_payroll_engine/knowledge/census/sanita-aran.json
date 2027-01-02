@@ -488,12 +488,13 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_research_collaborator_keeps_the_old_band[d3]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_research_collaborator_keeps_the_old_band[d6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds3-half-time]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds3]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds6-half-time]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds6]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_researcher_of_the_old_bands[ds]"
       ],
-      "remediation": "PDF pp. 26-27: state research_middle for an old Ds6, research_junior for a Ds3 (a part-timer too, in proportion) and no role for a Ds; for the collaborator state the bands kept as the dep element. DECLARED READING: their value is the whole difference of Tabella B (p. 30), 205.93 for D3 and 425.24 for D6."
+      "remediation": "PDF pp. 26-27: for full-time researchers use research_middle for old Ds6, research_junior for Ds3 and no assignment role for Ds. Those remaining part-time hold a Base assignment: use the former band's role only to price the fixed amount pro rata, and state only the pro-rated Base variable award, if any. For the collaborator state the bands kept as the dep element. DECLARED READING: their value is the whole difference of Tabella B (p. 30), 205.93 for D3 and 425.24 for D6."
     },
     {
       "id": "base_salary_research_profiles",
@@ -1451,12 +1452,14 @@
       "calculation": "patient_care_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[certified-assistant]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[health]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[midwife]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[no-certified-profile]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[oss]",
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_the_nursing_and_tutela_allowances[radiology]"
       ],
-      "remediation": "Recheck tabella 4 (PDF p. 108)."
+      "remediation": "Use Tabella 4 (PDF p. 108) only for the certified profile. For Assistente Infermiere check the adopting DPCM under Art. 17 c. 2 (p. 24): the 2024 rate column is not an eligibility date."
     },
     {
       "id": "performance_bonus_agency_workers",

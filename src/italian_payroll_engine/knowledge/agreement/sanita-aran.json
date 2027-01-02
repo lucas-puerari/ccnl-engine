@@ -2937,7 +2937,7 @@
                     "section": "Tabella I, nota (2)",
                     "quote": "L'indennità è corrisposta a: M assaggiatore o massofisioterapista senior, Operatore socio-sanitario senior."
                   },
-                  "transformation": "Assistente infermiere is absent from the 2022 footnote (2); introduced in the 2025 agreement footnote (3) from 2024.",
+                  "transformation": "Assistente infermiere is absent from the 2022 footnote (2). The 2025 agreement's Tabella 4 footnote (3) includes the profile, but its 2024 tariff column is not an eligibility date: Art. 17 c. 2 (p. 24) requires the adopting DPCM.",
                   "extraction": {
                     "method": "ai",
                     "model": "pi",
@@ -7800,7 +7800,7 @@
       },
       {
         "kind": "info",
-        "text": "PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (from 2024), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: the individual element assignment_variable, the code the first ten days of sickness leave out and the overtime threshold counts."
+        "text": "PROFILE ALLOWANCES. The caller states the profile with the roles; the engine does not verify the qualification. State exactly one profile role. SUPPORTO: coadiutore_amministrativo, operatore_tecnico, operatore_tecnico_addetto_assistenza, ausiliario_specializzato. OPERATORI: infermiere (generico or psichiatrico), puericultrice, oss, massaggiatore (with the massofisioterapista). ASSISTENTI: infermiere, puericultrice, oss_senior, massaggiatore_senior, assistente_infermiere (only from the date of adoption by specific DPCM: 2022-2024 Art. 17 c. 2, PDF p. 24, 'entra in vigore dalla data di recepimento dei predetti Accordi con specifico DPCM'; the 2024 rate column does not confer eligibility), operatore_tecnico_coordinatore. PROFESSIONISTI and ELEVATA_QUALIFICAZIONE: infermiere, ostetrica, fisioterapista, tecnico_radiologia, assistente_sanitario, and professionista_tutela_malato for the other profiles of note (1) of Tabella 4. A role covers the senior profile too. Specificità infermieristica (Art. 65, Tabella 3 p. 108), tutela del malato (Art. 66, Tabella 4 p. 108) and professionale specifica (Art. 108 CCNL 2.11.2022, Tabella J p. 171) are of 12 payments, out of the tredicesima (Art. 60 c. 2). ASSIGNMENTS: incarico_base, incarico_medio, incarico_elevato in ASSISTENTI and OPERATORI; in PROFESSIONISTI the base one is paid to who holds neither incarico_medio nor incarico_elevato; in ELEVATA_QUALIFICAZIONE the fixed part of the position is paid unless senza_incarico_di_posizione. The variable part is local: the individual element assignment_variable, the code the first ten days of sickness leave out and the overtime threshold counts."
       },
       {
         "kind": "info",
@@ -7836,7 +7836,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "82fe12ad9c20c3adf75099613bee47b1b79e40addb5c102ed99b4857f08fd9c8",
+    "source_hash": "a46654e3b79f9932f5b45bc91fdd9192fac832f05ca7e0d1f05b197991409773",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
