@@ -61,7 +61,10 @@ _HIRED = date(2020, 1, 1)
 
 
 def _gross(month: int = 3, run: PayrollRun | None = None, **worker: Any) -> Decimal:  # noqa: ANN401
-    fields = {"level_code": "3", "category": WorkerCategory.OPERAIO} | worker
+    fields: dict[str, Any] = {
+        "level_code": "3",
+        "category": WorkerCategory.OPERAIO,
+    } | worker
     return commercio_run(month=month, run=run, ccnl_id=_ID, **fields).period_gross
 
 

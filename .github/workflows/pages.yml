@@ -51,12 +51,12 @@ jobs:
           uv run --locked python -m scripts.distribution.site.build \
             --wheels demo/release/packages \
             --modules demo/release/node_modules \
-            --build "${GITHUB_SHA::12}" --out docs/_build/demo
-          touch docs/_build/.nojekyll
+            --build "${GITHUB_SHA::12}" --out site/demo
+          touch site/.nojekyll
 
       - name: "Root: create landing page"
         run: |
-          cat > docs/_build/index.html << 'EOF'
+          cat > site/index.html << 'EOF'
           <!DOCTYPE html>
           <html lang="it">
           <head>
@@ -97,7 +97,7 @@ jobs:
       - name: "Badge: generate SVG"
         run: >-
           uvx --from "genbadge[coverage]" genbadge coverage
-          -i coverage.xml -o docs/_build/coverage-badge.svg
+          -i coverage.xml -o site/coverage-badge.svg
 
       # ── Docs ──────────────────────────────────────────────────────────────
       - name: "Docs: install dependencies"
@@ -114,13 +114,13 @@ jobs:
 
       - name: "Docs: publish downloadable comparison case"
         run: |
-          mkdir -p docs/_build/docs/examples/compare-case
-          cp docs/examples/compare-case/*.json docs/_build/docs/examples/compare-case/
+          mkdir -p site/docs/examples/compare-case
+          cp docs/examples/compare-case/*.json site/docs/examples/compare-case/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
-          path: docs/_build
+          path: site
 
   deploy:
     needs: build
