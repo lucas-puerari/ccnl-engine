@@ -495,7 +495,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[occhialeria-hired3-5-20-32]",
         "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[vetro-hired6-5-23-32]"
       ],
-      "remediation": "The rule is derived: another model still has to read art. 49, pp. 81-82; the accrual in twelfths of the textile days is our reading."
+      "remediation": "The rule is derived: another model still has to read art. 49, pp. 81-82; the accrual in twelfths of the textile days and their pay at the deadline with 13 twelfths, as the 16 hours, are our readings."
     },
     {
       "id": "paid_leave_sixteen_hours",
@@ -532,7 +532,7 @@
         "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[occhialeria-hired3-5-20-32]",
         "tests/knowledge/italian_payroll_engine/leave/test_moda_artigianato_leave_text.py::test_the_leave_of_a_year[vetro-hired6-5-23-32]"
       ],
-      "remediation": "The rule is derived: another model still has to read arts. 49 and 50, pp. 81-83."
+      "remediation": "The rule is derived: another model still has to read arts. 33, 49 and 50, pp. 74 and 81-83. At the deadline the textile hour has 13 twelfths of the pay (retribuzione globale di fatto); at the end of the employment the plain hour, no clause naming its pay."
     },
     {
       "id": "part_time_supplementary_and_changes",

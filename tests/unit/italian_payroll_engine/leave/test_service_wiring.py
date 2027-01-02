@@ -35,6 +35,8 @@ from tests.integration.italian_payroll_engine.period.builders import period_requ
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
+_TEXTILE = "tessile-moda-artigianato-confartigianato"
+_UNIONCHIMICA = "chimica-affini-pmi-unionchimica"
 _D = Decimal
 _BANK = load_ccnl("bancari-abi")
 _RULES = present(present(_BANK.work_rules).leave_rules)
@@ -220,6 +222,48 @@ def test_deadline_payout_valuates_old_pay_only_if_the_clause_requires_it(
         assert (item.quantity, item.amount) == (_D(5), _D(amount))
         assert result.account == opening.with_balances(replace(due, settled=True))
     assert settlement.account == result.account
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "shifts", "whole", "amount", "tfr"),
+    [
+        (_TEXTILE, "3", None, True, "50.29", "50.29"),
+        (_TEXTILE, "3", None, False, "46.42", "46.42"),
+        # 2,267.00 and 100.00 of shifts outside the TFR, both x 13 / 12, over 175.
+        (_UNIONCHIMICA, "D", "100", True, "73.26", "70.17"),
+    ],
+)
+def test_a_deadline_may_hold_the_extra_months(
+    *, ccnl: str, level: str, shifts: str | None, whole: bool, amount: str, tfr: str
+) -> None:
+    """Five hours of 1,606.03 over 173, and of 1,739.87 with the thirteenth."""
+    request = replace(
+        period_request(month=12, ccnl=ccnl, level=level),
+        shift_premium_average=None if shifts is None else _D(shifts),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    terms = services.leave_terms(ctx)
+    clause = PermitDeadline(
+        carry_until_month=12,
+        carry_fixed=True,
+        buckets=(LeaveBucket.ROL,),
+        permits_hourly=True,
+        extra_months=whole,
+    )
+    rules = present(terms.rules).model_copy(update={"permit_deadline": clause})
+    due = LeaveBalance(LeaveBucket.ROL, 2025, _D(60), _D(0))
+
+    result = services._paid(
+        ctx,
+        LeaveAccount(known=True).with_balances(due),
+        replace(terms, rules=rules),
+        _D(0),
+        lambda _: _D(0),
+    )
+
+    settlement = present(result.settlement)
+    (item,) = settlement.items
+    assert (item.amount, settlement.tfr_base) == (_D(amount), _D(tfr))
 
 
 @pytest.mark.parametrize(

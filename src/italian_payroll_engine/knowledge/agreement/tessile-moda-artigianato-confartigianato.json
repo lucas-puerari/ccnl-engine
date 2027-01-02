@@ -12274,7 +12274,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "0401bfdd9cbc8cc81fe23bf3c18ed06c7c6ce4c5121ce83e3bcb18899baeecd6",
+    "source_hash": "c658f79a7877750bfad74305807655c418f77153a13975ba275a74ad6e4c202d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14284,11 +14284,11 @@
               "published_on": "2024-07-16",
               "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
             },
-            "page": "81-82",
-            "section": "Art. 49, Area Tessile/Moda",
+            "page": "74, 81-82",
+            "section": "Artt. 33, 49, Area Tessile/Moda",
             "quote": "D) [...] Il lavoratore ha diritto a permessi retribuiti pari a 16 ore annue. [...] Qualora le parti verifichino che per ragioni indipendenti da reciproche volontà tali permessi non venissero fruiti, in tutto o in parte, gli stessi verranno monetizzati entro la fine dell'anno solare successivo a quello di maturazione e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza. Le medesime scadenze si applicano anche ai riposi compensativi di cui all'art. 49 Area Tessile/Moda lett. C). Per i criteri di maturazione, si fa riferimento alle vigenti disposizioni sul godimento delle ferie (in dodicesimi)."
           },
-          "transformation": "The hours of a year not taken are paid with the December pay of the next year, at the hourly pay then in force. Lett. C alone would pay the 4 days right after the year; lett. D puts both on its own deadline.",
+          "transformation": "The hours of a year not taken are paid with the December pay of the next year. The pay is the retribuzione globale di fatto, which art. 33 (p. 74) defines as the retribuzione di fatto and 'elementi retributivi a carattere continuativo che vengono corrisposti [...] a scadenze superiori al mese (gratifica natalizia, ecc.)': 13 twelfths of the hour. DECLARED READING: the same pay for the 4 days of lett. C, which lett. D puts on 'le medesime scadenze'. Lett. C alone would pay them right after the year. The hours left at the end of the employment are not at their scadenza: no clause names their pay, and they keep the plain hour.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -14296,7 +14296,8 @@
             "effective_from": "2024-07-16",
             "verification_status": "unverified"
           }
-        }
+        },
+        "extra_months": true
       },
       "termination": {
         "ferie_divisor": "21.625",

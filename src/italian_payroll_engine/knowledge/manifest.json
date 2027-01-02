@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "0401bfdd9cbc8cc81fe23bf3c18ed06c7c6ce4c5121ce83e3bcb18899baeecd6",
+      "source_hash": "c658f79a7877750bfad74305807655c418f77153a13975ba275a74ad6e4c202d",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -4878,7 +4878,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "78eba7bdbd8b4be8dfc93bb76a9abfd96fc8ef0ad0e90f87f2c9a58cbe81a6d6",
+      "source_hash": "ed56985efc10e9b17d74d63473b7c950f5245bc57c3901f4aa08809ab01415b4",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/tessile-moda-artigianato-confartigianato.json.gz",

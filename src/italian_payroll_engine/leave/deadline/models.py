@@ -43,6 +43,10 @@ class PermitDeadline(BaseModel):
             istituti contrattuali").
         hourly_elements: Whether the hourly quota also includes caller-stated
             hourly remuneration elements at the deadline.
+        extra_months: Whether the hour has its part of the extra months too, a
+            thirteenth of a year of twelve months (Tessile-moda artigianato art.
+            49: "con la retribuzione globale di fatto in atto al momento della
+            loro scadenza", which by art. 33 holds the "gratifica natalizia").
         carry_years: Years after the year of the permits whose
             ``carry_until_month`` ends the carry (Federmeccanica Sez. IV Tit.
             III art. 5: "un ulteriore periodo di 24 mesi", 2); 0 pays them
@@ -68,6 +72,7 @@ class PermitDeadline(BaseModel):
     year_end_pay: bool = False
     permits_hourly: bool = False
     hourly_elements: bool = False
+    extra_months: bool = False
     buckets: tuple[LeaveBucket, ...] = Field(min_length=1)
     carry_fixed: bool = False
     carry_by_agreement: bool = False

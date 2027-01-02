@@ -15,7 +15,10 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.intermittent.rules import intermittent_clause
+from italian_payroll_engine.compensation.intermittent.rules import (
+    intermittent_clause,
+    yearly_payments,
+)
 from italian_payroll_engine.compensation.service_percentage.policies import (
     service_percentage,
 )
@@ -264,6 +267,13 @@ def _deadline_payout(
         base = replace(
             base,
             monthly_pay=money(base.monthly_pay + year_end_change(year)),
+        )
+    if deadline.extra_months:
+        payments = yearly_payments(ctx.contract.ccnl, ctx.contract.tctx.competence)
+        base = replace(
+            base,
+            monthly_pay=money(base.monthly_pay * payments / 12),
+            outside_tfr=money(base.outside_tfr * payments / 12),
         )
     settlement = settle_leave(lapsed, base)
     return replace(
