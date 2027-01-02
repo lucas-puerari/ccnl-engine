@@ -176,7 +176,8 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_hourly_divisor"
+        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_b_1_2.py::TestLoadOrganizzazioniAllevatoriAia::test_organizzazioni_allevatori_aia_hourly_divisor",
+        "tests/knowledge/italian_payroll_engine/working_time/test_aia_overtime_text.py::test_four_overtime_hours_at_the_rate_of_their_kind[day-30]"
       ],
       "remediation": "Recheck the linked test and bundle against Art. 15 at renewal."
     },
@@ -930,7 +931,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[1/2-8-2026-11-15]",
-        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[2/3-6-2026-09-15]"
+        "tests/integration/italian_payroll_engine/termination/notice/test_handlers.py::test_aia_notice_by_area_from_the_middle_of_the_month[2/3-6-2026-09-15]",
+        "tests/knowledge/italian_payroll_engine/termination/test_aia_notice_text.py::test_the_indemnity_from_the_middle_of_the_month",
+        "tests/knowledge/italian_payroll_engine/termination/test_aia_notice_text.py::test_the_months_of_each_area_and_service[to-15]"
       ],
       "remediation": "Recheck the linked test and bundle against Art. 36 at renewal."
     },
@@ -1113,7 +1116,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/integration/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[10-False-9.00]",
-        "tests/integration/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[13-True-36.00]"
+        "tests/integration/italian_payroll_engine/variable_pay/travel/test_travel_batch_bands.py::test_aia_pays_the_fraction_of_the_day[13-True-36.00]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_aia_mission_text.py::test_the_diaria_of_a_mission[abroad]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_aia_mission_text.py::test_the_diaria_of_a_mission[over-twelve]"
       ],
       "remediation": "Recheck the linked test and bundle against Art. 25 at renewal."
     },
