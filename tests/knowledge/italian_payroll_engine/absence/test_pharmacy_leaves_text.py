@@ -17,6 +17,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     AbsenceEvent,
     DisciplinaryFineEvent,
+    MaternityLeaveEvent,
     StudyPermitEvent,
     StudyPermitKind,
 )
@@ -160,3 +161,15 @@ def test_the_dues_of_the_delegation_are_withheld(ccnl: str) -> None:
     withheld = pharmacy_run(worker, 3)
 
     assert plain.period_net - withheld.period_net == Decimal(10)
+
+
+@both("1507.81", "1468.57")
+def test_the_maternity_indemnity_is_advanced(ccnl: str, amount: Decimal) -> None:
+    """Art. 50: "anticipate dal datore di lavoro", 80% of INPS and no top-up.
+
+    The daily pay is 1,563.40 / 30 with the twelfths of the 13th and the 14th.
+    """
+    leave = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 3, 31))
+    result = pharmacy_run(pharmacist(ccnl, hired=STEPPED), 3, leave)
+
+    assert total(result, "_inps") == amount
