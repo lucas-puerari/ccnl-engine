@@ -77,11 +77,8 @@ class StepStart(BaseModel):
         Returns:
             The category override, if stated and known, otherwise the default.
         """
-        return (
-            self.default
-            if category is None
-            else self.by_category.get(category, self.default)
-        )
+        stated = (t for c, t in self.by_category.items() if c == category)
+        return next(stated, self.default)
 
 
 class SeniorityIncrements(BaseModel):
