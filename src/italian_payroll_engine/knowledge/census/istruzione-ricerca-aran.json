@@ -2088,9 +2088,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[istruzione-ricerca-aran-parental]",
-        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[istruzione-ricerca-aran]"
+        "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[istruzione-ricerca-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_school_hourly_parental_text.py::test_school_hourly_parental_leave_uses_average_scheduled_day"
       ],
-      "remediation": "Recheck Art. 34 c. 3 (congedi dei genitori), CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024 (PDF p. 55)."
+      "remediation": "Art. 34 c. 3 (PDF p. 55) pays the first thirty days in full. Art. 34 c. 1 leaves hourly use to D.Lgs. 151/2001 art. 32(1-ter) in the absence of applicable bargaining; use half the average scheduled day. Art. 132 c. 8 is research only, not a school six-hour equivalent. State any local agreement separately."
     },
     {
       "id": "pension_fund_espero_base_per_component",
