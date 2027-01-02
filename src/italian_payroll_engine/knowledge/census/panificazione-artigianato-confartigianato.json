@@ -7,15 +7,17 @@
       "institute": "absence_deduction",
       "variant": "daily_quota",
       "source": {
-        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
-        "section": "Art. 31"
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 31 (PDF p. 71)"
       },
       "discriminant": "daily_quota",
       "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.absence_rules.unpaid_day",
       "calculation": "absence_deduction",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read Art. 31 independently before posting the derived missed-hours rule; Part II is inapplicable. The B4 hand sum is EUR 1,589.36 times 8 over 173 = EUR 73.50, versus EUR 61.13 at 1/26."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_leaves_text.py::test_unpaid_hours_are_taken_off_at_173"
+      ],
+      "remediation": "Part I only; 1/26 stays the daily quota of the days a clause pays."
     },
     {
       "id": "annual_leave_accrual_by_month",
@@ -69,6 +71,21 @@
         "tests/knowledge/italian_payroll_engine/leave/test_panificazione_artigianato_leave_text.py::test_the_year_of_leave[six-days]"
       ],
       "remediation": "DECLARED READING: 173 hours are 21.625 days of 8 hours or 25.95 of 6 h 40. The 30 days of the apprentices up to 16 years of age have no input."
+    },
+    {
+      "id": "apprentice_suspension_extension",
+      "institute": "apprenticeship",
+      "variant": "suspension_extension",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 58 (PDF p. 116)"
+      },
+      "discriminant": "suspension_extension",
+      "rule": "è possibile prolungare la\ndurata del periodo di apprendistato",
+      "calculation": "apprenticeship",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "It moves the end of the contract, which the caller states; the pay steps go on."
     },
     {
       "id": "apprenticeship_bakery_percentages",
@@ -262,11 +279,13 @@
         "section": "Art. 52 (PDF p. 104)"
       },
       "discriminant": "ten_percent",
-      "rule": "Tali trattenute non potranno superare il 10% della retribuzione\nmensile",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.damage_instalments",
       "calculation": "damage_withholding",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "work_rules.damage_instalments can hold it; not run. A2: at most 192.62 a month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_a_damage_is_taken_ten_percent_a_month"
+      ],
+      "remediation": "On the monthly pay of the level; the legal limit on the net stays above it."
     },
     {
       "id": "disciplinary_fine_three_hours",
@@ -331,6 +350,21 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "The engine takes 10% of a minimo that holds the indennità speciale: A2, eight hours, 8.91 in place of 8.53, 0.38 too much. Needs a field that leaves an amount out of minimo_tabellare. Art. 25 bis (p. 67), 30% on the Sundays of a flexible week in tourist areas and eight paid hours more, is not computed."
+    },
+    {
+      "id": "flexibility_tourist_areas",
+      "institute": "flexibility",
+      "variant": "tourist_areas",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 25 bis (PDF p. 67)"
+      },
+      "discriminant": "tourist_areas",
+      "rule": "verranno retribuite con la maggiorazione del\n30%",
+      "calculation": "flexibility",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine work: flexible hours worked on a Sunday at 30%, and eight paid hours more a year past 56 hours of flexibility. The run prices a flexible hour at 10%: A2, eight Sunday hours, 8.91 in place of 25.57 on the tabellare."
     },
     {
       "id": "function_allowance_food_quadri",
@@ -456,6 +490,21 @@
       "remediation": "The base is the retribuzione tabellare with the rateo of the thirteenth. The food crafts are exact. Bakeries: the base holds the indennità speciale, B3 544.70 a month in place of 521.12. Needs a field that leaves an amount out."
     },
     {
+      "id": "level_6_to_5_after_12_months",
+      "institute": "classification",
+      "variant": "level_6_to_5",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 21 (PDF p. 54)"
+      },
+      "discriminant": "level_6_to_5",
+      "rule": "dopo un periodo di 12 mesi, tali lavoratori ver-\nranno inquadrati nel livello superiore",
+      "calculation": "classification",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "A change of level of the food crafts the caller states: 1,554.41 to 1,661.41 in May 2026."
+    },
+    {
       "id": "marriage_leave_paid",
       "institute": "marriage_leave",
       "variant": "paid",
@@ -489,6 +538,21 @@
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_leaves_text.py::test_the_maternity_is_brought_to_the_net_pay"
       ],
       "remediation": "The pay net of the worker's INPS rate, as for the sickness; the INPS indemnity holds a twelfth for the thirteenth."
+    },
+    {
+      "id": "military_service_by_law",
+      "institute": "military_service",
+      "variant": "by_law",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 42 (PDF p. 96)"
+      },
+      "discriminant": "by_law",
+      "rule": "trattamento previsto\ndalle disposizioni in vigore all’atto del richiamo alle armi",
+      "calculation": "military_service",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The clause refers to the law and sets no amount."
     },
     {
       "id": "night_holiday_bakery",
@@ -660,6 +724,21 @@
       "remediation": "Engine work: 37% on the pay of the hours worked in place of thirteenth, indennità speciale, holidays, leave and TFR, with the worker stated as a relief baker. A2, 40 hours: 610.14 on the whole pay, 583.96 on the tabellare; the text does not say which."
     },
     {
+      "id": "rest_day_moved_without_notice",
+      "institute": "paid_leave",
+      "variant": "rest_day_moved_without_notice",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 26 (PDF p. 68)"
+      },
+      "discriminant": "rest_day_moved_without_notice",
+      "rule": "avrà diritto\nad una maggiorazione pari a quella per il lavoro festivo",
+      "calculation": "paid_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine work: 40% on ordinary hours of a rest day moved with less than 24 hours of notice, food crafts only. Level 4, eight hours: 32.22."
+    },
+    {
       "id": "seasonal_allowance_apprentices",
       "institute": "seasonal_allowance",
       "variant": "apprentices",
@@ -805,14 +884,16 @@
       "variant": "hours_150",
       "source": {
         "document_id": "panificazione-artigianato-src-5c0aa439",
-        "section": "Art. 60 (PDF p. 125)"
+        "section": "Art. 64 (PDF p. 128)"
       },
       "discriminant": "hours_150",
-      "rule": "150 ore",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.study_permits",
       "calculation": "study_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "work_rules.study_permits can hold it; not run. The paid hours leave the monthly pay as it is."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_leaves_text.py::test_the_study_hours_keep_the_month_whole"
+      ],
+      "remediation": "Also art. 60 (p. 125), the Italian courses of foreign workers. The caller answers for the size of the firm (from 6 staff) and the certificates."
     },
     {
       "id": "termination_notice_food_crafts",
@@ -834,6 +915,66 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_food_crafts_text.py::test_the_notice_indemnity[bakery]"
       ],
       "remediation": "The bands of the two sectors are in one list: no level code is in both, and a bakery that states no sub-sector keeps its indemnity."
+    },
+    {
+      "id": "territorial_elements",
+      "institute": "territorial_allowance",
+      "variant": "regional",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 4 (PDF p. 15)"
+      },
+      "discriminant": "regional",
+      "rule": "La contrattazione collettiva regionale si colloca a metà del quadriennio",
+      "calculation": "territorial_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bakeries of Veneto are in territorial/panificazione-artigianato. Missing there: the element of the food crafts of Veneto (CCRL of 26 January 2026, art. 24), a month: 1S 144.30, 1 115.44, 2 94.35, 3A 81.03, 3 68.82, 4 61.05, 5 53.28, 6 42.18. The agreements of the other regions are not on hand."
+    },
+    {
+      "id": "tfr_advance_parental_leave",
+      "institute": "tfr_advance",
+      "variant": "parental_leave",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 47 (PDF p. 100)"
+      },
+      "discriminant": "parental_leave",
+      "rule": "l’anticipazione del TFR nella misura del 30% per una sola volta nel corso\ndel rapporto di lavoro",
+      "calculation": "tfr_advance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Engine work: an advance of 30% during the optional parental leave, from 8 years of service, once in the employment."
+    },
+    {
+      "id": "tfr_bakery_before_1990",
+      "institute": "tfr",
+      "variant": "bakery_before_1990",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 57 (PDF p. 107)"
+      },
+      "discriminant": "bakery_before_1990",
+      "rule": "Per le imprese di panificazione vale quanto pattuito all’art. 48 del CCNL\npanificazione del 1° dicembre 1994",
+      "calculation": "tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Missing source: art. 48 of the bakery CCNL of 1 December 1994 is not on hand. It touches staff hired before 1990 only."
+    },
+    {
+      "id": "third_shift_36_hours",
+      "institute": "working_time",
+      "variant": "third_shift_36_hours",
+      "source": {
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 22 (PDF p. 62)"
+      },
+      "discriminant": "third_shift_36_hours",
+      "rule": "l’orario per il 3° turno è di\n36 ore settimanali a parità di retribuzione",
+      "calculation": "working_time",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The monthly pay and the divisor of 173 stay as they are; the caller states as overtime the hours past the 36th."
     },
     {
       "id": "travel_hours_ordinary",
@@ -861,11 +1002,19 @@
         "section": "Art. 32 (PDF p. 72)"
       },
       "discriminant": "renewal_2024",
-      "rule": "un importo forfettario “Una tantum” pari ad euro 160 lordi",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#parameters.una_tantum",
       "calculation": "una_tantum",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Two instalments of 80.00 in June and September 2024, apprentices 70%, advances taken off. Payslips of 2024 only: parameters.una_tantum can hold it; the period it covers is not stated in the clause."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_una_tantum_of_2024[advances]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_una_tantum_of_2024[apprentice]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_una_tantum_of_2024[hired-after]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_una_tantum_of_2024[hired-in-the-period]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_una_tantum_of_2024[july]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_una_tantum_of_2024[june]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_panificazione_artigianato_pay_text.py::test_the_una_tantum_of_2024[september]"
+      ],
+      "remediation": "DECLARED READING: it covers January 2023 to March 2024. The advances already paid are a fact the caller states. No whole run of 2024: the bundle has no tax tables of that year."
     },
     {
       "id": "union_assembly_ten_hours",
@@ -907,15 +1056,15 @@
       "institute": "workplace_injury",
       "variant": "clinical_retention",
       "source": {
-        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
-        "section": "Art. 46"
+        "document_id": "panificazione-artigianato-src-5c0aa439",
+        "section": "Art. 46 (PDF p. 100)"
       },
       "discriminant": "clinical_retention",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.insured_absence.injury",
+      "rule": "ritto alla conservazione del posto fino a guarigione clinica",
       "calculation": "workplace_injury",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Track clinical recovery for injury retention independently of pay; cap occupational-disease retention at the temporary indemnity period. EUR 0 payroll change from tracking one more protected injury day."
+      "remediation": "The clause keeps the job and sets no pay; the top-up is in workplace_injury_net_topup."
     },
     {
       "id": "workplace_injury_net_topup",

@@ -22,12 +22,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     AbsenceEvent,
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
     InsuredPermitKind,
     MaternityLeaveEvent,
+    StudyPermitEvent,
+    StudyPermitKind,
 )
 from italian_payroll_engine.inputs import WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import amounts
@@ -121,3 +124,21 @@ def test_a_paid_permit_takes_nothing_off(
     assert sum(amounts(_may("A2", unpaid), _ITEM)) == round(
         Decimal("1926.17") / 173 * hours, 2
     )
+
+
+def test_unpaid_hours_are_taken_off_at_173() -> None:
+    """Art. 31 (p. 71), B4, one day of eight hours: 1,589.36 / 173 x 8 = 73.50."""
+    day = AbsenceEvent(date(2026, 5, 5), Decimal(8))
+
+    assert sum(amounts(_may("B4", day), _ITEM)) == Decimal("73.50")
+
+
+def test_the_study_hours_keep_the_month_whole() -> None:
+    """Arts. 60 and 64 (pp. 125, 128): 150 hours in three years, one more refused."""
+    day, kind = date(2026, 5, 5), StudyPermitKind.RIGHT_TO_STUDY
+    taken = StudyPermitEvent(day, kind, Decimal(150))
+    over = StudyPermitEvent(day, kind, Decimal(1), hours_taken_before=Decimal(150))
+
+    assert _may("A2", taken).period_gross == Decimal("1926.17")
+    with pytest.raises(InvalidInputError, match="0 left of the 150"):
+        _may("A2", over)

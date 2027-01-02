@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 36 su 54 |
+| **Clausole con risposta** | 45 su 63 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -104,25 +104,29 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Scatti di anzianità | Art. 34 (PDF p. 80) | calcolata |
 
-??? note "Inquadramento e apprendistato: 5 clausole, 5 calcolate"
+??? note "Inquadramento e apprendistato: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato | Art. 58 | calcolata |
     | Apprendistato | Art. 58 (PDF p. 112-113) | calcolata |
     | Apprendistato | Art. 58 (PDF p. 113) | calcolata |
+    | Apprendistato | Art. 58 (PDF p. 116) | non cambia la busta paga |
+    | Inquadramento professionale | Art. 21 (PDF p. 54) | non cambia la busta paga |
     | Mansioni superiori | Art. 35 (PDF p. 82) | calcolata |
     | Retribuzione di ingresso | Art. 59 (PDF p. 121) | calcolata, lettura da confermare |
 
 ??? note "Tredicesima, quattordicesima e premi: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Una tantum | Art. 32 (PDF p. 72) | calcolata, lettura da confermare |
+    | Una tantum | Art. 32 (PDF p. 72) | calcolata |
 
-??? note "Orario, straordinari e turni: 3 clausole, 3 calcolate"
+??? note "Orario, straordinari e turni: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 24 (PDF p. 64) | calcolata, lettura da confermare |
     | Flessibilità oraria | Art. 25 (PDF p. 66) | calcolata, lettura da confermare |
+    | Flessibilità oraria | Art. 25 bis (PDF p. 67) | calcolata, lettura da confermare |
+    | Orario di lavoro | Art. 22 (PDF p. 62) | non cambia la busta paga |
     | Straordinario | Art. 24 (PDF p. 63) | calcolata, lettura da confermare |
 
 ??? note "Domeniche e festività: 1 clausola, 1 calcolata"
@@ -130,7 +134,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Maggiorazione notturna e festiva | Art. 24 bis (PDF p. 65) | calcolata |
 
-??? note "Ferie, permessi e congedi: 8 clausole, 8 calcolate"
+??? note "Ferie, permessi e congedi: 10 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per violenza di genere | Art. 68 (PDF p. 132) | calcolata, lettura da confermare |
@@ -138,15 +142,17 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | Art. 29 (PDF p. 70) | calcolata, lettura da confermare |
     | Ferie | Art. 30 (PDF p. 71) | calcolata |
     | Permessi per lutto | Art. 45 (PDF p. 97) | calcolata |
-    | Permessi per studio | Art. 60 (PDF p. 125) | calcolata, lettura da confermare |
+    | Permessi per studio | Art. 64 (PDF p. 128) | calcolata |
     | Permessi retribuiti | Art. 22 (PDF p. 62) | calcolata |
+    | Permessi retribuiti | Art. 26 (PDF p. 68) | calcolata, lettura da confermare |
     | Permessi retribuiti | Art. 28 (PDF p. 69) | calcolata |
+    | Richiamo alle armi | Art. 42 (PDF p. 96) | non cambia la busta paga |
 
 ??? note "Malattia e infortunio: 8 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 46 | calcolata |
-    | Infortunio sul lavoro | Art. 46 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 46 (PDF p. 100) | non cambia la busta paga |
     | Malattia | Art. 20 (PDF p. 49) | calcolata |
     | Malattia (5 clausole) | Art. 46 | calcolata |
 
@@ -157,12 +163,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo matrimoniale | Art. 50 (PDF p. 102) | calcolata |
     | Permessi per motivi familiari | Art. 44 (PDF p. 97) | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 4 clausole, 4 calcolate"
+??? note "Indennità, trasferte e rimborsi: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di cassa | Art. 40 (PDF p. 95) | calcolata |
     | Indennità di funzione | Art. 65 (PDF p. 130) | calcolata |
     | Indennità per lavoro stagionale | Art. 58 (PDF p. 118) | calcolata |
+    | Indennità territoriale | Art. 4 (PDF p. 15) | calcolata, lettura da confermare |
     | Trasferta | Art. 41 (PDF p. 95) | calcolata |
 
 ??? note "Part-time e contratti a termine: 5 clausole, 5 calcolate"
@@ -187,14 +194,16 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Assemblea sindacale retribuita | Art. 8 (PDF p. 35) | calcolata |
     | Multa disciplinare | Art. 53 (PDF p. 104) | calcolata |
-    | Trattenuta per assenza | Art. 31 | calcolata, lettura da confermare |
-    | Trattenuta per danni | Art. 52 (PDF p. 104) | calcolata, lettura da confermare |
+    | Trattenuta per assenza | Art. 31 (PDF p. 71) | calcolata |
+    | Trattenuta per danni | Art. 52 (PDF p. 104) | calcolata |
     | Trattenute sindacali | Art. 10 (PDF p. 36) | calcolata |
 
-??? note "Fine del rapporto e TFR: 1 clausola, 1 calcolata"
+??? note "Fine del rapporto e TFR: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Anticipo TFR | Art. 47 (PDF p. 100) | calcolata, lettura da confermare |
     | Preavviso | Art. 56 (PDF p. 106) | calcolata |
+    | TFR | Art. 57 (PDF p. 107) | calcolata, lettura da confermare |
 
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.

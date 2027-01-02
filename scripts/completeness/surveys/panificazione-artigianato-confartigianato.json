@@ -19,8 +19,9 @@
       "id": "absence_deduction",
       "variant": "daily_quota",
       "clause": "Art. 31",
-      "page": 42,
-      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.",
+      "text": 1,
+      "page": 71,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per\n173",
       "requirement_ids": [
         "absence_deduction_daily_quota"
       ]
@@ -88,6 +89,17 @@
       "quote": "2°   70% 70% 75%   75% 90%   95% 95% 95% 100% 100%",
       "requirement_ids": [
         "apprenticeship_food_percentages"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "suspension_extension",
+      "clause": "Art. 58",
+      "text": 1,
+      "page": 116,
+      "quote": "è possibile prolungare la\ndurata del periodo di apprendistato",
+      "requirement_ids": [
+        "apprentice_suspension_extension"
       ]
     },
     {
@@ -179,6 +191,17 @@
       ]
     },
     {
+      "id": "classification",
+      "variant": "level_6_to_5",
+      "clause": "Art. 21",
+      "text": 1,
+      "page": 54,
+      "quote": "dopo un periodo di 12 mesi, tali lavoratori ver-\nranno inquadrati nel livello superiore",
+      "requirement_ids": [
+        "level_6_to_5_after_12_months"
+      ]
+    },
+    {
       "id": "damage_withholding",
       "variant": "ten_percent",
       "clause": "Art. 52",
@@ -231,6 +254,17 @@
       "quote": "verrà corrisposta la maggio-\nrazione del 10% da calcolarsi sulla retribuzione tabellare",
       "requirement_ids": [
         "flexibility_ten_percent"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "tourist_areas",
+      "clause": "Art. 25 bis",
+      "text": 1,
+      "page": 67,
+      "quote": "verranno retribuite con la maggiorazione del\n30%",
+      "requirement_ids": [
+        "flexibility_tourist_areas"
       ]
     },
     {
@@ -333,6 +367,17 @@
       ]
     },
     {
+      "id": "military_service",
+      "variant": "by_law",
+      "clause": "Art. 42",
+      "text": 1,
+      "page": 96,
+      "quote": "trattamento previsto\ndalle disposizioni in vigore all’atto del richiamo alle armi",
+      "requirement_ids": [
+        "military_service_by_law"
+      ]
+    },
+    {
       "id": "night_holiday",
       "variant": "bakery",
       "clause": "Art. 24 bis",
@@ -374,6 +419,17 @@
       "quote": "avrà diritto a permessi retribuiti pari a 16 ore per anno solare",
       "requirement_ids": [
         "paid_leave_permits_16h"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "rest_day_moved_without_notice",
+      "clause": "Art. 26",
+      "text": 1,
+      "page": 68,
+      "quote": "avrà diritto\nad una maggiorazione pari a quella per il lavoro festivo",
+      "requirement_ids": [
+        "rest_day_moved_without_notice"
       ]
     },
     {
@@ -517,10 +573,10 @@
     {
       "id": "study_leave",
       "variant": "hours_150",
-      "clause": "Art. 60",
+      "clause": "Art. 64",
       "text": 1,
-      "page": 125,
-      "quote": "150 ore",
+      "page": 128,
+      "quote": "150 ore retribuite ogni tre anni",
       "requirement_ids": [
         "study_leave_hours_150"
       ]
@@ -534,6 +590,39 @@
       "quote": "1° S   120 giorni",
       "requirement_ids": [
         "termination_notice_food_crafts"
+      ]
+    },
+    {
+      "id": "territorial_allowance",
+      "variant": "regional",
+      "clause": "Art. 4",
+      "text": 1,
+      "page": 15,
+      "quote": "La contrattazione collettiva regionale si colloca a metà del quadriennio",
+      "requirement_ids": [
+        "territorial_elements"
+      ]
+    },
+    {
+      "id": "tfr",
+      "variant": "bakery_before_1990",
+      "clause": "Art. 57",
+      "text": 1,
+      "page": 107,
+      "quote": "Per le imprese di panificazione vale quanto pattuito all’art. 48 del CCNL\npanificazione del 1° dicembre 1994",
+      "requirement_ids": [
+        "tfr_bakery_before_1990"
+      ]
+    },
+    {
+      "id": "tfr_advance",
+      "variant": "parental_leave",
+      "clause": "Art. 47",
+      "text": 1,
+      "page": 100,
+      "quote": "l’anticipazione del TFR nella misura del 30% per una sola volta nel corso\ndel rapporto di lavoro",
+      "requirement_ids": [
+        "tfr_advance_parental_leave"
       ]
     },
     {
@@ -581,11 +670,23 @@
       ]
     },
     {
+      "id": "working_time",
+      "variant": "third_shift_36_hours",
+      "clause": "Art. 22",
+      "text": 1,
+      "page": 62,
+      "quote": "l’orario per il 3° turno è di\n36 ore settimanali a parità di retribuzione",
+      "requirement_ids": [
+        "third_shift_36_hours"
+      ]
+    },
+    {
       "id": "workplace_injury",
       "variant": "clinical_retention",
       "clause": "Art. 46",
-      "page": 60,
-      "quote": "conservazione del posto fino a guarigione clinica",
+      "text": 1,
+      "page": 100,
+      "quote": "ritto alla conservazione del posto fino a guarigione clinica",
       "requirement_ids": [
         "workplace_injury_clinical_retention"
       ]
