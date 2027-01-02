@@ -10,7 +10,7 @@
 | **Lavoratori** | 111.699 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 131 su 171 |
+| **Clausole con risposta** | 132 su 171 |
 
 [← Scheda del contratto](../autoferrotranvieri-internavigatori.md)
 

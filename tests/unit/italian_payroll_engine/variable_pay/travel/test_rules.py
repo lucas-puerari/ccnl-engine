@@ -154,26 +154,41 @@ def test_an_unstated_tfr_base_reports_the_trip_date_and_how_to_supply_it(
 
 
 @pytest.mark.parametrize(
-    ("share", "overnight", "expected"),
+    ("share", "overnight", "dormitory", "expected"),
     [
-        ("0", None, "0"),
-        ("0", True, "0"),
-        ("0.15", False, "7.99"),
-        ("0.15", True, "29.29"),
-        ("0.50", False, "26.63"),
-        ("0.50", True, "47.93"),
+        ("0", None, False, "0"),
+        ("0", True, True, "0"),
+        ("0.15", False, False, "7.99"),
+        ("0.15", True, False, "29.29"),
+        ("0.50", False, True, "26.63"),
+        ("0.50", True, False, "47.93"),
+        ("0.50", True, True, "31.95"),
     ],
 )
 def test_asstra_adds_the_overnight_share_only_to_a_positive_diaria(
     share: str,
     overnight: bool | None,
     expected: str,
+    *,
+    dormitory: bool,
 ) -> None:
-    """Art. 20 cc. 4, 11: €1597.65 / 30 times the band plus 40% for a night."""
+    """Art. 20 cc. 4, 11: 1597.65 / 30 times the band plus 40% or 10% at night."""
     rule = _rules("autoferrotranvieri-internavigatori")
-    event = _event(days=1, overnight=overnight)
+    event = _event(days=1, overnight=overnight, company_dormitory=dormitory)
     assert divided_band(event, rule, Decimal(share), Decimal("1597.65")) == Decimal(
         expected
+    )
+
+
+def test_a_dormitory_does_not_change_the_rate_without_a_special_share() -> None:
+    """Without a contractual dormitory share the event keeps the ordinary rate."""
+    rule = _rules("autoferrotranvieri-internavigatori").model_copy(
+        update={"dormitory_overnight_share": None}
+    )
+    event = _event(days=1, overnight=True, company_dormitory=True)
+
+    assert divided_band(event, rule, Decimal("0.50"), Decimal("1597.65")) == Decimal(
+        "47.93"
     )
 
 

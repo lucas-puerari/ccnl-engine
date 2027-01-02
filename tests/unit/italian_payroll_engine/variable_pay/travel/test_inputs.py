@@ -40,6 +40,7 @@ _FUEL = FuelMileage(fuel_price=_D("1.8"), tolls=_D(6), exempt_limit=_D(50))
         ({"dependants": 21, "relocation": True}, "dependants"),
         ({"sick_days": None}, "sick_days"),
         ({"overnight": 1}, "overnight"),
+        ({"company_dormitory": 1}, "company_dormitory"),
         ({"rest_day_part": 1}, "rest_day_part"),
         ({"abroad": 1}, "abroad"),
         ({"meals_lodging": "invalid"}, "meals_lodging"),
@@ -103,7 +104,7 @@ def test_invalid_refund_has_structured_field_and_feature(
     [
         {"destination_population": 0},
         {"relocation": True, "dependants": 20},
-        {"overnight": True},
+        {"overnight": True, "company_dormitory": True},
     ],
 )
 def test_valid_event_boundaries(changes: dict[str, Any]) -> None:

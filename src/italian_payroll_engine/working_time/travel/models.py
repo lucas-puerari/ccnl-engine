@@ -94,6 +94,8 @@ class CcnlTravelAllowance(BaseModel):
         overnight_share: Share of that daily pay added to a band paid on a
             day with an overnight stay away (Autoferrotranvieri art. 20 c. 4
             and 11: the pernottazione, 40%); ``None`` without one.
+        dormitory_overnight_share: Overnight share instead when the event
+            states a company dormitory; ``None`` keeps the ordinary share.
         habitual_discount: Share the diaria drops by for travel habitual to
             the job; ``long_mission_discount`` for a mission over a calendar
             month, ``two_month_mission_discount`` past its second month
@@ -217,6 +219,7 @@ class CcnlTravelAllowance(BaseModel):
     bands_excluded: tuple[str, ...] = ()
     bands_frozen: FrozenPayRises | None = None
     overnight_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    dormitory_overnight_share: Decimal | None = Field(default=None, ge=0, le=5)
     bands_by_distance: bool = False
     habitual_discount: Decimal = Field(default=Decimal(0), ge=Decimal(0), le=Decimal(1))
     long_mission_discount: Decimal = Field(

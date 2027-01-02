@@ -77,6 +77,8 @@ class SicknessRules(BaseModel):
             worker should receive during INPS-covered days.  The company
             pays the difference above the INPS indemnity.  The flat rate
             without ``tiers`` or the cumulated history.
+        inps_only_below_headcount: Employer size below which the flat
+            post-waiting-day top-up is not due, if the clause sets a threshold.
         tiers: Optional list of month-gated integration tiers for CCNLs
             that reduce the rate after months of sickness.
         day_bands: Day-gated integration bands, for CCNLs that set the rate
@@ -228,6 +230,7 @@ class SicknessRules(BaseModel):
     carenza_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
     first_training_year_waiting_rate: Decimal | None = Field(default=None, ge=0, le=1)
     full_pay_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    inps_only_below_headcount: int | None = Field(default=None, gt=0)
     tiers: tuple[SicknessTier, ...] = Field(default=())
     day_bands: tuple[SicknessDayBand, ...] = Field(default=())
     entitlement: SicknessEntitlement | None = None

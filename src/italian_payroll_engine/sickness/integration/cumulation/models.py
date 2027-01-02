@@ -80,6 +80,9 @@ class SicknessCumulation(BaseModel):
             over the window.
         reduced_integration_rate: Rate of the days of the chain past the
             full-pay days of the band.
+        reduced_monthly_exclusion: Full-time monthly amount included in
+            conglobated pay but excluded from the reduced sickness target
+            for indefinite-term staff, not from ordinary pay or INPS.
         dependants_rate: The higher reduced rate of a worker with several
             dependants, if any.
         bands: Seniority bands, in increasing seniority; the first starts
@@ -185,6 +188,7 @@ class SicknessCumulation(BaseModel):
     reset_after_days: int | None = Field(default=None, ge=1)
     reduced_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
     dependants_rate: DependantsRate | None = None
+    reduced_monthly_exclusion: Decimal = Field(default=Decimal(0), ge=0)
     bands: tuple[SicknessSeniorityBand, ...] = Field(min_length=1)
     short_absences: ShortAbsenceReduction | None = None
     hospital_stay: HospitalStayRule | None = None

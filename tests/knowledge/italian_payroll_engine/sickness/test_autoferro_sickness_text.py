@@ -20,6 +20,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
 from italian_payroll_engine.inputs import Apprentice, FixedTerm, WorkerCategory
 from tests.knowledge.italian_payroll_engine.autoferro_cases import paid, run
@@ -44,7 +45,7 @@ def _sick(since: date, *, serious: bool = False, **worker: object) -> list[Decim
 @pytest.mark.parametrize(
     ("since", "serious", "top_up"),
     [
-        (date(2026, 1, 1), False, "1023.06"),
+        (date(2026, 1, 1), False, "1014.80"),
         (date(2026, 1, 1), True, "2046.12"),
         (date(2025, 2, 1), True, "0"),
     ],
@@ -53,9 +54,9 @@ def _sick(since: date, *, serious: bool = False, **worker: object) -> list[Decim
 def test_a_long_illness(since: date, serious: bool, top_up: str) -> None:
     """Parametro 175 and three scatti: 1,965.57 + 80.55 = 2,046.12 a month.
 
-    Past day 180 an ordinary illness has half, 1,023.06; a serious one the
-    whole pay to day 540 and nothing from day 541 (1 February 2025 and 541
-    days is 26 July 2026).
+    All. 3 art. 1 c. 7 and art. 4, pp. 69-70: half the reference pay
+    after day 180, (2,046.12 - 16.53) / 2 = 1,014.80. Serious illness keeps
+    the whole pay to day 540 and nothing from day 541 (26 July 2026).
     """
     amounts = _sick(since, serious=serious)
 
@@ -64,23 +65,28 @@ def test_a_long_illness(since: date, serious: bool, top_up: str) -> None:
 
 @pytest.mark.parametrize(
     ("dependants", "top_up", "asked"),
-    [(None, "1023.06", True), (2, "1023.06", False), (3, "1364.08", False)],
+    [(None, "1014.80", True), (2, "1014.80", False), (3, "1353.06", False)],
+    ids=["unstated", "two", "three"],
 )
+@pytest.mark.parametrize("subsector", [None, "anav"], ids=["ordinary", "anav"])
 def test_two_thirds_with_more_than_two_dependants(
-    dependants: int | None, top_up: str, *, asked: bool
+    dependants: int | None, top_up: str, *, asked: bool, subsector: str | None
 ) -> None:
-    """All. 3 art. 1 c. 7 (p. 70): half, "due terzi [...] se [...] superano le due".
+    """All. 3 art. 1 c. 7 pp. 69-70; All. 4 art. 1 c. 5 p. 78: "due terzi".
 
-    The ninth month: 2,046.12 / 2 = 1,023.06 and x 2 / 3 = 1,364.08.  The
-    clause names five items and not the mensa (16.53), which the run keeps in:
-    8.27 and 11.02 in favour of the worker, declared.
+    The reference pay omits mensa: 2,046.12 - 16.53 = 2,029.59. In month 9
+    the half is 1,014.80 (1,014.795 rounded), and two thirds are 1,353.06.
+    The ordinary deduction still includes mensa, 2,046.12 in both cases.
     """
     episode = SicknessEpisode("s", date(2026, 1, 1), _END, dependants=dependants)
-    result = run(episode)
+    result = run(
+        episode, employer=EmployerProfile(headcount=Headcount(80), subsector=subsector)
+    )
     notices = [
         i.blocks for i in result.issues if i.code == "sickness_dependants_unstated"
     ]
 
+    assert paid(result, "_evt0_abs") == [Decimal("2046.12")]
     assert paid(result, "_evt0_intg") == [Decimal(top_up)]
     assert notices == ([False] if asked else [])
 
@@ -153,6 +159,29 @@ def test_an_apprentice_has_half_the_pay_of_the_waiting_days() -> None:
     assert amounts[0] == Decimal("1742.03")
     assert amounts[2] == Decimal("100.51")
     assert sum(amounts[1:]) == Decimal("1641.53")
+
+
+@pytest.mark.parametrize(
+    ("headcount", "top_up"), [(25, "0"), (26, "670.04")], ids=["small", "large"]
+)
+def test_apprentice_sick_pay_at_the_employer_size_boundary(
+    headcount: int, top_up: str
+) -> None:
+    """2015 art. 22 c. 11, p. 39: below 26, "equivalente a quello erogato dall'INPS".
+
+    At parametro 140, 1,742.03 / 26 times (14 x 0.50 + 9 x 0.6666) gives
+    870.98 of INPS. Waiting days remain (1,677.65 + 64.38) x 3 / 26 at half
+    on the rounded quota, 100.51. At 26 the top-up is 1,742.03 - 201.01 -
+    870.98 = 670.04; below 26 the worker instead receives 971.49 in total.
+    """
+    amounts = _sick(
+        date(2026, 9, 1),
+        level="140",
+        contract_type=Apprentice(months_elapsed=10),
+        employer=EmployerProfile(headcount=Headcount(headcount)),
+    )
+
+    assert amounts == list(map(Decimal, ("1742.03", "870.98", "100.51", top_up)))
 
 
 @pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])

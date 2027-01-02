@@ -50,12 +50,12 @@ def divided_band(
     """Return a band stated as a share of the daily pay.
 
     Autoferrotranvieri art. 20 c. 11: the diaria (50% or 15%) and the
-    pernottazione (40%) "sulla quota giornaliera della retribuzione
-    normale", the pernottazione due with a diaria and a night away (c. 4).
+    pernottazione (40%, or 10% with a dormitory) "sulla quota giornaliera
+    della retribuzione normale", due with a diaria and a night away (c. 4).
 
     Returns:
-        ``share``, plus ``overnight_share`` on a day of a positive share
-        with an overnight stay away, times ``monthly`` over the divisor.
+        ``share``, plus the applicable overnight share on a day of a positive
+        share with an overnight stay away, times ``monthly`` over the divisor.
 
     Raises:
         MissingRuleError: When the CCNL pays the overnight stay and the
@@ -69,6 +69,9 @@ def divided_band(
                 "TravelAllowanceEvent.overnight"
             )
             raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+        dormitory = rules.dormitory_overnight_share
+        if event.company_dormitory and dormitory is not None:
+            overnight = dormitory
         share += overnight if event.overnight else _ZERO
     return money(share * monthly / (rules.bands_divisor or Decimal(1)))
 

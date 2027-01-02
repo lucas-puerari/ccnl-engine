@@ -1760,7 +1760,7 @@
       "calculation": "reduced_daily_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Diaria ridotta of the extraurban crews. Art. 13 of 1980 (CNEL deposit 735, typed transcription of the CNEL archive): 9% from 6 to 10 hours and 24% beyond in a continuous service, 13% from 10 to 14 and 24% beyond in a split one, on the pay before the rises of 2024 (2015 art. 39, p. 59). Engine work: diaria bands by kind of service on a frozen base. Eleven continuous hours at parametro 175 are 14.44 EUR a day, 288.89 in a month of 20 days, not paid today."
+      "remediation": "Obtain the complete extraurban clause (1980 art. 13, CNEL 735, unpaginated; compilation art. 21 p. 13) and the frozen-base provisions (2015 art. 39 p. 59 and applicable renewals). The fragment 'per periodi superiori alle 10 ore continuative' does not establish entitlement, the full rate table, the exact base or overlap with ordinary travel pay. No payment implemented; the second reading estimates 288.89 EUR for twenty eligible days."
     },
     {
       "id": "reduced_daily_allowance_train_navigation",
@@ -1775,7 +1775,7 @@
       "calculation": "reduced_daily_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Diaria ridotta of the train and boat crews. Art. 13 of 1980 (CNEL deposit 735, typed transcription of the CNEL archive): 9% from 6 to 10 hours and 24% beyond in a continuous service, 13% from 10 to 14 and 24% beyond in a split one, on the pay before the rises of 2024 (2015 art. 39, p. 59). Engine work: diaria bands by kind of service on a frozen base. Eleven continuous hours at parametro 175 are 14.44 EUR a day, 288.89 in a month of 20 days, not paid today."
+      "remediation": "Obtain the complete rail and navigation clause (1980 art. 13, CNEL 735, unpaginated; compilation art. 21 p. 13) and the frozen-base provisions (2015 art. 39 p. 59 and applicable renewals). The fragment 'per periodi superiori alle 10 ore continuative' does not establish entitlement, the full rate table, the exact base or overlap with ordinary travel pay. No payment implemented; the second reading estimates 288.89 EUR for twenty eligible days."
     },
     {
       "id": "relocation_anac_family",
@@ -1984,11 +1984,11 @@
       "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_long_illness[month-9]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[2-1023.06-False]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[3-1364.08-False]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[None-1023.06-True]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[anav-three]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[anav-two]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[anav-unstated]"
       ],
-      "remediation": "All. 4 art. 1 c. 5, p. 78: half the pay from month 7 to 18, two thirds with more than two dependants (SicknessEpisode.dependants; unstated, half with a notice). Missing: a base of named elements. The clause names tabellare, contingenza, scatti, TDR and ad personam; the run keeps the mensa (16.53 EUR) and, for a quadro, the function allowance in: 8.27 EUR a month too much at half, 11.02 at two thirds."
+      "remediation": "All. 4 art. 1 c. 5, p. 78: half the pay from month 7 to 18, two thirds with more than two dependants (SicknessEpisode.dependants; unstated, half with a notice). The reduced employer target now excludes mensa (16.53 EUR/month). The row remains open for the separate quadro function allowance, which is not excluded by this correction."
     },
     {
       "id": "sickness_anav_health_leave",
@@ -2088,9 +2088,12 @@
       "discriminant": "apprentice_small_employer",
       "rule": "ccnl/autoferrotranvieri-internavigatori:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 22 c. 11, p. 39: with fewer than 26 employees the pay from day 4 is 'equivalente a quello erogato dall'INPS'. Engine work: a threshold of employees on apprentice_sickness_rules. Until then the top-up is paid at 100%: 670.04 EUR too much in a whole sick month at parametro 140."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_apprentice_sick_pay_at_the_employer_size_boundary[large]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_apprentice_sick_pay_at_the_employer_size_boundary[small]"
+      ],
+      "remediation": "Art. 22 c. 11, p. 39: below 26 employees, days starting on day 4 pay the INPS amount alone. The headcount threshold leaves the first three days unchanged. Proration of the 180-day limit for shorter apprenticeships remains open."
     },
     {
       "id": "sickness_auxiliary_180_days",
@@ -2191,11 +2194,11 @@
       "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_long_illness[month-9]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[2-1023.06-False]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[3-1364.08-False]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[None-1023.06-True]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[ordinary-three]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[ordinary-two]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_two_thirds_with_more_than_two_dependants[ordinary-unstated]"
       ],
-      "remediation": "All. 3 art. 1 c. 7, p. 70: half the pay from month 7 to 18, two thirds with more than two dependants (SicknessEpisode.dependants; unstated, half with a notice). Missing: a base of named elements. The clause names tabellare, contingenza, scatti, TDR and ad personam; the run keeps the mensa (16.53 EUR) and, for a quadro, the function allowance in: 8.27 EUR a month too much at half, 11.02 at two thirds."
+      "remediation": "All. 3 art. 1 c. 7, p. 70: half the pay from month 7 to 18, two thirds with more than two dependants (SicknessEpisode.dependants; unstated, half with a notice). The reduced employer target now excludes mensa (16.53 EUR/month). The row remains open for the separate quadro function allowance, which is not excluded by this correction."
     },
     {
       "id": "sickness_permanent_first_six_months",
@@ -2761,12 +2764,15 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[day]",
         "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[half-time]",
         "tests/knowledge/italian_payroll_engine/compensation/test_autoferro_duties_text.py::test_the_diaria_of_the_pay_before_2015[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[lake-dormitory]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[lake-whole-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[rail-dormitory]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[rail-whole]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-dormitory]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-partial]",
         "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_diaria_of_the_day[road-whole-night]"
       ],
-      "remediation": "15, 50 and 90% of a thirtieth of the pay before the rises since 28 November 2015, which the lists of 2015 (art. 39, p. 59), 2022 (art. 3, p. 2) and 2024 (point 1, p. 2) leave out of the trasferta; that the freeze goes on after the term of 2015 is a declared reading. A night with a company dormitory has 10%, not 40%: the event does not say who gives the bed."
+      "remediation": "15, 50 and 90% of a thirtieth of the pay before the rises since 28 November 2015, which the lists of 2015 (art. 39, p. 59), 2022 (art. 3, p. 2) and 2024 (point 1, p. 2) leave out of the trasferta; that the freeze goes on after the term of 2015 is a declared reading. A night with a company dormitory has 10%, not 40%: state TravelAllowanceEvent.company_dormitory; if unstated, the ordinary overnight rate applies."
     },
     {
       "id": "travel_allowance_rail_lake_road",

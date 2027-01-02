@@ -29,7 +29,8 @@ from italian_payroll_engine.compensation.sunday_holiday.absence.rules import (
     worked_sundays,
 )
 from italian_payroll_engine.contribution.rate.rules import resolve_rates
-from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.fund.solidarity.coverage.rules import covered_fund
 from italian_payroll_engine.fund.solidarity.services import owed_rates
 from italian_payroll_engine.run.models import RunKind
@@ -181,6 +182,33 @@ def _holidays(ctx: RunContext, rules: SicknessRules) -> frozenset[date]:
     return weekdays | worked_sundays(ctx, rules.holiday)
 
 
+def _headcount_rules(
+    rules: SicknessRules | None, headcount: int
+) -> SicknessRules | None:
+    """Apply a clause that pays only INPS after the waiting days at small employers.
+
+    Returns:
+        The rules with no flat top-up below their threshold, otherwise unchanged.
+    """
+    threshold = None if rules is None else rules.inps_only_below_headcount
+    if rules is None or threshold is None or headcount >= threshold:
+        return rules
+    return rules.model_copy(update={"full_pay_integration_rate": Decimal(0)})
+
+
+def _reduced_exclusion(ctx: RunContext, rules: SicknessRules | None) -> Decimal:
+    """Scale the exclusion from the reduced target for indefinite-term staff.
+
+    Returns:
+        The amount per month at the worker's hours, or zero without the clause.
+    """
+    cumulation = None if rules is None else rules.cumulation
+    if cumulation is None or not isinstance(ctx.request.contract_type, Permanent):
+        return Decimal(0)
+    ratio = part_time_ratio(ctx.request) or Decimal(1)
+    return cumulation.reduced_monthly_exclusion * ratio
+
+
 def sickness_terms(ctx: RunContext) -> SicknessTerms:
     """Return the rules and facts the run pays sickness episodes with.
 
@@ -191,6 +219,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
     ccnl = ctx.contract.ccnl
     competence, contract = ctx.contract.tctx.competence, ctx.request.contract_type
     ccnl_rules = None if ccnl.work_rules is None else ccnl.work_rules.sickness_rules
+    ccnl_rules = _headcount_rules(ccnl_rules, ctx.request.employer.headcount.value)
     ccnl_rules = on_event_base(ccnl_rules, ctx.regular_chain)
     ccnl_rules, unstated = applied_rules(ccnl_rules, ctx)
     ccnl_rules, fund_unstated = fund_rules(
@@ -279,6 +308,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         if ccnl.work_rules is None
         else ccnl.work_rules.notice_sickness,
         notice_due=notice_due(ctx.request.employment_period),
+        reduced_monthly_exclusion=_reduced_exclusion(ctx, ccnl_rules),
         roles=ctx.request.held_roles or frozenset(),
     )
 

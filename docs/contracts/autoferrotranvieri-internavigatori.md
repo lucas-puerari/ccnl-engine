@@ -8,7 +8,7 @@
 | **Codice CNEL** | I022 |
 | **Ultimo rinnovo** | 11 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 131 su 171 |
+| **Clausole con risposta** | 132 su 171 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -257,7 +257,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi sindacali retribuiti | Art. 8 comma 7 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 9 comma 4.4 | non cambia la busta paga |
 
-??? note "Malattia e infortunio: 23 clausole, 17 calcolate"
+??? note "Malattia e infortunio: 23 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | All. 3 art. 2 comma 3 | calcolata |
@@ -278,7 +278,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | All. 4 art. 4 comma 2 | non ancora calcolata |
     | Malattia | All. 4, addendum art. 1, p. 81 | calcolata |
     | Malattia (2 clausole) | Allegato A art. 7 | calcolata |
-    | Malattia | Art. 22 comma 11 | non ancora calcolata |
+    | Malattia | Art. 22 comma 11 | calcolata |
     | Malattia | art. 22 c. 11, p. 39 | calcolata |
     | Malattia | art. 31 c. 2, p. 50 | calcolata |
 

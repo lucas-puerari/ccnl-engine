@@ -30,6 +30,7 @@ def run(
     month: int = 9,
     period: EmploymentPeriod | None = None,
     facts: PeriodFacts | None = None,
+    employer: EmployerProfile | None = None,
     **worker: object,
 ) -> PeriodResult:
     """Calculate a month of 2026 of a worker hired on 1 January 2020.
@@ -46,7 +47,7 @@ def run(
         level_code=level,
         category=category,
         employment_period=period or EmploymentPeriod(date(2020, 1, 1)),
-        employer=EmployerProfile(headcount=Headcount(80)),
+        employer=employer or EmployerProfile(headcount=Headcount(80)),
         facts=facts,
         **worker,  # type: ignore[arg-type]
     )

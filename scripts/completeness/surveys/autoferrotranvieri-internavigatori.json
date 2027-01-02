@@ -1008,7 +1008,7 @@
     {
       "id": "reduced_daily_allowance",
       "variant": "extraurban",
-      "clause": "Art. 21",
+      "clause": "Art. 21 (compare 1980 art. 13 in CNEL 735 and 2015 art. 39 p. 59)",
       "text": 1,
       "page": 13,
       "quote": "per periodi superiori alle 10 ore continuative .",
@@ -1019,7 +1019,7 @@
     {
       "id": "reduced_daily_allowance",
       "variant": "train_navigation",
-      "clause": "Art. 21",
+      "clause": "Art. 21 (compare 1980 art. 13 in CNEL 735 and 2015 art. 39 p. 59)",
       "text": 1,
       "page": 13,
       "quote": "per periodi superiori alle 10 ore continuative",
@@ -1162,7 +1162,7 @@
     {
       "id": "sickness",
       "variant": "anav_after_six_months",
-      "clause": "All. 4 art. 1 comma 5",
+      "clause": "All. 4 art. 1 comma 5 (reduced reference pay)",
       "text": 0,
       "page": 78,
       "quote": "per gli ulteriori dodici mesi, al lavoratore assente per malattia",
@@ -1231,7 +1231,7 @@
       "clause": "Art. 22 comma 11",
       "text": 0,
       "page": 39,
-      "quote": "Nelle aziende con meno di 26 dipendenti, l’apprendista ha diritto, dal 4° al 180° giorno",
+      "quote": "equivalente a quello erogato dall'INPS",
       "requirement_ids": [
         "sickness_apprentice_small_employer"
       ]
@@ -1294,7 +1294,7 @@
     {
       "id": "sickness",
       "variant": "permanent_after_six_months",
-      "clause": "All. 3 art. 1 comma 7",
+      "clause": "All. 3 art. 1 comma 7 and art. 4 (reduced reference pay)",
       "text": 0,
       "page": 69,
       "quote": "Dopo i primi 6 mesi, al lavoratore assente per malattia",
@@ -1668,7 +1668,7 @@
     {
       "id": "travel_allowance",
       "variant": "percent_bands",
-      "clause": "Art. 20 comma 11",
+      "clause": "Art. 20 commi 3, 4 and 11 (diaria and overnight shares)",
       "text": 1,
       "page": 11,
       "quote": "pernottazione con dormitorio: 10%",

@@ -39,6 +39,7 @@ _TRAVEL_FLAGS = (
     "abroad",
     "trasfertista",
     "habitual_travel",
+    "company_dormitory",
     "relocation",
     "not_travelled",
     "harsh_site",
@@ -251,6 +252,9 @@ class TravelAllowanceEvent:
         overnight: Whether the day, or the mission, has an overnight stay
             away: the overnight quota with ``meals``, or the fact a CCNL
             diaria depends on.
+        company_dormitory: Whether an overnight stay uses a company dormitory.
+            The default leaves the ordinary overnight share in place. This
+            fact does not determine the fiscal treatment of lodging.
         breakfast: Whether each day includes an eligible breakfast, separate
             from the lunch and dinner count.
         agreed_at_hiring: Whether the hiring letter provides for the duty to
@@ -373,6 +377,7 @@ class TravelAllowanceEvent:
     special_mission: bool = False
     breakfast: bool = False
     fuel_mileage: FuelMileage | None = None
+    company_dormitory: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"

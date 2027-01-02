@@ -136,26 +136,40 @@ def _trip(**facts: object) -> TravelAllowanceEvent:
 
 
 @pytest.mark.parametrize(
-    ("subsector", "hours", "night", "amount"),
+    ("subsector", "hours", "night", "dormitory", "amount"),
     [
-        # shares of 1,397.65 / 30: 15%, 50%, 90% (50 and the night's 40)
-        (None, 10, False, "6.99"),
-        (None, 13, True, "41.93"),
-        ("ferrovie", 8, False, "23.29"),
-        ("navigazione", 9, True, "41.93"),
+        (None, 10, False, False, "6.99"),
+        (None, 13, True, False, "41.93"),
+        (None, 13, True, True, "27.95"),
+        ("ferrovie", 8, False, False, "23.29"),
+        ("ferrovie", 8, True, True, "27.95"),
+        ("navigazione", 9, True, False, "41.93"),
+        ("navigazione", 9, True, True, "27.95"),
     ],
-    ids=["road-partial", "road-whole-night", "rail-whole", "lake-whole-night"],
+    ids=[
+        "road-partial",
+        "road-whole-night",
+        "road-dormitory",
+        "rail-whole",
+        "rail-dormitory",
+        "lake-whole-night",
+        "lake-dormitory",
+    ],
 )
 def test_the_diaria_of_the_day(
-    subsector: str | None, hours: int, *, night: bool, amount: str
+    subsector: str | None, hours: int, *, night: bool, dormitory: bool, amount: str
 ) -> None:
-    """Art. 20: the hours past which the diaria is partial or whole.
+    """Art. 20 cc. 3 and 11 (pp. 10-11): the diaria and the overnight quota.
+
+    At parametro 140, 50% of 1,397.65 / 30 plus 10% for "pernottazione con
+    dormitorio" is 27.95, rather than 41.93 with the 40% for no dormitory.
 
     The amounts are frozen (2015 art. 30 A, p. 49): 1,597.65 leaves out the
     rises of 100 (2015), 90 (2022) and 60 euro (March 2025) at parametro 175,
     250 x 140 / 175 = 200.00.
     """
-    event = _trip(hours_away=Decimal(hours), overnight=night)
+    lodging = {"company_dormitory": True} if dormitory else {}
+    event = _trip(hours_away=Decimal(hours), overnight=night, **lodging)
     result = _run(event, subsector=subsector)
 
     assert amounts(result, "2026-03-regular_evt0") == [Decimal(amount)]
