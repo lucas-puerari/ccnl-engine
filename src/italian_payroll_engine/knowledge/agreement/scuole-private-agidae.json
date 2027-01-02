@@ -2379,7 +2379,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
-    "source_hash": "08fdb3343309f26a101e803bbc6bd08a17701a5e7c33158b7d06ec0e248e55bf",
+    "source_hash": "c1df1eb3013e85b8628e5972f016225d4365985ad7fca1f077d34c8d3cea54f1",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2601,6 +2601,10 @@
           "code": "U_NIGHT_0",
           "description": "Notturno ordinario: periodi di almeno sette ore comprendenti 00–05, nelle fasce 00–07, 23–06 o 22–05. Base specifica: retribuzione tabellare comprensiva del superminimo ex categoria, non retribuzione globale.",
           "work": "night",
+          "base": "minimo_tabellare",
+          "individual_codes": [
+            "superminimo_ex_categoria"
+          ],
           "rate": {
             "periods": [
               {

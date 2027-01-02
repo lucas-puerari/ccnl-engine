@@ -54,6 +54,38 @@ def test_the_night_hours_at_fifteen_percent_of_the_tabular_pay() -> None:
     assert paid == [Decimal("12.94")]
 
 
+@pytest.mark.parametrize(
+    ("elements", "premium"),
+    [((), "12.94"), (("superminimo_ex_categoria",), "14.46")],
+)
+def test_only_the_former_category_superminimo_enters_the_night_base(
+    elements: tuple[str, ...], premium: str
+) -> None:
+    """Art. 52.1: (1,767.98 + 207.64) / 164 x 8 x 15% = 14.46."""
+    worker = Employment(
+        ccnl_id=_AGIDAE,
+        level_code="L3",
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+        individual_elements=tuple(
+            IndividualElement(
+                code=code,
+                monthly=Decimal("207.64"),
+                absorbable=False,
+                extra_months=True,
+                tfr_relevant=True,
+            )
+            for code in ("unrelated_superminimo", *elements)
+        ),
+    )
+    event = NightShiftEvent(date(2026, 7, 10), hours=Decimal(8))
+    result = regular_period(employment=worker, month=7, events=(event,))
+
+    assert [i.amount for i in result.pay_items if "_evt0" in i.item_id] == [
+        Decimal(premium)
+    ]
+
+
 def _gross(run: PayrollRun, paid_on: date, frozen: Decimal | None) -> Decimal:
     hired = date(2000, 1, 1)
     elements: tuple[IndividualElement, ...] = ()

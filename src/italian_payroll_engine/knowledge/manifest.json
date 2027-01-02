@@ -1955,7 +1955,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-agidae",
       "ruleset_version": "2026.2",
-      "source_hash": "08fdb3343309f26a101e803bbc6bd08a17701a5e7c33158b7d06ec0e248e55bf",
+      "source_hash": "c1df1eb3013e85b8628e5972f016225d4365985ad7fca1f077d34c8d3cea54f1",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/scuole-private-agidae.json.gz"
@@ -4698,7 +4698,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "f33f5e1cf110317cd2c4149e2c1124e7b719eedd0e2e35cab9820f191c94a140",
+      "source_hash": "85c6dd80d9774240cd71d4dbf682c58cbb6acc29227bf9f6818f67b5f9a4a8f9",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/scuole-private-agidae.json.gz",

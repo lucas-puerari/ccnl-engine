@@ -42,6 +42,7 @@ def band_base(
         feature,
         band.base,
         excluded=band.base_excluded,
+        individual_codes=band.individual_codes,
         supplement=not actual,
         overtime=band.on_overtime_hour,
     )
