@@ -5,6 +5,9 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
+from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
+from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.compensation.hardship.models import (
@@ -140,3 +143,34 @@ def test_subsector_uses_its_own_work_clause(
     work = own_work_rules(CCNLWorkRules(), rules, None)
 
     assert getattr(work, field) == clause
+
+
+def test_subsector_sets_its_own_maternity_and_injury() -> None:
+    """Each replaces that of the CCNL alone, and the injury of its legacy section."""
+    injury = InjuryRules(provenance=_CLAUSE)
+    own_injury = InjuryRules(integration_rate=Decimal(1), provenance=_CLAUSE)
+    maternity = MaternityRules(provenance=_CLAUSE)
+    own_maternity = MaternityRules(
+        integration_rate=Decimal(1), integration_whole_leave=True, provenance=_CLAUSE
+    )
+    ccnl = InsuredAbsenceRules(
+        maternity=maternity, injury=injury, legacy_section_injury=injury
+    )
+    work = CCNLWorkRules(insured_absence=ccnl)
+
+    assert own_work_rules(work, SubsectorRules(), None).insured_absence == ccnl
+    assert own_work_rules(
+        work, SubsectorRules(maternity=own_maternity), None
+    ).insured_absence == ccnl.model_copy(update={"maternity": own_maternity})
+    assert own_work_rules(
+        work, SubsectorRules(injury_rules=own_injury), None
+    ).insured_absence == InsuredAbsenceRules(maternity=maternity, injury=own_injury)
+    assert own_work_rules(
+        work, SubsectorRules(injury_rules=own_injury, maternity=own_maternity), None
+    ).insured_absence == InsuredAbsenceRules(maternity=own_maternity, injury=own_injury)
+
+
+def test_a_ccnl_without_insured_absences_takes_none_from_a_subsector() -> None:
+    """Nothing to replace: the run has the law alone."""
+    rules = SubsectorRules(maternity=MaternityRules(provenance=_CLAUSE))
+    assert own_work_rules(CCNLWorkRules(), rules, None).insured_absence is None

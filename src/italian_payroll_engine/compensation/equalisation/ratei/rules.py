@@ -19,6 +19,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.una_tantum.rules import _months
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
 from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -29,7 +30,7 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["bargained_in", "ratei_elements", "ratei_share"]
+__all__ = ["bargained_in", "open_to_contract", "ratei_elements", "ratei_share"]
 
 _MONTHS = Decimal(12)
 _ZERO = Decimal(0)
@@ -47,6 +48,18 @@ def bargained_in(request: PeriodCalculationRequest, year: int) -> bool:
         e.valid_from <= last and (e.valid_until is None or e.valid_until >= first)
         for e in request.employer.second_level_elements
     )
+
+
+def open_to_contract(
+    element: EqualisationElement, request: PeriodCalculationRequest
+) -> bool:
+    """Return whether the contract of the worker is one ``element`` is owed to.
+
+    Returns:
+        ``False`` for a fixed-term worker and an element of the permanent
+        staff alone.
+    """
+    return not (element.permanent_only and isinstance(request.contract_type, FixedTerm))
 
 
 def ratei_elements(
@@ -69,7 +82,9 @@ def ratei_elements(
     return tuple(
         e
         for e in elements
-        if e.termination_ratei and e.paid_in_year in {None, year + 1}
+        if e.termination_ratei
+        and e.paid_in_year in {None, year + 1}
+        and open_to_contract(e, request)
     )
 
 

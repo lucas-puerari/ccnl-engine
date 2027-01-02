@@ -54,6 +54,7 @@ _WITHIN_NORMAL_HOURS = frozenset({
     OvertimeKind.MULTIWEEK_SATURDAY,
     OvertimeKind.MULTIWEEK_SUDDEN,
     OvertimeKind.MULTIWEEK_SUDDEN_SATURDAY,
+    OvertimeKind.MOVED_HOURS,
     OvertimeKind.UNION_MEETING,
     OvertimeKind.TRAINING,
 })
