@@ -199,12 +199,12 @@
     {
       "id": "annual_leave",
       "variant": "sugar_under_3_22_over_3_25",
-      "clause": "Sugar Art. 35",
+      "clause": "Sugar point 12 (replaces Art. 35)",
       "requirement_ids": [
         "annual_leave_sugar_under_3_22_over_3_25"
       ],
       "text": 0,
-      "page": 203,
+      "page": 202,
       "quote": "22 giorni per anzianità di servizio fino a 3 anni compiuti"
     },
     {
@@ -967,6 +967,17 @@
       "quote": "Tale importo sarà incrementato di 4 euro/mese a\n      partire dal 1° gennaio 2025"
     },
     {
+      "id": "health_fund",
+      "variant": "fasa_family_2",
+      "clause": "Art. 74 quater",
+      "requirement_ids": [
+        "health_fund_fasa_family_2"
+      ],
+      "text": 0,
+      "page": 157,
+      "quote": "ciascun familiare fiscalmente a carico dei lavoratori di cui\n      al primo comma può essere iscritto al FASA attraverso un versamento mensile pari a 2 euro per\n      12 mensilità."
+    },
+    {
       "id": "higher_duties",
       "variant": "oil_20_days_substitute",
       "clause": "Oil Art. 27",
@@ -991,13 +1002,13 @@
     {
       "id": "higher_duties",
       "variant": "sugar_difference",
-      "clause": "Sugar Art. 27",
+      "clause": "Sugar point 8 (replaces Art. 27)",
       "requirement_ids": [
         "higher_duties_sugar_difference"
       ],
       "text": 0,
-      "page": 192,
-      "quote": "un importo pari alla differenza tra il minimo"
+      "page": 191,
+      "quote": "differenza tra il minimo tabellare del livello superiore, e la retribuzione mensile di fatto percepita, esclusi gli aumenti periodici di anzianità"
     },
     {
       "id": "higher_duties",
@@ -1870,6 +1881,17 @@
     },
     {
       "id": "pension_fund",
+      "variant": "alifond_tfr_quota_2_percent",
+      "clause": "Art. 74",
+      "requirement_ids": [
+        "pension_fund_alifond_tfr_quota_2_percent"
+      ],
+      "text": 0,
+      "page": 155,
+      "quote": "una quota del T.F.R. di tutti gli altri lavoratori aderenti, pari al 2% della retribuzione assun-\n           ta a base per la determinazione dello stesso T.F.R."
+    },
+    {
+      "id": "pension_fund",
       "variant": "pre_1993_optional_full_tfr",
       "clause": "Annex 34",
       "requirement_ids": [
@@ -2080,13 +2102,24 @@
     {
       "id": "shift_work",
       "variant": "oil_day_4_night_34_continuous_46",
-      "clause": "Oil Art. 31",
+      "clause": "Oil point 9(5) (replaces Art. 31)",
       "requirement_ids": [
         "shift_work_oil_day_4_night_34_continuous_46"
       ],
       "text": 0,
-      "page": 270,
-      "quote": "turno notturno 34%"
+      "page": 269,
+      "quote": "turno notturno in lavorazioni a ciclo continuo intendendosi come tali quelle che si svolgono su tre turni avvicendati nell’ intero arco settimanale di 7 giorni 46%"
+    },
+    {
+      "id": "shift_work",
+      "variant": "oil_sunday_holiday_cumulation",
+      "clause": "Oil point 9 (replaces Art. 31)",
+      "requirement_ids": [
+        "shift_work_oil_sunday_holiday_cumulation"
+      ],
+      "text": 0,
+      "page": 269,
+      "quote": "alle percentuali sopra previste per il lavoro effettuato in turni avvicendati andrà aggiunta la percentuale di maggiorazione di cui al precedente punto 6)"
     },
     {
       "id": "shift_work",
@@ -2212,13 +2245,13 @@
     {
       "id": "sickness",
       "variant": "salesman_over_6_years",
-      "clause": "Sales Art. 10",
+      "clause": "Sales protocol Art. 10",
       "requirement_ids": [
         "sickness_salesman_over_6_years"
       ],
       "text": 0,
-      "page": 171,
-      "quote": "b) Oltre i 6 anni"
+      "page": 170,
+      "quote": "a) Fino a 6 anni                   8                              5                 3"
     },
     {
       "id": "sickness",
@@ -2245,13 +2278,13 @@
     {
       "id": "sickness",
       "variant": "sugar_comporto_186_365",
-      "clause": "Sugar Arts. 47-48",
+      "clause": "Sugar point 13 B (replaces Arts. 47-48)",
       "requirement_ids": [
         "sickness_sugar_comporto_186_365"
       ],
       "text": 0,
-      "page": 206,
-      "quote": "anzianità fino a 5 anni compiuti: 186 giorni di calendario;"
+      "page": 205,
+      "quote": "a)   anzianità fino a 5 anni compiuti: 186 giorni di calendario;"
     },
     {
       "id": "sickness",
@@ -2267,13 +2300,13 @@
     {
       "id": "sickness",
       "variant": "sugar_impiegati_service_bands",
-      "clause": "Sugar Arts. 47-48",
+      "clause": "Sugar point 13 B, note 31",
       "requirement_ids": [
         "sickness_sugar_impiegati_service_bands"
       ],
       "text": 0,
-      "page": 209,
-      "quote": "6 mesi fino a 5 anni di anzianità;"
+      "page": 208,
+      "quote": "8 mesi da oltre 5 fino a 10 anni di anzianità"
     },
     {
       "id": "sickness",
@@ -2410,13 +2443,13 @@
     {
       "id": "sunday_holiday",
       "variant": "oil_holiday_sunday_day_pay",
-      "clause": "Oil Art. 34",
+      "clause": "Oil points 11 and 12 (Art. 34 integration)",
       "requirement_ids": [
         "sunday_holiday_oil_holiday_sunday_day_pay"
       ],
       "text": 0,
-      "page": 272,
-      "quote": "una giornata di retribuzione calcolata"
+      "page": 271,
+      "quote": "In sede aziendale potrà essere concordato di sostituire il trattamento anzidetto con il godimento di una giornata di riposo."
     },
     {
       "id": "sunday_holiday",
@@ -2428,6 +2461,17 @@
       "text": 0,
       "page": 247,
       "quote": "un riposo compensativo o un trattamento pari a l/50 o a 1/25"
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "oil_sales_day_quota",
+      "clause": "Oil point 16 (replaces Art. 50)",
+      "requirement_ids": [
+        "sunday_holiday_oil_sales_day_quota"
+      ],
+      "text": 0,
+      "page": 275,
+      "quote": "Per gli operatori di vendita già denominati Viaggiatori o Piazzisti la retribuzione giornaliera è ragguagliata a 8/175 della retribuzione mensile."
     },
     {
       "id": "sunday_holiday",
@@ -2630,13 +2674,13 @@
     {
       "id": "termination_notice",
       "variant": "oil_prior_operai_half_service",
-      "clause": "Oil Art. 27",
+      "clause": "Oil point 7(a)-(c) (replaces Art. 27)",
       "requirement_ids": [
         "termination_notice_oil_prior_operai_half_service"
       ],
       "text": 0,
-      "page": 262,
-      "quote": "utile per il 50% della sua entità agli effetti delle ferie e del preavviso"
+      "page": 261,
+      "quote": "è considerata utile per il 50% della sua entità agli effetti delle ferie e del preavviso"
     },
     {
       "id": "termination_notice",
@@ -2685,13 +2729,13 @@
     {
       "id": "termination_notice",
       "variant": "salesman_category_service",
-      "clause": "Sales Art. 13",
+      "clause": "Sales protocol Art. 13",
       "requirement_ids": [
         "termination_notice_salesman_category_service"
       ],
       "text": 0,
-      "page": 174,
-      "quote": "per i viaggiatori o piazzisti di 1° categoria"
+      "page": 173,
+      "quote": "hanno raggiunto i cinque anni di servizio e non i dieci"
     },
     {
       "id": "termination_notice",
@@ -3616,28 +3660,6 @@
       "text": 0,
       "page": 231,
       "quote": "gli operai e del 3% per gli impiegati."
-    },
-    {
-      "id": "health_fund",
-      "variant": "fasa_family_2",
-      "clause": "Art. 74 quater",
-      "requirement_ids": [
-        "health_fund_fasa_family_2"
-      ],
-      "text": 0,
-      "page": 157,
-      "quote": "ciascun familiare fiscalmente a carico dei lavoratori di cui\n      al primo comma può essere iscritto al FASA attraverso un versamento mensile pari a 2 euro per\n      12 mensilità."
-    },
-    {
-      "id": "pension_fund",
-      "variant": "alifond_tfr_quota_2_percent",
-      "clause": "Art. 74",
-      "requirement_ids": [
-        "pension_fund_alifond_tfr_quota_2_percent"
-      ],
-      "text": 0,
-      "page": 155,
-      "quote": "una quota del T.F.R. di tutti gli altri lavoratori aderenti, pari al 2% della retribuzione assun-\n           ta a base per la determinazione dello stesso T.F.R."
     }
   ],
   "exclusions": [
