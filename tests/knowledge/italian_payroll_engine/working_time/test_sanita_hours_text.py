@@ -580,7 +580,8 @@ def test_medium_assignment_overtime_bands_at_the_signature(
     do not cover the historical dates; check the dated tariff directly.
     """
     rules = load_ccnl("sanita-aran").work_rules
-    assert rules is not None and rules.time_supplements is not None
+    assert rules is not None
+    assert rules.time_supplements is not None
     [(band, rate)] = [
         (band, period.value)
         for band in rules.time_supplements.role_overtime_bands
@@ -589,7 +590,8 @@ def test_medium_assignment_overtime_bands_at_the_signature(
         and "PROFESSIONISTI" in band.levels
         if (period := band.rate.period_at(day)) is not None and period.value is not None
     ]
-    assert rate is not None and rate == Decimal(supplement)
+    assert rate is not None
+    assert rate == Decimal(supplement)
     assert band.hour_paid is paid_hour
     hourly = Decimal("24918.93") / 12 * 13 / 12 / 156
     assert (10 * hourly * (Decimal(band.hour_paid) + rate)).quantize(

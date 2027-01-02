@@ -24,8 +24,8 @@ from italian_payroll_engine.variable_pay.reinstatement.handlers import (
     ReinstatementTerms,
     _handle_reinstatement,
     _priced_parts,
-    _thirteenth_parts,
     _tfr_share,
+    _thirteenth_parts,
 )
 from italian_payroll_engine.variable_pay.reinstatement.inputs import (
     ReinstatementBackpayEvent,

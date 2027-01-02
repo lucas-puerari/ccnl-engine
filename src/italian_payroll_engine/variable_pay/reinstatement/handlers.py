@@ -276,11 +276,7 @@ def _thirteenth_amount(
 
 
 def _add_arrears(effect: EventEffect, part: EventEffect) -> None:
-    """Add the existing arrears handler's accounting and tax effects.
-
-    Returns:
-        None; mutates the accumulated effect.
-    """
+    """Add the existing arrears handler's accounting and tax effects."""
     effect.items.extend(part.items)
     effect.intents.extend(part.intents)
     effect.inps_delta += part.inps_delta

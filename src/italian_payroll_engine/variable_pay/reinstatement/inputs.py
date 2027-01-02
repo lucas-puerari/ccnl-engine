@@ -33,9 +33,6 @@ class ReinstatementBackpayEvent:
     def __post_init__(self) -> None:
         """Reject reversed spans and negative or out-of-range caller amounts.
 
-        Returns:
-            None after validating the supplied fields.
-
         Raises:
             InvalidInputError: When the span or an amount is invalid.
         """
