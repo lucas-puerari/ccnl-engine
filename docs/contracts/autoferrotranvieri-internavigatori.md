@@ -159,25 +159,26 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 20 comma 3 | calcolata |
     | Minimo tabellare | Art. 22 commi 8-9 | non cambia la busta paga |
     | Minimo tabellare | Art. 39 | calcolata |
-    | Minimo tabellare | C.1/11 | calcolata |
-    | Minimo tabellare | C.1/7 nota 1 e C.2/7 | calcolata |
-    | Minimo tabellare | C.2/10 | calcolata |
-    | Minimo tabellare | C.2/12 | calcolata |
-    | Minimo tabellare | C.2/8 | calcolata |
     | Minimo tabellare (3 clausole) | CCNL 2000 art. 2 | non cambia la busta paga |
     | Minimo tabellare | CCNL 2000 art. 3 punto 1 | calcolata |
     | Minimo tabellare | Punto 1 | calcolata |
     | Minimo tabellare | Tabella n. 1 | calcolata |
-    | Minimo tabellare | art. 2 | calcolata |
     | Minimo tabellare | art. 2 lett. C.1/2 | calcolata |
+    | Minimo tabellare | art. 2 lett. C.1/2 e C.1/3 | calcolata |
     | Minimo tabellare | art. 2 lett. C.1/3 e C.1/4 | calcolata |
-    | Minimo tabellare | art. 2 lett. C.1/6 | calcolata |
     | Minimo tabellare | art. 2 lett. C.2/1 | calcolata |
     | Minimo tabellare | art. 2 lett. C.2/3 | calcolata |
     | Minimo tabellare | art. 2 lett. C.2/4 | calcolata |
     | Minimo tabellare | art. 2 lett. C.2/6 | calcolata |
     | Minimo tabellare | art. 27 c. 1, p. 45 | calcolata |
-    | Minimo tabellare (3 clausole) | art. 4 | calcolata |
+    | Minimo tabellare | art. 4, tabella C. 1/7 | calcolata |
+    | Minimo tabellare (2 clausole) | art. 4, tabella C.1/6 | calcolata |
+    | Minimo tabellare | art. 4, tabella C1/1 | calcolata |
+    | Minimo tabellare | lett. C.1/11 | calcolata |
+    | Minimo tabellare | lett. C.1/7 nota 1 | calcolata |
+    | Minimo tabellare | lett. C.2/10 | calcolata |
+    | Minimo tabellare | lett. C.2/12 | calcolata |
+    | Minimo tabellare | lett. C.2/8 | calcolata |
     | Retribuzione per sospensione aziendale | Allegato A art. 11 | non ancora calcolata |
     | Retribuzione per sospensione patente | Art. 35 comma 2 | non ancora calcolata |
     | Superminimo aziendale | Art. 13 | non cambia la busta paga |
@@ -219,7 +220,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per secondo autista | Art. 27 comma 7 | non cambia la busta paga |
-    | Indennità di turno | CCNL 1981 punto 5 | calcolata |
+    | Indennità di turno | Titolo IX, Indennità di turno | calcolata |
     | Lavoro notturno | Testo unico, art. 17 (nota dal 1 gennaio 1984) | calcolata |
     | Orario flessibile | art. 20 cc. 20-21, p. 36 | calcolata |
     | Reperibilità | CCNL 2000 art. 9 | non cambia la busta paga |
@@ -233,7 +234,7 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Domeniche e festività | Art. 16 | calcolata |
     | Domeniche e festività | CCNL 1980 art. 11 | calcolata |
-    | Domeniche e festività | CCNL 1981 punto 5 | calcolata |
+    | Domeniche e festività | Titolo IX, Indennità domenicale | calcolata |
     | Domeniche e festività | art. 15 | calcolata |
     | Festività soppresse retribuite | art. 29 c. 1, p. 48 | calcolata |
     | Riposo settimanale | CCNL 1980 art. 11 | non ancora calcolata |
@@ -247,7 +248,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Ferie | CCNL 1980 art. 10 | non ancora calcolata |
     | Ferie | art. 4 c. 2, p. 2 | calcolata |
     | Ferie (3 clausole) | art. 4 c. 3, p. 2 | calcolata |
-    | Permessi per studio | Art. 53 | calcolata |
+    | Permessi per studio | art. 53 | calcolata |
     | Permessi retribuiti | CCNL 2004 art. 6 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 10 comma 2 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 30 | non cambia la busta paga |
@@ -268,25 +269,25 @@ La data di scadenza non è nei dati di questa pagina.
     | Malattia | All. 3 art. 1 c. 4, pp. 68-69 | calcolata |
     | Malattia | All. 3 art. 1 cc. 5-6, pp. 68-69 | calcolata |
     | Malattia | All. 3 art. 1 comma 7 | non ancora calcolata |
-    | Malattia | All. 3 art. 3 cc. 9-10, p. 70 | calcolata |
     | Malattia | All. 3 art. 3 comma 3 | non ancora calcolata |
     | Malattia | All. 3 art. 4 comma 1 | non ancora calcolata |
     | Malattia | All. 3 clausole di salvaguardia | non cambia la busta paga |
     | Malattia | All. 4 art. 1 c. 4, pp. 77-78 | calcolata |
     | Malattia | All. 4 art. 1 comma 5 | non ancora calcolata |
     | Malattia | All. 4 art. 3 c. 5, p. 79 | calcolata |
-    | Malattia | All. 4 art. 3 c. 9, p. 79 | calcolata |
     | Malattia | All. 4 art. 4 comma 2 | non ancora calcolata |
+    | Malattia | All. 4, addendum art. 1, p. 81 | calcolata |
     | Malattia (2 clausole) | Allegato A art. 7 | calcolata |
     | Malattia | Art. 22 comma 11 | non ancora calcolata |
     | Malattia | art. 22 c. 11, p. 39 | calcolata |
+    | Malattia | art. 31 c. 2, p. 50 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità (2 clausole) | Allegato A art. 10 | non ancora calcolata |
     | Congedo di maternità | CCNL 2000 art. 8 | calcolata |
-    | Congedo matrimoniale | Art. 52 | calcolata |
+    | Congedo matrimoniale | art. 52 | calcolata |
     | Congedo parentale | Allegato A art. 10 | non cambia la busta paga |
     | Congedo parentale | art. 33 c. 3, p. 52 | calcolata |
     | Permessi per cura dei figli | art. 33 c. 2, p. 52 | calcolata |
@@ -319,14 +320,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Lavoro supplementare | Art. 27 comma 4 | non ancora calcolata |
     | Lavoro supplementare | art. 20 c. 8, p. 35 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 7 clausole, 4 calcolate"
+??? note "Fondi, previdenza e welfare: 7 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Fondo di solidarietà | All. 5 punto 2 | non cambia la busta paga |
     | Fondo sanitario | Fondo Tpl Salute, p. 2 | calcolata |
     | Previdenza complementare | Accordo Priamo punto 2 | calcolata |
     | Previdenza complementare | Priamo punto 12 | non cambia la busta paga |
-    | Previdenza complementare | Priamo punto 3 | calcolata |
+    | Previdenza complementare | Priamo punto 3 | non cambia la busta paga |
     | Previdenza complementare | Priamo verbale 18 dicembre 2000 | non ancora calcolata |
     | Previdenza complementare | art. 38 lett. A, p. 58 | calcolata |
 

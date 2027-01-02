@@ -218,7 +218,7 @@
       "variant": "fta_8_16_years",
       "source": {
         "document_id": "cnel-734",
-        "section": "art. 4"
+        "section": "art. 4, table C. 1/7"
       },
       "discriminant": "fta_8_16_years",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -236,7 +236,7 @@
       "variant": "funicular_licensed_service",
       "source": {
         "document_id": "cnel-731",
-        "section": "C.2/8"
+        "section": "lett. C.2/8"
       },
       "discriminant": "funicular_licensed_service",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -268,7 +268,7 @@
       "variant": "funicular_qualifying_service",
       "source": {
         "document_id": "cnel-731",
-        "section": "C.1/7 note 1 and C.2/7"
+        "section": "lett. C.1/7 note 1"
       },
       "discriminant": "funicular_qualifying_service",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -428,7 +428,7 @@
       "variant": "office_maintenance_parameters",
       "source": {
         "document_id": "cnel-728",
-        "section": "art. 2"
+        "section": "art. 2 lett. C.1/2 and C.1/3"
       },
       "discriminant": "office_maintenance_parameters",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -446,7 +446,7 @@
       "variant": "operator_driver_progression",
       "source": {
         "document_id": "cnel-734",
-        "section": "art. 4"
+        "section": "art. 4, table C1/1"
       },
       "discriminant": "operator_driver_progression",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -634,7 +634,7 @@
       "variant": "port_cableway_operator_seniority",
       "source": {
         "document_id": "cnel-732",
-        "section": "C.2/12"
+        "section": "lett. C.2/12"
       },
       "discriminant": "port_cableway_operator_seniority",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -667,7 +667,7 @@
       "variant": "port_cableway_progression",
       "source": {
         "document_id": "cnel-732",
-        "section": "C.1/11"
+        "section": "lett. C.1/11"
       },
       "discriminant": "port_cableway_progression",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -685,7 +685,7 @@
       "variant": "port_cableway_seniority",
       "source": {
         "document_id": "cnel-732",
-        "section": "C.2/10"
+        "section": "lett. C.2/10"
       },
       "discriminant": "port_cableway_seniority",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -731,8 +731,8 @@
       "institute": "base_salary",
       "variant": "rail_driver_parameter_progression",
       "source": {
-        "document_id": "cnel-728",
-        "section": "art. 2 lett. C.1/6"
+        "document_id": "cnel-734",
+        "section": "art. 4, table C.1/6"
       },
       "discriminant": "rail_driver_parameter_progression",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -800,7 +800,7 @@
       "variant": "train_driver_8_16_21_years",
       "source": {
         "document_id": "cnel-734",
-        "section": "art. 4"
+        "section": "art. 4, table C.1/6"
       },
       "discriminant": "train_driver_8_16_21_years",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#levels[*].passages",
@@ -1404,8 +1404,8 @@
       "institute": "marriage_leave",
       "variant": "fifteen_days",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "Art. 52"
+        "document_id": "cnel-735",
+        "section": "art. 52"
       },
       "discriminant": "fifteen_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.insured_absence.marriage_leave",
@@ -1632,9 +1632,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_premiums_of_art_11[festive]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_premiums_of_art_11[night-in-shifts]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_premiums_of_art_11[night-outside-shifts]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_autoferro_time_text.py::test_the_hour_of_a_six_day_week[39-hours]"
       ],
       "remediation": "Hours past the average of 39 over 26 weeks are overtime: the employer counts them at the end of the period and states OvertimeEvent."
     },
@@ -1938,8 +1936,8 @@
       "institute": "shift_allowance",
       "variant": "per_day",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "CCNL 1981 punto 5"
+        "document_id": "cnel-735",
+        "section": "Titolo IX, Indennità di turno"
       },
       "discriminant": "per_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#parameters.daily_presence_allowances",
@@ -2008,7 +2006,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_operaio_has_the_indemnity_of_the_law"
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_month_of_illness_has_the_whole_pay[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_month_of_illness_has_the_whole_pay[operaio]"
       ],
       "remediation": "The employer pays the difference from the INPS indemnity to the whole pay."
     },
@@ -2018,20 +2017,17 @@
       "variant": "anav_non_rd148",
       "source": {
         "document_id": "cnel-1567",
-        "section": "All. 4 art. 3 c. 9, p. 79"
+        "section": "All. 4, addendum art. 1, p. 81"
       },
       "discriminant": "anav_non_rd148",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.sickness_rules_by_category",
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_clerk_has_the_pay_of_the_1924_law[first-month-impiegato]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_clerk_has_the_pay_of_the_1924_law[first-month-quadro]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_clerk_has_the_pay_of_the_1924_law[second-month-impiegato]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_clerk_has_the_pay_of_the_1924_law[second-month-quadro]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_operaio_has_the_indemnity_of_the_law"
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_month_of_illness_has_the_whole_pay[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_month_of_illness_has_the_whole_pay[operaio]"
       ],
-      "remediation": "Fixed-term staff have the law alone: INPS for an operaio; for a clerk, whom INPS does not insure, R.D.L. 1825/1924 art. 6 (declared reading): a month whole, two at half. State FixedTerm.planned_months."
+      "remediation": "Permanent staff outside the R.D. 148/1931 (firms up to 25 workers) have the pay of the others. Only the job protection differs, 6, 9 or 12 months by seniority (art. 65 c. 2 of 1976), and the file holds 540 days for all: past that term the employer states the end of the protection. Engine work: a comporto by an employer fact."
     },
     {
       "id": "sickness_anav_severe",
@@ -2082,7 +2078,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 22 c. 11, p. 39: with fewer than 26 employees the pay from day 4 is 'equivalente a quello erogato dall'INPS'. Engine work: a threshold of employees on apprentice_sickness_rules. Until then the top-up is paid at 100%: 670 EUR too much in a whole sick month at parametro 140."
+      "remediation": "Art. 22 c. 11, p. 39: with fewer than 26 employees the pay from day 4 is 'equivalente a quello erogato dall'INPS'. Engine work: a threshold of employees on apprentice_sickness_rules. Until then the top-up is paid at 100%: 670.04 EUR too much in a whole sick month at parametro 140."
     },
     {
       "id": "sickness_auxiliary_180_days",
@@ -2157,20 +2153,17 @@
       "variant": "non_rd148_transition",
       "source": {
         "document_id": "cnel-1567",
-        "section": "All. 3 art. 3 cc. 9-10, p. 70"
+        "section": "art. 31 c. 2, p. 50"
       },
       "discriminant": "non_rd148_transition",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.sickness_rules_by_category",
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_clerk_has_the_pay_of_the_1924_law[first-month-impiegato]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_clerk_has_the_pay_of_the_1924_law[first-month-quadro]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_clerk_has_the_pay_of_the_1924_law[second-month-impiegato]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_clerk_has_the_pay_of_the_1924_law[second-month-quadro]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_operaio_has_the_indemnity_of_the_law"
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_month_of_illness_has_the_whole_pay[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_month_of_illness_has_the_whole_pay[operaio]"
       ],
-      "remediation": "Fixed-term staff have the law alone: INPS for an operaio; for a clerk, whom INPS does not insure, R.D.L. 1825/1924 art. 6 (declared reading): a month whole, two at half. State FixedTerm.planned_months."
+      "remediation": "Permanent staff outside the R.D. 148/1931 (firms up to 25 workers) have the pay of the others. Only the job protection differs, 6, 9 or 12 months by seniority (art. 65 c. 2 of 1976), and the file holds 540 days for all: past that term the employer states the end of the protection. Engine work: a comporto by an employer fact."
     },
     {
       "id": "sickness_permanent_after_six_months",
@@ -2200,8 +2193,8 @@
       "calculation": "src/italian_payroll_engine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_fixed_term_operaio_has_the_indemnity_of_the_law",
-        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_long_illness[month-9]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_month_of_illness_has_the_whole_pay[impiegato]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autoferro_sickness_text.py::test_a_month_of_illness_has_the_whole_pay[operaio]"
       ],
       "remediation": "100% of the fixed items to day 180, INPS included. The variable items of the twelve months before (a 360th a day) are not in the base: state them apart."
     },
@@ -2244,8 +2237,8 @@
       "institute": "study_leave",
       "variant": "hours_150",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "Art. 53"
+        "document_id": "cnel-735",
+        "section": "art. 53"
       },
       "discriminant": "hours_150",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.study_permits",
@@ -2296,8 +2289,8 @@
       "institute": "sunday_holiday",
       "variant": "sunday_fixed_allowance",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "CCNL 1981 punto 5"
+        "document_id": "cnel-735",
+        "section": "Titolo IX, Indennità domenicale"
       },
       "discriminant": "sunday_fixed_allowance",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#parameters.daily_presence_allowances",
@@ -2384,13 +2377,11 @@
         "section": "Priamo punto 3"
       },
       "discriminant": "opt_in_three_months",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#parameters.employer_funds",
-      "calculation": "src/italian_payroll_engine",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/pension_fund/test_industry_funds_text.py::test_priamo_on_the_local_transport"
-      ],
-      "remediation": "The employee enrols by choice: state PensionFundEnrolment from the month it has effect, after the three months of service."
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "It says from when a worker may enrol, no amount: the enrolment and its first month are the caller's facts, PensionFundEnrolment (Priamo, art. 3, PDF p. 54 of the survey text: 'purchè abbiano maturato almeno tre mesi di anzianità di servizio')"
     },
     {
       "id": "supplementary_pension_priamo_employer",

@@ -12065,7 +12065,8 @@
               "effective_from": "2000-11-27"
             },
             "transformation": "Art. 2 lett. A point 8: the quadri 'sono individuati dall'azienda tra i lavoratori' of area 1, so a worker at 250 or 230 whom the company does not name a quadro has none."
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -12424,7 +12425,8 @@
               "effective_from": "2000-11-27"
             },
             "transformation": "Art. 2 lett. A point 8: the quadri 'sono individuati dall'azienda tra i lavoratori' of area 1, so a worker at 250 or 230 whom the company does not name a quadro has none."
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -12501,7 +12503,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "c75269e9e58b4af487c0f28949141c917314790aa3f1c4a9dceb12bd37eed029",
+    "source_hash": "4ca9524c6b4461fc22ca8f227de65e035e5eb3e7a0c47761aaa550252e703523",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13673,6 +13675,7 @@
       "carenza_integration_rate": "0",
       "full_pay_integration_rate": "0",
       "max_duration_days": 180,
+      "comporto_calendar_year": true,
       "provenance": {
         "status": "derived",
         "location": {

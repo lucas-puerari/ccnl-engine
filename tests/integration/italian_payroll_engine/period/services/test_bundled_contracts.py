@@ -192,7 +192,8 @@ def _contract_facts(slug: str, ccnl: CCNL) -> PeriodFacts:
     Returns:
         The hours of the domestic contracts; the resident facts with 173
         ordinary hours worked on a CCNL that pays by the hour; zero eligible
-        holidays where an hourly holiday quota is defined.
+        holidays where an hourly holiday quota is defined; the days of the
+        daily allowances, with no leave taken, where the CCNL has them.
     """
     if slug in _DOMESTIC:
         return _DOMESTIC_FACTS
@@ -207,7 +208,12 @@ def _contract_facts(slug: str, ccnl: CCNL) -> PeriodFacts:
             ),
         )
     if ccnl.parameters.daily_presence_allowances:
-        return replace(resident(), presence_days=20, site_presence_days=0)
+        return replace(
+            resident(),
+            presence_days=20,
+            site_presence_days=0,
+            allowance_eligible_days=0,
+        )
     if ccnl.parameters.meal_benefit_daily is not None:
         return replace(resident(), meal_benefit_days=0)
     return resident()

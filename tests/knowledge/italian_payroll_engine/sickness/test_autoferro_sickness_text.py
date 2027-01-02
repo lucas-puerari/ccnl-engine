@@ -62,8 +62,32 @@ def test_a_long_illness(since: date, serious: bool, top_up: str) -> None:
     assert amounts == [Decimal("2046.12"), Decimal(0), Decimal(0), Decimal(top_up)]
 
 
+@pytest.mark.parametrize(
+    ("category", "amounts"),
+    [
+        (WorkerCategory.OPERAIO, ["2046.12", "1023.01", "236.09", "787.02"]),
+        (WorkerCategory.IMPIEGATO, ["2046.12", "0", "236.09", "1810.03"]),
+    ],
+    ids=["operaio", "impiegato"],
+)
+def test_a_month_of_illness_has_the_whole_pay(
+    category: WorkerCategory, amounts: list[str]
+) -> None:
+    """All. 3 art. 1 c. 5 (p. 68) and All. 4 art. 3 c. 5 (p. 79): 100%.
+
+    The employer pays the difference from INPS ("le integrano per differenza"):
+    a day is 2,046.12 / 26 = 78.6969; three waiting days 236.09; INPS 50% of 14
+    payable days and 2/3 of 9, thirteen days, 1,023.01 rounded by the day; the
+    rest to 2,046.12 is 787.02.  A clerk has no INPS: the employer pays it all.
+    """
+    found = _sick(date(2026, 9, 1), category=category)
+
+    assert found == [Decimal(a) for a in amounts]
+    assert sum(found[1:]) == found[0]
+
+
 def test_a_fixed_term_operaio_has_the_indemnity_of_the_law() -> None:
-    """INPS alone: 2,046.12 / 26 = 78.70 a day, 50% for 17 days, 2/3 for 10."""
+    """INPS alone: 78.70 a day, 50% for 14 payable days and 2/3 for 9."""
     permanent = _sick(date(2026, 9, 1))
     fixed = _sick(date(2026, 9, 1), contract_type=FixedTerm(planned_months=24))
 
