@@ -12,6 +12,8 @@ Cerca il CCNL (contratto collettivo nazionale di lavoro) nell'[elenco dei contra
 | Verificato da AI | Un'altra AI ha confrontato gli importi con il contratto firmato. Almeno un risultato è stato confrontato con una busta paga, un esempio pubblicato o un altro software paghe. Non tutti i casi sono stati provati. |
 | Verificato da una persona | Una persona ha ricontrollato gli stessi importi, non i dati del tuo lavoro. |
 
+Per alcuni contratti verificati da AI il confronto riguarda contributi, imposte, netto e liquidazione (TFR) calcolati su una paga inserita da noi: la paga del contratto è confermata da una seconda lettura della tabella, non da una busta paga.
+
 Se il sito e la fonte non coincidono, vale la fonte.
 
 ## Cosa non viene calcolato da solo
