@@ -94,6 +94,5 @@ Un aggiustamento pagato dopo il conguaglio dell'anno N applica ancora i suoi eff
 
 - Trattamento integrativo e somma esente registrano la rata su `CREDIT_RECOVERIES`. Il piano continua solo finché il residuo resta pari all'eccedenza ancora pagata. Se un aggiustamento cambia il reddito e il residuo non è più tale eccedenza, chiude il piano e salda quanto ora dovuto, anche pagando il credito tornato spettante.
 - Il piano dell'ulteriore detrazione fa parte dell'IRPEF di N. L'aggiustamento rifà il saldo cumulato e trattiene il saldo meno quanto resta rinviato dopo la rata. Se il saldo scende sotto quel residuo, per esempio perché torna la detrazione, chiude il piano e salda l'anno (`recovery_absorbed_by_conguaglio`). Un nuovo indebito durante il piano è recuperato per intero nell'esecuzione, senza aggiungerlo al piano.
-- Il piano dell'ulteriore detrazione fa parte dell'IRPEF di N. L'aggiustamento rifà il saldo cumulato, trattenendo il saldo meno quanto resta rinviato dopo la rata. Se il saldo scende sotto quel residuo, per esempio perché torna la detrazione, chiude il piano e salda l'anno (`recovery_absorbed_by_conguaglio`). Un nuovo indebito durante il piano è recuperato per intero nell'esecuzione, senza aggiungerlo al piano.
 
 Per gli obblighi residui, vedi [stato dell'anno successivo e conti](payroll-state-next-year.md).
