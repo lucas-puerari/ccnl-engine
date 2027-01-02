@@ -62,9 +62,9 @@ La base giornaliera è la paga precedente divisa per 30, più il rateo giornalie
 
 - Se dividi la maternità in più eventi per nascita o proroga, indica `first_day_of_leave` nei successivi. La durata dell'integrazione decorre da quella data. Una clausola che copre tutto il congedo segue le date passate anche per parto tardivo o proroga. Una seconda fascia può avere aliquota e durata diverse.
 - Alcuni CCNL integrano la maternità solo se l'assenza dopo il parto non supera un numero di mesi (Tessile-moda artigianato, ceramica: 7). Indica `long_absence_after_birth`: con `True` l'integrazione non è dovuta. Se non lo indichi, il motore la paga e segnala `maternity_absence_after_birth_assumed`.
-- Con `extra_months_withheld`, il rateo INPS non riduce l'integrazione. Il motore lo registra nei giorni integrati e lo trattiene nella mensilità aggiuntiva come `insurer_ratei_<run>`.
+- Con `extra_months_withheld`, il rateo INPS (le mensilità aggiuntive comprese nell'indennità) non riduce l'integrazione. Il motore lo registra nei giorni integrati e lo trattiene nella mensilità aggiuntiva come `insurer_ratei_<run>`.
 - Se non passi la base, il motore usa la paga corrente senza la parte variabile e segnala `missing_fact`. Per operaio o mese precedente incompleto usa la paga corrente e segnala `maternity_daily_base` o `paternity_daily_base`.
-- Senza trattamento CCNL nel bundle, applica gli importi di legge con `provisional` (`insured_absence_ccnl_not_modelled`). Senza quota giornaliera, non calcola importi e segnala `incomplete` (`insured_absence_without_daily_quota`).
+- Se il motore non ha il trattamento del CCNL, applica gli importi di legge con `provisional` (`insured_absence_ccnl_not_modelled`). Senza quota giornaliera, non calcola importi e segnala `incomplete` (`insured_absence_without_daily_quota`).
 
 Consulta la [scheda del tuo CCNL](../contracts/index.md) per fasce, durate e articoli.
 
