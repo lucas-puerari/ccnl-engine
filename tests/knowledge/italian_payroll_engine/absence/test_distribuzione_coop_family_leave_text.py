@@ -27,13 +27,12 @@ from italian_payroll_engine.events import (
     PaternityLeaveEvent,
 )
 from tests.knowledge.italian_payroll_engine.distribuzione_coop_cases import (
-    CCNL,
     amount,
     items,
     run,
 )
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("distribuzione-cooperativa-ancc")
 
 _MATERNITY = MaternityLeaveEvent(date(2026, 2, 1), date(2026, 7, 1))
 #: Ten working days, 2 to 13 March 2026.

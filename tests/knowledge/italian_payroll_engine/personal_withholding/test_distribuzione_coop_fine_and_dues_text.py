@@ -14,12 +14,11 @@ import pytest
 
 from italian_payroll_engine.events import DisciplinaryFineEvent
 from tests.knowledge.italian_payroll_engine.distribuzione_coop_cases import (
-    CCNL,
     items,
     run,
 )
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("distribuzione-cooperativa-ancc")
 
 
 @pytest.mark.parametrize(("fine", "withheld"), [("40", "40"), ("60", "42.76")])

@@ -28,13 +28,12 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
 )
 from tests.knowledge.italian_payroll_engine.distribuzione_coop_cases import (
-    CCNL,
     amount,
     items,
     run,
 )
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("distribuzione-cooperativa-ancc")
 
 _PART_TIME = {
     "weekly_hours": WeeklyHours(Decimal(24)),

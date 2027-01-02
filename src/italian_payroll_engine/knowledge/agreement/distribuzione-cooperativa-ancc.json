@@ -56,6 +56,16 @@
           "43"
         ],
         "jurisdiction": "it"
+      },
+      {
+        "document_id": "cnel-h016-92765",
+        "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+        "published_on": "2011-12-22",
+        "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c",
+        "pages": [],
+        "jurisdiction": "it"
       }
     ],
     "extraction": {
@@ -4367,7 +4377,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "a4a29abca02b2ef07d18fd0fb980cd3b7d8b512874ce06c9650fae4232f9d7ff",
+    "source_hash": "6ba2d060def31309db5ec85baafb90dcccf7a81498b3e8368e7707ac18340a59",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -71,7 +71,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [legno-lapidei-artigianato-confartigianato](../contracts/register/legno-lapidei-artigianato-confartigianato.md#prove) | ai_verified | 203/203 | 0 | 0 | 3 |
 | [farmacie-private-h121](../contracts/register/farmacie-private-h121.md#prove) | draft | 14/91 | 77 requisiti, 74 esame | 0 | 3 |
 | [farmacie-rurali-sussidiate-h121](../contracts/register/farmacie-rurali-sussidiate-h121.md#prove) | draft | 12/70 | 58 requisiti, 58 esame | 0 | 3 |
-| [distribuzione-cooperativa-ancc](../contracts/register/distribuzione-cooperativa-ancc.md#prove) | draft | 4/77 | 73 requisiti, 73 esame | 0 | 3 |
+| [distribuzione-cooperativa-ancc](../contracts/register/distribuzione-cooperativa-ancc.md#prove) | draft | 94/102 | 8 requisiti, 9 esame | 0 | 3 |
 | [trasporto-ferroviario-agens](../contracts/register/trasporto-ferroviario-agens.md#prove) | draft | 13/152 | 139 requisiti, 139 esame | 0 | 3 |
 | [edilizia-pmi-confapi-aniem](../contracts/register/edilizia-pmi-confapi-aniem.md#prove) | ai_verified | 126/126 | 0 | 0 | 3 |
 | [grafica-editoria-aieg](../contracts/register/grafica-editoria-aieg.md#prove) | draft | 22/167 | 145 requisiti, 140 esame, 1 funzioni | 0 | 3 |

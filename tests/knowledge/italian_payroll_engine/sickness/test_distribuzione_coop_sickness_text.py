@@ -26,31 +26,22 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import SicknessEpisode
-from italian_payroll_engine.inputs import (
-    EmploymentPeriod,
-    NoPensionFund,
-    Permanent,
-    WorkerCategory,
-)
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
-from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
-from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
-from tests.knowledge.italian_payroll_engine.support import Employment, regular_period
+from tests.knowledge.italian_payroll_engine.distribuzione_coop_cases import CCNL, run
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
 
-_AGREEMENT = "distribuzione-cooperativa-ancc"
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("distribuzione-cooperativa-ancc")
 
 _START = date(2026, 1, 1)
 _MARCH = (date(2026, 3, 2), date(2026, 3, 15))
 
 
 def _day(number: int, episode: SicknessEpisode) -> tuple[Decimal, Decimal, bool]:
-    work = load_ccnl(_AGREEMENT).work_rules
+    work = load_ccnl(CCNL).work_rules
     assert work is not None
     assert work.sickness_rules is not None
     pay = SickPayRules(load_sick_pay_rates(), True, work.sickness_rules)
@@ -58,24 +49,6 @@ def _day(number: int, episode: SicknessEpisode) -> tuple[Decimal, Decimal, bool]
         number, episode.started_on + timedelta(days=number - 1)
     )
     return day.carenza_rate, day.rate, day.beyond_comporto
-
-
-def _run(month: int, *episodes: SicknessEpisode) -> PeriodResult:
-    return regular_period(
-        month=month,
-        employment=Employment(
-            ccnl_id=_AGREEMENT,
-            level_code="4",
-            category=WorkerCategory.IMPIEGATO,
-            seniority=new_hire(2026),
-            employment_period=EmploymentPeriod(date(2020, 1, 1)),
-            tfr_fund=no_tfr_fund(2026),
-            tfr_treasury_fund=False,
-            contract_type=Permanent(),
-            pension_fund=NoPensionFund(),
-        ),
-        events=episodes,
-    )
 
 
 def _sick_pay(result: PeriodResult) -> dict[str, Decimal]:
@@ -99,7 +72,7 @@ def test_a_whole_month_of_illness_keeps_the_net_of_a_worked_one() -> None:
     """Topped up to the gross pay, the net was 68.13 above a month worked."""
     sick = SicknessEpisode("a", date(2026, 3, 1), date(2026, 3, 31))
 
-    assert _run(3, sick).period_net == _run(3).period_net
+    assert run(3, sick).period_net == run(3).period_net
 
 
 def test_the_top_up_counts_the_indemnity_without_contributions() -> None:
@@ -108,7 +81,7 @@ def test_the_top_up_counts_the_indemnity_without_contributions() -> None:
     Nine days of pay are 610.62 (67.8469 x 9); INPS gives 50%, 305.31, worth
     305.31 x 1.10811 = 338.32 of pay: 610.61 - 338.32 = 272.29 to add.
     """
-    assert _sick_pay(_run(3, SicknessEpisode("a", *_MARCH))) == {
+    assert _sick_pay(run(3, SicknessEpisode("a", *_MARCH))) == {
         "carenza_pay": Decimal("203.55"),
         "inps_indemnity": Decimal("305.31"),
         "employer_integration": Decimal("272.29"),
@@ -119,7 +92,7 @@ def test_inps_refuses_the_days() -> None:
     """Art. 164 c. 5: the three days of carenza stay, 203.55; no top-up."""
     refused = SicknessEpisode("a", *_MARCH, inps_recognized=False)
 
-    assert _sick_pay(_run(3, refused)) == {
+    assert _sick_pay(run(3, refused)) == {
         "carenza_pay": Decimal("203.55"),
         "inps_indemnity": Decimal("0.00"),
         "employer_integration": Decimal("0.00"),
@@ -138,7 +111,7 @@ def test_the_part_inps_cuts_in_hospital_is_not_made_up() -> None:
         has_dependants=False,
     )
 
-    assert _sick_pay(_run(3, hospital)) == {
+    assert _sick_pay(run(3, hospital)) == {
         "carenza_pay": Decimal("203.55"),
         "inps_indemnity": Decimal("122.12"),
         "employer_integration": Decimal("272.29"),
@@ -178,8 +151,8 @@ def test_the_extra_month_of_an_oncological_worker_is_one_month_of_pay() -> None:
     ill = SicknessEpisode("a", _START, date(2026, 8, 31), serious_illness=True)
     plain = SicknessEpisode("a", _START, date(2026, 8, 31))
     extra = [
-        _sick_pay(_run(month, ill))["employer_integration"]
-        - _sick_pay(_run(month, plain))["employer_integration"]
+        _sick_pay(run(month, ill))["employer_integration"]
+        - _sick_pay(run(month, plain))["employer_integration"]
         for month in (6, 7, 8)
     ]
 

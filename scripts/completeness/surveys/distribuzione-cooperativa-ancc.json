@@ -24,16 +24,33 @@
       "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0",
       "version": "CCNL distribuzione cooperativa 2011 (UILTuCS copy)",
       "signed_on": "2011-12-22"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+      "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c",
+      "version": "CCNL 2011, final text (CNEL 92765)",
+      "signed_on": "2011-12-22"
     }
   ],
   "institutes": [
     {
+      "id": "absence_deduction",
+      "variant": "unjustified_absence",
+      "clause": "Art. 207 c. 2",
+      "text": 4,
+      "page": 107,
+      "quote": "sarà operata la trattenuta di tante quote giornaliere della retribuzione di fatto",
+      "requirement_ids": [
+        "absence_deduction_unjustified_absence"
+      ]
+    },
+    {
       "id": "base_salary",
       "variant": "april_2023_advance",
-      "clause": "Art. 185 (protocollo 2022)",
-      "text": 2,
-      "page": 4,
-      "quote": "dal 01.04.2023",
+      "clause": "Art. 185",
+      "text": 0,
+      "page": 70,
+      "quote": "verranno erogati i seguenti aumenti salariali",
       "requirement_ids": [
         "base_salary_april_2023_advance"
       ]
@@ -41,10 +58,10 @@
     {
       "id": "base_salary",
       "variant": "classification_2024",
-      "clause": "Art. 43(2)",
+      "clause": "Art. 43 c. 2",
       "text": 0,
       "page": 22,
-      "quote": "livelli di retribuzione minima tabellare nazionale",
+      "quote": "Ai singoli livelli corrispondono altrettanti livelli di retribuzione minima tabellare nazionale",
       "requirement_ids": [
         "base_salary_classification_2024"
       ]
@@ -55,29 +72,62 @@
       "clause": "Art. 185",
       "text": 0,
       "page": 70,
-      "quote": "AUMENTI RETRIBUTIVI MINIMI TABELLARI",
+      "quote": "A decorrere dalle scadenze di seguito indicate verranno erogati i seguenti aumenti salariali",
       "requirement_ids": [
         "base_salary_levels_2024_tranches"
       ]
     },
     {
       "id": "base_salary",
+      "variant": "renewal_substitute_tax",
+      "clause": "Art. 185",
+      "text": 0,
+      "page": 70,
+      "quote": "verranno erogati i seguenti aumenti salariali",
+      "requirement_ids": [
+        "base_salary_renewal_substitute_tax"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "year_2019_table",
-      "clause": "Art. 185 (rinnovo 2019)",
-      "text": 1,
-      "page": 3,
-      "quote": "QUADRI 1.870,76 1.897,32",
+      "clause": "Art. 185",
+      "text": 0,
+      "page": 70,
+      "quote": "verranno erogati i seguenti aumenti salariali",
       "requirement_ids": [
         "base_salary_2019_table"
       ]
     },
     {
+      "id": "cash_allowance",
+      "variant": "cashiers",
+      "clause": "Art. 188",
+      "text": 4,
+      "page": 102,
+      "quote": "nella misura del 5% (cinque per cento) della paga base nazionale conglobata",
+      "requirement_ids": [
+        "cash_allowance_cashiers"
+      ]
+    },
+    {
+      "id": "commission",
+      "variant": "guarantee",
+      "clause": "Allegato 9",
+      "text": 4,
+      "page": 156,
+      "quote": "superiore almeno del 5% (cinque per cento) alla paga base nazionale conglobata",
+      "requirement_ids": [
+        "commission_guarantee"
+      ]
+    },
+    {
       "id": "contract_vacancy",
       "variant": "absorption_after_2027",
-      "clause": "Art. 9(A)",
+      "clause": "Art. 9 A",
       "text": 0,
       "page": 4,
-      "quote": "successivamente alla data\ndel 31 marzo 2027.",
+      "quote": "potrà essere assorbito, fino a concorrenza, esclusivamente da somme concesse in acconto",
       "requirement_ids": [
         "contract_vacancy_absorption_after_2027"
       ]
@@ -85,21 +135,32 @@
     {
       "id": "contract_vacancy",
       "variant": "fourteen_months_30_ipca",
-      "clause": "Art. 9(A)",
+      "clause": "Art. 9 A c. 5",
       "text": 0,
       "page": 3,
-      "quote": "per quattordici mensilità.",
+      "quote": "sarà pari al 30% dell'IPCA al netto degli energetici importati",
       "requirement_ids": [
         "contract_vacancy_fourteen_months_30_ipca"
       ]
     },
     {
+      "id": "disciplinary_fine",
+      "variant": "four_hours",
+      "clause": "Art. 208 c. 1",
+      "text": 4,
+      "page": 107,
+      "quote": "multa nella misura non eccedente l’importo di quattro ore di retribuzione",
+      "requirement_ids": [
+        "disciplinary_fine_four_hours"
+      ]
+    },
+    {
       "id": "health_fund",
       "variant": "apprentices",
-      "clause": "Art. 16",
+      "clause": "Art. 16 c. 3",
       "text": 0,
       "page": 5,
-      "quote": "tiva assunti con contratto di apprendistato, sia a tempo\npieno che a tempo parziale.",
+      "quote": "assunti con contratto di apprendistato, sia a tempo pieno che a tempo parziale",
       "requirement_ids": [
         "health_fund_apprentices"
       ]
@@ -107,10 +168,10 @@
     {
       "id": "health_fund",
       "variant": "eligible",
-      "clause": "Art. 16(2)",
+      "clause": "Art. 16 c. 2",
       "text": 0,
       "page": 5,
-      "quote": "imprese a cui si applica il CCNL della distribuzione cooperativa assunti a tempo indeterminato con\ncontratto a tempo pieno e con contratto",
+      "quote": "assunti a tempo indeterminato con contratto a tempo pieno e con contratto a tempo parziale, ad esclusione dei quadri",
       "requirement_ids": [
         "health_fund_eligible"
       ]
@@ -118,10 +179,10 @@
     {
       "id": "health_fund",
       "variant": "enrolment_30",
-      "clause": "Art. 16(6)",
+      "clause": "Art. 16 c. 6",
       "text": 0,
       "page": 5,
-      "quote": "30,00 euro per ciascun iscritto.",
+      "quote": "una quota una tantum di iscrizione, a carico dell'impresa, pari a 30,00 euro per ciascun iscritto",
       "requirement_ids": [
         "health_fund_enrolment_30"
       ]
@@ -129,10 +190,10 @@
     {
       "id": "health_fund",
       "variant": "full_time",
-      "clause": "Art. 16(2)",
+      "clause": "Art. 16 c. 4",
       "text": 0,
       "page": 5,
-      "quote": "contratto a tempo pieno e con contratto a tempo parziale, ad esclusi",
+      "quote": "per tutto il personale assunto, iscritto al Fondo Coopersalute, 14,00 euro mensili",
       "requirement_ids": [
         "health_fund_full_time"
       ]
@@ -140,10 +201,10 @@
     {
       "id": "health_fund",
       "variant": "mandatory_enrollment",
-      "clause": "Art. 16(2)",
+      "clause": "Art. 16 c. 2",
       "text": 0,
       "page": 5,
-      "quote": "2. A decorrere dal 1° dicembre 2006, sono iscritti al Fondo Coopersalute i lavoratori dipendenti delle\ni",
+      "quote": "sono iscritti al Fondo Coopersalute i lavoratori dipendenti",
       "requirement_ids": [
         "health_fund_mandatory_enrollment"
       ]
@@ -171,12 +232,23 @@
       ]
     },
     {
+      "id": "health_fund",
+      "variant": "service_contribution",
+      "clause": "Allegato 10 art. 1",
+      "text": 4,
+      "page": 156,
+      "quote": "dello 0,10% sull’ammontare delle retribuzioni mensili lorde",
+      "requirement_ids": [
+        "health_fund_service_contribution"
+      ]
+    },
+    {
       "id": "legal_costs",
       "variant": "directive_staff",
       "clause": "Art. 48",
       "text": 0,
       "page": 35,
-      "quote": "ertura di eventuali spese connesse, in caso di procedimenti civili o p",
+      "quote": "è riconosciuta l'assistenza legale e la copertura di eventuali spese connesse",
       "requirement_ids": [
         "legal_costs_directive_staff"
       ]
@@ -184,10 +256,10 @@
     {
       "id": "maternity",
       "variant": "employer_top_up_100_net",
-      "clause": "Art. 169(9)",
+      "clause": "Art. 169 c. 9",
       "text": 0,
       "page": 64,
-      "quote": "raggiungere il 100% della retribuzione mensile netta cui la lavoratrice\navrebbe avuto diritto in",
+      "quote": "in modo da raggiungere il 100% della retribuzione mensile netta",
       "requirement_ids": [
         "maternity_employer_top_up_100_net"
       ]
@@ -195,10 +267,10 @@
     {
       "id": "maternity",
       "variant": "holiday_top_up",
-      "clause": "Art. 173",
+      "clause": "Art. 173 c. 4",
       "text": 0,
       "page": 68,
-      "quote": "4. Per le festività cadenti nel periodo di assenza obbligatoria",
+      "quote": "in modo da raggiungere complessivamente l’intera quota giornaliera della retribuzione di fatto",
       "requirement_ids": [
         "maternity_holiday_top_up"
       ]
@@ -206,10 +278,10 @@
     {
       "id": "maternity",
       "variant": "inps_80_percent",
-      "clause": "Art. 169(8)",
+      "clause": "Art. 169 c. 8",
       "text": 0,
       "page": 63,
-      "quote": "rispettivamente all’80 % della retribuzione, posta a carico\ndell'INPS dall'art. 74 della",
+      "quote": "indennità pari rispettivamente all’80 % della retribuzione, posta a carico dell'INPS",
       "requirement_ids": [
         "maternity_inps_80_percent"
       ]
@@ -217,10 +289,10 @@
     {
       "id": "maternity",
       "variant": "postpartum_five_months",
-      "clause": "Art. 169",
+      "clause": "Art. 169 c. 3",
       "text": 0,
       "page": 62,
-      "quote": "ento del parto, entro cinque mesi <\nsuccessivi allo stesso, a condizione che",
+      "quote": "astenersi dal lavoro esclusivamente dopo l'evento del parto, entro cinque mesi successivi allo stesso",
       "requirement_ids": [
         "maternity_postpartum_five_months"
       ]
@@ -228,10 +300,10 @@
     {
       "id": "maternity",
       "variant": "seniority_accrual",
-      "clause": "Art. 169",
+      "clause": "Art. 169 c. 7",
       "text": 0,
       "page": 63,
-      "quote": "tuttavia computato nell’anzianità di servizio, esclusi gli effetti relativi\nal",
+      "quote": "devono essere computati nell’anzianita di servizio a tutti gli effetti contrattuali, compresi quelli relativi alle mensilità supplementari",
       "requirement_ids": [
         "maternity_seniority_accrual"
       ]
@@ -239,10 +311,10 @@
     {
       "id": "nursing_breaks",
       "variant": "inps_100_percent",
-      "clause": "Art. 171",
+      "clause": "Art. 171 c. 4",
       "text": 0,
       "page": 66,
-      "quote": "un'indennità pari all'intero ammon-\ntare della retribuzione relativa ai ripos",
+      "quote": "Per detti riposi è dovuta dall'INPS un'indennità pari all'intero",
       "requirement_ids": [
         "nursing_breaks_inps_100_percent"
       ]
@@ -253,9 +325,31 @@
       "clause": "Addendum 29 marzo 2024",
       "text": 0,
       "page": 73,
-      "quote": "entro la fine del mese di gennaio 2026.",
+      "quote": "importo aggiuntivo “una tantum” di € 170,00 al IV livello lordi riparametrati sugli altri livelli",
       "requirement_ids": [
         "one_off_non_participants_january_2026"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "directive_staff",
+      "clause": "Art. 123 c. 1",
+      "text": 4,
+      "page": 79,
+      "quote": "senza compenso per il lavoro straordinario",
+      "requirement_ids": [
+        "overtime_directive_staff"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "individual_elements",
+      "clause": "Art. 126 c. 1",
+      "text": 4,
+      "page": 80,
+      "quote": "verranno retribuite con la quota oraria della retribuzione di fatto, di cui all’art. 184",
+      "requirement_ids": [
+        "overtime_individual_elements"
       ]
     },
     {
@@ -264,7 +358,7 @@
       "clause": "Art. 68",
       "text": 0,
       "page": 38,
-      "quote": "e all’apprendista i permessi retribuiti necessari per gli esami relativi al conseguimento\ndei titoli\n\nArt. 6",
+      "quote": "accordare all’apprendista i permessi retribuiti necessari per gli esami",
       "requirement_ids": [
         "paid_leave_apprentice_exams"
       ]
@@ -272,10 +366,10 @@
     {
       "id": "paid_leave",
       "variant": "child_sickness",
-      "clause": "Art. 171",
+      "clause": "Art. 171 c. 7",
       "text": 0,
       "page": 66,
-      "quote": "riodi\ncorrispondenti alle malattie di ciascun figlio di eta' non superiore a tre anni.\novvero nel limite di cinque",
+      "quote": "hanno diritto ad assentarsi dal lavoro per periodi corrispondenti alle malattie di ciascun figlio",
       "requirement_ids": [
         "paid_leave_child_sickness"
       ]
@@ -286,18 +380,40 @@
       "clause": "Art. 172",
       "text": 0,
       "page": 67,
-      "quote": "ulteriori\ndieci giorni",
+      "quote": "ulteriori dieci giorni usufruibili in modo continuativo o frazionato, in occasione della nascita del figlio con un'indennità giornaliera pari al 100 per cento della retribuzione a carico del datore di lavoro",
       "requirement_ids": [
         "paid_leave_father_additional_ten_days"
       ]
     },
     {
       "id": "paid_leave",
+      "variant": "flexible_weeks",
+      "clause": "Art. 118 c. 2",
+      "text": 4,
+      "page": 77,
+      "quote": "sarà pari a 45 minuti per ciascuna settimana di superamento dell’orario normale settimanale",
+      "requirement_ids": [
+        "paid_leave_flexible_weeks"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "personal_events",
+      "clause": "Arts. 138-140, 144 (p. 83-86)",
+      "text": 4,
+      "page": 84,
+      "quote": "verrà riconosciuto un giorno di permesso retribuito",
+      "requirement_ids": [
+        "paid_leave_personal_events"
+      ]
+    },
+    {
+      "id": "paid_leave",
       "variant": "safety_rep_12_30",
-      "clause": "Art. 17",
-      "text": 0,
-      "page": 10,
-      "quote": "gge 20 maggio 1970 n. 300.\n\n2. Per le assemblee indette dalle rappr",
+      "clause": "Sicurezza sul lavoro",
+      "text": 4,
+      "page": 89,
+      "quote": "L’istituzione e le attribuzioni del Rappresentante per la sicurezza sono regolate ai sensi degli artt.",
       "requirement_ids": [
         "paid_leave_safety_rep_12_30"
       ]
@@ -305,10 +421,10 @@
     {
       "id": "paid_leave",
       "variant": "small_coops_60",
-      "clause": "Art. 147",
+      "clause": "Art. 147 c. 1",
       "text": 0,
       "page": 60,
-      "quote": "annui sono riconosciuti nella misura di 60 ore per tutti i lavoratori dipendenti.\nSara",
+      "quote": "annui sono riconosciuti nella misura di 60 ore per tutti i lavoratori dipendenti",
       "requirement_ids": [
         "paid_leave_small_coops_60"
       ]
@@ -316,34 +432,23 @@
     {
       "id": "paid_leave",
       "variant": "small_coops_72",
-      "clause": "Art. 147(1)",
+      "clause": "Art. 147 c. 1",
       "text": 0,
       "page": 60,
-      "quote": "ulteriori 6 ore dal 1° aprile 2026",
+      "quote": "6 ore a decorrere dal 1° aprile 2025 e a ulteriori 6 ore dal 1° aprile 2026",
       "requirement_ids": [
         "paid_leave_small_coops_72"
       ]
     },
     {
       "id": "paid_leave",
-      "variant": "violence_90_inps",
-      "clause": "Congedo vittime di violenza",
-      "text": 0,
-      "page": 21,
-      "quote": "per un periodo massimo di 90 giorni lavorativi",
+      "variant": "study_hours",
+      "clause": "Art. 142 c. 2",
+      "text": 4,
+      "page": 85,
+      "quote": "massimo di 150 ore",
       "requirement_ids": [
-        "paid_leave_violence_90_inps"
-      ]
-    },
-    {
-      "id": "paid_leave",
-      "variant": "violence_extension_90_employer",
-      "clause": "Congedo vittime di violenza",
-      "text": 0,
-      "page": 21,
-      "quote": "one per un periodo massimo di 90 giorni lavorativi, così come previsto\ndalla citata",
-      "requirement_ids": [
-        "paid_leave_violence_extension_90_employer"
+        "paid_leave_study_hours"
       ]
     },
     {
@@ -355,12 +460,45 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "violence_90_inps",
+      "clause": "Congedo per donne vittime di violenza cc. 1, 4",
+      "text": 0,
+      "page": 21,
+      "quote": "un'indennità corrispondente all'ultima retribuzione e il periodo medesimo è coperto da contribuzione figurativa",
+      "requirement_ids": [
+        "paid_leave_violence_90_inps"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "violence_extension_90_employer",
+      "clause": "Congedo per donne vittime di violenza c. 6",
+      "text": 0,
+      "page": 21,
+      "quote": "sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità pari al 100 % della retribuzione corrente",
+      "requirement_ids": [
+        "paid_leave_violence_extension_90_employer"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "week_of_38_and_a_half_hours",
+      "clause": "Allegato 13, point III",
+      "text": 4,
+      "page": 157,
+      "quote": "con l’adozione dell’orario settimanale di 38 ore e mezzo residuano 32 ore",
+      "requirement_ids": [
+        "paid_leave_week_of_38_and_a_half_hours"
+      ]
+    },
+    {
       "id": "parental_leave",
       "variant": "current_inps",
-      "clause": "Art. 170",
+      "clause": "Art. 170 c. 6",
       "text": 0,
       "page": 65,
-      "quote": "vita del bambino, è\ndovuta un'indennità così come prevista dall'art. 34 ss.mm.ii del",
+      "quote": "è dovuta un'indennità così come prevista dall'art. 34",
       "requirement_ids": [
         "parental_leave_current_inps"
       ]
@@ -368,10 +506,10 @@
     {
       "id": "parental_leave",
       "variant": "father_extra_month",
-      "clause": "Permessi per paternità",
+      "clause": "Permessi per paternità c. 1",
       "text": 0,
       "page": 68,
-      "quote": "un ulteriore mese di astensione facoltativa dal lavoro",
+      "quote": "un ulteriore mese di astensione facoltativa dal lavoro, retribuito dal datore di lavoro con la stessa indennità prevista per legge",
       "requirement_ids": [
         "parental_leave_father_extra_month"
       ]
@@ -379,10 +517,10 @@
     {
       "id": "parental_leave",
       "variant": "full_accrual_2024",
-      "clause": "Art. 170(6)",
+      "clause": "Art. 170 c. 6",
       "text": 0,
       "page": 65,
-      "quote": "non\ncomportano riduzione di ferie, riposi, tredicesima e quattordicesima mensilità",
+      "quote": "non comportano riduzione di ferie, riposi, tredicesima e quattordicesima mensilità",
       "requirement_ids": [
         "parental_leave_full_accrual_2024"
       ]
@@ -390,10 +528,10 @@
     {
       "id": "parental_leave",
       "variant": "inps_30_percent",
-      "clause": "Art. 170",
+      "clause": "Art. 170 c. 7",
       "text": 0,
       "page": 65,
-      "quote": "bambino, è\ndovuta un'indennità così come prevista dall'art. 34 ss.mm.ii d",
+      "quote": "è dovuta un'indennità ai sensi del comma 4, punto 2 lettera b) dell'art. 3 della legge 8 marzo 2000 n. 53",
       "requirement_ids": [
         "parental_leave_inps_30_percent"
       ]
@@ -404,7 +542,7 @@
       "clause": "Il primo anno con il tuo bambino",
       "text": 0,
       "page": 67,
-      "quote": "al 30% della mensilità lorda.",
+      "quote": "retribuita dal datore di lavoro con una indennità pari al 30% della mensilità lorda",
       "requirement_ids": [
         "parental_leave_mother_extra_month_30"
       ]
@@ -412,10 +550,10 @@
     {
       "id": "parental_leave",
       "variant": "twelve_years",
-      "clause": "Art. 170",
+      "clause": "Art. 170 c. 1",
       "text": 0,
       "page": 64,
-      "quote": "marzo 2001, n. 151, nei primi dodici anni\ndi vita del bambino, ciascun genitore ha dir",
+      "quote": "nei primi dodici anni di vita del bambino, ciascun genitore ha diritto ad astenersi dal lavoro",
       "requirement_ids": [
         "parental_leave_twelve_years"
       ]
@@ -423,10 +561,10 @@
     {
       "id": "part_time",
       "variant": "apprentice_min_60_percent",
-      "clause": "Art. 74",
+      "clause": "Art. 74 c. 1",
       "text": 0,
       "page": 42,
-      "quote": "periodo formativo, lo svolgimento di una prestazione di durata non inferiore al 60% della\nprestazione prevista per il tempo pien",
+      "quote": "lo svolgimento di una prestazione di durata non inferiore al 60% della prestazione prevista per il tempo pieno",
       "requirement_ids": [
         "part_time_apprentice_min_60_percent"
       ]
@@ -434,10 +572,10 @@
     {
       "id": "part_time",
       "variant": "elastic_36_5_percent",
-      "clause": "Art. 109(5)",
+      "clause": "Art. 109 c. 5",
       "text": 0,
       "page": 56,
-      "quote": "la maggiorazione del 35% +1,5% (36,50%)",
+      "quote": "con la maggiorazione del 35% +1,5% (36,50%)",
       "requirement_ids": [
         "part_time_elastic_36_5_percent"
       ]
@@ -445,10 +583,10 @@
     {
       "id": "part_time",
       "variant": "flexible_1_5_percent",
-      "clause": "Art. 109(4)",
+      "clause": "Art. 109 c. 4",
       "text": 0,
       "page": 55,
-      "quote": "maggiorazione pari all’1,5%",
+      "quote": "verranno retribuite con una maggiorazione pari all'1,5%",
       "requirement_ids": [
         "part_time_flexible_1_5_percent"
       ]
@@ -456,10 +594,10 @@
     {
       "id": "part_time",
       "variant": "flexible_annual_155",
-      "clause": "Art. 109(4)",
+      "clause": "Art. 109 c. 4",
       "text": 0,
       "page": 55,
-      "quote": "155,00 euro",
+      "quote": "un'indennità annuale pari ad almeno 155,00 euro, da corrispondere per quote mensili",
       "requirement_ids": [
         "part_time_flexible_annual_155"
       ]
@@ -467,10 +605,10 @@
     {
       "id": "part_time",
       "variant": "prorated_pay",
-      "clause": "Art. 106(3)",
+      "clause": "Art. 106 c. 3",
       "text": 0,
       "page": 52,
-      "quote": "riproporzionato in ragione della ridotta entità della prestazione",
+      "quote": "riproporzionato in ragione della ridotta entità della prestazione lavorativa",
       "requirement_ids": [
         "part_time_prorated_pay"
       ]
@@ -478,10 +616,10 @@
     {
       "id": "part_time",
       "variant": "supplemental_35_percent",
-      "clause": "Art. 108(3)",
+      "clause": "Art. 108 c. 3",
       "text": 0,
       "page": 54,
-      "quote": "nella misura del 35%, comprensiva di tutti gli istituti differiti",
+      "quote": "la maggiorazione forfettariamente e convenzionalmente determinata nella misura del 35%",
       "requirement_ids": [
         "part_time_supplemental_35_percent"
       ]
@@ -489,10 +627,10 @@
     {
       "id": "promotion_pay",
       "variant": "ad_personam",
-      "clause": "Art. 45",
+      "clause": "Art. 47",
       "text": 0,
       "page": 35,
-      "quote": "ivamente svolte, senza alcuna diminuzione della retribuzione.\n\nNel caso di assegnazione a mansioni superi",
+      "quote": "manterrà la relativa eccedenza come assegno “ad personam”",
       "requirement_ids": [
         "promotion_pay_ad_personam"
       ]
@@ -503,20 +641,108 @@
       "clause": "Art. 45",
       "text": 0,
       "page": 35,
-      "quote": ".\n\nNel caso di assegnazione a mansioni superiori il lavoratore ha diritto al trattamento econ",
+      "quote": "Nel caso di assegnazione a mansioni superiori il lavoratore ha diritto al trattamento economico corrispondente all'attività svolta",
       "requirement_ids": [
         "promotion_pay_higher_duties"
       ]
     },
     {
+      "id": "relocation",
+      "variant": "rent_difference",
+      "clause": "Arts. 153 c. 2, 57",
+      "text": 4,
+      "page": 88,
+      "quote": "il rimborso dell’eventuale differenza del canone effettivo di locazione",
+      "requirement_ids": [
+        "relocation_rent_difference"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "after_promotion",
+      "clause": "Art. 182 c. 4",
+      "text": 4,
+      "page": 98,
+      "quote": "In occasione del nuovo scatto l’importo degli scatti maturati successivamente al 1º gennaio 1974 saranno calcolati in base ai valori indicati nella tabella",
+      "requirement_ids": [
+        "seniority_after_promotion"
+      ]
+    },
+    {
+      "id": "severance",
+      "variant": "excluded_pay",
+      "clause": "Art. 202 c. 3",
+      "text": 4,
+      "page": 106,
+      "quote": "i compensi per lavoro straordinario e supplementare, per lavoro festivo e per il lavoro prestato in regime di flessibilità ed elasticità",
+      "requirement_ids": [
+        "severance_excluded_pay"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "net_ceiling",
+      "clause": "Declaration after art. 167",
+      "text": 4,
+      "page": 93,
+      "quote": "non potrà superare il 100% del normale trattamento economico complessivo netto",
+      "requirement_ids": [
+        "sickness_net_ceiling"
+      ]
+    },
+    {
       "id": "sickness",
       "variant": "oncological_extra_month",
-      "clause": "Art. 162(3)",
+      "clause": "Art. 162 c. 3",
       "text": 0,
       "page": 61,
-      "quote": "riconosciuta una ulteriore mensilità aggiuntiva a carico della Cooperativa.",
+      "quote": "in caso di superamento del periodo di comporto verrà riconosciuta una ulteriore mensilità aggiuntiva a carico della Cooperativa",
       "requirement_ids": [
         "sickness_oncological_extra_month"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "refused_or_reduced_indemnity",
+      "clause": "Art. 164 cc. 4-5",
+      "text": 4,
+      "page": 92,
+      "quote": "l’integrazione a carico della cooperativa non è dovuta per i giorni in cui l’lNPS non corrisponda, per qualsiasi motivo, l’indennità di malattia da esso dovuta",
+      "requirement_ids": [
+        "sickness_refused_or_reduced_indemnity"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "rolling_year",
+      "clause": "Art. 162 c. 1 III",
+      "text": 0,
+      "page": 61,
+      "quote": "il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione",
+      "requirement_ids": [
+        "sickness_rolling_year"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "tuberculosis_after_180_days",
+      "clause": "Art. 164 c. 6",
+      "text": 4,
+      "page": 92,
+      "quote": "avrà diritto solo ad una indennità integrativa di euro 15,49 mensili",
+      "requirement_ids": [
+        "sickness_tuberculosis_after_180_days"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "hours_individual_elements",
+      "clause": "Art. 132 c. 1",
+      "text": 4,
+      "page": 82,
+      "quote": "Le ore di lavoro, a qualsiasi titolo richieste, prestate nei giorni di cui all’art. 131, dovranno essere retribuite come lavoro straordinario festivo nella misura e con le modalità previste dagli artt. 126 e 187 del presente contratto",
+      "requirement_ids": [
+        "sunday_holiday_hours_individual_elements"
       ]
     },
     {
@@ -525,295 +751,53 @@
       "clause": "Art. 77",
       "text": 0,
       "page": 44,
-      "quote": "1,55%, comprensivo dello 0,05%",
+      "quote": "sarà pari all’1,55%, comprensivo dello 0,05% a titolo di quota associativa",
       "requirement_ids": [
         "supplementary_pension_apprentice"
       ]
     },
     {
+      "id": "supplementary_pension",
+      "variant": "enrolment_fee",
+      "clause": "Art. 15 c. 3",
+      "text": 4,
+      "page": 27,
+      "quote": "pari a euro 15,50 di cui euro 3,62 a carico del dipendente",
+      "requirement_ids": [
+        "supplementary_pension_enrolment_fee"
+      ]
+    },
+    {
+      "id": "suspension",
+      "variant": "by_the_firm",
+      "clause": "Art. 179 c. 1",
+      "text": 4,
+      "page": 97,
+      "quote": "questi ha diritto alla retribuzione di fatto di cui all’art. 184 per tutto il periodo della sospensione",
+      "requirement_ids": [
+        "suspension_by_the_firm"
+      ]
+    },
+    {
       "id": "termination_notice",
       "variant": "apprentice_end",
-      "clause": "Art. 70",
+      "clause": "Art. 71",
       "text": 0,
       "page": 39,
-      "quote": "comunicarlo all'altra con un\npreavviso scritto pari a 30 giorni decorrente della scadenza del periodo di for",
+      "quote": "un preavviso scritto pari a 30 giorni decorrente della scadenza del periodo di formazione",
       "requirement_ids": [
         "termination_notice_apprentice_end"
       ]
     },
     {
-      "id": "union_assembly_paid",
-      "variant": "rsu_three_of_ten",
-      "clause": "Art. 26",
-      "text": 0,
-      "page": 13,
-      "quote": "6. Relativamente ai lavoratori quadri le ore di assemblea previste dal CCNL oltre che essere utilizzate\nnell'unità produttiva",
+      "id": "thirteenth_month",
+      "variant": "november_pay",
+      "clause": "Art. 190 c. 1",
+      "text": 4,
+      "page": 102,
+      "quote": "nella misura dovuta al lavoratore nel mese di novembre",
       "requirement_ids": [
-        "union_assembly_paid_rsu_three_of_ten"
-      ]
-    },
-    {
-      "id": "union_assembly_paid",
-      "variant": "twelve_hours_remote",
-      "clause": "Art. 26(4)",
-      "text": 0,
-      "page": 13,
-      "quote": "un limite massimo di dodici ore annue",
-      "requirement_ids": [
-        "union_assembly_paid_twelve_hours_remote"
-      ]
-    },
-    {
-      "id": "union_dues",
-      "variant": "delegated",
-      "clause": "Art. 18",
-      "text": 0,
-      "page": 10,
-      "quote": "2. La lettera di delega conterrà l'indicazione dell'ammontare del",
-      "requirement_ids": [
-        "union_dues_delegated"
-      ]
-    },
-    {
-      "id": "union_leave_detachment",
-      "variant": "paid_200_staff",
-      "clause": "Art. 30",
-      "text": 0,
-      "page": 13,
-      "quote": "nelle cooperative con almeno 200 dipendenti.\n\n2. Tale richiesta verrà discuss",
-      "requirement_ids": [
-        "union_leave_detachment_paid_200_staff"
-      ]
-    },
-    {
-      "id": "union_leave_representatives",
-      "variant": "eighty_hours",
-      "clause": "Art. 17",
-      "text": 0,
-      "page": 9,
-      "quote": "etti, nella misura massima di ottanta ore annue.\n\nArt. 18 î\nCONTRIBUTI SINDACALI 4\n1. Le par",
-      "requirement_ids": [
-        "union_leave_representatives_eighty_hours"
-      ]
-    },
-    {
-      "id": "union_leave_rsu",
-      "variant": "monthly_15_hours_over_200",
-      "clause": "Art. 22(2)",
-      "text": 0,
-      "page": 11,
-      "quote": "15 ore mensili nelle unità",
-      "requirement_ids": [
-        "union_leave_rsu_15_hours_monthly_over_200"
-      ]
-    },
-    {
-      "id": "union_leave_rsu",
-      "variant": "two_hours_per_employee",
-      "clause": "Art. 22(2)",
-      "text": 0,
-      "page": 11,
-      "quote": "2 ore annue per ciascun dipendente",
-      "requirement_ids": [
-        "union_leave_rsu_two_hours_per_employee"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "apprentice_extended_suspension",
-      "clause": "Art. 69",
-      "text": 0,
-      "page": 39,
-      "quote": "rolungato, con il conseguente posticipo anche dei termini connessi ai benefici contributivi\ne fermo re",
-      "requirement_ids": [
-        "worker_category_apprentice_extended_suspension"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "apprentice_level_5",
-      "clause": "Art. 75",
-      "text": 0,
-      "page": 43,
-      "quote": "per l’intera durata del percorso di apprendistato per il 5°",
-      "requirement_ids": [
-        "worker_category_apprentice_level_5"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "apprentice_levels_1_to_4",
-      "clause": "Art. 75",
-      "text": 0,
-      "page": 43,
-      "quote": "per i primi 24 mesi dal 4° livello al 1° livello",
-      "requirement_ids": [
-        "worker_category_apprentice_levels_1_to_4"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "apprentice_max_36_months",
-      "clause": "Art. 80",
-      "text": 0,
-      "page": 45,
-      "quote": "3° livello 36 mesi\n\n4° livello super 36 mesi\n\n4° livello 36 mes",
-      "requirement_ids": [
-        "worker_category_apprentice_max_36_months"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "apprentice_prior_service",
-      "clause": "Art. 72",
-      "text": 0,
-      "page": 41,
-      "quote": "RICONOSCIMENTO DEI PRECEDENTI PERIODI DI APPRENDISTATO\n\n1. Il periodo di a",
-      "requirement_ids": [
-        "worker_category_apprentice_prior_service"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "artisan_48_months",
-      "clause": "Art. 81",
-      "text": 0,
-      "page": 45,
-      "quote": "iano stipulati per una durata\nsino a cinque anni. Tali figure professionali sono quelle indic",
-      "requirement_ids": [
-        "worker_category_artisan_48_months"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "fifth_level_initial",
-      "clause": "Art. 44",
-      "text": 0,
-      "page": 34,
-      "quote": "+ addetti alle operazioni ausiliarie alla vendita per i primi 18 mesi di servizio;\n\n« addetti all'insieme delle op",
-      "requirement_ids": [
-        "worker_category_fifth_level_initial"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "fourth_ordinary",
-      "clause": "Art. 44",
-      "text": 0,
-      "page": 33,
-      "quote": "r l'inserimento nel quarto\nlivello.\n\n2. Addetti alle operazioni ausilia",
-      "requirement_ids": [
-        "worker_category_fourth_ordinary"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "fourth_super",
-      "clause": "Art. 44, IV parametro 155",
-      "text": 0,
-      "page": 31,
-      "quote": "PARAMETRO 155 - 4S",
-      "requirement_ids": [
-        "worker_category_fourth_super"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "level_one_profiles",
-      "clause": "Art. 44",
-      "text": 0,
-      "page": 23,
-      "quote": "PRIMO LIVELLO\n\nDeclaratoria\n\nAppartengono a questo livello",
-      "requirement_ids": [
-        "worker_category_level_one_profiles"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "level_two_health_profiles",
-      "clause": "Art. 44",
-      "text": 0,
-      "page": 28,
-      "quote": "11. Optometrista laureato in Ottica e Optometria con abilitaz",
-      "requirement_ids": [
-        "worker_category_level_two_health_profiles"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "level_two_profiles",
-      "clause": "Art. 44",
-      "text": 0,
-      "page": 26,
-      "quote": "ello i lavoratori con mansioni di concetto che svolgono compiti, che\npossono anche es",
-      "requirement_ids": [
-        "worker_category_level_two_profiles"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "level_two_training_18_months",
-      "clause": "Art. 44, II livello, profilo 8",
-      "text": 0,
-      "page": 27,
-      "quote": "per un periodo massimo di 18 mesi.",
-      "requirement_ids": [
-        "worker_category_level_two_training_18_months"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "sixth_level",
-      "clause": "Art. 44",
-      "text": 0,
-      "page": 34,
-      "quote": "SESTO LIVELLO\n\nDeclaratoria\nAppartengono a questo livello",
-      "requirement_ids": [
-        "worker_category_sixth_level"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "third_ordinary",
-      "clause": "Art. 44",
-      "text": 0,
-      "page": 30,
-      "quote": "Esempi:\n- gerenti o gestori;\n+ capi negozio.\n\nNota\nIn sede locale tra",
-      "requirement_ids": [
-        "worker_category_third_ordinary"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "third_super",
-      "clause": "Art. 44, III parametro 180",
-      "text": 0,
-      "page": 28,
-      "quote": "PARAMETRO 180",
-      "requirement_ids": [
-        "worker_category_third_super"
-      ]
-    },
-    {
-      "id": "worker_category",
-      "variant": "trento_bolzano_managers",
-      "clause": "Art. 44",
-      "text": 0,
-      "page": 30,
-      "quote": "i delle cooperative delle province di Trento e\nBolzano, la determinazione dell’esatto inquadramento è demand",
-      "requirement_ids": [
-        "worker_category_trento_bolzano_managers"
-      ]
-    },
-    {
-      "id": "working_hours",
-      "variant": "small_coops_40",
-      "clause": "Art. 145",
-      "text": 0,
-      "page": 59,
-      "quote": "lavoratori in 40 ore settimanali con applicazione del divisore co",
-      "requirement_ids": [
-        "working_hours_small_coops_40"
+        "thirteenth_month_november_pay"
       ]
     },
     {
@@ -825,34 +809,309 @@
       ]
     },
     {
-      "id": "absence_deduction",
-      "variant": "unjustified_absence",
-      "clause": "Artt. 187 and 207",
-      "text": 3,
-      "page": 210,
-      "quote": "Nel caso di assenze non giustificate sarà operata la trattenuta di tante",
+      "id": "union_assembly_paid",
+      "variant": "rsu_three_of_ten",
+      "clause": "RSU agreement annexed to the 2011 text",
+      "text": 4,
+      "page": 122,
+      "quote": "per 3 delle 10 ore annue retribuite, spettanti a ciascun lavoratore",
       "requirement_ids": [
-        "absence_deduction_unjustified_absence"
+        "union_assembly_paid_rsu_three_of_ten"
       ]
     },
     {
-      "id": "workplace_injury",
-      "variant": "first_180",
-      "clause": "Artt. 164 and 166",
-      "text": 3,
-      "page": 184,
-      "quote": "sempre nel limite massimo di 180 giorni",
+      "id": "union_assembly_paid",
+      "variant": "twelve_hours_remote",
+      "clause": "Art. 26 c. 4",
+      "text": 0,
+      "page": 13,
+      "quote": "entro un limite massimo di dodici ore annue, per le quali verrà corrisposta la normale retribuzione di fatto",
       "requirement_ids": [
-        "workplace_injury_first_180"
+        "union_assembly_paid_twelve_hours_remote"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 18 c. 1",
+      "text": 0,
+      "page": 9,
+      "quote": "l'impresa provvederà alla trattenuta del contributo associativo-sindacale",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "union_leave_detachment",
+      "variant": "paid_200_staff",
+      "clause": "Art. 28 c. 1",
+      "text": 0,
+      "page": 13,
+      "quote": "esonero retribuito per distacco sindacale nelle cooperative con almeno 200 dipendenti",
+      "requirement_ids": [
+        "union_leave_detachment_paid_200_staff"
+      ]
+    },
+    {
+      "id": "union_leave_representatives",
+      "variant": "eighty_hours",
+      "clause": "Art. 17 c. 3",
+      "text": 0,
+      "page": 9,
+      "quote": "nella misura massima di ottanta ore annue",
+      "requirement_ids": [
+        "union_leave_representatives_eighty_hours"
+      ]
+    },
+    {
+      "id": "union_leave_rsu",
+      "variant": "monthly_15_hours_over_200",
+      "clause": "Art. 22 c. 2",
+      "text": 0,
+      "page": 11,
+      "quote": "pari a 15 ore mensili nelle unità produttive che occupano più di 200 dipendenti",
+      "requirement_ids": [
+        "union_leave_rsu_15_hours_monthly_over_200"
+      ]
+    },
+    {
+      "id": "union_leave_rsu",
+      "variant": "two_hours_per_employee",
+      "clause": "Art. 22 c. 2",
+      "text": 0,
+      "page": 11,
+      "quote": "2 ore annue per ciascun dipendente",
+      "requirement_ids": [
+        "union_leave_rsu_two_hours_per_employee"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_extended_suspension",
+      "clause": "Art. 70 c. 1",
+      "text": 0,
+      "page": 39,
+      "quote": "superiore a 30 giorni consecutivi, il periodo di apprendistato sarà corrispondentemente prolungato",
+      "requirement_ids": [
+        "worker_category_apprentice_extended_suspension"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_level_5",
+      "clause": "Art. 75 c. 1",
+      "text": 0,
+      "page": 43,
+      "quote": "per l'intera durata del percorso di apprendistato per il 5° livello",
+      "requirement_ids": [
+        "worker_category_apprentice_level_5"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_levels_1_to_4",
+      "clause": "Art. 75 c. 1",
+      "text": 0,
+      "page": 43,
+      "quote": "di due livelli inferiori rispetto a quello in cui è inquadrata la qualifica professionale",
+      "requirement_ids": [
+        "worker_category_apprentice_levels_1_to_4"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_max_36_months",
+      "clause": "Art. 80",
+      "text": 0,
+      "page": 44,
+      "quote": "il periodo di apprendistato professionalizzante, tenuto dalle parti conto del tipo di qualificazione da conseguire, non potrà superare le seguenti durate",
+      "requirement_ids": [
+        "worker_category_apprentice_max_36_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_prior_service",
+      "clause": "Art. 72 c. 1",
+      "text": 0,
+      "page": 41,
+      "quote": "sarà computato ai fini del completamento del periodo prescritto dal presente contratto",
+      "requirement_ids": [
+        "worker_category_apprentice_prior_service"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "artisan_48_months",
+      "clause": "Art. 81",
+      "text": 0,
+      "page": 45,
+      "quote": "sino a cinque anni",
+      "requirement_ids": [
+        "worker_category_artisan_48_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "fifth_level_initial",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 34,
+      "quote": "addetti alle operazioni ausiliarie alla vendita per i primi 18 mesi di servizio",
+      "requirement_ids": [
+        "worker_category_fifth_level_initial"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "fourth_ordinary",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 34,
+      "quote": "l'assegnazione dei lavoratori al parametro superiore del medesimo livello di inquadramento",
+      "requirement_ids": [
+        "worker_category_fourth_ordinary"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "fourth_super",
+      "clause": "Art. 44, note 1",
+      "text": 0,
+      "page": 34,
+      "quote": "l'assegnazione dei lavoratori al parametro superiore del medesimo livello di inquadramento",
+      "requirement_ids": [
+        "worker_category_fourth_super"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_one_profiles",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 25,
+      "quote": "analisti di procedura",
+      "requirement_ids": [
+        "worker_category_level_one_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_two_health_profiles",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 26,
+      "quote": "Appartengono a questo livello i lavoratori con mansioni di concetto",
+      "requirement_ids": [
+        "worker_category_level_two_health_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_two_profiles",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 26,
+      "quote": "Appartengono a questo livello i lavoratori con mansioni di concetto",
+      "requirement_ids": [
+        "worker_category_level_two_profiles"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "level_two_training_18_months",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 27,
+      "quote": "necessarie per svolgere mansioni di livello superiore per un periodo massimo di 18 mesi",
+      "requirement_ids": [
+        "worker_category_level_two_training_18_months"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "sixth_level",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 34,
+      "quote": "Appartengono a questo livello i lavoratori adibiti a semplici operazioni",
+      "requirement_ids": [
+        "worker_category_sixth_level"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "third_ordinary",
+      "clause": "Art. 44",
+      "text": 0,
+      "page": 30,
+      "quote": "capi negozio",
+      "requirement_ids": [
+        "worker_category_third_ordinary"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "third_super",
+      "clause": "Art. 44, note 1",
+      "text": 0,
+      "page": 34,
+      "quote": "l'assegnazione dei lavoratori al parametro superiore del medesimo livello di inquadramento",
+      "requirement_ids": [
+        "worker_category_third_super"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "trento_bolzano_managers",
+      "clause": "Art. 44, note",
+      "text": 0,
+      "page": 30,
+      "quote": "la determinazione dell’esatto inquadramento è demandata a livello provinciale",
+      "requirement_ids": [
+        "worker_category_trento_bolzano_managers"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "default_week_by_hire_date",
+      "clause": "Art. 113 cc. 1, 5",
+      "text": 4,
+      "page": 75,
+      "quote": "l’orario settimanale di lavoro per i lavoratori assunti successivamente alla data di sottoscrizione del presente accordo di rinnovo è fissato in 40 ore settimanali",
+      "requirement_ids": [
+        "working_hours_default_week_by_hire_date"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "discontinuous_work",
+      "clause": "Art. 124 cc. 1, 4, 9",
+      "text": 4,
+      "page": 79,
+      "quote": "Le ore intercorrenti fra l’orario normale di lavoro settimanale contrattuale e le 44 ore non sono da considerarsi lavoro straordinario",
+      "requirement_ids": [
+        "working_hours_discontinuous_work"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "small_coops_40",
+      "clause": "Art. 147 c. 1",
+      "text": 0,
+      "page": 59,
+      "quote": "è fissato per tutti i lavoratori in 40 ore settimanali con applicazione del divisore convenzionale 168",
+      "requirement_ids": [
+        "working_hours_small_coops_40"
       ]
     },
     {
       "id": "workplace_injury",
       "variant": "cash_loan",
-      "clause": "Art. 166",
-      "text": 3,
-      "page": 184,
-      "quote": "La cooperativa anticiperà sotto forma di prestito",
+      "clause": "Art. 166 cc. 2-5",
+      "text": 4,
+      "page": 92,
+      "quote": "La cooperativa anticiperà sotto forma di prestito, in ogni caso infruttifero, al termine del periodo di trattamento contrattuale, le indennità di infortunio dovute dall’lNAlL",
       "requirement_ids": [
         "workplace_injury_cash_loan"
       ]
@@ -860,12 +1119,34 @@
     {
       "id": "workplace_injury",
       "variant": "clinical_recovery",
-      "clause": "Art. 162",
+      "clause": "Art. 162 c. 1",
       "text": 0,
       "page": 61,
-      "quote": "il periodo eccedente i 180 giorni, per anno solare, sia considerato di",
+      "quote": "il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione",
       "requirement_ids": [
         "workplace_injury_clinical_recovery"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "first_180",
+      "clause": "Art. 166 c. 1",
+      "text": 4,
+      "page": 92,
+      "quote": "L’integrazione a carico dell’impresa cooperativa di cui al 3º, 4º e 5º comma dell’art. 164 è estesa anche ai lavoratori colpiti da infortunio",
+      "requirement_ids": [
+        "workplace_injury_first_180"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "net_ceiling",
+      "clause": "Art. 166 c. 1",
+      "text": 4,
+      "page": 92,
+      "quote": "sempre nel limite massimo di 180 giorni e con le stesse modalità di erogazione",
+      "requirement_ids": [
+        "workplace_injury_net_ceiling"
       ]
     }
   ],
@@ -896,5 +1177,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "All 470 pages of the available texts read page by page; the signed renewals of 2019, 2022 and 2024 are cited, but the base text of 2011 exists only as an unsigned publisher compilation of December 2012, so the clauses it alone carries are not certified."
+  "perimeter_reason": "All 470 pages of the available texts read page by page, and the final text of 2011 deposited at CNEL (92765, 177 pages) read again clause by clause against the data. The ipotesi signed in 2011 (CNEL 1808) has only what that renewal changed; the renewals of 2019, 2022 and 2024 are signed. The perimeter waits for a second reader."
 }

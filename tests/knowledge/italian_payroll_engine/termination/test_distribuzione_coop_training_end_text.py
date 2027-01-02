@@ -22,7 +22,7 @@ from tests.knowledge.italian_payroll_engine.termination.builders import (
 )
 
 
-@pytest.mark.census(CCNL)
+@pytest.mark.census("distribuzione-cooperativa-ancc")
 def test_thirty_days_at_the_end_of_an_apprenticeship() -> None:
     """To level 4, paid as level 5: 1,641.48 x 14 / 12 = 1,915.06, a month."""
     end = date(2026, 3, 31)

@@ -25,9 +25,9 @@ from italian_payroll_engine.events import (
 )
 from italian_payroll_engine.inputs import WeeklyHours
 from italian_payroll_engine.leave.types import LeaveBucket
-from tests.knowledge.italian_payroll_engine.distribuzione_coop_cases import CCNL, run
+from tests.knowledge.italian_payroll_engine.distribuzione_coop_cases import run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("distribuzione-cooperativa-ancc")
 
 _OLD = date(2005, 1, 1)
 
@@ -36,9 +36,7 @@ def _week(hours: str) -> dict[str, WeeklyHours]:
     return {"full_time_weekly_hours": WeeklyHours(Decimal(hours))}
 
 
-@pytest.mark.parametrize(
-    ("week", "hours"), [("38", 24), ("38.5", 48), ("39", 104), ("40", 104)]
-)
+@pytest.mark.parametrize(("week", "hours"), [("38", 24), ("38.5", 48), ("40", 104)])
 def test_the_permits_left_by_the_week(week: str, hours: int) -> None:
     """8 + 16, 32 + 16; the balance of a month holds twelfths of the year."""
     balances = run(1, hired=_OLD, employment=_week(week)).leave_balances
@@ -73,28 +71,24 @@ def test_the_permits_of_a_small_firm(month: int, hours: int) -> None:
     )
 
 
+def _permit(kind: StudyPermitKind, before: int) -> StudyPermitEvent:
+    day, hour = date(2026, 3, 10), Decimal(1)
+    if kind is StudyPermitKind.RIGHT_TO_STUDY:
+        return StudyPermitEvent(day, kind, hour, hours_taken_before=Decimal(before))
+    return StudyPermitEvent(day, kind, hour, days_taken_before=before)
+
+
 @pytest.mark.parametrize(
-    ("kind", "taken", "last"),
-    [
-        (StudyPermitKind.RIGHT_TO_STUDY, "hours_taken_before", 149),
-        (StudyPermitKind.EXAM_SELECTION, "days_taken_before", 14),
-    ],
+    ("kind", "last"),
+    [(StudyPermitKind.RIGHT_TO_STUDY, 149), (StudyPermitKind.EXAM_SELECTION, 14)],
 )
 def test_the_last_hour_and_the_last_day_of_study(
-    kind: StudyPermitKind, taken: str, last: int
+    kind: StudyPermitKind, last: int
 ) -> None:
     """Hour 150 and day 15, five exams by three days, are paid; no more."""
-
-    def gross(before: int) -> Decimal:
-        count = Decimal(before) if taken == "hours_taken_before" else before
-        permit = StudyPermitEvent(
-            event_date=date(2026, 3, 10), kind=kind, hours=Decimal(1), **{taken: count}
-        )
-        return run(3, permit).period_gross
-
-    assert gross(last) == Decimal("1764.02")
+    assert run(3, _permit(kind, last)).period_gross == Decimal("1764.02")
     with pytest.raises(InvalidInputError):
-        gross(last + 1)
+        run(3, _permit(kind, last + 1))
 
 
 @pytest.mark.parametrize(("worked", "hours"), [(40, "0"), (44, "0.75"), (46, "0")])

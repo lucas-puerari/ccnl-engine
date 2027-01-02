@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -80,7 +81,7 @@ def test_the_quadro_takes_the_quadri_cover_not_coopersalute() -> None:
 @pytest.mark.parametrize("contract", ["full-time", "part-time", "apprentice"])
 def test_coopersalute_is_the_same_for_every_contract(contract: str) -> None:
     """Art. 16 cc. 2-4: 14.00 for who is hired for good and the apprentices."""
-    worker = {
+    worker: dict[str, dict[str, Any]] = {
         "full-time": {},
         "part-time": {
             "weekly_hours": WeeklyHours(Decimal(24)),

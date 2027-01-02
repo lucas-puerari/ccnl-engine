@@ -7,45 +7,47 @@
       "institute": "absence_deduction",
       "variant": "unjustified_absence",
       "source": {
-        "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
-        "section": "Artt. 187 and 207"
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 207 c. 2, p. 107"
       },
       "discriminant": "unjustified_absence",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.absence_rules",
       "calculation": "absence_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Derived rule cannot auto-post a full day at 1/26 of actual monthly pay. March 2026 level 4: EUR 67.85."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_distribution_service_gaps_text.py::test_a_day_of_unjustified_absence"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "base_salary_2019_table",
       "institute": "base_salary",
       "variant": "year_2019_table",
       "source": {
-        "document_id": "cnel-h016-100291",
-        "section": "Art. 185 (rinnovo 2019)"
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 185, p. 70"
       },
       "discriminant": "year_2019_table",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for base_salary_2019_table (including dates/eligibility and the quoted amounts)."
+      "remediation": "Table of 2019 (CNEL 100291, p. 3), in force before the data starts on 1 May 2025. Text: 'verranno erogati i seguenti aumenti salariali'."
     },
     {
       "id": "base_salary_april_2023_advance",
       "institute": "base_salary",
       "variant": "april_2023_advance",
       "source": {
-        "document_id": "cnel-h016-161824",
-        "section": "Art. 185 (protocollo 2022)"
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 185, p. 70"
       },
       "discriminant": "april_2023_advance",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for base_salary_april_2023_advance (including dates/eligibility and the quoted amounts)."
+      "remediation": "30 euro from 1/4/2023 (CNEL 161824, p. 4), before the data starts; already inside every later amount. Text: 'verranno erogati i seguenti aumenti salariali'."
     },
     {
       "id": "base_salary_classification_2024",
@@ -53,14 +55,24 @@
       "variant": "classification_2024",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 43(2)"
+        "section": "Art. 43 c. 2, p. 22"
       },
       "discriminant": "classification_2024",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for base_salary_classification_2024 (including dates/eligibility and the quoted amounts)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[1-1992.03]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[2-1734.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[3-1433.93]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[3S-1545.54]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[4-1236.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[4S-1330.89]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[5-1116.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[6-858.62]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[Q-2189.52]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "base_salary_levels_2024_tranches",
@@ -68,14 +80,80 @@
       "variant": "levels_2024_tranches",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 185"
+        "section": "Art. 185, p. 70"
       },
       "discriminant": "levels_2024_tranches",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare all nine salary levels at four dates against 2019 base plus 2024 increments and collect tests. Add an exact ANCC clause-specific collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[1-1992.03]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[2-1734.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[3-1433.93]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[3S-1545.54]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[4-1236.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[4S-1330.89]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[5-1116.20]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[6-858.62]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[Q-2189.52]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_steps_of_the_level_4_table[2026-1-1236.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_steps_of_the_level_4_table[2026-10-1236.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_steps_of_the_level_4_table[2026-11-1271.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_steps_of_the_level_4_table[2027-2-1271.43]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_steps_of_the_level_4_table[2027-3-1311.43]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "base_salary_renewal_substitute_tax",
+      "institute": "base_salary",
+      "variant": "renewal_substitute_tax",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 185, p. 70"
+      },
+      "discriminant": "renewal_substitute_tax",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.renewals",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_increase_of_the_renewal_is_taxed_at_5_per_cent"
+      ],
+      "remediation": "The tax is of the law (L. 199/2025 art. 1 c. 7), on the increases of this renewal. Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "cash_allowance_cashiers",
+      "institute": "cash_allowance",
+      "variant": "cashiers",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 188, p. 102"
+      },
+      "discriminant": "cashiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].fixed_allowances",
+      "calculation": "cash_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_cash_allowance"
+      ],
+      "remediation": "The employer states the role cassiere. Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "commission_guarantee",
+      "institute": "commission",
+      "variant": "guarantee",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Allegato 9, p. 156"
+      },
+      "discriminant": "guarantee",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.commission_guarantee",
+      "calculation": "commission",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_minimum_of_a_seller_on_commission"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "contract_vacancy_absorption_after_2027",
@@ -83,14 +161,14 @@
       "variant": "absorption_after_2027",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 9(A)"
+        "section": "Art. 9 A, p. 4"
       },
       "discriminant": "absorption_after_2027",
       "rule": "",
       "calculation": "contract_vacancy",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test absorption only against minimum increases agreed by the next CCNL after 31 March 2027; a 2027 post-expiry payment could occur."
+      "remediation": "Starts in the seventh month after 31 March 2027, so not before 1 October 2027, and hangs on an ISTAT forecast not yet published. Open again if there is no renewal. Text: 'potrà essere assorbito, fino a concorrenza, esclusivamente da somme concesse in acconto'."
     },
     {
       "id": "contract_vacancy_fourteen_months_30_ipca",
@@ -98,14 +176,32 @@
       "variant": "fourteen_months_30_ipca",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 9(A)"
+        "section": "Art. 9 A c. 5, p. 3"
       },
       "discriminant": "fourteen_months_30_ipca",
       "rule": "ccnl/distribuzione-cooperativa-ancc:contract_vacancy",
       "calculation": "contract_vacancy",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement contract_vacancy/fourteen_months_30_ipca with cohort and effective-date conditions; collect a specific pytest test."
+      "remediation": "Starts in the seventh month after 31 March 2027, so not before 1 October 2027, and hangs on an ISTAT forecast not yet published. Open again if there is no renewal. Text: 'sarà pari al 30% dell'IPCA al netto degli energetici importati'."
+    },
+    {
+      "id": "disciplinary_fine_four_hours",
+      "institute": "disciplinary_fine",
+      "variant": "four_hours",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 208 c. 1, p. 107"
+      },
+      "discriminant": "four_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_distribuzione_coop_fine_and_dues_text.py::test_the_fine_stops_at_four_hours[40-40]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_distribuzione_coop_fine_and_dues_text.py::test_the_fine_stops_at_four_hours[60-42.76]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "health_fund_apprentices",
@@ -113,14 +209,16 @@
       "variant": "apprentices",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 16"
+        "section": "Art. 16 c. 3, p. 5"
       },
       "discriminant": "apprentices",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute].apprentices_permanent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact ANCC pytest test of the bundle value and signed conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_coopersalute_is_the_same_for_every_contract[apprentice]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "health_fund_eligible",
@@ -128,14 +226,18 @@
       "variant": "eligible",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 16(2)"
+        "section": "Art. 16 c. 2, p. 5"
       },
       "discriminant": "eligible",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value/level exists; add an exact ANCC pytest test of health_fund/eligible and verify the signed conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_coopersalute_is_the_same_for_every_contract[apprentice]",
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_coopersalute_is_the_same_for_every_contract[full-time]",
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_coopersalute_is_the_same_for_every_contract[part-time]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "health_fund_enrolment_30",
@@ -143,14 +245,16 @@
       "variant": "enrolment_30",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 16(6)"
+        "section": "Art. 16 c. 6, p. 5"
       },
       "discriminant": "enrolment_30",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:health_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute].enrolment_fee",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/enrolment_30 per signed 2024 amendment and collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_the_first_enrolment_costs_30_euro_more"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "health_fund_full_time",
@@ -158,14 +262,16 @@
       "variant": "full_time",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 16(2)"
+        "section": "Art. 16 c. 4, p. 5"
       },
       "discriminant": "full_time",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value/level exists; add an exact ANCC pytest test of health_fund/full_time and verify the signed conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_coopersalute_is_the_same_for_every_contract[full-time]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "health_fund_mandatory_enrollment",
@@ -173,14 +279,16 @@
       "variant": "mandatory_enrollment",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 16(2)"
+        "section": "Art. 16 c. 2, p. 5"
       },
       "discriminant": "mandatory_enrollment",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[coopersalute]",
       "calculation": "health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value/level exists; add an exact ANCC pytest test of health_fund/mandatory_enrollment and verify the signed conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_coopersalute_for_a_level_4_worker"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "health_fund_mandatory_non_quadri",
@@ -217,19 +325,36 @@
       "remediation": "2026 level IV employer €14 and €1.40 solidarity asserted by collected ANCC test; add separate part-time/apprentice coverage tests."
     },
     {
+      "id": "health_fund_service_contribution",
+      "institute": "health_fund",
+      "variant": "service_contribution",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Allegato 10 art. 1, p. 156"
+      },
+      "discriminant": "service_contribution",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.health_funds[contributo_servizio]",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_the_service_contribution_the_employer_names"
+      ],
+      "remediation": "Taken only when the employer names it (EmployerProfile.contractual_funds); cash allowance, superminimo and steps are left out of the base. Recheck the linked tests against the clause when the text changes."
+    },
+    {
       "id": "legal_costs_directive_staff",
       "institute": "legal_costs",
       "variant": "directive_staff",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 48"
+        "section": "Art. 48, p. 35"
       },
       "discriminant": "directive_staff",
       "rule": "",
       "calculation": "legal_costs",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement signed legal_costs/directive_staff with conditions and an exact ANCC pytest test."
+      "remediation": "Refund of real costs, no amount set. Text: 'è riconosciuta l'assistenza legale e la copertura di eventuali spese connesse'."
     },
     {
       "id": "maternity_employer_top_up_100_net",
@@ -237,14 +362,16 @@
       "variant": "employer_top_up_100_net",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 169(9)"
+        "section": "Art. 169 c. 9, p. 64"
       },
       "discriminant": "employer_top_up_100_net",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model the signed maternity/employer_top_up_100_net clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_an_indemnity_above_the_net_pay_gets_no_top_up"
+      ],
+      "remediation": "At the levels of 2026 the INPS indemnity of a whole month is above the net pay: nothing is added. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "maternity_holiday_top_up",
@@ -252,14 +379,16 @@
       "variant": "holiday_top_up",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 173"
+        "section": "Art. 173 c. 4, p. 68"
       },
       "discriminant": "holiday_top_up",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.maternity.holiday",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model the signed maternity/holiday_top_up clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_a_holiday_in_maternity_reaches_the_daily_pay"
+      ],
+      "remediation": "DECLARED READING: the patron saint and the holidays on a Sunday are included. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "maternity_inps_80_percent",
@@ -267,14 +396,14 @@
       "variant": "inps_80_percent",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 169(8)"
+        "section": "Art. 169 c. 8, p. 63"
       },
       "discriminant": "inps_80_percent",
       "rule": "",
       "calculation": "maternity",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement signed maternity/inps_80_percent with conditions and an exact ANCC pytest test."
+      "remediation": "Repeats the law; the engine pays it. Text: 'indennità pari rispettivamente all’80 % della retribuzione, posta a carico dell'INPS'."
     },
     {
       "id": "maternity_postpartum_five_months",
@@ -282,14 +411,14 @@
       "variant": "postpartum_five_months",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 169"
+        "section": "Art. 169 c. 3, p. 62"
       },
       "discriminant": "postpartum_five_months",
       "rule": "",
       "calculation": "maternity",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed maternity/postpartum_five_months specific calculation and eligibility; add an exact ANCC pytest test."
+      "remediation": "Repeats art. 16 c. 1.1 D.Lgs. 151/2001. Text: 'astenersi dal lavoro esclusivamente dopo l'evento del parto, entro cinque mesi successivi allo stesso'."
     },
     {
       "id": "maternity_seniority_accrual",
@@ -297,14 +426,16 @@
       "variant": "seniority_accrual",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 169"
+        "section": "Art. 169 c. 7, p. 63"
       },
       "discriminant": "seniority_accrual",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model the signed maternity/seniority_accrual clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_fourteenth_stays_whole_after_a_leave[maternity]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "nursing_breaks_inps_100_percent",
@@ -312,14 +443,14 @@
       "variant": "inps_100_percent",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 171"
+        "section": "Art. 171 c. 4, p. 66"
       },
       "discriminant": "inps_100_percent",
       "rule": "",
       "calculation": "nursing_breaks",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed nursing_breaks/inps_100_percent specific calculation and eligibility; add an exact ANCC pytest test."
+      "remediation": "Repeats arts. 39-43 D.Lgs. 151/2001; the engine pays it. Text: 'Per detti riposi è dovuta dall'INPS un'indennità pari all'intero'."
     },
     {
       "id": "one_off_non_participants_january_2026",
@@ -327,14 +458,60 @@
       "variant": "non_participants_january_2026",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Addendum 29 marzo 2024"
+        "section": "Addendum 29 marzo 2024, p. 73"
       },
       "discriminant": "non_participants_january_2026",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:one_off",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.una_tantum",
       "calculation": "one_off",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one_off/non_participants_january_2026 per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_follows_the_part_time_and_the_statement",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_of_january_2026[1-273.89]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_of_january_2026[2-238.47]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_of_january_2026[3-197.15]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_of_january_2026[3S-212.50]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_of_january_2026[4-170.00]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_of_january_2026[4S-182.99]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_of_january_2026[5-153.47]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_of_january_2026[6-118.06]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_addendum_of_january_2026[Q-301.04]"
+      ],
+      "remediation": "Due only from a firm that did not pay the 30 euro a month from November 2023: the employer states the role una_tantum_addendum_2024. DECLARED READING: whole to who is in service, by proportion to a part time. Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "overtime_directive_staff",
+      "institute": "overtime",
+      "variant": "directive_staff",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 123 c. 1, p. 79"
+      },
+      "discriminant": "directive_staff",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_directive_staff_is_not_paid_overtime[roles0-0.00]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_directive_staff_is_not_paid_overtime[roles1-92.14]"
+      ],
+      "remediation": "The employer states the role preposto_direzione. DECLARED READING: levels Q, 1 and 2. Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "overtime_individual_elements",
+      "institute": "overtime",
+      "variant": "individual_elements",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 126 c. 1, p. 80"
+      },
+      "discriminant": "individual_elements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.individual_elements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_a_superminimo_enters_the_hour_and_not_the_premium"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "paid_leave_apprentice_exams",
@@ -342,14 +519,14 @@
       "variant": "apprentice_exams",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 68"
+        "section": "Art. 68, p. 38"
       },
       "discriminant": "apprentice_exams",
       "rule": "",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement signed paid_leave/apprentice_exams with conditions and an exact ANCC pytest test."
+      "remediation": "Paid hours: the month is paid whole without an event. Text: 'accordare all’apprendista i permessi retribuiti necessari per gli esami'."
     },
     {
       "id": "paid_leave_child_sickness",
@@ -357,14 +534,14 @@
       "variant": "child_sickness",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 171"
+        "section": "Art. 171 c. 7, p. 66"
       },
       "discriminant": "child_sickness",
       "rule": "",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement signed paid_leave/child_sickness with the clause-specific condition and an exact ANCC pytest test."
+      "remediation": "Repeats art. 47 D.Lgs. 151/2001, no pay. Text: 'hanno diritto ad assentarsi dal lavoro per periodi corrispondenti alle malattie di ciascun figlio'."
     },
     {
       "id": "paid_leave_father_additional_ten_days",
@@ -372,29 +549,65 @@
       "variant": "father_additional_ten_days",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 172"
+        "section": "Art. 172, p. 67"
       },
       "discriminant": "father_additional_ten_days",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.paternity",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_ten_days_at_the_whole_pay[father]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "paid_leave_flexible_weeks",
+      "institute": "paid_leave",
+      "variant": "flexible_weeks",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 118 c. 2, p. 77"
+      },
+      "discriminant": "flexible_weeks",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.leave_rules.flexibility",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_distribuzione_coop_permits_text.py::test_a_flexible_week_gives_45_minutes[40-0]",
+        "tests/knowledge/italian_payroll_engine/leave/test_distribuzione_coop_permits_text.py::test_a_flexible_week_gives_45_minutes[44-0.75]",
+        "tests/knowledge/italian_payroll_engine/leave/test_distribuzione_coop_permits_text.py::test_a_flexible_week_gives_45_minutes[46-0]"
+      ],
+      "remediation": "The normal week is read at 40 hours: a worker of 38 hours on a programme of 39 or 40 gets nothing. Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "paid_leave_personal_events",
+      "institute": "paid_leave",
+      "variant": "personal_events",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Arts. 138-140, 144 (p. 83-86), p. 84"
+      },
+      "discriminant": "personal_events",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/father_additional_ten_days per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+      "remediation": "Bereavement 3 + 2 days, one day at birth, elections, equality adviser, marriage 15 days. Paid hours or days: the monthly pay stays whole without an event. Text: 'verrà riconosciuto un giorno di permesso retribuito'."
     },
     {
       "id": "paid_leave_safety_rep_12_30",
       "institute": "paid_leave",
       "variant": "safety_rep_12_30",
       "source": {
-        "document_id": "cnel-h016-183889",
-        "section": "Art. 17"
+        "document_id": "cnel-h016-92765",
+        "section": "Sicurezza sul lavoro, p. 89"
       },
       "discriminant": "safety_rep_12_30",
       "rule": "",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed paid_leave/safety_rep_12_30 specific calculation and eligibility; add an exact ANCC pytest test."
+      "remediation": "Neither text gives 12 or 30 hours to a safety representative: the 2011 text sends to arts. 47-50 D.Lgs. 81/2008. Paid hours stay in the monthly pay without an event. Text: 'L’istituzione e le attribuzioni del Rappresentante per la sicurezza sono regolate ai sensi degli artt.'."
     },
     {
       "id": "paid_leave_small_coops_60",
@@ -402,14 +615,16 @@
       "variant": "small_coops_60",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 147"
+        "section": "Art. 147 c. 1, p. 60"
       },
       "discriminant": "small_coops_60",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has small-unit 60-hour baseline; add exact ANCC Art. 147 test of the 60-hour baseline distinct from the 2025 and 2026 6-hour tranches."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_distribuzione_coop_permits_text.py::test_the_permits_of_a_small_firm[3-66]"
+      ],
+      "remediation": "The 60 hours are inside the 66 of the test: the data starts after April 2025. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "paid_leave_small_coops_72",
@@ -417,14 +632,35 @@
       "variant": "small_coops_72",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 147(1)"
+        "section": "Art. 147 c. 1, p. 60"
       },
       "discriminant": "small_coops_72",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/small_coops_72 per signed 2024 amendment and collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_distribuzione_coop_permits_text.py::test_the_permits_of_a_small_firm[3-66]",
+        "tests/knowledge/italian_payroll_engine/leave/test_distribuzione_coop_permits_text.py::test_the_permits_of_a_small_firm[4-72]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "paid_leave_study_hours",
+      "institute": "paid_leave",
+      "variant": "study_hours",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 142 c. 2, p. 85"
+      },
+      "discriminant": "study_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.study_permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_distribuzione_coop_permits_text.py::test_the_last_hour_and_the_last_day_of_study[exam_selection-14]",
+        "tests/knowledge/italian_payroll_engine/leave/test_distribuzione_coop_permits_text.py::test_the_last_hour_and_the_last_day_of_study[right_to_study-149]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "paid_leave_unpaid_absence",
@@ -449,14 +685,14 @@
       "variant": "violence_90_inps",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Congedo vittime di violenza"
+        "section": "Congedo per donne vittime di violenza cc. 1, 4, p. 21"
       },
       "discriminant": "violence_90_inps",
       "rule": "ccnl/distribuzione-cooperativa-ancc:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/violence_90_inps per signed 2024 amendment and collect test."
+      "remediation": "Repeats art. 24 D.Lgs. 80/2015; the engine pays it. Text: 'un'indennità corrispondente all'ultima retribuzione e il periodo medesimo è coperto da contribuzione figurativa'."
     },
     {
       "id": "paid_leave_violence_extension_90_employer",
@@ -464,14 +700,33 @@
       "variant": "violence_extension_90_employer",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Congedo vittime di violenza"
+        "section": "Congedo per donne vittime di violenza c. 6, p. 21"
       },
       "discriminant": "violence_extension_90_employer",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.gender_violence",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test the signed paid_leave/violence_extension_90_employer calculation and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_ten_days_at_the_whole_pay[violence]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "paid_leave_week_of_38_and_a_half_hours",
+      "institute": "paid_leave",
+      "variant": "week_of_38_and_a_half_hours",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Allegato 13, point III, p. 157"
+      },
+      "discriminant": "week_of_38_and_a_half_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.leave_rules.permits",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_distribuzione_coop_permits_text.py::test_the_permits_left_by_the_week[38.5-48]"
+      ],
+      "remediation": "DECLARED READING: the 16 hours of the firms with over 15 staff are given to every firm. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "parental_leave_current_inps",
@@ -479,14 +734,14 @@
       "variant": "current_inps",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 170"
+        "section": "Art. 170 c. 6, p. 65"
       },
       "discriminant": "current_inps",
       "rule": "",
       "calculation": "parental_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test the signed parental_leave/current_inps calculation and eligibility."
+      "remediation": "Sends to the law; the engine has it. Text: 'è dovuta un'indennità così come prevista dall'art. 34'."
     },
     {
       "id": "parental_leave_father_extra_month",
@@ -494,14 +749,14 @@
       "variant": "father_extra_month",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Permessi per paternità"
+        "section": "Permessi per paternità c. 1, p. 68"
       },
       "discriminant": "father_extra_month",
       "rule": "ccnl/distribuzione-cooperativa-ancc:parental_leave",
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement parental_leave/father_extra_month per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+      "remediation": "Needs engine code and one fact (which parent): 30 days beyond the ones INPS pays, by the employer at 30% of the INPS daily base: 617.41 at level 4; the mother's rule gives 529.21, 88.20 short."
     },
     {
       "id": "parental_leave_full_accrual_2024",
@@ -509,14 +764,16 @@
       "variant": "full_accrual_2024",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 170(6)"
+        "section": "Art. 170 c. 6, p. 65"
       },
       "discriminant": "full_accrual_2024",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.parental",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental_leave/full_accrual_2024 per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_fourteenth_stays_whole_after_a_leave[parental]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "parental_leave_inps_30_percent",
@@ -524,14 +781,14 @@
       "variant": "inps_30_percent",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 170"
+        "section": "Art. 170 c. 7, p. 65"
       },
       "discriminant": "inps_30_percent",
       "rule": "",
       "calculation": "parental_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed parental_leave/inps_30_percent specific calculation and eligibility; add an exact ANCC pytest test."
+      "remediation": "Sends to the law; the engine has it. Text: 'è dovuta un'indennità ai sensi del comma 4, punto 2 lettera b) dell'art. 3 della legge 8 marzo 2000 n. 53'."
     },
     {
       "id": "parental_leave_mother_extra_month_30",
@@ -539,14 +796,17 @@
       "variant": "mother_extra_month_30",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Il primo anno con il tuo bambino"
+        "section": "Il primo anno con il tuo bambino, p. 67"
       },
       "discriminant": "mother_extra_month_30",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.parental",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental_leave/mother_extra_month_30 per signed 2024 amendment, dates, eligibility and exact amounts; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_extra_month_of_the_mother[paid-by-inps]",
+        "tests/knowledge/italian_payroll_engine/absence/test_distribuzione_coop_family_leave_text.py::test_the_extra_month_of_the_mother[the-extra-month]"
+      ],
+      "remediation": "DECLARED READING: the first 30 days INPS no longer pays. The caller checks that the leave was taken without a break, and that it is the mother's: the father has another rule (parental_leave_father_extra_month). Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "parental_leave_twelve_years",
@@ -554,14 +814,14 @@
       "variant": "twelve_years",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 170"
+        "section": "Art. 170 c. 1, p. 64"
       },
       "discriminant": "twelve_years",
       "rule": "",
       "calculation": "parental_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test the signed parental_leave/twelve_years calculation and eligibility."
+      "remediation": "Sends to the law; the engine has it. Text: 'nei primi dodici anni di vita del bambino, ciascun genitore ha diritto ad astenersi dal lavoro'."
     },
     {
       "id": "part_time_apprentice_min_60_percent",
@@ -569,14 +829,14 @@
       "variant": "apprentice_min_60_percent",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 74"
+        "section": "Art. 74 c. 1, p. 42"
       },
       "discriminant": "apprentice_min_60_percent",
       "rule": "",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model the signed part_time/apprentice_min_60_percent clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+      "remediation": "A limit on the contract, no amount. Text: 'lo svolgimento di una prestazione di durata non inferiore al 60% della prestazione prevista per il tempo pieno'."
     },
     {
       "id": "part_time_elastic_36_5_percent",
@@ -584,14 +844,16 @@
       "variant": "elastic_36_5_percent",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 109(5)"
+        "section": "Art. 109 c. 5, p. 56"
       },
       "discriminant": "elastic_36_5_percent",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate 36.50% premium on additional elastic hours up to 30% of contracted hours in the absence of a local agreement; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_ten_hours_of_a_part_time_of_24_on_40[elastica_aumento-143.33]"
+      ],
+      "remediation": "The cap of 30% of the agreed hours is the caller's to check. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "part_time_flexible_1_5_percent",
@@ -599,14 +861,16 @@
       "variant": "flexible_1_5_percent",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 109(4)"
+        "section": "Art. 109 c. 4, p. 55"
       },
       "discriminant": "flexible_1_5_percent",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate 1.5% premium on rescheduled normal part-time hours unless the annual allowance is agreed; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_ten_hours_of_a_part_time_of_24_on_40[elastica_collocazione-1.58]"
+      ],
+      "remediation": "It holds where no company agreement sets another rule (c. 3). Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "part_time_flexible_annual_155",
@@ -614,14 +878,16 @@
       "variant": "flexible_annual_155",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 109(4)"
+        "section": "Art. 109 c. 4, p. 55"
       },
       "discriminant": "flexible_annual_155",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.elastic_allowance",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/flexible_annual_155 per signed 2024 amendment and collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_the_yearly_allowance_takes_the_place_of_the_premium"
+      ],
+      "remediation": "The caller states the yearly amount agreed (elastic_clause_allowance), at least 155. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "part_time_prorated_pay",
@@ -629,14 +895,18 @@
       "variant": "prorated_pay",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 106(3)"
+        "section": "Art. 106 c. 3, p. 52"
       },
       "discriminant": "prorated_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.hourly_divisor_weekly_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "General hourly proration reads the ANCC full-time divisor, but does not establish every Art. 106 pay element; add an exact ANCC part-time pay test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_ten_hours_of_a_part_time_of_24_on_40[elastica_aumento-143.33]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_ten_hours_of_a_part_time_of_24_on_40[elastica_collocazione-1.58]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_ten_hours_of_a_part_time_of_24_on_40[supplementare-141.75]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "part_time_supplemental_35_percent",
@@ -644,14 +914,16 @@
       "variant": "supplemental_35_percent",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 108(3)"
+        "section": "Art. 108 c. 3, p. 54"
       },
       "discriminant": "supplemental_35_percent",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate a 35% all-inclusive premium on supplemental hours up to full-time weekly hours; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_ten_hours_of_a_part_time_of_24_on_40[supplementare-141.75]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "promotion_pay_ad_personam",
@@ -659,14 +931,16 @@
       "variant": "ad_personam",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 45"
+        "section": "Art. 47, p. 35"
       },
       "discriminant": "ad_personam",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[*].base_salary",
       "calculation": "promotion_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test the signed promotion_pay/ad_personam calculation and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_a_promotion_keeps_the_excess"
+      ],
+      "remediation": "The employer states the excess as an individual element. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "promotion_pay_higher_duties",
@@ -674,14 +948,84 @@
       "variant": "higher_duties",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 45"
+        "section": "Art. 45, p. 35"
       },
       "discriminant": "higher_duties",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.higher_duties",
       "calculation": "promotion_pay",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_higher_duties_pay_the_difference_between_the_levels"
+      ],
+      "remediation": "The worker's own steps stay on top of the difference, the reading more favourable to him. Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "relocation_rent_difference",
+      "institute": "relocation",
+      "variant": "rent_difference",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Arts. 153 c. 2, 57, p. 88"
+      },
+      "discriminant": "rent_difference",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules",
+      "calculation": "relocation",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test the signed promotion_pay/higher_duties calculation and eligibility."
+      "remediation": "Refund of a real cost for 9 months (12 for quadri): the caller states the amount. Text: 'il rimborso dell’eventuale differenza del canone effettivo di locazione'."
+    },
+    {
+      "id": "seniority_after_promotion",
+      "institute": "seniority",
+      "variant": "after_promotion",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 182 c. 4, p. 98"
+      },
+      "discriminant": "after_promotion",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.seniority_increments.on_promotion",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_steps_keep_their_amount_until_the_next_one"
+      ],
+      "remediation": "DECLARED READING: the clause speaks of the new step, not of the promotion; the same sentence of Commercio is read the same way. Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "severance_excluded_pay",
+      "institute": "severance",
+      "variant": "excluded_pay",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 202 c. 3, p. 106"
+      },
+      "discriminant": "excluded_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.supplement_tfr",
+      "calculation": "severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_the_overtime_is_out_of_the_tfr[0-121.85]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_the_overtime_is_out_of_the_tfr[10-121.21]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "sickness_net_ceiling",
+      "institute": "sickness",
+      "variant": "net_ceiling",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Declaration after art. 167, p. 93"
+      },
+      "discriminant": "net_ceiling",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_a_whole_month_of_illness_keeps_the_net_of_a_worked_one",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_the_top_up_counts_the_indemnity_without_contributions"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "sickness_oncological_extra_month",
@@ -689,14 +1033,85 @@
       "variant": "oncological_extra_month",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 162(3)"
+        "section": "Art. 162 c. 3, p. 61"
       },
       "discriminant": "oncological_extra_month",
-      "rule": "ccnl/distribuzione-cooperativa-ancc:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.sickness_rules.serious_day_bands",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_180_days_in_365_across_the_new_year[oncology-181]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_180_days_in_365_across_the_new_year[oncology-210]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_180_days_in_365_across_the_new_year[oncology-211]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_the_extra_month_of_an_oncological_worker_is_one_month_of_pay"
+      ],
+      "remediation": "The caller states the illness and the invalidity of at least 50% (SicknessEpisode.serious_illness). Read as one more paid month. Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "sickness_refused_or_reduced_indemnity",
+      "institute": "sickness",
+      "variant": "refused_or_reduced_indemnity",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 164 cc. 4-5, p. 92"
+      },
+      "discriminant": "refused_or_reduced_indemnity",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_inps_refuses_the_days",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_the_part_inps_cuts_in_hospital_is_not_made_up"
+      ],
+      "remediation": "The caller states the refusal (SicknessEpisode.inps_recognized). Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "sickness_rolling_year",
+      "institute": "sickness",
+      "variant": "rolling_year",
+      "source": {
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 162 c. 1 III, p. 61"
+      },
+      "discriminant": "rolling_year",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_180_days_in_365_across_the_new_year[day-180]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_distribuzione_coop_sickness_text.py::test_180_days_in_365_across_the_new_year[day-181]"
+      ],
+      "remediation": "DECLARED READING: 'anno solare' is the 365 days before each day (Cass. 5288/2023); art. 164 c. 7 says 'anno di calendario' for the calendar year. Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "sickness_tuberculosis_after_180_days",
+      "institute": "sickness",
+      "variant": "tuberculosis_after_180_days",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 164 c. 6, p. 92"
+      },
+      "discriminant": "tuberculosis_after_180_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay an additional employer-funded month after comporto to workers with oncological illness and at least 50% disability; collect a specific test."
+      "remediation": "Needs engine code and one fact (tuberculosis): 15.49 a month from day 181 while the job is kept, up to 18 months."
+    },
+    {
+      "id": "sunday_holiday_hours_individual_elements",
+      "institute": "sunday_holiday",
+      "variant": "hours_individual_elements",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 132 c. 1, p. 82"
+      },
+      "discriminant": "hours_individual_elements",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.individual_elements",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Needs engine code: the hours worked on a holiday at the hour with the individual elements, the 35% without them. 8 hours with a superminimo of 300: 85.53 paid, 100.07 due, 14.54 short."
     },
     {
       "id": "supplementary_pension_apprentice",
@@ -704,14 +1119,49 @@
       "variant": "apprentice",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 78"
+        "section": "Art. 77, p. 44"
       },
       "discriminant": "apprentice",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.employer_funds[PREVICOOPER].rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_previcooper_in_the_month_of_the_enrolment[apprentice-11.20-33.25]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "supplementary_pension_enrolment_fee",
+      "institute": "supplementary_pension",
+      "variant": "enrolment_fee",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 15 c. 3, p. 27"
+      },
+      "discriminant": "enrolment_fee",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.employer_funds",
+      "calculation": "supplementary_pension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_previcooper_in_the_month_of_the_enrolment[apprentice-11.20-33.25]",
+        "tests/knowledge/italian_payroll_engine/fund/health/test_services_ancc.py::test_previcooper_in_the_month_of_the_enrolment[permanent-13.32-39.22]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "suspension_by_the_firm",
+      "institute": "suspension",
+      "variant": "by_the_firm",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 179 c. 1, p. 97"
+      },
+      "discriminant": "by_the_firm",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules",
+      "calculation": "suspension",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Bundle has PREVICOOPER 1.55% on TFR base; add an exact ANCC apprentice pension-contribution test including the 0.05% component."
+      "remediation": "Paid hours or days: the monthly pay stays whole without an event. Text: 'questi ha diritto alla retribuzione di fatto di cui all’art. 184 per tutto il periodo della sospensione'."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -719,14 +1169,31 @@
       "variant": "apprentice_end",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 70"
+        "section": "Art. 71, p. 39"
       },
       "discriminant": "apprentice_end",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.notice.apprentice_end_days",
       "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_distribuzione_coop_training_end_text.py::test_thirty_days_at_the_end_of_an_apprenticeship"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
+    },
+    {
+      "id": "thirteenth_month_november_pay",
+      "institute": "thirteenth_month",
+      "variant": "november_pay",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 190 c. 1, p. 102"
+      },
+      "discriminant": "november_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement and test the signed termination_notice/apprentice_end calculation and eligibility."
+      "remediation": "Needs engine code: the 13th on the pay of November. A step paid from 1 December 2026 gives 1,818.95 at level 4, due 1,799.02: 19.93 once, about 207 for a change from level 4 to 3 on that day."
     },
     {
       "id": "thirteenth_month_unpaid_periods",
@@ -750,15 +1217,15 @@
       "institute": "union_assembly_paid",
       "variant": "rsu_three_of_ten",
       "source": {
-        "document_id": "cnel-h016-183889",
-        "section": "Art. 26"
+        "document_id": "cnel-h016-92765",
+        "section": "RSU agreement annexed to the 2011 text, p. 122"
       },
       "discriminant": "rsu_three_of_ten",
       "rule": "",
       "calculation": "union_assembly_paid",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model the signed union_assembly_paid/rsu_three_of_ten clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+      "remediation": "Paid hours or days: the monthly pay stays whole without an event. Text: 'per 3 delle 10 ore annue retribuite, spettanti a ciascun lavoratore'."
     },
     {
       "id": "union_assembly_paid_twelve_hours_remote",
@@ -766,14 +1233,14 @@
       "variant": "twelve_hours_remote",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 26(4)"
+        "section": "Art. 26 c. 4, p. 13"
       },
       "discriminant": "twelve_hours_remote",
       "rule": "ccnl/distribuzione-cooperativa-ancc:union_assembly_paid",
       "calculation": "union_assembly_paid",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_assembly_paid/twelve_hours_remote per signed 2024 amendment and collect test."
+      "remediation": "Paid hours or days: the monthly pay stays whole without an event. Text: 'entro un limite massimo di dodici ore annue, per le quali verrà corrisposta la normale retribuzione di fatto'."
     },
     {
       "id": "union_dues_delegated",
@@ -781,14 +1248,16 @@
       "variant": "delegated",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 18"
+        "section": "Art. 18 c. 1, p. 9"
       },
       "discriminant": "delegated",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement the signed union_dues/delegated specific calculation and eligibility; add an exact ANCC pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_distribuzione_coop_fine_and_dues_text.py::test_the_dues_of_the_delegation_are_withheld"
+      ],
+      "remediation": "The amount is the one of the delegation; twelve payments a year, our reading. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "union_leave_detachment_paid_200_staff",
@@ -796,14 +1265,14 @@
       "variant": "paid_200_staff",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 30"
+        "section": "Art. 28 c. 1, p. 13"
       },
       "discriminant": "paid_200_staff",
       "rule": "",
       "calculation": "union_leave_detachment",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test the signed union_leave_detachment/paid_200_staff calculation and eligibility."
+      "remediation": "Only by company agreement. Text: 'esonero retribuito per distacco sindacale nelle cooperative con almeno 200 dipendenti'."
     },
     {
       "id": "union_leave_representatives_eighty_hours",
@@ -811,14 +1280,14 @@
       "variant": "eighty_hours",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 17"
+        "section": "Art. 17 c. 3, p. 9"
       },
       "discriminant": "eighty_hours",
       "rule": "",
       "calculation": "union_leave_representatives",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test the signed union_leave_representatives/eighty_hours calculation and eligibility."
+      "remediation": "Paid hours or days: the monthly pay stays whole without an event. Text: 'nella misura massima di ottanta ore annue'."
     },
     {
       "id": "union_leave_rsu_15_hours_monthly_over_200",
@@ -826,14 +1295,14 @@
       "variant": "monthly_15_hours_over_200",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 22(2)"
+        "section": "Art. 22 c. 2, p. 11"
       },
       "discriminant": "monthly_15_hours_over_200",
       "rule": "ccnl/distribuzione-cooperativa-ancc:union_leave_rsu",
       "calculation": "union_leave_rsu",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_leave_rsu/15_hours_monthly_over_200 per signed 2024 amendment and collect test."
+      "remediation": "Paid hours or days: the monthly pay stays whole without an event. Text: 'pari a 15 ore mensili nelle unità produttive che occupano più di 200 dipendenti'."
     },
     {
       "id": "union_leave_rsu_two_hours_per_employee",
@@ -841,14 +1310,14 @@
       "variant": "two_hours_per_employee",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 22(2)"
+        "section": "Art. 22 c. 2, p. 11"
       },
       "discriminant": "two_hours_per_employee",
       "rule": "ccnl/distribuzione-cooperativa-ancc:union_leave_rsu",
       "calculation": "union_leave_rsu",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union_leave_rsu/two_hours_per_employee per signed 2024 amendment and collect test."
+      "remediation": "Paid hours or days: the monthly pay stays whole without an event. Text: '2 ore annue per ciascun dipendente'."
     },
     {
       "id": "worker_category_apprentice_extended_suspension",
@@ -856,14 +1325,14 @@
       "variant": "apprentice_extended_suspension",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 69"
+        "section": "Art. 70 c. 1, p. 39"
       },
       "discriminant": "apprentice_extended_suspension",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test the signed worker_category/apprentice_extended_suspension calculation and eligibility."
+      "remediation": "Moves the end; the caller states the months. Text: 'superiore a 30 giorni consecutivi, il periodo di apprendistato sarà corrispondentemente prolungato'."
     },
     {
       "id": "worker_category_apprentice_level_5",
@@ -871,14 +1340,16 @@
       "variant": "apprentice_level_5",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 76"
+        "section": "Art. 75 c. 1, p. 43"
       },
       "discriminant": "apprentice_level_5",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify fifth level apprentice pay level for full duration. Add an exact ANCC clause-specific collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[5-6-1378.97]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "worker_category_apprentice_levels_1_to_4",
@@ -886,14 +1357,27 @@
       "variant": "apprentice_levels_1_to_4",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 76"
+        "section": "Art. 75 c. 1, p. 43"
       },
       "discriminant": "apprentice_levels_1_to_4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify apprentice level two below for first 24 months and one below thereafter against 2024 renewal. Add an exact ANCC clause-specific collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[1-23-2078.62]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[1-24-2271.38]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[2-23-1965.31]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[2-24-2078.62]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[3-23-1764.02]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[3-24-1859.91]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[3S-23-1859.91]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[3S-24-1965.31]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[4-23-1378.97]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[4-24-1641.48]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[4S-23-1641.48]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_distribuzione_coop_apprentice_levels_text.py::test_the_pay_of_each_period[4S-24-1764.02]"
+      ],
+      "remediation": "DECLARED READING: 3S and 4S count as levels. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "worker_category_apprentice_max_36_months",
@@ -901,14 +1385,14 @@
       "variant": "apprentice_max_36_months",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 80"
+        "section": "Art. 80, p. 44"
       },
       "discriminant": "apprentice_max_36_months",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+      "remediation": "Length of the contract, stated by the caller. Text: 'il periodo di apprendistato professionalizzante, tenuto dalle parti conto del tipo di qualificazione da conseguire, non potrà superare le seguenti durate'."
     },
     {
       "id": "worker_category_apprentice_prior_service",
@@ -916,14 +1400,14 @@
       "variant": "apprentice_prior_service",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 72"
+        "section": "Art. 72 c. 1, p. 41"
       },
       "discriminant": "apprentice_prior_service",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+      "remediation": "The caller counts the earlier months in Apprentice.months_elapsed. Text: 'sarà computato ai fini del completamento del periodo prescritto dal presente contratto'."
     },
     {
       "id": "worker_category_artisan_48_months",
@@ -931,14 +1415,14 @@
       "variant": "artisan_48_months",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 81"
+        "section": "Art. 81, p. 45"
       },
       "discriminant": "artisan_48_months",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test the signed worker_category/artisan_48_months calculation and eligibility."
+      "remediation": "Length only. The text says five years, not 48 months. Run: month 40 is paid like month 35. Text: 'sino a cinque anni'."
     },
     {
       "id": "worker_category_fifth_level_initial",
@@ -946,14 +1430,14 @@
       "variant": "fifth_level_initial",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44"
+        "section": "Art. 44, p. 34"
       },
       "discriminant": "fifth_level_initial",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+      "remediation": "The caller states the level; the text of the profile gives no amount. After 18 months the caller changes the level (EmploymentChange). Text: 'addetti alle operazioni ausiliarie alla vendita per i primi 18 mesi di servizio'."
     },
     {
       "id": "worker_category_fourth_ordinary",
@@ -961,14 +1445,14 @@
       "variant": "fourth_ordinary",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44"
+        "section": "Art. 44, p. 34"
       },
       "discriminant": "fourth_ordinary",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement signed worker_category/fourth_ordinary with conditions and an exact ANCC pytest test."
+      "remediation": "The caller states the level; the text of the profile gives no amount. Text: 'l'assegnazione dei lavoratori al parametro superiore del medesimo livello di inquadramento'."
     },
     {
       "id": "worker_category_fourth_super",
@@ -976,14 +1460,16 @@
       "variant": "fourth_super",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44, IV parametro 155"
+        "section": "Art. 44, note 1, p. 34"
       },
       "discriminant": "fourth_super",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[4S].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[4S]",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for worker_category_fourth_super (including dates/eligibility and the quoted amounts)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[4S-1330.89]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "worker_category_level_one_profiles",
@@ -991,14 +1477,14 @@
       "variant": "level_one_profiles",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44"
+        "section": "Art. 44, p. 25"
       },
       "discriminant": "level_one_profiles",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+      "remediation": "The caller states the level; the text of the profile gives no amount. Text: 'analisti di procedura'."
     },
     {
       "id": "worker_category_level_two_health_profiles",
@@ -1006,14 +1492,14 @@
       "variant": "level_two_health_profiles",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44"
+        "section": "Art. 44, p. 26"
       },
       "discriminant": "level_two_health_profiles",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+      "remediation": "The caller states the level; the text of the profile gives no amount. Text: 'Appartengono a questo livello i lavoratori con mansioni di concetto'."
     },
     {
       "id": "worker_category_level_two_profiles",
@@ -1021,14 +1507,14 @@
       "variant": "level_two_profiles",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44"
+        "section": "Art. 44, p. 26"
       },
       "discriminant": "level_two_profiles",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed worker_category/level_two_profiles specific calculation and eligibility; add an exact ANCC pytest test."
+      "remediation": "The caller states the level; the text of the profile gives no amount. Text: 'Appartengono a questo livello i lavoratori con mansioni di concetto'."
     },
     {
       "id": "worker_category_level_two_training_18_months",
@@ -1036,14 +1522,14 @@
       "variant": "level_two_training_18_months",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44, II livello, profilo 8"
+        "section": "Art. 44, p. 27"
       },
       "discriminant": "level_two_training_18_months",
       "rule": "ccnl/distribuzione-cooperativa-ancc:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement worker_category/level_two_training_18_months per signed 2024 classification and collect test."
+      "remediation": "The caller states the level; the text of the profile gives no amount. After 18 months the caller changes the level (EmploymentChange). Text: 'necessarie per svolgere mansioni di livello superiore per un periodo massimo di 18 mesi'."
     },
     {
       "id": "worker_category_sixth_level",
@@ -1051,14 +1537,14 @@
       "variant": "sixth_level",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44"
+        "section": "Art. 44, p. 34"
       },
       "discriminant": "sixth_level",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed Art. 44 occupation-to-level classification (not merely the existing level pay) and test this ANCC profile."
+      "remediation": "The caller states the level; the text of the profile gives no amount. Text: 'Appartengono a questo livello i lavoratori adibiti a semplici operazioni'."
     },
     {
       "id": "worker_category_third_ordinary",
@@ -1066,14 +1552,14 @@
       "variant": "third_ordinary",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44"
+        "section": "Art. 44, p. 30"
       },
       "discriminant": "third_ordinary",
       "rule": "",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement the signed worker_category/third_ordinary specific calculation and eligibility; add an exact ANCC pytest test."
+      "remediation": "The caller states the level; the text of the profile gives no amount. Text: 'capi negozio'."
     },
     {
       "id": "worker_category_third_super",
@@ -1081,14 +1567,16 @@
       "variant": "third_super",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44, III parametro 180"
+        "section": "Art. 44, note 1, p. 34"
       },
       "discriminant": "third_super",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[3S].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#levels[3S]",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the underlying value/level but does not establish all conditions in the signed clause; add an exact ANCC pytest test for worker_category_third_super (including dates/eligibility and the quoted amounts)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_distribuzione_coop_pay_text.py::test_the_nine_levels_of_the_classification[3S-1545.54]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "worker_category_trento_bolzano_managers",
@@ -1096,14 +1584,46 @@
       "variant": "trento_bolzano_managers",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 44"
+        "section": "Art. 44, note, p. 30"
       },
       "discriminant": "trento_bolzano_managers",
       "rule": "",
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement signed worker_category/trento_bolzano_managers with the clause-specific condition and an exact ANCC pytest test."
+      "remediation": "The provincial agreement for the shop managers of Trento and Bolzano is not among the 21 deposits of H016 at CNEL and was not found. With the level stated by the employer the pay is right."
+    },
+    {
+      "id": "working_hours_default_week_by_hire_date",
+      "institute": "working_hours",
+      "variant": "default_week_by_hire_date",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 113 cc. 1, 5, p. 75"
+      },
+      "discriminant": "default_week_by_hire_date",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.hourly_divisor",
+      "calculation": "working_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Needs engine code: the week used when none is stated, 38 hours (24 of permits, divisor 165) for who was hired up to 22 December 2011, 40 (divisor 168) for later hires and small firms, with a notice that does not block. Today no stated week takes 104 hours of permits with the divisor 165: up to 80 hours, 855.28 euro a year at level 4, too much for the first; 2.29 too much on ten hours of overtime for the others. A stated week is right."
+    },
+    {
+      "id": "working_hours_discontinuous_work",
+      "institute": "working_hours",
+      "variant": "discontinuous_work",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 124 cc. 1, 4, 9, p. 79"
+      },
+      "discriminant": "discontinuous_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.time_supplements.week_divisors",
+      "calculation": "working_hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_ten_hours_at_the_divisor_of_the_week[42-116.31]"
+      ],
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "working_hours_small_coops_40",
@@ -1111,62 +1631,79 @@
       "variant": "small_coops_40",
       "source": {
         "document_id": "cnel-h016-183889",
-        "section": "Art. 145"
+        "section": "Art. 147 c. 1, p. 59"
       },
       "discriminant": "small_coops_40",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#parameters.hourly_divisor",
       "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model the signed working_hours/small_coops_40 clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_distribuzione_coop_hours_text.py::test_a_small_firm_works_40_hours"
+      ],
+      "remediation": "The week is the one the employer states (Employment.full_time_weekly_hours = 40): see working_hours_default_week_by_hire_date. Recheck the linked tests against the clause when the text changes."
     },
     {
       "id": "workplace_injury_cash_loan",
       "institute": "workplace_injury",
       "variant": "cash_loan",
       "source": {
-        "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
-        "section": "Art. 166"
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 166 cc. 2-5, p. 92"
       },
       "discriminant": "cash_loan",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "For incapacity exceeding seven consecutive days, at the end of contractual treatment advance the INAIL amount as a two-month interest-free loan (unless more favourable company terms); worker remits INAIL receipt next day; settle loan vs actual INAIL through employee balances, not wage top-up. Eight consecutive absence days expose about EUR 237 of timing at March 2026 level 4 (five INAIL days), not wages."
+      "remediation": "Needs engine code and two facts: a loan without interest of the INAIL indemnity for two months after day 180, taken back when INAIL pays. No pay, tax or contribution; 60.00 a day make 3,600.00 lent and returned."
     },
     {
       "id": "workplace_injury_clinical_recovery",
       "institute": "workplace_injury",
       "variant": "clinical_recovery",
       "source": {
-        "document_id": "cnel-183889",
-        "section": "Art. 162"
+        "document_id": "cnel-h016-183889",
+        "section": "Art. 162 c. 1, p. 61"
       },
       "discriminant": "clinical_recovery",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Separate retention through documented clinical recovery for nonchronic cases from calendar-year 180-day remuneration; subsequent leave is unpaid, with seniority credit on continuation or death."
+      "remediation": "Keeps the job without pay; the engine pays nothing after day 180. Text: 'il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione'."
     },
     {
       "id": "workplace_injury_first_180",
       "institute": "workplace_injury",
       "variant": "first_180",
       "source": {
-        "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
-        "section": "Artt. 164 and 166"
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 166 c. 1, p. 92"
       },
       "discriminant": "first_180",
       "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "absent",
+      "scenarios": [],
+      "remediation": "Needs engine code: the injury event has no input for an indemnity INAIL refuses or reduces, and the 180 days are counted for each injury, not for the year. Injured 2 to 31 March 2026 and refused: 127.08 of top-up paid at level 4, 0 due after the waiting days."
+    },
+    {
+      "id": "workplace_injury_net_ceiling",
+      "institute": "workplace_injury",
+      "variant": "net_ceiling",
+      "source": {
+        "document_id": "cnel-h016-92765",
+        "section": "Art. 166 c. 1, p. 92"
+      },
+      "discriminant": "net_ceiling",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_distribution_service_gaps_text.py::test_first_and_last_waiting_days_and_first_inail_day",
-        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_distribution_service_gaps_text.py::test_days_180_and_181"
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_distribution_service_gaps_text.py::test_days_180_and_181",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_distribution_service_gaps_text.py::test_first_and_last_waiting_days_and_first_inail_day"
       ],
-      "remediation": "Support calendar-year cumulative recovery limit and reduced or refused INAIL. Offset only recognized awards under the Art. 164 cross-reference. The data prices a single recognized uninterrupted event. A refused fourth day would incorrectly receive up to EUR 20.45 on the March 2026 scenario."
+      "remediation": "Recheck the linked tests against the clause when the text changes."
     }
   ]
 }
