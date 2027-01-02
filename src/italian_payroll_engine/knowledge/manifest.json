@@ -2858,7 +2858,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6b2e9a57eec9207830445868a33b5fefd44e260576e2f99924707bded56fd102",
+      "source_hash": "4c5b0eeb1b4e927edf2bdf3fa536600d1fff45fcc80f1974642c64c7df7ac8f0",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/cemento-calce-gesso-industria.json.gz",
