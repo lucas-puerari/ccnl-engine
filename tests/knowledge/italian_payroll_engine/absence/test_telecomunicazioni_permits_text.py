@@ -80,10 +80,15 @@ def test_the_marriage_leave_is_paid_whole() -> None:
 
 
 def test_three_days_of_law_104() -> None:
-    """Three days of 76.49 taken off and paid by INPS."""
-    event = DisabilityPermitEvent(days=tuple(date(2026, 3, d) for d in (2, 3, 4)))
+    """Three days of 76.49 taken off and paid by INPS, the TFR on the whole month.
 
-    assert events_pay(run_tlc(events=(event,))) == ["229.47", "229.47"]
+    1,988.73 / 13.5 = 147.31, less 0.50% of the 1,759 that bear contributions, 8.80.
+    """
+    event = DisabilityPermitEvent(days=tuple(date(2026, 3, d) for d in (2, 3, 4)))
+    result = run_tlc(events=(event,))
+
+    assert events_pay(result) == ["229.47", "229.47"]
+    assert cents(result, "tfr") == {"tfr": "138.51"}
 
 
 def test_a_day_without_pay() -> None:
