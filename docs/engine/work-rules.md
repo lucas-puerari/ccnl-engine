@@ -37,7 +37,7 @@ overtime_earning 31.19
 
 ## Registrare le ore { #overtimeevent }
 
-Per un cedolino usa `PeriodInput.facts.events`. Per l'anno usa `CompetenceYearPlan.periods`, per mese o identificativo dell'elaborazione. Usa `Decimal` per ore e importi.
+Per un cedolino usa `PeriodInput.facts.events`. Per l'anno usa `CompetenceYearPlan.periods`, per mese o identificativo dell'esecuzione. Usa `Decimal` per ore e importi.
 
 La paga è `hours × hourly_rate × multiplier`, soggetta a INPS e IRPEF. Se ometti `kind`, vale `OvertimeKind.WEEKDAY`. Puoi indicare `hourly_rate`; altrimenti il motore ricava la [paga oraria](work-rules-premiums.md#hourly-rate-supplements-and-absence-quota-from-the-ccnl). Per ferie o riposo in cambio della paga vedi [banca ore](work-rules-leave.md#banca-ore).
 
@@ -50,14 +50,20 @@ L'art. 5 c. 5 D.Lgs. 66/2003 lascia la maggiorazione al CCNL: non esiste un molt
 | `multiplier` | Fascia CCNL | Paga | Esito |
 |---|---|---|---|
 | `None` | presente | `1 + maggiorazione` | decisione `overtime` `ccnl_overtime_band_applied`, origine `engine`, fascia e fonte |
-| `None` | assente | nulla, `MissingRuleError` | elaborazione rifiutata; passa un moltiplicatore esplicito |
+| `None` | assente | nulla, `MissingRuleError` | esecuzione rifiutata; passa un moltiplicatore esplicito |
 | esplicito | uguale alla fascia | valore passato | solo decisione `caller_supplied` |
 | esplicito | diverso | valore passato | `caller_supplied` e problema `provisional` `caller_multiplier_differs_from_ccnl`, con entrambi i valori |
 | esplicito | fascia assente | valore passato | solo `caller_supplied` |
 
 Ogni moltiplicatore passato dall'utente è un blocco `caller_supplied_rule`: valida il valore fuori dal motore prima di pagare.
 
-`kind` seleziona la fascia tramite `applies_to_kinds` in `work_rules.time_supplements.overtime_bands`: `WEEKDAY`, `NIGHT`, `HOLIDAY`, `REST_DAY`, `NIGHT_HOLIDAY`. `REST_DAY` è lo straordinario diurno nel riposo settimanale, distinto dalle festività dove previsto (Logistica viaggiante art. 13 c. 6: 30% sabato e domenica, 65% festività); senza fascia propria usa `HOLIDAY`. `HOLIDAY_COMPENSATORY_REST` e `NIGHT_HOLIDAY_COMPENSATORY_REST` valgono solo se il riposo è concesso (metalmeccanici: 35% anziché 55%). Altrimenti usa `HOLIDAY` o `NIGHT_HOLIDAY` a tariffa piena; anche in assenza della fascia compensativa. Per lavoro notturno nel riposo, usa `NIGHT_HOLIDAY` se il CCNL equipara riposo e festivo, altrimenti `NIGHT` (Turismo art. 220: dieci ore notturne del livello 4 valgono 157,74 € nel riposo, 177,46 € nel festivo).
+`kind` seleziona la fascia tramite `applies_to_kinds` in `work_rules.time_supplements.overtime_bands`: `WEEKDAY`, `NIGHT`, `HOLIDAY`, `REST_DAY`, `NIGHT_HOLIDAY`.
+
+`REST_DAY` è lo straordinario diurno nel riposo settimanale, distinto dalle festività dove previsto (Logistica viaggiante art. 13 c. 6: 30% sabato e domenica, 65% festività); senza fascia propria usa `HOLIDAY`.
+
+`HOLIDAY_COMPENSATORY_REST` e `NIGHT_HOLIDAY_COMPENSATORY_REST` valgono solo se il riposo è concesso (metalmeccanici: 35% anziché 55%). Altrimenti, anche se manca la fascia compensativa, usa `HOLIDAY` o `NIGHT_HOLIDAY` a tariffa piena.
+
+Per lavoro notturno nel riposo, usa `NIGHT_HOLIDAY` se il CCNL equipara riposo e festivo, altrimenti `NIGHT` (Turismo art. 220: dieci ore notturne del livello 4 valgono 157,74 € nel riposo, 177,46 € nel festivo).
 
 ## Casi particolari
 
