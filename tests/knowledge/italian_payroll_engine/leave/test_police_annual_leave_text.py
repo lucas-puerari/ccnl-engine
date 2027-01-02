@@ -18,7 +18,9 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 pytestmark = pytest.mark.census("forze-polizia-ordinamento-civile")
 
 
-def _accrued(service_from: date, week: int, hired: date | None = None) -> dict:
+def _accrued(
+    service_from: date, week: int, hired: date | None = None
+) -> dict[LeaveBucket, Decimal]:
     result = commercio_run(
         ccnl_id="forze-polizia-ordinamento-civile",
         level_code="AGENTE",

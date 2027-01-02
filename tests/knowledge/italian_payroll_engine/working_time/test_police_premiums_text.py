@@ -30,15 +30,16 @@ _DAY = date(2026, 3, 10)
 def _added(
     *events: WorkEvent, month: int = 3, roles: frozenset[str] = frozenset()
 ) -> Decimal:
-    worker = {
-        "ccnl_id": "forze-polizia-ordinamento-civile",
-        "level_code": "AGENTE",
-        "roles": roles,
-    }
-    return (
-        commercio_run(*events, month=month, **worker).paid_gross
-        - commercio_run(month=month, **worker).paid_gross
-    )
+    def gross(*claims: WorkEvent) -> Decimal:
+        return commercio_run(
+            *claims,
+            month=month,
+            ccnl_id="forze-polizia-ordinamento-civile",
+            level_code="AGENTE",
+            roles=roles,
+        ).paid_gross
+
+    return gross(*events) - gross()
 
 
 @pytest.mark.parametrize(
