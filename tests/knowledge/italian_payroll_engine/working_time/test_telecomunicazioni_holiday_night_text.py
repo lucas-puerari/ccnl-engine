@@ -61,9 +61,7 @@ _SUNDAY = date(2026, 4, 12)
         "sunday-with-rest",
     ],
 )
-def test_eight_holiday_hours(
-    kind: HolidayWorkKind, day: date, paid: list[str]
-) -> None:
+def test_eight_holiday_hours(kind: HolidayWorkKind, day: date, paid: list[str]) -> None:
     """The premium, and the hours themselves when no rest follows."""
     event = HolidayWorkEvent(day, hours=Decimal(8), kind=kind)
 

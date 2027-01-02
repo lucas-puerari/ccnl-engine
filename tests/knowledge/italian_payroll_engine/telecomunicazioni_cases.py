@@ -8,6 +8,7 @@ The premiums of art. 30 are on 1,948.73 over 173, 11.2644 an hour.
 
 from __future__ import annotations
 
+from datetime import date
 from typing import TYPE_CHECKING, Any
 
 from italian_payroll_engine.inputs import WorkerCategory
@@ -15,6 +16,9 @@ from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
+    from italian_payroll_engine.balance.models import PeriodState
+    from italian_payroll_engine.events import WorkEvent
+    from italian_payroll_engine.inputs import EmploymentPeriod
 
 __all__ = ["CCNL", "amount", "cents", "events_pay", "run_tlc"]
 
@@ -22,7 +26,17 @@ CCNL = "telecomunicazioni-asstel"
 
 
 def run_tlc(
-    month: int = 3, *, kind: str = "regular", level: str = "C1", **options: Any
+    month: int = 3,
+    *,
+    kind: str = "regular",
+    level: str = "C1",
+    hired: date = date(2025, 1, 1),
+    ended: date | None = None,
+    period: EmploymentPeriod | None = None,
+    events: tuple[WorkEvent, ...] = (),
+    employment: dict[str, Any] | None = None,
+    employer: dict[str, Any] | None = None,
+    opening: PeriodState | None = None,
 ) -> PeriodResult:
     """Calculate a 2026 run of a full-time impiegato, a quadro at level D1.
 
@@ -32,12 +46,19 @@ def run_tlc(
     category = (
         WorkerCategory.QUADRO if level.endswith("D1") else WorkerCategory.IMPIEGATO
     )
-    employment = {
-        "level_code": level,
-        "category": category,
-        **options.pop("employment", {}),
-    }
-    return run(kind, month, ccnl=CCNL, employment=employment, **options)
+    worker = {"level_code": level, "category": category, **(employment or {})}
+    return run(
+        kind,
+        month,
+        ccnl=CCNL,
+        hired=hired,
+        ended=ended,
+        period=period,
+        events=events,
+        employment=worker,
+        employer=employer,
+        opening=opening,
+    )
 
 
 def events_pay(result: PeriodResult) -> list[str]:

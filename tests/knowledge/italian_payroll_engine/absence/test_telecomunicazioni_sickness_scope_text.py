@@ -27,14 +27,20 @@ pytestmark = pytest.mark.census("telecomunicazioni-asstel")
 
 
 def _lost(month: int, first: date, last: date, period: EmploymentPeriod) -> Decimal:
-    """Return the pay the month loses: the absence less what the employer adds."""
+    """Return the pay the month loses: the absence less what is paid for it.
+
+    Returns:
+        The pay taken off less the waiting days, the INPS and the company pay.
+    """
     result = run_tlc(
         month,
         events=(SicknessEpisode("s", first, last),),
         period=period,
     )
     paid = {i.item_id: i.amount for i in result.pay_items if "_evt" in i.item_id}
-    return 2 * paid[f"2026-{month:02d}-regular_evt0_abs"] - sum(paid.values(), Decimal(0))
+    return 2 * paid[f"2026-{month:02d}-regular_evt0_abs"] - sum(
+        paid.values(), Decimal(0)
+    )
 
 
 def test_no_company_pay_in_probation() -> None:

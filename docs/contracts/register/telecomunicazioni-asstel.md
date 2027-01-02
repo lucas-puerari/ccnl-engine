@@ -42,7 +42,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 3 verified / 75 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 4 verified / 167 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -182,6 +182,15 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 | Livello | Descrizione | Minimo al mese | Dal |
 |---|---|---:|:---:|
+| `CRM-D1` | CRM/BPO D1, Quadri | € 2,746.13 | 2028-12-01 |
+| `CRM-C4` | CRM/BPO C4, 7° livello | € 2,746.13 | 2028-12-01 |
+| `CRM-C3` | CRM/BPO C3, 6° livello | € 2,498.13 | 2028-12-01 |
+| `CRM-C2` | CRM/BPO C2, 5° livello S | € 2,211.50 | 2028-12-01 |
+| `CRM-C1` | CRM/BPO C1, 5° livello | € 2,136.73 | 2028-12-01 |
+| `CRM-B3` | CRM/BPO B3, 4° livello | € 1,975.39 | 2028-12-01 |
+| `CRM-B2` | CRM/BPO B2, 3° livello | € 1,822.25 | 2028-12-01 |
+| `CRM-B1` | CRM/BPO B1, 2° livello | € 1,665.49 | 2028-12-01 |
+| `CRM-A1` | CRM/BPO A1, 1° livello | € 1,488.65 | 2028-12-01 |
 | `D1` | D1 — Quadri, maximum managerial and professional responsibility | € 2,759.87 | 2028-12-01 |
 | `C4` | C4 — Grade 7, managerial functions of high organisational complexity | € 2,759.87 | 2028-12-01 |
 | `C3` | C3 — Grade 6, high and consolidated professional and managerial expertise | € 2,510.34 | 2028-12-01 |
@@ -242,7 +251,9 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     INPS SECTOR AND FONDO TLC: the employers of the filiera are in the CIGO and CIGS (industria) or were in the FIS and CIGS (terziario): INPS circ. 107/2023 (sha256 20865780…, p. 2) names both, so the CCNL does not settle it and EmployerProfile.inps_sector chooses (meta.inps_sectors). The Fondo di solidarietà bilaterale per la Filiera delle Telecomunicazioni (D.I. 4 agosto 2023) charges every employer 0.45% (0.75% from February 2027) and an employer outside the CIGO also 0.80% in place of the FIS and CIGS: parameters.solidarity_funds, by sector and date, on the permanent workers and apprentices, not the dirigenti.
     
-    TERMINATION NOTICE, special cases not read: the 15 days of a dismissal and the 3 days of a resignation on a change of the CRM/BPO contractor (Parte speciale CRM/BPO, p. 136) and the absence of notice of the worker recalled to arms who ends the employment (art. 35 c. 3, p. 94). The run takes the table of art. 50 in those cases.
+    TERMINATION NOTICE: on a change of the CRM/BPO contractor the employer gives 15 days and the worker 3 (Parte speciale CRM/BPO, art. 3 c. 9, p. 136): role cambio_appalto at the levels CRM-A1 to CRM-D1. Not read by the run: the absence of notice of the worker recalled to arms who ends the employment (art. 35 c. 3, p. 94), the caller states no indemnity.
+    
+    CRM/BPO: the special part (pp. 129-152, tables pp. 155-156) is the sub-sector crm_bpo (EmployerProfile.subsector) with the levels CRM-A1 to CRM-D1. Its increases start on 1 April 2026: C1 is 1,898.73 + 40.00 then, 1,933.73 + 40.00 in December 2026. DECLARED READING for January to March 2026, without a printed table: the April minimum less its increase, 1,898.73 - 50.00 = 1,848.73, that is the minimum of 1 October 2022. A general level is refused for the sub-sector.
     
 
 ## Prove { #prove }

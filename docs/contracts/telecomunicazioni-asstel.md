@@ -15,17 +15,26 @@
 
 Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
-| Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2028 | Aumento dal 1° dicembre 2028 | Errore? |
-|---|---:|---:|---:|---:|---|
-| **D1** | 2.556,60 € | 2.625,27 € | 2.759,87 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=D1&shown=2556.60+from+2026-12-01%3B+2625.27+from+2027-07-01%3B+2759.87+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **C4** | 2.556,60 € | 2.625,27 € | 2.759,87 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C4&shown=2556.60+from+2026-12-01%3B+2625.27+from+2027-07-01%3B+2759.87+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **C3** | 2.329,57 € | 2.390,64 € | 2.510,34 € | +119,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C3&shown=2329.57+from+2026-12-01%3B+2390.64+from+2027-07-01%3B+2510.34+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **C2** | 2.067,07 € | 2.119,40 € | 2.221,96 € | +102,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C2&shown=2067.07+from+2026-12-01%3B+2119.40+from+2027-07-01%3B+2221.96+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **C1** | 1.998,73 € | 2.048,73 € | 2.146,73 € | +98,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C1&shown=1998.73+from+2026-12-01%3B+2048.73+from+2027-07-01%3B+2146.73+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **B2** | 1.850,97 € | 1.896,05 € | 1.984,40 € | +88,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B2&shown=1850.97+from+2026-12-01%3B+1896.05+from+2027-07-01%3B+1984.40+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **B1** | 1.710,86 € | 1.751,22 € | 1.830,33 € | +79,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B1&shown=1710.86+from+2026-12-01%3B+1751.22+from+2027-07-01%3B+1830.33+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **A2** | 1.567,39 € | 1.602,93 € | 1.672,60 € | +69,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1567.39+from+2026-12-01%3B+1602.93+from+2027-07-01%3B+1672.60+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
-| **A1** | 1.405,52 € | 1.435,64 € | 1.494,68 € | +59,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A1&shown=1405.52+from+2026-12-01%3B+1435.64+from+2027-07-01%3B+1494.68+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2027 | Dal 1° luglio 2028 | Dal 1° dicembre 2028 | Aumento dal 1° dicembre 2028 | Errore? |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **CRM-D1** | 2.467,32 € | 2.467,32 € | 2.535,99 € | 2.604,66 € | 2.746,13 € | +141,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-D1&shown=2467.32+from+2026-12-01%3B+2467.32+from+2027-07-01%3B+2535.99+from+2027-12-01%3B+2604.66+from+2028-07-01%3B+2746.13+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-C4** | 2.467,32 € | 2.467,32 € | 2.535,99 € | 2.604,66 € | 2.746,13 € | +141,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-C4&shown=2467.32+from+2026-12-01%3B+2467.32+from+2027-07-01%3B+2535.99+from+2027-12-01%3B+2604.66+from+2028-07-01%3B+2746.13+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-C3** | 2.250,18 € | 2.250,18 € | 2.311,25 € | 2.372,32 € | 2.498,13 € | +125,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-C3&shown=2250.18+from+2026-12-01%3B+2250.18+from+2027-07-01%3B+2311.25+from+2027-12-01%3B+2372.32+from+2028-07-01%3B+2498.13+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-C2** | 1.999,04 € | 1.999,04 € | 2.051,37 € | 2.103,70 € | 2.211,50 € | +107,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-C2&shown=1999.04+from+2026-12-01%3B+1999.04+from+2027-07-01%3B+2051.37+from+2027-12-01%3B+2103.70+from+2028-07-01%3B+2211.50+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-C1** | 1.933,73 € | 1.933,73 € | 1.983,73 € | 2.033,73 € | 2.136,73 € | +103,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-C1&shown=1933.73+from+2026-12-01%3B+1933.73+from+2027-07-01%3B+1983.73+from+2027-12-01%3B+2033.73+from+2028-07-01%3B+2136.73+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-B3** | 1.792,37 € | 1.792,37 € | 1.837,45 € | 1.882,53 € | 1.975,39 € | +92,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-B3&shown=1792.37+from+2026-12-01%3B+1792.37+from+2027-07-01%3B+1837.45+from+2027-12-01%3B+1882.53+from+2028-07-01%3B+1975.39+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-B2** | 1.658,39 € | 1.658,39 € | 1.698,75 € | 1.739,11 € | 1.822,25 € | +83,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-B2&shown=1658.39+from+2026-12-01%3B+1658.39+from+2027-07-01%3B+1698.75+from+2027-12-01%3B+1739.11+from+2028-07-01%3B+1822.25+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-B1** | 1.521,19 € | 1.521,19 € | 1.556,73 € | 1.592,27 € | 1.665,49 € | +73,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-B1&shown=1521.19+from+2026-12-01%3B+1521.19+from+2027-07-01%3B+1556.73+from+2027-12-01%3B+1592.27+from+2028-07-01%3B+1665.49+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **CRM-A1** | 1.366,36 € | 1.366,36 € | 1.396,48 € | 1.426,60 € | 1.488,65 € | +62,05 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=CRM-A1&shown=1366.36+from+2026-12-01%3B+1366.36+from+2027-07-01%3B+1396.48+from+2027-12-01%3B+1426.60+from+2028-07-01%3B+1488.65+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **D1** | 2.556,60 € | 2.625,27 € | 2.625,27 € | 2.625,27 € | 2.759,87 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=D1&shown=2556.60+from+2026-12-01%3B+2625.27+from+2027-07-01%3B+2625.27+from+2027-12-01%3B+2625.27+from+2028-07-01%3B+2759.87+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C4** | 2.556,60 € | 2.625,27 € | 2.625,27 € | 2.625,27 € | 2.759,87 € | +134,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C4&shown=2556.60+from+2026-12-01%3B+2625.27+from+2027-07-01%3B+2625.27+from+2027-12-01%3B+2625.27+from+2028-07-01%3B+2759.87+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C3** | 2.329,57 € | 2.390,64 € | 2.390,64 € | 2.390,64 € | 2.510,34 € | +119,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C3&shown=2329.57+from+2026-12-01%3B+2390.64+from+2027-07-01%3B+2390.64+from+2027-12-01%3B+2390.64+from+2028-07-01%3B+2510.34+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C2** | 2.067,07 € | 2.119,40 € | 2.119,40 € | 2.119,40 € | 2.221,96 € | +102,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C2&shown=2067.07+from+2026-12-01%3B+2119.40+from+2027-07-01%3B+2119.40+from+2027-12-01%3B+2119.40+from+2028-07-01%3B+2221.96+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **C1** | 1.998,73 € | 2.048,73 € | 2.048,73 € | 2.048,73 € | 2.146,73 € | +98,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=C1&shown=1998.73+from+2026-12-01%3B+2048.73+from+2027-07-01%3B+2048.73+from+2027-12-01%3B+2048.73+from+2028-07-01%3B+2146.73+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **B2** | 1.850,97 € | 1.896,05 € | 1.896,05 € | 1.896,05 € | 1.984,40 € | +88,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B2&shown=1850.97+from+2026-12-01%3B+1896.05+from+2027-07-01%3B+1896.05+from+2027-12-01%3B+1896.05+from+2028-07-01%3B+1984.40+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **B1** | 1.710,86 € | 1.751,22 € | 1.751,22 € | 1.751,22 € | 1.830,33 € | +79,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=B1&shown=1710.86+from+2026-12-01%3B+1751.22+from+2027-07-01%3B+1751.22+from+2027-12-01%3B+1751.22+from+2028-07-01%3B+1830.33+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **A2** | 1.567,39 € | 1.602,93 € | 1.602,93 € | 1.602,93 € | 1.672,60 € | +69,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1567.39+from+2026-12-01%3B+1602.93+from+2027-07-01%3B+1602.93+from+2027-12-01%3B+1602.93+from+2028-07-01%3B+1672.60+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
+| **A1** | 1.405,52 € | 1.435,64 € | 1.435,64 € | 1.435,64 € | 1.494,68 € | +59,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A1&shown=1405.52+from+2026-12-01%3B+1435.64+from+2027-07-01%3B+1435.64+from+2027-12-01%3B+1435.64+from+2028-07-01%3B+1494.68+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 
 Vale la colonna «Dal …» con la data più recente già passata.
 
@@ -46,6 +55,15 @@ Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 | **C3** | 28,10 € | 1° gennaio 2026 |
 | **C4** | 30,73 € | 1° gennaio 2026 |
 | **D1** | 30,73 € | 1° gennaio 2026 |
+| **CRM-A1** | 21,54 € | 1° gennaio 2026 |
+| **CRM-B1** | 21,54 € | 1° gennaio 2026 |
+| **CRM-B2** | 23,24 € | 1° gennaio 2026 |
+| **CRM-B3** | 24,38 € | 1° gennaio 2026 |
+| **CRM-C1** | 25,56 € | 1° gennaio 2026 |
+| **CRM-C2** | 25,56 € | 1° gennaio 2026 |
+| **CRM-C3** | 28,10 € | 1° gennaio 2026 |
+| **CRM-C4** | 30,73 € | 1° gennaio 2026 |
+| **CRM-D1** | 30,73 € | 1° gennaio 2026 |
 
 ## Mensilità
 
@@ -246,27 +264,27 @@ La data di scadenza non è nei dati di questa pagina.
 ??? note "Apprendistato: la paga di chi impara il lavoro"
     La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-    ??? note "Per i livelli B2, C1, C2, C3, C4"
+    ??? note "Per i livelli B2, C1, C2, C3, C4, CRM-B3, CRM-C1, CRM-C2, CRM-C3, CRM-C4"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | 36 | un livello sotto |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per il livello B1: terzo"
+    ??? note "Per i livelli B1, CRM-B2: terzo"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 36 | un livello sotto |
         | 36 | fine | come il livello finale |
 
-    ??? note "Per i livelli B2, C1, C2, C3, C4: laureati"
+    ??? note "Per i livelli B2, C1, C2, C3, C4, CRM-B3, CRM-C1, CRM-C2, CRM-C3, CRM-C4: laureati"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 18 | 2 livelli sotto |
         | 18 | 30 | un livello sotto |
         | 30 | fine | come il livello finale |
 
-    ??? note "Per il livello B1: laureati terzo"
+    ??? note "Per i livelli B1, CRM-B2: laureati terzo"
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | 30 | un livello sotto |
@@ -276,7 +294,7 @@ La data di scadenza non è nei dati di questa pagina.
     Per avere la paga di un'ora si divide la paga del mese per 173.
 
 ??? note "Da dove vengono i minimi"
-    **Fonte dei minimi:** [CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026](https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf), p. 154.
+    **Fonte dei minimi:** [CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026](https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf), p. 155-156.
 
 ??? note "Fonti, controlli e altri contratti"
     - [Registro tecnico](register/telecomunicazioni-asstel.md): fonti, controlli e limiti.
