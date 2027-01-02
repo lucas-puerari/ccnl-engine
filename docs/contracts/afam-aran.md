@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 98 su 111 |
+| **Clausole con risposta** | 99 su 112 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -163,14 +163,14 @@ La data di scadenza non è nei dati di questa pagina.
     | Congedo per malattia del figlio | Art. 150(4) | calcolata |
     | Permessi legge 104 | Art. 169 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 26 clausole, 18 calcolate"
+??? note "Indennità, trasferte e rimborsi: 26 clausole, 19 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità ATA | Art. 173 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Indennità di funzione | Art. 173 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Indennità di funzione | Art. 21 (PDF p. 20) | non ancora calcolata |
     | Indennità di funzione | Art. 40 (PDF p. 29) | non ancora calcolata |
-    | Indennità di funzione (2 clausole) | p. 62 [↗](https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf) | calcolata, lettura da confermare |
+    | Indennità di funzione | Tabella D5, nota 1 e 2 | calcolata |
+    | Indennità di funzione (2 clausole) | p. 80 [↗](https://www.gazzettaufficiale.it/eli/gu/1999/09/09/212/so/171/sg/pdf) | calcolata, lettura da confermare |
     | Indennità di posizione | Art. 159(6) | calcolata |
     | Indennità di posizione | Art. 18, Tabelle D3-D6 | calcolata |
     | Indennità di responsabilità | Art. 149 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -196,10 +196,11 @@ La data di scadenza non è nei dati di questa pagina.
     |---|---|---|
     | Part-time | Art. 42 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 1 clausola, 1 calcolata"
+??? note "Fondi, previdenza e welfare: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Fondo pensione | Spese di adesione [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) | calcolata, lettura da confermare |
+    | Fondo pensione | nel testo | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |

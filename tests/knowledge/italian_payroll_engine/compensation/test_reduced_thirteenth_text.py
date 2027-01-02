@@ -1,5 +1,7 @@
 """School 2007 art. 80(6) p. 73; AFAM 2005 art. 67(6) p. 54."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -108,8 +110,11 @@ def test_sickness_bands_and_parental_days() -> None:
         topped_up_days_before=30,
     )
     assert reduced_shares(ccnl, (leave,))[date(2026, 6, 1)] == Decimal("0.8")
-    for agreement in ("universita-aran", "enti-ricerca-aran"):
-        assert reduced_shares(load_ccnl(agreement), (illness, leave)) == {}
+    university = load_ccnl("universita-aran")
+    # Art. 93(1)(g), PDF p. 65, retains reduced sickness ratei;
+    # D.Lgs. 151/2001 art. 34(5) preserves parental ratei.
+    assert reduced_shares(university, (illness, leave)) == shares
+    assert reduced_shares(load_ccnl("enti-ricerca-aran"), (illness, leave)) == {}
 
 
 def test_isolated_run_uses_only_its_own_events() -> None:

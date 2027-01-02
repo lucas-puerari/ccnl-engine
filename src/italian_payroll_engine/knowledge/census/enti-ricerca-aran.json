@@ -375,7 +375,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 25 p. 36: \"con decorrenza dall’1/1/2024\"; 2024 C3/C4 replaced by art. 12 Tabelle C3/C4 effective 1 January 2025, before 1 January 2026."
+      "remediation": "Art. 25 p. 36: C3/C4 apply in the contractual data for 2024; art. 12 C3/C4 replace them from 1 January 2025. Bundled public-sector fiscal tables do not support a full 2024 payslip."
     },
     {
       "id": "base_salary_researcher_historical_1999",
@@ -524,6 +524,23 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_ricerca_suspension_sickness_text.py::test_sanction_withholds_five_days_of_salary"
       ],
       "remediation": "Art. 24 c. 1(d-e), pp. 32-33 supersedes the older art. 27: \"privazione della retribuzione\" is deducted for the sanctioned days."
+    },
+    {
+      "id": "fixed_allowance_cter_ivp",
+      "institute": "fixed_allowance",
+      "variant": "cter_ivp",
+      "source": {
+        "document_id": "ccnl-ricerca-2006-2009",
+        "section": "Art. 5, comma 1"
+      },
+      "discriminant": "cter_ivp",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/enti-ricerca-aran.json#levels.fixed_allowances[IND_CTER_IVP].monthly",
+      "calculation": "fixed_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_cter_text.py::test_awarded_cter_allowance_pays_twelve_instalments"
+      ],
+      "remediation": "2009 art. 5(1), PDF p. 3: EUR 150 for twelve months. The employer states the award in Employment.roles as cter_iv_ivp_awarded; the selective 5% ceiling is administered by the body. An unstated award pays nothing with a non-blocking notice. Public end-of-service inclusion is not established by this clause."
     },
     {
       "id": "fixed_allowance_ente",
@@ -1959,7 +1976,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 25 c. 2, 2025 agreement p. 36, table C3 p. 56: \"Dal 1.1.2024\"; replaced by 2026 agreement table C3 p. 24 from 1 January 2025, before any computed month from 1 January 2026."
+      "remediation": "Art. 26(2) pp. 36–37 takes only increases matured at exit. The contractual C3/C4 data use the 2024 tables through December, then the 2025 tables. Bundled public-sector fiscal tables do not support a full 2024 or 2025 termination calculation."
     },
     {
       "id": "thirteenth_month_disability_leave",

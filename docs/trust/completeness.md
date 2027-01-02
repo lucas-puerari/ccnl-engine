@@ -18,10 +18,10 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 |---|---|---|---|---|---|
 | [commercio-confcommercio](../contracts/register/commercio-confcommercio.md#prove) | ai_verified | 130/130 | 0 | 0 | 4 |
 | [metalmeccanico-federmeccanica](../contracts/register/metalmeccanico-federmeccanica.md#prove) | ai_verified | 104/104 | 0 | 0 | 3 |
-| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 98/111 | 13 requisiti, 11 esame, 1 periodo | 0 | 3 |
-| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 144/149 | 5 requisiti, 19 esame | 0 | 3 |
+| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 99/112 | 13 requisiti, 11 esame, 1 periodo | 0 | 3 |
+| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 145/150 | 5 requisiti, 19 esame | 0 | 3 |
 | [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 195/198 | 3 requisiti, 6 esame, 1 periodo | 0 | 3 |
-| [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 146/149 | 3 requisiti, 4 esame | 0 | 3 |
+| [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 149/150 | 1 requisiti, 2 esame | 0 | 3 |
 | [universita-tecnologi-aran](../contracts/register/universita-tecnologi-aran.md#prove) | draft | 136/138 | 2 requisiti, 2 esame | 0 | 3 |
 | [lavoro-domestico-convivente](../contracts/register/lavoro-domestico-convivente.md#prove) | ai_verified | 69/69 | 0 | 0 | 5 |
 | [lavoro-domestico-convivente-orario-ridotto](../contracts/register/lavoro-domestico-convivente-orario-ridotto.md#prove) | ai_verified | 68/68 | 0 | 0 | 4 |

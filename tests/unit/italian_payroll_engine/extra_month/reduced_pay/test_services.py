@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from italian_payroll_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
@@ -16,6 +18,7 @@ from italian_payroll_engine.extra_month.reduced_pay.services import (
     _absence_shares,
     _parental_shares,
     _sickness_shares,
+    reduced_shares,
 )
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
@@ -39,6 +42,28 @@ def _leave(
 
 def _june(share: str) -> dict[date, Decimal]:
     return dict.fromkeys(absence_days(_FIRST, _LAST), Decimal(share))
+
+
+@pytest.mark.parametrize("preserve", [False, True])
+def test_reduced_pay_rule_can_preserve_parental_ratei(*, preserve: bool) -> None:
+    """The opt-in protects all parental days, without changing other agreements."""
+    clause = _SCHOOL.parameters.thirteenth_reduced_pay
+    assert clause is not None
+    edited = clause.model_copy(update={"preserve_parental": preserve})
+    parameters = _SCHOOL.parameters.model_copy(
+        update={"thirteenth_reduced_pay": edited}
+    )
+    ccnl = _SCHOOL.model_copy(update={"parameters": parameters})
+    july = date(2026, 7, 1)
+    suspension = AbsenceEvent(
+        july,
+        hours=Decimal(6),
+        reason="criminal_case_suspension",
+        suspends_accrual=False,
+    )
+    assert reduced_shares(ccnl, (_leave(before=None), suspension)) == (
+        ({} if preserve else _june("0.8")) | {july: Decimal("0.5")}
+    )
 
 
 def test_the_days_the_clause_pays_whole_reduce_nothing() -> None:

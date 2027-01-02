@@ -248,7 +248,7 @@
       "calculation": "base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Dec 2025 D2 pp. 63-64, Dal 1.1.2024: no supported 2024 month. July 2026 Art. 16(2), p. 14, sets the later annual totals in its D2."
+      "remediation": "Art. 31 and D2 PDF pp. 63–64: the contract data use the 2024 values and the footnote maps old areas into the new table through 30 April. Art. 32(2) takes only increases matured by termination. Full 2024 payroll is not available in the bundled fiscal tables."
     },
     {
       "id": "base_salary_afam_accompanists",
@@ -976,6 +976,26 @@
       "remediation": "Art. 42(10-11) pp. 30-31, \"proporzionale alla prestazione lavorativa\": half-time salary and CIA halve, horizontal leave stays 26 days."
     },
     {
+      "id": "pension_fund_espero_cash_base",
+      "institute": "pension_fund",
+      "variant": "espero_cash_base",
+      "source": {
+        "document_id": "fondo-espero-scheda-destinatari-2026",
+        "section": "Public schedule note (4); founding agreement art. 11(2)"
+      },
+      "discriminant": "espero_cash_base",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#parameters.employer_funds[0].contribution_base",
+      "calculation": "pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[OPERATORE-False-15.24]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[DOCENTE_PRIMA_FASCIA-False-27.55]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[DOCENTE_PRIMA_FASCIA-True-25.23]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_afam_espero_text.py::test_espero_cash_uses_named_pay_elements[RICERCATORE-False-21.68]"
+      ],
+      "remediation": "Each party pays 1% on tabellare by band (including conglobated IIS), thirteenth and professional pay. RPR is read as the research counterpart of RPD. CIA and other unnamed accessories are not in the cash contribution base; the statutory TFR base and notional fund allocation are separate."
+    },
+    {
       "id": "pension_fund_espero_joining_fee",
       "institute": "pension_fund",
       "variant": "espero_joining_fee",
@@ -1207,15 +1227,19 @@
       "institute": "role_allowance",
       "variant": "afam_admin",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
-        "section": "Art. 173"
+        "document_id": "ccnl-ir-2022-2024",
+        "section": "Tabella D5, note 1 e 2"
       },
       "discriminant": "afam_admin",
-      "rule": "ccnl/afam-aran:role_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#levels.fixed_allowances[IND_AMMINISTRAZIONE].monthly",
       "calculation": "role_allowance",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Jan 2024 Art. 159(6) p. 193, non viene più erogata: current EQ position pay replaces the old allowance; Dec 2025 D5 note p. 65 dates the cutover."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_2024_director_allowance_at_reclassification[day0-IND_AMMINISTRAZIONE-232.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_2024_director_allowance_at_reclassification[day1-IND_AMMINISTRAZIONE-232.88]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_position_professional_text.py::test_2024_director_allowance_at_reclassification[day2-RET_POSIZIONE-422.79]"
+      ],
+      "remediation": "D5 PDF p. 65 notes 1–2 and E3.6: January–April EP1/EP2 gets (EUR 2,721.14 + 73.43) / 12 = EUR 232.88 per month (twelve assumed). From May the successor fixed rate is EUR 422.79. The locally assessed variable component is separate."
     },
     {
       "id": "role_allowance_teacher_director",
@@ -1238,7 +1262,7 @@
       "variant": "teacher_director_fixed",
       "source": {
         "document_id": "ccni-scuola-1999-08-31",
-        "section": "Table B, fixed base and row e), p. 62"
+        "section": "Table B, fixed base and row e), GU p. 80"
       },
       "discriminant": "teacher_director",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/3",
@@ -1247,7 +1271,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[director]"
       ],
-      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
+      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80."
     },
     {
       "id": "role_allowance_teacher_director_isia",
@@ -1255,7 +1279,7 @@
       "variant": "teacher_director_isia",
       "source": {
         "document_id": "ccni-scuola-1999-08-31",
-        "section": "Table B, fixed base, p. 62"
+        "section": "Table B, fixed base, GU p. 80"
       },
       "discriminant": "teacher_director_isia",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/4",
@@ -1264,7 +1288,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[isia]"
       ],
-      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
+      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements. Official publication GU 212 S.O. 171, Table B p. 80."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",
@@ -1331,9 +1355,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_paid_month_boundaries[30-50]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_academic_year_restarts_paid_month"
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_academic_year_restarts_paid_month",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_ordinary_sickness_does_not_restore_professional_pay[academic_year_or_didactic_appointment-1009.35]"
       ],
-      "remediation": "Art. 13(3)-(4) pp. 12-13: identify academic or didactic fixed-term hire; 30 sick days at full pay, 60 at half, reset each November."
+      "remediation": "Art. 13(3)-(4) pp. 12-13: identify academic or didactic fixed-term hire; 30 sick days at full pay, 60 at half, reset each November. Art. 13(1) retains the ordinary accessory-pay rule of art. 11(8)(a) and D.L. 112/2008 art. 71 cuts all accessories for the first ten days. RPD/RPR are not restored in ordinary sickness. The expressly protected absences are separate."
     },
     {
       "id": "sickness_fixed_term_thirty_days_half_pay",
@@ -1350,9 +1375,10 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_half_through_day_thirty[29-50]",
         "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_half_through_day_thirty[30-0]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_only_through_contract_end"
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_short_appointment_pays_only_through_contract_end",
+        "tests/knowledge/italian_payroll_engine/sickness/test_afam_fixed_term_academic_text.py::test_ordinary_sickness_does_not_restore_professional_pay[short_fixed_term_appointment-504.68]"
       ],
-      "remediation": "2010 Art. 7(1) p. 6: identify a short fixed-term hire and its end. Pay up to 30 eligible days at half pay; no fixed reset date is stated."
+      "remediation": "2010 Art. 7(1) p. 6: identify a short fixed-term hire and its end. Pay up to 30 eligible days at half pay; no fixed reset date is stated. Art. 13(1) retains the ordinary accessory-pay rule of art. 11(8)(a) and D.L. 112/2008 art. 71 cuts all accessories for the first ten days. RPD/RPR are not restored in ordinary sickness. The expressly protected absences are separate."
     },
     {
       "id": "sickness_permanent_9_3_6_month_tiers",
@@ -1501,7 +1527,7 @@
       "calculation": "termination_tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 31, p. 43: \"con decorrenza dall’1/1/2024\"; Tabella D2 2025-2027, p. 32: \"Dal 1.1.2025\" replaces it on 1 January 2025. No computed month uses the older table."
+      "remediation": "Art. 31 and D2 PDF pp. 63–64: the contract data use the 2024 values and the footnote maps old areas into the new table through 30 April. Art. 32(2) takes only increases matured by termination. Full 2024 payroll is not available in the bundled fiscal tables."
     },
     {
       "id": "termination_tfr_salary_increase_at_cessation",
@@ -1851,9 +1877,11 @@
       "calculation": "work_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_injury"
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_injury",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_academic_injury_excludes_professional_allowance[DOCENTE_PRIMA_FASCIA-1469.17-252.34-1093.48]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_academic_injury_excludes_professional_allowance[RICERCATORE-1156.19-202.01-875.39]"
       ],
-      "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery."
+      "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery. Art. 11(8)(a) excludes academic RPD/RPR; this matches the existing normal-pay injury calculation. The distinct service-cause and serious illness clauses restore whole pay."
     }
   ]
 }

@@ -3542,6 +3542,41 @@
       },
       "fixed_allowances": [
         {
+          "code": "IND_CTER_IVP",
+          "description": "Indennità di valorizzazione professionale CTER IV",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "150.00"
+              }
+            ]
+          },
+          "role": "cter_iv_ivp_awarded",
+          "uncommon_role": true,
+          "accessory_pay": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ricerca-2006-2009",
+                "title": "CCNL ricerca 2006-2009, signed 13 May 2009",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-RICERCA-2006-09_firma.pdf",
+                "sha256": "0d82017b1c53d8d588d493000abada181453f26986870594c3e86b2e1f56dbb6",
+                "published_on": "2009-05-13"
+              },
+              "page": "3",
+              "section": "Art. 5, comma 1",
+              "quote": "nella misura di 150,00 euro lordi per dodici mensilità"
+            },
+            "transformation": "The employer states an actual CTER IV award under 1996 art. 42; neither the selection nor the body-wide 5% ceiling is inferred from individual facts. No source was found for inclusion in the public TFS/TFR bases."
+          }
+        },
+        {
           "code": "RADIATION_CONTINUOUS",
           "description": "Radiation risk continuous exposure",
           "monthly": {
@@ -4460,6 +4495,10 @@
     "notes": [
       {
         "kind": "info",
+        "text": "DIVISOR AND PUBLIC COVERAGE: 156 is a declared monthly conversion (36 × 52 / 12), not a quoted divisor; CCNL Ricerca 21/2/2002 art. 48(1) specifies 36 weekly hours. CTPS and no public life-insurance charge are retained as modelling assumptions: the signed pay texts reviewed do not establish enrolment for all bodies."
+      },
+      {
+        "kind": "info",
         "text": "SCOPE: staff of the enti pubblici di ricerca (ASI included): levels IV-VIII (Tabella C3, one tabellare) and the ricercatori and tecnologi of levels I-III (Tabella C4, seven bands of anzianità di servizio as seniority steps), from 1.1.2024 (CCNL 2022-2024) and 2025-2027 (CCNL 2025-2027)."
       },
       {
@@ -4523,7 +4562,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "330ef0bda1931168b78474d81d277f34bfc3ebc52be6e7de61fb4b123d6ea955",
+    "source_hash": "ad1842232ed2efa1a777c23063d6fbcd1986881919d4da2707581c2cf55390af",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

@@ -42,6 +42,8 @@ def reduced_shares(
     result: dict[date, Decimal] = {}
     listed = tuple(events)
     for event in listed:
+        if clause.preserve_parental and isinstance(event, ParentalLeaveEvent):
+            continue
         shares = _event_shares(ccnl, event, listed, level_code)
         for day, share in shares.items():
             result[day] = min(result.get(day, _ONE), share)

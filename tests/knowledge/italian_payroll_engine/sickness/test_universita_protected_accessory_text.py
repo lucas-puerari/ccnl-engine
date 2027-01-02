@@ -4,8 +4,8 @@ Collaboratore March 2026: EUR 1,949.99 tabellare plus EUR 182.26
 accessory Ateneo (2025-2027 Table B2 p. 27; 2022-2024 Table B3
 p. 55). Six ordinary sick days deduct 426.45 and restore 195.00
 for three waiting days plus 194.99 for three integration days = 2,095.79;
-certified therapy retains full pay. Art. 39(2) limits recognized service
-cause to the fundamental pay of Art. 35(8)(a), not the Ateneo allowance.
+certified therapy retains full pay. Art. 39(2) restores whole pay for
+recognized service cause, read with the accessory clause of Art. 35(15).
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ def _net(episode: SicknessEpisode) -> Decimal:
         ccnl_id="universita-aran",
         level_code="COLLABORATORE",
         category=WorkerCategory.IMPIEGATO,
-        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        employment_period=EmploymentPeriod(min(date(2026, 1, 1), episode.started_on)),
     )
     returned = sum(
         (i.amount for i in result.pay_items if i.kind == "sickness_item"), Decimal(0)
@@ -56,14 +56,13 @@ def test_ordinary_and_certified_therapy_days() -> None:
     assert _net(all_therapy) == Decimal("2132.25")
 
 
-def test_assigned_ep_ordinary_illness_excludes_both_accessory_items() -> None:
-    """2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.
+def test_assigned_ep_ordinary_illness_restores_ateneo_after_ten_days() -> None:
+    """2008 art. 35(15) p. 29; 2000 art. 34(8)(a) pp. 51-52.
 
-    Assigned EP tabellare 2026 B2 PDF p. 22: EUR 30,030.69 / 12
-    = EUR 2,502.56. A full month of ordinary illness does not retain
-    Ateneo or the EUR 3,099 / 13 = EUR 238.38 position allowance.
-    The common pay stays virtual: 3,039.04 x .80 x .025 = 60.78.
-    2,502.56 - 60.78 gives 2,441.78 paid gross.
+    €2,502.56 tabellare and €298.10 Ateneo, subject to the statutory cut.
+    The €238.38 position stays outside the ordinary sickness base.
+    The virtual base €3,039.04 * .80 * .025 gives €60.78 in TFR reduction.
+    The segment settlement is €252.60 waiting and €2,456.49 integration.
     """
     result = commercio_run(
         SicknessEpisode("ordinary", date(2026, 3, 1), date(2026, 3, 30)),
@@ -80,15 +79,15 @@ def test_assigned_ep_ordinary_illness_excludes_both_accessory_items() -> None:
         (i.amount for i in result.pay_items if i.kind == "absence_deduction"),
         Decimal(0),
     )
-    assert result.period_gross - deducted == Decimal("2441.78")
-    assert sick == Decimal("2502.56")
+    assert result.period_gross - deducted == Decimal("2648.31")
+    assert sick == Decimal("2709.09")
 
 
-def test_service_cause_only_restores_fundamental_pay() -> None:
-    """2008 Art. 39(2) p. 30 points to Art. 35(8)(a), not Ateneo pay."""
+def test_service_cause_restores_whole_pay_from_day_one() -> None:
+    """2008 art. 39(2) p. 30 and art. 35(15) p. 29: €2,132.25 whole."""
     first, last = date(2026, 3, 2), date(2026, 3, 7)
     service = SicknessEpisode("recognized", first, last, service_cause=True)
-    assert _net(service) == Decimal("2095.79")
+    assert _net(service) == Decimal("2132.25")
     certified = SicknessEpisode(
         "service-and-therapy",
         first,
@@ -97,3 +96,14 @@ def test_service_cause_only_restores_fundamental_pay() -> None:
         excluded_comporto_days=tuple(date(2026, 3, d) for d in range(2, 8)),
     )
     assert _net(certified) == Decimal("2132.25")
+
+
+def test_service_cause_keeps_pay_in_the_fifty_percent_band() -> None:
+    """Art. 39(2) p. 30: €1,949.99 + €182.26 = €2,132.25, not half."""
+    first, last = date(2025, 3, 1), date(2026, 3, 31)
+    assert _net(SicknessEpisode("service", first, last, service_cause=True)) == Decimal(
+        "2132.25"
+    )
+    assert _net(
+        SicknessEpisode("ordinary", first, last, service_cause=False)
+    ) == Decimal("1066.13")

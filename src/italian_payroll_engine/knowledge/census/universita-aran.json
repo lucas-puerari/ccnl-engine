@@ -85,7 +85,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_universita_leave_text.py::test_full_time_and_new_hire_monthly_leave[hired3-5-26]"
       ],
-      "remediation": "2024 art. 95(3-5), p. 111: five-day new hire earns 26/12 days, rising to 28/12 after three years."
+      "remediation": "2024 art. 95(3-5), p. 111: five-day new hire earns 26/12 days, rising to 28/12 after three years. The five-day schedule is distinct from the six-day schedule in the model."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -147,9 +147,9 @@
       "discriminant": "recall_expenses",
       "rule": "spese documentate per il viaggio di rientro in sede",
       "calculation": "annual_leave",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Physical p. 114: reimburses documented return travel, onward travel back to the leave location and costs of interrupted leave. Distinguish an employer-approved reimbursement from unused-leave cashout and from a daily mission allowance; do not infer a rate."
+      "remediation": "Art. 95(11), PDF p. 114, reimburses documented return and resumption travel and unused holiday costs; it also names a mission allowance for the travel time. Law 266/2005 art. 1(213) suppresses analogous public allowances. Do not infer a rate or convert the claim into leave cashout. A documented, applicable amount can be supplied separately."
     },
     {
       "id": "annual_leave_termination",
@@ -590,9 +590,11 @@
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_and_disciplinary_suspension_are_caller_imposed"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_and_disciplinary_suspension_are_caller_imposed",
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_stops_at_four_hours_of_pay[54.67-54.67]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_fine_stops_at_four_hours_of_pay[54.68-54.67]"
       ],
-      "remediation": "2024 pp. 32-35: the caller-imposed four-hour fine is withheld; unpaid disciplinary days reduce wages."
+      "remediation": "The authority states the fine; withhold up to four hours, using fixed pay / 156 for the ordinary 36-hour employee and a declared 500 annual hours for CEL. A derived rate is used only for the fine and accompanied by a non-blocking notice. Unpaid disciplinary days reduce wages."
     },
     {
       "id": "exam_leave_university",
@@ -620,9 +622,9 @@
       "discriminant": "decentralised_monthly",
       "rule": "Restano confermati i valori della indennità di cui all’art. 41, comma 4 del CCNL",
       "calculation": "fixed_allowance",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Physical p. 143: the monthly allowance remains distinct from Ateneo and is financed by the decentralised fund of the three non-EP areas. Art. 87(3) excludes it from organisational position allowance absorption. No national worker rate is stated here. Verify the applicable local terms and payroll treatment."
+      "remediation": "Art. 120(5), PDF p. 143, keeps the locally priced allowance funded for the three non-EP areas; art. 87(3) excludes it from organisational position allowance absorption. 28 March 2006 art. 10(E) says it is not deductible except for strikes. The local amount and any strike adjustment must be supplied, not inferred from Ateneo."
     },
     {
       "id": "hardship_allowance_university",
@@ -941,10 +943,11 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_overtime_cutover[FUNZIONARIO-weekday-17.18-18.25]",
-        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_december_rates_end_with_the_calendar_year"
+        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_overtime_cutover[FUNZIONARIO-weekday-18.64-18.25]",
+        "tests/unit/italian_payroll_engine/working_time/test_university_overtime_history.py::test_december_rates_end_with_the_calendar_year",
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_overtime_uprating_text.py::test_daytime_collaboratore_overtime_before_the_flat_table"
       ],
-      "remediation": "December 2025 Art. 2(2), PDF p. 8, and Art. 23, p. 33: Table B4 p. 55 prices eligible hours from 24 through 31 December 2025. It replaces 2008 Art. 86(2)-(4); July 2026 Art. 11 sets the next rates from January 2026."
+      "remediation": "December 2025 Art. 2(2), PDF p. 8, and Art. 23, p. 33: Table B4 p. 55 prices eligible hours from 24 through 31 December 2025. It replaces 2008 Art. 86(2)-(4); July 2026 Art. 11 sets the next rates from January 2026. Earlier work is priced under art. 86(3) with the January 2024 and 2025 tabellare increases under art. 19(1) and art. 9(1). The latter is a declared historical reconstruction, not the December table."
     },
     {
       "id": "overtime_drivers",
@@ -1590,7 +1593,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
       ],
-      "remediation": "2024 art. 86(1), p. 103 and Annex G, p. 223: \"differenziali stipendiali\" are paid as caller-awarded individual pay; table figures cannot be read with certainty from the supplied extraction."
+      "remediation": "Annex G PDF p. 223 (printed p. 221): collaboratori EUR 1,350 annually per award, a maximum of five. Art. 86: employer-awarded amount is stated as an individual element paid over thirteen instalments, not awarded automatically by the engine."
     },
     {
       "id": "seniority_differential_ep",
@@ -1607,7 +1610,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_selected_differentials_and_thirteen_instalments"
       ],
-      "remediation": "2024 art. 86(1), p. 103 and Annex G, p. 223: \"differenziali stipendiali\" are paid as caller-awarded individual pay; table figures cannot be read with certainty from the supplied extraction."
+      "remediation": "Annex G PDF p. 223 (printed p. 221): ep EUR 2,200 annually per award, a maximum of five. Art. 86: employer-awarded amount is stated as an individual element paid over thirteen instalments, not awarded automatically by the engine."
     },
     {
       "id": "seniority_differential_funzionari",
@@ -1622,9 +1625,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments",
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_other_annex_g_differentials[FUNZIONARIO-119.23]"
       ],
-      "remediation": "2024 art. 86(1), p. 101: \"differenziali stipendiali\" are caller-awarded individual pay in thirteen instalments; Annex G, p. 221 is an illegible image, so its figures are unverified."
+      "remediation": "Annex G PDF p. 223 (printed p. 221): funzionari EUR 1,550 annually per award, a maximum of five. Art. 86: employer-awarded amount is stated as an individual element paid over thirteen instalments, not awarded automatically by the engine."
     },
     {
       "id": "seniority_differential_operatori",
@@ -1639,9 +1643,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_operatori_awards_are_paid_in_thirteen_instalments"
+        "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_operatori_awards_are_paid_in_thirteen_instalments",
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_selected_differentials_text.py::test_other_annex_g_differentials[OPERATORE-92.31]"
       ],
-      "remediation": "2024 art. 86(1), p. 101: \"differenziali stipendiali\" are caller-awarded individual pay in thirteen instalments; Annex G, p. 221 is an illegible image, so its figures are unverified."
+      "remediation": "Annex G PDF p. 223 (printed p. 221): operatori EUR 1,200 annually per award, a maximum of five. Art. 86: employer-awarded amount is stated as an individual element paid over thirteen instalments, not awarded automatically by the engine."
     },
     {
       "id": "seniority_ria_acquired",
@@ -1675,7 +1680,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
       ],
-      "remediation": "2024 Annex G, p. 221 and art. 86(1), p. 101: \"differenziali stipendiali\" awarded by the employer are paid on thirteen instalments; image figures cannot be verified."
+      "remediation": "Annex G PDF p. 223, printed p. 221: annual EUR 2,200 EP, 1,550 Funzionari, 1,350 Collaboratori, 1,200 Operatori, at most five; art. 86 pays awards in thirteen instalments."
     },
     {
       "id": "seniority_university_fixed_term_service",
@@ -1790,9 +1795,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[universita-aran-COLLABORATORE-1397.49]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_fixed_term_paid_period_text.py::test_90_paid_days_proportion_all_bands[universita-aran-COLLABORATORE-1528.12]"
       ],
-      "remediation": "2024 art. 105(1)(b), pp. 124-125: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted."
+      "remediation": "2024 art. 105(1)(b), pp. 124-125: sick pay full/reduced tiers are proportional to reference paid days from SicknessEpisode.prior_worked_days, with full pay for certified sickness under two months within the paid period; without prior work days, only the certain minimum is paid and a notice emitted. The same 2008 art. 35(15) reading includes Ateneo after day ten in the paid bands."
     },
     {
       "id": "sickness_full_reduced_bands",
@@ -1800,16 +1805,17 @@
       "variant": "full_reduced_bands",
       "source": {
         "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 35 cc. 1, 8"
+        "section": "Art. 35 cc. 1, 8, 15; art. 39 c. 2"
       },
       "discriminant": "full_reduced_bands",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules.cumulation.bands — a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83; Ordinary EP illness excludes both IND_ATENEO and POSIZIONE_EP as accessory, 2008 art. 35 c. 8(a) PDF p. 28; 2024 art. 112 PDF pp. 136-137.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands"
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_sickness_discipline_text.py::test_full_sick_pay_during_probation_and_reduced_bands",
+        "tests/knowledge/italian_payroll_engine/sickness/test_universita_protected_accessory_text.py::test_service_cause_keeps_pay_in_the_fifty_percent_band"
       ],
-      "remediation": "2008 pp. 28, 60 Arts. 35 c. 8, 83: 270 days full, 90 at 90%, 180 at 50% of fundamental tabular; Ateneo excluded."
+      "remediation": "CCNL 2008 art. 35(15) preserves 2000 art. 34(8)(a), fixed pensionable allowances. Ateneo is retained from day 11 and proportionately in reduced bands. 2008 art. 39(2) pays whole during protected service-cause illness. Locally assigned EP position pay on longer illness remains a declared residual; confirm whether it is covered by the fixed non-performance accessory clause."
     },
     {
       "id": "sickness_probation",
@@ -2102,8 +2108,8 @@
       "institute": "thirteenth_month",
       "variant": "probation_termination",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 20 c. 9"
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 94 c. 9"
       },
       "discriminant": "probation_termination",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/universita-aran.json#parameters.additional_months — compresi i ratei della tredicesima mensilità;",
@@ -2112,7 +2118,25 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_universita_exit_text.py::test_probation_exit_keeps_the_accrued_thirteenth"
       ],
-      "remediation": "2008 art. 20 c. 9 p. 17 pays the accrued thirteenth to the last effective day of probation service."
+      "remediation": "CCNL 18/1/2024 art. 94(9), PDF p. 112, retains accrued thirteenth through the last day of effective probation service; it replaces 2008 art. 20(9)."
+    },
+    {
+      "id": "thirteenth_month_reduced_pay",
+      "institute": "thirteenth_month",
+      "variant": "reduced_pay",
+      "source": {
+        "document_id": "dlcps-263-1946-art7",
+        "section": "Art. 7, comma 3; CCNL 16/10/2008 art. 93(1)(g)"
+      },
+      "discriminant": "reduced_pay",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#parameters.thirteenth_reduced_pay",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_reduced_thirteenth_text.py::test_reduced_university_thirteenth_amount",
+        "tests/knowledge/italian_payroll_engine/compensation/test_universita_reduced_thirteenth_text.py::test_sickness_and_criminal_allowance_ratei_use_the_paid_share"
+      ],
+      "remediation": "Art. 7(3), preserved by CCNL 2008 art. 93(1)(g), scales reduced sickness ratei. Precautionary criminal allowance scales the rateo instead of excluding it (worker-favourable interpretation; the statute distinguishes suspension of pay from reduced pay). The parental rateo remains intact under D.Lgs. 151/2001 art. 34(5)."
     },
     {
       "id": "thirteenth_month_university",
@@ -2466,13 +2490,13 @@
         "section": "Art. 39 c. 1"
       },
       "discriminant": "full_pay",
-      "rule": "CCNL Università 2008 art. 39 c. 1 PDF p. 30: full fundamental pay of art. 35 c. 8(a) PDF p. 28; art. 83 PDF p. 60 excludes Ateneo and EP position accessory pay on injury days. State employees receive no separate INAIL advance; the injury day itself retains ordinary pay.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_fundamental_not_accessory_pay"
+        "tests/knowledge/italian_payroll_engine/absence/test_universita_welfare_injury_text.py::test_workplace_injury_preserves_tabellare_and_ateneo"
       ],
-      "remediation": "2008 art. 39(1) p. 30, \"intera retribuzione\": full waiting pay, advanced INAIL indemnity and employer top-up preserve monthly pay."
+      "remediation": "2008 art. 39(1), art. 35(15) and art. 31(2) read with 2000 art. 34(8)(a): keep fixed pensionable Ateneo in work injury (declared). No nationally inferred local EP position restoration or separate INAIL advance."
     }
   ]
 }

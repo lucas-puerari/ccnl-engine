@@ -118,6 +118,35 @@ def test_short_appointment_pays_only_through_contract_end() -> None:
     ) == Decimal("141.55")
 
 
+@pytest.mark.parametrize(
+    ("role", "restored"),
+    [
+        ("academic_year_or_didactic_appointment", "1009.35"),
+        ("short_fixed_term_appointment", "504.68"),
+    ],
+)
+def test_ordinary_sickness_does_not_restore_professional_pay(
+    role: str, restored: str
+) -> None:
+    """2005 arts. 11(8)(a) and 13(1,4) pp. 11-13; 2010 art. 7 p. 6.
+
+    €2,523.41 * 12/30 = €1,009.364 before rounding (half is €504.682).
+    The engine rounds the waiting and integration segments separately.
+    No part of the €231.28 RPD is restored on either side of day 10.
+    """
+    result = commercio_run(
+        SicknessEpisode("sick", date(2026, 3, 11), date(2026, 3, 22)),
+        ccnl_id="afam-aran",
+        level_code="DOCENTE_PRIMA_FASCIA",
+        contract_type=FixedTerm(term_ends_on=date(2026, 10, 31)),
+        employment_period=EmploymentPeriod(date(2025, 11, 1), date(2026, 10, 31)),
+        roles=frozenset({role}),
+    )
+    assert sum(
+        i.amount for i in result.pay_items if i.kind == "sickness_item"
+    ) == Decimal(restored)
+
+
 def test_academic_year_restarts_paid_month() -> None:
     """Art. 13 c. 4, p. 13: November 1 restores EUR 100 after October."""
     prior = SicknessEpisode("earlier", date(2026, 10, 2), date(2026, 10, 31))
