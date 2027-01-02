@@ -37,7 +37,15 @@ Aggiungi il JSON in `tests/knowledge/italian_payroll_engine/period/validation_pa
 
 Scegli `ordinary_month`, `partial_month`, `variable`, `extra_month`, `annual_conguaglio`, `termination` o `employer_cost` come `scenario`.
 
-Indica anche i fatti che servono al calcolo: `family_composition` (`none` se non ci sono familiari), `employment_sector`, `contractual_funds`, `provincial_pay_element`, `territorial_elements` (importo mensile per codice), anzianità e `tfr_fund` (fondo, rivalutazioni e acconti a fine anno precedente). Nel lavoro domestico, `contributable_hours` sono le ore pagate del mese soggette a INPS. `opening: zero_balances_at_january` indica assenza di residui dell’anno prima e stessi dati per i mesi già calcolati. Dichiara `leave_carried: none` quando non ci sono ferie residue. Senza il dato, il motore non le paga alla cessazione.
+Indica anche i fatti che servono al calcolo:
+
+- `family_composition` (`none` se non ci sono familiari);
+- `employment_sector`, `contractual_funds`, `provincial_pay_element`;
+- `territorial_elements` (importo mensile per codice);
+- anzianità e `tfr_fund` (fondo, rivalutazioni e acconti a fine anno precedente);
+- `contributable_hours`, nel lavoro domestico: le ore pagate del mese soggette a INPS;
+- `opening: zero_balances_at_january`: nessun residuo dell’anno prima, e stessi dati per i mesi già calcolati;
+- `leave_carried: none` quando non ci sono ferie residue. Senza il dato, il motore non le paga alla cessazione.
 
 `inail_rate` è facoltativo: stringa decimale non negativa in per mille dalla posizione del datore, o `not_applicable` se il premio non è dovuto. Nella maggior parte dei casi sintetici `employer_cost` questo dato manca e compare il blocco `missing_fact inail_rate`, che riguarda solo il costo del datore. Molti di questi casi hanno anche altri blocchi per fatti mancanti. Un totale INPS senza INAIL non dimostra l’esenzione.
 
@@ -92,6 +100,12 @@ Registra nel pacchetto `artifact`, `provenance`, `versions.provider` e gli esiti
 }
 ```
 
-Dividi gli otto totali tra `totals` e `pending`, senza sovrapposizioni. I `pending` conservano in `outputs` il valore del motore. Specifica perimetro e tolleranza di ogni totale calcolato. Dichiara se comprende INAIL, fondo sanitario, addizionali, tredicesima e TFR. Registra progressivi, arrotondamento, differenze ed `excluded_items`, anche se vuoto. Conserva documento, SHA-256, data, ruolo di chi rivede, versione, anonimizzazione e diritto di conservazione.
+Dividi gli otto totali tra `totals` (calcolati dal fornitore) e `pending` (non calcolati), senza sovrapposizioni. Per i `pending`, `outputs` conserva il valore del motore. Per ogni totale calcolato specifica perimetro e tolleranza, e se comprende INAIL, fondo sanitario, addizionali, tredicesima e TFR. Registra progressivi, arrotondamento, differenze ed `excluded_items`, anche se vuoto. Conserva documento, SHA-256, data, ruolo di chi rivede, versione, anonimizzazione e diritto di conservazione.
 
-Il test respinge campi mancanti, valori diversi da quelli del fornitore, totali aperti dichiarati coperti e differenze oltre la tolleranza. Nell’esempio il fornitore non produce il premio INAIL per cedolino né il fondo sanitario. Quindi `employer_contributions` ed `employer_cost` restano aperti. `inputs.inail_rate = "9.5"` è illustrativo: serve la posizione reale. Un calcolo manuale o un’aliquota illustrativa non sono un’uscita indipendente del fornitore.
+Il test respinge:
+
+- campi mancanti;
+- valori diversi da quelli del fornitore;
+- totali aperti dichiarati coperti;
+- differenze oltre la tolleranza.
+ Nell’esempio il fornitore non produce il premio INAIL per cedolino né il fondo sanitario. Quindi `employer_contributions` ed `employer_cost` restano aperti. `inputs.inail_rate = "9.5"` è illustrativo: serve la posizione reale. Un calcolo manuale o un’aliquota illustrativa non sono un’uscita indipendente del fornitore.
