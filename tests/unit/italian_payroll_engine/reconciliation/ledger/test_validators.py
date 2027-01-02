@@ -170,6 +170,19 @@ def test_employer_cost_includes_the_bilateral_share_and_tfr_paid_to_funds(
     assert validators.check_employer_cost_identity(result) == []
 
 
+@pytest.mark.parametrize(("cost", "kept"), [(70, True), (100, False)])
+def test_an_advance_an_institution_gives_back_is_no_cost(
+    cost: int, *, kept: bool
+) -> None:
+    """Of 100 of cash pay INPS gives back 30: the cost is 70, not 100."""
+    cash = ledger_entry("base", AccountKind.CASH_EARNINGS, Decimal(100))
+    built = ResultBuilder(period_employer_cost=Decimal(cost), ledger_entries=(cash,))
+    result = replace(built.build(), recovered_advances=Decimal(30))
+
+    violations = validators.check_employer_cost_identity(result)
+    assert [v.actual for v in violations] == ([] if kept else [Decimal(70)])
+
+
 @pytest.mark.parametrize("occupational", [False, True])
 def test_occupational_tfr_excludes_the_ordinary_quota_but_not_pension_cost(
     *, occupational: bool

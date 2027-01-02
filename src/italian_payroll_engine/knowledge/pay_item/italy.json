@@ -29,8 +29,8 @@
     "tax": "exempt",
     "contribution": "excluded",
     "tfr": "excluded",
-    "cost": "employee_cash",
-    "legal_basis": "Assegno per il nucleo familiare, D.L. 69/1988 art. 2; not salary or consideration for work; caller states the benefit awarded."
+    "cost": "third_party_cash",
+    "legal_basis": "Assegno per il nucleo familiare, D.L. 69/1988 art. 2; not salary or consideration for work; caller states the benefit awarded. The employer pays it for INPS and sets it off against the contributions (D.P.R. 797/1955 artt. 42-43); a public administration is outside that scheme and bears it (art. 79)."
   },
   {
     "policy_id": "it/earning/loyalty_premium",
@@ -88,6 +88,20 @@
     "tfr": "excluded",
     "cost": "employee_cash",
     "legal_basis": "Art. 51 TUIR"
+  },
+  {
+    "policy_id": "it/earning/bilateral_income_support",
+    "policy_version": "2026.1",
+    "kinds": [
+      "bilateral_income_support_earning"
+    ],
+    "effective_from": "2000-01-01",
+    "effective_until": null,
+    "tax": "ordinary",
+    "contribution": "included",
+    "tfr": "excluded",
+    "cost": "third_party_cash",
+    "legal_basis": "Art. 51 TUIR; income support awarded by a bilateral fund, which pays it to the employer (CCNL agenzie di viaggio of 24 July 2019, income support annex points 12-16, p. 92); out of the TFR base."
   },
   {
     "policy_id": "it/earning/raccordo_element",
@@ -353,8 +367,8 @@
     "tax": "ordinary",
     "contribution": "excluded",
     "tfr": "excluded",
-    "cost": "employee_cash",
-    "legal_basis": "D.L. 663/1979 artt. 1-2 (conv. L. 33/1980): indemnity advanced for INPS, the days are covered by figurative contributions; art. 6 c. 2 TUIR"
+    "cost": "third_party_cash",
+    "legal_basis": "D.L. 663/1979 artt. 1-2 (conv. L. 33/1980): indemnity advanced for INPS, the days are covered by figurative contributions; art. 6 c. 2 TUIR; the employer sets the indemnity off in the contribution return (D.L. 663/1979 art. 1)"
   },
   {
     "policy_id": "it/indemnity/maternity",
@@ -367,8 +381,8 @@
     "tax": "ordinary",
     "contribution": "excluded",
     "tfr": "excluded",
-    "cost": "employee_cash",
-    "legal_basis": "Art. 51 TUIR"
+    "cost": "third_party_cash",
+    "legal_basis": "Art. 51 TUIR; indemnity paid for INPS and set off against the contributions: D.Lgs. 151/2001 artt. 22 c. 2 and 43 c. 1, D.Lgs. 148/2015 art. 7 c. 2"
   },
   {
     "policy_id": "it/indemnity/work_injury",
@@ -381,8 +395,8 @@
     "tax": "ordinary",
     "contribution": "excluded",
     "tfr": "excluded",
-    "cost": "employee_cash",
-    "legal_basis": "Art. 51 TUIR"
+    "cost": "third_party_cash",
+    "legal_basis": "Art. 51 TUIR; indemnity paid for the insurer, which refunds the employer: D.P.R. 1124/1965 art. 70"
   },
   {
     "policy_id": "it/tax/credit",

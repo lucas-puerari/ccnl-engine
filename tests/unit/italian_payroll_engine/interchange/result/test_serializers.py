@@ -26,14 +26,16 @@ def test_period_json_materialises_derived_ledger_and_gross() -> None:
     period = replace(
         ResultBuilder(period_gross=Decimal("930.01"), ledger_entries=(tax,)).build(),
         unpaid_absence_deduction=Decimal("30.00"),
+        recovered_advances=Decimal("12.50"),
     )
     text = result_to_json(period)
     payload = json.loads(text)
-    assert payload["schema_version"] == 1
+    assert payload["schema_version"] == 2
     assert payload["engine_version"] == engine_version
     assert payload["result"]["$type"] == "PeriodResult"
     assert payload["result"]["fields"]["period_gross"] == {"$decimal": "930.01"}
     assert payload["result"]["fields"]["payment_date"] == {"$date": "2026-01-28"}
+    assert payload["result"]["fields"]["recovered_advances"] == {"$decimal": "12.50"}
     assert payload["derived"]["paid_gross"] == {"$decimal": "900.01"}
     (line,) = payload["derived"]["remittance_summary"]["$tuple"]
     assert line["$type"] == "RemittanceLine"
