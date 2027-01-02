@@ -1063,7 +1063,7 @@
         "extra_months": false,
         "solidarity_rate": "0.1",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-ancc-rinnovo-2024-183889",
@@ -1077,16 +1077,19 @@
             "section": "Art. 16 Assistenza sanitaria integrativa",
             "quote": "sono iscritti al Fondo Coopersalute i lavoratori dipendenti [...] assunti a tempo indeterminato con contratto a tempo pieno e con contratto a tempo parziale, ad esclusione dei quadri [...] sono iscritti al Fondo Coopersalute i lavoratori [...] assunti con contratto di apprendistato [...] un contributo a carico dell'impresa, pari a: per tutto il personale assunto, iscritto al Fondo Coopersalute, 14,00 euro mensili per ciascun iscritto a partire dal 1° gennaio 2025"
           },
-          "extraction": {
-            "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-14T00:00:00Z",
-            "effective_from": "2025-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-14T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-14-ai-funds"
-          }
+          "transformation": "Art. 16 c. 6 (p. 5: 'È dovuta al Fondo Coopersalute una quota una tantum di iscrizione, a carico dell'impresa, pari a 30,00 euro per ciascun iscritto.'): enrolment_fee, 30.00 euro once, in the month the worker is enrolled."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2024-03-29",
+                "valid_until": null,
+                "value": "30.00"
+              }
+            ]
+          },
+          "first_only": true
         }
       },
       {
@@ -1146,6 +1149,56 @@
             "review_id": "2026-11-14-ai-funds"
           }
         }
+      },
+      {
+        "code": "contributo_servizio",
+        "description": "Contributo di servizio contrattuale, art. 223 and Allegato 10",
+        "rate_allowances": [
+          "CONTINGENZA",
+          "TERZO_ELEMENTO",
+          "INDENNITA_FUNZIONE"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "extra_months": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "156",
+            "section": "Allegato 10 art. 1",
+            "quote": "viene fissato nella misura dello 0,10% sull'ammontare delle retribuzioni mensili lorde e sono tenuti a corrisponderlo tanto le cooperative che i propri dipendenti"
+          },
+          "transformation": "The clause read as written."
+        },
+        "on_statement": true
       }
     ],
     "employer_funds": [
@@ -1195,6 +1248,43 @@
             "verified_at": "2026-11-14T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-funds"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2011-01-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-h016-92765",
+                "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+                "published_on": "2011-12-22",
+                "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+              },
+              "page": "27",
+              "section": "Art. 15 c. 3",
+              "quote": "Viene stabilito l'obbligo di effettuare un versamento al momento dell'adesione al Fondo a titolo di iscrizione, pari a euro 15,50 di cui euro 3,62 a carico del dipendente"
+            },
+            "transformation": "The clause read as written."
           }
         }
       }
@@ -4277,7 +4367,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "b163b135c7dbe228b1b1b7346bc2f0f8844ed4710de9f0164333afd3cef56d93",
+    "source_hash": "a4a29abca02b2ef07d18fd0fb980cd3b7d8b512874ce06c9650fae4232f9d7ff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6109,6 +6199,105 @@
           "quote": "una media mensile, riferita al periodo non eccedente l'anno, che sia superiore almeno del 5% (cinque per cento) alla paga base nazionale conglobata"
         },
         "transformation": "The clause read as written."
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "85",
+            "section": "Art. 142 c. 2",
+            "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore “pro-capite” per triennio, utilizzabili anche in un solo anno"
+          },
+          "transformation": "The clause read as written."
+        }
+      },
+      "exam_selection": {
+        "annual_days": 15,
+        "years": 1,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "84",
+            "section": "Art. 141 c. 2",
+            "quote": "Sono riconosciuti permessi retribuiti tutti i giorni di esami e due giorni precedenti gli esami stessi per un massimo di cinque esami l'anno."
+          },
+          "transformation": "The clause read as written."
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "6",
+          "5",
+          "4",
+          "4S",
+          "3",
+          "3S",
+          "2",
+          "1",
+          "Q"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h016-92765",
+              "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo definitivo 22 dicembre 2011 (CNEL H016, deposito 92765)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92765",
+              "published_on": "2011-12-22",
+              "sha256": "0743a8e016dce146bf5e65f7fff2fbeda8b1c152d3d675ba6bd42d76d5c67e9c"
+            },
+            "page": "107",
+            "section": "Art. 208 c. 1 III",
+            "quote": "multa nella misura non eccedente l'importo di quattro ore di retribuzione"
+          },
+          "transformation": "The clause read as written."
+        }
+      }
+    ],
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h016-183889-ipotesi-2024-03-29",
+            "title": "Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "published_on": "2024-04-02",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          },
+          "page": "9",
+          "section": "Art. 18 c. 1",
+          "quote": "l'impresa provvederà alla trattenuta del contributo associativo-sindacale ai dipendenti che ne facciano richiesta mediante consegna di una lettera di delega"
+        },
+        "transformation": "The clause does not say on how many payments: twelve monthly payslips, the reading of the Confcommercio agreement."
       }
     }
   }
