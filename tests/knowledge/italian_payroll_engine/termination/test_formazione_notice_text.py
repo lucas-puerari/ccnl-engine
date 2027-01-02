@@ -16,7 +16,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.employment.period.inputs import TerminationCause
+from italian_payroll_engine.inputs import TerminationCause
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
