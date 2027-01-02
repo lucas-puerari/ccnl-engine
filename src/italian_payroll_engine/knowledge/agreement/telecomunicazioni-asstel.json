@@ -978,7 +978,155 @@
           "transformation": "From February 2027 the 0.45% becomes 0.75%: with the 0.80%, 1.55% in place of the FIS and CIGS shares, two thirds employer (1.0333%), one third worker (0.5167%)."
         }
       }
-    ]
+    ],
+    "employer_funds": [
+      {
+        "code": "TELEMACO",
+        "description": "Telemaco, fondo pensione della filiera delle telecomunicazioni",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.016"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "154",
+            "section": "Allegato 1, parte generale; the same words in the CRM/BPO part, p. 156",
+            "quote": "1,6% dal 01/01/2026"
+          },
+          "transformation": "1.6% from the employer to who is a member of the fund (Allegato 10, pp. 204-205), on the pay that is the base of the TFR (art. 52). The minimum of the worker, 1% of the same base, is in the agreement on the fund of 30 April 2003 (CNEL archive, K411, deposit 5497).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "sanita_tlc",
+        "description": "Fondo SANITA' TLC (art. 55)",
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2026-07-01",
+                "valid_until": "2027-01-01",
+                "value": "60"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": null,
+                "value": "120"
+              }
+            ]
+          }
+        },
+        "excludes_probation": true,
+        "minimum_fixed_term_months": 12,
+        "apprentices_permanent": true,
+        "default_paid": true,
+        "late_entry_whole": true,
+        "charged_in_month": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "7"
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "value": "1"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "123",
+            "section": "Art. 55 c. 3",
+            "quote": "un contributo complessivo pro capite pari a 120€ annui a carico azienda"
+          },
+          "transformation": "120.00 a year from the employer alone. The fund started on 1 July 2026: 60.00 for that half year, 120.00 from 2027, not divisible, whole for a hire during the year (fund circular 1/2026, https://sanitatlc.it/wp-content/uploads/2026/09/Prot.01_2026-FONDO-SANITA_-TLC-CIRCOLARE-1-2026.pdf, sha256 a21b3dfcbaa1707a8071404980985abe56d64f3d91b3841cf50df46993735ce4; Regolamento of 15 October 2026, art. 2.3.3). DECLARED READING: the yearly amount is charged in January, and in July for 2026.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ],
+    "equalisation_element": {
+      "code": "EGR",
+      "yearly": "260",
+      "paid_in_month": 4,
+      "month_min_days": 16,
+      "part_time_proportional": true,
+      "settled_on_termination": true,
+      "termination_ratei": true,
+      "deduct_individual": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "published_on": "2025-11-11"
+          },
+          "page": "125",
+          "section": "Art. 56",
+          "quote": "un importo annuo pari a 260€ lordi, ovvero una cifra inferiore fino a concorrenza in caso di presenza di un trattamento economico aggiuntivo a quello fissato dal CCNL"
+        },
+        "transformation": "Paid in April for the twelfths worked the year before by who had no result bonus and nothing above the CCNL (EmployerProfile.second_level_premium, PriorYearTaxFacts.pay_above_ccnl), out of the TFR. DECLARED READING of c. 4: who leaves is paid also the months of the current year, since the amount matures month by month. The clause is of permanent staff: a fixed-term worker is paid it too, no field tells them apart (census row equalisation_element_permanent_only).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2027-01-02T14:00:00Z",
+          "effective_from": "2026-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -1164,6 +1312,37 @@
       },
       "absent_subsectors": [
         "crm_bpo"
+      ],
+      "passages": [
+        {
+          "to": "A2",
+          "after_months": 18,
+          "condition": "classified under the text in force to 30 June 2026",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "54",
+              "section": "Art. 23, capitolo D, punto 1",
+              "quote": "il 2° livello dopo 18 mesi di effettivo servizio"
+            },
+            "transformation": "The caller states the level: the run gives a notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
       ]
     },
     {
@@ -1349,6 +1528,66 @@
       },
       "absent_subsectors": [
         "crm_bpo"
+      ],
+      "passages": [
+        {
+          "to": "B1",
+          "after_months": 12,
+          "condition": "new to the customer care job",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "59",
+              "section": "Art. 23, nota a verbale",
+              "quote": "per un periodo non superiore ai dodici mesi"
+            },
+            "transformation": "Workers new to the job stay at the 2nd level for 12 months at most. The caller states the level: the run gives a notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "to": "B1",
+          "after_months": 36,
+          "condition": "classified under the text in force to 30 June 2026",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "54",
+              "section": "Art. 23, capitolo D, punto 1",
+              "quote": "36 mesi"
+            },
+            "transformation": "The caller states the level: the run gives a notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
       ]
     },
     {
@@ -3007,7 +3246,38 @@
           "effective_from": "2026-01-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "CRM-B1",
+          "after_months": 18,
+          "condition": "classified under the text in force to 30 June 2026",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "54",
+              "section": "Art. 23, capitolo D, punto 1",
+              "quote": "il 2° livello dopo 18 mesi di effettivo servizio"
+            },
+            "transformation": "The caller states the level: the run gives a notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "CRM-B1",
@@ -3257,7 +3527,67 @@
           "effective_from": "2026-01-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "CRM-B2",
+          "after_months": 12,
+          "condition": "new to the customer care job",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "141",
+              "section": "Art. 4, nota a verbale",
+              "quote": "privo di esperienza lavorativa nella mansione"
+            },
+            "transformation": "Workers new to the job stay at the 2nd level for 12 months at most. The caller states the level: the run gives a notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "to": "CRM-B2",
+          "after_months": 36,
+          "condition": "classified under the text in force to 30 June 2026",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "54",
+              "section": "Art. 23, capitolo D, punto 1",
+              "quote": "36 mesi"
+            },
+            "transformation": "The caller states the level: the run gives a notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "CRM-B2",
@@ -5200,7 +5530,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "8dcfb98af7ec291d529119dde557fe50c029279e85a086b006263a3d7ea764e5",
+    "source_hash": "ac23b093f6d831bf105097be43c00215c8d22b0611536c86f433890cc389cb99",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6584,6 +6914,220 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "72"
+            }
+          ],
+          "month_credit": "calendar_days",
+          "extra_hours": [
+            {
+              "hours": "8",
+              "min_weekly_shifts": 15,
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-tlc-2025-11-11",
+                    "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                    "kind": "associazione",
+                    "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                    "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                    "published_on": "2025-11-11"
+                  },
+                  "page": "75",
+                  "section": "Art. 26 c. 9",
+                  "quote": "un ulteriore permesso annuo retribuito di otto ore"
+                },
+                "transformation": "Eight hours a year more for the workers on 15 or more shifts a week (Employment.weekly_shifts).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2027-01-02T14:00:00Z",
+                  "effective_from": "2026-01-01",
+                  "verification_status": "unverified"
+                }
+              }
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "74",
+              "section": "Art. 26 c. 9",
+              "quote": "viene riconosciuta una riduzione dell’orario di lavoro di 72 ore in ragione di anno di servizio"
+            },
+            "transformation": "72 hours a year, a twelfth for each month; a part month by its calendar days.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "78",
+              "section": "Art. 28 c. 6",
+              "quote": "i lavoratori potranno fruire di quattro giorni di permesso individuale retribuito nel corso di ciascun anno"
+            },
+            "transformation": "Four days of eight hours, 'ridotti in proporzione ai mesi di effettivo servizio'. DECLARED READING: a month counts past its 15th day, as for the ferie and the thirteenth of the same text.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2027-01-02T14:00:00Z",
+              "effective_from": "2026-01-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
+      "permit_deadline": {
+        "carry_until_month": 6,
+        "carry_years": 2,
+        "carry_fixed": true,
+        "buckets": [
+          "rol"
+        ],
+        "permits_hourly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "75",
+            "section": "Art. 26 c. 12",
+            "quote": "in un apposito Conto ore individuale per un ulteriore periodo di 18 mesi [...] le eventuali ore che risultassero ancora accantonate, saranno liquidate con la retribuzione in atto nel mese di scadenza"
+          },
+          "transformation": "The hours of a year go to the conto ore and last 18 months from its end: those of 2024 are paid in June 2026, at the hour of that month.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "84",
+            "section": "Art. 31 c. 8",
+            "quote": "spetterà il pagamento delle ferie residue maturate e non fruite"
+          },
+          "transformation": "Ferie at 1/26 of the month (art. 40 c. 3). DECLARED READING: the hours of permit left are paid at the hour too, as the conto ore is at its end.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "84",
+            "section": "Art. 31 c. 6",
+            "quote": "La frazione di mese superiore a quindici giorni sarà considerata a questi effetti come mese intero"
+          },
+          "transformation": "A twelfth for each month of service; a part month past its 15th day is whole.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "payout_after_months": 18,
+        "year_end": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "83",
+            "section": "Banca ore",
+            "quote": "potranno fruirlo con le modalità e quantità previste per il conto ore di cui all’ art. 26"
+          },
+          "transformation": "The hours of overtime the worker asks to rest are kept as those of the conto ore, 18 months. DECLARED READING: the 18 months run from the month of the work, the earlier of the two days the text allows.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -6815,6 +7359,33 @@
             "verified_at": "2026-12-23T19:48:42Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-telecomunicazioni-asstel-work-injury-pay"
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "88",
+            "section": "Art. 32 c. 5",
+            "quote": "un permesso di quindici giorni consecutivi"
+          },
+          "transformation": "Fifteen days at whole pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
           }
         }
       }
@@ -8988,6 +9559,145 @@
           }
         }
       }
-    }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "91",
+            "section": "Art. 33 c. 2",
+            "quote": "per un massimo di 150 ore pro-capite per triennio"
+          },
+          "transformation": "150 paid hours in three years.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "university_exam": {
+        "hours": "72",
+        "years": 1,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "92",
+            "section": "Art. 34 c. 4",
+            "quote": "ulteriori nove giorni lavorativi complessivi in ragione d’anno civile"
+          },
+          "transformation": "Nine working days of eight hours a year.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "exam_preparation": {
+        "per_event_hours": "16",
+        "years": 1,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "92",
+            "section": "Art. 34 c. 3",
+            "quote": "per i due giorni lavorativi, precedenti la sessione di esami"
+          },
+          "transformation": "Two working days of eight hours before the session, beside the exam days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "A1",
+          "A2",
+          "B1",
+          "B2",
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "D1",
+          "CRM-A1",
+          "CRM-B1",
+          "CRM-B2",
+          "CRM-B3",
+          "CRM-C1",
+          "CRM-C2",
+          "CRM-C3",
+          "CRM-C4",
+          "CRM-D1"
+        ],
+        "hours": "3",
+        "of_minimum": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "111",
+            "section": "Art. 46 c. 1 c)",
+            "quote": "multa non superiore a tre ore della retribuzione base"
+          },
+          "transformation": "Three hours of the minimum. DECLARED READING: 'retribuzione base' is the minimum without the sector element, the lower limit, in favour of the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2027-01-02T14:00:00Z",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    ]
   }
 }

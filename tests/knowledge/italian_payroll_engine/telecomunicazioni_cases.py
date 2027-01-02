@@ -11,16 +11,30 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
-from italian_payroll_engine.inputs import WorkerCategory
-from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+    PeriodResult,
+)
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    PeriodState,
+    Permanent,
+    RunKind,
+    SeniorityFact,
+    SenioritySource,
+    TerminationCause,
+    WorkerCategory,
+)
 
 if TYPE_CHECKING:
-    from italian_payroll_engine import PeriodResult
-    from italian_payroll_engine.balance.models import PeriodState
     from italian_payroll_engine.events import WorkEvent
-    from italian_payroll_engine.inputs import EmploymentPeriod
-
-__all__ = ["CCNL", "amount", "cents", "events_pay", "run_tlc"]
 
 CCNL = "telecomunicazioni-asstel"
 
@@ -28,7 +42,7 @@ CCNL = "telecomunicazioni-asstel"
 def run_tlc(
     month: int = 3,
     *,
-    kind: str = "regular",
+    kind: RunKind = RunKind.REGULAR,
     level: str = "C1",
     hired: date = date(2025, 1, 1),
     ended: date | None = None,
@@ -43,21 +57,37 @@ def run_tlc(
     Returns:
         The payroll result for the specified month and events.
     """
-    category = (
-        WorkerCategory.QUADRO if level.endswith("D1") else WorkerCategory.IMPIEGATO
-    )
-    worker = {"level_code": level, "category": category, **(employment or {})}
-    return run(
-        kind,
-        month,
-        ccnl=CCNL,
-        hired=hired,
-        ended=ended,
-        period=period,
-        events=events,
-        employment=worker,
-        employer=employer,
-        opening=opening,
+    worker: dict[str, Any] = {
+        "ccnl_id": CCNL,
+        "level_code": level,
+        "category": WorkerCategory.QUADRO
+        if level.endswith("D1")
+        else WorkerCategory.IMPIEGATO,
+        "contract_type": Permanent(),
+        "employment_period": period
+        or EmploymentPeriod(
+            hired,
+            ended,
+            TerminationCause.DISMISSAL if ended else None,
+            just_cause=False if ended else None,
+        ),
+        "seniority": SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        "pension_fund": NoPensionFund(),
+        "tfr_treasury_fund": False,
+        **(employment or {}),
+    }
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun(run_kind=kind, month=month, year=2026),
+            payment_date=date(2026, month, 27),
+            employment=Employment(**worker),
+            employer=EmployerProfile(**{
+                "headcount": Headcount(20),
+                **(employer or {}),
+            }),
+            facts=PeriodFacts(events=events),
+            opening_state=opening or PeriodState.zero(),
+        )
     )
 
 
