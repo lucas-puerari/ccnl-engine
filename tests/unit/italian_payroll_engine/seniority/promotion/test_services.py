@@ -24,6 +24,7 @@ from italian_payroll_engine.inputs import (
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.seniority.models import StepStart
 from italian_payroll_engine.seniority.promotion.services import (
     _earlier_nomination_notice,
     _kept_from_higher_level,
@@ -138,7 +139,7 @@ def test_qd4_asks_for_an_unstated_qd3_nomination(
         assert issue.fact == "seniority"
         assert "SeniorityPromotion.earlier" in issue.message
         assert issue.status is CalculationStatus.PROVISIONAL
-        assert not issue.blocks
+        assert issue.blocks is False
         assert issue.capability == "seniority"
         assert issue.source is not None
         assert issue.source.page == "86, 227, 249"
@@ -260,3 +261,42 @@ def test_no_notice_when_no_higher_increment_is_kept(reason: str) -> None:
         ctx = _with_bus_rules(ctx, permanent_only=True)
 
     assert _kept_from_higher_level(ctx) is None
+
+
+@pytest.mark.parametrize(
+    ("category", "ended", "comparison"),
+    [
+        (WorkerCategory.OPERAIO, None, "51.96 a month full time and not 50.70"),
+        (WorkerCategory.OPERAIO, 14, "26.61 a month full time and not 25.35"),
+        (WorkerCategory.OPERAIO, 15, "51.96 a month full time and not 50.70"),
+        (WorkerCategory.IMPIEGATO, None, "26.61 a month full time and not 25.35"),
+    ],
+    ids=["whole-month", "left-the-day-before", "left-on-the-day", "own-timing"],
+)
+def test_the_notice_reads_the_step_clock_of_the_worker(
+    category: WorkerCategory, ended: int | None, comparison: str
+) -> None:
+    """Service from 15 March 2022: the 48th month counts in March 2026.
+
+    Not for who leaves before the 15th, nor for a category still paid from
+    the next month (47 months on 1 March).
+    """
+    hired = date(2022, 3, 15)
+    ctx = run_context(
+        _BUS,
+        "C4",
+        category=category,
+        seniority=_moved(hired, "C3"),
+        employment_period=EmploymentPeriod(
+            hired, None if ended is None else date(2026, 3, ended)
+        ),
+    )
+    timing = StepStart(
+        default="same_month", by_category={WorkerCategory.IMPIEGATO: "next_month"}
+    )
+    ctx = _with_bus_rules(ctx, step_start=timing)
+
+    issue = _kept_from_higher_level(ctx)
+
+    assert issue is not None
+    assert comparison in issue.message
