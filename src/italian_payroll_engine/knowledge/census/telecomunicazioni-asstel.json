@@ -1688,6 +1688,21 @@
       "remediation": "The three more months of c. 20 are of a company agreement"
     },
     {
+      "id": "paid_leave_marriage_clerk_in_probation",
+      "institute": "paid_leave",
+      "variant": "marriage_clerk_in_probation",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32 c. 5"
+      },
+      "discriminant": "marriage_clerk_in_probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Open, to be decided: the clause leaves the probation out and the run pays an impiegato or a quadro all the same, 994.37 at level C1 for the 15 days. The law once relied on, R.D.L. 1334/1937, is repealed (D.L. 112/2008). Adding the two categories to after_probation stops the pay."
+    },
+    {
       "id": "paid_leave_marriage_fifteen_days",
       "institute": "paid_leave",
       "variant": "marriage_fifteen_days",
@@ -1703,6 +1718,26 @@
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_the_marriage_leave_is_paid_whole"
       ],
       "remediation": "Recheck art. 32 c. 5 at the next renewal"
+    },
+    {
+      "id": "paid_leave_marriage_operaio_in_probation",
+      "institute": "paid_leave",
+      "variant": "marriage_operaio_in_probation",
+      "source": {
+        "document_id": "ccnl-tlc-2025-11-11",
+        "section": "Art. 32 c. 5"
+      },
+      "discriminant": "marriage_operaio_in_probation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_a_probation_not_stated_is_asked",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_an_operaio_in_probation_keeps_what_inps_owes[day-after]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_an_operaio_in_probation_keeps_what_inps_owes[into-april]",
+        "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_permits_text.py::test_an_operaio_in_probation_keeps_what_inps_owes[last-day-of-probation]"
+      ],
+      "remediation": "An operaio in probation keeps what INPS owes alone. Another model still has to read p. 88."
     },
     {
       "id": "paid_leave_violence_accrual",

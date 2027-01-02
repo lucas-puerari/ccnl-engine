@@ -2074,7 +2074,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/telecomunicazioni-asstel",
       "ruleset_version": "2026.2",
-      "source_hash": "3806e492b0d61b8527ef90b6eae4e17e298db466714dba0f7b34f111031452d1",
+      "source_hash": "2f6172bb0219c2e4a42e740691a3598ede6358137c2d11251c10c3849791e029",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/telecomunicazioni-asstel.json.gz"
@@ -4838,7 +4838,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "75469edf5deaf41ba4add40aef57196beeb7776a811746f26a467e4c770f83ae",
+      "source_hash": "e897c89df8492496db80fb9331aa91afb30b3a45472fb7db344cc0e51b75c6e6",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/telecomunicazioni-asstel.json.gz",

@@ -2065,6 +2065,26 @@
       "requirement_ids": [
         "equalisation_element_unprotected_absence"
       ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_operaio_in_probation",
+      "clause": "Art. 32 c. 5",
+      "page": 88,
+      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni",
+      "requirement_ids": [
+        "paid_leave_marriage_operaio_in_probation"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "marriage_clerk_in_probation",
+      "clause": "Art. 32 c. 5",
+      "page": 88,
+      "quote": "Al lavoratore non in prova che contragga matrimonio sarà concesso un permesso di quindici giorni",
+      "requirement_ids": [
+        "paid_leave_marriage_clerk_in_probation"
+      ]
     }
   ],
   "exclusions": [
