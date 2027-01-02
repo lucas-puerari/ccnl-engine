@@ -7,32 +7,32 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.seniority.freeze.rules import (
     freezes_at,
     freezes_of_hire,
-    months_without_freeze,
+    matured_without_freeze,
 )
+from italian_payroll_engine.seniority.inputs import SeniorityFact
+from italian_payroll_engine.seniority.maturation.rules import step_service_date
 
 if TYPE_CHECKING:
     from datetime import date
 
-    from italian_payroll_engine.seniority.inputs import SeniorityFact
-    from italian_payroll_engine.seniority.models import SeniorityIncrements
+    from italian_payroll_engine.seniority.models import SeniorityIncrements, StepTiming
+    from italian_payroll_engine.seniority.promotion.inputs import SeniorityPromotion
 
 
-def promotion_months(
+def restart_passage(
     rules: SeniorityIncrements,
     level: str,
     fact: SeniorityFact | None,
     hired: date | None,
-    day: date,
-) -> int | None:
-    """Count months from the nomination rather than hire in restart grades.
-
-    A nomination on 15 March 2022 first pays a EUR 109.61 step on 1 March
-    2026; the seventh step is EUR 767.27 in total, the eighth adds zero.
-    Earlier certified cohorts retain their own rules and recorded awards.
+    *,
+    require_start: bool = False,
+) -> SeniorityPromotion | None:
+    """Find the passage that anchors the clock of the current level.
 
     Returns:
-        The age of the new clock in convention months, or None without a
-        qualifying nomination.
+        The earliest relevant nomination (or the first recorded passage
+        within the restart grades if no earlier nomination is known and
+        ``require_start`` is false), or None without a matching passage.
     """
     if (
         level not in rules.restart_on_promotion
@@ -43,9 +43,47 @@ def promotion_months(
     cutoff = rules.promotion_restart_hired_after
     if cutoff is not None and (hired is None or hired <= cutoff):
         return None
-    start = fact.promotion.effective_on
-    months = (day.year - start.year) * 12 + day.month - start.month
-    if fact.promotion.from_level == level or months < 0:
+    nomination = fact.promotion
+    while (
+        nomination.from_level in rules.restart_on_promotion
+        and nomination.earlier is not None
+    ):
+        nomination = nomination.earlier
+    if require_start and nomination.from_level in rules.restart_on_promotion:
         return None
-    freezes = freezes_of_hire(freezes_at(rules, level), months, day, hired)
-    return months_without_freeze(months, freezes, start.replace(day=1), day)
+    return nomination
+
+
+def legacy_promotion_clocks(
+    rules: SeniorityIncrements,
+    level: str,
+    fact: SeniorityFact,
+    hired: date | None,
+    pay: date,
+    timing: StepTiming,
+    service: int,
+) -> tuple[int | None, tuple[int, int]]:
+    """Age a legacy clock at the pay cutoff and on the actual award date.
+
+    Returns:
+        Any nomination override, and the award/run pair for stated steps.
+    """
+    passage = restart_passage(rules, level, fact, hired, require_start=True)
+    cutoff = step_service_date(pay, timing)
+    if passage is None or cutoff < passage.effective_on:
+        return None, (fact.months, service)
+    anchor = SeniorityFact.since(passage.effective_on, fact.source)
+
+    def months_at(day: date) -> int:
+        months = anchor.service_months_on(day)
+        if months is None:
+            return 0
+        freezes = freezes_of_hire(freezes_at(rules, level), months, day, hired)
+        return max(
+            0,
+            matured_without_freeze(months, freezes, anchor, day)
+            + (fact.step_months_adjustment or 0),
+        )
+
+    now = months_at(cutoff)
+    return now, (months_at(fact.as_of), now)

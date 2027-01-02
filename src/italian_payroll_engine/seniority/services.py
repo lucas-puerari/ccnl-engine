@@ -1,8 +1,8 @@
 """Seniority of a run: whether it is known, required and what it pays.
 
 The recognised seniority is a fact of the employment
-(:class:`~italian_payroll_engine.employment.fact.inputs.SeniorityFact`),
-aged to the first day of the competence month.  It is required only when
+(:class:`~italian_payroll_engine.seniority.inputs.SeniorityFact`). The run
+ages it to the competence month under the CCNL. It is required only when
 the level pays seniority increments to the worker's category, or holds an
 allowance gated by months of service.  The run always records a
 ``seniority`` decision whose reason is one of :data:`REASONS`.
@@ -14,7 +14,6 @@ incomplete issue names the missing fact, so the result is not payable.
 
 from __future__ import annotations
 
-import calendar
 from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
@@ -29,11 +28,13 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.seniority.category.rules import increments_category_issue
+from italian_payroll_engine.seniority.clock.services import service_clocks
 from italian_payroll_engine.seniority.cohort.rules import (
     frozen_increments_issue,
     frozen_unstated,
 )
 from italian_payroll_engine.seniority.credit.rules import credited_increment_months
+from italian_payroll_engine.seniority.maturation.rules import seniority_months_at
 from italian_payroll_engine.seniority.rules import (
     NOT_APPLICABLE_BY_CONTRACT,
     increments_apply,
@@ -79,37 +80,13 @@ REASONS = frozenset({
 _NONE = "none"
 
 
-def seniority_months_at(
-    fact: SeniorityFact | None, competence: date, mid_month_days: int | None = None
-) -> int | None:
-    """Return the months of recognised service a run counts.
-
-    With ``mid_month_days``, a month completed in the competence month with
-    more than those days of it left counts from its first day.
-
-    Returns:
-        The months completed by ``competence``, the first day of the
-        competence month, zero when the service starts within the month, or
-        by the last day that leaves more than ``mid_month_days``; ``None``
-        when the seniority is not known.
-    """
-    if fact is None:
-        return None
-    months = fact.months_in_month(competence.year, competence.month)
-    if mid_month_days is None:
-        return months
-    last = calendar.monthrange(competence.year, competence.month)[1]
-    day = date(competence.year, competence.month, last - mid_month_days - 1)
-    return max(months, fact.service_months_on(day) or 0)
-
-
 @dataclass(frozen=True)
 class RunSeniority:
     """Whether the seniority of a run is known and needed, and what it pays.
 
     Attributes:
         fact: Recognised seniority of the request, if supplied.
-        months: Months of service the run counts, ``None`` when unknown.
+        months: Months reported for the seniority decision, ``None`` when unknown.
         increments: Whether the level pays increments to the worker.
         gated: Codes of the allowances gated by months of service.
         amount: Seniority amount of the run's pay chain.
@@ -226,8 +203,7 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
     rules = ccnl.parameters.seniority_increments
     request = ctx.request
     day = service_pay_date(ctx.contract.tctx.pay, ccnl, request.employment_period)
-    months = seniority_months_at(request.seniority, day, rules.mid_month_days)
-    credited = credited_increment_months(months, rules, request)
+    months, credited = _decision_clocks(ctx, day)
     increments = not term_excluded(rules, request.contract_type) and increments_apply(
         rules,
         level.code,
@@ -270,6 +246,22 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
             )
         ),
     )
+
+
+def _decision_clocks(ctx: RunContext, day: date) -> tuple[int | None, int | None]:
+    """Read the step clock used by the monthly chain for a same-month rule.
+
+    Returns:
+        The known service and reported increment months. For older rules the
+        decision retains its recognised-service input with training credit.
+    """
+    ccnl, level = ctx.contract.ccnl, ctx.contract.level
+    rules, request = ccnl.parameters.seniority_increments, ctx.request
+    timing = rules.step_start.for_category(ctx.worker_category)
+    if timing != "same_month":
+        months = seniority_months_at(request.seniority, day, timing)
+        return months, credited_increment_months(months, rules, request)
+    return service_clocks(ccnl, request, ctx.worker_category, day, level.code)[:2]
 
 
 def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecision:

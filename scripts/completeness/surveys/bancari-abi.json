@@ -3462,6 +3462,6 @@
       "quote": "le Parti\nraccomandano alle imprese di anticipare - con la\nmassima ampiezza possibile, nelle situazioni\ncaratterizzate da significativi elementi oggettivi di\nriscontro e per tutti i gradi di giudizio - le spese legali"
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "all 784 pages are read and logged, but part of the logged institute/variant pairs (historical annexes, mission bands by city size, notice matrices) still await row-by-row reconciliation"
+  "perimeter_verified": true,
+  "perimeter_reason": "All 412 pages of the signed coordinated text of 14 July 2025 were read a second time by another model on 1 January 2027, looking for a pay clause without a row: every one it named is now a row, or is stated in the row that computes it. The other texts (the renewal of 23 November 2023, the agreements of 2015 and 2019) were read and logged at the first survey alone: the coordinated text takes them in."
 }

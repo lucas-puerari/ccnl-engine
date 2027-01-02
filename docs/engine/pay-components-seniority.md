@@ -67,3 +67,7 @@ Se il lavoratore torna a un livello già ricoperto dopo mansioni superiori tempo
 `SeniorityFact.step_months_adjustment` rinvia o anticipa gli scatti di un numero intero di mesi. Per i tecnologi universitari indica `-12` per valutazione negativa o sospensione fino a cinque giorni; `-24` per sospensione più lunga. Senza comunicazione dell’Ateneo il motore presume una valutazione positiva.
 
 Per questo CCNL la posizione diventa pagabile il 1° gennaio successivo all’anno in cui si completa il servizio richiesto. Gli scatti diventati pagabili dopo `IndividualElement.as_of` possono ridurre il superminimo assorbibile, oltre agli aumenti tabellari. Serve l’anzianità riconosciuta. Il residuo non scende sotto zero; negli altri CCNL gli scatti non si assorbono così.
+
+Per l’assegno ad personam ABI dell’art. 107 c. 5, usare `IndividualElement.steps_only=True` e indicare `as_of`: il rinnovo del minimo non riduce l’assegno e ogni scatto pagato dopo quella data lo riduce per l’intero importo, fino a zero. A un nuovo passaggio di livello il datore indica il residuo aggiornato e la sua data. Il valore predefinito (`False`) lascia invariata la regola di assorbimento ordinaria.
+
+Nel passaggio ABI a QD3 o QD4, se la nomina riavvia l’orologio e il servizio alla nomina poteva già dare diritto a uno scatto, indicare in `SeniorityFact.earned` l’importo e il numero di scatti convertiti (anche zero). L’assegno ex intesa 8 dicembre 2007 resta distinto: ogni nuovo scatto QD3 pagato ne assorbe €53,76, non l’intero scatto.

@@ -11,6 +11,7 @@ from italian_payroll_engine.absence.inputs import AbsenceEvent
 from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
 from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from italian_payroll_engine.apprenticeship.progress.rules import request_half
+from italian_payroll_engine.compensation.entry.absences.rules import daily_hours
 from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
@@ -25,6 +26,7 @@ from italian_payroll_engine.leave.accrual.abolished.rules import (
     festivities_served,
 )
 from italian_payroll_engine.leave.accrual.absence.services import month_absences
+from italian_payroll_engine.leave.accrual.absence.weekly.rules import whole_days
 from italian_payroll_engine.leave.accrual.models import AccrualFacts
 from italian_payroll_engine.leave.accrual.patron.rules import patron_permit_day
 from italian_payroll_engine.leave.accrual.rules import month_service, worked_weeks
@@ -113,6 +115,73 @@ def _sick_twelfths(ctx: RunContext, rules: LeaveRules) -> Decimal:
     return sick_month_adjustment(ctx)
 
 
+def _scheduled_hours(ctx: RunContext) -> tuple[Decimal, ...]:
+    """Use the hours of the worker's scheduled days.
+
+    Returns:
+        The stated daily pattern, or the scheduled days at the stated or
+        contractual day length used to recognise whole-day permits.
+    """
+    request, contract = ctx.request, ctx.contract
+    week = _week_hours(request)
+    if (
+        request.work_pattern is not None
+        and request.work_pattern.weekday_hours is not None
+    ):
+        return week
+    work = contract.ccnl.work_rules
+    absence = None if work is None else work.absence_rules
+    if (
+        request.weekly_hours is None
+        and request.full_time_weekly_hours is None
+        and absence is not None
+        and absence.daily_hours is not None
+    ):
+        day_hours = absence.daily_hours
+    else:
+        day_hours = daily_hours(
+            request, contract.ccnl, contract.level, contract.tctx.competence
+        )
+    return tuple(hours * day_hours for hours in week)
+
+
+def _weekly_work(
+    ctx: RunContext, rules: LeaveRules, idle: frozenset[date]
+) -> tuple[int, tuple[date, ...]]:
+    """Read the calendar of weeks worked for a weekly credit.
+
+    Returns:
+        The weeks worked and the non-work days needed by a subsequent run.
+    """
+    if not any(p.worked_week_hours is not None for p in rules.permits):
+        return 0, ()
+    request = ctx.request
+    month = ctx.contract.tctx.competence
+    week = _scheduled_hours(ctx)
+    calendar_days = ctx.repo.load_national_holidays()
+    holidays = frozenset().union(
+        *(calendar_days.in_year(year) for year in range(month.year - 1, month.year + 2))
+    )
+    absent = (
+        whole_days(request.events, week, holidays | idle)
+        | idle
+        | frozenset(ctx.opening.accrual.leave.weekly_absent_days)
+    )
+    count = worked_weeks(
+        month.year,
+        month.month,
+        request.employment_period,
+        absent | holidays,
+        week,
+        close_on_exit=True,
+        include_sunday=True,
+    )
+    last = month.replace(day=calendar.monthrange(month.year, month.month)[1])
+    unfinished = last - timedelta(days=(last.weekday() + 1) % 7)
+    pending = tuple(sorted(day for day in absent if day > unfinished))
+    return count, pending
+
+
 def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     """Return the facts the accrual of the run's month reads.
 
@@ -159,6 +228,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     ratio = part_time_ratio(request)
     if rules.period_hours is not None:
         ratio = month_ratio(request)
+    weeks, weekly_absent_days = _weekly_work(ctx, rules, idle)
     return AccrualFacts(
         year=month.year,
         month=month.month,
@@ -206,9 +276,8 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         part_time_ratio=ratio,
         hours_ratio=month_ratio(request),
         vertical_week_ratio=vertical_week_ratio(request, rules),
-        worked_weeks=worked_weeks(
-            month.year, month.month, period, off | cut.permits, _week_hours(request)
-        ),
+        worked_weeks=weeks,
+        weekly_absent_days=weekly_absent_days,
         full_time_week=None if week is None else week.value,
         fixed_term=isinstance(request.contract_type, FixedTerm),
         subsector=request.employer.subsector,

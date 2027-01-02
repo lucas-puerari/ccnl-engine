@@ -175,7 +175,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "impatriati_minor_child_unknown issue",
     ),
     "IndividualElement.absorbable": absence_is_fact("not absorbed by increases"),
-    "IndividualElement.as_of": absence_is_fact("read only when absorbable"),
+    "IndividualElement.as_of": absence_is_fact("read only when absorbed"),
+    "IndividualElement.steps_only": absence_is_fact("use the ordinary absorption rule"),
     "IndividualElement.extra_months": absence_is_fact("paid on the extra months"),
     "IndividualElement.tfr_relevant": absence_is_fact("in the TFR base"),
     "SeniorityFact.earned": requires_fact(

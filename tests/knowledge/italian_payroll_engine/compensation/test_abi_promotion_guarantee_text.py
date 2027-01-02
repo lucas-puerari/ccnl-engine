@@ -9,8 +9,10 @@ import pytest
 
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.inputs import (
+    EarnedIncrements,
     EmploymentPeriod,
     SeniorityFact,
+    SeniorityPromotion,
     SenioritySource,
 )
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -24,6 +26,8 @@ def _pay(
     *,
     months: int = 0,
     elements: tuple[IndividualElement, ...] = (),
+    earned: EarnedIncrements | None = None,
+    promotion: SeniorityPromotion | None = None,
 ) -> Decimal:
     """Calculate an ABI period with employer-stated seniority and elements.
 
@@ -35,7 +39,13 @@ def _pay(
         ccnl_id="bancari-abi",
         level_code=level,
         employment_period=EmploymentPeriod(date(2025, 1, 1)),
-        seniority=SeniorityFact(months, date(2026, month, 1), SenioritySource.PAYSLIP),
+        seniority=SeniorityFact(
+            months,
+            date(2026, month, 1),
+            SenioritySource.PAYSLIP,
+            earned=earned,
+            promotion=promotion,
+        ),
         individual_elements=elements,
     ).period_gross
 
@@ -63,7 +73,10 @@ def test_qd3_minimum_annual_increase_and_next_minimum_absorption() -> None:
 
 
 def test_qd3_step_absorbs_only_the_difference_from_the_qd2_step() -> None:
-    """Art. 94(3-4): 109.61 - 49.54 = 60.07, not 109.61."""
+    """Initial shortfall with already paid steps: 101.44 - (109.61 - 49.54).
+
+    This is not the absorption of a future step under art. 94(3).
+    """
     before = _pay(
         "QD2", 2, months=48, elements=(IndividualElement("old", Decimal(300)),)
     )
@@ -90,6 +103,44 @@ def test_new_qd3_step_absorbs_only_the_bare_step_differential() -> None:
         "ex_intesa_2007", Decimal("101.44"), absorbable=True, as_of=date(2026, 2, 1)
     )
     assert _pay("QD3", 3, months=48, elements=(guarantee,)) == Decimal("4552.10")
+
+
+def test_two_personal_balances_share_one_step_without_the_guarantee() -> None:
+    """The 109.61 step exhausts 100.00 and takes only 9.61 from 150.00."""
+    elements = tuple(
+        IndividualElement(
+            code, Decimal(balance), as_of=date(2026, 2, 1), steps_only=True
+        )
+        for code, balance in (("first", "100.00"), ("second", "150.00"))
+    )
+    before, after = (
+        commercio_run(
+            ccnl_id="bancari-abi",
+            level_code="QD3",
+            month=month,
+            employment_period=EmploymentPeriod(date(2022, 3, 15)),
+            individual_elements=elements,
+        )
+        for month in (2, 3)
+    )
+    assert before.period_gross == Decimal("4606.02")  # 4356.02 + 250.00
+    assert after.period_gross == Decimal("4646.88")  # 4396.88 + 109.61 + 140.39
+    assert {
+        d.inputs["element"]: d.amount for d in after.decisions if "element" in d.inputs
+    } == {"first": Decimal("0.00"), "second": Decimal("140.39")}
+
+
+@pytest.mark.parametrize(
+    ("personal", "total"),
+    [("40.85", "4496.87"), ("40.86", "4496.88"), ("40.87", "4496.89")],
+)
+def test_a_table_rise_is_shared_with_the_guarantee(personal: str, total: str) -> None:
+    """The guarantee can use the unused cent, not another 2.07 of the rise."""
+    as_of = date(2026, 2, 1)
+    guarantee = IndividualElement("ex_intesa_2007", Decimal(100), True, as_of)
+    ordinary = IndividualElement("ordinary", Decimal(personal), True, as_of)
+    assert _pay("QD3", 2, elements=(guarantee, ordinary)) == Decimal(total)
+    assert _pay("QD3", 3, elements=(guarantee, ordinary)) == Decimal(total)
 
 
 def test_no_element_when_the_table_already_exceeds_three_thousand() -> None:
@@ -141,35 +192,171 @@ def test_art_107_first_paragraph_keeps_the_number_at_new_rates() -> None:
 
 
 @pytest.mark.parametrize(
-    ("old_steps", "new_steps", "old_gross", "new_gross", "excess"),
-    [
-        (3, 1, "4714.10", "4714.10", "207.61"),
-        (4, 2, "4763.64", "4763.64", "147.54"),
-    ],
+    ("old_steps", "new_steps", "award", "total", "excess"),
+    [(3, 2, "99.08", "3183.43", "193.94"), (4, 3, "148.62", "3218.09", "179.06")],
+    ids=["round-down", "round-up"],
 )
 def test_art_107_nearest_total_on_both_sides_of_midpoint(
-    old_steps: int, new_steps: int, old_gross: str, new_gross: str, excess: str
+    old_steps: int, new_steps: int, award: str, total: str, excess: str
 ) -> None:
-    """QD2 steps 49.54, QD3 steps 109.61; retain excess under c. 5.
+    """Direct Unified Area → 3A2, not the 3A1 destination of c. 1.
 
-    Three old: 148.62 closer to 109.61 than 219.22. Four old:
-    198.16 closer to 219.22 than 109.61. An old personal 600 makes
-    prior total exceed new table pay; employer states the remaining balance.
+    Annex 2: 3 x 34.66 = 103.98, 4 x 34.66 = 138.64. The midpoint
+    between 2 and 3 new steps is (99.08 + 148.62)/2 = 123.85. Old pay
+    2479.45 + steps + 600 is 3183.43 or 3218.09. New table pay + steps
+    is 2890.41 + 99.08 or 148.62; c. 5 preserves 193.94 or 179.06.
     """
-    old_months = 48 + (old_steps - 1) * 36
-    new_months = 48 + (new_steps - 1) * 36
+    months = 48 + (old_steps - 1) * 36
     before = _pay(
-        "QD2",
+        "1e2A",
         3,
-        months=old_months,
+        months=months,
         elements=(IndividualElement("old_personal", Decimal(600)),),
     )
     personal = IndividualElement(
-        "promotion_personal", Decimal(excess), absorbable=True, as_of=date(2026, 3, 1)
+        "promotion_personal", Decimal(excess), steps_only=True, as_of=date(2026, 3, 1)
     )
-    after = _pay("QD3", 3, months=new_months, elements=(personal,))
+    after = _pay(
+        "3A2",
+        3,
+        months=months,
+        elements=(personal,),
+        earned=EarnedIncrements(new_steps, Decimal(award)),
+        promotion=SeniorityPromotion(date(2026, 3, 1), "1e2A"),
+    )
+    assert before == after == Decimal(total)
+    assert after - Decimal(excess) - Decimal("2890.41") == Decimal(award)
+
+
+@pytest.mark.parametrize(
+    ("steps", "old_gross", "balance", "new_gross"),
+    [(3, "4714.10", "547.99", "4944.87"), (4, "4763.64", "597.53", "4994.41")],
+    ids=["3", "4"],
+)
+def test_qd3_guarantee_replaces_lost_steps_and_personal_pay(
+    steps: int, old_gross: str, balance: str, new_gross: str
+) -> None:
+    """QD2: 3965.48 + 3 or 4 x 49.54 + 600 = 4714.10 or 4763.64.
+
+    Art. 94 displaces art. 107 conversion. QD3 pays 4396.88 without any
+    new step. The shortfall is 4714.10 or 4763.64 less 4396.88, plus
+    3000/13 = 230.77. Only the resulting 547.99 or 597.53 is stated.
+    """
+    months = 48 + (steps - 1) * 36
+    before = _pay(
+        "QD2",
+        3,
+        months=months,
+        elements=(IndividualElement("old_personal", Decimal(600)),),
+    )
+    nomination = SeniorityPromotion(date(2026, 3, 1), "QD2")
+    guarantee = IndividualElement(
+        "ex_intesa_2007",
+        Decimal(balance),
+        absorbable=True,
+        as_of=nomination.effective_on,
+    )
     assert before == Decimal(old_gross)
+    assert _pay("QD3", 3, months=months, promotion=nomination) == Decimal("4396.88")
+    after = _pay("QD3", 3, months=months, promotion=nomination, elements=(guarantee,))
     assert after == Decimal(new_gross)
-    assert after - Decimal(excess) - Decimal("4396.88") == (
-        Decimal(new_steps) * Decimal("109.61")
+    assert (after - before) * 13 == Decimal("3000.01")
+
+
+def test_qd4_absorbs_the_guarantee_at_the_promotion() -> None:
+    """The March rise 5160.06 - 4396.88 = 763.18 takes 800 down to 36.82.
+
+    The employer states that new balance, so total pay stays at 5196.88;
+    art. 94(3) does not grant another EUR 3000 on this move.
+    """
+    promotion = SeniorityPromotion(
+        date(2026, 3, 1), "QD3", earlier=SeniorityPromotion(date(2025, 6, 1), "QD2")
     )
+    original = IndividualElement(
+        "ex_intesa_2007", Decimal(800), absorbable=True, as_of=promotion.effective_on
+    )
+    new_balance = IndividualElement(
+        "ex_intesa_2007",
+        Decimal("36.82"),
+        absorbable=True,
+        as_of=promotion.effective_on,
+    )
+    assert _pay("QD3", 3, elements=(original,), promotion=promotion.earlier) == Decimal(
+        "5196.88"
+    )
+    assert _pay("QD4", 3, promotion=promotion) == Decimal("5160.06")
+    assert _pay("QD4", 3, elements=(new_balance,), promotion=promotion) == Decimal(
+        "5196.88"
+    )
+
+
+def test_bank_kept_award_absorbs_only_when_the_next_nomination_step_is_paid() -> None:
+    """The bank keeps 80; February is 4356.02 + 80 + 101.44 = 4537.46.
+
+    In March the new 109.61 step and the 40.86 table rise add to pay.
+    Only 53.76 + 2.07 is absorbed: 4396.88 + 80 + 109.61 + 45.61 = 4632.10.
+    Recognised service rises from 73 to 74, neither an old-clock step date.
+    """
+    guarantee = IndividualElement(
+        "ex_intesa_2007", Decimal("101.44"), True, date(2026, 2, 1)
+    )
+    fact = SeniorityFact(
+        73,
+        date(2026, 2, 1),
+        SenioritySource.PAYSLIP,
+        promotion=SeniorityPromotion(date(2022, 3, 15), "QD2"),
+        earned=EarnedIncrements(1, Decimal(80)),
+    )
+    gross = [
+        commercio_run(
+            month=month,
+            ccnl_id="bancari-abi",
+            level_code="QD3",
+            employment_period=EmploymentPeriod(date(2020, 1, 1)),
+            seniority=fact,
+            individual_elements=(guarantee,),
+        ).period_gross
+        for month in (2, 3)
+    ]
+    assert gross == [Decimal("4537.46"), Decimal("4632.10")]
+
+
+@pytest.mark.parametrize(
+    ("nomination", "march"),
+    [(date(2026, 1, 1), "4496.25"), (date(2022, 3, 15), "4552.10")],
+    ids=["no-paid-step", "first-paid-step"],
+)
+def test_relative_absorption_follows_the_nomination_clock(
+    nomination: date, march: str
+) -> None:
+    """February 4356.02 + 101.44. March absorbs 2.07 plus 53.76 iff paid.
+
+    The first step, when paid, adds 109.61 including ex restructuring.
+    """
+    hire = date(2020, 1, 1)
+    if nomination.year == 2026:
+        hire = date(2010, 1, 1)
+        fact_on, months = nomination, 190
+    else:
+        fact_on, months = hire, 0
+    guarantee = IndividualElement(
+        "ex_intesa_2007", Decimal("101.44"), True, date(2026, 2, 1)
+    )
+    feb, mar, apr = (
+        commercio_run(
+            month=month,
+            ccnl_id="bancari-abi",
+            level_code="QD3",
+            employment_period=EmploymentPeriod(hire),
+            seniority=SeniorityFact(
+                months,
+                fact_on,
+                SenioritySource.PAYSLIP,
+                promotion=SeniorityPromotion(nomination, "QD2"),
+            ),
+            individual_elements=(guarantee,),
+        ).period_gross
+        for month in (2, 3, 4)
+    )
+    assert feb == Decimal("4457.46")
+    assert mar == apr == Decimal(march)

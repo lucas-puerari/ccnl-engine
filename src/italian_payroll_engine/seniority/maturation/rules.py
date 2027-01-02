@@ -10,6 +10,8 @@ started ``months - first`` months before the competence month.
 
 from __future__ import annotations
 
+from calendar import monthrange
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -20,8 +22,66 @@ from italian_payroll_engine.seniority.inputs import SeniorityFact
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.validity.rules import TimeSeries
     from italian_payroll_engine.seniority.definitions.models import RaisedMaximum
+    from italian_payroll_engine.seniority.models import StepTiming
 
 __all__ = ["matured_amount", "next_january_months"]
+
+
+def step_service_date(
+    pay: date, timing: StepTiming, ended_on: date | None = None
+) -> date:
+    """Find the last maturation date that can be paid in the pay month.
+
+    Returns:
+        The first day for the usual clock, the strict cutoff for the legacy
+        remaining-days clause, or the end of the month (limited by the end
+        of employment) for a same-month rule.
+    """
+    if timing == "next_month":
+        return pay.replace(day=1)
+    last = monthrange(pay.year, pay.month)[1]
+    if isinstance(timing, int):
+        return pay.replace(day=max(1, last - timing - 1))
+    cutoff = pay.replace(day=last)
+    return cutoff if ended_on is None else min(cutoff, ended_on)
+
+
+def step_month(pay: date, anchor: date, ended_on: date | None = None) -> date:
+    """Find the calendar month the same-month clock can count through.
+
+    Returns:
+        The first of the pay month, or the last eligible month for a leaver.
+        An anniversary absent from a short month falls on its last day.
+    """
+    cutoff = step_service_date(pay, "same_month", ended_on)
+    first = cutoff.replace(day=1)
+    if cutoff.day < min(anchor.day, monthrange(cutoff.year, cutoff.month)[1]):
+        return date.fromordinal(max(1, first.toordinal() - 1)).replace(day=1)
+    return first
+
+
+def seniority_months_at(
+    fact: SeniorityFact | None,
+    competence: date,
+    timing: StepTiming = "next_month",
+    ended_on: date | None = None,
+) -> int | None:
+    """Age service in a run's month, optionally to its step cutoff.
+
+    Returns:
+        The recognised months, zero for a hire month, or None without a fact.
+    """
+    if fact is None:
+        return None
+    if timing == "same_month":
+        month = step_month(competence, fact.as_of, ended_on)
+        return (
+            replace(fact, as_of=fact.as_of.replace(day=1)).service_months_on(month) or 0
+        )
+    months = fact.months_in_month(competence.year, competence.month)
+    if timing == "next_month":
+        return months
+    return fact.service_months_on(step_service_date(competence, timing, ended_on)) or 0
 
 
 def next_january_months(fact: SeniorityFact, pay: date, adjusted: int) -> int:

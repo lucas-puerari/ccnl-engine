@@ -45,16 +45,17 @@ def _amounts(result: PeriodResult, kind: str) -> list[Decimal]:
 
 @pytest.mark.parametrize(
     ("hire_day", "expected"),
-    [(15, "11365.68"), (14, "17048.52")],
+    [(15, "11563.84"), (14, "17345.76")],
     ids=["up-to-ten-years", "over-ten-years"],
 )
 def test_justified_worker_resignation_adds_the_signed_months(
     hire_day: int, expected: str
 ) -> None:
-    """Art. 88(4): monthly EUR 2,742.34 + 2 x 49.54 = EUR 2,841.42.
+    """Art. 88(4): monthly EUR 2,742.34 + 3 x 49.54 = EUR 2,890.96.
 
-    This is in addition to the substitute employer notice. Include the
-    additional monthly payments in separate tax, but not in notice INPS.
+    Art. 103 pays the third step from 1 March in both cases. The award still
+    uses actual service: four months at exactly ten years, six above it.
+    Include the award in separate tax, but not in notice INPS.
     """
     result = _resign(hire_day, False)
     assert _amounts(result, "resignation_indemnity_item") == [Decimal(expected)]
@@ -65,10 +66,10 @@ def test_justified_worker_resignation_adds_the_signed_months(
 
 
 def test_retirement_conditions_take_priority() -> None:
-    """Art. 88(5): the retirement award replaces the just-cause treatment."""
+    """Art. 88(5): the substitute notice is 3 x 2,890.96 x 13/12."""
     result = _resign(15, True)
     assert not _amounts(result, "resignation_indemnity_item")
-    assert _amounts(result, "notice_indemnity_item") == [Decimal("9234.62")]
+    assert _amounts(result, "notice_indemnity_item") == [Decimal("9395.62")]
     missing = _resign(15, None)
     stated = _resign(15, False)
     for kind in ("resignation_indemnity_item", "notice_indemnity_item"):

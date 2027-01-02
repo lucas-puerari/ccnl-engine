@@ -32,9 +32,11 @@ class SeniorityPromotion:
     Attributes:
         effective_on: First day of the new level.
         from_level: Level code before the change.
-        earlier: The promotion that had led to ``from_level`` with no
-            increment matured since, or under a CCNL that keeps the
-            increments fixed; ``None`` when there is none.
+        earlier: The promotion that led to ``from_level``. For a clock
+            restarted by nomination, omit it only if no earlier nomination
+            restarted that clock, even if an increment matured in between.
+            For repricing, state it when no increment matured since or when
+            the CCNL keeps the earlier increments fixed.
 
     Raises:
         InvalidInputError: When ``effective_on`` is not a date,

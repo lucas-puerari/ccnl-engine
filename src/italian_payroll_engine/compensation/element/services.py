@@ -30,7 +30,6 @@ from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipPr
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.cadence.rules import months_before_change
-from italian_payroll_engine.seniority.promotion.policies import promotion_months
 from italian_payroll_engine.seniority.repricing.rules import (
     earned_seniority,
     maxed_bonus,
@@ -130,18 +129,8 @@ def _resolve_chain(
     """
     seniority = service.fact
     increment_months = service.increment_months
-    at_change = months_before_change(
-        ccnl.parameters.seniority_increments.cadence_change, seniority
-    )
-    reset = promotion_months(
-        ccnl.parameters.seniority_increments,
-        level.code,
-        seniority,
-        worker.hired_on,
-        as_of,
-    )
-    if reset is not None:
-        increment_months = reset
+    rules = ccnl.parameters.seniority_increments
+    at_change = months_before_change(rules.cadence_change, seniority)
     if isinstance(contract_type, Apprentice):
         contract_type = dual_cohort(ccnl, level, contract_type, worker.hired_on)
         contract_type = completed_contract(
@@ -191,13 +180,14 @@ def _resolve_chain(
             and service.months is not None
             and eligible_for_seniority
         ):
+            then, now = service.award_clock or (seniority.months, service.months)
             with rule_scope(feature="seniority"):
                 stated = earned_seniority(
-                    ccnl.parameters.seniority_increments,
+                    rules,
                     level.code,
                     seniority.earned,
-                    seniority.months,
-                    service.months,
+                    then,
+                    now,
                     as_of,
                     worker_category=worker.category,
                     roles=worker.roles,

@@ -31,8 +31,8 @@ from italian_payroll_engine.pension_fund.inputs import (
     PENSION_FEATURE,
     PensionFundEnrolment,
 )
+from italian_payroll_engine.seniority.maturation.rules import seniority_months_at
 from italian_payroll_engine.seniority.rules import seniority_maximum
-from italian_payroll_engine.seniority.services import seniority_months_at
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from datetime import date
 from decimal import Decimal
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -47,6 +47,38 @@ class MaxedBonus(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     cutoff: date
     amount: Decimal = Field(ge=0)
+
+
+type StepTiming = (
+    Literal["next_month", "same_month"] | Annotated[int, Field(ge=1, le=27)]
+)
+
+
+class StepStart(BaseModel):
+    """Month when a step first pays, optionally by worker category.
+
+    An integer requires strictly more than that many days left in the
+    maturation month; otherwise the step pays from the next month.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    default: StepTiming = "next_month"
+    by_category: Mapping[WorkerCategory, StepTiming] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _freeze_categories(self) -> Self:
+        object.__setattr__(self, "by_category", FrozenDict(self.by_category))  # noqa: PLC2801
+        return self
+
+    def for_category(self, category: WorkerCategory | None) -> StepTiming:
+        """Select the step timing of the worker.
+
+        Returns:
+            The category override, if stated and known, otherwise the default.
+        """
+        stated = (t for c, t in self.by_category.items() if c == category)
+        return next(stated, self.default)
 
 
 class SeniorityIncrements(BaseModel):
@@ -113,9 +145,8 @@ class SeniorityIncrements(BaseModel):
     ``counted_after`` leaves out of the increments the first months of service
     of who holds a role (Logistica art. 4 bis c. 3: a hire of a plan agreed
     with the unions matures them "a decorrere dal 4° anno di assunzione").
-    ``mid_month_days`` pays an increment from the first day of the month its
-    period completes in when more than these days of the month remain
-    (Noleggio autobus art. 47 c. 3: "superiori a 15").
+    ``step_start`` selects the start month of a matured step, not the clock
+    of other service-based benefits.
     ``effective_from='next_january'`` pays steps earned through 31 December
     only from the following January, after any caller-stated step adjustment.
     ``requires_step_assessment`` requires a declared assessment for paid
@@ -172,7 +203,7 @@ class SeniorityIncrements(BaseModel):
     apprenticeship_credit_share: Decimal | None = Field(default=None, ge=0, le=1)
     apprenticeship_credit_excluded_months: int = Field(default=0, ge=0)
     counted_after: Mapping[str, int] = Field(default_factory=dict)
-    mid_month_days: int | None = Field(default=None, ge=1, le=27)
+    step_start: StepStart = Field(default_factory=StepStart)
     effective_from: Literal["next_january"] | None = None
     requires_step_assessment: bool = False
     priced_at_maturation: bool = False

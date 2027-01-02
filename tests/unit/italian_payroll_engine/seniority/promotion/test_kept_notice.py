@@ -92,7 +92,10 @@ def _turismo_kept(
             level=SimpleNamespace(code="5"),
         ),
         request=SimpleNamespace(
-            seniority=fact, contract_type=contract_type, held_roles=frozenset()
+            seniority=fact,
+            contract_type=contract_type,
+            held_roles=frozenset(),
+            employment_period=None,
         ),
         chain=SimpleNamespace(seniority=chain),
         worker_category=None,

@@ -185,7 +185,7 @@ Questa pagina serve a chi mantiene i dati. I CCNL sono divisi per settore fiscal
 
 | CCNL | Lavoratori | Stato della verifica | Regole deboli | Derivate | Verificate | Fonte | Responsabile | Prossimo controllo |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`bancari-abi`](../contracts/bancari-abi.md) (riferimento) | 291 295 | 📝 Bozza | 0 | 36 | 422 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
+| [`bancari-abi`](../contracts/bancari-abi.md) (riferimento) | 291 295 | 🤖 AI | 0 | 36 | 422 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
 | [`assicurazioni-ania`](../contracts/assicurazioni-ania.md) | 57 281 | 📝 Bozza | 0 | 9 | 64 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`bcc-credito-cooperativo`](../contracts/bcc-credito-cooperativo.md) | 36 344 | 📝 Bozza | 0 | 9 | 43 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
 

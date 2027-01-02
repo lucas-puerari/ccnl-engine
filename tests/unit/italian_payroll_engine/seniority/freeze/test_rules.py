@@ -204,3 +204,24 @@ def test_a_freeze_of_the_staff_hired_by_a_day(
     found = freezes_of_hire((_ABI, _UNEBA), months, date(2026, 3, 1), hired_on)
 
     assert found == expected
+
+
+@pytest.mark.parametrize(
+    ("months", "counted"), [(1, ()), (2, (_UNEBA,))], ids=["short", "reaching"]
+)
+def test_two_months_after_the_last_day_of_hire_the_service_decides(
+    months: int, counted: tuple[SeniorityFreeze, ...]
+) -> None:
+    """Without a hire date, April 2020 needs two months to reach February."""
+    assert freezes_of_hire((_UNEBA,), months, date(2020, 4, 15), None) == counted
+
+
+def test_aged_months_lose_the_overlap_with_each_freeze() -> None:
+    """19 months of 2013-2014 and 3 of 2016: 22 of 100."""
+    later = SeniorityFreeze(valid_from=date(2016, 1, 1), valid_until=date(2016, 4, 1))
+
+    found = months_without_freeze(
+        100, (_ABI, later), date(2012, 1, 1), date(2026, 1, 1)
+    )
+
+    assert found == 78

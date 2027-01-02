@@ -1,5 +1,5 @@
 {
-  "commit": "4d1cd2090fde000a2b6e184ae58543c365e3ea09",
+  "commit": "fd5d27db40fec42c1611a0953874185ae7ae1551",
   "date": "2027-01-02",
   "min_score": 93.0,
   "perimeter": [
@@ -716,6 +716,7 @@
     "src/italian_payroll_engine/leave/accrual/abolished/rules.py",
     "src/italian_payroll_engine/leave/accrual/absence/rules.py",
     "src/italian_payroll_engine/leave/accrual/absence/services.py",
+    "src/italian_payroll_engine/leave/accrual/absence/weekly/rules.py",
     "src/italian_payroll_engine/leave/accrual/credit/rules.py",
     "src/italian_payroll_engine/leave/accrual/ferie/hire/rules.py",
     "src/italian_payroll_engine/leave/accrual/ferie/models.py",
@@ -932,6 +933,7 @@
     "src/italian_payroll_engine/seniority/cadence/models.py",
     "src/italian_payroll_engine/seniority/cadence/rules.py",
     "src/italian_payroll_engine/seniority/category/rules.py",
+    "src/italian_payroll_engine/seniority/clock/services.py",
     "src/italian_payroll_engine/seniority/cohort/apprentice/models.py",
     "src/italian_payroll_engine/seniority/cohort/models.py",
     "src/italian_payroll_engine/seniority/cohort/rules.py",
@@ -1411,12 +1413,12 @@
   ],
   "scores": {
     "core": {
-      "killed": 127423,
-      "survived": 3170,
+      "killed": 128138,
+      "survived": 3190,
       "other": 23,
       "not_checked": 0,
       "equivalent": 5,
-      "total": 130616,
+      "total": 131351,
       "score": 97.6,
       "minimum": 93.0
     },
@@ -1851,13 +1853,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/absence/insured/parental/holiday/rules.py": {
-      "killed": 106,
-      "survived": 3,
+      "killed": 107,
+      "survived": 2,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 109,
-      "score": 97.2,
+      "score": 98.2,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/absence/insured/parental/hourly/agreement/validators.py": {
@@ -3441,13 +3443,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/capability/rule/time/services.py": {
-      "killed": 106,
-      "survived": 3,
+      "killed": 108,
+      "survived": 1,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 109,
-      "score": 97.2,
+      "score": 99.1,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/capability/support/services.py": {
@@ -3851,13 +3853,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/element/services.py": {
-      "killed": 382,
+      "killed": 396,
       "survived": 15,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 397,
-      "score": 96.2,
+      "total": 411,
+      "score": 96.4,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/element/supplement/rules.py": {
@@ -3881,13 +3883,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/entry/absences/rules.py": {
-      "killed": 99,
-      "survived": 6,
+      "killed": 102,
+      "survived": 3,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 105,
-      "score": 94.3,
+      "score": 97.1,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/entry/models.py": {
@@ -4281,33 +4283,33 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/individual/inputs.py": {
-      "killed": 95,
+      "killed": 98,
       "survived": 1,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 96,
+      "total": 99,
       "score": 99.0,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/individual/rules.py": {
-      "killed": 367,
-      "survived": 8,
+      "killed": 447,
+      "survived": 11,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 375,
-      "score": 97.9,
+      "total": 458,
+      "score": 97.6,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/individual/step/rules.py": {
-      "killed": 132,
-      "survived": 3,
+      "killed": 429,
+      "survived": 23,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 135,
-      "score": 97.8,
+      "total": 452,
+      "score": 94.9,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/intermittent/rules.py": {
@@ -4591,13 +4593,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/presence/models.py": {
-      "killed": 26,
+      "killed": 28,
       "survived": 1,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 27,
-      "score": 96.3,
+      "total": 29,
+      "score": 96.6,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/compensation/presence/rules.py": {
@@ -6531,13 +6533,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/extra_month/decision/services.py": {
-      "killed": 306,
-      "survived": 17,
+      "killed": 307,
+      "survived": 16,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 323,
-      "score": 94.7,
+      "score": 95.0,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/extra_month/entitlement/models.py": {
@@ -6841,13 +6843,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/family/child/rules.py": {
-      "killed": 119,
-      "survived": 6,
+      "killed": 121,
+      "survived": 4,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 125,
-      "score": 95.2,
+      "score": 96.8,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/family/deduction/rules.py": {
@@ -7460,6 +7462,16 @@
       "score": 100.0,
       "minimum": 93.0
     },
+    "src/italian_payroll_engine/leave/accrual/absence/weekly/rules.py": {
+      "killed": 112,
+      "survived": 2,
+      "other": 1,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 115,
+      "score": 97.4,
+      "minimum": 93.0
+    },
     "src/italian_payroll_engine/leave/accrual/credit/rules.py": {
       "killed": 77,
       "survived": 0,
@@ -7531,23 +7543,23 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/leave/accrual/rules.py": {
-      "killed": 517,
-      "survived": 8,
-      "other": 0,
-      "not_checked": 0,
-      "equivalent": 0,
-      "total": 525,
-      "score": 98.5,
-      "minimum": 93.0
-    },
-    "src/italian_payroll_engine/leave/accrual/services.py": {
-      "killed": 374,
+      "killed": 573,
       "survived": 11,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 385,
-      "score": 97.1,
+      "total": 584,
+      "score": 98.1,
+      "minimum": 93.0
+    },
+    "src/italian_payroll_engine/leave/accrual/services.py": {
+      "killed": 462,
+      "survived": 16,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 478,
+      "score": 96.7,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/leave/accrual/sickness/months/rules.py": {
@@ -7571,13 +7583,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/leave/balance/models.py": {
-      "killed": 435,
+      "killed": 444,
       "survived": 6,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 441,
-      "score": 98.6,
+      "total": 450,
+      "score": 98.7,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/leave/bank/rules.py": {
@@ -8041,13 +8053,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/limitation/loaders.py": {
-      "killed": 31,
-      "survived": 0,
+      "killed": 30,
+      "survived": 1,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 31,
-      "score": 100.0,
+      "score": 96.8,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/limitation/models.py": {
@@ -8292,12 +8304,12 @@
     },
     "src/italian_payroll_engine/period/context/agreement/elements/services.py": {
       "killed": 177,
-      "survived": 4,
+      "survived": 8,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 181,
-      "score": 97.8,
+      "total": 185,
+      "score": 95.7,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/period/context/agreement/hire_day/rules.py": {
@@ -8381,13 +8393,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/period/context/request/chain/services.py": {
-      "killed": 328,
-      "survived": 21,
+      "killed": 246,
+      "survived": 15,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 349,
-      "score": 94.0,
+      "total": 261,
+      "score": 94.3,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/period/context/request/duties/services.py": {
@@ -8461,13 +8473,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/period/context/request/window_terms/services.py": {
-      "killed": 147,
-      "survived": 9,
+      "killed": 146,
+      "survived": 10,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 156,
-      "score": 94.2,
+      "score": 93.6,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/period/context/services.py": {
@@ -9320,6 +9332,16 @@
       "score": 100.0,
       "minimum": 93.0
     },
+    "src/italian_payroll_engine/seniority/clock/services.py": {
+      "killed": 104,
+      "survived": 3,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 107,
+      "score": 97.2,
+      "minimum": 93.0
+    },
     "src/italian_payroll_engine/seniority/cohort/rules.py": {
       "killed": 41,
       "survived": 1,
@@ -9421,12 +9443,12 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/seniority/promotion/policies.py": {
-      "killed": 45,
+      "killed": 60,
       "survived": 0,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 45,
+      "total": 60,
       "score": 100.0,
       "minimum": 93.0
     },
@@ -9451,13 +9473,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/seniority/repricing/rules.py": {
-      "killed": 233,
-      "survived": 11,
+      "killed": 237,
+      "survived": 9,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
-      "total": 244,
-      "score": 95.5,
+      "total": 246,
+      "score": 96.3,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/seniority/rules.py": {
@@ -11421,13 +11443,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/termination/notice/handlers.py": {
-      "killed": 432,
-      "survived": 23,
+      "killed": 435,
+      "survived": 20,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 455,
-      "score": 94.9,
+      "score": 95.6,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/termination/notice/inputs.py": {
@@ -11551,13 +11573,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/termination/notice/rules.py": {
-      "killed": 203,
+      "killed": 204,
       "survived": 1,
-      "other": 1,
+      "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 205,
-      "score": 99.0,
+      "score": 99.5,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/termination/notice/service/qualification/rules.py": {
@@ -13181,13 +13203,13 @@
       "minimum": 93.0
     },
     "src/italian_payroll_engine/working_time/week/role/rules.py": {
-      "killed": 110,
-      "survived": 4,
+      "killed": 112,
+      "survived": 2,
       "other": 0,
       "not_checked": 0,
       "equivalent": 0,
       "total": 114,
-      "score": 96.5,
+      "score": 98.2,
       "minimum": 93.0
     },
     "src/italian_payroll_engine/working_time/week/rules.py": {

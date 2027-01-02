@@ -85,6 +85,30 @@ def test_no_desk_duty_pays_nothing() -> None:
     assert _duty() == Decimal("0.00")
 
 
+@pytest.mark.parametrize("duty", ["cash_duty_a_busy", "cash_duty_a_other"])
+def test_monthly_cash_role_takes_precedence_over_the_duty_role(duty: str) -> None:
+    """April: monthly 126.62, or daily 126.62 or 94.95 / 30 x 4/7.5."""
+    deltas = []
+    for roles in (
+        (),
+        ("cash_a_busy",),
+        (duty,),
+        ("cash_a_busy", duty),
+    ):
+        result = commercio_run(
+            ccnl_id="bancari-abi",
+            level_code="3A1",
+            month=4,
+            roles=frozenset(roles),
+            facts=PeriodFacts(cash_duty_days=((Decimal(4), Decimal("7.5")),)),
+        )
+        deltas.append(result.period_gross)
+    duty_only = "2.25" if duty.endswith("busy") else "1.69"
+    assert [pay - deltas[0] for pay in deltas] == list(
+        map(Decimal, ("0", "126.62", duty_only, "126.62"))
+    )
+
+
 def test_each_desk_day_has_its_own_floor() -> None:
     """One short and one long day pay EUR 1.69 + EUR 2.25 = EUR 3.94."""
     assert _duty(("1", "7.5"), ("4", "7.5")) == Decimal("3.94")

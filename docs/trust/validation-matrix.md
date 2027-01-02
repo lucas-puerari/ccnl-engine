@@ -10,7 +10,7 @@ Apri il registro per le prove e i limiti dei confronti. Per i requisiti del mode
 
 ## Confronti indipendenti { #independent-comparisons }
 
-Nei CCNL verificati coincidono 121 totali su 336: netto 5/42, costo del datore 1/42.
+Nei CCNL verificati coincidono 121 totali su 344: netto 5/43, costo del datore 1/43.
 
 ## Prove per CCNL { #evidence-per-ccnl }
 
@@ -44,7 +44,7 @@ Nei CCNL verificati coincidono 121 totali su 336: netto 5/42, costo del datore 1
 | [edilizia-ance](../contracts/register/edilizia-ance.md#confronti) | ai_verified | 1 | 8 | minimo, lordo, contributi dip. | contributi dat., imposta, netto, TFR, costo dat. |
 | [edilizia-ance-impiegati](../contracts/register/edilizia-ance-impiegati.md#confronti) | ai_verified | 1 | 8 | minimo, lordo | contributi dip., contributi dat., imposta, netto, TFR, costo dat. |
 | [studi-professionali-confprofessioni](../contracts/register/studi-professionali-confprofessioni.md#confronti) | ai_verified | 1 | 8 | minimo, lordo, TFR | contributi dip., contributi dat., imposta, netto, costo dat. |
-| [bancari-abi](../contracts/register/bancari-abi.md#confronti) | draft | 1 | 5 | 0 | contributi dip., contributi dat., imposta, netto, TFR |
+| [bancari-abi](../contracts/register/bancari-abi.md#confronti) | ai_verified | 1 | 5 | 0 | contributi dip., contributi dat., imposta, netto, TFR |
 | [chimica-farmaceutica-federchimica](../contracts/register/chimica-farmaceutica-federchimica.md#confronti) | ai_verified | 2 | 8 | contributi dip., contributi dat., TFR | minimo, lordo, imposta, netto, costo dat. |
 | [alimentari-federalimentare](../contracts/register/alimentari-federalimentare.md#confronti) | draft | 0 | 0 | 0 | 0 |
 | [dmo-federdistribuzione](../contracts/register/dmo-federdistribuzione.md#confronti) | ai_verified | 1 | 8 | minimo, lordo, TFR | contributi dip., contributi dat., imposta, netto, costo dat. |

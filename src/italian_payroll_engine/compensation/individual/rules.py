@@ -26,7 +26,9 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.compensation.individual.inputs import FEATURE
 from italian_payroll_engine.compensation.individual.step.rules import (
+    paid_step_increase,
     relative_reduction,
+    shared_absorption,
     step_increase,
 )
 from italian_payroll_engine.compensation.models import Allowance
@@ -44,7 +46,9 @@ if TYPE_CHECKING:
         RelativeAbsorption,
     )
     from italian_payroll_engine.compensation.models import Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
     from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
     from italian_payroll_engine.seniority.inputs import SeniorityFact
 
@@ -72,14 +76,17 @@ def monthly_on(
     element and do not reduce it.
 
     Returns:
-        The stated amount, less the increase of the minimo of ``level``
-        since :attr:`~IndividualElement.as_of` when the element is
-        absorbable, never below zero.
+        The stated amount, less the increases subject to absorption, never
+        below zero. A steps-only element deducts ``steps`` without reading
+        the minima; ordinary absorption also reads the increase of the
+        minimo of ``level`` since :attr:`~IndividualElement.as_of`.
 
     Raises:
         InvalidInputError: When the level has no minimo on the ``as_of``
             day of an absorbable element.
     """
+    if element.steps_only:
+        return max(_ZERO, element.monthly - steps)
     if not element.absorbable or element.as_of is None:
         return element.monthly
     then = level.base_salary.period_at(element.as_of)
@@ -101,6 +108,9 @@ def with_individual_elements(
     elements: tuple[IndividualElement, ...],
     day: date,
     seniority: SeniorityFact | None = None,
+    *,
+    request: PeriodCalculationRequest | None = None,
+    category: WorkerCategory | None = None,
 ) -> CCNL:
     """Return the CCNL with the elements among the allowances of every level.
 
@@ -132,7 +142,22 @@ def with_individual_elements(
         )
         for e in elements
     )
-    amounts = {e.code: _amount_on(ccnl, e, worker, day, seniority)[0] for e in elements}
+    shared = shared_absorption(
+        ccnl, worker.code, elements, day, seniority, request, category
+    )
+    amounts = {
+        e.code: _amount_on(
+            ccnl,
+            e,
+            worker,
+            day,
+            seniority,
+            request=request,
+            category=category,
+            shared=shared.get(e.code),
+        )[0]
+        for e in elements
+    }
     whole = ccnl.parameters.individual_elements_whole_at_part_time
     levels = tuple(
         _with(level, elements, dict(amounts), day, whole) for level in ccnl.levels
@@ -146,20 +171,44 @@ def _amount_on(
     level: Level,
     day: date,
     seniority: SeniorityFact | None,
+    *,
+    request: PeriodCalculationRequest | None = None,
+    category: WorkerCategory | None = None,
+    shared: Decimal | None = None,
 ) -> tuple[Decimal, RelativeAbsorption | None]:
     """Value individual pay under the relative or ordinary absorption rule.
 
     Returns:
         The monthly pay and the applicable relative clause, if any.
     """
-    relative = ccnl.parameters.relative_individual_absorption
-    if not element.absorbable or element.as_of is None:
+    relative = _relative_clause(ccnl, level, element)
+    if element.as_of is None:
         return element.monthly, None
-    if relative is not None and (level.code, element.code) == (
-        relative.level,
-        relative.code,
-    ):
-        absorbed = relative_reduction(ccnl, relative, seniority, element.as_of, day)
+    if shared is not None:
+        return element.monthly - shared, relative
+    if element.steps_only:
+        steps = paid_step_increase(
+            ccnl,
+            level.code,
+            seniority,
+            element.as_of,
+            day,
+            request=request,
+            category=category,
+        )
+        return monthly_on(element, level, day, steps=steps), None
+    if not element.absorbable:
+        return element.monthly, None
+    if relative is not None:
+        absorbed = relative_reduction(
+            ccnl,
+            relative,
+            seniority,
+            element.as_of,
+            day,
+            request=request,
+            category=category,
+        )
         return max(_ZERO, element.monthly - absorbed), relative
     return monthly_on(
         element,
@@ -168,6 +217,25 @@ def _amount_on(
         ccnl.parameters.minimum_not_absorbed_from,
         step_increase(ccnl, level.code, seniority, element.as_of, day),
     ), None
+
+
+def _relative_clause(
+    ccnl: CCNL, level: Level, element: IndividualElement
+) -> RelativeAbsorption | None:
+    """Find the guarantee clause of the element.
+
+    Returns:
+        The clause for an absorbable guarantee in its designated grade, else None.
+    """
+    relative = ccnl.parameters.relative_individual_absorption
+    if (
+        relative is not None
+        and element.absorbable
+        and not element.steps_only
+        and (level.code, element.code) == (relative.level, relative.code)
+    ):
+        return relative
+    return None
 
 
 def _outside_tfr(ccnl: CCNL) -> bool:
@@ -352,10 +420,26 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
     day = contract.tctx.pay
     ccnl = contract.ccnl
     ruleset = ccnl.ruleset
+    shared = shared_absorption(
+        ccnl,
+        contract.level.code,
+        elements,
+        day,
+        ctx.request.seniority,
+        ctx.request,
+        ctx.worker_category,
+    )
     decisions = []
     for element in elements:
         paid, relative = _amount_on(
-            ccnl, element, contract.level, day, ctx.request.seniority
+            ccnl,
+            element,
+            contract.level,
+            day,
+            ctx.request.seniority,
+            request=ctx.request,
+            category=ctx.worker_category,
+            shared=shared.get(element.code),
         )
         absorbed = paid < element.monthly
         inputs: dict[str, Decimal | str] = {

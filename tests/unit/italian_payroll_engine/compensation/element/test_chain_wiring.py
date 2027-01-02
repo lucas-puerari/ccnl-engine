@@ -30,10 +30,20 @@ from italian_payroll_engine.compensation.entry.rules import (
     _entry_pay_problem,
     entry_level,
 )
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.period.requests import PeriodCalculationRequest
+from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.seniority.clock.services import service_clocks
+from italian_payroll_engine.seniority.inputs import (
+    EarnedIncrements,
+    SeniorityFact,
+    SenioritySource,
+)
+from italian_payroll_engine.seniority.promotion.inputs import SeniorityPromotion
 from tests.unit.italian_payroll_engine.compensation.element.rules import test_chain
 
 _DAY = date(2026, 3, 1)
@@ -61,12 +71,11 @@ def test_resolve_chain_forwards_facts_and_gates_the_maxed_raise(
     fact = SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS)
     service = ChainSeniority(
         months=24,
-        increment_months=24,
+        increment_months=6,
         level_started_on=None,
         fact=fact,
         career_months=None,
     )
-    reset = Mock(return_value=6)
     maxed = Mock(return_value=Decimal(5))
     cohort = Mock(wraps=dual_cohort)
     initial = MonthlyPayChain(
@@ -75,7 +84,6 @@ def test_resolve_chain_forwards_facts_and_gates_the_maxed_raise(
         allowances=(),
     )
     contract_chain = Mock(return_value=(initial, None))
-    monkeypatch.setattr(services, "promotion_months", reset)
     monkeypatch.setattr(services, "maxed_bonus", maxed)
     monkeypatch.setattr(services, "dual_cohort", cohort)
     monkeypatch.setattr(services, "_contract_chain", contract_chain)
@@ -89,9 +97,7 @@ def test_resolve_chain_forwards_facts_and_gates_the_maxed_raise(
             ccnl, level, contract, _DAY, worker=worker, service=service
         )
         terms.assert_called_once_with(chain, False, _ROLES, _HIRED, _DAY)
-    reset.assert_called_once_with(
-        ccnl.parameters.seniority_increments, "4", fact, _HIRED, _DAY
-    )
+    assert contract_chain.call_args.kwargs["seniority_months"] == 24
     if mode == "apprentice":
         cohort.assert_called_once_with(ccnl, level, apprentice, _HIRED)
     else:
@@ -106,6 +112,68 @@ def test_resolve_chain_forwards_facts_and_gates_the_maxed_raise(
         Decimal({"bonus": 25, "zero": 0, "apprentice": 20}[mode]),
         None,
     )
+
+
+@pytest.mark.parametrize(
+    ("hire", "fact_on", "months", "day", "paid"),
+    [
+        (date(2000, 1, 1), date(2026, 2, 1), 83, date(2026, 2, 1), "80"),
+        (date(2000, 1, 1), date(2026, 2, 1), 83, _DAY, "189.61"),
+        (date(2000, 1, 1), _DAY, 84, _DAY, "80"),
+        (date(2000, 1, 1), date(2026, 3, 15), 84, _DAY, "80"),
+        (date(2000, 1, 1), date(2026, 3, 15), 84, date(2029, 2, 15), "80"),
+        (date(2000, 1, 1), date(2026, 3, 15), 84, date(2029, 3, 15), "189.61"),
+        (date(1995, 7, 1), date(2026, 2, 1), 83, _DAY, "189.61"),
+        (date(1995, 7, 2), date(2026, 2, 1), 46, _DAY, "189.61"),
+    ],
+)
+def test_stated_pay_uses_the_nomination_clock_only_for_new_steps(
+    hire: date, fact_on: date, months: int, day: date, paid: str
+) -> None:
+    """The EUR 80 award stays, and each later nomination step adds 109.61."""
+    ccnl = load_ccnl("bancari-abi")
+    fact = SeniorityFact(
+        months,
+        fact_on,
+        SenioritySource.PAYSLIP,
+        earned=EarnedIncrements(1, Decimal(80)),
+        promotion=SeniorityPromotion(date(2022, 3, 15), "QD2"),
+    )
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        period_id=PeriodId(day.year, day.month),
+        payment_date=day,
+        ccnl_id="bancari-abi",
+        level_code="QD3",
+        contract_type=Permanent(),
+        seniority=fact,
+        employment_period=EmploymentPeriod(hire),
+    )
+    ordinary, steps, award = service_clocks(ccnl, request, None, day, "QD3")
+    service = ChainSeniority(
+        months=ordinary,
+        increment_months=steps,
+        level_started_on=None,
+        fact=fact,
+        career_months=None,
+        award_clock=award,
+    )
+    worker = ChainWorker(
+        roles=frozenset(),
+        category=None,
+        hired_on=hire,
+        weekly_hours=None,
+        full_time_weekly_hours=None,
+    )
+    chain, _ = _resolve_chain(
+        ccnl,
+        ccnl.level_by_code("QD3"),
+        Permanent(),
+        day,
+        worker=worker,
+        service=service,
+    )
+    assert chain.seniority == Decimal(paid)
 
 
 def _entry_rule() -> EntryPay:

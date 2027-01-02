@@ -116,10 +116,10 @@ def test_the_baseline_only_shrinks() -> None:
 def test_the_bundle_meets_its_baseline() -> None:
     """Every verified CCNL of the bundle covers its outputs or lists them.
 
-    The only gap is a pay entered by us, for a CCNL no independent source
+    The only gap is a pay entered by us, for the CCNLs no independent source
     prices (decision of the maintainer of 27 December 2026).
     """
-    typed = ("istituzioni-servizi-socio-assistenziali-anaste",)
+    typed = ("bancari-abi", "istituzioni-servizi-socio-assistenziali-anaste")
     pay = frozenset({"base_salary", "gross", "employer_cost"})
     assert readiness_errors() == []
     assert load_baseline() == {

@@ -48,15 +48,17 @@ class SeniorityFact:
     """Recognised seniority of the worker, for seniority increments.
 
     The seniority is a fact as of a date: the engine ages it to each run.
-    The increments and the service-gated allowances of a run use the
-    months of service completed by the first day of its competence month,
-    so an increment matured during a month is paid from the next one, and
-    service starting within the month counts zero months (see
-    :meth:`months_in_month`).  A month is complete on the same day of the
-    following month.
+    Ordinary service uses the months completed by the first day of the
+    competence month (see :meth:`months_in_month`). The CCNL's step-start
+    rule decides when a matured increment starts to pay. A month of
+    service is complete on the same day of the following month.
 
     Use :meth:`since` when the caller knows the date the recognised
-    seniority starts from instead of a count of months.
+    seniority starts from instead of a count of months. Prefer it whenever
+    the day matters: a count keeps only the day of ``as_of``, so months
+    counted before the anniversary day place the next step a month later,
+    and it does not say how many of them a CCNL has frozen. Date an award,
+    an individual amount and a promotion that depend on each other alike.
 
     Attributes:
         months: Completed months of recognised service on ``as_of``,
@@ -68,11 +70,15 @@ class SeniorityFact:
             matured (:class:`EarnedIncrements`).  The runs pay that amount
             and add only the increments matured after ``as_of``, priced by
             the CCNL table of the run, up to its maximum count.  ``None``
-            prices every increment by that table.
+            prices every increment by that table. For a same-month agreement,
+            state the steps in pay in the month of ``as_of``, as printed on
+            its payslip, including a step that starts on the first of that
+            month. The apprenticeship credit and adjustment in force then
+            are already part of that award; a stated zero is also binding.
         promotion: The last change of level (:class:`SeniorityPromotion`),
-            read only by a CCNL that reprices the earlier increments at the
-            next increment; ``None`` when the level never changed or the
-            change is older than the last increment.
+            read by agreements that restart the clock or reprice earlier
+            increments. Under a restart rule, state the nomination even
+            after a step has matured on the new clock.
         birth_date: Date of birth of the worker, read only by a CCNL that
             counts the increments from an age (Turismo Art. 158 c. 2: from
             the eighteenth birthday); ``None`` counts them from the start.

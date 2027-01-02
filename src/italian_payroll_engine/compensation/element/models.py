@@ -33,3 +33,4 @@ class ChainSeniority:
     level_started_on: date | None
     fact: SeniorityFact | None
     career_months: int | None
+    award_clock: tuple[int, int] | None = None

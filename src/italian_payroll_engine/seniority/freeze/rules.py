@@ -6,6 +6,7 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.seniority.freeze.models import SeniorityFreeze
+from italian_payroll_engine.seniority.inputs import SeniorityFact
 
 if TYPE_CHECKING:
     from italian_payroll_engine.seniority.models import SeniorityIncrements
@@ -115,6 +116,49 @@ def months_without_freeze(
         if start < end:
             frozen += _whole_months(start, end)
     return max(months - frozen, 0)
+
+
+def matured_without_freeze(
+    months: int,
+    freezes: tuple[SeniorityFreeze, ...],
+    fact: SeniorityFact,
+    through: date,
+    *,
+    same_month: bool = False,
+) -> int:
+    """Remove service anniversaries that fall within a freeze.
+
+    Returns:
+        The months completed through the cutoff, less anniversaries in the
+        frozen intervals after the fact's date. Freeze starts are inclusive.
+    """
+    frozen = 0
+    for freeze in freezes:
+        first, stop = freeze.valid_from, freeze.valid_until
+        if same_month:
+            first, stop = first.replace(day=1), stop.replace(day=1)
+        if fact.as_of >= stop:
+            continue
+        if first <= fact.as_of:
+            # A clock set during a freeze resumes on its first unfrozen day.
+            resumed = SeniorityFact(fact.months, stop, fact.source)
+            frozen += _aged_since(fact, through) - _aged_since(resumed, through)
+            fact = resumed
+            continue
+        start = first - timedelta(days=1)
+        end = min(through, stop - timedelta(days=1))
+        if start < end:
+            frozen += _aged_since(fact, end) - _aged_since(fact, start)
+    return max(0, months - frozen)
+
+
+def _aged_since(fact: SeniorityFact, through: date) -> int:
+    """Return the anniversaries reached after the fact's reference date.
+
+    Returns:
+        Zero when the cutoff precedes that date, else newly completed months.
+    """
+    return max(0, (fact.service_months_on(through) or 0) - fact.months)
 
 
 def months_in_cohort(
