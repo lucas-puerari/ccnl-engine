@@ -4298,7 +4298,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4787c993473d38955452bc5838e1d3bd7be8274be798ba6907f73ede0e7212a7",
+      "source_hash": "ada8e1b89b54508f200b3e949bfa91eaacb95457a6278066445a1ed941f54fea",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/ooss-unsic-confsal.json.gz",
