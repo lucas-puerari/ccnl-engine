@@ -1318,6 +1318,7 @@ def _ferie_allowance(total: Decimal | None) -> PeriodInput:
         run.employment,
         ccnl_id="funzioni-locali-aran",
         level_code="ISTRUTTORI",
+        category=WorkerCategory.IMPIEGATO,
         roles=frozenset(),
         weekly_shifts=None,
     )

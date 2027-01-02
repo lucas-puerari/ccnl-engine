@@ -2232,7 +2232,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "e70ca87ff2080cf7cfba729a758d85254ae6f8d5bb14cfa15577d62af2028b0c",
+    "source_hash": "1dbab32ca6814217bb5999c93d2a1c1965d7c7cb2b08640df49812c296d6055d",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3299,7 +3299,7 @@
               "effective_from": "2026-02-24"
             },
             "transformation": "Four days of 36/5 hours. Not taken, a day is paid as one of ferie: c. 19, PDF p. 41, 'il trattamento economico è lo stesso previsto per i giorni di ferie', as 2019-2021 Art. 74 c. 5, PDF p. 95. 2025-2027 Art. 30 cc. 4 and 17, PDF pp. 39 and 41, say the same from 1 January 2027.",
-            "note": "Count a day as 7.2 hours whatever the week. DECLARED READING: the days mature by twelfths in the year of hire and of exit, as the ferie. They are for the calendar year alone: the engine does not cancel a balance of an earlier year, the caller leaves it out."
+            "note": "Take a day as a LeaveTakenEvent EX_FESTIVITA of 7.2 hours, on horizontal part time of 7.2 hours times the share of the full time (3.6 at half time, where the year is 14.4 hours). DECLARED READING: the days mature by twelfths in the year of hire and of exit, as the ferie. They are for the calendar year alone. The engine keeps the days of an earlier year and would pay them at the exit (316.28 for the four of 2026 in January 2027): leave them out of the opening state unless they are still owed."
           }
         }
       ],
@@ -3467,7 +3467,7 @@
           "verification_status": "unverified",
           "effective_from": "2026-02-23"
         },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 16 November 2022 arts. 73 and 74(2): tabular pay, salary differentials and seniority are basic; the compartment allowance is outside individual monthly pay under art. 74(2)(d). Only the remaining separate allowance is accessory after the partial incorporation into basic pay under CCNL 23 February 2026 art. 60. CCNL 23 February 2026 art. 36(11)-(12) preserves eligible fixed allowances during post-hospital convalescence; CCNL 16 November 2022 art. 49 preserves pay for a recognised, still eligible service cause."
+        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 16 November 2022 arts. 73 and 74(2): tabular pay, salary differentials and seniority are basic; the compartment allowance is outside individual monthly pay under art. 74(2)(d). Only the remaining separate allowance is accessory after the partial incorporation into basic pay under CCNL 23 February 2026 art. 60. CCNL 23 February 2026 art. 36(11)-(12) preserves eligible fixed allowances during post-hospital convalescence; CCNL 16 November 2022 art. 49 preserves pay for a recognised, still eligible service cause. individual_accessory_pay_codes: CCNL 23 February 2026 art. 16(1), PDF p. 26, 'Il trattamento economico accessorio del personale titolare di un incarico di EQ di cui all’art. 15 è costituito dalla retribuzione di posizione e dalla retribuzione di risultato'; the supplement of a shared appointment is part of the position pay (art. 18(5)) and the reduced tempo potenziato is an allowance. Art. 36(11)(a), PDF p. 51, gives them back from the eleventh day. An element with any other code stays paid."
       },
       "first_days_without_accessory_pay": 10,
       "hospital_convalescence_preserves_accessory": true,

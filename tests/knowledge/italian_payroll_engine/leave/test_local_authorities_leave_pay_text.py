@@ -162,3 +162,38 @@ def test_the_clause_waits_for_2027_and_asks_for_the_total() -> None:
     assert gross_before_public_tfr(before) == Decimal("2051.69")
     assert gross_before_public_tfr(asked) == Decimal("2087.92")
     assert "prior_year_work_allowances_unknown" in {n.code for n in asked.notices}
+
+
+def test_a_day_of_a_half_timer_is_half_as_long() -> None:
+    """The four days of a half-timer are 14.4 hours: one of 3.6 leaves three."""
+    result = commercio_run(
+        LeaveTakenEvent(date(2026, 3, 2), LeaveBucket.EX_FESTIVITA, Decimal("3.6")),
+        weekly_hours=WeeklyHours(Decimal(18)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+        **_AGREEMENT,
+    )
+    days = result.closing_state.accrual.leave.balance(LeaveBucket.EX_FESTIVITA, 2026)
+    assert days.accrued * 12 == Decimal("14.4")
+    assert days.accrued * 12 - days.taken == Decimal("3.6") * 3
+
+
+@pytest.mark.parametrize("total", ["0", "1200"])
+def test_the_allowance_of_the_ferie_is_in_no_exit_pay(total: str) -> None:
+    """Art. 30(16), p. 41, pays the leave left on Art. 74(2)(c) alone.
+
+    March 2027, one day taken of the 28/12: 4/3 x 2,055.86/26 = 105.43; 4/12
+    of a day are 26.36; the thirteenth of the month, 2,055.86 x 31/365 = 174.61.
+    """
+    result = commercio_run(
+        LeaveTakenEvent(date(2027, 3, 1), LeaveBucket.FERIE, Decimal(1)),
+        facts=PeriodFacts(prior_year_work_allowances=Decimal(total)),
+        run=PayrollRun.regular(2027, 3),
+        payment_date=date(2027, 3, 27),
+        employment_period=EmploymentPeriod(
+            date(2027, 3, 1), date(2027, 3, 31), leave_cashout_eligible=True
+        ),
+        **_AGREEMENT,
+    )
+    assert _settled(result) == [Decimal("105.43"), Decimal("26.36")]
+    extra = [i.amount for i in result.pay_items if i.kind == "extra_month_earning"]
+    assert extra == [Decimal("174.61")]
