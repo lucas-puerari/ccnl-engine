@@ -56,7 +56,7 @@ Se il CCNL prevede l'anticipo del datore, l'indennità INAIL è la voce `work_in
 
 Con `apprentice_as_qualified` (Chimica affini PMI), all'apprendista può essere dovuto il netto di un qualificato del livello finale, tenendo conto dei suoi contributi INPS: il datore integra quanto manca tra INAIL e paga dell'apprendistato.
 
-La base giornaliera è paga mensile divisa per divisore orario, moltiplicata per un sesto della settimana a tempo pieno: usa la settimana indicata, altrimenti quella del divisore CCNL (Calzaturiero: 169 per 39 ore) o `normal_week` (38 in Elettrico, il cui divisore 168,60 vale per ogni settimana), infine 40 ore. Aggiunge un dodicesimo per ogni mensilità aggiuntiva CCNL, come richiesto dalla denuncia INAIL, oppure l'importo `WorkInjuryEvent.inail_extra_months_pay`. Se il CCNL tace, tutta l'indennità riduce l'integrazione.
+La base giornaliera è paga mensile divisa per divisore orario, moltiplicata per un sesto della settimana a tempo pieno. Il motore usa la settimana indicata, altrimenti quella del divisore CCNL (Calzaturiero: 169 per 39 ore) o `normal_week` (38 in Elettrico, il cui divisore 168,60 vale per ogni settimana), infine 40 ore. Poi aggiunge un dodicesimo per ogni mensilità aggiuntiva CCNL, come richiesto dalla denuncia INAIL, oppure l'importo `WorkInjuryEvent.inail_extra_months_pay`. Se il CCNL tace, tutta l'indennità riduce l'integrazione.
 
 Se l'INAIL non riconosce l'infortunio, passa `inail_recognized=False`: il motore non conta l'indennità. Il datore paga la carenza e la sua parte; non paga l'integrazione se il CCNL la lega all'indennità (Distribuzione cooperativa). L'avviso `injury_refused_by_inail` ricorda che l'INPS può trattare l'assenza come malattia.
 
@@ -64,15 +64,11 @@ L'integrazione può cambiare per categoria anche nella stessa sezione (`injury_r
 
 Un CCNL può conservare il posto per malattia professionale fino a `disease_days_before`, poi senza trattamento.
 
-Con `extra_months_withheld`, la parte dell'indennità destinata a tredicesima e quattordicesima non riduce l'integrazione quando il datore le paga.
-
-Passa anche la paga giornaliera delle ferie compresa nella base INAIL (`inail_ferie_pay`): il motore registra queste quote. Trattiene la prima con le mensilità aggiuntive. Trattiene la seconda quando usi ferie, dividendo ogni volta per i giorni residui, e alla cessazione (`LeaveAccount.insurer_ferie`). Non ricava le ferie da solo: senza dato segnala `missing_fact` e non trattiene nulla.
+Con `extra_months_withheld`, la parte dell'indennità destinata a tredicesima e quattordicesima non riduce l'integrazione quando il datore le paga. Passa anche la paga giornaliera delle ferie compresa nella base INAIL (`inail_ferie_pay`): il motore registra queste quote. Trattiene la quota di tredicesima e quattordicesima con quelle mensilità, e la quota delle ferie quando le usi, dividendo ogni volta per i giorni residui, e alla cessazione (`LeaveAccount.insurer_ferie`). Non ricava le ferie da solo: senza dato segnala `missing_fact` e non trattiene nulla.
 
 Con `whole_indemnity_kept` (Logistica art. 63 B cc. 8-9) il datore tiene subito quelle quote e il lavoratore riceve l'indennità intera solo quando supera il trattamento: il motore paga le quote solo in tali giorni.
 
-Con part time su alcuni giorni (`Employment.work_pattern`), un giorno di carenza non lavorativo pagato meno dell'intero non viene né trattenuto né pagato: l'art. 73 D.P.R. 1124/1965 riconosce il 60% anche allora, ma la paga mensile già lo copre oltre tale misura. È un'interpretazione dichiarata.
-
-Un festivo conserva la propria regola; dal quarto giorno il giorno libero viene comunque trattenuto e indennizzato dall'INAIL.
+Con part time su alcuni giorni (`Employment.work_pattern`), un giorno di carenza non lavorativo pagato meno dell'intero non viene né trattenuto né pagato: l'art. 73 D.P.R. 1124/1965 riconosce il 60% anche allora, ma la paga mensile già lo copre oltre tale misura. È un'interpretazione dichiarata. Un festivo conserva la propria regola; dal quarto giorno il giorno libero viene comunque trattenuto e indennizzato dall'INAIL.
 
 Nell'integrazione al netto il motore aumenta la quota INAIL considerando l'aliquota INPS del lavoratore.
 
