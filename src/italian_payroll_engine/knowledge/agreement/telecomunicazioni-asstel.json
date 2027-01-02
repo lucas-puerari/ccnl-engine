@@ -5514,7 +5514,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "d59d1d1bd742e05c2e3e1f206783346984eb85966c85041a354f1b401fc3de93",
+    "source_hash": "bc378879fb12c35d4a88602a7a30da28985a05ee9f6d6507cddf7357b82d8587",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5701,7 +5701,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 63.86 by day and 70.84 at night on shifts; read the other way, 60.36 and 67.35. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6002,7 +6002,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 63.86 by day and 70.84 at night on shifts; read the other way, 60.36 and 67.35. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6053,7 +6053,7 @@
               "section": "Art. 30 c. 11",
               "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
             },
-            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 63.86 by day and 70.84 at night on shifts; read the other way, 60.36 and 67.35. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6614,7 +6614,7 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro festivo con riposo 15% 15% compensativo"
             },
-            "transformation": "Lavoro festivo con riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "Lavoro festivo con riposo compensativo. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6653,7 +6653,7 @@
               "section": "Art. 30 c. 12",
               "quote": "Lavoro festivo con riposo 15% 15% compensativo"
             },
-            "transformation": "Domenica lavorativa con riposo compensativo in altro giorno The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
+            "transformation": "Sunday worked with the weekly rest on another day. DECLARED READING for a worker on shifts: art. 28 c. 5 (p. 78), on a holiday that falls on a Sunday, adds 'i compensi previsti dall'art. 30' for who works that Sunday and rests on another day, and the row has a column for the shifts. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place, with no premium: 13.52 for eight hours of level C1. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -7359,7 +7359,7 @@
               "section": "Art. 16 c. 8",
               "quote": "è limitata a un periodo massimo pari a un quarto della durata del contratto e comunque non si estende oltre la scadenza del termine apposto al contratto stesso"
             },
-            "transformation": "A fixed-term worker keeps the job, and the company sick pay with it, for a quarter of the planned length of the contract (FixedTerm.planned_months): 90 days of a contract of twelve months, of 30 days each. Past it INPS alone, when the worker is insured. C. 9: an extension counts from the first day of the contract, a renewal by itself.",
+            "transformation": "A fixed-term worker keeps the job, and the company sick pay with it, for a quarter of the planned length of the contract (FixedTerm.planned_months): 90 days of a contract of twelve months, of 30 days each. Past it INPS alone, when the worker is insured. C. 9: an extension counts from the first day of the contract, a renewal by itself. DECLARED READING: art. 36 c. 10 (p. 96) gives the company pay to the worker 'assunto a tempo indeterminato'; a fixed-term worker has it too while the job is kept, the reading more favourable to the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -8669,7 +8669,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario festivo con riposo compensativo 35% 35%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 63.86 by day and 70.84 at night on shifts; read the other way, 60.36 and 67.35. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -8970,7 +8970,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 63.86 by day and 70.84 at night on shifts; read the other way, 60.36 and 67.35. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9021,7 +9021,7 @@
                   "section": "Art. 30 c. 11",
                   "quote": "Lavoro straordinario notturno festivo con riposo compensativo 50% 55%"
                 },
-                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). Paid where the weekly rest falls on another day, as a reading: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 64.19 by day and 71.33 at night on shifts; read the other way, 60.63 and 67.76. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "The table of c. 11, equal in the 2020 text (p. 62). A public holiday followed by a rest is the plain row. DECLARED READING for a Sunday of who has the weekly rest on another day: the row has a column for the workers on shifts, so the table counts them in, and the band of the ordinary hours reads it so. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place: the weekday rates, 25% by day (30% after two hours) and 40% at night (45%). Four hours of level C2 in March 2026 are 63.86 by day and 70.84 at night on shifts; read the other way, 60.36 and 67.35. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9532,7 +9532,7 @@
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro festivo con riposo 15% 15%"
                 },
-                "transformation": "Lavoro festivo con riposo compensativo The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "Lavoro festivo con riposo compensativo. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -9572,7 +9572,7 @@
                   "section": "Art. 30 c. 12",
                   "quote": "Lavoro festivo con riposo 15% 15%"
                 },
-                "transformation": "Domenica lavorativa con riposo compensativo in altro giorno The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
+                "transformation": "Sunday worked with the weekly rest on another day. DECLARED READING for a worker on shifts: art. 28 c. 5 (p. 78), on a holiday that falls on a Sunday, adds 'i compensi previsti dall'art. 30' for who works that Sunday and rests on another day, and the row has a column for the shifts. Against it, for a worker on shifts, art. 29 c. 2 (p. 80) calls that Sunday a working day and art. 30 c. 8 (p. 81) makes the weekly rest day festive in its place, with no premium: 13.52 for eight hours of level C1. The premium is on minimo with EDR, superminimi, seniority and ex contingenza: the ERS is left out. DECLARED READING: the EDR (10.33), printed inside the minimum, stays in the base, the reading more favourable to the worker. It applies to the CRM/BPO staff by the special part, art. 1, p. 130: 'Per quanto non espressamente previsto nella presente Parte Speciale si rinvia alle norme di carattere generale di cui agli artt. 26 e seguenti del CCNL TLC'.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",

@@ -7,6 +7,10 @@ contract of twelve months, of 30 days each, keeps the job and the company pay
 for 90 days: an illness of 2 January 2026 is paid up to 1 April.  Level C1: the
 month is 1,988.73, a day 76.49.
 
+DECLARED READING: art. 36 c. 10, p. 96, gives the company pay to the worker
+"assunto a tempo indeterminato"; who has a fixed term has it too while the job
+is kept.
+
 Art. 36 c. 10, p. 96: the treatment is of the "lavoratore non in prova".  INPS
 pays by law whom it insures, in the probation too: operai, and impiegati outside
 the industria.  Its list of who is not insured names the "impiegati

@@ -2280,7 +2280,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sick_limits_text.py::test_a_fixed_term_worker_is_paid_for_a_quarter_of_the_contract[past-the-quarter]",
         "tests/knowledge/italian_payroll_engine/absence/test_telecomunicazioni_sick_limits_text.py::test_a_fixed_term_worker_is_paid_for_a_quarter_of_the_contract[within-the-quarter]"
       ],
-      "remediation": "The caller states the planned length of the contract (FixedTerm.planned_months); months of 30 days"
+      "remediation": "The caller states the planned length of the contract (FixedTerm.planned_months); months of 30 days. DECLARED READING: art. 36 c. 10 names the permanent staff alone, and the fixed-term worker is paid while the job is kept"
     },
     {
       "id": "sickness_full_180_half_185",
